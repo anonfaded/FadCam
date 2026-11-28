@@ -23,7 +23,7 @@ public enum Asset {
             "Faditor editor", "Records batch merge", "Video info", "Video player"),
 
     /** RF-DETR Nano detection graphs, needed by Motion Lab object detection. */
-    MODELS("models", "RF-DETR Nano", "1.0", "Apache-2.0", false,
+    MODELS("models", "RF-DETR Nano", "1.0", "Apache-2.0", true,
             "Recognises people, vehicles and animals in a single frame and reports where they "
                     + "are, so recordings can react to what is in the scene.",
             "Motion Lab object filtering", "Digital Forensics");
@@ -53,11 +53,13 @@ public enum Asset {
      */
     public final String[] usedBy;
     /**
-     * True when the download is a zip of shared libraries.
+     * True when the download is a single zip that must be unpacked.
      *
-     * <p>Shared libraries compress by 50-63%, so they ship zipped. The
-     * {@code .tflite} models compress by ~9.5%, which is not worth making the user
-     * hold a 46 MB temp file plus a 46 MB copy while unzipping, so they ship raw.
+     * <p>Shared libraries compress by 50-63%, so they ship zipped. The detection models
+     * are two graphs that only work together, so they ship as one zip: a user selecting
+     * them has one file to obtain, and the registry can never see a half-installed set.
+     * Zipping them gains almost nothing in size (~9.5%), which is the price of that
+     * correctness.
      */
     public final boolean zipped;
 

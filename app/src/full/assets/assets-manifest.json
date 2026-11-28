@@ -82,24 +82,17 @@
     {
       "id": "models",
       "abi": "universal",
-      "file": "rfdetr-nano-v1.0-graph-a.tflite",
-      "sha256": "de71a9c0c3fb2e1c617f3a79b2ce3541ea33b7ceb9bd5e7edd752b067efe33a1",
-      "size": 48634176,
+      "file": "rfdetr-nano-v1.0.zip",
+      "sha256": "1017bdc43769273d4cfe2d1aed12cc8a030b22ee26384d9ce86dfed976b50832",
+      "size": 50889662,
       "license": "Apache-2.0",
-      "name": "RF-DETR Nano graph_a",
+      "name": "RF-DETR Nano",
       "version": "1.0",
-      "installedSize": 48634176
-    },
-    {
-      "id": "models",
-      "abi": "universal",
-      "file": "rfdetr-nano-v1.0-graph-b.tflite",
-      "sha256": "ced9a6b29f8196c6d66c9864a11f4fd2d7e23bb5ab2d0d83f49101f85321fc86",
-      "size": 7594960,
-      "license": "Apache-2.0",
-      "name": "RF-DETR Nano graph_b",
-      "version": "1.0",
-      "installedSize": 7594960
+      "members": [
+        "rfdetr-nano-v1.0-graph-a.tflite",
+        "rfdetr-nano-v1.0-graph-b.tflite"
+      ],
+      "installedSize": 56229136
     }
   ]
 }

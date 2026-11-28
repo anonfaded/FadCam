@@ -93,6 +93,19 @@ public final class AssetFfmpeg {
         return entries != null && registry.store().hasAllFiles(Asset.FFMPEG, entries);
     }
 
+    /**
+     * Called after the asset was deleted.
+     *
+     * <p>Clears the cached {@code loaded} flag so the next {@code ensureLoaded} re-reads the
+     * disk and fails honestly instead of claiming ffmpeg is available. The already-mapped
+     * libraries stay resident for this process — that cannot be undone — so an operation
+     * already in flight finishes, but nothing new starts.
+     */
+    public static void onAssetDeleted() {
+        loaded = false;
+        FLog.i(TAG, "ffmpeg asset deleted; cleared loaded flag");
+    }
+
     /** Bytes ffmpeg occupies on device, for the download manager. */
     public static long installedSize(@NonNull Context context) {
         AssetRegistry registry = AssetRegistry.get(context.getApplicationContext());

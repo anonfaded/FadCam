@@ -16,6 +16,7 @@ import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
@@ -347,6 +348,93 @@ public class FaditorMiniFragment extends BaseFragment {
         FLog.d("FaditorMiniFragment", "onResume called");
         refreshRecentProjects();
         restoreExportDockState();
+        // Re-read live asset state: the banner must disappear the moment ffmpeg is installed
+        // and come back if it is removed, without the user leaving the tab.
+        mountAssetBanner();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        // Tabs are shown/hidden, not resumed, so onResume alone leaves a stale banner after
+        // an install or a delete elsewhere in the app. Subscribe for the lifetime of the view.
+        com.fadcam.assets.AssetEvents.register(assetListener);
+    }
+
+    @Override
+    public void onStop() {
+        com.fadcam.assets.AssetEvents.unregister(assetListener);
+        super.onStop();
+    }
+
+    /**
+     * Re-reads the banner whenever any asset changes, so a download finishing in Settings
+     * removes this banner without the user switching tabs, and deleting ffmpeg brings it
+     * straight back.
+     */
+    private final com.fadcam.assets.AssetEvents.Listener assetListener =
+            new com.fadcam.assets.AssetEvents.Listener() {
+        @Override
+        public void onAssetChanged(@androidx.annotation.NonNull com.fadcam.assets.Asset asset) {
+            mountAssetBanner();
+        }
+    };
+
+    /**
+     * Keeps the host container in step with the banner's own visibility.
+     *
+     * <p>The banner hides itself when the component becomes ready, so the container has to
+     * follow or it leaves an empty gap in the header. Listening to layout changes is the only
+     * hook that catches a self-hide without the banner needing to know about its host.
+     */
+    private void bindHostToBanner(@NonNull android.widget.LinearLayout host, @NonNull View banner) {
+        host.setVisibility(banner.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+        banner.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+                host.setVisibility(v.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE));
+    }
+
+    /**
+     * Shows the missing-engine notice in the header when ffmpeg is not installed.
+     *
+     * <p>Faditor cannot trim, export or remux without ffmpeg, so without this the tab looks
+     * functional and fails on the first action. Built reflectively because the Full-only
+     * asset UI is not compiled into Lite, where this fragment is not used anyway.
+     */
+    private void mountAssetBanner() {
+        if (!isAdded()) {
+            return;
+        }
+        View root = getView();
+        if (root == null) {
+            return;
+        }
+        LinearLayout host = root.findViewById(R.id.faditor_asset_banner);
+        if (host == null) {
+            return;
+        }
+        host.removeAllViews();
+        try {
+            Class<?> banner = Class.forName("com.fadcam.ui.AssetBanner");
+            Class<?> assetClass = Class.forName("com.fadcam.assets.Asset");
+            Object ffmpeg = Enum.valueOf((Class) assetClass, "FFMPEG");
+            // Essential here: the tab exists to trim and export, and both need ffmpeg, so the
+            // notice stays until the component is installed.
+            View v = (View) banner
+                    .getMethod("create", Context.class, assetClass, String.class,
+                            Class.forName("com.fadcam.ui.AssetBanner$OnDownloadRequested"))
+                    .invoke(null, requireContext(), ffmpeg,
+                            getString(R.string.assets_reason_faditor), null);
+            if (v != null) {
+                host.addView(v);
+                bindHostToBanner(host, v);
+            }
+        } catch (ClassNotFoundException e) {
+            // Lite build: no asset UI, nothing to show.
+            host.setVisibility(View.GONE);
+        } catch (Exception e) {
+            FLog.w("FaditorMiniFragment", "could not mount asset banner", e);
+            host.setVisibility(View.GONE);
+        }
     }
 
     /**

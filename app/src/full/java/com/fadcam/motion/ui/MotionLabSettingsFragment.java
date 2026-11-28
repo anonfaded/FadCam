@@ -108,12 +108,19 @@ public class MotionLabSettingsFragment extends Fragment {
         // optional downloads, so both can be missing independently.
         for (com.fadcam.assets.Asset asset : new com.fadcam.assets.Asset[]{
                 com.fadcam.assets.Asset.OPENCV, com.fadcam.assets.Asset.MODELS}) {
+            String reason = asset == com.fadcam.assets.Asset.OPENCV
+                    ? getString(R.string.assets_reason_opencv)
+                    : getString(R.string.assets_reason_models);
             android.view.View banner = com.fadcam.ui.AssetBanner.create(
-                    requireContext(), asset, a -> bindAssetBanners(view));
+                    requireContext(), asset, reason, a -> bindAssetBanners(view));
             if (banner.getVisibility() != android.view.View.GONE) {
                 host.addView(banner);
-                host.setVisibility(android.view.View.VISIBLE);
             }
+            banner.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+                    host.setVisibility(v.getVisibility() == android.view.View.VISIBLE
+                            ? android.view.View.VISIBLE : android.view.View.GONE));
+            host.setVisibility(banner.getVisibility() == android.view.View.VISIBLE
+                    ? android.view.View.VISIBLE : android.view.View.GONE);
         }
     }
 
@@ -523,7 +530,24 @@ public class MotionLabSettingsFragment extends Fragment {
         super.onStart();
         SharedPreferencesManager.getInstance(requireContext()).setMotionDebugUiActive(true);
         registerMotionDebugReceiverIfNeeded();
+        // Re-render the notices when an engine finishes downloading or is removed, even if
+        // it happened on another screen.
+        com.fadcam.assets.AssetEvents.register(assetListener);
+        if (getView() != null) {
+            bindAssetBanners(getView());
+        }
     }
+
+    /** Re-reads both notices whenever any component changes. */
+    private final com.fadcam.assets.AssetEvents.Listener assetListener =
+            new com.fadcam.assets.AssetEvents.Listener() {
+        @Override
+        public void onAssetChanged(@androidx.annotation.NonNull com.fadcam.assets.Asset a) {
+            if (isAdded() && getView() != null) {
+                bindAssetBanners(getView());
+            }
+        }
+    };
 
     @Override
     public void onStop() {
@@ -531,6 +555,7 @@ public class MotionLabSettingsFragment extends Fragment {
             SharedPreferencesManager.getInstance(requireContext()).setMotionDebugUiActive(false);
         }
         unregisterMotionDebugReceiverIfNeeded();
+        com.fadcam.assets.AssetEvents.unregister(assetListener);
         super.onStop();
     }
 
