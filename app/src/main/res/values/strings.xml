@@ -3648,9 +3648,10 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
 
     <!-- In-feature banner -->
     <string name="assets_banner_title">%1$s is needed for this</string>
-    <string name="assets_banner_meta">%1$s MB download · %2$s · uses mobile data unless on Wi\u2011Fi</string>
+    <string name="assets_banner_meta">%1$s MB download · %2$s · needs an internet connection</string>
     <string name="assets_banner_manage">Manage downloads</string>
     <string name="assets_banner_dismiss">Hide this for now</string>
+    <string name="assets_banner_in_progress">Downloading %1$d%%</string>
     <string name="assets_dismiss_title">Hide the %1$s notice?</string>
     <string name="assets_dismiss_confirm">Hide until the next update</string>
     <string name="assets_dismiss_body">You can still add %1$s any time from Settings, Download manager.</string>
@@ -3666,10 +3667,10 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
          the surface: a generic "is needed for this" told the user nothing about what would
          stop working. -->
     <string name="assets_reason_faditor">Trim, cut and export are unavailable until it is added. Your recordings are untouched.</string>
-    <string name="assets_reason_records">Merging clips and reading video details need it. Playing, recording and automatic recovery still work.</string>
+    <string name="assets_reason_records">Merging clips and reading video metadata need it. Playing, recording and automatic faulty-video recovery still work.</string>
     <string name="assets_reason_opencv">Motion detection compares frames with it. Without it the detector cannot tell movement from noise.</string>
     <string name="assets_reason_models">Recognising people, vehicles and animals needs it. Motion detection works without it.</string>
-    <string name="assets_reason_forensics">Evidence frames are analysed with it. Recordings and the timeline still work without it.</string>
+    <string name="assets_reason_forensics">Reading video metadata and analysing evidence frames need it. Browsing the timeline still works without it.</string>
 
     <!-- Notification channel and service -->
     <string name="asset_download_channel_name">Downloads</string>
