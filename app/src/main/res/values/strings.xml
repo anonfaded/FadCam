@@ -3614,6 +3614,8 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_retry">Retry</string>
     <string name="assets_installing">Installing\u2026</string>
     <string name="assets_import">Install from a file</string>
+    <!-- Separator between the download and local-file actions, which are alternatives. -->
+    <string name="assets_or">OR</string>
     <string name="assets_remove">Remove</string>
 
     <!-- Total line: "Using 88.4 MB" -->

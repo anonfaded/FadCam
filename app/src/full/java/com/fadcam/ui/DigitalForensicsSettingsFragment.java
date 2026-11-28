@@ -89,22 +89,24 @@ public class DigitalForensicsSettingsFragment extends Fragment {
         }
         host.removeAllViews();
 
-        // Models are the primary dependency: no models means no evidence frames at all.
-        for (com.fadcam.assets.Asset asset : new com.fadcam.assets.Asset[]{
-                com.fadcam.assets.Asset.MODELS, com.fadcam.assets.Asset.FFMPEG}) {
-            String reason = asset == com.fadcam.assets.Asset.MODELS
-                    ? getString(R.string.assets_reason_forensics)
-                    : getString(R.string.assets_reason_records);
-            android.view.View banner = com.fadcam.ui.AssetBanner.create(
-                    requireContext(), asset, reason, a -> mountAssetBanner());
-            if (banner.getVisibility() != View.GONE) {
-                host.addView(banner);
-            }
-            banner.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
-                    host.setVisibility(v.getVisibility() == View.VISIBLE
-                            ? View.VISIBLE : View.GONE));
+        // One notice, not one per component.
+        //
+        // Two stacked docks said the same thing twice and read as a wall of nagging. Forensics
+        // has exactly one hard dependency — the models, without which no evidence frame can be
+        // analysed. ffmpeg only adds video metadata to frames that already exist, which is a
+        // detail rather than a blocker, so it is not advertised here at all: the user meets it
+        // in Records, where it actually changes what the screen can do.
+        android.view.View banner = com.fadcam.ui.AssetBanner.create(
+                requireContext(), com.fadcam.assets.Asset.MODELS,
+                getString(R.string.assets_reason_forensics), a -> mountAssetBanner());
+        if (banner.getVisibility() != View.GONE) {
+            host.addView(banner);
         }
-        host.setVisibility(host.getChildCount() > 0 ? View.VISIBLE : View.GONE);
+        banner.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+                host.setVisibility(v.getVisibility() == View.VISIBLE
+                        ? View.VISIBLE : View.GONE));
+        host.setVisibility(banner.getVisibility() == View.VISIBLE
+                ? View.VISIBLE : View.GONE);
     }
 
     @Override
