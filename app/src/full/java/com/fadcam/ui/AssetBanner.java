@@ -370,22 +370,34 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         // Progress rail only while a download is running.
         progressTrack.setVisibility(downloading ? VISIBLE : GONE);
         if (downloading) {
-            progressFill.getLayoutParams().width = 0;
-            progressTrack.post(() -> {
-                int width = progressTrack.getWidth();
-                int p = Math.max(0, Math.min(100, percent));
-                LayoutParams lp = (LayoutParams) progressFill.getLayoutParams();
-                lp.width = Math.max(dp(2), width * p / 100);
-                progressFill.setLayoutParams(lp);
-            });
+            // Update the fill directly, with no reset to zero and no re-post.
+            //
+            // The previous version set the width to 0 and then posted the real width, on every
+            // percentage tick. Each tick therefore painted a zero-width bar for one frame before
+            // the posted runnable ran — the bar blinked to nothing and back four times a second.
+            updateProgressWidth();
         }
 
-        // Primary action and its wording depend on the state. Both are real buttons with a
-        // prefix icon: a bare word does not read as tappable next to a filled pill.
+        // The primary slot is a state display, not a dead button.
+        //
+        // While a download runs there is nothing to tap, so showing an enabled-looking
+        // "Download" pill was misleading — it looked tappable and did nothing. The slot now
+        // becomes a non-interactive progress readout: a spinner-arc glyph and the live
+        // percentage. It keeps the same footprint so nothing shifts.
         if (downloading) {
-            primary.setVisibility(GONE);
+            primaryButton.setVisibility(VISIBLE);
+            primaryButton.setClickable(false);
+            primaryButton.setFocusable(false);
+            primaryButton.setBackground(outlinePill());
+            primary.setText(safeString(R.string.assets_banner_in_progress, Math.max(0, percent)));
+            primary.setTextColor(accent);
+            primaryGlyph.setText("autorenew");
+            primaryGlyph.setTextColor(accent);
         } else {
-            primary.setVisibility(VISIBLE);
+            primaryButton.setVisibility(VISIBLE);
+            primaryButton.setClickable(true);
+            primaryButton.setFocusable(true);
+            primaryButton.setBackground(solidPill());
             primary.setText(broken ? safeString(R.string.assets_repair)
                     : safeString(R.string.assets_download));
             primary.setTextColor(pillForeground());
@@ -422,6 +434,35 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         bg.setCornerRadius(dp(18));
         bg.setStroke(Math.max(1, dp(1)), withAlpha(accent, 0.38f));
         setBackground(bg);
+    }
+
+    /**
+     * Sets the progress fill width from the current percentage.
+     *
+     * <p>If the track has not been laid out yet the value is deferred to the next layout pass
+     * instead of guessing, and the fill is never reset to zero in between.
+     */
+    private void updateProgressWidth() {
+        int trackWidth = progressTrack.getWidth();
+        if (trackWidth <= 0) {
+            progressTrack.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View v, int l, int t, int r, int b,
+                                           int ol, int ot, int or, int ob) {
+                    v.removeOnLayoutChangeListener(this);
+                    updateProgressWidth();
+                }
+            });
+            return;
+        }
+        int p = Math.max(0, Math.min(100, percent));
+        LayoutParams lp = (LayoutParams) progressFill.getLayoutParams();
+        int target = Math.max(dp(2), trackWidth * p / 100);
+        if (lp.width == target) {
+            return;
+        }
+        lp.width = target;
+        progressFill.setLayoutParams(lp);
     }
 
     // ------------------------------------------------------------------ dismissal
@@ -558,22 +599,18 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         row.setFocusable(true);
         row.setPadding(dp(13), dp(8), dp(15), dp(8));
 
-        // Shape + ripple in one background. Setting only a shape left the button with no press
-        // feedback at all, which is why it felt dead next to the ✕ (which has a borderless
-        // ripple). The mask keeps the ripple clipped to the pill.
-        android.graphics.drawable.Drawable ripple =
-                getContext().getDrawable(R.drawable.bg_asset_notice_ripple);
-        if (ripple instanceof android.graphics.drawable.RippleDrawable
-                && background != null) {
-            android.graphics.drawable.RippleDrawable rd =
-                    (android.graphics.drawable.RippleDrawable) ripple.mutate();
-            // Layer the tinted shape under the ripple so both the fill and the press show.
-            android.graphics.drawable.LayerDrawable layers =
-                    new android.graphics.drawable.LayerDrawable(
-                            new android.graphics.drawable.Drawable[]{background, rd});
-            row.setBackground(layers);
-        } else {
-            row.setBackground(background);
+        // Ripple is the FOREGROUND, not a layer under the background.
+        //
+        // Layering it beneath an opaque fill hides it completely — only the sliver outside the
+        // pill's rounded corners showed, which is exactly the "ripple only on the edges"
+        // symptom. As a foreground it draws on top of the fill, clipped by its own mask.
+        row.setBackground(background);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            android.graphics.drawable.Drawable fg =
+                    getContext().getDrawable(R.drawable.bg_asset_notice_ripple);
+            if (fg != null) {
+                row.setForeground(fg);
+            }
         }
 
         LinearLayout.LayoutParams glyphLp = new LinearLayout.LayoutParams(

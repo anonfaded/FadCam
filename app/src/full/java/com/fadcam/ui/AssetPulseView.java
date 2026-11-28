@@ -63,6 +63,8 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
     private static final long LOOP_MS = 5200L;
     /** One full orbit of the installed-state arcs. */
     private static final long ORBIT_PERIOD_MS = 7000L;
+    /** Length of the one-shot flare when the third component completes the set. */
+    private static final long IGNITION_MS = 1200L;
 
     private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -94,6 +96,19 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
     private int accent = 0xFFE8C77B;
     private int dim = 0xFF9A9A9A;
     private int green = 0xFF4CAF50;
+
+    /**
+     * Count of usable components, 0..3. Recomputed on every state read.
+     *
+     * <p>This exists so the field can reward completing the set: at 3 of 3 the three orbs are
+     * connected into one lit core instead of three separate ones. That payoff is the reason to
+     * install the third component rather than stopping at two, which is exactly the curiosity
+     * gap this view is meant to close.
+     */
+    private int usableCount;
+
+    /** Wall-clock time the third component became available, or 0. Drives the one-shot flare. */
+    private long ignitedAt;
 
     private ValueAnimator ticker;
     private boolean listening;
@@ -199,13 +214,24 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
     private void readState() {
         com.fadcam.assets.AssetRegistry registry =
                 com.fadcam.assets.AssetRegistry.get(getContext());
+        int usable = 0;
         for (int i = 0; i < ORDER.length; i++) {
             AssetState s = registry.state(ORDER[i]);
             states[i] = s;
+            if (s.isUsable()) {
+                usable++;
+            }
             if (s != AssetState.DOWNLOADING) {
                 progress[i] = 0;
             }
         }
+        // Stamp the moment the set completed, so the flare fires once and then fades.
+        if (usable == ORDER.length && usableCount < ORDER.length) {
+            ignitedAt = android.os.SystemClock.elapsedRealtime();
+        } else if (usable < ORDER.length) {
+            ignitedAt = 0L;
+        }
+        usableCount = usable;
         invalidate();
     }
 
@@ -277,8 +303,60 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
 
         drawRails(canvas, xs, ys);
 
+        // Ignition: when all three are present the three orbs read as one powered core, and a
+        // single flare runs once at the moment the set completed. Nothing else in the app
+        // rewards completing all three, so this is the hook.
+        if (usableCount == ORDER.length) {
+            drawIgnition(canvas, cx, baseY, spacing);
+        }
+
         for (int i = 0; i < ORDER.length; i++) {
             drawOrb(canvas, i, xs[i], ys[i], orbRadius);
+        }
+    }
+
+    /**
+     * The completed-set state: a wide soft core behind all three orbs, plus a one-shot flare
+     * that expands and fades over ~1.2s when the third component arrives.
+     *
+     * <p>Deliberately behind the orbs and very low alpha. This is a reward, not a warning: it
+     * should be discovered rather than noticed, and it must not compete with the orbs' own
+     * state information.
+     */
+    private void drawIgnition(@NonNull Canvas canvas, float cx, float centerY, float spacing) {
+        // Steady core: one band spanning the whole row, brightest in the middle.
+        float halfWidth = spacing + dp(26f);
+        haloPaint.setColor(withAlpha(accent, 0.055f));
+        canvas.drawRoundRect(cx - halfWidth, centerY - dp(38f),
+                cx + halfWidth, centerY + dp(38f), dp(28f), dp(28f), haloPaint);
+
+        if (ignitedAt == 0L) {
+            return;
+        }
+        long age = android.os.SystemClock.elapsedRealtime() - ignitedAt;
+        if (age > IGNITION_MS) {
+            ignitedAt = 0L;
+            return;
+        }
+        float k = age / (float) IGNITION_MS;
+
+        // Two rings expanding outward from the centre, staggered, fading as they go.
+        for (int i = 0; i < 2; i++) {
+            float rk = (k + i * 0.35f);
+            if (rk > 1f) {
+                continue;
+            }
+            float r = dp(20f) + rk * dp(120f);
+            ripplePaint.setColor(withAlpha(accent, (1f - rk) * 0.30f));
+            canvas.drawCircle(cx, centerY, r, ripplePaint);
+        }
+
+        // A bright wash that peaks immediately and settles.
+        float peak = Math.max(0f, 1f - k * 2.2f);
+        if (peak > 0.01f) {
+            haloPaint.setColor(withAlpha(accent, 0.20f * peak));
+            canvas.drawRoundRect(cx - halfWidth, centerY - dp(34f),
+                    cx + halfWidth, centerY + dp(34f), dp(24f), dp(24f), haloPaint);
         }
     }
 
