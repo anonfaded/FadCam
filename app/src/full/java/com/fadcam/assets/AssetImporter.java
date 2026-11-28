@@ -112,6 +112,50 @@ public final class AssetImporter {
     @NonNull
     public static Result importFrom(@NonNull Context context, @NonNull Asset asset,
                                     @NonNull List<Uri> sources) {
+        return importFrom(context, asset, sources, null, null);
+    }
+
+    /** Progress of a manual import, reported so the UI can show it. */
+    public interface Progress {
+        /** Hashing/copying: indeterminate, this is CPU and IO bound with no total known. */
+        void onVerifying(@NonNull Asset asset);
+        /** Writing files into place: also indeterminate, but a distinct step. */
+        void onInstalling(@NonNull Asset asset);
+    }
+
+    /**
+     * Imports with progress reporting.
+     *
+     * <p>A 48 MB model takes seconds to hash; doing that with no feedback looked like the app
+     * had frozen, and the sheet stayed open the whole time. Callers now close their picker
+     * immediately and let the shared progress surface report what is happening.
+     */
+    @NonNull
+    public static Result importFrom(@NonNull Context context, @NonNull Asset asset,
+                                    @NonNull List<Uri> sources,
+                                    @Nullable Progress progress,
+                                    @Nullable Runnable onStarted) {
+        AssetRegistry registry0 = AssetRegistry.get(context.getApplicationContext());
+        // Report the in-flight state through the same channel a download uses, so every
+        // surface that already shows download progress shows this too.
+        registry0.onDownloadStarted(asset);
+        AssetEvents.notifyChanged(asset);
+        if (onStarted != null) {
+            onStarted.run();
+        }
+        try {
+            return importFromInner(context, asset, sources, progress, registry0);
+        } finally {
+            registry0.onDownloadFinished(asset);
+            AssetEvents.notifyChanged(asset);
+        }
+    }
+
+    @NonNull
+    private static Result importFromInner(@NonNull Context context, @NonNull Asset asset,
+                                          @NonNull List<Uri> sources,
+                                          @Nullable Progress progress,
+                                          @NonNull AssetRegistry registry0) {
         if (sources.isEmpty()) {
             return fail(Outcome.UNREADABLE, asset, "nothing was selected");
         }
@@ -119,12 +163,15 @@ public final class AssetImporter {
             return fail(Outcome.TOO_MANY, asset, sources.size() + " files selected");
         }
 
-        AssetRegistry registry = AssetRegistry.get(context.getApplicationContext());
+        AssetRegistry registry = registry0;
         AssetManifest manifest = registry.manifest();
         if (manifest == null) {
             return fail(Outcome.NO_MATCH, asset, "manifest missing from the app");
         }
         AssetStore store = registry.store();
+        if (progress != null) {
+            progress.onVerifying(asset);
+        }
 
         List<AssetManifest.Entry> required = registry.entriesFor(asset);
         if (required == null || required.isEmpty()) {
@@ -222,6 +269,9 @@ public final class AssetImporter {
                 ordered.add(fileByEntry.get(entry.file));
             }
 
+            if (progress != null) {
+                progress.onInstalling(asset);
+            }
             AssetInstaller.installAll(asset, store, required, ordered);
             registry.notifyAssetChanged(asset);
             return new Result(Outcome.INSTALLED, asset, null, required.get(0).abi,

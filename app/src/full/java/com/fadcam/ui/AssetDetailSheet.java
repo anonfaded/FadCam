@@ -160,6 +160,15 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
                     });
         }
 
+        // Between download and import: an OR divider INSTEAD of the plain one.
+        //
+        // The two rows are alternatives, not a sequence, and a plain divider made them look
+        // like "do both". addRow always appends a divider, so it is removed here and the
+        // labelled one takes its place — otherwise both would show, one above the other.
+        if (!usable) {
+            replaceLastDividerWithOr(actions);
+        }
+
         // Offline path, always offered: this is how a component is added with no connection.
         addRow(actions, R.drawable.ic_folder_open,
                 getString(R.string.assets_import), getString(R.string.assets_import_hint),
@@ -183,6 +192,64 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
         }
 
         com.fadcam.Utils.attachPressScaleToClickableRows(actions);
+    }
+
+    /**
+     * Swaps the divider just added by {@code addRow} for a labelled OR rule.
+     *
+     * <p>Two dividers in a row looked like a mistake and wasted a row of height.
+     */
+    private void replaceLastDividerWithOr(@NonNull LinearLayout parent) {
+        if (parent.getChildCount() > 0) {
+            View last = parent.getChildAt(parent.getChildCount() - 1);
+            if (!(last instanceof LinearLayout)) {
+                parent.removeViewAt(parent.getChildCount() - 1);
+            }
+        }
+        addOrDivider(parent);
+    }
+
+    /**
+     * A divider with "OR" centred in it, for two mutually exclusive actions.
+     *
+     * <p>Built from three views rather than a drawable so the label picks up the theme's
+     * secondary text colour and scales with the user's font size.
+     */
+    private void addOrDivider(@NonNull LinearLayout parent) {
+        LinearLayout row = new LinearLayout(requireContext());
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        int padV = Math.round(6 * getResources().getDisplayMetrics().density);
+        row.setPadding(0, padV, 0, padV);
+
+        float d = getResources().getDisplayMetrics().density;
+        int hair = Math.max(1, Math.round(d));
+
+        View left = new View(requireContext());
+        left.setLayoutParams(new LinearLayout.LayoutParams(0, hair, 1f));
+        left.setBackgroundColor(0xFF262626);
+        row.addView(left);
+
+        TextView label = new TextView(requireContext());
+        label.setText(getString(R.string.assets_or));
+        label.setTextSize(11f);
+        label.setTextColor(requireContext().getResources()
+                .getColor(R.color.pro_text_secondary, requireContext().getTheme()));
+        label.setLetterSpacing(0.12f);
+        LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        int margin = Math.round(10 * d);
+        labelLp.setMargins(margin, 0, margin, 0);
+        label.setLayoutParams(labelLp);
+        row.addView(label);
+
+        View right = new View(requireContext());
+        right.setLayoutParams(new LinearLayout.LayoutParams(0, hair, 1f));
+        right.setBackgroundColor(0xFF262626);
+        row.addView(right);
+
+        parent.addView(row);
     }
 
     /** Adds one row followed by a divider; a trailing divider is removed by the caller. */
@@ -230,24 +297,39 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
         }
         final android.content.Context appContext =
                 requireContext().getApplicationContext();
-        // Hashing a 48 MB file must not block the sheet, so it happens off the main thread.
+        final Host host = host();
+
+        // Close first, then import.
+        //
+        // The sheet is not the place to watch a 48 MB hash: it covers the very row that shows
+        // progress, and holding it open made the app look frozen. The picker is done, so the
+        // sheet goes immediately and the manager (already subscribed to AssetEvents) shows the
+        // in-flight state where the row lives.
+        dismiss();
+
+        // Hashing must not block the UI thread.
         new Thread(() -> {
             AssetImporter.Result result = AssetImporter.importFrom(appContext, asset, uris);
-            if (getActivity() == null) {
-                return;
-            }
-            getActivity().runOnUiThread(() -> {
-                if (!isAdded()) {
-                    return;
+
+            // Everything below touches UI and must run on the main thread.
+            //
+            // This is not defensive: calling onAssetDetailChanged from this thread made the
+            // manager re-render off-main, and setVisibility() from a worker throws
+            // CalledFromWrongThreadException. That crash is why this hop exists.
+            android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+            h.post(() -> {
+                if (result.outcome != AssetImporter.Outcome.INSTALLED) {
+                    try {
+                        Toast.makeText(appContext,
+                                AssetManagerFragment.messageForImport(appContext, result),
+                                Toast.LENGTH_LONG).show();
+                    } catch (RuntimeException ignored) {
+                        // A toast failing must not take the app down.
+                    }
                 }
-                Toast.makeText(requireContext(),
-                        AssetManagerFragment.messageForImport(requireContext(), result),
-                        Toast.LENGTH_LONG).show();
-                Host host = host();
                 if (host != null) {
                     host.onAssetDetailChanged(asset);
                 }
-                dismiss();
             });
         }, "asset-import").start();
     }

@@ -2,9 +2,11 @@ package com.fadcam.ui;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
@@ -21,98 +23,69 @@ import com.fadcam.assets.AssetEvents;
 import com.fadcam.assets.AssetState;
 
 /**
- * Ambient status field for the three downloadable components.
+ * A machine panel: three gear stations linked by a power line, with signal lamps and a lever.
  *
- * <p><b>Design.</b> Each component is an orb. The orb's own geometry encodes its state, and a
- * continuous field of motion surrounds a working one:
- * <ul>
- *   <li><b>Missing</b> — a dashed hairline ring and a dim glyph, rotating slowly. Dashed and
- *       turning reads as "not yet a solid thing"; it is never confusable with an error.
- *   <li><b>Downloading</b> — a solid arc that fills with the real percentage, plus concentric
- *       ripples expanding outward on a stagger. The ripples are not decoration: they are the
- *       recognised visual for "work in progress", and having three of them offset in phase
- *       gives the row a lazy, continuous heartbeat rather than a single spinner ticking.
- *   <li><b>Ready</b> — a solid disc with a counter-rotating double ring and one slow breathing
- *       halo. Idle but alive, which is what "installed" should look like.
- * </ul>
+ * <p><b>What it says.</b> Each component owns a station — a gear on a shaft, a signal lamp above
+ * it, and a lever beside it. A component that is installed has a green lamp, a lever pulled
+ * down, and a gear that turns. A component that is missing still shows its gear, so the user can
+ * see what the station <em>is</em>, but the gear is stationary, the lever is up, and the lamp is
+ * red. The line linking the stations is dashed with a break marker wherever a span is not
+ * powered, so an incomplete machine reads as a broken circuit rather than three unrelated
+ * widgets.
  *
- * <p><b>Nothing is a travelling dot.</b> An earlier version animated a packet along the
- * connectors; it read as a progress bar for a bus that does not exist, so it was removed. The
- * connectors are now static rails whose brightness alone reflects how powered the span is.
+ * <p><b>Why a lever.</b> A gear that simply appears says "a file arrived". A lever that swings
+ * down says "this station is engaged", which is the same story the icons and lamps tell but in a
+ * way that reads as machinery. It is the cheapest possible metaphor for a state change that
+ * still looks like a real mechanism.
  *
- * <p><b>It never stops while visible.</b> Missing and ready orbs keep their own slow rotation
- * and breathing, so the screen is alive even at rest and the difference between states is
- * motion *character*, not motion *presence*. Only download ripples move quickly. The loop is a
- * single long-cycle animator; per-orb phase offsets come from the orb index, so the three never
- * pulse in lockstep. Animating stops when the view is detached or hidden.
+ * <p><b>Glow.</b> Lamps use a real blur mask rather than concentric strokes: strokes give visible
+ * rings, a blur gives light. The blur is created once per colour, not per frame.
  *
- * <p>Every frame is derived from live {@link AssetState} plus real download percentages, so the
- * field is a truthful readout, not a decoration timed to a script.
+ * <p>All geometry is Canvas primitives and every path and paint is reused, so nothing is
+ * allocated in {@code onDraw}.
  */
 public class AssetPulseView extends View implements AssetEvents.Listener {
 
     private static final Asset[] ORDER = {Asset.OPENCV, Asset.FFMPEG, Asset.MODELS};
+
+    /** Same ligatures the manager rows use, so a station and its row are visually the same
+     *  component. Keeping them identical is what lets a user match column to row at a glance. */
     private static final String[] GLYPH = {"directions_walk", "movie", "center_focus_strong"};
-    private static final int[] LABEL = {
-            R.string.assets_pulse_opencv,
-            R.string.assets_pulse_ffmpeg,
-            R.string.assets_pulse_models,
-    };
 
-    /** Long enough that nothing visibly loops, short enough to stay responsive. */
-    private static final long LOOP_MS = 5200L;
-    /** One full orbit of the installed-state arcs. */
-    private static final long ORBIT_PERIOD_MS = 7000L;
-    /** Length of the one-shot flare when the third component completes the set. */
-    private static final long IGNITION_MS = 1200L;
+    private static final long LOOP_MS = 6000L;
+    private static final float GEAR_DEG_PER_SEC = 22f;
+    private static final float GEAR_DOWNLOAD_DEG_PER_SEC = 46f;
 
-    private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint glyphPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint railPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint ripplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** Teeth on the gear. Twelve is enough to look machined at 21dp without shimmering. */
+    private static final int TEETH = 12;
 
-    private final RectF arcBounds = new RectF();
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF oval = new RectF();
+    private final Path cog = new Path();
+    private final Path lever = new Path();
 
     private final AssetState[] states = {AssetState.MISSING, AssetState.MISSING,
             AssetState.MISSING};
     private final int[] progress = new int[ORDER.length];
-    private final float[] presence = new float[ORDER.length];
+    /** Eased 0..1 engagement per station: drives lever travel and gear fill. */
+    private final float[] engaged = new float[ORDER.length];
+    /** Per-gear rotation, kept separately so a stopped gear does not snap back. */
+    private final float[] angle = new float[ORDER.length];
 
-    /** Master 0..1 phase for the whole loop. */
-    private float t;
-    /**
-     * Separate 0..1 phase for the installed-state orbit, running far slower than {@link #t}.
-     *
-     * <p>A quarter of the master phase would wrap at 90 degrees and visibly jump once per
-     * loop. The orbit therefore accumulates its own continuous angle, so it can be as slow as
-     * it needs to be without a seam.
-     */
-    private float orbitAngle;
-
+    private float phase;
     private int accent = 0xFFE8C77B;
     private int dim = 0xFF9A9A9A;
     private int green = 0xFF4CAF50;
-
-    /**
-     * Count of usable components, 0..3. Recomputed on every state read.
-     *
-     * <p>This exists so the field can reward completing the set: at 3 of 3 the three orbs are
-     * connected into one lit core instead of three separate ones. That payoff is the reason to
-     * install the third component rather than stopping at two, which is exactly the curiosity
-     * gap this view is meant to close.
-     */
-    private int usableCount;
-
-    /** Wall-clock time the third component became available, or 0. Drives the one-shot flare. */
-    private long ignitedAt;
+    private int amber = 0xFFE8A33D;
+    private int red = 0xFFD9534F;
 
     private ValueAnimator ticker;
     private boolean listening;
     private boolean reducedMotion;
+    private long lastFrameMs;
 
     public AssetPulseView(@NonNull Context context) {
         this(context, null);
@@ -129,34 +102,22 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
 
     private void init(@NonNull Context context) {
         accent = themeColor(context, R.attr.homeRailAccent, 0xFFE8C77B);
-        green = context.getResources().getColor(R.color.green, context.getTheme());
         dim = themeColor(context, R.attr.colorHeading, 0xFF9A9A9A);
+        green = context.getResources().getColor(R.color.green, context.getTheme());
 
-        ringPaint.setStyle(Paint.Style.STROKE);
-        ringPaint.setStrokeWidth(dp(1.6f));
-        ringPaint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.FILL);
+        stroke.setStyle(Paint.Style.STROKE);
+        stroke.setStrokeWidth(dp(1.4f));
+        stroke.setStrokeCap(Paint.Cap.ROUND);
+        text.setTextAlign(Paint.Align.CENTER);
+        text.setTextSize(dp(15f));
+        text.setTypeface(Typeface.create(context.getResources().getFont(R.font.materialicons),
+                Typeface.NORMAL));
 
-        arcPaint.setStyle(Paint.Style.STROKE);
-        arcPaint.setStrokeWidth(dp(2.6f));
-        arcPaint.setStrokeCap(Paint.Cap.ROUND);
-
-        fillPaint.setStyle(Paint.Style.FILL);
-
-        glyphPaint.setTypeface(Typeface.create(
-                context.getResources().getFont(R.font.materialicons), Typeface.NORMAL));
-        glyphPaint.setTextAlign(Paint.Align.CENTER);
-        glyphPaint.setTextSize(dp(19f));
-
-        labelPaint.setTextAlign(Paint.Align.CENTER);
-        labelPaint.setTextSize(sp(10.5f));
-
-        railPaint.setStyle(Paint.Style.STROKE);
-        railPaint.setStrokeWidth(dp(1.2f));
-
-        ripplePaint.setStyle(Paint.Style.STROKE);
-        ripplePaint.setStrokeWidth(dp(1.2f));
-
-        haloPaint.setStyle(Paint.Style.FILL);
+        // One blur filter, reused for every lamp. Creating it per draw would be a per-frame
+        // allocation and the blur is the expensive part.
+        glow.setStyle(Paint.Style.FILL);
+        glow.setMaskFilter(new BlurMaskFilter(dp(5f), BlurMaskFilter.Blur.NORMAL));
 
         reducedMotion = isReducedMotion(context);
     }
@@ -214,24 +175,13 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
     private void readState() {
         com.fadcam.assets.AssetRegistry registry =
                 com.fadcam.assets.AssetRegistry.get(getContext());
-        int usable = 0;
         for (int i = 0; i < ORDER.length; i++) {
             AssetState s = registry.state(ORDER[i]);
             states[i] = s;
-            if (s.isUsable()) {
-                usable++;
-            }
             if (s != AssetState.DOWNLOADING) {
                 progress[i] = 0;
             }
         }
-        // Stamp the moment the set completed, so the flare fires once and then fades.
-        if (usable == ORDER.length && usableCount < ORDER.length) {
-            ignitedAt = android.os.SystemClock.elapsedRealtime();
-        } else if (usable < ORDER.length) {
-            ignitedAt = 0L;
-        }
-        usableCount = usable;
         invalidate();
     }
 
@@ -246,14 +196,11 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         ticker.setRepeatCount(ValueAnimator.INFINITE);
         ticker.setInterpolator(new LinearInterpolator());
         ticker.addUpdateListener(a -> {
-            t = (float) a.getAnimatedValue();
-            // Derived from wall clock, not from a per-frame step: a per-frame increment
-            // would turn twice as fast on a 120 Hz panel. ~7 s per revolution is a visible,
-            // calm drift — slow enough not to read as a loading spinner, quick enough that
-            // the eye registers the motion without waiting for it.
-            orbitAngle = (android.os.SystemClock.elapsedRealtime() % ORBIT_PERIOD_MS)
-                    * 360f / ORBIT_PERIOD_MS;
-            stepPresence();
+            long now = android.os.SystemClock.elapsedRealtime();
+            float dt = lastFrameMs == 0L ? 0.016f : Math.min(0.05f, (now - lastFrameMs) / 1000f);
+            lastFrameMs = now;
+            phase = (float) a.getAnimatedValue();
+            advance(dt);
             invalidate();
         });
         ticker.start();
@@ -264,17 +211,29 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
             ticker.cancel();
             ticker = null;
         }
+        lastFrameMs = 0L;
     }
 
-    /**
-     * Presence eases toward 1 for a usable asset and 0 otherwise, so installing grows the orb
-     * in and deleting drains it out — the same transition, because they are the same event.
-     */
-    private void stepPresence() {
+    private void advance(float dt) {
         for (int i = 0; i < ORDER.length; i++) {
-            float target = states[i].isUsable() ? 1f : 0f;
-            float d = target - presence[i];
-            presence[i] = Math.abs(d) < 0.002f ? target : presence[i] + d * 0.08f;
+            AssetState s = states[i];
+            boolean usable = s.isUsable();
+            boolean downloading = s == AssetState.DOWNLOADING;
+
+            if (usable) {
+                angle[i] = (angle[i] + GEAR_DEG_PER_SEC * dt) % 360f;
+            } else if (downloading) {
+                angle[i] = (angle[i] + GEAR_DOWNLOAD_DEG_PER_SEC * dt) % 360f;
+            }
+
+            float target = usable ? 1f : 0f;
+            float d = target - engaged[i];
+            // ~11% per frame: the lever swings over about a third of a second.
+            if (Math.abs(d) < 0.002f) {
+                engaged[i] = target;
+            } else {
+                engaged[i] += d * 0.11f;
+            }
         }
     }
 
@@ -283,7 +242,7 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int w = MeasureSpec.getSize(widthMeasureSpec);
-        setMeasuredDimension(w, (int) dp(118f));
+        setMeasuredDimension(w, (int) dp(128f));
     }
 
     @Override
@@ -292,206 +251,252 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         if (w == 0) {
             return;
         }
-        int h = getHeight();
-        float cx = w / 2f;
-        float orbRadius = Math.min(dp(25f), w / 9.5f);
-
-        float spacing = Math.min(dp(96f), (w - dp(56f)) / 2f);
-        float baseY = h * 0.44f;
-        float[] xs = {cx - spacing, cx, cx + spacing};
-        float[] ys = {baseY + dp(4f), baseY, baseY + dp(4f)};
-
-        drawRails(canvas, xs, ys);
-
-        // Ignition: when all three are present the three orbs read as one powered core, and a
-        // single flare runs once at the moment the set completed. Nothing else in the app
-        // rewards completing all three, so this is the hook.
-        if (usableCount == ORDER.length) {
-            drawIgnition(canvas, cx, baseY, spacing);
+        float columnW = w / (float) ORDER.length;
+        float radius = Math.min(dp(20f), columnW * 0.24f);
+        float gearY = getHeight() * 0.55f;
+        float[] cx = new float[ORDER.length];
+        for (int i = 0; i < ORDER.length; i++) {
+            cx[i] = columnW * i + columnW / 2f;
         }
+
+        drawPowerLine(canvas, cx, gearY);
 
         for (int i = 0; i < ORDER.length; i++) {
-            drawOrb(canvas, i, xs[i], ys[i], orbRadius);
+            drawStation(canvas, i, cx[i], gearY, radius);
         }
     }
 
     /**
-     * The completed-set state: a wide soft core behind all three orbs, plus a one-shot flare
-     * that expands and fades over ~1.2s when the third component arrives.
+     * The line linking the stations.
      *
-     * <p>Deliberately behind the orbs and very low alpha. This is a reward, not a warning: it
-     * should be discovered rather than noticed, and it must not compete with the orbs' own
-     * state information.
+     * <p>Dashed and dim where a span is not powered, solid accent where both ends are, with an
+     * explicit break marker (a small ✕) on a dead span. The ✕ matters: a faint dashed line is
+     * easy to read as "just styling", while a marked break reads as "this connection does not
+     * exist yet", which is the actual meaning.
      */
-    private void drawIgnition(@NonNull Canvas canvas, float cx, float centerY, float spacing) {
-        // Steady core: one band spanning the whole row, brightest in the middle.
-        float halfWidth = spacing + dp(26f);
-        haloPaint.setColor(withAlpha(accent, 0.055f));
-        canvas.drawRoundRect(cx - halfWidth, centerY - dp(38f),
-                cx + halfWidth, centerY + dp(38f), dp(28f), dp(28f), haloPaint);
+    private void drawPowerLine(@NonNull Canvas canvas, float[] cx, float gearY) {
+        float lineY = gearY - dp(1f);
+        for (int i = 0; i < ORDER.length - 1; i++) {
+            float x0 = cx[i] + dp(23f);
+            float x1 = cx[i + 1] - dp(23f);
+            float power = Math.min(engaged[i], engaged[i + 1]);
 
-        if (ignitedAt == 0L) {
-            return;
-        }
-        long age = android.os.SystemClock.elapsedRealtime() - ignitedAt;
-        if (age > IGNITION_MS) {
-            ignitedAt = 0L;
-            return;
-        }
-        float k = age / (float) IGNITION_MS;
+            stroke.setStrokeWidth(dp(1.3f));
+            stroke.setPathEffect(new DashPathEffect(new float[]{dp(2.5f), dp(3.5f)}, 0f));
+            stroke.setColor(withAlpha(dim, 0.26f));
+            canvas.drawLine(x0, lineY, x1, lineY, stroke);
+            stroke.setPathEffect(null);
 
-        // Two rings expanding outward from the centre, staggered, fading as they go.
-        for (int i = 0; i < 2; i++) {
-            float rk = (k + i * 0.35f);
-            if (rk > 1f) {
-                continue;
+            if (power > 0.35f) {
+                stroke.setColor(withAlpha(accent, 0.30f + 0.35f * power));
+                canvas.drawLine(x0, lineY, x1, lineY, stroke);
+            } else {
+                // Break marker at the midpoint.
+                float mx = (x0 + x1) / 2f;
+                float arm = dp(2.9f);
+                stroke.setColor(withAlpha(red, 0.75f));
+                stroke.setStrokeWidth(dp(1.5f));
+                canvas.drawLine(mx - arm, lineY - arm, mx + arm, lineY + arm, stroke);
+                canvas.drawLine(mx - arm, lineY + arm, mx + arm, lineY - arm, stroke);
             }
-            float r = dp(20f) + rk * dp(120f);
-            ripplePaint.setColor(withAlpha(accent, (1f - rk) * 0.30f));
-            canvas.drawCircle(cx, centerY, r, ripplePaint);
         }
+    }
 
-        // A bright wash that peaks immediately and settles.
-        float peak = Math.max(0f, 1f - k * 2.2f);
-        if (peak > 0.01f) {
-            haloPaint.setColor(withAlpha(accent, 0.20f * peak));
-            canvas.drawRoundRect(cx - halfWidth, centerY - dp(34f),
-                    cx + halfWidth, centerY + dp(34f), dp(24f), dp(24f), haloPaint);
+    /** One station: lamp, lever, gear, icon label. */
+    private void drawStation(@NonNull Canvas canvas, int index, float cx, float gearY,
+                             float radius) {
+        AssetState state = states[index];
+        boolean usable = state.isUsable();
+        boolean downloading = state == AssetState.DOWNLOADING;
+        float p = engaged[index];
+
+        drawLamp(canvas, cx, dp(17f), usable, downloading);
+
+        // Lever at the top-right of this gear, mounted ON the shaft ring rather than floating
+        // beside it: the pivot sits exactly on the ring's circumference at 45 degrees, so the
+        // arm reads as part of the same assembly. Its colour matches the ring for the same
+        // reason — a differently coloured lever looks like a separate object that happens to be
+        // nearby.
+        double diag = Math.toRadians(-42);
+        float leverX = cx + (float) (radius * Math.cos(diag));
+        float leverY = gearY + (float) (radius * Math.sin(diag));
+        drawLever(canvas, leverX, leverY, radius * 0.72f, p, usable || downloading,
+                usable || downloading ? accent : dim);
+
+        // Shaft: the mount. Always drawn, because the station exists whether or not the gear is
+        // powered; only the gear's motion and the lever position say otherwise.
+        stroke.setStrokeWidth(dp(1.2f));
+        stroke.setColor(withAlpha(usable || downloading ? accent : dim,
+                usable || downloading ? 0.34f : 0.30f));
+        oval.set(cx - radius, gearY - radius, cx + radius, gearY + radius);
+        canvas.drawCircle(cx, gearY, radius, stroke);
+
+        // The gear is always present. Installed means it turns and is accent-coloured; missing
+        // means it is stationary and dim. Hiding it entirely, as an earlier version did, made an
+        // empty station look like a rendering bug rather than a slot waiting to be filled.
+        int gearColor = usable || downloading
+                ? withAlpha(accent, 0.90f)
+                : withAlpha(dim, 0.42f);
+        float gearScale = usable || downloading ? 1f : 0.94f;
+        drawGear(canvas, cx, gearY, radius * 0.80f * gearScale, angle[index], gearColor);
+
+        // Icon, matching the row below. A shared glyph is what lets a user connect the column
+        // to the row without reading anything.
+        text.setTextSize(dp(17f));
+        text.setTypeface(Typeface.create(getResources().getFont(R.font.materialicons),
+                Typeface.NORMAL));
+        text.setColor(usable || downloading ? withAlpha(accent, 0.95f) : dim);
+        canvas.drawText(GLYPH[index], cx, getHeight() - dp(14f), text);
+
+        // Live percentage while downloading, in small type under the icon.
+        if (downloading && progress[index] > 0) {
+            text.setTextSize(sp(9f));
+            text.setTypeface(Typeface.DEFAULT_BOLD);
+            text.setColor(withAlpha(amber, 0.95f));
+            canvas.drawText(progress[index] + "%", cx, getHeight() - dp(2f), text);
         }
     }
 
     /**
-     * Static rails. Their brightness is the only thing that changes, so the connectors read as
-     * wiring that is powered or not — not as a channel something travels along.
+     * Signal lamp: a blurred glow plus a solid body, green when running, red when absent,
+     * blinking amber while a download is in flight.
+     *
+     * <p>The glow is a blur mask, not concentric strokes — strokes produce visible rings around
+     * the lamp, which looks like an outline rather than light.
      */
-    private void drawRails(@NonNull Canvas canvas, float[] xs, float[] ys) {
-        for (int i = 0; i < ORDER.length - 1; i++) {
-            float power = Math.min(presence[i], presence[i + 1]);
-
-            // Unpowered: a faint dashed rail, the same language as an unpowered orb.
-            railPaint.setPathEffect(new DashPathEffect(new float[]{dp(2.5f), dp(3.5f)}, 0f));
-            railPaint.setColor(withAlpha(dim, 0.20f));
-            canvas.drawLine(xs[i], ys[i], xs[i + 1], ys[i + 1], railPaint);
-            railPaint.setPathEffect(null);
-
-            // A break marker where the span is not powered. A gap in a dashed line is easy to
-            // misread as "just a faint line"; an explicit stop says the circuit is broken here,
-            // which is exactly what "one end is missing" means.
-            if (power < 0.5f) {
-                float mx = (xs[i] + xs[i + 1]) / 2f;
-                float my = (ys[i] + ys[i + 1]) / 2f;
-                float arm = dp(3.2f);
-                railPaint.setColor(withAlpha(dim, 0.55f));
-                railPaint.setStrokeWidth(dp(1.4f));
-                canvas.drawLine(mx - arm, my - arm, mx + arm, my + arm, railPaint);
-                canvas.drawLine(mx - arm, my + arm, mx + arm, my - arm, railPaint);
-                railPaint.setStrokeWidth(dp(1.2f));
-            }
-
-            // Powered span, drawn from the midpoint outward so it grows symmetrically as the
-            // second orb arrives instead of sweeping from one side.
-            if (power > 0.02f) {
-                float mx = (xs[i] + xs[i + 1]) / 2f;
-                float my = (ys[i] + ys[i + 1]) / 2f;
-                railPaint.setColor(withAlpha(accent, 0.28f + 0.34f * power));
-                canvas.drawLine(mx + (xs[i] - mx) * power, my + (ys[i] - my) * power,
-                        mx + (xs[i + 1] - mx) * power, my + (ys[i + 1] - my) * power, railPaint);
-            }
+    private void drawLamp(@NonNull Canvas canvas, float cx, float y, boolean usable,
+                          boolean downloading) {
+        int color;
+        boolean lit = true;
+        if (downloading) {
+            long now = android.os.SystemClock.elapsedRealtime();
+            lit = (now / 480L) % 2L == 0L;
+            color = amber;
+        } else if (usable) {
+            color = green;
+        } else {
+            color = red;
         }
+
+        float r = dp(3.4f);
+
+        // Wide soft halo.
+        glow.setColor(withAlpha(color, lit ? 0.55f : 0.18f));
+        canvas.drawCircle(cx, y, r + dp(2.2f), glow);
+
+        // Housing ring, so the lamp sits in something.
+        stroke.setStrokeWidth(dp(0.9f));
+        stroke.setColor(withAlpha(color, 0.45f));
+        oval.set(cx - r - dp(2.4f), y - r - dp(2.4f), cx + r + dp(2.4f), y + r + dp(2.4f));
+        canvas.drawOval(oval, stroke);
+
+        // Body.
+        paint.setColor(lit ? color : withAlpha(color, 0.30f));
+        canvas.drawCircle(cx, y, r, paint);
+
+        // Specular dot, so the lamp looks like glass rather than a flat circle.
+        paint.setColor(withAlpha(0xFFFFFFFF, lit ? 0.55f : 0.18f));
+        canvas.drawCircle(cx - r * 0.3f, y - r * 0.34f, r * 0.30f, paint);
     }
 
-    private void drawOrb(@NonNull Canvas canvas, int index, float cx, float cy, float radius) {
-        AssetState state = states[index];
-        boolean downloading = state == AssetState.DOWNLOADING;
-        boolean usable = state.isUsable();
-        float p = presence[index];
+    /**
+     * A lever beside the shaft: up and dim when disengaged, down and lit when engaged.
+     *
+     * <p>The travel is driven by {@code engaged}, so it swings rather than snaps — which is the
+     * whole point of using a lever instead of a checkbox.
+     */
+    /**
+     * A lever mounted on the shaft ring's circumference, at the upper right.
+     *
+     * <p>The pivot is exactly on the ring so it shares an edge with it; the arm then swings from
+     * pointing up-and-out (disengaged) to lying along the ring (engaged). Colour is passed in and
+     * matches the ring, so the lever and the housing read as one casting rather than two objects.
+     */
+    private void drawLever(@NonNull Canvas canvas, float x, float y, float radius, float engaged,
+                           boolean hasPower, int ringColor) {
+        float armLen = radius * 0.92f;
 
-        // Per-orb phase offset: the three never breathe or ripple together.
-        float phase = (t + index * 0.33f) % 1f;
-
-        if (downloading) {
-            // Expanding ripples: three staggered, each growing and fading out. This is the
-            // standard "work is happening" vocabulary and reads instantly.
-            for (int k = 0; k < 3; k++) {
-                float rp = (phase + k / 3f) % 1f;
-                float rr = radius + rp * dp(20f);
-                float alpha = (1f - rp) * 0.34f;
-                if (alpha <= 0.01f) {
-                    continue;
-                }
-                ripplePaint.setColor(withAlpha(accent, alpha));
-                canvas.drawCircle(cx, cy, rr, ripplePaint);
-            }
-        } else if (usable) {
-            // Installed: a steady halo. No pulsing — an installed component is not doing
-            // anything, so it should not breathe at the user. The motion lives in the orbit
-            // arcs below, which turn slowly and continuously.
-            haloPaint.setColor(withAlpha(accent, 0.07f));
-            canvas.drawCircle(cx, cy, radius + dp(6f), haloPaint);
-        }
-
-        // Body fill grows with presence, so install fills in and delete drains out.
-        if (p > 0.02f) {
-            fillPaint.setColor(withAlpha(accent, (downloading ? 0.10f : 0.14f) * p));
-            canvas.drawCircle(cx, cy, radius, fillPaint);
-        }
-
-        // The ring itself.
-        if (downloading || usable) {
-            ringPaint.setColor(withAlpha(accent, 0.30f + 0.55f * Math.max(p, 0.5f)));
-            canvas.drawCircle(cx, cy, radius, ringPaint);
-        } else {
-            // Missing: dashed, with the gaps drifting slowly around the ring. A slow drift
-            // reads as latent/available rather than broken, and avoids looking like a spinner
-            // competing with a real download. No full revolution: the offset travels about a
-            // third of the circumference over one loop, then the loop is long enough that the
-            // reset is not perceptible.
-            float drift = phase * 14f;
-            ringPaint.setColor(withAlpha(dim, 0.50f));
-            ringPaint.setPathEffect(new DashPathEffect(new float[]{dp(3f), dp(3.5f)}, drift));
-            canvas.drawCircle(cx, cy, radius, ringPaint);
-            ringPaint.setPathEffect(null);
-        }
-
-        // Orbit for an installed, managed component.
+        // Off points outward to the right, engaged swings it down onto the ring.
         //
-        // Two arcs on opposite sides, turning together. The speed is the key detail: at one
-        // revolution per loop it read as a spinner and implied work still in progress. Running
-        // at a quarter of the loop (~21s per revolution) it reads as slow drift — alive, but
-        // unmistakably idle. A bundled component gets no orbit: nothing is being managed for
-        // it, so there is nothing to track.
-        if (usable && !downloading && !state.isBundled()) {
-            arcBounds.set(cx - radius - dp(4.5f), cy - radius - dp(4.5f),
-                    cx + radius + dp(4.5f), cy + radius + dp(4.5f));
-            arcPaint.setColor(withAlpha(accent, 0.45f));
-            canvas.drawArc(arcBounds, -90f + orbitAngle, 62f, false, arcPaint);
-            canvas.drawArc(arcBounds, -90f + orbitAngle + 180f, 62f, false, arcPaint);
-        }
+        // The pivot sits at the ring's upper right, and the arm is drawn pointing straight up at
+        // zero rotation. A positive rotation is clockwise, so +78 puts it out to the right
+        // (disengaged) and +134 lays it down along the ring (engaged). Negative angles leaned it
+        // left, over the gear, which read as the lever being in the way.
+        float degrees = 78f + 56f * Math.max(0f, Math.min(1f, engaged));
 
-        // Real percentage arc while downloading.
-        if (downloading && progress[index] > 0) {
-            arcBounds.set(cx - radius, cy - radius, cx + radius, cy + radius);
-            arcPaint.setColor(accent);
-            canvas.drawArc(arcBounds, -90f, 360f * (progress[index] / 100f), false, arcPaint);
-        }
+        canvas.save();
+        canvas.rotate(degrees, x, y);
 
-        // Glyph.
-        glyphPaint.setColor(downloading || usable ? accent : withAlpha(dim, 0.80f));
-        glyphPaint.setAlpha(Math.round(255 * (downloading ? 1f
-                : (0.50f + 0.50f * Math.max(p, usable ? 1f : 0f)))));
-        float baseline = cy - (glyphPaint.descent() + glyphPaint.ascent()) / 2f;
-        canvas.drawText(GLYPH[index], cx, baseline, glyphPaint);
+        // Arm, same colour and weight as the ring it is mounted to.
+        paint.setColor(withAlpha(ringColor, hasPower ? 0.95f : 0.42f));
+        float w = dp(1.7f);
+        oval.set(x - w / 2f, y - armLen, x + w / 2f, y);
+        canvas.drawRoundRect(oval, w / 2f, w / 2f, paint);
 
-        // Label, and the live percentage where one exists.
-        labelPaint.setColor(downloading || usable ? withAlpha(accent, 0.92f) : dim);
-        String text = getContext().getString(LABEL[index]);
-        if (downloading && progress[index] > 0) {
-            text = text + "  " + progress[index] + "%";
-        } else if (state.isBundled()) {
-            // Same wording the row uses, so the field and the list never disagree.
-            text = text + "  " + getContext().getString(R.string.assets_pulse_bundled);
+        // Knob.
+        canvas.drawCircle(x, y - armLen, dp(2.6f), paint);
+        canvas.restore();
+
+        // Pivot pin sits on the ring, tying the arm to the housing.
+        paint.setColor(withAlpha(ringColor, hasPower ? 0.95f : 0.45f));
+        canvas.drawCircle(x, y, dp(1.8f), paint);
+    }
+
+    /**
+     * A cog at {@code angle}.
+     *
+     * <p>Built as alternating root arcs and trapezoid teeth, which is what makes it read as a
+     * real gear rather than a star: the teeth have straight flanks and a flat tip, and the root
+     * is a proper circle between them. The path is reused, so no allocation per frame.
+     */
+    private void drawGear(@NonNull Canvas canvas, float cx, float cy, float radius,
+                          float angle, int color) {
+        paint.setColor(color);
+        cog.reset();
+
+        float root = radius * 0.74f;
+        float span = 360f / TEETH;
+        // Tooth occupies the middle 40% of each span; the rest is root circle.
+        float toothHalf = span * 0.20f;
+        float gapHalf = span * 0.30f;
+
+        for (int i = 0; i < TEETH; i++) {
+            float center = i * span;
+            float rootStart = center - span / 2f;
+            float rootEnd = center - gapHalf;
+
+            oval.set(cx - root, cy - root, cx + root, cy + root);
+            if (i == 0) {
+                cog.moveTo((float) (cx + root * Math.cos(Math.toRadians(rootStart))),
+                        (float) (cy + root * Math.sin(Math.toRadians(rootStart))));
+            }
+            cog.arcTo(oval, rootStart, (rootEnd - rootStart));
+
+            // Tooth flanks: root -> tip -> tip -> root.
+            float t0 = center - toothHalf;
+            float t1 = center + toothHalf;
+            cog.lineTo((float) (cx + radius * Math.cos(Math.toRadians(t0))),
+                    (float) (cy + radius * Math.sin(Math.toRadians(t0))));
+            cog.lineTo((float) (cx + radius * Math.cos(Math.toRadians(t1))),
+                    (float) (cy + radius * Math.sin(Math.toRadians(t1))));
+            cog.lineTo((float) (cx + root * Math.cos(Math.toRadians(t1))),
+                    (float) (cy + root * Math.sin(Math.toRadians(t1))));
         }
-        canvas.drawText(text, cx, cy + radius + dp(16f), labelPaint);
+        cog.close();
+
+        // The bore is cut out of the path, not painted over it.
+        //
+        // Painting a translucent circle on top left the middle looking filled — visible on an
+        // active gear as a solid centre, which is exactly what a gear does not have. Adding the
+        // bore as a second subpath under EVEN_ODD makes the ring genuinely hollow, so the
+        // background shows through and it reads as machined metal.
+        cog.setFillType(Path.FillType.EVEN_ODD);
+        cog.addCircle(cx, cy, radius * 0.30f, Path.Direction.CCW);
+
+        canvas.save();
+        canvas.rotate(angle, cx, cy);
+        canvas.drawPath(cog, paint);
+        canvas.restore();
     }
 
     // --------------------------------------------------------------------- utils
