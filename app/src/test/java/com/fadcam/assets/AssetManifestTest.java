@@ -173,7 +173,8 @@ public class AssetManifestTest {
         assertTrue("shared libraries compress ~50-63%, so they ship zipped",
                 Asset.OPENCV.zipped);
         assertTrue(Asset.FFMPEG.zipped);
-        assertFalse("models compress ~9.5%; zipping costs disk for no real gain",
+        assertTrue("the two graphs only work together, so they ship as one zip: "
+                + "one file to obtain, and never a half-installed set",
                 Asset.MODELS.zipped);
     }
 }

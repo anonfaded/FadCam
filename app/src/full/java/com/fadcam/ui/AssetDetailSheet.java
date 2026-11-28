@@ -63,8 +63,11 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // OpenMultipleDocuments, not OpenDocument: the models are two graphs that only work
+        // together, so the whole set has to be selectable in one go. A single-file asset
+        // simply returns a list of one.
         filePicker = registerForActivityResult(
-                new ActivityResultContracts.OpenDocument(), this::onFilePicked);
+                new ActivityResultContracts.OpenMultipleDocuments(), this::onFilesPicked);
     }
 
     @Nullable
@@ -220,16 +223,16 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
         sheet.show(getParentFragmentManager(), "asset_remove_confirm");
     }
 
-    private void onFilePicked(@Nullable Uri uri) {
+    private void onFilesPicked(@Nullable List<Uri> uris) {
         Asset asset = asset();
-        if (uri == null || asset == null || !isAdded()) {
+        if (uris == null || uris.isEmpty() || asset == null || !isAdded()) {
             return;
         }
         final android.content.Context appContext =
                 requireContext().getApplicationContext();
         // Hashing a 48 MB file must not block the sheet, so it happens off the main thread.
         new Thread(() -> {
-            AssetImporter.Result result = AssetImporter.importFrom(appContext, uri);
+            AssetImporter.Result result = AssetImporter.importFrom(appContext, asset, uris);
             if (getActivity() == null) {
                 return;
             }

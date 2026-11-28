@@ -94,7 +94,7 @@ meets the ~50–60 MB target.
 |---|---|---|---|---|
 | OpenCV arm64 | 32.42 MB | 11.95 MB | 63% | **zip** |
 | ffmpeg arm64 | 24.63 MB | 11.99 MB | 51% | **zip** |
-| Models | 53.62 MB | 48.53 MB | 9.5% | **ship raw** |
+| Models (both graphs, one zip) | 53.62 MB | 50.89 MB | 5.1% | **zip**, for atomicity not size |
 
 `.so` compresses heavily (symbol tables). `.tflite` does not. Zipping a 46 MB
 model would need 46 MB temp + 46 MB final on disk for a 9.5% gain — not worth it.
@@ -136,8 +136,7 @@ checkout and the graphs out of its own `models/` directory.
 | `opencv-5.1.0-armeabi-v7a.zip` | 9.75 MB | v7a |
 | `ffmpeg-kit-full-6.0.2-lts-arm64-v8a.zip` | 11.99 MB | arm64 |
 | `ffmpeg-kit-full-6.0.2-lts-armeabi-v7a.zip` | 11.43 MB | v7a |
-| `rfdetr-nano-v1.0-graph-a.tflite` | 46.38 MB | any |
-| `rfdetr-nano-v1.0-graph-b.tflite` | 7.24 MB | any |
+| `rfdetr-nano-v1.0.zip` | 48.53 MB | any |
 | `LICENSES.zip` | 0.07 MB | — |
 | `fadcam-assets-v1.0-all.zip` | 93.48 MB | convenience bundle |
 | `manifest-v1.0.json` | — | — |
@@ -156,10 +155,15 @@ The published names carry a version (`rfdetr-nano-v1.0-graph-a.tflite`) while th
 detector used to hardcode `rfdetr_nano_graph_a.tflite`. Those drifted, and the model
 silently failed to resolve.
 
-`AssetModels` now matches a **role suffix** (`graph-a.tflite`, `graph-b.tflite`)
-against the manifest instead of holding a file name, and takes the stored name from
-the manifest entry. Renaming or re-versioning a model is therefore a manifest change
-only.
+`AssetModels` matches a **role suffix** (`graph-a.tflite`, `graph-b.tflite`) against
+the archive's `members` list instead of holding a file name, and takes the stored name
+from that list. Renaming or re-versioning a model is therefore a manifest change only.
+
+**Superseded 2026-11-28: the two graphs ship as one zip.** They only work together, so
+two separate entries let a user install one, which the registry then reported as damaged
+while the UI said "Download again". One archive means one file to obtain and an install
+that is complete or absent. The cost is ~9.5% of compression benefit foregone, which is
+worth paying for an impossible partial state.
 
 
 ---
@@ -927,11 +931,29 @@ These are **not** in this plan; listed so they aren't forgotten.
 
 ### Phase 4 — OpenCV (32 MB arm64)  ✅ DONE  (PR #376)
 
-- [x] Remove `org.opencv:opencv` Gradle dependency
+- [x] ~~Remove `org.opencv:opencv` Gradle dependency~~ — **kept deliberately**, see below
 - [x] Replace `OpenCVLoader.initLocal()` with registry-driven load (+ keep
       `initLocal()` after, it resolves to the resident soname — §0.3)
 - [x] Banner in Motion Lab
 - [x] Verify MOG2 motion detection end-to-end on both devices
+
+**Why the Gradle dependency stayed.** This line originally said "remove
+`org.opencv:opencv`", and that is wrong. The AAR contains two independent things:
+
+| Part | Size | Needed at runtime? |
+|---|---|---|
+| `jni/<abi>/libopencv_java5.so` | 31.2 MB | No — excluded from the APK (`excludes` in `build.gradle.kts`), downloaded instead |
+| `classes.jar` (`org.opencv.core.Mat`, `Imgproc`, `OpenCVLoader`, …) | 0.43 MB | **Yes** — it is the Java API the detector is written against |
+
+Only the native library can become a download; the Java classes are compiled into the
+app's dex. So the dependency entry is what supplies 0.43 MB of API surface while its
+31.2 MB `.so` is excluded. Removing the dependency would fail compilation, not shrink
+the APK. Verified: `unzip -l` on the shipped arm64 APK lists zero `libopencv_java5.so`
+entries, and 77 references to `org/opencv/core/Mat` in the dex.
+
+The consequence for `fadcam-assets`: the OpenCV AAR is **not** a build input any more.
+It was extracted once, by hand, and its output is committed in `assets/`. The assets
+repo therefore needs no Gradle cache and no FadCam checkout.
 
 ### Phase 5 — ffmpeg (23.4 MB arm64)  ✅ DONE  (PR #377)
 

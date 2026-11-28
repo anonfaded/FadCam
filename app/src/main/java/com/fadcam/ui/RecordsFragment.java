@@ -2089,13 +2089,28 @@ public class RecordsFragment extends BaseFragment implements
             Class<?> banner = Class.forName("com.fadcam.ui.AssetBanner");
             Class<?> assetClass = Class.forName("com.fadcam.assets.Asset");
             Object ffmpeg = Enum.valueOf((Class) assetClass, "FFMPEG");
+            String reason = getString(R.string.assets_reason_records);
+            // Records is the one surface where the engine is optional: playback, recording and
+            // deletion all work without ffmpeg. Only duration probing, merging and batch export
+            // need it, so the notice can be hidden per version.
+            Object dismissal = Enum.valueOf(
+                    (Class) Class.forName("com.fadcam.ui.AssetBanner$Dismissal"),
+                    "REMEMBER_PER_VERSION");
             android.view.View v = (android.view.View) banner
                     .getMethod("create", android.content.Context.class, assetClass,
+                            String.class,
+                            Class.forName("com.fadcam.ui.AssetBanner$Dismissal"),
                             Class.forName("com.fadcam.ui.AssetBanner$OnDownloadRequested"))
-                    .invoke(null, requireContext(), ffmpeg, null);
-            if (v != null && v.getVisibility() != android.view.View.GONE) {
+                    .invoke(null, requireContext(), ffmpeg, reason, dismissal, null);
+            if (v != null) {
                 host.addView(v);
-                host.setVisibility(android.view.View.VISIBLE);
+                host.setVisibility(v.getVisibility() == android.view.View.VISIBLE
+                        ? android.view.View.VISIBLE : android.view.View.GONE);
+                // The banner hides itself once ffmpeg arrives; keep the host in step or an
+                // empty gap stays in the header.
+                v.addOnLayoutChangeListener((vv, l, t, r, b, ol, ot, or, ob) ->
+                        host.setVisibility(vv.getVisibility() == android.view.View.VISIBLE
+                                ? android.view.View.VISIBLE : android.view.View.GONE));
             }
         } catch (ClassNotFoundException e) {
             // Lite: no asset UI compiled in. Nothing to show.

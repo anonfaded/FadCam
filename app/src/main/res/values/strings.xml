@@ -3603,6 +3603,11 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <!-- Row subtitle: "5.1.0 · 11.9 MB · Apache-2.0" -->
     <string name="assets_row_meta">%1$s \u00b7 %2$s \u00b7 %3$s</string>
     <string name="assets_ready">Installed</string>
+    <!-- Labels under the live status diagram. Short: the full names are in the rows. -->
+    <string name="assets_pulse_opencv">Motion</string>
+    <string name="assets_pulse_ffmpeg">Video</string>
+    <string name="assets_pulse_models">AI</string>
+    <string name="assets_pulse_bundled">in app</string>
     <string name="assets_in_apk">Included in the app</string>
     <string name="assets_download">Download</string>
     <string name="assets_repair">Download again</string>
@@ -3612,7 +3617,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_remove">Remove</string>
 
     <!-- Total line: "Using 88.4 MB" -->
-    <string name="assets_total">Using %1$s of storage</string>
+    <string name="assets_total">Using %1$s MB of storage</string>
     <string name="assets_total_none">Not using any storage</string>
 
     <!-- About block. One paragraph, says where, why, and how it is checked. -->
@@ -3632,6 +3637,10 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_import_failed">Could not install that file: %1$s</string>
     <string name="assets_import_too_large">That file is far too large to be one of these.</string>
     <string name="assets_import_unreadable">That file could not be read.</string>
+    <string name="assets_import_wrong_asset">That is the %1$s package. You are adding %2$s — open %1$s in the list and use Install from a file there.</string>
+    <string name="assets_import_incomplete">This is only part of %2$s. It needs %1$s as well. Select all of its files together.</string>
+    <string name="assets_import_too_many">Too many files selected. Pick only the files for this one component.</string>
+    <string name="assets_import_pick_all">Select every file for this component</string>
 
     <!-- Remove confirmation -->
     <string name="assets_remove_title">Remove %1$s?</string>
@@ -3639,8 +3648,28 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
 
     <!-- In-feature banner -->
     <string name="assets_banner_title">%1$s is needed for this</string>
-    <string name="assets_banner_meta">%1$s MB · %2$s · open source</string>
+    <string name="assets_banner_meta">%1$s MB download · %2$s · uses mobile data unless on Wi\u2011Fi</string>
     <string name="assets_banner_manage">Manage downloads</string>
+    <string name="assets_banner_dismiss">Hide this for now</string>
+    <string name="assets_dismiss_title">Hide the %1$s notice?</string>
+    <string name="assets_dismiss_confirm">Hide until the next update</string>
+    <string name="assets_dismiss_body">You can still add %1$s any time from Settings, Download manager.</string>
+    <string name="assets_dismiss_helper">The notice comes back after the next app update. Nothing is deleted, and your recordings are not affected.</string>
+    <string name="assets_banner_missing">%1$s is needed for this</string>
+    <string name="assets_banner_downloading">Downloading %1$s \u00b7 %2$d%%</string>
+    <string name="assets_banner_damaged">%1$s is incomplete and needs to be downloaded again</string>
+    <string name="assets_banner_progress_detail">%1$s MB \u00b7 %2$s \u00b7 you can keep using the app</string>
+    <string name="assets_banner_corrupt_detail">%1$s MB to download it again. Some files are missing from disk.</string>
+    <string name="assets_banner_cannot_start">The download could not be started (%1$s). Open the download manager to retry.</string>
+
+    <!-- Why each surface needs the component, shown in the in-feature notice. Specific to
+         the surface: a generic "is needed for this" told the user nothing about what would
+         stop working. -->
+    <string name="assets_reason_faditor">Trim, cut and export are unavailable until it is added. Your recordings are untouched.</string>
+    <string name="assets_reason_records">Merging clips and reading video details need it. Playing, recording and automatic recovery still work.</string>
+    <string name="assets_reason_opencv">Motion detection compares frames with it. Without it the detector cannot tell movement from noise.</string>
+    <string name="assets_reason_models">Recognising people, vehicles and animals needs it. Motion detection works without it.</string>
+    <string name="assets_reason_forensics">Evidence frames are analysed with it. Recordings and the timeline still work without it.</string>
 
     <!-- Notification channel and service -->
     <string name="asset_download_channel_name">Downloads</string>
@@ -3664,7 +3693,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_source_row_subtitle">opens on GitHub</string>
     <string name="assets_offline_row_title">Installing without internet</string>
     <string name="assets_offline_row_subtitle">Download the file elsewhere, then add it to the component</string>
-    <string name="assets_import_hint">Already have the file? Pick it here. No internet needed.</string>
+    <string name="assets_import_hint">Already have the file? Pick it here. No internet needed. If this component comes as several files, select them all at once.</string>
     <string name="assets_detail_used_by">Needed for %1$s</string>
     <string name="assets_detail_meta">%1$s \u00b7 %2$s \u00b7 %3$s</string>
     <string name="assets_detail_features">FadCam features that need this</string>

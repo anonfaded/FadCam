@@ -250,6 +250,7 @@ public class AssetDownloadService extends Service {
         // Tell the visible screen the number changed, at whole-percent granularity only.
         if (pct != lastPercent) {
             lastPercent = pct;
+            AssetEvents.notifyProgress(asset, pct);
             Listener l = listener;
             if (l != null) {
                 l.onAssetProgress(asset, pct);
@@ -333,6 +334,9 @@ public class AssetDownloadService extends Service {
     }
 
     private void notifyListener(@NonNull Asset asset) {
+        // Announce on the shared bus first: every visible surface registers there, so a
+        // download updates all of them without each having to know about this service.
+        AssetEvents.notifyChanged(asset);
         Listener l = listener;
         if (l != null) {
             l.onAssetStateChanged(asset);

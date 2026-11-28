@@ -52,6 +52,16 @@
                 android:tint="@android:color/white" />
         </LinearLayout>
 
+        <!-- Host for the missing-engine notice. Sits inside the header, directly under the
+             title, so it inherits the header's background and animation exactly as the
+             recording-repair notice does in Records. Populated in code; empty by default. -->
+        <LinearLayout
+            android:id="@+id/faditor_asset_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
         <!-- Export dock (hidden by default) -->
         <LinearLayout
             android:id="@+id/faditor_export_dock"

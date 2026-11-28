@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Themed notice surface for the "missing engine" banner.
+
+  The fill and stroke are tinted at runtime from the active theme's accent
+  (?attr/homeRailAccent), so the banner belongs to whichever theme is in use — Faditor's
+  champagne, Amoled's steel blue, Red's red, Gold's amber, SilentForest's green — without a
+  colour pair per theme. Alpha is low because this is a notice, not an alert: it should read
+  as part of the header, not shout over it.
+
+  Same shape language as gps_warning_banner_bg (1dp hairline) so a missing engine and a
+  repaired recording are recognisably the same class of message.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#00000000" />
+    <corners android:radius="10dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#33FFFFFF" />
+</shape>

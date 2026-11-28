@@ -70,7 +70,8 @@
         app:trackColor="@android:color/darker_gray"
         app:indicatorInset="0dp" />
 
-    <!-- Settled state: a glyph plus a short word. -->
+    <!-- Short state word. The check sits in the state area, next to it, so the leading
+         icon keeps meaning "which component this is" rather than changing into a status. -->
     <TextView
         android:id="@+id/asset_action"
         android:layout_width="wrap_content"
@@ -79,6 +80,16 @@
         android:textSize="12sp"
         android:textStyle="bold"
         android:textColor="?attr/homeRailAccent" />
+
+    <ImageView
+        android:id="@+id/asset_action_check"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginStart="5dp"
+        android:src="@drawable/ic_check"
+        android:tint="@color/green"
+        android:visibility="gone"
+        android:importantForAccessibility="no" />
 
     <ImageView
         android:layout_width="14dp"

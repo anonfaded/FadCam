@@ -37,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * <p>Full builds only.
  */
 public class AssetManagerFragment extends BaseFragment
-        implements AssetDownloadService.Listener, AssetDetailSheet.Host {
+        implements com.fadcam.assets.AssetEvents.Listener, AssetDetailSheet.Host {
 
     private static final String TAG = "AssetManager";
 
@@ -73,22 +73,24 @@ public class AssetManagerFragment extends BaseFragment
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        AssetDownloadService.setListener(this);
+    public void onStart() {
+        super.onStart();
+        // Registered for the lifetime of the view, so a download started from any other
+        // screen still updates this one, and a delete from a sheet updates instantly.
+        com.fadcam.assets.AssetEvents.register(this);
         render();
     }
 
     @Override
-    public void onPause() {
-        AssetDownloadService.setListener(null);
-        super.onPause();
+    public void onStop() {
+        com.fadcam.assets.AssetEvents.unregister(this);
+        super.onStop();
     }
 
     @Override
-    public void onAssetStateChanged(@NonNull Asset asset) {
+    public void onAssetChanged(@NonNull Asset asset) {
         if (isAdded()) {
-            requireActivity().runOnUiThread(this::render);
+            render();
         }
     }
 
@@ -96,7 +98,7 @@ public class AssetManagerFragment extends BaseFragment
     public void onAssetProgress(@NonNull Asset asset, int percent) {
         progress.put(asset, percent);
         if (isAdded()) {
-            requireActivity().runOnUiThread(this::render);
+            render();
         }
     }
 
@@ -132,17 +134,27 @@ public class AssetManagerFragment extends BaseFragment
 
     // ------------------------------------------------------------------ render
 
+    /**
+     * Rebuilds the row list only when its structure changes; otherwise updates in place.
+     *
+     * <p>The previous version called {@code removeAllViews()} on every notification. A
+     * percentage arriving four times a second therefore destroyed and re-inflated every row
+     * each time, which restarted the progress ring's indeterminate animation — the "white
+     * 0% circle that flickers then jumps" the user saw. Rows are now created once and their
+     * contents are reassigned, so the ring animates continuously across updates.
+     */
     private void render() {
         if (!isAdded() || rowsContainer == null) {
             return;
         }
         AssetRegistry registry = AssetRegistry.get(requireContext());
-        rowsContainer.removeAllViews();
-        long total = 0L;
 
-        Asset[] assets = Asset.values();
-        for (int i = 0; i < assets.length; i++) {
-            Asset asset = assets[i];
+        if (rowsContainer.getChildCount() == 0) {
+            buildRows(registry);
+        }
+
+        long total = 0L;
+        for (Asset asset : Asset.values()) {
             AssetState state = registry.state(asset);
             if (state != AssetState.DOWNLOADING) {
                 progress.remove(asset);
@@ -150,6 +162,21 @@ public class AssetManagerFragment extends BaseFragment
             if (state.isUsable()) {
                 total += installedBytes(registry, asset);
             }
+            bindRow(asset, state);
+        }
+
+        if (totalLabel != null) {
+            totalLabel.setText(total > 0L
+                    ? getString(R.string.assets_total, AssetImporter.mb(total))
+                    : getString(R.string.assets_total_none));
+        }
+    }
+
+    /** One-time row construction. Order matches {@link Asset#values()}. */
+    private void buildRows(@NonNull AssetRegistry registry) {
+        Asset[] assets = Asset.values();
+        for (int i = 0; i < assets.length; i++) {
+            Asset asset = assets[i];
             if (i > 0) {
                 // Built explicitly: a style's layout_width/height do not survive addView(),
                 // which is why the divider was invisible before.
@@ -163,39 +190,29 @@ public class AssetManagerFragment extends BaseFragment
                 divider.setBackgroundColor(0xFF262626);
                 rowsContainer.addView(divider);
             }
-            View row = buildRow(registry, asset, state);
+            View row = LayoutInflater.from(requireContext())
+                    .inflate(R.layout.item_asset_row, rowsContainer, false);
+            row.setTag(R.id.asset_row_tag, asset);
             row.setOnClickListener(v -> openDetail(asset));
             rowsContainer.addView(row);
         }
-
-        if (totalLabel != null) {
-            totalLabel.setText(total > 0L
-                    ? getString(R.string.assets_total, AssetImporter.mb(total))
-                    : getString(R.string.assets_total_none));
-        }
     }
 
-    private static long installedBytes(@NonNull AssetRegistry registry, @NonNull Asset asset) {
-        List<com.fadcam.assets.AssetManifest.Entry> entries = registry.entriesFor(asset);
-        if (entries == null) {
-            return 0L;
+    /** Re-reads one row's views from live state. Never re-inflates. */
+    private void bindRow(@NonNull Asset asset, @NonNull AssetState state) {
+        // Rows are interleaved with dividers, so search by the row's tag rather than index.
+        View row = findRowView(asset);
+        if (row == null) {
+            return;
         }
-        long onDisk = registry.store().installedSize(asset, entries);
-        if (onDisk > 0L) {
-            return onDisk;
-        }
-        return registry.isBundled(asset) ? registry.installedSize(asset) : 0L;
-    }
-
-    private View buildRow(@NonNull AssetRegistry registry, @NonNull Asset asset,
-                          @NonNull AssetState state) {
-        View row = LayoutInflater.from(requireContext())
-                .inflate(R.layout.item_asset_row, rowsContainer, false);
-
+        AssetRegistry registry = AssetRegistry.get(requireContext());
         TextView title = row.findViewById(R.id.asset_title);
         TextView subtitle = row.findViewById(R.id.asset_subtitle);
         TextView action = row.findViewById(R.id.asset_action);
         TextView icon = row.findViewById(R.id.asset_icon);
+        View actionCheck = row.findViewById(R.id.asset_action_check);
+        com.google.android.material.progressindicator.CircularProgressIndicator ring =
+                row.findViewById(R.id.asset_progress);
 
         title.setText(asset.title);
         icon.setText(iconLigature(asset));
@@ -204,14 +221,10 @@ public class AssetManagerFragment extends BaseFragment
         // number that matters. What it occupies once installed is on the detail sheet, where
         // the difference is worth understanding rather than confusing the list.
         subtitle.setText(getString(R.string.assets_row_meta, asset.displayVersion(),
-                getString(R.string.assets_size_download, AssetImporter.mb(registry.downloadSize(asset))),
+                getString(R.string.assets_size_download,
+                        AssetImporter.mb(registry.downloadSize(asset))),
                 asset.license));
 
-        // Colour-coded state. Green check when installed, accent ring while downloading,
-        // accent word when a download is available, amber for repair. Glyph and colour agree,
-        // so the state reads without parsing the text.
-        com.google.android.material.progressindicator.CircularProgressIndicator ring =
-                row.findViewById(R.id.asset_progress);
         int green = requireContext().getResources().getColor(R.color.green,
                 requireContext().getTheme());
         int accent = attrColor(R.attr.homeRailAccent, 0xFFE8C77B);
@@ -221,16 +234,20 @@ public class AssetManagerFragment extends BaseFragment
 
         ring.setVisibility(View.GONE);
         action.setVisibility(View.VISIBLE);
+        // The check belongs to the state label, not the leading icon. Replacing the icon
+        // with "check_circle" made the row stop saying which component it was.
+        actionCheck.setVisibility(View.GONE);
 
         switch (state) {
             case READY:
                 action.setText(R.string.assets_ready);
                 action.setTextColor(green);
-                icon.setText("check_circle");
+                actionCheck.setVisibility(View.VISIBLE);
                 break;
             case BUNDLED:
                 action.setText(R.string.assets_in_apk);
                 action.setTextColor(muted);
+                actionCheck.setVisibility(View.VISIBLE);
                 break;
             case DOWNLOADING: {
                 Integer pct = progress.get(asset);
@@ -265,8 +282,33 @@ public class AssetManagerFragment extends BaseFragment
                 action.setTextColor(accent);
                 break;
         }
+    }
 
-        return row;
+    /** Finds a row by its asset tag, since dividers sit between them. */
+    @Nullable
+    private View findRowView(@NonNull Asset asset) {
+        if (rowsContainer == null) {
+            return null;
+        }
+        for (int i = 0; i < rowsContainer.getChildCount(); i++) {
+            View child = rowsContainer.getChildAt(i);
+            if (asset.equals(child.getTag(R.id.asset_row_tag))) {
+                return child;
+            }
+        }
+        return null;
+    }
+
+    private static long installedBytes(@NonNull AssetRegistry registry, @NonNull Asset asset) {
+        List<com.fadcam.assets.AssetManifest.Entry> entries = registry.entriesFor(asset);
+        if (entries == null) {
+            return 0L;
+        }
+        long onDisk = registry.store().installedSize(asset, entries);
+        if (onDisk > 0L) {
+            return onDisk;
+        }
+        return registry.isBundled(asset) ? registry.installedSize(asset) : 0L;
     }
 
     /** Resolves a theme attribute colour so light and dark both work. */
@@ -317,6 +359,16 @@ public class AssetManagerFragment extends BaseFragment
             case INSTALLED:
                 return context.getString(R.string.assets_import_installed,
                         result.asset != null ? result.asset.title : "");
+            case WRONG_ASSET:
+                return context.getString(R.string.assets_import_wrong_asset,
+                        result.actualAsset != null ? result.actualAsset.title : "",
+                        result.asset != null ? result.asset.title : "");
+            case INCOMPLETE:
+                return context.getString(R.string.assets_import_incomplete,
+                        joinNames(result.missing),
+                        result.asset != null ? result.asset.title : "");
+            case TOO_MANY:
+                return context.getString(R.string.assets_import_too_many);
             case WRONG_ABI:
                 return context.getString(R.string.assets_import_wrong_abi,
                         String.valueOf(result.detectedAbi),
@@ -331,5 +383,24 @@ public class AssetManagerFragment extends BaseFragment
                 return context.getString(R.string.assets_import_failed,
                         result.detail == null ? "" : result.detail);
         }
+    }
+
+    /** Reads as a sentence: "a.tflite and b.tflite", not a raw list dump. */
+    @NonNull
+    private static String joinNames(@NonNull List<String> names) {
+        if (names.isEmpty()) {
+            return "";
+        }
+        if (names.size() == 1) {
+            return names.get(0);
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < names.size(); i++) {
+            if (i > 0) {
+                sb.append(i == names.size() - 1 ? " and " : ", ");
+            }
+            sb.append(names.get(i));
+        }
+        return sb.toString();
     }
 }

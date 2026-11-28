@@ -312,13 +312,31 @@ public final class AssetRegistry {
      */
     public void notifyAssetChanged(@NonNull Asset asset) {
         FLog.i(TAG, "asset changed: " + asset.id);
+        AssetEvents.notifyChanged(asset);
     }
 
-    /** Deletes this asset's files. The feature falls back to MISSING on next read. */
-    public void delete(@NonNull Asset asset) {
+    /**
+     * Deletes this asset's files and tells every surface to re-read.
+     *
+     * <p>Also resets the per-engine "already loaded" flags. Native libraries cannot be
+     * unloaded from a running process, so a feature that already started keeps working until
+     * it restarts — but the next <em>start</em> must fail cleanly instead of reusing a stale
+     * {@code loaded} boolean and calling into a library whose files are gone. That stale flag
+     * was why deleting ffmpeg still let the editor export.
+     */
+    public synchronized void delete(@NonNull Asset asset) {
         loaded.remove(asset);
-        store.deleteAsset(asset);
-        FLog.i(TAG, "deleted " + asset.id);
+        boolean removed = store.deleteAsset(asset);
+        switch (asset) {
+            case FFMPEG:
+                AssetFfmpeg.onAssetDeleted();
+                break;
+            default:
+                // Models are data, read from disk on each use: nothing to invalidate.
+                break;
+        }
+        FLog.i(TAG, "deleted " + asset.id + " (removed=" + removed + ")");
+        AssetEvents.notifyChanged(asset);
     }
 
     /**

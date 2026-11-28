@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Primary action for the asset notice.
+
+  Deliberately NOT translucent. An earlier version used a 13%-alpha white fill, which on a
+  dark dock read as a disabled button — nothing about it said "tap me". This is a solid
+  accent fill with a matching stroke, so it reads as the one thing to do. Tinted per theme in
+  AssetBanner, since the accent differs per theme.
+
+  Pill geometry (999dp) and a 1dp hairline match bg_records_delete_ok_button, the app's
+  existing dock action.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#CCFFFFFF" />
+            <stroke
+                android:width="1dp"
+                android:color="#FFFFFFFF" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFFFF" />
+            <stroke
+                android:width="1dp"
+                android:color="#FFFFFFFF" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+</selector>

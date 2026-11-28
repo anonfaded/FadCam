@@ -88,4 +88,5 @@ public final class AssetOpenCv {
         List<AssetManifest.Entry> entries = registry.entriesFor(Asset.OPENCV);
         return entries == null ? 0L : registry.store().installedSize(Asset.OPENCV, entries);
     }
+
 }

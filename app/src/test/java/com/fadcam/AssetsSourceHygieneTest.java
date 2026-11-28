@@ -26,6 +26,7 @@ public class AssetsSourceHygieneTest {
     private static final String[] LAYOUTS = {
             "app/src/main/res/layout/fragment_asset_manager.xml",
             "app/src/main/res/layout/item_asset_row.xml",
+            "app/src/main/res/layout/fragment_forensic_intelligence.xml",
     };
 
     /**
@@ -53,6 +54,8 @@ public class AssetsSourceHygieneTest {
             "app/src/full/java/com/fadcam/assets/AssetFfmpeg.java",
             "app/src/full/java/com/fadcam/ui/AssetManagerFragment.java",
             "app/src/full/java/com/fadcam/ui/AssetBanner.java",
+            "app/src/full/java/com/fadcam/assets/AssetImporter.java",
+            "app/src/full/java/com/fadcam/assets/AssetEvents.java",
     };
 
     /**

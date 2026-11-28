@@ -9,4 +9,6 @@
     <item name="tag_page_active" type="id"/>
     <item name="press_scale_attached" type="id"/>
     <item name="screen_header" type="id"/>
+    <!-- Tags each asset row so it can be updated in place instead of rebuilt. -->
+    <item name="asset_row_tag" type="id"/>
 </resources> 

@@ -13,7 +13,7 @@ many users never need:
 |---|---|---|
 | `libopencv_java5.so` | 31.2 MB | Motion Lab motion detection |
 | ffmpeg-kit (9 `.so`) | 23.4 MB | Faditor, Records batch merge, video info, player |
-| `rfdetr_nano_graph_{a,b}.tflite` | 53.6 MB | Motion Lab object filtering, Digital Forensics |
+| `rfdetr-nano-v1.0.zip` (2 `.tflite` graphs) | 48.5 MB | Motion Lab object filtering, Digital Forensics |
 
 Moving them out took the universal APK to **43.6 MB** and the arm64 APK from 150.6 MB to
 **37.5 MB**. An update now re-downloads only the app, not 150 MB of unchanged binaries.

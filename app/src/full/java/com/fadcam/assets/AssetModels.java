@@ -18,13 +18,18 @@ import java.util.Locale;
  * Resolves the RF-DETR graph files, however they happen to be available.
  *
  * <p>{@code CompiledModel.create} accepts either an {@link AssetManager} path or an
- * absolute file path, so a downloaded graph is used directly and a bundled one is copied
+ * absolute file path, so an installed graph is used directly and a bundled one is copied
  * out of the APK once. That keeps a single code path for the detector regardless of where
- * the model came from, and means nothing changes when the graphs leave the APK.
+ * the model came from.
+ *
+ * <p>The two graphs ship as a <b>single zip</b>. They only work together, so publishing
+ * them as one file means a user obtains one thing and an install is either complete or
+ * absent — there is no state in which one graph is present and the other is not.
  *
  * <p>File names come from {@link AssetManifest}, never from a constant here. The published
- * names carry a version ({@code rfdetr-nano-v1.0-graph-a.tflite}); hardcoding one in the
- * detector meant a re-versioned model silently failed to resolve.
+ * archive lists both graphs as {@code members}, and the stored names are taken from that
+ * list; hardcoding one in the detector meant a re-versioned model silently failed to
+ * resolve.
  */
 public final class AssetModels {
 
@@ -38,9 +43,8 @@ public final class AssetModels {
     public static final int GRAPH_B = 1;
 
     /**
-     * Marks which graph each bundled file is. The manifest's own names are used when a
-     * model is installed; this only matters for the copy-out path on a build that still
-     * packages the graphs.
+     * Marks which graph each bundled file is, for the copy-out path on a build that still
+     * packages the graphs. Installed graphs are found by role suffix instead.
      */
     private static final String[] APK_GRAPH_FILE = {
             "rfdetr_nano_graph_a.tflite",
@@ -66,10 +70,10 @@ public final class AssetModels {
         AssetRegistry registry = AssetRegistry.get(context);
         AssetStore store = registry.store();
 
-        // 1. Installed: the manifest is the authority on the file name.
-        AssetManifest.Entry entry = entryFor(registry, role);
-        if (entry != null) {
-            File installed = store.fileFor(Asset.MODELS, entry.file);
+        // 1. Installed. The archive's member list is the authority on the stored name.
+        String memberName = installedMemberName(registry, role);
+        if (memberName != null) {
+            File installed = store.fileFor(Asset.MODELS, memberName);
             if (store.isPresent(installed)) {
                 return installed;
             }
@@ -82,7 +86,7 @@ public final class AssetModels {
         }
         // Store it under the manifest's name when there is one, so the installed and
         // bundled paths agree and a later download is found by the same lookup.
-        String storedName = entry != null ? entry.file : APK_GRAPH_FILE[role];
+        String storedName = memberName != null ? memberName : APK_GRAPH_FILE[role];
         File target = store.fileFor(Asset.MODELS, storedName);
         try {
             //noinspection ResultOfMethodCallIgnored
@@ -97,17 +101,27 @@ public final class AssetModels {
         }
     }
 
-    /** The manifest entry for one graph role, or null when the manifest has no models. */
+    /**
+     * The on-device name of one graph, taken from the archive's member list.
+     *
+     * <p>There is exactly one entry for the models now — the zip — so the member list is
+     * where both graph names live. Returns null when the manifest has no models.
+     */
     @Nullable
-    private static AssetManifest.Entry entryFor(@NonNull AssetRegistry registry, int role) {
+    private static String installedMemberName(@NonNull AssetRegistry registry, int role) {
         List<AssetManifest.Entry> entries = registry.entriesFor(Asset.MODELS);
         if (entries == null) {
             return null;
         }
         String suffix = ROLE_SUFFIX[role];
         for (AssetManifest.Entry e : entries) {
-            if (e.file.toLowerCase(Locale.US).endsWith(suffix)) {
-                return e;
+            if (e.members == null) {
+                continue;
+            }
+            for (String member : e.members) {
+                if (member.toLowerCase(Locale.US).endsWith(suffix)) {
+                    return member;
+                }
             }
         }
         return null;
