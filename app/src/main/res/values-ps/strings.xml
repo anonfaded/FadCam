@@ -11,7 +11,7 @@
     ]]>
     </string>
     <string name="view_source_code">Source Code ogorai</string>
-    <string name="contact">Rabta</string>
+    <string name="contact">Contact</string>
     <string name="send_email">Email oka</string>
     <string name="join_community">Community join kae, madad, ideas share kawalo, aw mustaqbil app updates da paara</string>
     <string name="privacy_information">Da Privacy Maloomat</string>
@@ -67,8 +67,8 @@
     <string name="nav_home">Kor</string>
     <string name="nav_records">Records</string>
     <string name="nav_settings">Settings</string>
-    <string name="nav_about">Maloomat</string>
-    <string name="button_settings_readme">Zama Maloomat Ogora</string>
+    <string name="nav_about">About</string>
+    <string name="button_settings_readme">Read Me</string>
     <string name="setting_cam_title">Camera Intikhab</string>
     <string name="note_cam_sele">Camera intikhab kai \n(Default: Shata)</string>
     <string name="button_settings_cam_back">Shata</string>
@@ -87,7 +87,7 @@
     <string name="setting_location_title">Da Location Data</string>
     <string name="note_location">Da location data am watermark ki shamil kae. \nGPS pehla zaruri on kol de \n(Default: Disabled)</string>
     <string name="note_location_extra">Da Phone GPS enable kae, da latitude aw longitude data watermark ke shaamil kolo dapara.</string>
-    <string name="button_setting_review">Yo Review oleka 🌟</string>
+    <string name="button_setting_review">Rate FadCam</string>
     <string name="dialog_clock_title">Clock Display Intikhab kai</string>
     <string name="dialog_clock_timeonly">Sirf wakh</string>
     <string name="dialog_clock_englishtime">English Tarikh aw wakh</string>
@@ -180,7 +180,7 @@
     <string name="switched_rear_camera">Shaata camera chalu shwa</string>
     <string name="more_options">Nor Entikhabuna</string>
     <string name="records_options_title">Da Records Entikhabuna</string>
-    <string name="setting_theme_title">Da App Theme</string>
+    <string name="setting_theme_title">App Theme</string>
     <string name="settings_option_theme">Theme Entekhab Ka</string>
     <string name="settings_theme_changed">Theme badal sho. Tabdili tatbiq kegi...</string>
     <string name="note_theme">Khpal khosha theme entekhab ka</string>
@@ -220,7 +220,7 @@
     <string name="note_codec">Codec entekhab ka
 (Default: %1$s)
 Yadona: da H.265 (HEVC) sara, taso kawalai shai da H.264 pa nisbatan neema bitrate warkaawi ao quality ba hum agha we. Misal: da FHD lapara, 8 Mbps warkaawi pr zay da 16 Mbps.</string>
-    <string name="setting_video_bitrate_title">Da Video Bitrate</string>
+    <string name="setting_video_bitrate_title">Video Bitrate</string>
     <string name="button_video_bitrate_settings">Bitrate Tanzim Ka</string>
     <string name="bitrate_mode_default">Default</string>
     <string name="bitrate_mode_custom">Custom</string>
@@ -263,7 +263,7 @@ Yadona: da H.265 (HEVC) sara, taso kawalai shai da H.264 pa nisbatan neema bitra
     <string name="allow_location_access">Ejazat Werka</string>
     <string name="location_permission_message">Sta videogano ta da GPS coordinates shamilolo lapara da mawqeiyat ejazat pakar de. Da dé khasiyat karawalo lapara meharbaani wka ejazat werka.</string>
     <!-- Audio Settings -->
-    <string name="setting_audio_title">Audio Sabtol</string>
+    <string name="setting_audio_title">Audio</string>
     <string name="note_audio">Da videogano lapara da audio sabtol faal ya ghair faal ka.\n(Default: Faal)</string>
     <string name="setting_audio_input_source_title">Da Audio Dakhelegi Manba</string>
     <string name="setting_audio_input_source_status_default">Os karegegi: Da Telefon Microphone</string>
@@ -277,7 +277,7 @@ Yadona: da H.265 (HEVC) sara, taso kawalai shai da H.264 pa nisbatan neema bitra
     <string name="audio_input_source_headphones_no_mic">Headphones paidaa shwa (mic nalarai)</string>
     <string name="choose">Entekhab</string>
     <!-- Audio Dialog Settings -->
-    <string name="button_audio_settings">Da Ghag Tanzimaat</string>
+    <string name="button_audio_settings">Audio Settings</string>
     <string name="dialog_audio_settings_title">Da Ghag Tanzimaat</string>
     <string name="dialog_audio_bitrate_label">Da Ghag Bit Rate (bps)</string>
     <string name="dialog_audio_sampling_rate_label">Da Sampling Rate (Hz)</string>
@@ -293,7 +293,7 @@ Yadona: da H.265 (HEVC) sara, taso kawalai shai da H.264 pa nisbatan neema bitra
 Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="raw_audio_unprocessed_note">Da da wusiya ke de kham audio shantun na she. Da dai wadi da ghag pezhantane (VOICE_RECOGNITION) mode karul keegi, che zyate prakarak bandawi — da aadi recording na farq kam day.</string>
     <!-- Debug Settings -->
-    <string name="setting_debug_title">Debug Logging</string>
+    <string name="setting_debug_title">Debug</string>
     <string name="note_debug">Da debug log file jorolo faal ka \n(Default: Ghair Faal)</string>
     <string name="note_debug_extra">Kala che faal shi, yaw debug log file ba pa Downloads/FadCam folder ke jorol kegi. Da dé pa app problems ke madad kole shi.</string>
     <!-- Onboarding Settings -->
@@ -341,7 +341,7 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="dialog_empty_all_trash_message">Aya yaqin lari che tol items pa daimi tawga delete kai? Da kar na badlolai kedai shi.</string>
     <!-- Universal button texts -->
     <string name="universal_cancel">Laghawa Ka</string>
-    <string name="universal_delete">Delete Ka</string>
+    <string name="universal_delete">Delete</string>
     <!-- For TrashFragment - Restore Action -->
     <string name="trash_no_items_selected_toast">Kho item na day khwakharai shwai.</string>
     <string name="trash_dialog_restore_title">Khwakharai Items Berta Restore Sho?</string>
@@ -527,7 +527,7 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="audio_device_type_usb_headset">USB Headset</string>
     <string name="audio_device_type_wired_headset">Wired Headset</string>
     <string name="audio_waveform_subtitle">Da progress bar bandi da ghag visualization woyai</string>
-    <string name="audio_waveform_title">Da Ghag Waveform</string>
+    <string name="audio_waveform_title">Audio Waveform</string>
     <string name="auto_delete_immediate">Immediate</string>
     <string name="back">Shata</string>
     <string name="background_delete_progress">Da %1$s pasmanzar ki delete kegi…</string>
@@ -535,7 +535,7 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="background_playback_timer_helper">Intikhab Ka how long playback should continue in background before automatically stopping. Intikhab Ka Off to disable.</string>
     <string name="background_playback_timer_title">Pasmanzar playback timer</string>
     <string name="background_playback_timer_title_short">Playback timer</string>
-    <string name="background_playback_title">Pasmanzar ke chalao</string>
+    <string name="background_playback_title">Background ke play kri</string>
     <string name="background_restore_progress">Da %1$s pasmanzar ki restore kegi…</string>
     <string name="battery_estimate_disclaimer" formatted="false">Based on real-world test: 8 hours continuous streaming with 61% battery drain on a 5000mAh device. Update sta / khpal device capacity below for personalized estimates.</string>
     <string name="battery_estimate_title">Estimated Streaming Wakh Remaining</string>
@@ -548,11 +548,11 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="button_share">Share Ka</string>
     <string name="button_torch">Torch</string>
     <string name="camera_error_device">Da camera device ghalati</string>
-    <string name="camera_error_disabled">Camera ghair faal de</string>
-    <string name="camera_error_in_use">Camera da bel app istemal kegi</string>
+    <string name="camera_error_disabled">Camera band da</string>
+    <string name="camera_error_in_use">Camera bal app karawi</string>
     <string name="camera_error_max_cameras">Da cameras shumaar pore sho</string>
     <string name="camera_error_service">Da camera service ghalati</string>
-    <string name="camera_error_unknown">Na maloom da camera ghalati</string>
+    <string name="camera_error_unknown">Camera nakhat error</string>
     <string name="camera_interrupted_description">Bela app camera istemal kawi. Kala che camera mojood shi, recording ba khpala bya shuru shi.</string>
     <string name="camera_interrupted_title">Recording lag waqfa shu (camera in use)</string>
     <string name="camera_permission_denied">Da camera ejazat mana shwi.</string>
@@ -563,9 +563,9 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="camera_reconnection_success">Camera bya wasal sho, recording bya shuru shi</string>
     <string name="camera_resource_cooldown">Da camera sources lere kegi</string>
     <string name="changelog_label">What\'s New</string>
-    <string name="choose_language">Intikhab Ka Jaba</string>
+    <string name="choose_language">Zhba intikhab kri</string>
     <string name="chooser_open_with">Sara khola</string>
-    <string name="close">Band Ka</string>
+    <string name="close">Band kri</string>
     <string name="cloud_account_button_desc">FadSec Cloud</string>
     <string name="cloud_account_connecting">Wasal kigi…</string>
     <string name="cloud_account_device_id">Device ID</string>
@@ -621,14 +621,14 @@ Would you like to switch to H.264 and start recording?</string>
     <string name="debug_log_tools_helper">Da debug log file woyai (FADCAM_debug.html). Debug logging faal kol performance bandi asar achi shi - faal ya kri kala che ta da bug sara makh wi aw log share kol gware. Search box istemal ka che filter kae.</string>
     <string name="debug_log_tools_subtitle">Preview, search, share or delete FADCAM_debug.html</string>
     <string name="debug_log_tools_title">Debug Log</string>
-    <string name="delete">Delete Ka</string>
-    <string name="delete_all">Tol Delete Ka</string>
-    <string name="delete_all_videos_subtitle_short">Tol recordings lere ka</string>
+    <string name="delete">Delete</string>
+    <string name="delete_all">Aawri delete kri</string>
+    <string name="delete_all_videos_subtitle_short">Aawri recordings delete kri</string>
     <string name="delete_project">Delete Ka Ka Project</string>
-    <string name="delete_single_video_subtitle">Lere Ka da recording</string>
+    <string name="delete_single_video_subtitle">Da recording delete kri</string>
     <string name="delete_video_cancelled_toast">Deletion cancelled.</string>
-    <string name="delete_video_dialog_message">Aya yaqin lari che ta %1$s delete kol gware?</string>
-    <string name="delete_video_dialog_title">Video delete ka?</string>
+    <string name="delete_video_dialog_message">Aya tase waqai %1$s delete kwali?</string>
+    <string name="delete_video_dialog_title">Video delete kri?</string>
     <string name="delete_video_error_null_toast">Ghalati: Cannot delete null item.</string>
     <string name="delete_video_fail_toast">Fail Sho to delete \'%1$s\'.</string>
     <string name="delete_video_progress">Deleting %1$s...</string>
@@ -665,7 +665,7 @@ Would you like to switch to H.264 and start recording?</string>
     <string name="digital_forensics_picker_switch_label">Faal Ka da option</string>
     <string name="digital_forensics_preview_subtitle">Simulated overlay preview che users labels, confidence, aw evidence framing pohe shi.</string>
     <string name="digital_forensics_preview_title">Live Detection Preview</string>
-    <string name="digital_forensics_row_subtitle">Evidence timeline, identity relink, and smart insights</string>
+    <string name="digital_forensics_row_subtitle">Da evidence timeline, identity relink aw smart insights</string>
     <string name="digital_forensics_scope_both">People and Objects</string>
     <string name="digital_forensics_scope_both_helper">Da mukammal amniyat shahadat dapara behtar: khalk ao non-person objects.</string>
     <string name="digital_forensics_scope_objects">Objects only</string>
@@ -678,9 +678,9 @@ Would you like to switch to H.264 and start recording?</string>
     <string name="digital_forensics_status_enabled_short">Faal de</string>
     <string name="digital_forensics_title">Digital Forensics</string>
     <string name="digital_forensics_vehicle_helper">Vehicle tagging dapara yao khas model darkar de aw enham tarseedi kegi. Ta da pat sawa kol shaye hatta che model support na razy.</string>
-    <string name="disabled">Ghair faal de</string>
+    <string name="disabled">Disabled</string>
     <string name="display_settings_title">Rayaz</string>
-    <string name="done">Mukammal</string>
+    <string name="done">Done</string>
     <string name="dual_cam_appearance_helper">Da PiP overlay visual appearance khoso ka, border, koshuna, aw spacing shamil de.</string>
     <string name="dual_cam_banner_checking">Checking device compatibility…</string>
     <string name="dual_cam_banner_supported">Dawa cameras detect shwal, kho concurrent support tasdiq na shwi. Tafseelaat dapara tap ka.</string>
@@ -739,8 +739,8 @@ Would you like to switch to H.264 and start recording?</string>
     <string name="e2e_encryption_title">E2E Stream Encryption</string>
     <string name="edit_with_faditorx">Tabdeel Ka with Faditor Mini</string>
     <string name="enable_annotations">Annotashun Faal Ka</string>
-    <string name="enabled">Faal de</string>
-    <string name="essential_permissions_missing">Zaruri ejazato mojood nadi. Mehrbani oka agha werka che jari shi.</string>
+    <string name="enabled">Enabled</string>
+    <string name="essential_permissions_missing">Essential permissions missing di. Lapa continue kri.</string>
     <string name="export_complete">Mukammal</string>
     <string name="export_error_hint">Tap to dismiss</string>
     <string name="export_eta_hours">ETA %d h</string>
@@ -1093,10 +1093,10 @@ Da video-linked items dapara, photo viewer ke evidence details istemal ka che so
     <string name="fullscreen_preview_tap_hint">Tap screen to toggle controls</string>
     <string name="fullscreen_torch">Torch</string>
     <string name="general">Aam</string>
-    <string name="grant_permission_button">Ejazat Werka</string>
+    <string name="grant_permission_button">Permission warkri</string>
     <string name="header_logo_avatar" translatable="false">Avatar</string>
     <string name="header_logo_default" translatable="false">FadCam</string>
-    <string name="help_section">Madad</string>
+    <string name="help_section">Help</string>
     <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <string name="helper_audio_advanced">Quality/size balance dapara bitrate aw sampling rate khoso ka.</string>
     <string name="helper_audio_bitrate_detail">Tawsia shwi: 192000 bps da high-quality stereo dapara. Kam qimato file size kam kai kho clarity kamulai shi. Range 64000-384000 bps.</string>
@@ -1191,11 +1191,11 @@ Fun fact: 10/Jul/2024 04:47 PM wakht ke FadCam v1.0 first shipped.</string>
     <string name="home_elapsed_size_small">Small</string>
     <string name="home_elapsed_size_small_desc">Most compact timer size for a tighter card</string>
     <string name="home_menu">Kor Menu</string>
-    <string name="home_options_title">Kor Intikhabuna</string>
+    <string name="home_options_title">Home Options</string>
     <string name="home_sidebar_copyright" translatable="false">© FadSec Lab 2024 – 2026</string>
     <string name="home_sidebar_discord">Discord</string>
     <string name="home_sidebar_discord_sub">Community ki shamil sha</string>
-    <string name="home_sidebar_title">Kor</string>
+    <string name="home_sidebar_title">Home</string>
     <string name="home_storage_customize_helper">Storage indicator style aw total-storage visibility khoso ka.</string>
     <string name="home_storage_customize_title">Zakhira Rayaz</string>
     <string name="home_storage_indicator_bar">Micro pill bar</string>
@@ -1244,7 +1244,7 @@ Fun fact: 10/Jul/2024 04:47 PM wakht ke FadCam v1.0 first shipped.</string>
     <string name="intel_zone_desc">Camera frame sector activity distribution</string>
     <string name="intel_zone_desc_v2">Sta camera view 9 zones ke taksim shwi. Zeati roghan = pa agha hissa ke zeati activity detect shwi.</string>
     <string name="keep_screen_on_helper_picker">Kala che faal wi, screen ba video chalao wakht ke na wridegi.</string>
-    <string name="keep_screen_on_title">Screen chalu sawa ka</string>
+    <string name="keep_screen_on_title">Screen beedar sate</string>
     <string name="lab_hide_thumbnails_redacted">REDACTED</string>
     <string name="lab_hide_thumbnails_title">Classified Mode</string>
     <string name="lab_section_about">Maloomat</string>
@@ -1258,7 +1258,7 @@ Fun fact: 10/Jul/2024 04:47 PM wakht ke FadCam v1.0 first shipped.</string>
     <string name="location_watermark_sheet_title">Mawqeiyat Overlay</string>
     <string name="location_watermark_switch_label">Mawqeiyat Overlay</string>
     <string name="mainpage_camera_back">Shata Camera</string>
-    <string name="mainpage_camera_front">Makhki Camera</string>
+    <string name="mainpage_camera_front">Mukhi Camera</string>
     <string name="mainpage_recording_to_sd">Recording to SD card</string>
     <string name="manage_projects">Manage Projects</string>
     <string name="media_type_photo">Tasweer</string>
@@ -1362,7 +1362,7 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="motion_lab_post_roll_hint">Movement band sho na pas recording der wakh jari pati shi. Misal: che chok kor na watan shi, da recording jari sawi che akhar kat na shi. 10 seconds aksar kayo dapara sawa ka.</string>
     <string name="motion_lab_pre_roll">Pre-roll</string>
     <string name="motion_lab_pre_roll_hint">Trigger na pesh tso seconds shamil kolo kushish kigi. Misal: che chok yak nagha zaher shi, pre-roll da madad kai che saat da dakhel kolo pesh shamil kae. 2 seconds aksar kayo dapara sawa ka.</string>
-    <string name="motion_lab_row_subtitle">Smart event recording for CCTV-style use</string>
+    <string name="motion_lab_row_subtitle">Da CCTV pa tawr smart event recording</string>
     <string name="motion_lab_seconds_value">%1$d s</string>
     <string name="motion_lab_sensitivity">Hassasiyat</string>
     <string name="motion_lab_sensitivity_hint">Da agha shan de che yao motion "hearing" knob. Zeati qimat pa lag movement bandi zaher kai (da lass khwakh da kenar shan). Kam qimat lag movement ignore kai. 80 aksar kayo dapara sawa ka.</string>
@@ -1370,9 +1370,9 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="motion_lab_set_value_row_title">Set value</string>
     <string name="motion_lab_status_disabled">Ghair faal de</string>
     <string name="motion_lab_status_enabled">Active (records only when needed)</string>
-    <string name="motion_lab_title">Harkat Lab</string>
+    <string name="motion_lab_title">Motion Lab</string>
     <string name="automation_title">Automation</string>
-    <string name="automation_row_subtitle">Button mapping, Bluetooth remotes, volume keys</string>
+    <string name="automation_row_subtitle">MacroDroid aw tasker lapa shortcuts</string>
     <string name="setting_volume_shutter_title">Volume Shutter</string>
     <string name="setting_volume_shutter_summary">Da volume tano da khor tab ke da camera shutter pa shey kar kawi</string>
     <string name="setting_volume_shutter_footer">Da volume tano da khor tab ke sta shutter keegi:\n• Tap — aksa wokha\n• Double-tap — camera wobada\n• Wrokhi sa — recording pila ya band ka\n\nBluetooth remote shutters ham kar kawi aw hamagha akhtiyarat pila kawi. Tano kar kawi kala che da FadCam khor tab khali we — raatloonky wee bandono ke che har tano da FadCam intents pila kawi, chey pa shalide ki ham.\n\nDa anhaa waqto, da FadCam shortcuts de map karolow lapara MacroDroid wokara — da Settings → Shortcuts &amp; Widgets ke yee mooma.</string>
@@ -1385,7 +1385,7 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="scheduled_recording_title">Waqt Tain Shwe Recording</string>
     <string name="scheduled_recording_row_subtitle">Recording pa muqarrara waqto ke khpalkar shuru au band kawal</string>
     <string name="profiles_title">Profiles</string>
-    <string name="profiles_row_subtitle">Recording presetona khpalkar save au load kawal</string>
+    <string name="profiles_row_subtitle">Save aw load recording settings</string>
     <string name="motion_lab_trigger_any_motion">Any Motion</string>
     <string name="motion_lab_trigger_any_motion_desc">Kala che movement detect shi, da aam CCTV motion camera shan shuru kai.</string>
     <string name="motion_lab_trigger_mode">Trigger Mode</string>
@@ -1396,31 +1396,31 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="mute_on_toast">Playback khamosh sho</string>
     <string name="mute_playback_helper">Kala che faal wi, videos ba muted shan default tor chalu shi. Ta da dalta ya Video Player screen na badal kol shaye.</string>
     <string name="mute_playback_helper_picker">When enabled, videos will play muted by default.</string>
-    <string name="mute_playback_subtitle">Video awaz band sara chalao</string>
-    <string name="mute_playback_title">Playback khamosh ka</string>
+    <string name="mute_playback_subtitle">Videos ba be awaz play shi</string>
+    <string name="mute_playback_title">Playback mute kri</string>
     <string name="name_your_project">Num Your Project</string>
     <string name="nav_faditor_mini">Faditor Mini</string>
     <string name="nav_lab">Lab</string>
-    <string name="nav_remote">Lirai</string>
+    <string name="nav_remote">Remote</string>
     <string name="new_project">Nawai Project</string>
-    <string name="next">Bela</string>
+    <string name="next">Next</string>
     <string name="note_cam_dual_unsupported">Sta device dual camera recording support nadi kai.</string>
     <string name="note_debug_detailed">When enabled, FadCam writes a debug log HTML file (FADCAM_debug.html) into the public Downloads/FadCam/ folder. Share Ka da file when reporting issues. Turn off to stop future writes.\nNote: Debug logging may add performance overhead during recording — keep it off unless you are troubleshooting.</string>
-    <string name="note_from_developer_subtitle">README, links &amp; updates</string>
+    <string name="note_from_developer_subtitle">README, links aw updates</string>
     <string name="note_from_developer_title">Da Developer Note</string>
     <string name="note_zoom_ratio">Intikhab Ka zoom ratio\n(Default: %1$.1fx - no zoom)</string>
-    <string name="notification_custom_editor_helper">Sarlaik aw tafseel landi dakhil ka. Tabdilat khpala save kegi.</string>
+    <string name="notification_custom_editor_helper">Da lapa title aw description liap kri. Badal automatically save ki.</string>
     <string name="notification_custom_editor_title">Custom Notification</string>
-    <string name="notification_custom_text_placeholder">Tafseel (masalan: Update rawan de)</string>
-    <string name="notification_custom_title_placeholder">Sarlaik (masalan: System Update)</string>
-    <string name="notification_options_heading">Intikhabuna</string>
+    <string name="notification_custom_text_placeholder">Description (lapa Update in progress)</string>
+    <string name="notification_custom_title_placeholder">Title (lapa System Update)</string>
+    <string name="notification_options_heading">Options</string>
     <string name="notification_preset_helper">Preset style intikhab ka ya Custom intikhab ka che khpal sarlaik aw tafseel dakhil kae.</string>
     <string name="notification_preview_helper">Kala che recording rawan wi, da agha shan zaher kegi. Intikhab Ka a style or create a custom title &amp; description. The Da bandawalo button zaher reflects sta / khpal setting.</string>
     <string name="notification_setup_ok">OK</string>
-    <string name="notification_stop_button_hidden">Pat</string>
-    <string name="notification_stop_button_row_title">Bandawalo Button</string>
-    <string name="notification_stop_button_visible">Zaher</string>
-    <string name="notification_style_row_title">Da Notification Style</string>
+    <string name="notification_stop_button_hidden">Hidden</string>
+    <string name="notification_stop_button_row_title">Stop Button</string>
+    <string name="notification_stop_button_visible">Visible</string>
+    <string name="notification_style_row_title">Notification Style</string>
     <string name="pattern_morse_desc">Morse code pattern for advanced signaling</string>
     <string name="pattern_sos_desc">SOS Morse code pattern: 3 lag + 3 loong + 3 lag flashes</string>
     <string name="pattern_steady_desc">Continuous steady light for normal flashlight use</string>
@@ -1432,16 +1432,16 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="playback_controls_helper">Playback suraat adjust ka ya press-and-hold dapara Quick Speed tanzim ka. Ta da tanzimaat dalta ya Video Player screen na badal kol shaye.</string>
     <string name="playback_speed_helper_player">Sirf osany playback bandi asar achi kai. Mustaqbil videos dapara default badalolo dapara Settings istemal ka.</string>
     <string name="playback_speed_helper_settings">Default speed for video playback.</string>
-    <string name="playback_speed_label">Playback Suraat</string>
+    <string name="playback_speed_label">Playback Speed</string>
     <string name="playback_speed_subtitle">Change playback speed for da video</string>
-    <string name="playback_speed_title">Playback Suraat</string>
+    <string name="playback_speed_title">Playback Speed</string>
     <string name="prefs_backup_title">Da Preferences Backup</string>
     <string name="prefs_export_failed">Export fail sho</string>
     <string name="prefs_export_label">Preferences Export Ka</string>
     <string name="prefs_export_subtitle">Sabt Ka Ka Ka all settings to JSON</string>
     <string name="prefs_export_success">Export mukammal sho</string>
     <string name="prefs_import_export_subtitle">Backup, restore, reset</string>
-    <string name="prefs_import_export_title">Import ka / Export ka</string>
+    <string name="prefs_import_export_title">Import / Export</string>
     <string name="prefs_import_failed">Import fail sho</string>
     <string name="prefs_import_label">Preferences Import Ka</string>
     <string name="prefs_import_subtitle">Load ka settings from JSON</string>
@@ -1472,10 +1472,10 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="quick_unmute_label">Ghag Wosata</string>
     <string name="grid_lines_subtitle">Da preview bana ke dree bargo grid</string>
     <string name="preview_quick_actions_title">Preview quick actions</string>
-    <string name="preview_starting">Starting live preview...</string>
+    <string name="preview_starting">Live preview pail ki...</string>
     <string name="preview_state_disable">Ghair Faal Ka</string>
     <string name="preview_state_enable">Faal Ka</string>
-    <string name="previous">Pesh</string>
+    <string name="previous">Previous</string>
     <string name="privacy_black_enable_needed_hint">Pehla Security Settings ke Privacy Black Screen faal ka</string>
     <string name="privacy_black_gesture_long">Long Press to Exit</string>
     <string name="privacy_black_gesture_swipe">Swipe Up to Exit</string>
@@ -1512,7 +1512,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="quick_speed_option_custom">Custom</string>
     <string name="quick_speed_option_default">2x (Default)</string>
     <string name="quick_speed_title">Quick Suraat</string>
-    <string name="readme_discord_subtitle">Community ki shamil sha</string>
+    <string name="readme_discord_subtitle">Community sara yawtshe kri</string>
     <string name="readme_github_subtitle">Source code &amp; releases</string>
     <string name="readme_website_subtitle">Official site</string>
     <string name="recording_already_active">Recording is already in progress or paused.</string>
@@ -1520,16 +1520,16 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="recording_controls_title">AF · Exposure · Zoom</string>
     <string name="recording_elapsed_time">Elapsed time</string>
     <string name="recording_estimated_time">Estimated time</string>
-    <string name="recording_quick_access">Recording Quick Access</string>
+    <string name="recording_quick_access">Taiz Recording Access</string>
     <string name="recording_remaining_time">Remaining time</string>
-    <string name="recording_time_left">Wakh left</string>
+    <string name="recording_time_left">Time left</string>
     <string name="records_batch_actions_title">Batch Actions</string>
     <string name="records_batch_coming_soon">Da batch action ba bela ratlole shi.</string>
     <string name="records_batch_completed">Batch operation mukammal sho.</string>
     <string name="records_batch_custom_export_done">Export mukammal sho. Kamyab: %1$d • Fail: %2$d</string>
     <string name="records_batch_custom_export_invalid_folder">Selected folder is not writable.</string>
     <string name="records_batch_custom_export_started">Exporting %1$d videos to selected folder…</string>
-    <string name="records_batch_delete">Delete Ka</string>
+    <string name="records_batch_delete">Delete</string>
     <string name="records_batch_delete_desc">Move selected videos to Trash.</string>
     <string name="records_batch_deselect_all">Tol intikhab pat ka</string>
     <string name="records_batch_export_done_title">Standard MP4 Export ka Finished</string>
@@ -1548,14 +1548,14 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="records_batch_notif_channel_name">Batch Media Actions</string>
     <string name="records_batch_progress_counts">Mukammal Sho %1$d • Skipped %2$d • Fail Sho %3$d</string>
     <string name="records_batch_progress_item">Processing %1$d of %2$d</string>
-    <string name="records_batch_save">Gallery ta Save ka</string>
+    <string name="records_batch_save">Gallery ta save kri</string>
     <string name="records_batch_save_copy_helper">Asli files sawi; copies %1$s ta save kai.</string>
     <string name="records_batch_save_custom_location">Export ka to New Mawqeiyat</string>
     <string name="records_batch_save_custom_location_desc">Intikhab Ka one folder for all selected videos in da run.</string>
     <string name="records_batch_save_desc">Intikhab shwi videos bela folder ta copy, move, ya export ka.</string>
     <string name="records_batch_save_move_helper">Intikhab shwi videos %1$s ta move kai aw asli files save shwo na pas lere kai.</string>
     <string name="records_batch_save_queued">%1$d save task(s) queue ki zaat shwal.</string>
-    <string name="records_batch_select_all">Tol intikhab ka</string>
+    <string name="records_batch_select_all">Aawri intikhab kri</string>
     <string name="records_batch_select_all_desc">Pa osany filter ke tol videos intikhab ka ya saaf ka.</string>
     <string name="records_batch_select_items_first">Pehla yao ya thousand videos intikhab ka.</string>
     <string name="records_batch_starting">Batch operation tayar kigi…</string>
@@ -1602,7 +1602,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
         <item quantity="one">1 item pasmanzar ki delete kegi.</item>
         <item quantity="other">Deleting %d items in background.</item>
     </plurals>
-    <string name="records_filter_all">Tol</string>
+    <string name="records_filter_all">Aawri</string>
     <string name="mode_all">Tol</string>
     <string name="records_filter_camera">FadCam</string>
     <string name="records_filter_camera_all">Tol</string>
@@ -1633,7 +1633,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="records_filter_miniapps_all">Tol</string>
     <string name="records_filter_screen">FadRec</string>
     <string name="records_filter_shot">FadShot</string>
-    <string name="records_filter_shot_all">Tol</string>
+    <string name="records_filter_shot_all">Aawri</string>
     <string name="records_filter_shot_back">Shata</string>
     <string name="records_filter_shot_fadrec">FadRec</string>
     <string name="records_filter_shot_selfie">Selfie</string>
@@ -1690,10 +1690,10 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="records_save_notification_title_copy">Saving to gallery</string>
     <string name="records_save_notification_title_export">Exporting</string>
     <string name="records_save_notification_title_move">Moving to gallery</string>
-    <string name="records_search_hint">Recordings model kae…</string>
+    <string name="records_search_hint">Recordings search kri...</string>
     <string name="records_sort_helper">Intikhab ka che recordings pa fehrist ke tsanga tartib shi.</string>
     <string name="records_sort_order_title">Sorting order</string>
-    <string name="records_view_mode_title">Zaherwali mode</string>
+    <string name="records_view_mode_title">View mode</string>
     <string name="remote_coming_soon_badge">Zur Razee</string>
     <string name="remote_security_auto_lock">Auto-Lock Timeout</string>
     <string name="remote_security_auto_lock_desc">Automatically lock after inactivity</string>
@@ -1739,14 +1739,14 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="row_camera_title">Camera</string>
     <string name="row_codec_title">Codec</string>
     <string name="row_frame_rate_title">Frame Rate</string>
-    <string name="row_input_source_title">Dakhelegi Manba</string>
+    <string name="row_input_source_title">Input Source</string>
     <string name="row_lens_title">Lens</string>
     <string name="row_raw_audio_title">Kham Audio</string>
     <string name="raw_audio_banner">Da da wusiya ke de kham audio shantun na she</string>
-    <string name="row_orientation_title">Samt</string>
-    <string name="row_record_audio_title">Ghag Record Ka</string>
+    <string name="row_orientation_title">Orientation</string>
+    <string name="row_record_audio_title">Record Audio</string>
     <string name="row_resolution_title">Resolution</string>
-    <string name="row_video_splitting_title">Video Taqsimolo</string>
+    <string name="row_video_splitting_title">Video Splitting</string>
 
     <string name="maximum_recording_duration_title">د ثبت اعظمي موده</string>
     <string name="maximum_recording_duration_summary">د ټاکل شوې مودې وروسته د کیمرې ثبت په اتوماتيک ډول ودروي او خوندي کړي. د وقفې وخت نه شمېرل کیږي.</string>
@@ -1799,7 +1799,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="screen_rec_orientation_auto_value">اتوماتیک (%1$s)</string>
     <string name="screen_rec_orientation_portrait">Portrait</string>
     <string name="screen_rec_resolution">Resolution</string>
-    <string name="screen_rec_settings_subtitle">Kaifiyat, audio &amp; output settings</string>
+    <string name="screen_rec_settings_subtitle">Quality, audio aw output settings</string>
     <string name="screen_rec_settings_title">Screen Recording</string>
     <string name="screenshot_accessibility_enable_needed">Faal Ka "FadRec Screenshot" in Accessibility to use da shortcut without recording prompt.</string>
     <string name="screenshot_accessibility_service_desc">Da FadRec shortcut dapara screenshot akhesti kai aw FadCam/FadShot ki save kai.</string>
@@ -1825,10 +1825,10 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="setting_header_logo_desc">Intikhab Ka the header logo style</string>
     <string name="setting_header_logo_title">Header Logo</string>
     <string name="setting_zoom_ratio_title">Zoom Ratio</string>
-    <string name="settings_advanced_subtitle">Motion Lab and power-user controls</string>
+    <string name="settings_advanced_subtitle">Motion Lab aw power-user controls</string>
     <string name="fadcrypt_title">FadCrypt</string>
     <string name="fadcrypt_row_subtitle">Khpal recordings encrypt aw protect kawal</string>
-    <string name="settings_advanced_title">Aala</string>
+    <string name="settings_advanced_title">Advanced</string>
     <string name="settings_haptics_stop_subtitle">د ثبتولو په پای کې اوږد پلس</string>
     <string name="duration_picker_preview">مخکتنه</string>
     <string name="settings_haptics_stop_helper">د ثبتولو په پای کې اوږد پلس. تیړل شوی: 300 ms.</string>
@@ -1865,59 +1865,59 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="settings_haptics_stop_title">د ثبتولو په بند سره وایبریټ</string>
     <string name="settings_haptics_start_subtitle">د ثبتولو په پیل کې لنډ پلس</string>
     <string name="settings_haptics_start_title">د ثبتولو په پیل سره وایبریټ</string>
-    <string name="settings_haptics_title">لمسي فیډبیک</string>
-    <string name="settings_haptics_subtitle">د ایپ په ټولو برخو کې وایبریشن او لمسي فیډبیک کنټرول کړئ.</string>
-    <string name="settings_audio_title">Da Ghag Tanzimaat</string>
+    <string name="settings_haptics_title">Haptics</string>
+    <string name="settings_haptics_subtitle">Vibration feedback</string>
+    <string name="settings_audio_title">Audio Settings</string>
     <string name="settings_location_watermark_title">Mawqeiyat Watermark</string>
-    <string name="settings_notifications_subtitle">Recording &amp; preset</string>
+    <string name="settings_notifications_subtitle">Recording aw preset</string>
     <string name="settings_notifications_title">Notifications</string>
     <string name="settings_section_app">App</string>
-    <string name="settings_security_title">Amniyat</string>
+    <string name="settings_security_title">Security</string>
     <string name="settings_video_title">Video Recording</string>
-    <string name="settings_watermark_subtitle">Overlay branding mode</string>
+    <string name="settings_watermark_subtitle">Branding overlay mode</string>
     <string name="settings_watermark_title">Watermark</string>
-    <string name="share_feedback">Share Ka feedback</string>
-    <string name="shortcut_purpose_photo">Da shortcut yao shata camera tasweer akhesti kai aw FadCam/FadShot location ta save kai.</string>
-    <string name="shortcut_purpose_photo_front">Da shortcut yao makhki camera tasweer akhesti kai aw FadCam/FadShot location ta save kai.</string>
-    <string name="shortcut_purpose_screenshot">Da shortcut yao screenshot akhesti kai aw FadCam/FadShot location ta save kai (Settings > Privacy > Accessibility na Accessibility permission faal ka).</string>
-    <string name="shortcut_purpose_start">This shortcut starts recording with the back camera.</string>
-    <string name="shortcut_purpose_start_current">Da shortcut os waqt intikhab shwi camera mode sara recording shuru kai.</string>
-    <string name="shortcut_purpose_start_dual">This shortcut starts dual camera recording (PiP).</string>
-    <string name="shortcut_purpose_start_front">This shortcut starts recording with the front camera.</string>
-    <string name="shortcut_purpose_stop">This shortcut stops the current recording.</string>
+    <string name="share_feedback">Feedback share kri</string>
+    <string name="shortcut_purpose_photo">Da shortcut da shata camera photo akhli aw FadCam/FadShot folder ke zakhira kwi.</string>
+    <string name="shortcut_purpose_photo_front">Da shortcut da mukhi camera photo akhli aw FadCam/FadShot folder ke zakhira kwi.</string>
+    <string name="shortcut_purpose_screenshot">Da shortcut screen capture kwi aw FadCam/FadShot folder ke zakhira kwi.</string>
+    <string name="shortcut_purpose_start">Da shortcut da shata camera sara recording pail kwi.</string>
+    <string name="shortcut_purpose_start_current">Da shortcut da currently selected camera mode sara recording pail kwi.</string>
+    <string name="shortcut_purpose_start_dual">Da shortcut da dual camera (PiP) recording pail kwi.</string>
+    <string name="shortcut_purpose_start_front">Da shortcut da mukhi camera sara recording pail kwi.</string>
+    <string name="shortcut_purpose_stop">Da shortcut da aawri recording band kwi.</string>
     <string name="shortcut_purpose_toggle">Ya shortuct che rekording pila kawi ya wadar kawi de ḍḍṉ cameral sara — de manual control pa khpaṉya Pila aw Wadar shortucts wakaṛ.</string>
-    <string name="shortcut_purpose_torch">This shortcut toggles the torch.</string>
-    <string name="shortcut_start_back">Shuru Shata</string>
-    <string name="shortcut_start_current">Shuru Current</string>
+    <string name="shortcut_purpose_torch">Da shortcut da torch jalbawal aw band kwi.</string>
+    <string name="shortcut_start_back">Back pail kri</string>
+    <string name="shortcut_start_current">Current pail kri</string>
     <string name="shortcut_toggle_recording">Pila / Wadar</string>
     <string name="shortcut_toggle_recording_long">Rekording pila aw ya wadar kawal</string>
-    <string name="shortcut_start_dual">Shuru Dual</string>
-    <string name="shortcut_start_front">Shuru Makhki</string>
-    <string name="shortcut_take_photo">Tasweer</string>
+    <string name="shortcut_start_dual">Dual pail kri</string>
+    <string name="shortcut_start_front">Front pail kri</string>
+    <string name="shortcut_take_photo">Photo</string>
     <string name="shortcut_take_photo_front">Selfie</string>
     <string name="shortcut_take_screenshot">FadRec</string>
-    <string name="shortcuts_add_to_home">Kor screen ta Zaat ka</string>
-    <string name="shortcuts_widgets_screen_title">Shortcuts &amp; Widgets</string>
+    <string name="shortcuts_add_to_home">Home screen ta ziyat kri</string>
+    <string name="shortcuts_widgets_screen_title">Shortcuts aw Widgets</string>
     <string name="shortcuts_and_widgets">Widgets</string>
-    <string name="shortcuts_choose_from_app_icons">App icons na intikhab ka</string>
-    <string name="shortcuts_choose_from_gallery">Gallery na intikhab ka</string>
-    <string name="shortcuts_choose_icon_desc">Intikhab Ka an icon for da shortcut. You can choose from the app\'s icon set or select an image from sta / khpal gallery.</string>
-    <string name="shortcuts_choose_icon_title">Change shortcut icon</string>
-    <string name="shortcuts_customize_action_change_icon">Icon badal ka</string>
-    <string name="shortcuts_customize_action_rename">Num Badal Ka</string>
-    <string name="shortcuts_customize_action_reset">Default ta Reset ka</string>
+    <string name="shortcuts_choose_from_app_icons">Da app icons lapa intikhab kri</string>
+    <string name="shortcuts_choose_from_gallery">Gallery lapa intikhab kri</string>
+    <string name="shortcuts_choose_icon_desc">Da shortcut lapa icon intikhab kri. Tase da app icons ya gallery lapa image intikhab kawali sei.</string>
+    <string name="shortcuts_choose_icon_title">Da shortcut icon badal kri</string>
+    <string name="shortcuts_customize_action_change_icon">Icon badal kri</string>
+    <string name="shortcuts_customize_action_rename">Nawm badal kri</string>
+    <string name="shortcuts_customize_action_reset">Default ta wapas kri</string>
     <string name="shortcuts_customize_dialog_save">Save Ka</string>
     <string name="shortcuts_customize_dialog_title">Shortcut num badal ka</string>
     <string name="shortcuts_customize_sheet_desc">Da de shortcut dapara custom num aw icon tanzim ka.</string>
-    <string name="shortcuts_customize_subtitle">Num aw icon</string>
-    <string name="shortcuts_customize_title">Khoso Ka</string>
-    <string name="shortcuts_helper_text">Pasa na shortcuts zaat ka. Agha da automation apps (masalan MacroDroid) sara ham kar kai che actions trigger kai da volume buttons mapping shan.</string>
+    <string name="shortcuts_customize_subtitle">Name aw icon</string>
+    <string name="shortcuts_customize_title">Customize</string>
+    <string name="shortcuts_helper_text">Shortcuts lapa ke ziraw. Dagha da automation apps (lapa MacroDroid) sara hum kar kawi, lapa da volume button mapping.</string>
     <string name="shortcuts_picture_category">Picture</string>
-    <string name="shortcuts_pin_to_home">Pin Shuru/Band/Torch to Kor</string>
+    <string name="shortcuts_pin_to_home">Start/Stop/Torch Home ta pin kri</string>
     <string name="shortcuts_rename_action_subtitle">Click to rename</string>
-    <string name="shortcuts_rename_action_title">Num Badal Ka</string>
-    <string name="shortcuts_rename_helper">Tip: Leave empty to use the default name.</string>
-    <string name="shortcuts_sheet_helper">Your launcher will prompt for placement.</string>
+    <string name="shortcuts_rename_action_title">Nawm badal kri</string>
+    <string name="shortcuts_rename_helper">Tip: Default nawm lapa khali parawe.</string>
+    <string name="shortcuts_sheet_helper">Launcher ba ta pa zay porse.</string>
     <string name="shortcuts_video_category">Video Recording</string>
     <string name="snap_guides">Snap Guides</string>
     <string name="sound_heading">Ghag during playback</string>
@@ -1930,15 +1930,15 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="storage_helper_current_custom_uri_prefix">URI:</string>
     <string name="storage_helper_primary">Intikhab ka che nawi recordings cherta save shi. Dakhili zakhira videos app ta private sawi; custom folder (SD card ya shared storage) no apps (masalan Gallery) ta zaher kai.</string>
     <string name="storage_helper_security">Nasihat: Privacy/speed dapara Dakhili istemal ka. Asan rasai aw sharing dapara Custom istemal ka.</string>
-    <string name="storage_option_change_custom">Custom Folder Badal Ka</string>
-    <string name="storage_option_clear_custom">Custom Folder Saaf Ka</string>
-    <string name="storage_option_select_custom">Khoso Zai Intikhab Ka</string>
+    <string name="storage_option_change_custom">Custom Folder badal kri</string>
+    <string name="storage_option_clear_custom">Custom Folder clear kri</string>
+    <string name="storage_option_select_custom">Custom Location intikhab kri</string>
     <string name="storage_option_switch_internal">Dakhili Zakhira ta Badal Ka</string>
-    <string name="storage_option_use_internal">Dakhili Zakhira Istemal Ka</string>
-    <string name="storage_sheet_title">Da Zakhira Zai</string>
+    <string name="storage_option_use_internal">Internal Storage use kri</string>
+    <string name="storage_sheet_title">Storage Location</string>
     <string name="storage_value_custom_prefix">Custom:</string>
     <string name="storage_value_internal">Da App Dakhili Zakhira</string>
-    <string name="storage_value_none">(Hes na)</string>
+    <string name="storage_value_none">(Hec)</string>
     <string name="storage_value_selected_folder">Selected Folder</string>
     <string name="stream_active">Active</string>
     <string name="stream_and_save">Stream &amp; Sabt Ka Ka Ka</string>
@@ -2031,12 +2031,12 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="theme_shadowalloy" translatable="false">Shadow Alloy</string>
     <string name="theme_silentforest" translatable="false">Silent Forest</string>
     <string name="theme_snowveil" translatable="false">Snow Veil</string>
-    <string name="timer_15_minutes">15 minutes</string>
-    <string name="timer_1_hour">1 hour</string>
+    <string name="timer_15_minutes">15 minuta</string>
+    <string name="timer_1_hour">1 sahat</string>
     <string name="timer_1_minute">1 minute</string>
-    <string name="timer_30_minutes">30 minutes</string>
-    <string name="timer_30_seconds">30 seconds</string>
-    <string name="timer_5_minutes">5 minutes</string>
+    <string name="timer_30_minutes">30 minuta</string>
+    <string name="timer_30_seconds">30 secona</string>
+    <string name="timer_5_minutes">5 minuta</string>
     <string name="timer_custom_calc_format">Will stop playback after %1$s (%2$.2f hours)</string>
     <string name="timer_custom_description">Da minute shumaar dakhil ka. Misaluna: 5 = 5 minutes (300 seconds). Timer ba da tso minutes pas playback band kai.</string>
     <string name="timer_custom_helper_static">Minute dakhil ka (pura shumaar). Landi calculator istemal ka che hours/minutes wuwiny.</string>
@@ -2048,11 +2048,11 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="timer_disabled_hint">Pasmanzar playback ghair faal de — timer istemal kolo dapara "Play in background" faal ka.</string>
     <string name="timer_hours_short">%1$dh</string>
     <string name="timer_minutes_short">%1$dm</string>
-    <string name="timer_off">Band</string>
-    <string name="timer_off_short">Band</string>
+    <string name="timer_off">Off</string>
+    <string name="timer_off_short">Off</string>
     <string name="timer_seconds_short">%1$ds</string>
-    <string name="tips_subtitle">Da madadgar istemal nasihatuna</string>
-    <string name="tips_title">Nasihatuna</string>
+    <string name="tips_subtitle">Ganm tawr tips</string>
+    <string name="tips_title">Tips</string>
     <string name="toast_default_playback_speed_set">Default playback suraat %1$s ta tanzim sho</string>
     <string name="toast_rename_with_copy">%1$s ta rename sho (duplicate num)</string>
     <string name="torch_apply">Tatbiq Ka</string>
@@ -2114,27 +2114,27 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="torch_timer_label">Khpala Band Kawalo Timer</string>
     <string name="torch_timer_off">Band</string>
     <string name="torch_timer_picker_helper">Timer only starts when the torch is on</string>
-    <string name="torch_unavailable">Torch da de camera lapara mojood nadi</string>
+    <string name="torch_unavailable">Da camera lapa torch nishta</string>
     <string name="trash_auto_delete_info_immediate">Items are deleted immediately.</string>
     <string name="trash_auto_delete_picker_helper">Intikhab ka che Trash ke items pa khpala delete kegi.</string>
     <string name="trash_item_thumbnail_desc">Trashed item thumbnail</string>
-    <string name="universal_back">Shata</string>
-    <string name="universal_close">Band Ka</string>
-    <string name="universal_confirm">Tasdiq Ka</string>
-    <string name="universal_delete_failed">Delete Ka Ka failed</string>
-    <string name="universal_deleted">Deleted</string>
-    <string name="universal_disable">Ghair Faal Ka</string>
-    <string name="universal_disabled">Ghair faal de</string>
-    <string name="universal_enable">Faal Ka</string>
-    <string name="universal_enabled">Faal de</string>
-    <string name="universal_enter_number">Yo numra dakhil ka</string>
+    <string name="universal_back">Wapas</string>
+    <string name="universal_close">Band kri</string>
+    <string name="universal_confirm">Confirm</string>
+    <string name="universal_delete_failed">Delete nasho</string>
+    <string name="universal_deleted">Delete shwe</string>
+    <string name="universal_disable">Disable</string>
+    <string name="universal_disabled">Disabled</string>
+    <string name="universal_enable">Enable</string>
+    <string name="universal_enabled">Enabled</string>
+    <string name="universal_enter_number">Shmira liap kri</string>
     <string name="universal_ok">OK</string>
-    <string name="universal_pause">Lag Odrawa</string>
+    <string name="universal_pause">Pause</string>
     <string name="universal_paused">Paused</string>
     <string name="universal_play">Play</string>
     <string name="universal_playing">Playing</string>
     <string name="universal_reset">Reset</string>
-    <string name="universal_stop">Band</string>
+    <string name="universal_stop">Stop</string>
     <string name="untitled_project">Untitled Project</string>
     <string name="update_sarcastic_heading">📦 Oh look, another update...</string>
     <string name="update_variation_1">Still on &lt;font color=\'#E43C3C\'>v%1$s&lt;/font&gt;? Nostalgic da.&lt;br&gt;Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font&gt; is out there making waves. Time to catch up!</string>
@@ -2148,21 +2148,21 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="video_info_codec">Codec</string>
     <string name="video_info_copy_clipboard">Clipboard ta Copy ka</string>
     <string name="video_info_copy_subtitle">Copy Ka video information</string>
-    <string name="video_info_duration">Wakh</string>
-    <string name="video_info_file_name">Da File Num</string>
-    <string name="video_info_file_path">Da File Patta</string>
-    <string name="video_info_file_size">Da File Qadd</string>
+    <string name="video_info_duration">Duration</string>
+    <string name="video_info_file_name">File Name</string>
+    <string name="video_info_file_path">File Path</string>
+    <string name="video_info_file_size">File Size</string>
     <string name="video_info_fps">Frame Rate</string>
-    <string name="video_info_geotag">Mawqeiyat</string>
-    <string name="video_info_last_modified">Akhar Tabdeel</string>
-    <string name="video_info_no_location">Kho mawqeiyat data nadi</string>
+    <string name="video_info_geotag">Location</string>
+    <string name="video_info_last_modified">Last Modified</string>
+    <string name="video_info_no_location">Location data nishta</string>
     <string name="video_info_resolution">Resolution</string>
-    <string name="video_info_unknown">Na Maloom</string>
-    <string name="video_menu_copy_filename">Copy Ka Filename</string>
-    <string name="video_menu_info">Maloomat</string>
+    <string name="video_info_unknown">Nakhat</string>
+    <string name="video_menu_copy_filename">File name copy kri</string>
+    <string name="video_menu_info">Informal</string>
     <string name="video_menu_mark_unviewed">Mark as Unviewed</string>
     <string name="video_menu_mark_viewed">Mark as Viewed</string>
-    <string name="video_menu_open_with">Sara khola…</string>
+    <string name="video_menu_open_with">Sara khuly kri...</string>
     <string name="video_menu_save_copy">Gallery ta Copy ka</string>
     <string name="video_menu_save_copy_desc">Downloads/FadCam ki yo copy jor ka (original file pati de)</string>
     <string name="video_menu_save_copy_or_move_title">Gallery ta Save ka</string>
@@ -2205,7 +2205,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="video_stabilization_unsupported_banner">Stabilization: sta da kachalu pa telefon ke na mlatir kigi. Da hardware gunah da, da mung na.</string>
     <string name="video_stabilization_unsupported_short">Na mlatir shway</string>
     <string name="view_mode_grid">Grid</string>
-    <string name="view_mode_list">Fehrist</string>
+    <string name="view_mode_list">List</string>
     <string name="warning_temp_file_detail"><![CDATA[
         <b>IMPORTANT NOTE:</b><br/>
         This is an <b>unprocessed temporary file</b>. Video processing (like adding a watermark) may have failed or been interrupted.<br/><br/>
@@ -2273,10 +2273,10 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="watermark_compass_off">Band</string>
     <string name="watermark_compass_on_sensor">On — Direction from device compass sensor</string>
     <string name="watermark_compass_title">Compass Samt</string>
-    <string name="watermark_custom_text_empty">Tanzim na shwi</string>
-    <string name="watermark_custom_text_hint">Custom text dakhil ka</string>
+    <string name="watermark_custom_text_empty">Not set</string>
+    <string name="watermark_custom_text_hint">Custom text liap kri</string>
     <string name="watermark_custom_text_title">Custom Watermark Text</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message">Watermark band (pa recording ke watermark not appear).</string>
     <string name="watermark_gps_disabled_banner_message">Location-dependent watermark features ba zaher na shi hatta che device location enable na shi</string>
     <string name="watermark_gps_disabled_home_toast">Location-dependent watermark features enabled de kho GPS band de. Device location faal ka che agha kar kawi.</string>
     <string name="watermark_gps_disabled_warning">⚠ GPS band de — da feature dapara device location enable ka</string>
@@ -2286,7 +2286,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="watermark_noise_off">Band</string>
     <string name="watermark_noise_on">On — Ambient sound level from microphone</string>
     <string name="watermark_noise_title">Da Shor Kappan (dB)</string>
-    <string name="watermark_options_heading">Intikhabuna</string>
+    <string name="watermark_options_heading">Options</string>
     <string name="watermark_preview_heading">Preview</string>
     <string name="watermark_preview_sample_fadcam">Captured by FadCam - %1$s</string>
     <string name="watermark_preview_sample_timeonly">%1$s</string>
@@ -2342,10 +2342,10 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="widget_time_format_12h">12-hour (3:30 PM)</string>
     <string name="widget_time_format_24h">24-hour (15:30)</string>
     <string name="widget_time_format_title">Wakh Format</string>
-    <string name="widgets_helper_text">Quick actions kor screen ta pin ka che osani rasai da para.</string>
-    <string name="widgets_pin_fallback">Che prompt na zaher shi, kor screen ogad dab ka, Widgets khola, aw FadCam Clock widget drag ka.</string>
-    <string name="widgets_pin_unsupported">Pinning widgets sta launcher lado support na shi.</string>
-    <string name="zoom_not_available_toast">Zoom mojood nadi</string>
+    <string name="widgets_helper_text">Home screen ta quick actions pin kri, instant access lapa.</string>
+    <string name="widgets_pin_fallback">Ka prompt not appear, Home screen long-press kri, widgets khuly kri, aw manually ziyat kri.</string>
+    <string name="widgets_pin_unsupported">Sta launcher da widgets pin support na kwi.</string>
+    <string name="zoom_not_available_toast">Zoom nishta</string>
     <string name="zoom_slider_helper">Recording dapara zoom level adjust ka. Ultra-wide lens recordings dapara, 0.5x option istemal ka che ultra-wide field of view sara record kae.</string>
     <string name="zoom_slider_title">Zoom Ratio</string>
     <string name="export_center">Export Center</string>
@@ -3212,7 +3212,7 @@ Da tase da hamisha paara.</string>
     <string name="watermark_preview_funny">For Real? :( \n    ＞﹏＜</string>
     <string name="review_dialog_title">Review lika</string>
     <string name="report_dialog_title">Bug report / Feature request</string>
-    <string name="button_setting_report">Bug report / Feature request</string>
+    <string name="button_setting_report">Report an issue</string>
     <string name="report_subtitle">Issue tracker pranzi</string>
     <string name="review_dialog_body">Da pa browser ke da Google form pranzi, chera ta da FadCam pa haka khpal feedback share kawalai she.</string>
     <string name="report_dialog_body">Da pa browser ke da GitHub issue tracker pranzi. Da laga post kawlo lapara GitHub account ta zarurat da.</string>
@@ -3378,4 +3378,15 @@ Da tase da hamisha paara.</string>
     <string name="shortcut_camera_switch">بدلول</string>
     <string name="shortcut_camera_switch_long">مخکینۍ/شاته کامره بدله کړئ</string>
     <string name="shortcut_purpose_camera_switch">دا لنډلار د مخکینۍ او شاتې کامرې ترمنځ بدلون کوي — د ثبت پرمهال ژوندی، یا د راتلونکي ثبت لپاره خوندي شوې کامره.</string>
+    <string name="deleting">Delete</string>
+    <string name="records_hide_details_title">Details pin kri</string>
+    <string name="records_hide_details_desc">Sold thumbnails</string>
+    <string name="open_settings">Settings khuly kri</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="save">Save</string>
+    <string name="ok">OK</string>
+    <string name="retry">Retry</string>
+    <string name="yes">Hoo</string>
+    <string name="no">Na</string>
 </resources>
