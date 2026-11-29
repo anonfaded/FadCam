@@ -78,7 +78,7 @@
     <string name="resolution_subtitle_current">Yawaz da aanwaany kamera saar kaar kawi</string>
     <string name="resolution_helper_all">Hagh resolution ki che "Duwe Kamera" di, da makhki aw shata kamaruno pa lar malati ki aw da recording pa wakht ke da kamara badalwalo (live switching) ijazat warkawi. Hagh resolution ki che "Current Camera" di, yawaz da aanwaany intikhab shawi kamera saar kaar kawi.</string>
     <string name="note_quailty">Quality intikhab kai\n(Default: HD)</string>
-    <string name="setting_watermark">Watermark</string>
+    <string name="setting_watermark">Obo Nishan</string>
     <string name="note_watermark">Watermark option intikhab kai\n(Default: Timestamp sara da FadCam)</string>
     <string name="note_watermark_extra">Oke zar video save kol we, nu \'No Watermark\' intekhab kae. Watermark am add kol gware? Nu byam hes khabara nada, bs lag wakh ba der akhli!</string>
     <string name="setting_location_title">Da Location Data</string>
@@ -141,7 +141,7 @@
     <string name="thankyou_msg">FadCam istemal kolo dapara manana!</string>
     <string name="settings_title">Tanzimaat</string>
     <string name="array_watermark_time_fadcam">Wakh, sara da Fadcam</string>
-    <string name="array_watermark_timeonly">Timestamp</string>
+    <string name="array_watermark_timeonly">Da wakht nishan</string>
     <string name="array_watermark_nomark">Bla watermark</string>
     <string name="toast_video_not_found">Error: Video milao na shwa</string>
     <string name="toast_video_saved">Video ~/Downloads/FadCam folder ki save shwa</string>
@@ -386,7 +386,7 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="note_hide_stop_button">Pa notification ke da bandawalo button pat kai\n(Default: Disabled)</string>
     <string name="notification_preview">Da notification namoona</string>
     <string name="notification_preview_title">Namoona</string>
-    <string name="notification_video_recording">Video recording</string>
+    <string name="notification_video_recording">Da video sabt</string>
     <string name="notification_video_recording_paused_description">Recording lag odrawa sho</string>
     <string name="notification_video_recording_progress_description">Recording rawan de</string>
     <string name="notification_stop">BAND</string>
@@ -402,7 +402,7 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="setting_notification_customization_description">Da recording notification zaher badal ka</string>
     <string name="notification_preset_title">Da Notification Preset</string>
     <string name="notification_preset_description">Da notification zaher tsanga wi entekhab ka</string>
-    <string name="notification_preset_default">Default (Recording)</string>
+    <string name="notification_preset_default">Asli (Sabt)</string>
     <string name="notification_preset_system_update">Da System Update</string>
     <string name="notification_preset_downloading">Download Kawol</string>
     <string name="notification_preset_syncing">Data Sync Kawol</string>
@@ -417,9 +417,9 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="notification_setup_cancel">Laghwa Ka</string>
     <string name="notification_settings_saved">Da notification tanzimaat sabt shwal</string>
     <!-- Additional Notification Customization Strings -->
-    <string name="notification_channel_recording">%s Recording</string>
+    <string name="notification_channel_recording">%s Sabt</string>
     <string name="notification_channel_system_updates">Da System Updates</string>
-    <string name="notification_channel_downloads">Downloads</string>
+    <string name="notification_channel_downloads">Downloaduna</string>
     <string name="notification_channel_data_sync">Data sync</string>
     <string name="notification_channel_generic">Da Notification Service</string>
     <string name="notification_channel_description">Da service notification</string>
@@ -433,7 +433,7 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="notification_title_system_update">Da System Update</string>
     <string name="notification_title_downloading">Download Kawol</string>
     <string name="notification_title_syncing">Data Sync Kawol</string>
-    <string name="notification_title_custom_default">Notification</string>
+    <string name="notification_title_custom_default">Khabartya</string>
     <string name="video_menu_upload_youtube">YouTube ta porta krray</string>
     <string name="video_menu_upload_drive">Google Drive ta porta krray</string>
     <string name="toast_no_youtube_app">Da YouTube application o na mundal sho</string>
@@ -464,8 +464,8 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="ae_lock_title">AE band liba</string>
     <string name="af_continuous_description">Camera pa khpala focus continuously adjust kawi. Manual focus dapara preview bandi tap ka.</string>
     <string name="af_manual_description">Focus band de. Manual focus kolo dapara preview bandi tap ka.</string>
-    <string name="af_manual_title">Locked Focus</string>
-    <string name="af_mode_title">Auto Focus Mode</string>
+    <string name="af_manual_title">Band Focus</string>
+    <string name="af_mode_title">Auto Focus tarz</string>
     <string name="annotation_notification_hide_menu">Menu pat ka</string>
     <string name="annotation_notification_show_menu">Menu woyai</string>
     <string name="annotation_tools">Annotashun Tools</string>
@@ -477,11 +477,11 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="tab_lock_unlock">Khol krai</string>
     <string name="applock_helper_manage_disabled">Tab Lock PIN tanzim sho. Toggle on ka, tse pa khwakh tabs PIN darkar wi.</string>
     <string name="applock_set_pin_enable">Tanzim ka &amp; faal ka</string>
-    <string name="arabic_date_description_english">Full English</string>
+    <string name="arabic_date_description_english">Pura English</string>
     <string name="arabic_date_format_description">Intikhab Ka how to display the Islamic date</string>
     <string name="arabic_date_format_title">Arabic Tarikh Format</string>
-    <string name="arabic_date_full_arabic">Full Arabic</string>
-    <string name="arabic_date_full_english">Full English</string>
+    <string name="arabic_date_full_arabic">Pura Arabi</string>
+    <string name="arabic_date_full_english">Pura English</string>
     <string name="audio_device_type_external">Baranai microphone</string>
     <string name="audio_waveform_subtitle">Da progress bar bandi da ghag visualization woyai</string>
     <string name="audio_waveform_title">Da Ghag Waveform</string>
@@ -491,7 +491,7 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="background_playback_helper_picker">Kala che faal wi, audio ba jari wi hatta che app na watan shi ya screen band kae.</string>
     <string name="background_playback_timer_helper">Intikhab Ka how long playback should continue in background before automatically stopping. Intikhab Ka Off to disable.</string>
     <string name="background_playback_timer_title">Pasmanzar playback timer</string>
-    <string name="background_playback_timer_title_short">Playback timer</string>
+    <string name="background_playback_timer_title_short">Da playback wakht</string>
     <string name="background_playback_title">Background ke play kri</string>
     <string name="background_restore_progress">Da %1$s pasmanzar ki restore kegi…</string>
     <string name="battery_estimate_disclaimer" formatted="false">Based on real-world test: 8 hours continuous streaming with 61% battery drain on a 5000mAh device. Update sta / khpal device capacity below for personalized estimates.</string>
@@ -500,9 +500,9 @@ Tawsiya shwee: 192000 bps, 48000 Hz da aksar karwonko lapara.</string>
     <string name="button_copy">Copy Ka</string>
     <string name="button_gallery">Gallery khuly kri</string>
     <string name="button_scan_again">Bya scan ka</string>
-    <string name="button_settings_cam_dual">Dual (PiP)</string>
+    <string name="button_settings_cam_dual">Duwe (PiP)</string>
     <string name="button_share">Share Ka</string>
-    <string name="button_torch">Torch</string>
+    <string name="button_torch">Tsiragh</string>
     <string name="camera_error_device">Da camera device ghalati</string>
     <string name="camera_error_disabled">Camera band da</string>
     <string name="camera_error_in_use">Camera bal app karawi</string>
@@ -549,7 +549,7 @@ H.265 is not compatible with browser players.
 Would you like to switch to H.264 and start recording?</string>
     <string name="coming_soon_toast">Zur razee! In Sha Allah</string>
     <string name="controls_hide_delay_helper">Intikhab ka che player controls pa tso seconds zaher pati wi auto-hiding na pesh. Controls zaher sawalo dapara Off tanzim ka.</string>
-    <string name="controls_hide_delay_subtitle">%1$ds</string>
+    <string name="controls_hide_delay_subtitle">%1$dsn</string>
     <string name="controls_hide_delay_title">Controls pat kawalo dair</string>
     <string name="debug_log_delete_subtitle">Lere Ka the log file from storage</string>
     <string name="debug_log_delete_title">Debug Log Delete Ka</string>
@@ -1094,8 +1094,8 @@ Fun fact: 10/Jul/2024 04:47 PM wakht ke FadCam v1.0 first shipped.</string>
     <string name="intel_zone_desc_v2">Sta camera view 9 zones ke taksim shwi. Zeati roghan = pa agha hissa ke zeati activity detect shwi.</string>
     <string name="keep_screen_on_helper_picker">Kala che faal wi, screen ba video chalao wakht ke na wridegi.</string>
     <string name="keep_screen_on_title">Screen beedar sate</string>
-    <string name="lab_hide_thumbnails_redacted">REDACTED</string>
-    <string name="lab_hide_thumbnails_title">Classified Mode</string>
+    <string name="lab_hide_thumbnails_redacted">PENHAN SHWE</string>
+    <string name="lab_hide_thumbnails_title">Penhan Halat</string>
     <string name="lab_section_about">Maloomat</string>
     <string name="label_recommended">(Woroswaki)</string>
     <string name="location_format_address">Pura Pata</string>
@@ -1176,7 +1176,7 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="motion_lab_set_value_row_title">Qimat tanzim ka</string>
     <string name="motion_lab_status_disabled">Ghair faal de</string>
     <string name="motion_lab_title">Harkat Lab</string>
-    <string name="automation_title">Automation</string>
+    <string name="automation_title">Otomasyun</string>
     <string name="automation_row_subtitle">MacroDroid aw tasker lapa shortcuts</string>
     <string name="setting_volume_shutter_title">Volume shutter</string>
     <string name="setting_volume_shutter_summary">Da volume tano da khor tab ke da camera shutter pa shey kar kawi</string>
@@ -1189,7 +1189,7 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="audio_vision_row_subtitle">Kala awaz wasta shi recording shuru kawal</string>
     <string name="scheduled_recording_title">Waqt Tain Shwe Recording</string>
     <string name="scheduled_recording_row_subtitle">Recording pa muqarrara waqto ke khpalkar shuru au band kawal</string>
-    <string name="profiles_title">Profiles</string>
+    <string name="profiles_title">Profailuna</string>
     <string name="profiles_row_subtitle">Save aw load recording settings</string>
     <string name="motion_lab_trigger_any_motion">Har Harkat</string>
     <string name="motion_lab_trigger_any_motion_desc">Kala che movement detect shi, da aam CCTV motion camera shan shuru kai.</string>
@@ -1264,13 +1264,13 @@ Intent-based automation support (Tasker, MacroDroid, etc.) da Mini Apps programm
     <string name="preview_state_enable">Faal Ka</string>
     <string name="previous">Pesh</string>
     <string name="privacy_black_enable_needed_hint">Pehla Security Settings ke Privacy Black Screen faal ka</string>
-    <string name="privacy_black_gesture_long">Long Press to Exit</string>
-    <string name="privacy_black_gesture_swipe">Swipe Up to Exit</string>
-    <string name="privacy_black_gesture_triple">Triple Tap to Exit</string>
+    <string name="privacy_black_gesture_long">Da watan lapara owgad tap ka</string>
+    <string name="privacy_black_gesture_swipe">Da watan lapara pa bara swipe ka</string>
+    <string name="privacy_black_gesture_triple">Da watan lapara drey wara tap ka</string>
     <string name="privacy_black_gestures_helper">Intikhab ka che kom gestures Privacy Black Mode na watan kolo dapara istemal shi.
 
 Yadona: La na yao exit method faal pati shi che bended na shi!</string>
-    <string name="privacy_black_gestures_title">Exit Methods</string>
+    <string name="privacy_black_gestures_title">Watan Kawalo Lari</string>
     <string name="privacy_black_mode_disabled_toast">Privasy Mode Ghair faal de</string>
     <string name="privacy_black_mode_enable_title">Privacy Black Mode Faal Ka</string>
     <string name="privacy_black_mode_enabled_toast">Privasy Mode Faal de</string>
@@ -1287,11 +1287,11 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="project_naming_message">Give sta / khpal project a memorable name and description to organize sta / khpal recordings</string>
     <string name="qr_result_scanned_label">Scan shwe</string>
     <string name="quick_speed_helper">Quick Speed sirf os wakht istemal kai kala ta playback wakht ke dab aw ogad kai.</string>
-    <string name="quick_speed_option_custom">Custom</string>
-    <string name="quick_speed_option_default">2x (Default)</string>
+    <string name="quick_speed_option_custom">Khoso</string>
+    <string name="quick_speed_option_default">2x (Asli)</string>
     <string name="quick_speed_title">Quick Suraat</string>
     <string name="readme_discord_subtitle">Community sara yawtshe kri</string>
-    <string name="readme_website_subtitle">Official site</string>
+    <string name="readme_website_subtitle">Rasmi webpana</string>
     <string name="recording_controls">Da recording controls</string>
     <string name="recording_elapsed_time">Tir shwe wakht</string>
     <string name="recording_estimated_time">Andaza wakht</string>
@@ -1449,7 +1449,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="rename_dialog_hint">Nawai num</string>
     <string name="rename_dialog_negative">Laghwa Ka</string>
     <string name="rename_dialog_positive">Num Badal Ka</string>
-    <string name="rename_dialog_toast_success">✏️ Renamed to: %1$s</string>
+    <string name="rename_dialog_toast_success">✏️ Noom badal shwa: %1$s</string>
     <string name="rename_layer_message">Da layer dapara nawai num olekai</string>
     <string name="rename_layer_title">Layer Num Badal Ka</string>
     <string name="rename_page_message">Da safha dapara nawai num olekai</string>
@@ -1465,17 +1465,17 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="restore_destination_title">Intikhab Ka Berta Restore Ka Mawqeiyat</string>
     <string name="restore_error_message">Fail Sho to restore some items</string>
     <string name="restore_progress_title">Files restore kigi</string>
-    <string name="row_bitrate_title">Bitrate</string>
-    <string name="row_camera_title">Camera</string>
-    <string name="row_codec_title">Codec</string>
+    <string name="row_bitrate_title">Bitreyt</string>
+    <string name="row_camera_title">Kamera</string>
+    <string name="row_codec_title">Kodek</string>
     <string name="row_frame_rate_title">Frame rate</string>
     <string name="row_input_source_title">Dakhelegi Manba</string>
-    <string name="row_lens_title">Lens</string>
+    <string name="row_lens_title">Adsa</string>
     <string name="row_raw_audio_title">Kham Audio</string>
     <string name="raw_audio_banner">Da da wusiya ke de kham audio shantun na she</string>
     <string name="row_orientation_title">Samt</string>
     <string name="row_record_audio_title">Ghag Record Ka</string>
-    <string name="row_resolution_title">Resolution</string>
+    <string name="row_resolution_title">Resolushun</string>
     <string name="row_video_splitting_title">Video Taqsimolo</string>
 
     <string name="maximum_recording_duration_title">د ثبت اعظمي موده</string>
@@ -1534,7 +1534,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="seek_amount_custom">Khoso</string>
     <string name="seek_amount_custom_title">Custom seek seconds</string>
     <string name="seek_amount_helper">Intikhab ka che rewind/forward buttons aw double-tap tso seconds seek kai.</string>
-    <string name="seek_amount_subtitle">%1$ds</string>
+    <string name="seek_amount_subtitle">%1$dsn</string>
     <string name="seek_amount_title">Seek Andaza</string>
     <string name="setting_cloak_recents_helper">Da app preview pa recent apps ke pat kai aw pa app ke screenshots block kai. Da hassas content da app switcher ke akhestelo ya zaher kolo na sari kai.</string>
     <string name="setting_cloak_recents_switch">Pat Ka preview</string>
@@ -1589,11 +1589,11 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="settings_audio_title">Da Ghag Tanzimaat</string>
     <string name="settings_location_watermark_title">Mawqeiyat Watermark</string>
     <string name="settings_notifications_subtitle">Recording aw preset</string>
-    <string name="settings_section_app">App</string>
+    <string name="settings_section_app">Aplikishan</string>
     <string name="settings_security_title">Amniyat</string>
     <string name="settings_video_title">Video recording</string>
     <string name="settings_watermark_subtitle">Branding overlay mode</string>
-    <string name="settings_watermark_title">Watermark</string>
+    <string name="settings_watermark_title">Obo Nishan</string>
     <string name="share_feedback">Feedback share kri</string>
     <string name="shortcut_purpose_photo">Da shortcut da shata camera photo akhli aw FadCam/FadShot folder ke zakhira kwi.</string>
     <string name="shortcut_purpose_photo_front">Da shortcut da mukhi camera photo akhli aw FadCam/FadShot folder ke zakhira kwi.</string>
@@ -1613,7 +1613,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="shortcut_start_front">Front pail kri</string>
     <string name="shortcuts_add_to_home">Home screen ta ziyat kri</string>
     <string name="shortcuts_widgets_screen_title">Shortcuts aw Widgets</string>
-    <string name="shortcuts_and_widgets">Widgets</string>
+    <string name="shortcuts_and_widgets">Widgetuna</string>
     <string name="shortcuts_choose_from_app_icons">Da app icons lapa intikhab kri</string>
     <string name="shortcuts_choose_from_gallery">Gallery lapa intikhab kri</string>
     <string name="shortcuts_choose_icon_desc">Da shortcut lapa icon intikhab kri. Tase da app icons ya gallery lapa image intikhab kawali sei.</string>
@@ -1627,7 +1627,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="shortcuts_customize_subtitle">Name aw icon</string>
     <string name="shortcuts_customize_title">Khoso Ka</string>
     <string name="shortcuts_helper_text">Shortcuts lapa ke ziraw. Dagha da automation apps (lapa MacroDroid) sara hum kar kawi, lapa da volume button mapping.</string>
-    <string name="shortcuts_picture_category">Picture</string>
+    <string name="shortcuts_picture_category">Tasweer</string>
     <string name="shortcuts_pin_to_home">Start/Stop/Torch Home ta pin kri</string>
     <string name="shortcuts_rename_action_subtitle">Da nawm badalolo lapa click ka</string>
     <string name="shortcuts_rename_action_title">Nawm badal kri</string>
@@ -1649,10 +1649,10 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="storage_option_switch_internal">Dakhili Zakhira ta Badal Ka</string>
     <string name="storage_option_use_internal">Internal Storage use kri</string>
     <string name="storage_sheet_title">Da Zakhira Zai</string>
-    <string name="storage_value_custom_prefix">Custom:</string>
+    <string name="storage_value_custom_prefix">Khoso:</string>
     <string name="storage_value_internal">Da App Dakhili Zakhira</string>
     <string name="storage_value_none">(Hec)</string>
-    <string name="storage_value_selected_folder">Selected Folder</string>
+    <string name="storage_value_selected_folder">Intikhab Shwi Folder</string>
     <string name="stream_active">Faal</string>
     <string name="stream_and_save">Stream &amp; Sabt Ka Ka Ka</string>
     <string name="stream_and_save_desc">Stream ka aw recording zakhira ke save ka</string>
@@ -1743,11 +1743,11 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="timer_custom_low_hint">Der lag timers ba expected na pesh playback band kai shi.</string>
     <string name="timer_custom_placeholder">lapa 5 (daqiqe)</string>
     <string name="timer_disabled_hint">Pasmanzar playback ghair faal de — timer istemal kolo dapara "Play in background" faal ka.</string>
-    <string name="timer_hours_short">%1$dh</string>
-    <string name="timer_minutes_short">%1$dm</string>
+    <string name="timer_hours_short">%1$dsaa</string>
+    <string name="timer_minutes_short">%1$ddq</string>
     <string name="timer_off">Band</string>
     <string name="timer_off_short">Band</string>
-    <string name="timer_seconds_short">%1$ds</string>
+    <string name="timer_seconds_short">%1$dsn</string>
     <string name="tips_subtitle">Ganm tawr tips</string>
     <string name="tips_title">Nasihatuna</string>
     <string name="toast_default_playback_speed_set">Default playback suraat %1$s ta tanzim sho</string>
@@ -1755,21 +1755,21 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="torch_apply">Tatbiq Ka</string>
     <string name="torch_back">Shaata Torch</string>
     <string name="torch_both">Torchana dawa</string>
-    <string name="torch_brightness">Brightness</string>
+    <string name="torch_brightness">Roshnaai</string>
     <string name="torch_cancel">Laghwa Ka</string>
-    <string name="torch_color">Color</string>
+    <string name="torch_color">Rang</string>
     <string name="torch_front">Makhki Torch</string>
     <string name="torch_options_title">Torch Intikhabuna</string>
     <string name="torch_pattern_morse">Morse code</string>
     <string name="torch_pattern_steady">Sawab</string>
-    <string name="torch_pattern_strobe">Strobe</string>
-    <string name="torch_patterns">Patterns</string>
+    <string name="torch_pattern_strobe">Taiz Ronai</string>
+    <string name="torch_patterns">Patternuna</string>
     <string name="torch_recording_note">Pa recording wakht ke torch badlolai na shi</string>
     <string name="torch_screen_light_label">Screen light</string>
     <string name="torch_select_source">Intikhab Ka Torch Manba:</string>
     <string name="torch_shortcut_disabled">Torch toggle os waqt mojood nadi</string>
-    <string name="torch_shortcut_long_label">Toggle Torch</string>
-    <string name="torch_shortcut_short_label">Torch</string>
+    <string name="torch_shortcut_long_label">Tsiragh badal ka</string>
+    <string name="torch_shortcut_short_label">Tsiragh</string>
     <string name="torch_status_off">Band</string>
     <string name="torch_status_on">Faal</string>
     <string name="torch_tap_to_enable">Chalolo lapa tap ka</string>
@@ -1818,9 +1818,9 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="universal_enabled">Faal de</string>
     <string name="universal_enter_number">Shmira liap kri</string>
     <string name="universal_paused">Pase de</string>
-    <string name="universal_play">Play</string>
+    <string name="universal_play">Chalu Ka</string>
     <string name="universal_playing">Play kigi</string>
-    <string name="universal_reset">Reset</string>
+    <string name="universal_reset">Byarta Ka</string>
     <string name="universal_stop">Band</string>
     <string name="untitled_project">Be-nawma project</string>
     <string name="update_variation_1">Still on &lt;font color=\'#E43C3C\'>v%1$s&lt;/font&gt;? Nostalgic da.&lt;br&gt;Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font&gt; is out there making waves. Time to catch up!</string>
@@ -1885,7 +1885,7 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="video_stabilization_footer">Da las rasedawal pa electronic (EIS) aw optical (OIS) stabilization sar sta videoyono sabata sata. Da dai kaar de lapara da frame yawa kach portion prun keegi.</string>
     <string name="video_stabilization_unsupported_banner">Stabilization: sta da kachalu pa telefon ke na mlatir kigi. Da hardware gunah da, da mung na.</string>
     <string name="video_stabilization_unsupported_short">Na mlatir shway</string>
-    <string name="view_mode_grid">Grid</string>
+    <string name="view_mode_grid">Jaal</string>
     <string name="view_mode_list">Fehrist</string>
     <string name="warning_temp_file_detail"><![CDATA[
         <b>IMPORTANT NOTE:</b><br/>
@@ -1929,9 +1929,9 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="watch_settings_camera">Kamera</string>
     <string name="watch_settings_security">Amniyat</string>
     <string name="watch_settings_title">Tanzimaat</string>
-    <string name="watch_settings_video">Video</string>
+    <string name="watch_settings_video">Widyo</string>
     <string name="watch_status_paused">⏸ WAQFA</string>
-    <string name="watch_status_recording">● REC</string>
+    <string name="watch_status_recording">● SABT</string>
     <string name="watch_storage_desc">Zakhira</string>
     <string name="watch_trash_delete_all">Tol Delete Ka</string>
     <string name="watch_trash_delete_one">Pa daimi tawga delete ka</string>
@@ -1981,7 +1981,7 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="watermark_weather_title">Mausam</string>
     <string name="waveform_helper_text">Control kai che audio waveform visualization pa progress bar ke video playback wakht ke zaher shi ke na.</string>
     <string name="waveform_switch_label">Audio Waveform Faal Ka</string>
-    <string name="website_title">Website</string>
+    <string name="website_title">Webpana</string>
     <string name="whats_new_no_browser">Da link paųčhelawalo kompyutar nay mung</string>
     <string name="whats_new_title">Nawi shta?</string>
     <string name="widget_arabic_date_format_title">Arabic Tarikh Format</string>
@@ -1991,20 +1991,20 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="widget_branding_disabled">Ghair faal de</string>
     <string name="widget_branding_enabled">Faal de (with Tiyar Pasmanzar)</string>
     <string name="widget_branding_requires_background">Requires Tiyar Pasmanzar</string>
-    <string name="widget_branding_title">FadSecLab Branding</string>
-    <string name="widget_clock_title">Clock widget</string>
+    <string name="widget_branding_title">Da FadSecLab nishan</string>
+    <string name="widget_clock_title">Da saat widget</string>
     <string name="widget_label_clock">Gharyee</string>
     <string name="widget_customize_action_label">Khoso Ka</string>
     <string name="widget_customize_action_subtitle">Wakh, tarikh, aw theme intikhabuna</string>
     <string name="widget_customize_description">Khoso Ka how sta / khpal clock widget displays time and date</string>
     <string name="widget_customize_title">Clock Widget Khoso Ka</string>
-    <string name="widget_date_format_sample">Aug 13, 2025</string>
+    <string name="widget_date_format_sample">13 Agast 2025</string>
     <string name="widget_date_format_title">Tarikh Format</string>
     <string name="widget_option_disabled">Ghair faal de</string>
     <string name="widget_option_enabled">Faal de</string>
     <string name="widget_show_date_title">Tarikh Woyai</string>
-    <string name="widget_time_format_12h">12-hour (3:30 PM)</string>
-    <string name="widget_time_format_24h">24-hour (15:30)</string>
+    <string name="widget_time_format_12h">12 saata (3:30 maspakhin)</string>
+    <string name="widget_time_format_24h">24 saata (15:30)</string>
     <string name="widget_time_format_title">Wakh Format</string>
     <string name="widgets_helper_text">Home screen ta quick actions pin kri, instant access lapa.</string>
     <string name="widgets_pin_fallback">Ka prompt not appear, Home screen long-press kri, widgets khuly kri, aw manually ziyat kri.</string>
@@ -2146,19 +2146,19 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
 
     <string name="remote_enter_mah_hint">mAh dakhel ka (1000-10000)</string>
 
-    <string name="sidebar_profiles">Profiles</string>
+    <string name="sidebar_profiles">Profailuna</string>
 
     <string name="sidebar_profiles_desc">Recording presets save aw load ka pa yaw sal wakht</string>
 
     <string name="sidebar_update_available">Update Mojood</string>
 
-    <string name="sidebar_stable_release">Stable Release</string>
+    <string name="sidebar_stable_release">Sabit version</string>
 
-    <string name="sidebar_beta_release">Beta Release</string>
+    <string name="sidebar_beta_release">Beta version</string>
 
 
 
-    <string name="update_pro_title">FadCam Pro Update</string>
+    <string name="update_pro_title">Da FadCam Pro update</string>
     <string name="update_pro_desc">Da FadCam Pro yo nawai version mojood sho.\n\nDa free karkono dapara, stable release ba taqriban 60 wruro ke kigi. Pro karkono updates fauren wala kige.</string>
 
     <string name="update_get_pro">FadCam Pro wala ka</string>
@@ -2251,7 +2251,7 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
 
     <!-- Appearance Settings -->
     <string name="settings_appearance_title">Zahiri</string>
-    <string name="setting_theme">Theme</string>
+    <string name="setting_theme">Da App Zaher</string>
     <string name="setting_language">Zhaba</string>
     <string name="setting_app_icon">App icon</string>
     <string name="setting_splash_screen">Da Start Screen</string>
@@ -2282,7 +2282,7 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="about_beta_available">\n\nBeta v%s mojood de</string>
     <string name="about_dialog_error">Ghalati</string>
     <string name="about_get_beta">Beta Wala Ka</string>
-    <string name="about_fadcam_feedback">FadCam Feedback</string>
+    <string name="about_fadcam_feedback">Da FadCam raya</string>
 
     <!-- Video split sizes -->
     <string name="video_split_enabled_format">Faal De (%s)</string>
@@ -2303,9 +2303,9 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="annotation_quick_access">Zarur Rasai</string>
     <string name="annotation_annotate">Tashrih Kawl</string>
     <string name="annotation_enable_tools">Alate Faal Kawl</string>
-    <string name="annotation_canvas">Canvas</string>
+    <string name="annotation_canvas">Kanwas</string>
     <string name="annotation_toggle_visibility">Lidwak aw Pat Kawl</string>
-    <string name="annotation_project">Project</string>
+    <string name="annotation_project">Projekt</string>
     <string name="annotation_untitled_project">Na Num Project</string>
     <string name="annotation_tap_to_add_desc">Tafseel zaydo kawlo dapara tap ka</string>
     <string name="annotation_manage_projects">Projects Mudir Kawl</string>
@@ -2367,7 +2367,7 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="desc_autofocus_toggle">Khpal-focus badal ka</string>
     <string name="desc_available_space">Mojood zaya pishraft</string>
     <string name="desc_battery_used">Battery istemal shwe pishraft</string>
-    <string name="desc_bold">Bold</string>
+    <string name="desc_bold">Ghat</string>
     <string name="desc_close">Band Ka</string>
     <string name="desc_copy_ip">IP Copy Ka</string>
     <string name="desc_copy_url">URL Copy Ka</string>
@@ -2375,22 +2375,22 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="desc_delete_text">Matn delete ka</string>
     <string name="desc_done">Mukammal</string>
     <string name="desc_exposure_compensation">Exposure tadil</string>
-    <string name="desc_fadrec_logo">FadRec Logo</string>
+    <string name="desc_fadrec_logo">Da FadRec nishan</string>
     <string name="desc_fast_forward">5 saniyah bela</string>
     <string name="desc_increase">Zyat Ka</string>
-    <string name="desc_italic">Italic</string>
+    <string name="desc_italic">Italik</string>
     <string name="desc_memory_used">Memory istemal shwe pishraft</string>
     <string name="desc_mini_apps_info">Mini Apps Maloomat</string>
     <string name="desc_open_settings">Tanzimat khola</string>
     <string name="desc_open_video_stats">Video shumara khola</string>
-    <string name="desc_reset">Reset</string>
+    <string name="desc_reset">Byarta Ka</string>
     <string name="desc_reset_zoom">Zoom reset ka</string>
     <string name="desc_rewind">5 saniyah wrusta</string>
     <string name="desc_storage_used">Zakhira istemal shwe pishraft</string>
     <string name="desc_text_background">Matn pasmanzar</string>
     <string name="desc_time_left_icon">Paty wakh icon</string>
     <string name="desc_video_options">Video intekhabuna</string>
-    <string name="desc_video_thumbnail">Video thumbnail</string>
+    <string name="desc_video_thumbnail">Da video warak tasweer</string>
     <string name="desc_zoom_ratio">Zoom tanasub</string>
 
     <!-- Notification channel names -->
@@ -2528,7 +2528,7 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="ios_promo_subtitle">Haman da miar privacy-first camera app che ta kha soom, os da iPhone dapara mojood de</string>
 
     <!-- Trash section in Settings -->
-    <string name="trash_settings_title">Trash</string>
+    <string name="trash_settings_title">Kachara</string>
     <string name="trash_settings_subtitle">Delete shwi recording au files berta restore ka</string>
     <string name="trash_settings_info">Da ficha pehla dalta mojood wa — yawaz da FadCam logo pa home screen ke top bar ke long-press kawlo pa shan posh wa. Mo da dalta yawaz zaha karo che payda kawal asan shi.</string>
     <string name="trash_settings_hide_button">Da section posh ka</string>
@@ -2542,7 +2542,7 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
 
     <string name="fadcam_full_title">FadCam Qudrat User</string>
     <string name="fadcam_full_subtitle">Larwaen kontorol, mozment recording, forensic ao noor. Full version wahaarai.</string>
-    <string name="github_get_on">Get it on</string>
+    <string name="github_get_on">Wokhla ye pa</string>
     <string name="app_usage_since_install">Tase FadCam %1$s da paara kaari</string>
     <string name="app_usage_since_install_title">Tase FadCam karawal</string>
 
@@ -2730,17 +2730,17 @@ Da tase da hamisha paara.</string>
     <string name="onboarding_human_desc">Dwa chatek khabare, bia ba dakhil ye. Ka razi na ye, FadCam os uninstall ka.</string>
     <string name="onboarding_human_button">Dakhil me ka!</string>
     <string name="onboarding_permissions_section">Ejazat</string>
-    <string name="onboarding_battery_section">Battery</string>
+    <string name="onboarding_battery_section">Batri</string>
     <string name="onboarding_permission_granted">Warkel shwe</string>
     <string name="onboarding_permission_required">Zaroori</string>
     <string name="onboarding_human_agreement_responsible">Za ba FadCam pa masulyat sara karawam aw da noro privacy ba manam.</string>
     <string name="onboarding_human_agreement_legal">Za %1$s ta razee yam aw %2$s manam.</string>
     <string name="onboarding_terms_of_use">Da Estefada Sharte</string>
-    <string name="onboarding_privacy_policy">Privacy Policy</string>
+    <string name="onboarding_privacy_policy">Da Privacy Palisi</string>
     <string name="onboarding_cred_open">Open Source</string>
     <string name="onboarding_cred_ads">No Ads</string>
     <string name="onboarding_cred_track">No Trackers</string>
-    <string name="onboarding_mini_torch">Flashlight</string>
+    <string name="onboarding_mini_torch">Tsiragh</string>
     <string name="onboarding_mini_torch_desc">Flashlight, strobe aw SOS modes.</string>
     <string name="onboarding_mini_qr">QR Scanner</string>
     <string name="onboarding_mini_qr_desc">QR codes scan ka aw scans Records ke save ka.</string>
@@ -2751,19 +2751,19 @@ Da tase da hamisha paara.</string>
     <string name="onboarding_capabilities_title">Wakht rasedale chi yaw chand\napps uninstall ka.</string>
     <string name="onboarding_capabilities_lede">FadCam da haghwi karuna ham kawi. Ho, tol. Bela trackers aw dark patterns.</string>
     <string name="onboarding_feature_background_desc">Hatta chi screen off wi ham recording ka, da crash-resistant Hybrid MP4 technology pa maddad.</string>
-    <string name="onboarding_feature_screen_title">Screen recording</string>
+    <string name="onboarding_feature_screen_title">Skrin recording</string>
     <string name="onboarding_feature_screen_desc">Khpal screen da drawing tools, layers aw pages sara recording ka.</string>
-    <string name="onboarding_feature_editor_title">Video editor</string>
+    <string name="onboarding_feature_editor_title">Da video editor</string>
     <string name="onboarding_feature_editor_desc">Clips trim, split, crop, duplicate ya mute ka.</string>
-    <string name="onboarding_feature_motion_title">Motion detection</string>
+    <string name="onboarding_feature_motion_title">Harkat pezhandana</string>
     <string name="onboarding_feature_motion_desc">Yawazi recording kawi kala che movement detect shi. Kala chi band shi, pause kegi.</string>
     <string name="onboarding_feature_forensic_desc">Da device AI khalq aw objects detect kawi. Da evidence pa tora save kegi.</string>
-    <string name="onboarding_feature_remote_title">Remote CCTV</string>
+    <string name="onboarding_feature_remote_title">Liray CCTV</string>
     <string name="onboarding_feature_remote_desc">Khpal phone da Closed-Circuit Television (CCTV) camera ta badla ka. Live stream ka aw pa remote control ka.</string>
     <string name="onboarding_feature_bodycam_solo_desc">Da shakhsi security aw hands-free recording lapara ye waghunda ka.</string>
     <string name="onboarding_feature_dashcam_desc">Sarak ya motovlogs da video stabilization sara smoothly recording ka.</string>
     <string name="onboarding_scroll_hint">Da noro lapara scroll ka</string>
-    <string name="onboarding_scroll_short">Scroll</string>
+    <string name="onboarding_scroll_short">Scroll ka</string>
     <string name="onboarding_back">Shata</string>
     <string name="onboarding_next">Bela</string>
     <string name="onboarding_done">Mukammal</string>
@@ -2773,11 +2773,11 @@ Da tase da hamisha paara.</string>
     <string name="onboarding_payoff_title">%1$d karuna. Yaw FadCam.</string>
     <string name="onboarding_payoff_support">Wakht rasedale chi da haghwi extra apps ta khuda hafiz wai.</string>
     <string name="onboarding_lite_full_note">FadCam Full da 10 apps badal kawi.</string>
-    <string name="onboarding_demo_person">PERSON</string>
+    <string name="onboarding_demo_person">SARI</string>
     <string name="onboarding_demo_car">GAREY</string>
     <string name="onboarding_demo_knife">CHAKU</string>
     <string name="onboarding_swipe_instruction">Da dwam lapara swipe ka.</string>
-    <string name="onboarding_camera">Camera</string>
+    <string name="onboarding_camera">Kamera</string>
     <string name="onboarding_storage">Zakhira</string>
     <string name="onboarding_open_settings">Settings Khola</string>
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
@@ -3195,7 +3195,7 @@ Da tase da hamisha paara.</string>
     <string name="home_orientation_landscape_inverted">Paltano (Baraks)</string>
     <string name="watermark_preview_funny">Rishtiya? :( \n    ＞﹏＜</string>
     <string name="readme_github_subtitle">Source code aw releases</string>
-    <string name="recording_controls_title">AF · Exposure · Zoom</string>
+    <string name="recording_controls_title">AF · Roshnaai · Zoom</string>
     <string name="mainpage_recording_to_sd">SD card ta recording kigi</string>
     <string name="whats_new_subtitle">Worast features aw updates wini</string>
     <string name="settings_search_label">Lata</string>
@@ -3271,11 +3271,11 @@ Da tase da hamisha paara.</string>
     <string name="restore_success_message">%1$d items %2$s ta successfully restore shwe</string>
     <string name="project_name_hint">lapa, Tutorial video, Game recording</string>
     <string name="tap_to_add_description">Description ziyatolo lapa tap ka</string>
-    <string name="onboarding_dossier_kicker">FADCAM // PRIVATE RECORDER</string>
+    <string name="onboarding_dossier_kicker">FADCAM // ZAATI SABTAWUNKAI</string>
     <string name="onboarding_dossier_meta">OPEN SOURCE · BLA ADS · BLA TRACKING</string>
-    <string name="onboarding_capabilities_kicker">FADCAM // MULTIMEDIA SUITE</string>
-    <string name="onboarding_feature_background_title">Background recording</string>
-    <string name="onboarding_feature_forensic_title">Forensic intelligence</string>
+    <string name="onboarding_capabilities_kicker">FADCAM // MULTIMEDIA TOLGA</string>
+    <string name="onboarding_feature_background_title">Pasmanzar recording</string>
+    <string name="onboarding_feature_forensic_title">Forensic tahlil</string>
     <string name="onboarding_feature_bodycam_title">Bodycam aw dashcam</string>
     <string name="onboarding_feature_bodycam_desc">Da khpal amniyat aw hands-free recording lapa ye waghundi</string>
     <string name="onboarding_select_language">Khpal ghwara app language intikhab kri.</string>
@@ -3292,8 +3292,8 @@ Da tase da hamisha paara.</string>
     <string name="prefs_reset_subtitle">Factory defaults (DELETE waleekay)</string>
     <string name="prefs_reset_done">Aawri preferences reset shwe</string>
     <string name="prefs_preview_ready">%1$d settings da import lapa tayar de</string>
-    <string name="prefs_import_export_subtitle">Backup, restore, reset</string>
-    <string name="about_version_update_licenses">Version, update, licenses</string>
+    <string name="prefs_import_export_subtitle">Backup, berta restore, byarta</string>
+    <string name="about_version_update_licenses">Version, update, laisansuna</string>
     <string name="forensic_intelligence_title">Forensic intelligence</string>
     <string name="watermark_disabled_message">Watermark band (pa recording ke watermark not appear).</string>
     <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
@@ -3310,4 +3310,37 @@ Da tase da hamisha paara.</string>
     <string name="shape_picker_triangle">Sulas</string>
     <string name="remote_excellent">Der Kha</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Default)</string>
+    <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\nDa GPL-3.0 laisans landi de</string>
+    <string name="arabic_date_month_arabic_numbers_english">Arabi miwasht, English shmere</string>
+    <string name="arabic_date_description_full_arabic">Pura Arabi (7 Safar 1447)</string>
+    <string name="arabic_date_description_mixed">Arabi miwasht, English shmere</string>
+    <string name="arabic_date_description_default">Pura Arabi (Asli)</string>
+    <string name="af_continuous_title">Daawami Auto Focus</string>
+    <string name="tap_to_focus_help">Da focus lapara pa camera preview har cherta tap ka</string>
+    <string name="tap_to_focus_instruction">Da focus lapara preview bandi tap ka</string>
+    <string name="af_picker_helper">Asli option Daawami Auto Focus dai.</string>
+    <string name="screenshot_capture_system_saved">Screenshot system akhistel shwa. Da system screenshots ki save shwa.</string>
+    <string name="update_sarcastic_heading">📦 O wogora, yaw bela update...</string>
+    <string name="open_source_licenses_title">Khalas Sarchina laisansuna</string>
+    <string name="open_source_licenses_row_title">Da dreyam larey laisansuna</string>
+    <string name="open_source_licenses_row_subtitle">Hagh laiberi che de build pura kigi</string>
+    <string name="open_source_licenses_summary">%1$d laiberi pa %2$d laisans qismuno ki. Da lwastolo lapara yaw laisans bandi tap ka.</string>
+    <string name="open_source_licenses_expand">Da laisans matn woyai</string>
+    <string name="open_source_licenses_unavailable">Da laisans maloomat pa de build ki nishta.</string>
+    <string name="open_source_licenses_external_terms">Da sharte pa build ki shamil nedai shi aw online dastiyab di:</string>
+    <string name="open_source_licenses_no_text">Da sharte bia wesh kawalai nedai shi aw online copy nishta.</string>
+    <string name="open_source_licenses_footer">FadCam khpal da GPL-3.0 laisans landi de. Porta yadawane da hagh dreyam-lar code pura kigi che FadCam pa bandi jor shwe de.</string>
+    <string name="storage_helper_current_custom_prefix">Osany khoso folder:</string>
+    <string name="stream_bitrate">Bitreyt: %1$s</string>
+    <string name="stream_codec">Kodek: H.264</string>
+    <string name="follow_on_x_sub">Khabaruna aw updates da FadSec Lab na</string>
+    <string name="whats_new_discord">Zamung Discord community ki shamil shae</string>
+    <string name="privacy_black_min_one_method">La na yao watan lara ba faal pati shi.</string>
+    <string name="pro_screen_cloud">FadDrive sync kawal</string>
+    <string name="patreon_footer_text">Jor shwa    pa FadSec Lab ki   </string>
+    <string name="duration_unit_days">w</string>
+    <string name="duration_unit_hours">saa</string>
+    <string name="duration_unit_minutes">dq</string>
+    <string name="duration_unit_seconds">sn</string>
+    <string name="fadcam_pro_feature_faddrive">FadDrive cloud sync kawal</string>
 </resources>

@@ -185,7 +185,7 @@
     <string name="home_elapsed_size_medium_desc">Ukuran default seimbang untuk timer berjalan</string>
     <string name="home_elapsed_size_large">Besar</string>
     <string name="home_elapsed_size_large_desc">Ukuran timer terbesar untuk penekanan maksimal</string>
-    <string name="home_elapsed_font_option">Jenis Font</string>
+    <string name="home_elapsed_font_option">Jenis Huruf</string>
     <string name="home_elapsed_font_option_desc">Pilih font yang digunakan oleh nilai timer berjalan</string>
     <string name="home_elapsed_font_helper">Pilih font yang digunakan oleh angka timer berjalan.</string>
     <string name="home_elapsed_font_ubuntu_desc">Menggunakan font default Ubuntu aplikasi untuk timer</string>
@@ -960,7 +960,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="timer_30_minutes">30 menit</string>
     <string name="timer_1_hour">1 jam</string>
     <string name="timer_seconds_short">%1$dd</string>
-    <string name="timer_minutes_short">%1$dm</string>
+    <string name="timer_minutes_short">%1$d mnt</string>
     <string name="timer_hours_short">%1$dj</string>
     <string name="timer_custom_label">Kustom...</string>
     <string name="timer_custom_title">Timer latar belakang kustom</string>
@@ -1018,7 +1018,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="stop_recording">Hentikan</string>
     <string name="screenshot_capture_saved">Tangkapan layar disimpan</string>
     <string name="screenshot_capture_failed">Tidak dapat mengambil tangkapan layar</string>
-    <string name="screenshot_capture_system_saved">Tangkapan layar diambil oleh sistem. Disimpan di tangkapan layar sistem.</string>
+    <string name="screenshot_capture_system_saved">Tangkapan layar diambil oleh sistem. Disimpan di folder tangkapan layar sistem.</string>
     <string name="screenshot_accessibility_enable_needed">Aktifkan "FadRec Screenshot" di Aksesibilitas untuk memakai pintasan ini tanpa dialog perekaman.</string>
     <string name="screenshot_accessibility_service_desc">Mengambil tangkapan layar untuk pintasan FadRec dan menyimpannya di FadCam/FadShot.</string>
     <string name="shortcuts_video_category">Perekaman Video</string>
@@ -1094,7 +1094,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="faditor_export_error">Ekspor gagal: %1$s</string>
     <string name="faditor_export_in_progress">Ekspor sedang berlangsung</string>
     <string name="faditor_remuxing">Mengoptimalkan untuk pratinjau…</string>
-    <string name="faditor_remuxing_percent">Mengoptimalkan… %1$dd diproses</string>
+    <string name="faditor_remuxing_percent">Mengoptimalkan… %1$d diproses</string>
     <string name="faditor_error_no_video">Tidak ada video yang dipilih</string>
     <string name="faditor_error_picker">Tidak dapat membuka pemilih file</string>
     <string name="faditor_tool_trim">Pangkas</string>
@@ -1168,9 +1168,9 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="faditor_export_completed">Ekspor Selesai</string>
     <string name="faditor_export_cancelled">Ekspor Dibatalkan</string>
     <string name="faditor_export_failed">Ekspor Gagal</string>
-    <string name="export_eta_seconds">ETA %d dtk</string>
-    <string name="export_eta_minutes">ETA %d mnt</string>
-    <string name="export_eta_hours">ETA %d j</string>
+    <string name="export_eta_seconds">Sisa %d d</string>
+    <string name="export_eta_minutes">Sisa %d m</string>
+    <string name="export_eta_hours">Sisa %d j</string>
     <string name="export_complete">Selesai</string>
     <string name="export_error_hint">Ketuk untuk menutup</string>
     <string name="export_status">Status Ekspor</string>
@@ -2124,7 +2124,7 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="motion_lab_analysis_2_desc">Hemat daya, respons lebih lambat.</string>
     <string name="motion_lab_analysis_3_desc">Default seimbang.</string>
     <string name="motion_lab_analysis_5_desc">Respons lebih cepat, lebih banyak CPU.</string>
-    <string name="motion_lab_debounce">Penundaan</string>
+    <string name="motion_lab_debounce">Penundaan Konfirmasi</string>
     <string name="motion_lab_debounce_hint">Penundaan konfirmasi singkat sebelum perekaman dimulai. Anggap seperti menunggu sebentar untuk mengonfirmasi gerakan itu nyata. Lebih rendah memulai lebih cepat, lebih tinggi menghindari awal palsu. Pertahankan sekitar 220 ms untuk sebagian besar ruangan.</string>
     <string name="motion_lab_post_roll">Pasca-rekam</string>
     <string name="motion_lab_post_roll_hint">Berapa lama perekaman berlanjut setelah gerakan berhenti. Contoh: jika seseorang meninggalkan ruangan, ini terus merekam sehingga akhir tidak terpotong. Pertahankan sekitar 10 d untuk sebagian besar ruangan.</string>
@@ -3414,7 +3414,7 @@ Milikmu selamanya.</string>
     <!-- Compact duration units: hari, jam, menit, detik -->
     <string name="duration_unit_days">hr</string>
     <string name="duration_unit_hours">j</string>
-    <string name="duration_unit_minutes">m</string>
+    <string name="duration_unit_minutes">mnt</string>
     <string name="duration_unit_seconds">d</string>
 
     <!-- Quick settings tile -->
@@ -3576,7 +3576,7 @@ Milikmu selamanya.</string>
 
     <!-- FadCam Pro: disguised entry points -->
     <string name="fadcam_pro_entry_point_soon">Segera hadir: Catatan, Kalkulator, dan Cuaca mendapat pintu masuk tersendiri yang diskret, jadi kamera terbuka langsung dari penyamaran.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message" translatable="false">Tanda air dinonaktifkan (tidak akan ada tanda air dalam rekaman).</string>
     <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Mikrofon</string>
     <string name="fadrec_audio_source_mic">Mikrofon</string>
