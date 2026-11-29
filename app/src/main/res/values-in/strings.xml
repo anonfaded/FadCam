@@ -1168,9 +1168,9 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="faditor_export_completed">Ekspor Selesai</string>
     <string name="faditor_export_cancelled">Ekspor Dibatalkan</string>
     <string name="faditor_export_failed">Ekspor Gagal</string>
-    <string name="export_eta_seconds">Sisa %d d</string>
-    <string name="export_eta_minutes">Sisa %d m</string>
-    <string name="export_eta_hours">Sisa %d j</string>
+    <string name="export_eta_seconds">%d d lagi</string>
+    <string name="export_eta_minutes">%d m lagi</string>
+    <string name="export_eta_hours">%d j lagi</string>
     <string name="export_complete">Selesai</string>
     <string name="export_error_hint">Ketuk untuk menutup</string>
     <string name="export_status">Status Ekspor</string>
