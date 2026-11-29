@@ -4018,4 +4018,157 @@
     <string name="watermark_preview_fadrec">FadRec</string>
     <string name="settings_tab_fadcam">FadCam</string>
     <string name="settings_tab_fadrec">FadRec</string>
+
+    <string name="settings_search_label">Поиск</string>
+    <string name="settings_search_coming_soon">Поиск скоро появится.</string>
+    <string name="prefs_preview_ready">Настроек к импорту: %1$d</string>
+
+    <string name="maximum_recording_duration_1_minute">1 минута</string>
+    <string name="maximum_recording_duration_2_minutes">2 минуты</string>
+    <string name="maximum_recording_duration_3_minutes">3 минуты</string>
+    <string name="maximum_recording_duration_4_minutes">4 минуты</string>
+    <string name="maximum_recording_duration_2_hours">2 часа</string>
+    <string name="maximum_recording_duration_3_hours">3 часа</string>
+    <string name="maximum_recording_duration_4_hours">4 часа</string>
+    <string name="maximum_recording_duration_5_hours">5 часов</string>
+
+    <string name="duration_picker_selected_caption">Выбранная длительность</string>
+    <string name="duration_picker_reset_hours">Сбросить часы</string>
+    <string name="duration_picker_reset_minutes">Сбросить минуты</string>
+    <string name="duration_picker_reset_seconds">Сбросить секунды</string>
+    <string name="duration_unit_days">д</string>
+    <string name="duration_unit_hours">ч</string>
+    <string name="duration_unit_minutes">м</string>
+    <string name="duration_unit_seconds">с</string>
+
+    <string name="quick_countdown_label">Отсчёт</string>
+    <string name="quick_countdown_desc">Начать запись после отсчёта</string>
+
+    <string name="faditor_error_read_video">Не удалось прочитать это видео</string>
+    <string name="faditor_delete_last_segments">Нельзя удалить единственный сегмент</string>
+    <string name="faditor_export_settings_title">Настройки экспорта</string>
+    <string name="faditor_export_resolution">Разрешение</string>
+    <string name="faditor_export_quality">Качество</string>
+    <string name="faditor_export_resolution_original">Оригинал</string>
+    <string name="faditor_export_quality_high">Высокое</string>
+    <string name="faditor_export_quality_medium">Среднее</string>
+    <string name="faditor_export_quality_low">Низкое</string>
+
+    <string name="language_change_later_note">Вы сможете изменить это позже в настройках.</string>
+    <string name="open_settings">Открыть настройки</string>
+
+    <string name="onboarding_human_checkbox1">Я буду использовать FadCam законно и уважать приватность других людей. Если я злоупотреблю приложением, ответственность на мне.</string>
+    <string name="onboarding_human_checkbox2">Мне нужна приватная камера без рекламы. (Обязательно)</string>
+    <string name="onboarding_human_checkbox3">Я принимаю Политику конфиденциальности</string>
+
+    <string name="open_source_licenses_title">Лицензии открытого кода</string>
+    <string name="open_source_licenses_row_title">Сторонние лицензии</string>
+    <string name="open_source_licenses_row_subtitle">Библиотеки, из которых собрана эта версия</string>
+    <string name="open_source_licenses_summary">Библиотек: %1$d · типов лицензий: %2$d. Нажмите на лицензию, чтобы прочитать.</string>
+    <string name="open_source_licenses_expand">Показать текст лицензии</string>
+    <string name="open_source_licenses_unavailable">В этой сборке нет сведений о лицензиях.</string>
+    <string name="open_source_licenses_external_terms">Эти условия нельзя включить в сборку, они доступны онлайн:</string>
+    <string name="open_source_licenses_no_text">Эти условия нельзя распространять, и онлайн-копия не указана.</string>
+    <string name="open_source_licenses_footer">Сам FadCam распространяется по лицензии GPL-3.0. Уведомления выше относятся к стороннему коду, на котором он построен.</string>
+
+    <string name="onboarding_dossier_meta">ОТКРЫТЫЙ КОД · БЕЗ РЕКЛАМЫ · БЕЗ ОТСЛЕЖИВАНИЯ</string>
+    <string name="onboarding_feature_bodycam_title">Нательная камера и регистратор</string>
+    <string name="onboarding_feature_bodycam_desc">Носите для личной безопасности и записи без рук.</string>
+    <string name="onboarding_select_language">Выберите предпочитаемый язык приложения.</string>
+    <string name="onboarding_or">ИЛИ</string>
+    <string name="onboarding_and">И</string>
+    <string name="onboarding_intro_line1">мультимедийный рекордер —</string>
+    <string name="onboarding_intro_line2">фоновая запись, экран и трансляция,</string>
+    <string name="onboarding_intro_line3">удалённое управление камерой,</string>
+    <string name="onboarding_intro_line4">открытый код. без рекламы. ваш.</string>
+
+    <string name="records_hide_details_title">Скрыть подробности</string>
+    <string name="records_hide_details_desc">Только миниатюры</string>
+
+    <string name="motion_lab_analysis_resolution">Разрешение анализатора</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Минимальная нагрузка на ЦП. Ловит крупное движение рядом; дальние детали грубее.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Баланс (по умолчанию). Больше деталей вдали при работе в реальном времени.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Максимум деталей для мелких или далёких объектов. Высшая нагрузка на ЦП; на слабых устройствах частота анализа может снизиться.</string>
+    <string name="motion_lab_analysis_resolution_hint">Разрешение кадра, который анализирует детектор движения. Поле зрения камеры анализируется всегда полностью; меняется только сетка дискретизации. 720p сохраняет видимость всего при более высокой частоте анализа; 1080p даёт более тонкие детали, но на меньшей частоте. Документация OpenCV считает ~300–600 px практическим диапазоном для вычитания фона MOG2 в реальном времени, так что оба варианта уже выше стандарта.</string>
+    <string name="motion_lab_ai_interval">Интервал обнаружения</string>
+    <string name="motion_lab_ai_interval_hint">Как часто распознаются объекты и люди. «Автоматически» подстраивается под измеренную скорость этого телефона. Фиксированное значение используется ровно как задано и применяется сразу.</string>
+    <string name="motion_lab_ai_interval_auto">Автоматически</string>
+
+    <string name="digital_forensics_slow_device_notice">GPU этого телефона тратит около %1$d с на одно обнаружение — слишком медленно, чтобы анализировать каждый кадр. Улики всё равно записываются, просто реже, поэтому событие может быть зафиксировано через несколько секунд после начала. Если снизить разрешение анализа в Лаборатории движения до 720p и включить триггер «Любое движение», телефон будет отзывчивее.</string>
+
+    <string name="follow_on_x_sub">Новости и обновления от FadSec Lab</string>
+    <string name="whats_new_discord">Присоединяйтесь к нашему Discord</string>
+
+    <string name="torchtimer_label">Таймер автоотключения</string>
+    <string name="torchtimer_desc">Вспышка отключается автоматически через заданное время</string>
+    <string name="torchtimer_off">Выкл</string>
+    <string name="torchtimer_picker_helper">Таймер запускается только при активной вспышке</string>
+    <string name="torchtimer_cancel">Отменить таймер</string>
+    <string name="torchtimer_30s">30 секунд</string>
+    <string name="torchtimer_1m">1 минута</string>
+    <string name="torchtimer_2m">2 минуты</string>
+    <string name="torchtimer_5m">5 минут</string>
+    <string name="torchtimer_10m">10 минут</string>
+    <string name="torchtimer_15m">15 минут</string>
+    <string name="torchtimer_30m">30 минут</string>
+    <string name="torchtimer_1h">1 час</string>
+    <string name="torchtimer_custom_title">Свой таймер</string>
+    <string name="torchtimer_custom_unit_helper">Выберите единицу времени</string>
+    <string name="torchtimer_custom_hint">Введите длительность</string>
+    <string name="torchtimer_custom_minutes_example">Пример: 5 для 5 минут</string>
+    <string name="torchtimer_custom_hours_example">Пример: 2 для 2 часов</string>
+    <string name="torchtimer_custom_apply">Применить</string>
+    <string name="torchtimer_custom_error_positive">Длительность должна быть больше 0</string>
+    <string name="torchtimer_custom_error_invalid">Неверное число</string>
+
+    <string name="fadcam_pro_eyebrow_compare">Что даёт Pro</string>
+    <string name="fadcam_pro_eyebrow_offer">Предложение</string>
+    <string name="fadcam_pro_eyebrow_benefits">Включено</string>
+    <string name="fadcam_pro_owned_title">У вас %1$s</string>
+    <string name="fadcam_pro_owned_subtitle">Это приложение уже разблокировано. Вот что в нём активно — и что добавляют другие уровни.</string>
+    <string name="fadcam_pro_owned_active">Активно</string>
+    <string name="fadcam_pro_owned_cta">Активно на этом устройстве</string>
+    <string name="fadcam_pro_owned_note">Спасибо за поддержку проекта. Есть вопросы или проблемы? Пишите в Discord в любое время.</string>
+    <string name="fadcam_pro_other_tiers">Другие уровни</string>
+    <string name="fadcam_pro_offer_badge">Бесплатно в бета-версии</string>
+    <string name="fadcam_pro_offer_price">Пожизненный доступ · $49 один раз</string>
+    <string name="fadcam_pro_offer_after_beta">Один платёж — все будущие обновления включены.</string>
+    <string name="fadcam_pro_feature_everything_desc">Все функции бесплатного приложения без изменений.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Заменить значок уведомления о записи на нейтральный.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Загрузите собственный значок приложения.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Переименуйте приложение и его название как угодно.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Резервируйте записи в собственное облачное хранилище.</string>
+    <string name="fadcam_pro_feature_disguise">Замаскированное приложение</string>
+    <string name="fadcam_pro_feature_disguise_desc">FadCam под видом калькулятора, заметок или погоды.</string>
+    <string name="fadcam_pro_feature_updates">Ранний доступ к новым сборкам</string>
+    <string name="fadcam_pro_feature_updates_desc">Получайте релизы до публичного выхода.</string>
+    <string name="fadcam_pro_feature_support">Прямая поддержка разработчика</string>
+    <string name="fadcam_pro_feature_support_desc">Задавайте вопросы и сообщайте о проблемах в Discord.</string>
+    <string name="fadcam_pro_feature_no_ads">Без рекламы и отслеживания</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Так во всех уровнях, включая бесплатный.</string>
+    <string name="fadcam_pro_chip_updates">Обновления навсегда</string>
+    <string name="fadcam_pro_chip_support">Поддержка в Discord</string>
+    <string name="fadcam_pro_chip_discreet">Дискретность по умолчанию</string>
+    <string name="fadcam_pro_price_pill">разово</string>
+    <string name="fadcam_pro_price_note">Все три приложения · обновления навсегда</string>
+    <string name="fadcam_pro_feature_notes">Приложение заметок</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam под видом обычных заметок.</string>
+    <string name="fadcam_pro_feature_calc">Приложение калькулятора</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam под видом работающего калькулятора.</string>
+    <string name="fadcam_pro_feature_weather">Приложение погоды</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam под видом приложения погоды.</string>
+    <string name="fadcam_pro_discord_button">Поддержка в Discord</string>
+    <string name="fadcam_pro_claim_title">Видеорекордер №1 для фоновой записи</string>
+    <string name="fadcam_pro_claim_body">Построено на устойчивом к сбоям конвейере Hybrid MP4: убейте приложение, разрядите батарею — запись всё равно воспроизведётся.</string>
+    <string name="fadcam_pro_tile_hybrid_body">Не повреждается</string>
+    <string name="fadcam_pro_tile_background">Фон</string>
+    <string name="fadcam_pro_tile_background_body">Пишет при блокировке</string>
+    <string name="fadcam_pro_tile_open">Открытый код</string>
+    <string name="fadcam_pro_tile_open_body">Код открыт</string>
+    <string name="fadcam_pro_privacy_title">Приватность по умолчанию</string>
+    <string name="fadcam_pro_privacy_body">Ни рекламы, ни трекеров, ни аккаунтов. Записи остаются на вашем телефоне — а устойчивый к сбоям конвейер Hybrid MP4 сохраняет их воспроизводимыми, даже если приложение убито или батарея села.</string>
+    <string name="fadcam_pro_privacy_offline">Полностью работает офлайн</string>
+    <string name="fadcam_pro_privacy_no_ads">Без рекламы, отслеживания и аналитики</string>
+    <string name="fadcam_pro_privacy_open">Открытый код — каждая строка публична</string>
+    <string name="fadcam_pro_entry_point_soon">Скоро: у Заметок, Калькулятора и Погоды появятся собственные скрытые точки входа, чтобы камера открывалась прямо из маскировки.</string>
 </resources>

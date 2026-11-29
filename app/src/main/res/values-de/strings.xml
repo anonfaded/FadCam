@@ -1344,6 +1344,10 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="timer_30_minutes">30 Minuten</string>
     <string name="timer_1_hour">1 Stunde</string>
     <string name="timer_seconds_short">%1$ds</string>
+    <string name="duration_unit_days">T</string>
+    <string name="duration_unit_hours">Std</string>
+    <string name="duration_unit_minutes">Min</string>
+    <string name="duration_unit_seconds">Sek</string>
     <string name="timer_minutes_short">%1$dm</string>
     <string name="timer_hours_short">%1$dh</string>
     <string name="timer_custom_label">Benutzerdefiniert …</string>

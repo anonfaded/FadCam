@@ -3346,4 +3346,164 @@ Igavesti sinu.</string>
     <string name="screen_rec_codec_value">H.264</string>
     <string name="http_get">GET</string>
     <string name="http_post">POST</string>
+
+    <!-- Settings search -->
+    <string name="settings_search_label">Otsi</string>
+    <string name="settings_search_coming_soon">Otsing on tulekul.</string>
+    <string name="prefs_preview_ready">%1$d seadet valmis importimiseks</string>
+
+    <!-- Recording duration options -->
+    <string name="maximum_recording_duration_1_minute">1 minut</string>
+    <string name="maximum_recording_duration_2_minutes">2 minutit</string>
+    <string name="maximum_recording_duration_3_minutes">3 minutit</string>
+    <string name="maximum_recording_duration_4_minutes">4 minutit</string>
+    <string name="maximum_recording_duration_2_hours">2 tundi</string>
+    <string name="maximum_recording_duration_3_hours">3 tundi</string>
+    <string name="maximum_recording_duration_4_hours">4 tundi</string>
+    <string name="maximum_recording_duration_5_hours">5 tundi</string>
+    <string name="duration_picker_selected_caption">Valitud kestus</string>
+    <string name="duration_picker_reset_hours">Lähtesta tunnid</string>
+    <string name="duration_picker_reset_minutes">Lähtesta minutid</string>
+    <string name="duration_picker_reset_seconds">Lähtesta sekundid</string>
+    <string name="duration_unit_days">p</string>
+    <string name="duration_unit_hours">t</string>
+    <string name="duration_unit_minutes">m</string>
+    <string name="duration_unit_seconds">s</string>
+    <string name="quick_countdown_label">Pöördloendus</string>
+    <string name="quick_countdown_desc">Alusta salvestamist pärast pöördloendust</string>
+
+    <!-- Faditor export settings -->
+    <string name="faditor_error_read_video">Seda videot ei saanud lugeda</string>
+    <string name="faditor_delete_last_segment">Ainsat segmenti ei saa kustutada</string>
+    <string name="faditor_export_settings_title">Ekspordi seaded</string>
+    <string name="faditor_export_resolution">Eraldusvõime</string>
+    <string name="faditor_export_quality">Kvaliteet</string>
+    <string name="faditor_export_resolution_original">Originaal</string>
+    <string name="faditor_export_quality_high">Kõrge</string>
+    <string name="faditor_export_quality_medium">Keskmine</string>
+    <string name="faditor_export_quality_low">Madal</string>
+
+    <!-- Language picker -->
+    <string name="language_change_later_note">Saad seda hiljem seadetes muuta.</string>
+    <string name="open_settings">Ava seaded</string>
+    <string name="onboarding_human_checkbox1">Kasutan FadCami seaduslikult ja austan teiste inimeste privaatsust. Kui ma seda väärkasutan, on see minu vastutus.</string>
+    <string name="onboarding_human_checkbox2">Mind huvitab privaatne ja reklaamivaba kaamera. (Ei ole valikuline)</string>
+    <string name="onboarding_human_checkbox3">Nõustun privaatsuspoliitikaga</string>
+    <string name="onboarding_select_language">Vali oma eelistatud rakenduse keel.</string>
+    <string name="onboarding_or">VÕI</string>
+    <string name="onboarding_and">JA</string>
+    <string name="onboarding_intro_line1">multimeedia salvestaja—</string>
+    <string name="onboarding_intro_line2">taustavideo, ekraan &amp; otsevoog,</string>
+    <string name="onboarding_intro_line3">kaamera kaugjuhtimine,</string>
+    <string name="onboarding_intro_line4">avatud lähtekood. reklaamideta. sinu oma.</string>
+    <string name="onboarding_dossier_meta">AVATUD LÄHTEKOOD · REKLAAMIDETA · JÄLITAMISETA</string>
+    <string name="onboarding_feature_bodycam_title">Kehakaamera &amp; armatuurlauakaamera</string>
+    <string name="onboarding_feature_bodycam_desc">Kanna seda isiklikuks turvalisuseks ja käed-vabad salvestamiseks.</string>
+
+    <!-- Open source licenses -->
+    <string name="open_source_licenses_title">Avatud lähtekoodi litsentsid</string>
+    <string name="open_source_licenses_row_title">Kolmandate osapoolte litsentsid</string>
+    <string name="open_source_licenses_row_subtitle">Teegid, millest see versioon on kokku pandud</string>
+    <string name="open_source_licenses_summary">%1$d teeki, %2$d litsentsitüüpi. Puuduta litsentsi, et seda lugeda.</string>
+    <string name="open_source_licenses_expand">Kuva litsentsi tekst</string>
+    <string name="open_source_licenses_unavailable">Litsentsiteave puudub sellest versioonist.</string>
+    <string name="open_source_licenses_external_terms">Neid tingimusi ei saa rakendusega kaasa panna ja need on saadaval veebis:</string>
+    <string name="open_source_licenses_no_text">Neid tingimusi ei tohi edasi levitada ja veebikoopiat pole salvestatud.</string>
+    <string name="open_source_licenses_footer">FadCam ise on litsentsitud GPL-3.0 alusel. Ülaltoodud teatised hõlmavad kolmandate osapoolte koodi, millele see on ehitatud.</string>
+
+    <!-- Records list density -->
+    <string name="records_hide_details_title">Peida üksikasjad</string>
+    <string name="records_hide_details_desc">Ainult pisipildid</string>
+
+    <!-- Motion Lab analysis resolution -->
+    <string name="motion_lab_analysis_resolution">Analüsaatori eraldusvõime</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Väikseim protsessori koormus. Tabab suuri lähedalasuvaid liikumisi; kaugem detail on jämedam.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Tasakaalustatud (vaikimisi). Rohkem detaile kaugusel, jäädes samal ajal reaalajas töötama.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Peenim detail väikeste või kaugete objektide jaoks. Suurim protsessori koormus; aeglasematel seadmetel võib analüüsi sagedus langeda.</string>
+    <string name="motion_lab_analysis_resolution_hint">Eraldusvõime kaadril, mida liikumistuvastaja analüüsib. Alati analüüsitakse kogu kaamera vaatevälja, muutub ainult valimisruudustik. 720p hoiab kõik nähtava kõrgema analüüsikiirusega; 1080p valib peenema detaili, kuid madalama kiirusega. OpenCV dokumentatsioon peab reaalajas MOG2 taustalahutuse praktiliseks töövahemikuks umbes 300–600 px, seega on mõlemad juba standardist kõrgemal.</string>
+
+    <!-- Motion Lab AI detection interval -->
+    <string name="motion_lab_ai_interval">Tuvastusintervall</string>
+    <string name="motion_lab_ai_interval_hint">Kui sageli objekte ja inimesi tuvastatakse. Automaatne kohandub selle telefoni mõõdetud kiirusega. Fikseeritud väärtust kasutatakse täpselt nii, nagu see on seatud, ja see rakendub kohe.</string>
+    <string name="motion_lab_ai_interval_auto">Automaatne</string>
+    <string name="digital_forensics_slow_device_notice">Selle telefoni GPU kulutab ühe tuvastuse kohta umbes %1$d s, mis on iga kaadri analüüsimiseks liiga aeglane. Tõendeid salvestatakse siiski, lihtsalt harvema sagedusega, nii et sündmus võidakse jäädvustada paar sekundit pärast selle algust. Kui langetad Motion Labi analüüsi eraldusvõime 720p-le ja kasutad mis tahes liikumise päästikut, püsib telefon reageerimisvõimelisena.</string>
+
+    <!-- About / community -->
+    <string name="follow_on_x_sub">Uudised ja uuendused FadSec Labilt</string>
+    <string name="whats_new_discord">Liitu meie Discordi kogukonnaga</string>
+
+    <!-- Torch auto-off timer -->
+    <string name="torchtimer_label">Automaatse väljalülitamise taimer</string>
+    <string name="torchtimer_desc">Välklamp lülitub pärast seatud aega automaatselt välja</string>
+    <string name="torchtimer_off">Väljas</string>
+    <string name="torchtimer_picker_helper">Taimer käivitub ainult siis, kui välklamp on aktiivne</string>
+    <string name="torchtimer_cancel">Tühista taimer</string>
+    <string name="torchtimer_30s">30 sekundit</string>
+    <string name="torchtimer_1m">1 minut</string>
+    <string name="torchtimer_2m">2 minutit</string>
+    <string name="torchtimer_5m">5 minutit</string>
+    <string name="torchtimer_10m">10 minutit</string>
+    <string name="torchtimer_15m">15 minutit</string>
+    <string name="torchtimer_30m">30 minutit</string>
+    <string name="torchtimer_1h">1 tund</string>
+    <string name="torchtimer_custom_title">Määra kohandatud taimer</string>
+    <string name="torchtimer_custom_unit_helper">Vali ajaühik</string>
+    <string name="torchtimer_custom_hint">Sisesta kestus</string>
+    <string name="torchtimer_custom_minutes_example">Näide: 5 tähendab 5 minutit</string>
+    <string name="torchtimer_custom_hours_example">Näide: 2 tähendab 2 tundi</string>
+    <string name="torchtimer_custom_apply">Rakenda</string>
+    <string name="torchtimer_custom_error_positive">Kestus peab olema suurem kui 0</string>
+    <string name="torchtimer_custom_error_invalid">Vigane number</string>
+
+    <!-- FadCam Pro -->
+    <string name="fadcam_pro_eyebrow_compare">Mida Pro lisab</string>
+    <string name="fadcam_pro_eyebrow_offer">Pakkumine</string>
+    <string name="fadcam_pro_eyebrow_benefits">Sisaldub</string>
+    <string name="fadcam_pro_owned_title">„Sul on %1$s“</string>
+    <string name="fadcam_pro_owned_subtitle">See rakendus on juba avatud. Siin on see, mis on aktiivne — ja mida teised astmed lisavad.</string>
+    <string name="fadcam_pro_owned_active">Aktiivne</string>
+    <string name="fadcam_pro_owned_cta">Aktiivne selles seadmes</string>
+    <string name="fadcam_pro_owned_note">Aitäh, et projekti toetad. Küsimus või probleem? Kirjuta meile igal ajal Discordis.</string>
+    <string name="fadcam_pro_other_tiers">Teised astmed</string>
+    <string name="fadcam_pro_offer_badge">Beetaversiooni ajal tasuta</string>
+    <string name="fadcam_pro_offer_price">Eluaegne ligipääs · 49 $ ühekordselt</string>
+    <string name="fadcam_pro_offer_after_beta">Üks makse, kõik tulevased uuendused kaasas.</string>
+    <string name="fadcam_pro_feature_everything_desc">Kõik tasuta rakenduse funktsioonid muutmata kujul.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Vaheta salvestusteade neutraalse ikooni vastu.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Laadi üles oma käivitaja ikoon.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Nimeta rakendus ja selle silt ümber ükskõik milleks.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Varunda salvestised sinu enda pilvesalvestusse.</string>
+    <string name="fadcam_pro_feature_disguise">Varjatud rakendus</string>
+    <string name="fadcam_pro_feature_disguise_desc">Kasuta FadCami kalkulaatori, märkmete või ilmarakenduse taga.</string>
+    <string name="fadcam_pro_feature_updates">Varajane ligipääs uutele versioonidele</string>
+    <string name="fadcam_pro_feature_updates_desc">Saa väljalasked enne nende avalikuks saamist.</string>
+    <string name="fadcam_pro_feature_support">Otsene arendaja tugi</string>
+    <string name="fadcam_pro_feature_support_desc">Küsi küsimusi või teata probleemidest Discordis.</string>
+    <string name="fadcam_pro_feature_no_ads">Reklaamideta, jälitamiseta</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Kehtib igas astmes, ka tasuta versioonis.</string>
+    <string name="fadcam_pro_chip_updates">Eluaegsed uuendused</string>
+    <string name="fadcam_pro_chip_support">Discordi tugi</string>
+    <string name="fadcam_pro_chip_discreet">Disainilt diskreetne</string>
+    <string name="fadcam_pro_price_pill">ühekordne</string>
+    <string name="fadcam_pro_price_note">Kõik kolm rakendust · eluaegsed uuendused</string>
+    <string name="fadcam_pro_feature_notes">Märkmete rakendus</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam tavalise märkmete rakenduse taga.</string>
+    <string name="fadcam_pro_feature_calc">Kalkulaatori rakendus</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam töötava kalkulaatori taga.</string>
+    <string name="fadcam_pro_feature_weather">Ilmarakendus</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam ilmarakenduse taga.</string>
+    <string name="fadcam_pro_discord_button">Discordi tugi</string>
+    <string name="fadcam_pro_claim_title">Nr 1 taustavideo salvestaja</string>
+    <string name="fadcam_pro_claim_body">Ehitatud krahhikindlale Hybrid MP4 torujuhtmele: sulge rakendus jõuga, kaota aku — salvestis mängib ikka edasi.</string>
+    <string name="fadcam_pro_tile_hybrid_body">Ei lähe kunagi rikki</string>
+    <string name="fadcam_pro_tile_background">Taust</string>
+    <string name="fadcam_pro_tile_background_body">Salvestab lukustatud ekraaniga</string>
+    <string name="fadcam_pro_tile_open">Avatud lähtekood</string>
+    <string name="fadcam_pro_tile_open_body">Avalik kood</string>
+    <string name="fadcam_pro_privacy_title">Disainilt privaatne</string>
+    <string name="fadcam_pro_privacy_body">Ei reklaame, ei jälitajaid, ei kontosid. Sinu salvestised jäävad sinu telefoni — ja krahhikindel Hybrid MP4 torujuhe hoiab need esitatavana ka siis, kui rakendus tapetakse või aku sureb.</string>
+    <string name="fadcam_pro_privacy_offline">Töötab täielikult võrguühenduseta</string>
+    <string name="fadcam_pro_privacy_no_ads">Reklaame, jälitamist ja analüütikat pole</string>
+    <string name="fadcam_pro_privacy_open">Avatud lähtekood — iga rida on avalik</string>
+    <string name="fadcam_pro_entry_point_soon">Tulekul: märkmetel, kalkulaatoril ja ilmal on oma diskreetsed sisenemispunktid, nii et kaamera avaneb otse varjamiskattelt.</string>
 </resources>

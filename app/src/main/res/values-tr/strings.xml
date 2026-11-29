@@ -3249,4 +3249,177 @@ Sonsuza dek senin.</string>
     <string name="watermark_preview_fadrec">FadRec</string>
     <string name="settings_tab_fadcam">FadCam</string>
     <string name="settings_tab_fadrec">FadRec</string>
+
+    <!-- Settings search -->
+    <string name="settings_search_label">Ara</string>
+    <string name="settings_search_coming_soon">Arama yakında geliyor.</string>
+
+    <!-- Preferences import preview -->
+    <string name="prefs_preview_ready">%1$d ayar içe aktarılmaya hazır</string>
+
+    <!-- Maximum recording duration presets -->
+    <string name="maximum_recording_duration_1_minute">1 dakika</string>
+    <string name="maximum_recording_duration_2_minutes">2 dakika</string>
+    <string name="maximum_recording_duration_3_minutes">3 dakika</string>
+    <string name="maximum_recording_duration_4_minutes">4 dakika</string>
+    <string name="maximum_recording_duration_2_hours">2 saat</string>
+    <string name="maximum_recording_duration_3_hours">3 saat</string>
+    <string name="maximum_recording_duration_4_hours">4 saat</string>
+    <string name="maximum_recording_duration_5_hours">5 saat</string>
+
+    <!-- Duration picker -->
+    <string name="duration_picker_selected_caption">Seçilen süre</string>
+    <string name="duration_picker_reset_hours">Saati sıfırla</string>
+    <string name="duration_picker_reset_minutes">Dakikayı sıfırla</string>
+    <string name="duration_picker_reset_seconds">Saniyeyi sıfırla</string>
+
+    <!-- Compact elapsed time unit letters -->
+    <string name="duration_unit_days">g</string>
+    <string name="duration_unit_hours">sa</string>
+    <string name="duration_unit_minutes">dk</string>
+    <string name="duration_unit_seconds">sn</string>
+
+    <!-- Quick settings -->
+    <string name="quick_countdown_label">Geri sayım</string>
+    <string name="quick_countdown_desc">Geri sayımdan sonra kaydı başlat</string>
+
+    <!-- Faditor Mini errors and export -->
+    <string name="faditor_error_read_video">Bu video okunamadı</string>
+    <string name="faditor_delete_last_segments">Tek parça silinemez</string>
+    <string name="faditor_export_settings_title">Dışa aktarma ayarları</string>
+    <string name="faditor_export_resolution">Çözünürlük</string>
+    <string name="faditor_export_quality">Kalite</string>
+    <string name="faditor_export_resolution_original">Orijinal</string>
+    <string name="faditor_export_quality_high">Yüksek</string>
+    <string name="faditor_export_quality_medium">Orta</string>
+    <string name="faditor_export_quality_low">Düşük</string>
+
+    <!-- Language selection -->
+    <string name="language_change_later_note">Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="open_settings">Ayarları aç</string>
+
+    <!-- Onboarding human checkboxes -->
+    <string name="onboarding_human_checkbox1">FadCam\'i yasalara uygun kullanacağım ve başkalarının gizliliğine saygı duyacağım. Kötüye kullanırsam sorumluluk bende.</string>
+    <string name="onboarding_human_checkbox2">Özel, reklamsız bir kamera için buradayım. (İsteğe bağlı değil)</string>
+    <string name="onboarding_human_checkbox3">Gizlilik Politikası\'nı kabul ediyorum</string>
+
+    <!-- Open source licenses -->
+    <string name="open_source_licenses_title">Açık kaynak lisansları</string>
+    <string name="open_source_licenses_row_title">Üçüncü taraf lisansları</string>
+    <string name="open_source_licenses_row_subtitle">Bu sürümü oluşturan kütüphaneler</string>
+    <string name="open_source_licenses_summary">%2$d lisans türünde %1$d kütüphane. Okumak için bir lisansa dokunun.</string>
+    <string name="open_source_licenses_expand">Lisans metnini göster</string>
+    <string name="open_source_licenses_unavailable">Bu sürümde lisans bilgileri eksik.</string>
+    <string name="open_source_licenses_external_terms">Bu koşullar paketlenemez ve çevrimiçi olarak sunulur:</string>
+    <string name="open_source_licenses_no_text">Bu koşullar yeniden dağıtılamaz ve kayıtlı bir çevrimiçi kopya yok.</string>
+    <string name="open_source_licenses_footer">FadCam\'in kendisi GPL-3.0 ile lisanslanmıştır. Yukarıdaki bildirimler, üzerine inşa edildiği üçüncü taraf kodu kapsar.</string>
+
+    <!-- Onboarding intro and capabilities -->
+    <string name="onboarding_dossier_meta">AÇIK KAYNAK · REKLAM YOK · İZLEME YOK</string>
+    <string name="onboarding_feature_bodycam_title">Bodycam ve dashcam</string>
+    <string name="onboarding_feature_bodycam_desc">Kişisel güvenlik ve eller serbest kayıt için takın.</string>
+    <string name="onboarding_select_language">Tercih ettiğiniz uygulama dilini seçin.</string>
+    <string name="onboarding_or">VEYA</string>
+    <string name="onboarding_and">VE</string>
+    <string name="onboarding_intro_line1">bir multimedya kayıt cihazı—</string>
+    <string name="onboarding_intro_line2">arka plan video, ekran ve canlı yayın,</string>
+    <string name="onboarding_intro_line3">uzaktan kamera kontrolü,</string>
+    <string name="onboarding_intro_line4">açık kaynak. reklamsız. sizin.</string>
+
+    <!-- Records list density -->
+    <string name="records_hide_details_title">Ayrıntıları gizle</string>
+    <string name="records_hide_details_desc">Yalnızca küçük resimler</string>
+
+    <!-- Motion Lab analyzer resolution -->
+    <string name="motion_lab_analysis_resolution">Analiz çözünürlüğü</string>
+    <string name="motion_lab_analysis_resolution_480_hint">En hafif CPU yükü. Yakındaki büyük hareketleri yakalar; uzak ayrıntılar daha kabadır.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Dengeli (varsayılan). Gerçek zamanlı kalırken uzaktaki ayrıntılar daha belirgin.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Küçük veya uzak nesneler için en ince ayrıntı. En yüksek CPU yükü; yavaş cihazlarda analiz hızını düşürebilir.</string>
+    <string name="motion_lab_analysis_resolution_hint">Hareket algılayıcısının analiz ettiği karenin çözünürlüğü. Kameranın tam görüş alanı her zaman analiz edilir; yalnızca örnekleme ızgarası değişir. 720p her şeyi daha yüksek analiz hızında görünür tutar; 1080p daha ince ayrıntıyı örnekler ancak daha düşük hızda. OpenCV belgeleri, gerçek zamanlı MOG2 arka plan çıkarma için ~300–600 pikseli pratik işleme aralığı olarak kabul eder, bu yüzden her ikisi de zaten standardın üzerindedir.</string>
+
+    <!-- Detection interval -->
+    <string name="motion_lab_ai_interval">Algılama aralığı</string>
+    <string name="motion_lab_ai_interval_hint">Nesnelerin ve kişilerin ne sıklıkla tanındığı. Otomatik, bu telefonun ölçülen hızına uyum sağlar. Sabit bir değer tam olarak ayarlandığı gibi kullanılır ve hemen uygulanır.</string>
+    <string name="motion_lab_ai_interval_auto">Otomatik</string>
+
+    <string name="digital_forensics_slow_device_notice">Bu telefonun GPU\'su algılama başına yaklaşık %1$d sn harcıyor; bu, her kareyi analiz etmek için çok yavaş. Kanıtlar yine de kaydedilir, yalnızca daha seyrek örneklenir; bu yüzden bir olay başladıktan birkaç saniye sonra yakalanabilir. Hareket Laboratuvarı analiz çözünürlüğünü 720p\'ye düşürmek ve herhangi bir hareket tetikleyicisini kullanmak telefonu akıcı tutar.</string>
+
+    <!-- Community -->
+    <string name="follow_on_x_sub">FadSec Lab\'den haberler ve güncellemeler</string>
+    <string name="whats_new_discord">Discord topluluğumuza katılın</string>
+
+    <!-- Torch auto-off timer -->
+    <string name="torchtimer_label">Otomatik Kapanma Zamanlayıcısı</string>
+    <string name="torchtimer_desc">Flaş, belirlenen süre sonunda otomatik olarak kapanır</string>
+    <string name="torchtimer_off">Kapalı</string>
+    <string name="torchtimer_picker_helper">Zamanlayıcı yalnızca flaş açıkken başlar</string>
+    <string name="torchtimer_cancel">Zamanlayıcıyı İptal Et</string>
+    <string name="torchtimer_30s">30 saniye</string>
+    <string name="torchtimer_1m">1 dakika</string>
+    <string name="torchtimer_2m">2 dakika</string>
+    <string name="torchtimer_5m">5 dakika</string>
+    <string name="torchtimer_10m">10 dakika</string>
+    <string name="torchtimer_15m">15 dakika</string>
+    <string name="torchtimer_30m">30 dakika</string>
+    <string name="torchtimer_1h">1 saat</string>
+    <string name="torchtimer_custom_title">Özel Zamanlayıcı Ayarla</string>
+    <string name="torchtimer_custom_unit_helper">Zaman birimini seçin</string>
+    <string name="torchtimer_custom_hint">Süre girin</string>
+    <string name="torchtimer_custom_minutes_example">Örnek: 5 dakika için 5</string>
+    <string name="torchtimer_custom_hours_example">Örnek: 2 saat için 2</string>
+    <string name="torchtimer_custom_apply">Uygula</string>
+    <string name="torchtimer_custom_error_positive">Süre 0\'dan büyük olmalıdır</string>
+    <string name="torchtimer_custom_error_invalid">Geçersiz sayı</string>
+
+    <!-- FadCam Pro paywall -->
+    <string name="fadcam_pro_eyebrow_compare">Pro\'nun ekledikleri</string>
+    <string name="fadcam_pro_eyebrow_offer">Teklif</string>
+    <string name="fadcam_pro_eyebrow_benefits">Dahil</string>
+    <string name="fadcam_pro_owned_title">%1$s sürümündesiniz</string>
+    <string name="fadcam_pro_owned_subtitle">Bu uygulamanın kilidi zaten açık. Burada etkin olanlar — ve diğer kademelerin ekledikleri.</string>
+    <string name="fadcam_pro_owned_active">Etkin</string>
+    <string name="fadcam_pro_owned_cta">Bu cihazda etkin</string>
+    <string name="fadcam_pro_owned_note">Projeyi desteklediğiniz için teşekkürler. Sorunuz veya bir sorun mu var? Discord\'dan istediğiniz zaman ulaşın.</string>
+    <string name="fadcam_pro_other_tiers">Diğer kademeler</string>
+    <string name="fadcam_pro_offer_badge">Beta süresince ücretsiz</string>
+    <string name="fadcam_pro_offer_price">Ömür boyu erişim · tek seferlik $49</string>
+    <string name="fadcam_pro_offer_after_beta">Tek ödeme, tüm gelecek güncellemeler dahil.</string>
+    <string name="fadcam_pro_feature_everything_desc">Ücretsiz uygulamadaki her özellik, aynen.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Kayıt bildirimini sade bir simgeyle değiştirin.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Kendi başlatıcı simgenizi yükleyin.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Uygulamayı ve etiketini istediğiniz gibi yeniden adlandırın.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Kayıtları kendi bulut depolamanıza yedekleyin.</string>
+    <string name="fadcam_pro_feature_disguise">Gizlenmiş uygulama</string>
+    <string name="fadcam_pro_feature_disguise_desc">FadCam\'i bir hesap makinesi, notlar veya hava durumu uygulamasının arkasında kullanın.</string>
+    <string name="fadcam_pro_feature_updates">Yeni sürümlere erken erişim</string>
+    <string name="fadcam_pro_feature_updates_desc">Sürümleri herkese açık olmadan önce alın.</string>
+    <string name="fadcam_pro_feature_support">Doğrudan geliştirici desteği</string>
+    <string name="fadcam_pro_feature_support_desc">Sorularınızı sorun veya sorunları Discord\'da bildirin.</string>
+    <string name="fadcam_pro_feature_no_ads">Reklam yok, izleme yok</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Ücretsiz olan dahil her kademede geçerlidir.</string>
+    <string name="fadcam_pro_chip_updates">Ömür boyu güncellemeler</string>
+    <string name="fadcam_pro_chip_support">Discord desteği</string>
+    <string name="fadcam_pro_chip_discreet">Tasarımı gereği gizli</string>
+    <string name="fadcam_pro_price_pill">tek seferlik</string>
+    <string name="fadcam_pro_price_note">Üç uygulama · ömür boyu güncellemeler</string>
+    <string name="fadcam_pro_feature_notes">Notlar uygulaması</string>
+    <string name="fadcam_pro_feature_notes_desc">Sade bir notlar uygulamasının arkasında FadCam.</string>
+    <string name="fadcam_pro_feature_calc">Hesap makinesi uygulaması</string>
+    <string name="fadcam_pro_feature_calc_desc">Çalışan bir hesap makinesinin arkasında FadCam.</string>
+    <string name="fadcam_pro_feature_weather">Hava durumu uygulaması</string>
+    <string name="fadcam_pro_feature_weather_desc">Bir hava durumu uygulamasının arkasında FadCam.</string>
+    <string name="fadcam_pro_discord_button">Discord desteği</string>
+    <string name="fadcam_pro_claim_title">1 numaralı arka plan video kayıt cihazı</string>
+    <string name="fadcam_pro_claim_body">Çökme korumalı Hybrid MP4 hattı üzerine kurulu: uygulamayı kapatın, pili bitirin, kayıt yine de oynatılır.</string>
+    <string name="fadcam_pro_tile_hybrid_body">Asla bozulmaz</string>
+    <string name="fadcam_pro_tile_background">Arka plan</string>
+    <string name="fadcam_pro_tile_background_body">Kilitliyken kaydeder</string>
+    <string name="fadcam_pro_tile_open">Açık kaynak</string>
+    <string name="fadcam_pro_tile_open_body">Kodu herkese açık</string>
+    <string name="fadcam_pro_privacy_title">Gizlilik esaslı tasarım</string>
+    <string name="fadcam_pro_privacy_body">Reklam yok, izleyici yok, hesap yok. Kayıtlarınız telefonunuzda kalır — ve çökme korumalı Hybrid MP4 hattı, uygulama kapatılsa veya pil bitse bile onları oynatılabilir tutar.</string>
+    <string name="fadcam_pro_privacy_offline">Tamamen çevrimdışı çalışır</string>
+    <string name="fadcam_pro_privacy_no_ads">Reklam yok, izleme yok, analiz yok</string>
+    <string name="fadcam_pro_privacy_open">Açık kaynak — her satır herkese açık</string>
+    <string name="fadcam_pro_entry_point_soon">Yakında: Notlar, Hesap makinesi ve Hava durumu kendi gizli giriş noktalarına kavuşacak; böylece kamera doğrudan gizlenmiş uygulamadan açılacak.</string>
 </resources>
