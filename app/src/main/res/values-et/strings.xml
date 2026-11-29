@@ -3297,7 +3297,7 @@ Igavesti sinu.</string>
     <string name="fadcam_pro_privacy_no_ads">Reklaame, jälitamist ja analüütikat pole</string>
     <string name="fadcam_pro_privacy_open">Avatud lähtekood — iga rida on avalik</string>
     <string name="fadcam_pro_entry_point_soon">Tulekul: märkmetel, kalkulaatoril ja ilmal on oma diskreetsed sisenemispunktid, nii et kaamera avaneb otse varjamiskattelt.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message" translatable="false">Vesimärk on välja lülitatud (salvestustes vesimärki ei kuvata).</string>
     <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Mikrofon</string>
     <string name="fadrec_audio_source_mic">Mikrofon</string>

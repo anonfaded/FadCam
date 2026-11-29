@@ -3213,7 +3213,7 @@ Sonsuza dek senin.</string>
     <string name="fadcam_pro_privacy_no_ads">Reklam yok, izleme yok, analiz yok</string>
     <string name="fadcam_pro_privacy_open">Açık kaynak — her satır herkese açık</string>
     <string name="fadcam_pro_entry_point_soon">Yakında: Notlar, Hesap makinesi ve Hava durumu kendi gizli giriş noktalarına kavuşacak; böylece kamera doğrudan gizlenmiş uygulamadan açılacak.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message" translatable="false">Filigran devre dışı (kayıtlarda filigran görünmez).</string>
     <string name="helper_app_icon_option">Alternatif bir başlatıcı simgesi seçin.</string>
     <string name="setting_microphone">Mikrofon</string>
     <string name="fadrec_audio_source_mic">Mikrofon</string>

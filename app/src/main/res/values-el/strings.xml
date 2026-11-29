@@ -3370,7 +3370,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="fadcam_pro_privacy_no_ads">Χωρίς διαφημίσεις, ιχνηλάτες ή αναλύσεις</string>
     <string name="fadcam_pro_privacy_open">Ανοιχτός κώδικας — κάθε γραμμή είναι δημόσια</string>
     <string name="fadcam_pro_entry_point_soon">Σύντομα: οι Σημειώσεις, η Αριθμομηχανή και ο Καιρός αποκτούν δικές τους διακριτικές συντομεύσεις, ώστε η κάμερα να ανοίγει απευθείας από το μεταμφιεσμένο εικονίδιο.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message" translatable="false">Το υδατογράφημα απενεργοποιήθηκε (δεν θα εμφανιστεί υδατογράφημα στις εγγραφές).</string>
     <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Μικρόφωνο</string>
     <string name="fadrec_audio_source_mic">Μικρόφωνο</string>
