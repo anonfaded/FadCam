@@ -3599,4 +3599,194 @@ Milikmu selamanya.</string>
     <string name="screen_rec_codec_value">H.264</string>
     <string name="http_get">GET</string>
     <string name="http_post">POST</string>
+
+    <!-- Settings search -->
+    <string name="settings_search_label">Cari</string>
+    <string name="settings_search_coming_soon">Pencarian segera hadir.</string>
+
+    <!-- Preference import preview -->
+    <string name="prefs_preview_ready">%1$d pengaturan siap diimpor</string>
+
+    <!-- Maximum recording duration presets -->
+    <string name="maximum_recording_duration_1_minute">1 menit</string>
+    <string name="maximum_recording_duration_2_minutes">2 menit</string>
+    <string name="maximum_recording_duration_3_minutes">3 menit</string>
+    <string name="maximum_recording_duration_4_minutes">4 menit</string>
+    <string name="maximum_recording_duration_2_hours">2 jam</string>
+    <string name="maximum_recording_duration_3_hours">3 jam</string>
+    <string name="maximum_recording_duration_4_hours">4 jam</string>
+    <string name="maximum_recording_duration_5_hours">5 jam</string>
+
+    <!-- Duration picker -->
+    <string name="duration_picker_selected_caption">Durasi yang dipilih</string>
+    <string name="duration_picker_reset_hours">Reset jam</string>
+    <string name="duration_picker_reset_minutes">Reset menit</string>
+    <string name="duration_picker_reset_seconds">Reset detik</string>
+
+    <!-- Compact duration units: hari, jam, menit, detik -->
+    <string name="duration_unit_days">hr</string>
+    <string name="duration_unit_hours">j</string>
+    <string name="duration_unit_minutes">m</string>
+    <string name="duration_unit_seconds">d</string>
+
+    <!-- Quick settings tile -->
+    <string name="quick_countdown_label">Hitung Mundur</string>
+    <string name="quick_countdown_desc">Mulai merekam setelah hitung mundur</string>
+
+    <!-- Faditor -->
+    <string name="faditor_error_read_video">Tidak dapat membaca video ini</string>
+    <string name="faditor_delete_last_segments">Tidak dapat menghapus satu-satunya segmen</string>
+    <string name="faditor_export_settings_title">Pengaturan ekspor</string>
+    <string name="faditor_export_resolution">Resolusi</string>
+    <string name="faditor_export_quality">Kualitas</string>
+    <string name="faditor_export_resolution_original">Asli</string>
+    <string name="faditor_export_quality_high">Tinggi</string>
+    <string name="faditor_export_quality_medium">Sedang</string>
+    <string name="faditor_export_quality_low">Rendah</string>
+
+    <!-- Language selection -->
+    <string name="language_change_later_note">Anda dapat mengubahnya nanti di Pengaturan.</string>
+    <string name="open_settings">Buka Pengaturan</string>
+
+    <!-- Onboarding: rules of use -->
+    <string name="onboarding_human_checkbox1">Saya akan menggunakan FadCam secara legal dan menghormati privasi orang lain. Jika saya menyalahgunakannya, itu tanggung jawab saya.</string>
+    <string name="onboarding_human_checkbox2">Saya di sini untuk kamera privat tanpa iklan. (Wajib)</string>
+    <string name="onboarding_human_checkbox3">Saya menyetujui Kebijakan Privasi</string>
+
+    <!-- Open source licenses -->
+    <string name="open_source_licenses_title">Lisensi sumber terbuka</string>
+    <string name="open_source_licenses_row_title">Lisensi pihak ketiga</string>
+    <string name="open_source_licenses_row_subtitle">Pustaka yang membangun versi ini</string>
+    <string name="open_source_licenses_summary">%1$d pustaka dalam %2$d jenis lisensi. Ketuk lisensi untuk membacanya.</string>
+    <string name="open_source_licenses_expand">Tampilkan teks lisensi</string>
+    <string name="open_source_licenses_unavailable">Informasi lisensi tidak ada di versi ini.</string>
+    <string name="open_source_licenses_external_terms">Ketentuan ini tidak dapat disertakan dan tersedia secara online:</string>
+    <string name="open_source_licenses_no_text">Ketentuan ini tidak dapat didistribusikan ulang dan tidak ada salinan online yang tercatat.</string>
+    <string name="open_source_licenses_footer">FadCam sendiri dilisensikan di bawah GPL-3.0. Pemberitahuan di atas mencakup kode pihak ketiga yang menjadi dasarnya.</string>
+
+    <!-- Onboarding: dossier and intro -->
+    <string name="onboarding_dossier_meta">SUMBER TERBUKA · TANPA IKLAN · TANPA PELACAKAN</string>
+    <string name="onboarding_feature_bodycam_title">Bodycam &amp; dashcam</string>
+    <string name="onboarding_feature_bodycam_desc">Kenakan untuk keamanan pribadi dan perekaman bebas genggam.</string>
+    <string name="onboarding_select_language">Pilih bahasa aplikasi yang Anda inginkan.</string>
+    <string name="onboarding_or">ATAU</string>
+    <string name="onboarding_and">DAN</string>
+    <string name="onboarding_intro_line1">perekam multimedia—</string>
+    <string name="onboarding_intro_line2">video latar belakang, layar &amp; siaran langsung,</string>
+    <string name="onboarding_intro_line3">kontrol kamera jarak jauh,</string>
+    <string name="onboarding_intro_line4">sumber terbuka. tanpa iklan. milik Anda.</string>
+
+    <!-- Records: hide details -->
+    <string name="records_hide_details_title">Sembunyikan detail</string>
+    <string name="records_hide_details_desc">Hanya thumbnail</string>
+
+    <!-- Motion Lab: analyzer resolution -->
+    <string name="motion_lab_analysis_resolution">Resolusi penganalisis</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Beban CPU paling ringan. Menangkap gerakan besar yang dekat; detail di kejauhan lebih kasar.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Seimbang (default). Lebih detail di kejauhan sambil tetap real-time.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Detail paling halus untuk subjek kecil atau jauh. Beban CPU tertinggi; dapat menurunkan laju analisis di perangkat lambat.</string>
+    <string name="motion_lab_analysis_resolution_hint">Resolusi frame yang dianalisis detektor gerakan. Seluruh bidang pandang kamera selalu dianalisis; hanya kisi pengambilan sampelnya yang berubah. 720p menjaga semuanya terlihat pada laju analisis lebih tinggi; 1080p mengambil sampel detail lebih halus tetapi dengan laju lebih rendah. Dokumentasi OpenCV menganggap ~300–600 px sebagai rentang pemrosesan praktis untuk pengurangan latar belakang MOG2 secara real-time, jadi keduanya sudah di atas standar.</string>
+
+    <!-- Motion Lab: detection interval -->
+    <string name="motion_lab_ai_interval">Interval deteksi</string>
+    <string name="motion_lab_ai_interval_hint">Seberapa sering objek dan orang dikenali. Otomatis menyesuaikan dengan kecepatan ponsel ini yang terukur. Nilai tetap digunakan persis seperti yang diatur, dan langsung berlaku.</string>
+    <string name="motion_lab_ai_interval_auto">Otomatis</string>
+
+    <!-- Digital forensics: slow device notice -->
+    <string name="digital_forensics_slow_device_notice">GPU ponsel ini membutuhkan sekitar %1$d dtk per deteksi, terlalu lambat untuk menganalisis setiap frame. Bukti tetap direkam, hanya diambil sampelnya lebih jarang, sehingga sebuah peristiwa mungkin terekam beberapa detik setelah dimulai. Menurunkan resolusi analisis Lab Gerakan ke 720p dan menggunakan pemicu gerakan apa pun menjaga ponsel tetap responsif.</string>
+
+    <!-- About / community -->
+    <string name="follow_on_x_sub">Berita dan pembaruan dari FadSec Lab</string>
+    <string name="whats_new_discord">Bergabunglah dengan komunitas Discord kami</string>
+
+    <!-- Torch auto-off timer -->
+    <string name="torchtimer_label">Timer Mati Otomatis</string>
+    <string name="torchtimer_desc">Senter mati otomatis setelah waktu yang ditetapkan</string>
+    <string name="torchtimer_off">Mati</string>
+    <string name="torchtimer_picker_helper">Timer hanya dimulai saat senter menyala</string>
+    <string name="torchtimer_cancel">Batalkan Timer</string>
+    <string name="torchtimer_30s">30 detik</string>
+    <string name="torchtimer_1m">1 menit</string>
+    <string name="torchtimer_2m">2 menit</string>
+    <string name="torchtimer_5m">5 menit</string>
+    <string name="torchtimer_10m">10 menit</string>
+    <string name="torchtimer_15m">15 menit</string>
+    <string name="torchtimer_30m">30 menit</string>
+    <string name="torchtimer_1h">1 jam</string>
+    <string name="torchtimer_custom_title">Atur Timer Kustom</string>
+    <string name="torchtimer_custom_unit_helper">Pilih unit waktu</string>
+    <string name="torchtimer_custom_hint">Masukkan durasi</string>
+    <string name="torchtimer_custom_minutes_example">mis., 5 untuk 5 menit</string>
+    <string name="torchtimer_custom_hours_example">mis., 2 untuk 2 jam</string>
+    <string name="torchtimer_custom_apply">Terapkan</string>
+    <string name="torchtimer_custom_error_positive">Durasi harus lebih dari 0</string>
+    <string name="torchtimer_custom_error_invalid">Angka tidak valid</string>
+
+    <!-- FadCam Pro: owned state -->
+    <string name="fadcam_pro_owned_title">Anda menggunakan %1$s</string>
+    <string name="fadcam_pro_owned_subtitle">Aplikasi ini sudah terbuka. Berikut yang aktif di dalamnya — dan apa yang ditambahkan paket lain.</string>
+    <string name="fadcam_pro_owned_active">Aktif</string>
+    <string name="fadcam_pro_owned_cta">Aktif di perangkat ini</string>
+    <string name="fadcam_pro_owned_note">Terima kasih telah mendukung proyek ini. Ada pertanyaan atau masalah? Hubungi kami di Discord kapan saja.</string>
+    <string name="fadcam_pro_other_tiers">Paket lain</string>
+
+    <!-- FadCam Pro: section eyebrows -->
+    <string name="fadcam_pro_eyebrow_compare">Yang ditambahkan Pro</string>
+    <string name="fadcam_pro_eyebrow_offer">Penawaran</string>
+    <string name="fadcam_pro_eyebrow_benefits">Termasuk</string>
+
+    <!-- FadCam Pro: offer -->
+    <string name="fadcam_pro_offer_badge">Gratis selama beta</string>
+    <string name="fadcam_pro_offer_price">Akses seumur hidup · $49 sekali bayar</string>
+    <string name="fadcam_pro_offer_after_beta">Satu pembayaran, semua pembaruan mendatang termasuk.</string>
+    <string name="fadcam_pro_price_pill">sekali bayar</string>
+    <string name="fadcam_pro_price_note">Ketiga aplikasi · pembaruan seumur hidup</string>
+
+    <!-- FadCam Pro: feature list -->
+    <string name="fadcam_pro_feature_everything_desc">Semua fitur di aplikasi gratis, tanpa perubahan.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Ganti notifikasi perekaman dengan ikon netral.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Unggah ikon peluncur Anda sendiri.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Ganti nama aplikasi dan labelnya sesuai keinginan Anda.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Cadangkan rekaman ke penyimpanan cloud milik Anda.</string>
+    <string name="fadcam_pro_feature_disguise">Aplikasi penyamaran</string>
+    <string name="fadcam_pro_feature_disguise_desc">Gunakan FadCam di balik aplikasi kalkulator, catatan, atau cuaca.</string>
+    <string name="fadcam_pro_feature_updates">Akses awal ke versi baru</string>
+    <string name="fadcam_pro_feature_updates_desc">Dapatkan rilis sebelum tersedia untuk publik.</string>
+    <string name="fadcam_pro_feature_support">Dukungan pengembang langsung</string>
+    <string name="fadcam_pro_feature_support_desc">Ajukan pertanyaan atau laporkan masalah di Discord.</string>
+    <string name="fadcam_pro_feature_no_ads">Tanpa iklan, tanpa pelacakan</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Tetap berlaku di semua paket, termasuk yang gratis.</string>
+    <string name="fadcam_pro_feature_notes">Aplikasi catatan</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam di balik aplikasi catatan biasa.</string>
+    <string name="fadcam_pro_feature_calc">Aplikasi kalkulator</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam di balik kalkulator yang berfungsi.</string>
+    <string name="fadcam_pro_feature_weather">Aplikasi cuaca</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam di balik aplikasi cuaca.</string>
+
+    <!-- FadCam Pro: chips and badges -->
+    <string name="fadcam_pro_chip_updates">Pembaruan seumur hidup</string>
+    <string name="fadcam_pro_chip_support">Dukungan Discord</string>
+    <string name="fadcam_pro_chip_discreet">Diskret sejak awal</string>
+    <string name="fadcam_pro_discord_button">Dukungan Discord</string>
+
+    <!-- FadCam Pro: claim -->
+    <string name="fadcam_pro_claim_title">Perekam video latar belakang nomor 1</string>
+    <string name="fadcam_pro_claim_body">Dibangun di atas pipeline Hybrid MP4 yang tahan crash: tutup paksa aplikasi, baterai habis, rekaman tetap bisa diputar.</string>
+
+    <!-- FadCam Pro: proof tiles -->
+    <string name="fadcam_pro_tile_hybrid_body">Tidak pernah rusak</string>
+    <string name="fadcam_pro_tile_background">Latar belakang</string>
+    <string name="fadcam_pro_tile_background_body">Merekam saat terkunci</string>
+    <string name="fadcam_pro_tile_open">Sumber terbuka</string>
+    <string name="fadcam_pro_tile_open_body">Kode publik</string>
+
+    <!-- FadCam Pro: privacy -->
+    <string name="fadcam_pro_privacy_title">Privasi sejak awal</string>
+    <string name="fadcam_pro_privacy_body">Tanpa iklan, tanpa pelacak, tanpa akun. Rekaman Anda tetap di ponsel — dan pipeline Hybrid MP4 yang tahan crash menjaganya tetap bisa diputar meski aplikasi ditutup paksa atau baterai habis.</string>
+    <string name="fadcam_pro_privacy_offline">Berfungsi sepenuhnya offline</string>
+    <string name="fadcam_pro_privacy_no_ads">Tanpa iklan, tanpa pelacakan, tanpa analitik</string>
+    <string name="fadcam_pro_privacy_open">Sumber terbuka — setiap barisnya publik</string>
+
+    <!-- FadCam Pro: disguised entry points -->
+    <string name="fadcam_pro_entry_point_soon">Segera hadir: Catatan, Kalkulator, dan Cuaca mendapat pintu masuk tersendiri yang diskret, jadi kamera terbuka langsung dari penyamaran.</string>
 </resources>

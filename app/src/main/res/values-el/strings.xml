@@ -3485,7 +3485,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="open_source_licenses_external_terms">Αυτοί οι όροι δεν μπορούν να συμπεριληφθούν και είναι διαθέσιμοι online:</string>
     <string name="open_source_licenses_no_text">Αυτοί οι όροι δεν είναι αναδιανέμισιμοι και δεν υπάρχει καταγεγραμμένο αντίγραφο online.</string>
     <string name="open_source_licenses_footer">Το ίδιο το FadCam διανέμεται με άδεια GPL-3.0. Οι παραπάνω σημειώσεις αφορούν τον κώδικα τρίτων στον οποίο βασίζεται.</string>
-    <string name="onboarding_dossier_meta">ΑΝΟΙΧΤΟΣ ΚΩΔΙΚΑΣ · ΧΩΡΙΣ ΔΙΑΦΗΜΙΣΕΙΣ · ΧΩΡΙΣ ΙΧΝΗΛΑΣΗ</string>
+    <string name="onboarding_dossier_meta">ΑΝΟΙΧΤΟΣ ΚΩΔΙΚΑΣ · ΧΩΡΙΣ ΔΙΑΦΗΜΙΣΕΙΣ · ΧΩΡΙΣ ΙΧΝΗΛΑΤΕΣ</string>
     <string name="onboarding_feature_bodycam_title">Κάμερα σώματος &amp; κάμερα αυτοκινήτου</string>
     <string name="onboarding_feature_bodycam_desc">Φορέστε την για προσωπική ασφάλεια και εγγραφή χωρίς χέρια.</string>
     <string name="onboarding_select_language">Επιλέξτε την προτιμώμενη γλώσσα της εφαρμογής.</string>
@@ -3552,7 +3552,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="fadcam_pro_feature_updates_desc">Λάβετε τις εκδόσεις πριν γίνουν δημόσιες.</string>
     <string name="fadcam_pro_feature_support">Άμεση υποστήριξη από τον προγραμματιστή</string>
     <string name="fadcam_pro_feature_support_desc">Κάντε ερωτήσεις ή αναφέρετε προβλήματα στο Discord.</string>
-    <string name="fadcam_pro_feature_no_ads">Χωρίς διαφημίσεις, χωρίς ιχνηλάτηση</string>
+    <string name="fadcam_pro_feature_no_ads">Χωρίς διαφημίσεις, χωρίς ιχνηλάτες</string>
     <string name="fadcam_pro_feature_no_ads_desc">Ισχύει σε κάθε επίπεδο, ακόμη και στο δωρεάν.</string>
     <string name="fadcam_pro_chip_updates">Ισόβιες ενημερώσεις</string>
     <string name="fadcam_pro_chip_support">Υποστήριξη Discord</string>
@@ -3576,7 +3576,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="fadcam_pro_privacy_title">Ιδιωτικότητα εκ σχεδιασμού</string>
     <string name="fadcam_pro_privacy_body">Χωρίς διαφημίσεις, ιχνηλάτες ή λογαριασμούς. Οι εγγραφές σας μένουν στο τηλέφωνό σας — και η ροή Hybrid MP4 ανθεκτική στα κρασαρίσματα τις κρατά αναπαραγώγιμες ακόμη κι αν η εφαρμογή τερματιστεί ή αδειάσει η μπαταρία.</string>
     <string name="fadcam_pro_privacy_offline">Λειτουργεί πλήρως εκτός σύνδεσης</string>
-    <string name="fadcam_pro_privacy_no_ads">Χωρίς διαφημίσεις, ιχνηλάτηση ή αναλύσεις</string>
+    <string name="fadcam_pro_privacy_no_ads">Χωρίς διαφημίσεις, ιχνηλάτες ή αναλύσεις</string>
     <string name="fadcam_pro_privacy_open">Ανοιχτός κώδικας — κάθε γραμμή είναι δημόσια</string>
     <string name="fadcam_pro_entry_point_soon">Σύντομα: οι Σημειώσεις, η Αριθμομηχανή και ο Καιρός αποκτούν δικές τους διακριτικές συντομεύσεις, ώστε η κάμερα να ανοίγει απευθείας από το μεταμφιεσμένο εικονίδιο.</string>
 </resources>

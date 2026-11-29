@@ -44,7 +44,10 @@ COGNATES = {
     "es": {"Original", "d", "h", "min", "s", "Ultra", "Visible", "Páginas"},
     "et": {"d", "h", "m", "s", "min", "Original", "Automaatne"},
     "it": {"Originale", "g", "h", "min", "s"},
-    "de": {"Original", "d", "h", "min", "s"},
+    "in": {"m", "d", "j", "hr", "Bodycam &amp; dashcam", "Bodycam"},
+    "de": {"Original", "d", "h", "min", "s", "T", "Std", "Min", "Sek",
+           "Countdown", "Automatisch", "Analyseauflösung",
+           "Erkennungsintervall"},
 }
 
 

@@ -993,7 +993,7 @@
     <string name="timer_custom_description">%1$d secondi (%2$d minuti)</string>
     <string name="timer_custom_placeholder">es., 90</string>
     <string name="timer_custom_helper_static">Inserisci durata in secondi.</string>
-    <string name="timer_custom_calc_format">%1$d secondi = %2$d minuti e %3$d secondi</string>
+    <string name="timer_custom_calc_format">La riproduzione si fermerà dopo %1$s (%2$.2f ore)</string>
     <string name="timer_disabled_hint">Scegli una durata o disattiva</string>
     <string name="shortcuts_customize_title">Scorciatoie</string>
     <string name="shortcuts_customize_subtitle">Personalizza le scorciatoie Home</string>
@@ -1386,7 +1386,7 @@
     <string name="auto_delete_save_setting">Impostazione salvata</string>
     <string name="trash_auto_delete_picker_helper">Scegli dopo quanto tempo gli elementi nel cestino vengono eliminati automaticamente.</string>
     <string name="video_split_size_summary_mb">%1$d min</string>
-    <string name="video_split_size_summary_gb">%1$d.%2$d GB</string>
+    <string name="video_split_size_summary_gb">Attuale: %1$s GB</string>
     <string name="video_splitting_title">Divisione video</string>
     <string name="video_splitting_description">Divide automaticamente i video in segmenti più piccoli quando raggiungono una dimensione specificata. Questo aiuta la gestione dei file.</string>
     <string name="setting_audio_input_source_title">Sorgente ingresso audio</string>
