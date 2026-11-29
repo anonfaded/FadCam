@@ -299,15 +299,23 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
             float power = Math.min(engaged[i], engaged[i + 1]);
 
             stroke.setStrokeWidth(dp(1.3f));
-            stroke.setPathEffect(new DashPathEffect(new float[]{dp(2.5f), dp(3.5f)}, 0f));
-            stroke.setColor(withAlpha(dim, 0.26f));
-            canvas.drawLine(x0, lineY, x1, lineY, stroke);
-            stroke.setPathEffect(null);
 
+            // One style per span, never both.
+            //
+            // The powered span used to be drawn as a translucent accent line ON TOP of the
+            // dashed rail, so the dashes stayed visible through it — the "I can still see the
+            // dotted line underneath" report. It reads as one line or the other, so the dashed
+            // rail is only drawn when the span is actually unpowered.
             if (power > 0.35f) {
-                stroke.setColor(withAlpha(accent, 0.30f + 0.35f * power));
+                // Opaque, so the rail beneath cannot show through.
+                stroke.setColor(blend(accent, 0.30f + 0.35f * power));
+                stroke.setPathEffect(null);
                 canvas.drawLine(x0, lineY, x1, lineY, stroke);
             } else {
+                stroke.setPathEffect(new DashPathEffect(new float[]{dp(2.5f), dp(3.5f)}, 0f));
+                stroke.setColor(withAlpha(dim, 0.26f));
+                canvas.drawLine(x0, lineY, x1, lineY, stroke);
+                stroke.setPathEffect(null);
                 // Break marker at the midpoint.
                 float mx = (x0 + x1) / 2f;
                 float arm = dp(2.9f);
@@ -315,6 +323,7 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
                 stroke.setStrokeWidth(dp(1.5f));
                 canvas.drawLine(mx - arm, lineY - arm, mx + arm, lineY + arm, stroke);
                 canvas.drawLine(mx - arm, lineY + arm, mx + arm, lineY - arm, stroke);
+                stroke.setStrokeWidth(dp(1.3f));
             }
         }
     }

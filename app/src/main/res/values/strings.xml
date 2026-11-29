@@ -3653,7 +3653,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_banner_meta">%1$s MB download · %2$s · needs an internet connection</string>
     <string name="assets_banner_manage">Manage downloads</string>
     <string name="assets_banner_dismiss">Hide this for now</string>
-    <string name="assets_banner_in_progress">Downloading %1$d%%</string>
+    <string name="assets_banner_in_progress">Downloading\u2026</string>
     <string name="assets_dismiss_title">Hide the %1$s notice?</string>
     <string name="assets_dismiss_confirm">Hide until the next update</string>
     <string name="assets_dismiss_body">You can still add %1$s any time from Settings, Download manager.</string>

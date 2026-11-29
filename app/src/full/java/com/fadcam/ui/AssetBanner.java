@@ -389,7 +389,9 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
             primaryButton.setClickable(false);
             primaryButton.setFocusable(false);
             primaryButton.setBackground(outlinePill());
-            primary.setText(safeString(R.string.assets_banner_in_progress, Math.max(0, percent)));
+            // No percentage here: the progress bar above already carries it, and repeating the
+            // number in the button made the same figure appear twice a few dp apart.
+            primary.setText(safeString(R.string.assets_banner_in_progress));
             primary.setTextColor(accent);
             primaryGlyph.setText("autorenew");
             primaryGlyph.setTextColor(accent);
