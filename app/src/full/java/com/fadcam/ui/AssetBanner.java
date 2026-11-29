@@ -230,7 +230,17 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         // ProductsRulesTest enforces that every start site is visibly inside a click listener,
         // which is a real guarantee: no code path can begin a download without a tap.
         primary.setOnClickListener(v -> {
+            AssetState now = AssetRegistry.get(getContext()).state(asset);
+            if (now == AssetState.PAUSED) { AssetDownloadService.resume(getContext(), asset); return; }
+            if (now == AssetState.DOWNLOADING) { AssetDownloadService.pause(getContext(), asset); return; }
             try {
+                // Offline check first: an honest "no connection" beats a transfer that fails
+                // a second later while the app claims to be downloading.
+                if (!com.fadcam.Utils.hasNetworkConnection(getContext())) {
+                    meta.setText(safeString(R.string.assets_toast_offline));
+                    meta.setVisibility(VISIBLE);
+                    return;
+                }
                 AssetDownloadService.start(getContext(), asset);
                 // Show the in-flight state at once instead of waiting for the first
                 // broadcast, so the tap visibly does something before the network connects.
@@ -254,7 +264,14 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
 
         secondary = pillText();
         secondary.setTextColor(accent);
-        secondary.setOnClickListener(v -> openManager(getContext()));
+        secondary.setOnClickListener(v -> {
+            AssetState now = AssetRegistry.get(getContext()).state(asset);
+            if (now == AssetState.DOWNLOADING || now == AssetState.PAUSED) {
+                AssetDownloadService.cancel(getContext(), asset);
+            } else {
+                openManager(getContext());
+            }
+        });
         secondaryGlyph = ligatureView("settings", accent);
         secondaryButton = wrapPill(secondary, secondaryGlyph, outlinePill());
         LayoutParams secondaryLp = new LayoutParams(LayoutParams.WRAP_CONTENT,
@@ -306,6 +323,16 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         render();
     }
 
+    /**
+     * Re-reads state and re-renders in place.
+     *
+     * <p>Hosts call this instead of recreating the view. Recreating was what made a second
+     * Download tap get swallowed and reset the sibling banner's percentage.
+     */
+    public void refresh() {
+        render();
+    }
+
     // --------------------------------------------------------------------- rendering
 
     private void render() {
@@ -319,7 +346,8 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         applySurface();
 
         boolean usable = state.isUsable();
-        boolean downloadingNow = state == AssetState.DOWNLOADING;
+        boolean pausedNow = state == AssetState.PAUSED;
+        boolean downloadingNow = state == AssetState.DOWNLOADING || pausedNow;
 
         // Stand down when there is nothing to say. A download in flight overrides a previous
         // dismissal: if the user changed their mind and started one elsewhere, showing its
@@ -331,12 +359,22 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         setVisibility(VISIBLE);
 
         boolean downloading = state == AssetState.DOWNLOADING;
+        boolean paused = state == AssetState.PAUSED;
         boolean broken = state == AssetState.CORRUPT || state == AssetState.FAILED;
 
         // Title states the situation plainly; it is the first thing read.
-        if (downloading) {
+        if (paused) {
+            title.setText(safeString(R.string.assets_banner_paused, asset.title));
+        } else if (downloading) {
             int p = Math.max(0, percent);
             title.setText(safeString(R.string.assets_banner_downloading, asset.title, p));
+        } else if (state == AssetState.FAILED) {
+            // Name the cause. An offline attempt previously reverted to "not installed" and
+            // looked like nothing had happened.
+            String why0 = registry.failureReason(asset);
+            title.setText(why0 != null && !why0.isEmpty()
+                    ? safeString(R.string.assets_banner_failed_reason, asset.title, why0)
+                    : safeString(R.string.assets_banner_failed, asset.title));
         } else if (broken) {
             title.setText(safeString(R.string.assets_banner_damaged, asset.title));
         } else {
@@ -355,7 +393,10 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         }
 
         // Facts: download size, licence, and the installed size once it exists.
-        if (downloading) {
+        if (state == AssetState.FAILED) {
+            meta.setText(safeString(R.string.assets_banner_failed_detail,
+                    fmt(registry.downloadSize(asset))));
+        } else if (downloading) {
             meta.setText(safeString(R.string.assets_banner_progress_detail,
                     fmt(registry.downloadSize(asset)), asset.license));
         } else if (broken) {
@@ -378,23 +419,21 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
             updateProgressWidth();
         }
 
-        // The primary slot is a state display, not a dead button.
+        // The primary slot now offers the control that fits the state.
         //
-        // While a download runs there is nothing to tap, so showing an enabled-looking
-        // "Download" pill was misleading — it looked tappable and did nothing. The slot now
-        // becomes a non-interactive progress readout: a spinner-arc glyph and the live
-        // percentage. It keeps the same footprint so nothing shifts.
-        if (downloading) {
+        // While a download runs it is Pause; while paused it is Resume. The user asked to be
+        // able to stop a download without leaving the tab, and these are the two moments they
+        // would want to.
+        if (downloading || paused) {
             primaryButton.setVisibility(VISIBLE);
-            primaryButton.setClickable(false);
-            primaryButton.setFocusable(false);
-            primaryButton.setBackground(outlinePill());
-            // No percentage here: the progress bar above already carries it, and repeating the
-            // number in the button made the same figure appear twice a few dp apart.
-            primary.setText(safeString(R.string.assets_banner_in_progress));
-            primary.setTextColor(accent);
-            primaryGlyph.setText("autorenew");
-            primaryGlyph.setTextColor(accent);
+            primaryButton.setClickable(true);
+            primaryButton.setFocusable(true);
+            primaryButton.setBackground(paused ? solidPill() : outlinePill());
+            primary.setText(safeString(paused ? R.string.asset_download_resume
+                    : R.string.asset_download_pause));
+            primary.setTextColor(paused ? pillForeground() : accent);
+            primaryGlyph.setText(paused ? "play_arrow" : "pause");
+            primaryGlyph.setTextColor(paused ? pillForeground() : accent);
         } else {
             primaryButton.setVisibility(VISIBLE);
             primaryButton.setClickable(true);
@@ -407,9 +446,17 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
             primaryGlyph.setText(broken ? "refresh" : "download");
             primaryGlyph.setTextColor(pillForeground());
         }
-        secondary.setText(safeString(R.string.assets_banner_manage));
-        secondary.setTextColor(accent);
-        secondaryGlyph.setTextColor(accent);
+        if (downloading || paused) {
+            secondary.setText(safeString(R.string.asset_download_cancel));
+            secondary.setTextColor(accent);
+            secondaryGlyph.setText("close");
+            secondaryGlyph.setTextColor(accent);
+        } else {
+            secondary.setText(safeString(R.string.assets_banner_manage));
+            secondary.setTextColor(accent);
+            secondaryGlyph.setText("settings");
+            secondaryGlyph.setTextColor(accent);
+        }
 
         icon.setColorFilter(accent);
         icon.setImageResource(broken ? R.drawable.ic_error : R.drawable.ic_download_small);

@@ -21,6 +21,12 @@ public enum AssetState {
     /** A download is in flight. */
     DOWNLOADING,
 
+    /**
+     * A download the user paused. Distinct from MISSING because the partial file is still on
+     * disk and the notice must offer Resume rather than Download.
+     */
+    PAUSED,
+
     /** Installed, but a file is missing or its size no longer matches. */
     CORRUPT,
 
@@ -50,6 +56,7 @@ public enum AssetState {
 
     /** True when the user can retry or repair from this state. */
     public boolean needsDownload() {
-        return this == MISSING || this == CORRUPT || this == FAILED || this == OUTDATED;
+        return this == MISSING || this == CORRUPT || this == FAILED || this == OUTDATED
+                || this == PAUSED;
     }
 }

@@ -145,8 +145,36 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
         LinearLayout actions = view.findViewById(R.id.detail_actions);
         actions.removeAllViews();
         boolean usable = state.isUsable();
+        boolean paused = state == AssetState.PAUSED;
+        boolean downloading = state == AssetState.DOWNLOADING;
 
-        if (!usable) {
+        // The action row reflects live state, not just "installed or not". Showing Download
+        // while a transfer was running or paused described three situations with one label,
+        // which is exactly the confusion this screen exists to remove.
+        if (downloading) {
+            addRow(actions, R.drawable.ic_close,
+                    getString(R.string.asset_download_cancel),
+                    getString(R.string.assets_cancel_hint),
+                    true, v -> {
+                        com.fadcam.assets.AssetDownloadService.cancel(requireContext(), asset);
+                        dismiss();
+                    });
+        } else if (paused) {
+            addRow(actions, R.drawable.ic_play_arrow_24,
+                    getString(R.string.asset_download_resume),
+                    getString(R.string.assets_resume_hint),
+                    false, v -> {
+                        com.fadcam.assets.AssetDownloadService.resume(requireContext(), asset);
+                        dismiss();
+                    });
+            addRow(actions, R.drawable.ic_close,
+                    getString(R.string.asset_download_cancel),
+                    getString(R.string.assets_cancel_hint),
+                    true, v -> {
+                        com.fadcam.assets.AssetDownloadService.cancel(requireContext(), asset);
+                        dismiss();
+                    });
+        } else if (!usable) {
             addRow(actions, R.drawable.ic_download_small,
                     getString(R.string.assets_download),
                     getString(R.string.assets_download_hint,
@@ -165,14 +193,18 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
         // The two rows are alternatives, not a sequence, and a plain divider made them look
         // like "do both". addRow always appends a divider, so it is removed here and the
         // labelled one takes its place — otherwise both would show, one above the other.
-        if (!usable) {
+        // Not shown during a transfer: import is not an alternative to resuming.
+        if (!usable && !paused && !downloading) {
             replaceLastDividerWithOr(actions);
         }
 
-        // Offline path, always offered: this is how a component is added with no connection.
-        addRow(actions, R.drawable.ic_folder_open,
-                getString(R.string.assets_import), getString(R.string.assets_import_hint),
-                false, v -> filePicker.launch(new String[]{"*/*"}));
+        // Offline path. Offered when there is no transfer in flight, because picking a local
+        // file is an alternative to downloading, not to resuming one.
+        if (!downloading && !paused) {
+            addRow(actions, R.drawable.ic_folder_open,
+                    getString(R.string.assets_import), getString(R.string.assets_import_hint),
+                    false, v -> filePicker.launch(new String[]{"*/*"}));
+        }
 
         if (usable && !registry.isBundled(asset)) {
             addRow(actions, R.drawable.ic_delete,

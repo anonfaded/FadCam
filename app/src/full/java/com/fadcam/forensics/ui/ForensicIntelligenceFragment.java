@@ -50,6 +50,16 @@ public class ForensicIntelligenceFragment extends com.fadcam.ui.BaseFragment {
         if (host == null) {
             return;
         }
+        // Reuse rather than recreate: a new banner restarts its percentage at -1, which
+        // flashed 0% on every state change while a download was running.
+        if (host.getChildCount() > 0 && host.getChildAt(0) instanceof com.fadcam.ui.AssetBanner) {
+            com.fadcam.ui.AssetBanner existing =
+                    (com.fadcam.ui.AssetBanner) host.getChildAt(0);
+            existing.refresh();
+            host.setVisibility(existing.getVisibility() == View.VISIBLE
+                    ? View.VISIBLE : View.GONE);
+            return;
+        }
         host.removeAllViews();
         host.setVisibility(View.GONE);
         android.view.View banner = com.fadcam.ui.AssetBanner.create(

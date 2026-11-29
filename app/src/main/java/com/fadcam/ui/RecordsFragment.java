@@ -2159,6 +2159,19 @@ public class RecordsFragment extends BaseFragment implements
         if (host == null) {
             return;
         }
+        // Reuse the existing banner instead of recreating it. A fresh view starts at -1
+        // percent, so a download in flight briefly rendered 0% again on every refresh.
+        if (host.getChildCount() > 0) {
+            try {
+                android.view.View existing = host.getChildAt(0);
+                existing.getClass().getMethod("refresh").invoke(existing);
+                host.setVisibility(existing.getVisibility() == android.view.View.VISIBLE
+                        ? android.view.View.VISIBLE : android.view.View.GONE);
+                return;
+            } catch (Exception ignored) {
+                // Fall through and rebuild once if the cached view cannot refresh.
+            }
+        }
         host.removeAllViews();
         host.setVisibility(android.view.View.GONE);
         try {

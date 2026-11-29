@@ -119,6 +119,12 @@ public class AssetManagerFragment extends BaseFragment
     @Override
     public void onAssetDetailDownload(@NonNull Asset asset) {
         // Reached only from AssetDetailSheet's Download row, which attaches the tap.
+        if (!com.fadcam.Utils.hasNetworkConnection(requireContext())) {
+            // Say what is actually wrong instead of announcing a download that cannot start.
+            Toast.makeText(requireContext(), R.string.assets_toast_offline,
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
         AssetDownloadService.start(requireContext(), asset);
         Toast.makeText(requireContext(),
                 getString(R.string.assets_toast_started, asset.title),
@@ -156,7 +162,7 @@ public class AssetManagerFragment extends BaseFragment
         long total = 0L;
         for (Asset asset : Asset.values()) {
             AssetState state = registry.state(asset);
-            if (state != AssetState.DOWNLOADING) {
+            if (state != AssetState.DOWNLOADING && state != AssetState.PAUSED) {
                 progress.remove(asset);
             }
             if (state.isUsable()) {
@@ -298,6 +304,17 @@ public class AssetManagerFragment extends BaseFragment
                 action.setText(R.string.assets_retry);
                 action.setTextColor(amber);
                 icon.setText("error");
+                break;
+            case PAUSED:
+                // Distinct from downloading: the ring stops sweeping and the row offers Resume.
+                ring.setVisibility(View.VISIBLE);
+                ring.setIndeterminate(false);
+                Integer pausedPct = progress.get(asset);
+                if (pausedPct != null) {
+                    ring.setProgressCompat(pausedPct, false);
+                }
+                action.setText(R.string.asset_download_resume);
+                action.setTextColor(accent);
                 break;
             default:
                 action.setText(R.string.assets_download);

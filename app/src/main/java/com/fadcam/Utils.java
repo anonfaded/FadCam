@@ -436,6 +436,39 @@ public class Utils {
     }
 
     /**
+     * True when the device currently has a usable network.
+     *
+     * <p>Checked before starting a download so the app can say "no connection" honestly instead
+     * of announcing "Downloading X" and then failing a second later. A reachability check on
+     * the active network is used rather than just {@code isConnected}, because a captive portal
+     * or an interface with no route both report connected and both fail immediately after.
+     *
+     * <p>This is a best-effort pre-flight, not a guarantee: the network can drop between the
+     * check and the request, which the failure path still handles.
+     */
+    public static boolean hasNetworkConnection(@androidx.annotation.NonNull android.content.Context context) {
+        try {
+            android.net.ConnectivityManager cm =
+                    androidx.core.content.ContextCompat.getSystemService(context,
+                            android.net.ConnectivityManager.class);
+            if (cm == null) {
+                // Assume yes: a wrong "no" would block a download the user can otherwise make.
+                return true;
+            }
+            android.net.Network network = cm.getActiveNetwork();
+            if (network == null) {
+                return false;
+            }
+            android.net.NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+            return caps != null
+                    && caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    && caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    /**
      * A soft confirmation pulse when an optional component finishes installing or is removed.
      *
      * <p>Deliberately gentler than the recording pulses: this is a background convenience, not
