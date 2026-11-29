@@ -20,11 +20,14 @@ import com.fadcam.MainActivity;
 import com.fadcam.R;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import okhttp3.OkHttpClient;
@@ -32,16 +35,27 @@ import okhttp3.OkHttpClient;
 /**
  * Downloads assets and installs them, surviving the user leaving the app.
  *
- * <p>Modelled on the existing {@link com.fadcam.service.FileOperationService} rather
- * than introducing a new pattern. A directly-managed {@code dataSync} foreground
- * service is used instead of WorkManager because from Android 16 background jobs
- * started from a foreground service are subject to job quotas, and long-running
- * workers can exhaust them outright. A download the user just asked for must not be
- * silently queued behind a quota.
+ * <p><b>Downloads run in parallel, one job per component.</b> Each job has its own state,
+ * its own notification and its own Pause / Resume / Cancel controls, so starting a second
+ * download never interferes with the first. An earlier version ran a single serial pipeline
+ * behind one {@code running} flag: the second tap appeared to be ignored, re-rendered the
+ * first component's progress, and on completion replayed a 0% frame. All three symptoms came
+ * from that one shared pipeline, not from the UI.
  *
- * <p>Downloads run one at a time. A second request is queued rather than run in
- * parallel, so a slow connection cannot starve the notification of meaning and the
- * user sees a predictable "1 of 2" progression.
+ * <p><b>Pause is real.</b> {@link AssetDownloader} already resumes with an HTTP {@code Range}
+ * request, so pausing closes the connection and resuming continues from the bytes already on
+ * disk. Nothing is re-fetched, and a paused download survives the app being killed because the
+ * partial file and its length are already persistent.
+ *
+ * <p><b>Every failure is recorded, not just notified.</b> {@link AssetRegistry} is told the
+ * reason, so the in-app notice and the manager row show the failure with a retry rather than
+ * silently reverting to "not installed" — which is what made an offline attempt look like
+ * nothing had happened.
+ *
+ * <p>A directly-managed {@code dataSync} foreground service is used instead of WorkManager
+ * because from Android 16 background jobs started from a foreground service are subject to job
+ * quotas, and long-running workers can exhaust them outright. A download the user just asked
+ * for must not be silently queued behind a quota.
  *
  * <p>Full builds only.
  */
@@ -49,9 +63,19 @@ public class AssetDownloadService extends Service {
 
     private static final String TAG = "AssetDownloadService";
     private static final String CHANNEL_ID = "asset_downloads";
+
+    /**
+     * Base id for the shared foreground notification. Per-asset notifications use
+     * {@code FOREGROUND_ID + 1 + ordinal}, so each component has its own row the user can
+     * pause or cancel independently.
+     */
     private static final int FOREGROUND_ID = 1002;
+    /** Notification ids 1102..1110 are reserved for per-asset controls. */
+    private static final int NOTIF_BASE = FOREGROUND_ID + 100;
 
     private static final String ACTION_DOWNLOAD = "com.fadcam.assets.DOWNLOAD";
+    private static final String ACTION_PAUSE = "com.fadcam.assets.PAUSE";
+    private static final String ACTION_RESUME = "com.fadcam.assets.RESUME";
     private static final String ACTION_CANCEL = "com.fadcam.assets.CANCEL";
     private static final String EXTRA_ASSET = "asset";
 
@@ -67,11 +91,27 @@ public class AssetDownloadService extends Service {
 
     private static volatile Listener listener;
 
+    /** One in-flight or paused download. */
+    private static final class Job {
+        final Asset asset;
+        /** True while the worker is actively transferring. */
+        final AtomicBoolean running = new AtomicBoolean(false);
+        /** True when the user paused this job; the worker stops and the .part file is kept. */
+        final AtomicBoolean paused = new AtomicBoolean(false);
+        /** True when the user cancelled; the .part file is deleted. */
+        final AtomicBoolean cancelled = new AtomicBoolean(false);
+        @Nullable
+        volatile Future<?> future;
+
+        Job(@NonNull Asset asset) {
+            this.asset = asset;
+        }
+    }
+
     private ExecutorService executor;
     private OkHttpClient client;
-    private final AtomicBoolean running = new AtomicBoolean(false);
-    private final List<Asset> queue = new ArrayList<>();
-    private volatile Asset current;
+    /** Live jobs by asset. A finished job is removed, so re-downloading creates a new one. */
+    private final Map<Asset, Job> jobs = new ConcurrentHashMap<>();
 
     /** Sets a process-wide listener; pass null to clear. */
     public static void setListener(@Nullable Listener l) {
@@ -80,8 +120,28 @@ public class AssetDownloadService extends Service {
 
     /** Starts a download of this asset. Safe to call repeatedly; duplicates are ignored. */
     public static void start(@NonNull Context context, @NonNull Asset asset) {
+        send(context, ACTION_DOWNLOAD, asset);
+    }
+
+    /** Pauses a running download, keeping the bytes already fetched. */
+    public static void pause(@NonNull Context context, @NonNull Asset asset) {
+        send(context, ACTION_PAUSE, asset);
+    }
+
+    /** Resumes a paused download from where it stopped. */
+    public static void resume(@NonNull Context context, @NonNull Asset asset) {
+        send(context, ACTION_RESUME, asset);
+    }
+
+    /** Cancels a download, deleting the partial file. */
+    public static void cancel(@NonNull Context context, @NonNull Asset asset) {
+        send(context, ACTION_CANCEL, asset);
+    }
+
+    private static void send(@NonNull Context context, @NonNull String action,
+                             @NonNull Asset asset) {
         Intent intent = new Intent(context, AssetDownloadService.class);
-        intent.setAction(ACTION_DOWNLOAD);
+        intent.setAction(action);
         intent.putExtra(EXTRA_ASSET, asset.id);
         context.startForegroundService(intent);
     }
@@ -89,9 +149,11 @@ public class AssetDownloadService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        executor = Executors.newSingleThreadExecutor();
+        // Cached pool: each job blocks on its own network call, so jobs do not compete for a
+        // thread. Bounded by the number of assets, which is three.
+        executor = Executors.newCachedThreadPool();
         client = new OkHttpClient.Builder()
-                // A stalled socket must not hold the service forever.
+                // A stalled socket must not hold a job forever.
                 .callTimeout(java.time.Duration.ofMinutes(5))
                 .build();
         createChannel();
@@ -99,198 +161,217 @@ public class AssetDownloadService extends Service {
 
     @Override
     public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
-        if (intent != null && ACTION_CANCEL.equals(intent.getAction())) {
-            FLog.i(TAG, "cancel requested");
-            queue.clear();
-            stopSelf();
-            return START_NOT_STICKY;
-        }
-
-        // A sticky restart arrives with a null Intent, so the queue is rebuilt from
-        // whatever is not installed rather than from the original request.
         if (intent == null) {
+            // A sticky restart has no request attached. Nothing is silently resumed: the user
+            // asked for these downloads and may have changed their mind.
             FLog.i(TAG, "restarted by the system; nothing to resume without a request");
-            stopSelf();
+            stopIfIdle();
             return START_NOT_STICKY;
         }
 
-        String id = intent.getStringExtra(EXTRA_ASSET);
-        Asset asset = Asset.fromId(id);
+        Asset asset = Asset.fromId(intent.getStringExtra(EXTRA_ASSET));
         if (asset == null) {
-            FLog.e(TAG, "unknown asset id: " + id);
-            stopSelf();
+            FLog.e(TAG, "unknown asset id: " + intent.getStringExtra(EXTRA_ASSET));
+            stopIfIdle();
             return START_NOT_STICKY;
         }
+        String action = intent.getAction();
+        FLog.i(TAG, "action=" + action + " asset=" + asset.id);
 
-        // Ignore a request for something already installed or already in flight.
+        // Satisfy the startForegroundService() contract before doing anything else, for EVERY
+        // action including pause and cancel.
         //
-        // The queue check below only stops duplicates *waiting* in the queue. A second intent
-        // arriving after the first download finished found an empty queue and a cleared
-        // `running` flag, so pump() fetched the whole file again — the "it completed, then
-        // started from zero" report. Both cases are decided here, before anything is queued.
-        AssetState state = AssetRegistry.get(this).state(asset);
-        if (state == AssetState.READY || state == AssetState.BUNDLED) {
-            FLog.i(TAG, "ignoring download of already-installed " + asset.id);
-            if (queue.isEmpty() && current == null) {
-                stopSelf();
-            }
-            return START_NOT_STICKY;
-        }
-        if (isAlreadyInFlight(asset)) {
-            FLog.i(TAG, "ignoring duplicate download of " + asset.id);
-            return START_NOT_STICKY;
+        // Android requires startForeground() within about five seconds of
+        // startForegroundService(), and kills the process with
+        // ForegroundServiceDidNotStartInTimeException if it never comes. The control actions
+        // used to return without it, which is what crashed the app when cancelling a download
+        // from the Records notice.
+        try {
+            startForeground(FOREGROUND_ID, buildSummaryNotification());
+        } catch (RuntimeException e) {
+            // A denied notification permission must not take the app down; the work still runs.
+            FLog.w(TAG, "startForeground failed: " + e.getMessage());
         }
 
-        startForeground(FOREGROUND_ID, buildNotification(
-                getString(R.string.asset_download_preparing), null, 0, 0));
-
-        synchronized (queue) {
-            if (!queue.contains(asset)) {
-                queue.add(asset);
-            }
+        if (ACTION_PAUSE.equals(action)) {
+            pauseJob(asset);
+        } else if (ACTION_RESUME.equals(action)) {
+            startJob(asset, true);
+        } else if (ACTION_CANCEL.equals(action)) {
+            cancelJob(asset);
+        } else if (ACTION_DOWNLOAD.equals(action)) {
+            startJob(asset, false);
         }
-        pump();
+
         return START_NOT_STICKY;
     }
 
-    /** Runs the next queued download, if any. */
-    /** True when this asset is the one downloading right now, or is waiting in the queue. */
-    private boolean isAlreadyInFlight(@NonNull Asset asset) {
-        if (asset.equals(current)) {
-            return true;
-        }
-        synchronized (queue) {
-            return queue.contains(asset);
-        }
-    }
+    // ------------------------------------------------------------------ job control
 
-    private void pump() {
-        synchronized (queue) {
-            if (queue.isEmpty()) {
-                stopSelf();
-                return;
-            }
-        }
-        if (!running.compareAndSet(false, true)) {
+    /**
+     * Starts (or restarts) a download.
+     *
+     * @param resume true when resuming a paused job, which bypasses the "already installed"
+     *               check because the state is PAUSED rather than READY
+     */
+    private void startJob(@NonNull Asset asset, boolean resume) {
+        AssetRegistry registry = AssetRegistry.get(this);
+
+        AssetState state = registry.state(asset);
+        if (!resume && (state == AssetState.READY || state == AssetState.BUNDLED)) {
+            FLog.i(TAG, "ignoring download of already-installed " + asset.id);
+            stopIfIdle();
             return;
         }
-        final Asset asset;
-        synchronized (queue) {
-            asset = queue.remove(0);
+
+        Job existing = jobs.get(asset);
+        if (existing != null && (existing.running.get() || existing.paused.get())) {
+            FLog.i(TAG, "ignoring duplicate request for " + asset.id);
+            stopIfIdle();
+            return;
         }
-        current = asset;
-        executor.execute(() -> {
+
+        Job job = new Job(asset);
+        jobs.put(asset, job);
+
+        // Mark in-flight before the worker starts so any surface that re-reads state right
+        // after the tap sees DOWNLOADING rather than MISSING.
+        registry.onDownloadStarted(asset);
+        notifyListener(asset);
+
+        // The foreground notification was already posted in onStartCommand, which satisfies
+        // the startForegroundService() contract for every action in one place.
+        job.running.set(true);
+        job.future = executor.submit(() -> {
             try {
-                downloadAndInstall(asset);
+                downloadAndInstall(job);
             } catch (AssetException e) {
-                FLog.e(TAG, "install failed for " + asset.id + ": " + e.getMessage());
-                notifyFailure(asset, e.getMessage());
+                failJob(job, e.getMessage());
             } catch (Exception e) {
                 FLog.e(TAG, "download failed for " + asset.id, e);
-                notifyFailure(asset, e.getMessage());
+                failJob(job, e.getMessage());
             } finally {
-                current = null;
-                running.set(false);
-                AssetRegistry.get(this).onDownloadFinished(asset);
-                notifyListener(asset);
-                pump();
+                job.running.set(false);
+                if (jobs.get(asset) == job) {
+                    jobs.remove(asset);
+                }
+                registry.onDownloadFinished(asset);
+                if (!job.paused.get() && !job.cancelled.get()) {
+                    // Refresh the registry's view of the asset before announcing, so a
+                    // completion is not reported as a failure.
+                    notifyListener(asset);
+                }
+                stopIfIdle();
             }
         });
     }
 
-    private void downloadAndInstall(@NonNull Asset asset) throws Exception {
+    private void pauseJob(@NonNull Asset asset) {
+        Job job = jobs.get(asset);
+        if (job == null) {
+            stopIfIdle();
+            return;
+        }
+        job.paused.set(true);
+        if (job.future != null) {
+            // Interrupting the worker closes the socket; the partial file stays on disk and
+            // the byte count is re-read from it on resume. The HTTP Range request does the
+            // rest, so nothing already fetched is lost.
+            job.future.cancel(true);
+        }
+        AssetRegistry.get(this).onDownloadPaused(asset);
+        notifyListener(asset);
+        postControls(job);
+        stopIfIdle();
+    }
+
+    private void cancelJob(@NonNull Asset asset) {
+        Job job = jobs.get(asset);
+        if (job != null) {
+            job.cancelled.set(true);
+            if (job.future != null) {
+                job.future.cancel(true);
+            }
+            jobs.remove(asset);
+        }
+        AssetRegistry.get(this).onDownloadCancelled(asset);
+        NotificationManagerCompat.from(this).cancel(notificationId(asset));
+        notifyListener(asset);
+        stopIfIdle();
+    }
+
+    /** Records a failure so the UI can show it, and posts a notification the user can retry. */
+    private void failJob(@NonNull Job job, @Nullable String reason) {
+        if (job.cancelled.get() || job.paused.get()) {
+            // Not a failure: the user stopped it. The state was already set by pause/cancel.
+            return;
+        }
+        AssetRegistry.get(this).onDownloadFailed(job.asset, reason);
+        notifyFailure(job.asset, reason);
+        notifyListener(job.asset);
+    }
+
+    /** Stops the service once no job is running or paused, so it does not linger. */
+    private void stopIfIdle() {
+        for (Job job : jobs.values()) {
+            if (job.running.get() || job.paused.get()) {
+                return;
+            }
+        }
+        stopForeground(STOP_FOREGROUND_REMOVE);
+        stopSelf();
+    }
+
+    // -------------------------------------------------------------- transfer
+
+    private void downloadAndInstall(@NonNull Job job) throws Exception {
+        Asset asset = job.asset;
         AssetRegistry registry = AssetRegistry.get(this);
-        AssetStore store = registry.store();
+
         List<AssetManifest.Entry> entries = registry.entriesFor(asset);
         if (entries == null || entries.isEmpty()) {
             throw new AssetException(asset, "no manifest entry for this device");
         }
-        AssetManifest manifest = registry.manifest();
-        if (manifest == null) {
-            throw new AssetException(asset, "manifest missing from the app");
-        }
 
-        lastPercent = -1;
-        // Pre-flight the space. A 53 MB model that runs out of room halfway leaves the user
-        // with a failure and no explanation, and on a nearly-full phone that is the most
-        // likely way this fails. Need the download plus room to unpack it, which for a
-        // compressed archive is roughly twice the archive size.
-        long needed = 0L;
-        for (AssetManifest.Entry e : entries) {
-            needed += e.size * 2L;
-        }
-        long free = store.root().getUsableSpace();
-        if (free > 0 && free < needed) {
-            throw new AssetException(asset,
-                    "not enough free space: needs about " + (needed / 1048576)
-                            + " MB, " + (free / 1048576) + " MB available");
-        }
-
-        registry.onDownloadStarted(asset);
+        updateNotification(getString(R.string.asset_download_preparing), asset, 0, 0);
         notifyListener(asset);
 
-        // Download every file first, then install the whole set in one pass. Installing per
-        // entry would clear the asset directory between them and delete the files just
-        // written, which is what broke the two-graph model asset.
-        //
-        // Progress is measured across the whole asset, not per file. An asset can have several
-        // entries (the models have two graphs), and reporting each file's own 0-100 made the
-        // bar appear to finish and restart.
-        long assetTotal = 0L;
-        for (AssetManifest.Entry e : entries) {
-            assetTotal += e.size;
-        }
+        File dir = registry.store().tmpDir();
+        //noinspection ResultOfMethodCallIgnored
+        dir.mkdirs();
 
+        AssetDownloader downloader = new AssetDownloader(client);
         List<File> completed = new ArrayList<>();
-        long alreadyDone = 0L;
-        for (AssetManifest.Entry entry : entries) {
-            String url = manifest.baseUrl() + entry.file;
-            File partial = store.partialFileFor(entry);
-            FLog.i(TAG, "fetching " + url + " -> " + partial.getName());
+        for (int i = 0; i < entries.size(); i++) {
+            AssetManifest.Entry entry = entries.get(i);
+            File target = new File(dir, entry.file + ".part");
 
-            final long base = alreadyDone;
-            final long total = assetTotal;
-            new AssetDownloader(client).download(url, partial, (done, ignored) -> {
-                updateProgress(asset, base + done, total);
-            });
-            // Count what this entry actually contributed, so the next file starts where this
-            // one ended instead of resetting to zero.
-            alreadyDone += partial.length() > 0 ? partial.length() : entry.size;
-            completed.add(partial);
+            downloader.download(registry.manifest().baseUrl() + entry.file, target,
+                    (done, total, pct) -> {
+                        // Throw from the callback to abort. The bytes already written stay on
+                        // disk, so a resume later continues from them instead of restarting.
+                        if (job.paused.get() || job.cancelled.get()) {
+                            throw new AssetDownloader.CancelledException();
+                        }
+                        updateProgress(asset, pct, done, total);
+                    });
+            FLog.i(TAG, "fetched " + entry.file + " (" + target.length() + " bytes)");
+            completed.add(target);
         }
 
-        // Installing is not downloading. Push a distinct state so the ring stops rather than
-        // sitting at 100% while a 30 MB unzip runs.
-        lastPercent = -1;
-        notifyListener(asset);
-        updateNotification(getString(R.string.asset_download_verifying), asset, 0, 0);
-        AssetInstaller.installAll(asset, store, entries, completed);
+        if (job.paused.get() || job.cancelled.get()) {
+            return;
+        }
 
-        // onInstalled fires the confirmation haptic once and announces the change. Using it
-        // instead of notifyListener means a download and a manual import feel identical.
-        AssetRegistry.get(this).onInstalled(asset);
-        notifyListener(asset);
+        updateNotification(getString(R.string.asset_download_verifying), asset, 100, 0);
+        AssetInstaller.installAll(asset, registry.store(), entries, completed);
+
+        registry.onInstalled(asset);
+        NotificationManagerCompat.from(this).cancel(notificationId(asset));
         FLog.i(TAG, "asset ready: " + asset.id);
     }
 
-    /** Last percentage pushed to listeners, so the UI is not rebuilt for every packet. */
-    private volatile int lastPercent = -1;
-
-    private void updateProgress(@NonNull Asset asset, long done, long total) {
-        int pct = total > 0 ? (int) Math.min(100L, (done * 100L) / total) : 0;
-        updateNotification(getString(R.string.asset_download_in_progress), asset, pct, total);
-        // Tell the visible screen the number changed, at whole-percent granularity only.
-        if (pct != lastPercent) {
-            lastPercent = pct;
-            AssetEvents.notifyProgress(asset, pct);
-            Listener l = listener;
-            if (l != null) {
-                l.onAssetProgress(asset, pct);
-            }
-        }
-    }
-
-    // ---------------------------------------------------------- notification
+    // ------------------------------------------------------------------ notifications
 
     private void createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -299,56 +380,114 @@ public class AssetDownloadService extends Service {
                     getString(R.string.asset_download_channel_name),
                     NotificationManager.IMPORTANCE_LOW);
             channel.setDescription(getString(R.string.asset_download_channel_desc));
-            channel.setShowBadge(false);
-            NotificationManager manager = getSystemService(NotificationManager.class);
-            if (manager != null) {
-                manager.createNotificationChannel(channel);
+            NotificationManager nm = getSystemService(NotificationManager.class);
+            if (nm != null) {
+                nm.createNotificationChannel(channel);
             }
         }
     }
 
-    private void updateNotification(@NonNull String title, @Nullable Asset asset,
-                                    int percent, long total) {
+    /** The always-present foreground notification; one for the whole service. */
+    private Notification buildSummaryNotification() {
+        int active = 0;
+        for (Job job : jobs.values()) {
+            if (job.running.get()) {
+                active++;
+            }
+        }
+        String title = active > 1
+                ? getString(R.string.asset_download_summary_many, active)
+                : getString(R.string.asset_download_in_progress);
+
+        Intent open = new Intent(this, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent content = PendingIntent.getActivity(this, 0, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        return new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.stat_sys_download)
+                .setContentTitle(title)
+                .setContentText(getString(R.string.asset_download_summary_body))
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setOngoing(true)
+                .setContentIntent(content)
+                .build();
+    }
+
+    private static int notificationId(@NonNull Asset asset) {
+        return NOTIF_BASE + asset.ordinal();
+    }
+
+    /** Per-asset notification with Pause / Resume and Cancel. */
+    private void postControls(@NonNull Job job) {
+        Asset asset = job.asset;
+        boolean paused = job.paused.get();
+
+        NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(paused ? android.R.drawable.ic_media_pause
+                        : android.R.drawable.stat_sys_download)
+                .setContentTitle(asset.title)
+                .setContentText(getString(paused
+                        ? R.string.asset_download_paused
+                        : R.string.asset_download_in_progress))
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setOngoing(true);
+
+        // Pause or Resume, whichever applies. Both are one tap away, so the user never has to
+        // think about which notification id to find.
+        if (paused) {
+            b.addAction(0, getString(R.string.asset_download_resume),
+                    controlIntent(ACTION_RESUME, asset, 1));
+        } else {
+            b.addAction(0, getString(R.string.asset_download_pause),
+                    controlIntent(ACTION_PAUSE, asset, 2));
+        }
+        b.addAction(0, getString(R.string.asset_download_cancel),
+                controlIntent(ACTION_CANCEL, asset, 3));
+
         try {
-            NotificationManagerCompat.from(this).notify(FOREGROUND_ID,
-                    buildNotification(title, asset, percent, total));
+            NotificationManagerCompat.from(this).notify(notificationId(asset), b.build());
         } catch (SecurityException e) {
-            // Notification permission can be denied on Android 13+. The download still
-            // runs and the in-app UI still shows progress, so this is not fatal.
             FLog.w(TAG, "no notification permission: " + e.getMessage());
         }
     }
 
-    private Notification buildNotification(@NonNull String title, @Nullable Asset asset,
-                                           int percent, long total) {
-        Intent open = new Intent(this, MainActivity.class);
-        PendingIntent contentIntent = PendingIntent.getActivity(this, 0, open,
+    private PendingIntent controlIntent(@NonNull String action, @NonNull Asset asset,
+                                        int requestCode) {
+        Intent i = new Intent(this, AssetDownloadService.class);
+        i.setAction(action);
+        i.putExtra(EXTRA_ASSET, asset.id);
+        return PendingIntent.getService(this, NOTIF_BASE + asset.ordinal() * 10 + requestCode, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
 
-        Intent cancel = new Intent(this, AssetDownloadService.class);
-        cancel.setAction(ACTION_CANCEL);
-        PendingIntent cancelIntent = PendingIntent.getService(this, 1, cancel,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-
+    private void updateNotification(@NonNull String text, @NonNull Asset asset, int pct,
+                                    long total) {
+        Job job = jobs.get(asset);
+        if (job == null || job.paused.get()) {
+            return;
+        }
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_stat_notification)
-                .setContentTitle(title)
-                .setContentIntent(contentIntent)
-                .setOngoing(true)
-                .setAutoCancel(false)
+                .setSmallIcon(android.R.drawable.stat_sys_download)
+                .setContentTitle(asset.title)
+                .setContentText(text)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
-                .addAction(0, getString(R.string.asset_download_cancel), cancelIntent);
+                .setOngoing(true)
+                .setProgress(100, Math.max(0, pct), total <= 0)
+                .addAction(0, getString(R.string.asset_download_pause),
+                        controlIntent(ACTION_PAUSE, asset, 2))
+                .addAction(0, getString(R.string.asset_download_cancel),
+                        controlIntent(ACTION_CANCEL, asset, 3));
+        try {
+            NotificationManagerCompat.from(this).notify(notificationId(asset), b.build());
+        } catch (SecurityException e) {
+            FLog.w(TAG, "no notification permission: " + e.getMessage());
+        }
+    }
 
-        if (asset != null) {
-            b.setContentText(asset.title);
-        }
-        if (total > 0) {
-            b.setProgress(100, percent, false);
-            b.setSubText(percent + "%");
-        } else if (asset != null) {
-            b.setProgress(0, 0, true);
-        }
-        return b.build();
+    private void updateProgress(@NonNull Asset asset, int pct, long done, long total) {
+        updateNotification(getString(R.string.asset_download_in_progress), asset, pct, total);
+        notifyProgress(asset, pct);
     }
 
     private void notifyFailure(@NonNull Asset asset, @Nullable String reason) {
@@ -357,21 +496,31 @@ public class AssetDownloadService extends Service {
                     .setSmallIcon(R.drawable.ic_error)
                     .setContentTitle(getString(R.string.asset_download_failed))
                     .setContentText(asset.title + (reason != null ? ": " + reason : ""))
-                    .setAutoCancel(true)
-                    .setPriority(NotificationCompat.PRIORITY_DEFAULT);
-            NotificationManagerCompat.from(this).notify(FOREGROUND_ID + 1, b.build());
+                    .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                    .setAutoCancel(true);
+            NotificationManagerCompat.from(this).notify(notificationId(asset), b.build());
         } catch (SecurityException e) {
             FLog.w(TAG, "no notification permission: " + e.getMessage());
         }
     }
 
+    // ------------------------------------------------------------------ listeners
+
     private void notifyListener(@NonNull Asset asset) {
-        // Announce on the shared bus first: every visible surface registers there, so a
-        // download updates all of them without each having to know about this service.
+        // The shared bus first, so every visible surface updates without knowing about this
+        // service. The process-wide listener is kept for the existing single-surface case.
         AssetEvents.notifyChanged(asset);
         Listener l = listener;
         if (l != null) {
             l.onAssetStateChanged(asset);
+        }
+    }
+
+    private void notifyProgress(@NonNull Asset asset, int percent) {
+        AssetEvents.notifyProgress(asset, percent);
+        Listener l = listener;
+        if (l != null) {
+            l.onAssetProgress(asset, percent);
         }
     }
 
@@ -386,20 +535,6 @@ public class AssetDownloadService extends Service {
         if (executor != null) {
             executor.shutdownNow();
         }
-        if (current != null) {
-            AssetRegistry.get(this).onDownloadFinished(current);
-        }
         super.onDestroy();
-    }
-
-    /**
-     * Android 15+ gives a {@code dataSync} service a 6 hour budget per 24 hours and
-     * calls this if it overruns. A 12 MB fetch cannot reach that, but the callback must
-     * be implemented so the system never reports "did not stop within its timeout".
-     */
-    @Override
-    public void onTimeout(int startId, int fgsType) {
-        FLog.w(TAG, "foreground service timed out; stopping");
-        stopSelf();
     }
 }

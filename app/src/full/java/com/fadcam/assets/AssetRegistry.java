@@ -46,6 +46,18 @@ public final class AssetRegistry {
     private final AssetStore store;
     private final AssetManifest manifest;
     private final Map<Asset, Long> downloadingSince = new HashMap<>();
+    /** Assets the user paused, so state reports PAUSED instead of MISSING. */
+    private final java.util.Set<Asset> paused = java.util.Collections.newSetFromMap(
+            new java.util.concurrent.ConcurrentHashMap<>());
+    /**
+     * Last recorded failure per asset, with a human reason.
+     *
+     * <p>This is what makes a failed download visible in the app. Before it, a failure only
+     * produced a system notification and the registry fell straight back to MISSING, so an
+     * offline attempt looked like nothing had happened.
+     */
+    private final Map<Asset, String> failures =
+            new java.util.concurrent.ConcurrentHashMap<>();
 
     /** Assets whose libraries this process has already loaded. */
     private final java.util.Set<Asset> loaded =
@@ -128,6 +140,17 @@ public final class AssetRegistry {
             if (downloadingSince.containsKey(asset)) {
                 return AssetState.DOWNLOADING;
             }
+        }
+        if (paused.contains(asset)) {
+            // A paused download with its partial file intact is resumable, not missing.
+            return AssetState.PAUSED;
+        }
+        if (failures.containsKey(asset)) {
+            // Reported until the user retries or the files appear, so the reason stays visible.
+            if (!store.hasAllFiles(asset, entriesFor(asset))) {
+                return AssetState.FAILED;
+            }
+            failures.remove(asset);
         }
         if (isBundled(asset)) {
             return AssetState.BUNDLED;
@@ -304,9 +327,54 @@ public final class AssetRegistry {
 
     /** Records that a download started, so state reports DOWNLOADING. */
     public void onDownloadStarted(@NonNull Asset asset) {
+        paused.remove(asset);
+        failures.remove(asset);
         synchronized (downloadingSince) {
             downloadingSince.put(asset, System.currentTimeMillis());
         }
+    }
+
+    /** Records that the user paused this download. */
+    public void onDownloadPaused(@NonNull Asset asset) {
+        synchronized (downloadingSince) {
+            downloadingSince.remove(asset);
+        }
+        paused.add(asset);
+    }
+
+    /** Records that the user cancelled this download. */
+    public void onDownloadCancelled(@NonNull Asset asset) {
+        synchronized (downloadingSince) {
+            downloadingSince.remove(asset);
+        }
+        paused.remove(asset);
+        failures.remove(asset);
+        store.deleteAsset(asset);
+    }
+
+    /**
+     * Records a failure with its reason.
+     *
+     * @param reason human-readable cause, shown in the notice and the manager row
+     */
+    public void onDownloadFailed(@NonNull Asset asset, @Nullable String reason) {
+        synchronized (downloadingSince) {
+            downloadingSince.remove(asset);
+        }
+        paused.remove(asset);
+        failures.put(asset, reason == null ? "" : reason);
+        FLog.w(TAG, "download failed for " + asset.id + ": " + reason);
+    }
+
+    /** The last failure reason for this asset, or null. */
+    @Nullable
+    public String failureReason(@NonNull Asset asset) {
+        return failures.get(asset);
+    }
+
+    /** True when the user paused this asset's download. */
+    public boolean isPaused(@NonNull Asset asset) {
+        return paused.contains(asset);
     }
 
     /** Records that a download finished, successfully or not. */

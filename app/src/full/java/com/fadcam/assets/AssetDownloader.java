@@ -35,14 +35,28 @@ public final class AssetDownloader {
     /** Progress is reported at most this often, to avoid thrashing the UI and log. */
     private static final long PROGRESS_INTERVAL_MS = 250L;
 
-    /** Receives transfer progress. Called on the download thread, not the main thread. */
+    /**
+     * Receives transfer progress. Called on the download thread, not the main thread.
+     *
+     * <p>Returning normally continues the transfer; throwing aborts it. That is how pause and
+     * cancel work: the caller throws from this callback and the loop stops, leaving whatever
+     * has been written so far on disk so a later Range request can resume from it.
+     */
     public interface Listener {
         /**
          * @param bytesDownloaded bytes present on disk for this file, including any
          *                        previously resumed portion
          * @param totalBytes      expected total, or -1 when the server did not say
+         * @param percent         0..100, or -1 when the total is unknown
          */
-        void onProgress(long bytesDownloaded, long totalBytes);
+        void onProgress(long bytesDownloaded, long totalBytes, int percent);
+    }
+
+    /** Thrown by a {@link Listener} to stop a transfer without it being an error. */
+    public static final class CancelledException extends RuntimeException {
+        public CancelledException() {
+            super("transfer cancelled by caller");
+        }
     }
 
     private final OkHttpClient client;
@@ -106,13 +120,14 @@ public final class AssetDownloader {
                     long now = System.currentTimeMillis();
                     if (listener != null && now - lastReport >= PROGRESS_INTERVAL_MS) {
                         lastReport = now;
-                        listener.onProgress(written, total);
+                        listener.onProgress(written, total,
+                                total > 0 ? (int) Math.min(100L, written * 100L / total) : -1);
                     }
                 }
                 out.getFD().sync();
             }
             if (listener != null) {
-                listener.onProgress(written, total >= 0 ? total : written);
+                listener.onProgress(written, total > 0 ? total : written, 100);
             }
             FLog.i(TAG, "downloaded " + target.getName() + " " + written + " bytes"
                     + (resumed ? " (resumed from " + existing + ")" : ""));

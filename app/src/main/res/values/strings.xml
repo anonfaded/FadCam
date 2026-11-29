@@ -3623,18 +3623,19 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_total_none">Not using any storage</string>
 
     <!-- About block. One paragraph, says where, why, and how it is checked. -->
-    <string name="assets_about_body">These are separate open-source programs, published at github.com/fadsec-lab/fadcam-assets. They are downloaded only when you tap Download, never in the background. Each file is checked against a SHA-256 fingerprint built into this version of the app, so a damaged or altered file is refused. The build recipe and source links are published there too.</string>
+    <string name="assets_about_body">These are separate open-source programs, published at github.com/fadsec-lab/fadcam-assets. They are downloaded only when you tap Download, never in the background. Each file is verified against a SHA-256 fingerprint built into this version of the app, so a damaged or altered file is refused. The build recipe and source links are published there too.</string>
     <string name="assets_about_open">View the download page</string>
     <string name="assets_about_offline">Offline or metered connection? Download the file elsewhere, then use \"Install a file I already have\" on the row it belongs to.</string>
 
     <!-- Download progress and outcome -->
     <string name="assets_toast_started">Downloading %1$s</string>
+    <string name="assets_toast_offline">No internet connection. Connect and try again, or install the file from storage.</string>
     <string name="assets_toast_in_progress">This download is already running</string>
     <string name="assets_toast_failed">%1$s could not be downloaded: %2$s</string>
 
     <!-- Import -->
-    <string name="assets_import_installed">%1$s installed and checked</string>
-    <string name="assets_import_no_match">This file is not one of the files this version expects. Check that you have the right file for your phone.</string>
+    <string name="assets_import_installed">%1$s installed and verified</string>
+    <string name="assets_import_no_match">This file is not one of the files this version expects. Verify that you have the right file for your phone.</string>
     <string name="assets_import_wrong_abi">That file is for %1$s phones. This phone is %2$s, so it cannot run it.</string>
     <string name="assets_import_failed">Could not install that file: %1$s</string>
     <string name="assets_import_too_large">That file is far too large to be one of these.</string>
@@ -3653,6 +3654,10 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_banner_meta">%1$s MB download · %2$s · needs an internet connection</string>
     <string name="assets_banner_manage">Manage downloads</string>
     <string name="assets_banner_dismiss">Hide this for now</string>
+    <string name="assets_banner_paused">%1$s download paused</string>
+    <string name="assets_banner_failed">%1$s download failed</string>
+    <string name="assets_banner_failed_reason">%1$s download failed: %2$s</string>
+    <string name="assets_banner_failed_detail">%1$s MB. Check your connection and tap Download again, or install the file from storage.</string>
     <string name="assets_banner_in_progress">Downloading\u2026</string>
     <string name="assets_dismiss_title">Hide the %1$s notice?</string>
     <string name="assets_dismiss_confirm">Hide until the next update</string>
@@ -3679,9 +3684,14 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="asset_download_channel_desc">Progress while an optional component downloads</string>
     <string name="asset_download_preparing">Preparing download</string>
     <string name="asset_download_in_progress">Downloading</string>
-    <string name="asset_download_verifying">Checking the file</string>
+    <string name="asset_download_verifying">Verifying the file</string>
     <string name="asset_download_failed">Download failed</string>
     <string name="asset_download_cancel">Cancel</string>
+    <string name="asset_download_pause">Pause</string>
+    <string name="asset_download_resume">Resume</string>
+    <string name="asset_download_paused">Paused \u00b7 tap Resume to continue</string>
+    <string name="asset_download_summary_many">Downloading %1$d components</string>
+    <string name="asset_download_summary_body">Open FadCam to manage these downloads</string>
     <string name="settings_section_downloads">Download manager</string>
     <string name="assets_row_meta_installed">%1$s · %2$s on device · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · included in the app · %3$s</string>
@@ -3696,6 +3706,8 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="assets_source_row_subtitle">opens on GitHub</string>
     <string name="assets_offline_row_title">Installing without internet</string>
     <string name="assets_offline_row_subtitle">Download the file elsewhere, then add it to the component</string>
+    <string name="assets_resume_hint">Continues from where it stopped. Nothing is downloaded twice.</string>
+    <string name="assets_cancel_hint">Stops the download and discards what was fetched.</string>
     <string name="assets_import_hint">Already have the file? Pick it here. No internet needed. If this component comes as several files, select them all at once.</string>
     <string name="assets_detail_used_by">Needed for %1$s</string>
     <string name="assets_detail_meta">%1$s \u00b7 %2$s \u00b7 %3$s</string>

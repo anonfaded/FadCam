@@ -97,31 +97,55 @@ public class MotionLabSettingsFragment extends Fragment {
      * <p>Each surface renders its own banner, per the plan: no shared layout does this for
      * everyone. Recomputed on resume so a file deleted later brings the banner back.
      */
+    /**
+     * One banner per component, created once and refreshed in place.
+     *
+     * <p>Rebuilding them on every change was the cause of three separate reports: the second
+     * Download tap was swallowed because the button was destroyed under the finger, the other
+     * banner's progress reset to zero because a fresh view started at -1, and a completed one
+     * flashed 0% before disappearing. All three disappear now that the views persist and only
+     * their contents are re-read.
+     */
     private void bindAssetBanners(@NonNull View view) {
         android.widget.LinearLayout host = view.findViewById(R.id.motion_asset_banner);
         if (host == null) {
             return;
         }
-        host.removeAllViews();
-        host.setVisibility(android.view.View.GONE);
-        // Motion detection needs OpenCV; object detection needs the models. Both are
-        // optional downloads, so both can be missing independently.
-        for (com.fadcam.assets.Asset asset : new com.fadcam.assets.Asset[]{
-                com.fadcam.assets.Asset.OPENCV, com.fadcam.assets.Asset.MODELS}) {
-            String reason = asset == com.fadcam.assets.Asset.OPENCV
-                    ? getString(R.string.assets_reason_opencv)
-                    : getString(R.string.assets_reason_models);
-            android.view.View banner = com.fadcam.ui.AssetBanner.create(
-                    requireContext(), asset, reason, a -> bindAssetBanners(view));
-            if (banner.getVisibility() != android.view.View.GONE) {
-                host.addView(banner);
+
+        // Build once.
+        if (motionBanners == null) {
+            motionBanners = new android.view.View[]{
+                    buildBanner(com.fadcam.assets.Asset.OPENCV, R.string.assets_reason_opencv),
+                    buildBanner(com.fadcam.assets.Asset.MODELS, R.string.assets_reason_models),
+            };
+            host.removeAllViews();
+            for (android.view.View b : motionBanners) {
+                host.addView(b);
             }
-            banner.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
-                    host.setVisibility(v.getVisibility() == android.view.View.VISIBLE
-                            ? android.view.View.VISIBLE : android.view.View.GONE));
-            host.setVisibility(banner.getVisibility() == android.view.View.VISIBLE
-                    ? android.view.View.VISIBLE : android.view.View.GONE);
         }
+
+        // Refresh, never rebuild.
+        boolean anyVisible = false;
+        for (android.view.View b : motionBanners) {
+            if (b instanceof com.fadcam.ui.AssetBanner) {
+                ((com.fadcam.ui.AssetBanner) b).refresh();
+            }
+            if (b.getVisibility() == android.view.View.VISIBLE) {
+                anyVisible = true;
+            }
+        }
+        host.setVisibility(anyVisible ? android.view.View.VISIBLE : android.view.View.GONE);
+    }
+
+    /** Cached so a refresh does not recreate the views. */
+    private android.view.View[] motionBanners;
+
+    private android.view.View buildBanner(com.fadcam.assets.Asset asset, int reasonRes) {
+        return com.fadcam.ui.AssetBanner.create(
+                requireContext(), asset, getString(reasonRes),
+                // The callback no longer rebuilds; the banner updates itself through
+                // AssetEvents, which is the single source of truth for live state.
+                a -> bindAssetBanners(requireActivity().findViewById(android.R.id.content)));
     }
 
     private void initViewModel() {
