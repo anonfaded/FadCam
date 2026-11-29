@@ -1654,50 +1654,50 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="torch_shortcut_disabled">Torch toggle is currently unavailable</string>
 
-<string name="widgets_helper_text">Pin quick actions to your home screen for instant access.</string>
+    <string name="widgets_helper_text">Épinglez des actions rapides à votre écran d\'accueil pour un accès instantané.</string>
 
-<string name="widgets_pin_unsupported">Pinning widgets is not supported by your launcher.</string>
+    <string name="widgets_pin_unsupported">Votre lanceur ne prend pas en charge l\'épinglage des widgets.</string>
 
-<string name="widget_clock_title">Clock widget</string>
+    <string name="widget_clock_title">Widget d\'horloge</string>
 <string name="widget_label_clock">Horloge</string>
 
-<string name="widgets_pin_fallback">If no prompt appears, long‑press your Home screen, open Widgets, and drag the FadCam Clock widget.</string>
+    <string name="widgets_pin_fallback">Si aucune invite n\'apparaît, appuyez longuement sur votre écran d\'accueil, ouvrez les widgets et ajoutez-le manuellement.</string>
 
-<string name="widget_customize_title">Customize Clock Widget</string>
+    <string name="widget_customize_title">Personnaliser le widget d\'horloge</string>
 
-<string name="widget_customize_description">Customize how your clock widget displays time and date</string>
+    <string name="widget_customize_description">Personnalisez l\'affichage de l\'heure et de la date de votre widget d\'horloge</string>
 
-<string name="widget_time_format_title">Time Format</string>
+    <string name="widget_time_format_title">Format de l\'heure</string>
 
-<string name="widget_show_date_title">Show Date</string>
+    <string name="widget_show_date_title">Afficher la date</string>
 
-<string name="widget_date_format_title">Date Format</string>
+    <string name="widget_date_format_title">Format de la date</string>
 
-<string name="widget_black_background_title">Black Background</string>
+    <string name="widget_black_background_title">Fond noir</string>
 
-<string name="widget_arabic_date_title">Arabic Date</string>
+    <string name="widget_arabic_date_title">Date arabe</string>
 
-<string name="widget_arabic_date_format_title">Arabic Date Format</string>
+    <string name="widget_arabic_date_format_title">Format de date arabe</string>
 
-<string name="widget_branding_title">FadSecLab Branding</string>
+    <string name="widget_branding_title">Image de marque FadSecLab</string>
 
-<string name="widget_time_format_12h">12-hour (3:30 PM)</string>
+    <string name="widget_time_format_12h">12 heures (15:30)</string>
 
-<string name="widget_time_format_24h">24-hour (15:30)</string>
+    <string name="widget_time_format_24h">24 heures (15:30)</string>
 
-<string name="widget_option_enabled">Enabled</string>
+    <string name="widget_option_enabled">Activé</string>
 
-<string name="widget_option_disabled">Disabled</string>
+    <string name="widget_option_disabled">Désactivé</string>
 
-<string name="widget_background_transparent">Disabled (Transparent)</string>
+    <string name="widget_background_transparent">Désactivé (transparent)</string>
 
-<string name="widget_date_format_sample">Aug 13, 2025</string>
+    <string name="widget_date_format_sample">13 août 2025</string>
 
-<string name="widget_branding_enabled">Enabled (with Black Background)</string>
+    <string name="widget_branding_enabled">Activée (avec fond noir)</string>
 
-<string name="widget_branding_disabled">Disabled</string>
+    <string name="widget_branding_disabled">Désactivée</string>
 
-<string name="widget_branding_requires_background">Requires Black Background</string>
+    <string name="widget_branding_requires_background">Nécessite un fond noir</string>
 
 <string name="arabic_date_format_title">Arabic Date Format</string>
 
@@ -1723,15 +1723,15 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="arabic_date_description_default">Full Arabic (Default)</string>
 
-<string name="shortcuts_helper_text">Add shortcuts from above. They also work with automation apps (e.g., MacroDroid) to trigger actions like mapping volume buttons.</string>
+    <string name="shortcuts_helper_text">Ajoutez des raccourcis ci-dessus. Ils fonctionnent aussi avec des applications d\'automatisation (par ex. MacroDroid) pour déclencher des actions comme le mappage des boutons de volume.</string>
 
-<string name="shortcuts_add_to_home">Add to Home screen</string>
+    <string name="shortcuts_add_to_home">Ajouter à l\'écran d\'accueil</string>
 
-<string name="shortcuts_sheet_helper">Your launcher will prompt for placement.</string>
+    <string name="shortcuts_sheet_helper">Votre lanceur vous demandera où placer le raccourci.</string>
 
-<string name="shortcuts_widgets_screen_title">Shortcuts &amp; Widgets</string>
+    <string name="shortcuts_widgets_screen_title">Raccourcis et widgets</string>
 
-<string name="shortcuts_and_widgets">Widgets</string>
+    <string name="shortcuts_and_widgets">Widgets</string>
 
     <string name="video_player_settings_title">Paramètres du lecteur vidéo</string>
 
@@ -1875,82 +1875,82 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="timer_disabled_hint">Background playback is disabled — enable "Play in background" to use the timer.</string>
 
-<string name="shortcuts_customize_title">Customize</string>
+    <string name="shortcuts_customize_title">Personnaliser</string>
 
-<string name="shortcuts_customize_subtitle">Name and icon</string>
+    <string name="shortcuts_customize_subtitle">Nom et icône</string>
 
-<string name="shortcuts_customize_dialog_title">Rename shortcut</string>
+    <string name="shortcuts_customize_dialog_title">Renommer le raccourci</string>
 
-<string name="shortcuts_customize_dialog_save">Save</string>
+    <string name="shortcuts_customize_dialog_save">Enregistrer</string>
 
-<string name="shortcuts_customize_action_rename">Rename</string>
+    <string name="shortcuts_customize_action_rename">Renommer</string>
 
-<string name="shortcuts_customize_action_change_icon">Change icon</string>
+    <string name="shortcuts_customize_action_change_icon">Changer l\'icône</string>
 
-<string name="shortcuts_choose_icon_title">Change shortcut icon</string>
+    <string name="shortcuts_choose_icon_title">Changer l\'icône du raccourci</string>
 
-<string name="shortcuts_choose_icon_desc">Pick an icon for this shortcut. You can choose from the app\'s icon set or select an image from your gallery.</string>
+    <string name="shortcuts_choose_icon_desc">Choisissez une icône pour ce raccourci. Vous pouvez la prendre dans le jeu d\'icônes de l\'application ou sélectionner une image dans votre galerie.</string>
 
-<string name="shortcuts_choose_from_app_icons">Choose from app icons</string>
+    <string name="shortcuts_choose_from_app_icons">Choisir parmi les icônes de l\'application</string>
 
-<string name="shortcuts_choose_from_gallery">Choose from gallery</string>
+    <string name="shortcuts_choose_from_gallery">Choisir dans la galerie</string>
 
-<string name="shortcuts_customize_action_reset">Reset to default</string>
+    <string name="shortcuts_customize_action_reset">Réinitialiser</string>
 
-<string name="shortcuts_customize_sheet_desc">Set a custom name and icon for this shortcut.</string>
+    <string name="shortcuts_customize_sheet_desc">Définissez un nom et une icône personnalisés pour ce raccourci.</string>
 
-<string name="shortcuts_rename_helper">Tip: Leave empty to use the default name.</string>
+    <string name="shortcuts_rename_helper">Astuce : laissez vide pour utiliser le nom par défaut.</string>
 
-<string name="shortcuts_rename_action_title">Rename</string>
+    <string name="shortcuts_rename_action_title">Renommer</string>
 
-<string name="shortcuts_rename_action_subtitle">Click to rename</string>
+    <string name="shortcuts_rename_action_subtitle">Toucher pour renommer</string>
 
-<string name="shortcut_purpose_start">This shortcut starts recording with the back camera.</string>
+    <string name="shortcut_purpose_start">Ce raccourci démarre l\'enregistrement avec la caméra arrière.</string>
 
-<string name="shortcut_purpose_start_front">This shortcut starts recording with the front camera.</string>
+    <string name="shortcut_purpose_start_front">Ce raccourci démarre l\'enregistrement avec la caméra avant.</string>
 
-<string name="shortcut_purpose_start_current">This shortcut starts recording with the currently selected camera mode.</string>
+    <string name="shortcut_purpose_start_current">Ce raccourci démarre l\'enregistrement avec le mode caméra actuellement sélectionné.</string>
 
-<string name="shortcut_purpose_start_dual">This shortcut starts dual camera recording (PiP).</string>
+    <string name="shortcut_purpose_start_dual">Ce raccourci démarre un enregistrement en caméra duo (PiP).</string>
 
-<string name="shortcut_purpose_stop">This shortcut stops the current recording.</string>
+    <string name="shortcut_purpose_stop">Ce raccourci arrête l\'enregistrement en cours.</string>
 
 <string name="shortcut_purpose_toggle">Un raccourci dynamique unique qui démarre ou arrête l’enregistrement avec la caméra par défaut — utilisez les raccourcis Démarrer et Arrêter séparés pour un contrôle manuel.</string>
 
-<string name="shortcut_purpose_torch">This shortcut toggles the torch.</string>
+    <string name="shortcut_purpose_torch">Ce raccourci active ou désactive la lampe.</string>
 
-<string name="shortcut_purpose_photo">This shortcut captures a back camera photo and saves it to FadCam/FadShot location.</string>
+    <string name="shortcut_purpose_photo">Ce raccourci prend une photo avec la caméra arrière et l\'enregistre dans le dossier FadCam/FadShot.</string>
 
-<string name="shortcut_purpose_photo_front">This shortcut captures a front camera photo and saves it to FadCam/FadShot location.</string>
+    <string name="shortcut_purpose_photo_front">Ce raccourci prend une photo avec la caméra avant et l\'enregistre dans le dossier FadCam/FadShot.</string>
 
-<string name="shortcut_purpose_screenshot">This shortcut captures a screen shot and saves it to FadCam/FadShot location (Enable the Accessibility permission from Settings > Privacy > Accessibility).</string>
+    <string name="shortcut_purpose_screenshot">Ce raccourci capture l\'écran et l\'enregistre dans le dossier FadCam/FadShot (activez l\'autorisation d\'accessibilité dans Paramètres > Confidentialité > Accessibilité).</string>
 
-<string name="widget_customize_action_label">Customize</string>
+    <string name="widget_customize_action_label">Personnaliser</string>
 
-<string name="widget_customize_action_subtitle">Time, date, theme options</string>
+    <string name="widget_customize_action_subtitle">Heure, date, options de thème</string>
 
 
 <string name="start_recording">Start</string>
 
-<string name="shortcut_start_back">Start Back</string>
+    <string name="shortcut_start_back">Démarrer arrière</string>
 
-<string name="shortcut_start_front">Start Front</string>
+    <string name="shortcut_start_front">Démarrer avant</string>
 
-<string name="shortcut_start_current">Start Current</string>
+    <string name="shortcut_start_current">Démarrer actuelle</string>
 
 <string name="shortcut_toggle_recording">Démarrer / Arrêter</string>
 
 <string name="shortcut_toggle_recording_long">Démarrer ou arrêter l’enregistrement</string>
 
-<string name="shortcut_start_dual">Start Dual</string>
+    <string name="shortcut_start_dual">Démarrer duo</string>
 
 <string name="stop_recording">Stop</string>
 
-<string name="shortcut_take_photo">Photo</string>
+    <string name="shortcut_take_photo">Photo</string>
 
-<string name="shortcut_take_photo_front">Selfie</string>
+    <string name="shortcut_take_photo_front">Selfie</string>
 
-<string name="shortcut_take_screenshot">FadRec</string>
+    <string name="shortcut_take_screenshot">FadRec</string>
 
 <string name="screenshot_capture_saved">Screenshot saved</string>
 
@@ -1962,9 +1962,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="screenshot_accessibility_service_desc">Captures a screenshot for the FadRec shortcut and saves it in FadCam/FadShot.</string>
 
-<string name="shortcuts_video_category">Video Recording</string>
+    <string name="shortcuts_video_category">Enregistrement vidéo</string>
 
-<string name="shortcuts_picture_category">Picture</string>
+    <string name="shortcuts_picture_category">Image</string>
 
 <string name="preview_quick_actions_title">Preview quick actions</string>
 
@@ -2865,7 +2865,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="share_feedback">Share feedback</string>
 
-<string name="shortcuts_pin_to_home">Pin Start/Stop/Torch to Home</string>
+    <string name="shortcuts_pin_to_home">Épingler démarrer/arrêter/lampe à l\'accueil</string>
 
 <string name="storage_sheet_title">Storage Location</string>
 
