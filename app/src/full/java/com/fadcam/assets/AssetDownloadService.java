@@ -122,6 +122,25 @@ public class AssetDownloadService extends Service {
             return START_NOT_STICKY;
         }
 
+        // Ignore a request for something already installed or already in flight.
+        //
+        // The queue check below only stops duplicates *waiting* in the queue. A second intent
+        // arriving after the first download finished found an empty queue and a cleared
+        // `running` flag, so pump() fetched the whole file again — the "it completed, then
+        // started from zero" report. Both cases are decided here, before anything is queued.
+        AssetState state = AssetRegistry.get(this).state(asset);
+        if (state == AssetState.READY || state == AssetState.BUNDLED) {
+            FLog.i(TAG, "ignoring download of already-installed " + asset.id);
+            if (queue.isEmpty() && current == null) {
+                stopSelf();
+            }
+            return START_NOT_STICKY;
+        }
+        if (isAlreadyInFlight(asset)) {
+            FLog.i(TAG, "ignoring duplicate download of " + asset.id);
+            return START_NOT_STICKY;
+        }
+
         startForeground(FOREGROUND_ID, buildNotification(
                 getString(R.string.asset_download_preparing), null, 0, 0));
 
@@ -135,6 +154,16 @@ public class AssetDownloadService extends Service {
     }
 
     /** Runs the next queued download, if any. */
+    /** True when this asset is the one downloading right now, or is waiting in the queue. */
+    private boolean isAlreadyInFlight(@NonNull Asset asset) {
+        if (asset.equals(current)) {
+            return true;
+        }
+        synchronized (queue) {
+            return queue.contains(asset);
+        }
+    }
+
     private void pump() {
         synchronized (queue) {
             if (queue.isEmpty()) {

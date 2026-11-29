@@ -1222,11 +1222,87 @@ public class RecordsFragment extends BaseFragment implements
         if (invalidationCoordinator != null) {
             invalidationCoordinator.start();
         }
+        // Subscribe to asset changes. Records mounts its notice once in onViewCreated, so
+        // without this an engine installed while the user was in Settings never reached this
+        // tab: the notice stayed until the fragment was recreated.
+        //
+        // Reflective because this fragment is shared with Lite, which does not compile
+        // com.fadcam.assets at all — a direct reference is a compilation error there, not just
+        // a runtime one. Proxy is a java.lang.reflect type, so it survives both flavors.
+        registerAssetListener();
+    }
+
+    /** The AssetEvents.Listener proxy, or null in Lite. */
+    @Nullable
+    private Object assetListenerProxy;
+
+    /**
+     * Registers a listener that re-mounts the notice, via a dynamic proxy.
+     *
+     * <p>A proxy rather than a lambda: the listener interface is Full-only, so the class cannot
+     * be named in this file at all. The proxy is created against the interface by reflection
+     * and dispatches onAssetChanged back to {@link #mountAssetBanner}.
+     */
+    private void registerAssetListener() {
+        try {
+            Class<?> events = Class.forName("com.fadcam.assets.AssetEvents");
+            Class<?> listenerClass = Class.forName("com.fadcam.assets.AssetEvents$Listener");
+            assetListenerProxy = java.lang.reflect.Proxy.newProxyInstance(
+                    listenerClass.getClassLoader(),
+                    new Class<?>[]{listenerClass},
+                    (proxy, method, args) -> {
+                        String name = method.getName();
+                        if ("onAssetChanged".equals(name)) {
+                            if (getView() != null) {
+                                mountAssetBanner(getView());
+                            }
+                            return null;
+                        }
+                        // The proxy also receives the methods of java.lang.Object, and
+                        // AssetEvents stores listeners in a CopyOnWriteArrayList, which calls
+                        // equals() and indexOf(). Returning null there threw inside
+                        // addIfAbsent and the listener was never added — the registration
+                        // failed silently, which is why the notice still did not update.
+                        switch (name) {
+                            case "equals":
+                                return proxy == args[0];
+                            case "hashCode":
+                                return System.identityHashCode(proxy);
+                            case "toString":
+                                return "RecordsFragment:assetListener";
+                            default:
+                                // onAssetProgress and any future optional method.
+                                return null;
+                        }
+                    });
+            events.getMethod("register", listenerClass).invoke(null, assetListenerProxy);
+        } catch (ClassNotFoundException e) {
+            // Lite: no asset UI, nothing to listen to.
+            assetListenerProxy = null;
+        } catch (Exception e) {
+            FLog.w(TAG, "could not register asset listener", e);
+            assetListenerProxy = null;
+        }
+    }
+
+    private void unregisterAssetListener() {
+        if (assetListenerProxy == null) {
+            return;
+        }
+        try {
+            Class<?> events = Class.forName("com.fadcam.assets.AssetEvents");
+            Class<?> listenerClass = Class.forName("com.fadcam.assets.AssetEvents$Listener");
+            events.getMethod("unregister", listenerClass).invoke(null, assetListenerProxy);
+        } catch (Exception e) {
+            FLog.w(TAG, "could not unregister asset listener", e);
+        }
+        assetListenerProxy = null;
     }
 
     // *** Unregister in onStop ***
     @Override
     public void onStop() {
+        unregisterAssetListener();
         super.onStop();
         if (progressHandler != null) {
             if (deferredRecordsWarmupRunnable != null) {
