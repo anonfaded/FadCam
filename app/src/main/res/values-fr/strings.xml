@@ -639,189 +639,189 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="recording_remaining_time">Remaining time</string>
 
-<string name="home_elapsed_customize_title">Elapsed Time</string>
+    <string name="home_elapsed_customize_title">Temps écoulé</string>
 
-<string name="home_elapsed_customize_helper">Customize the elapsed timer display, alignment, size, font, accent flag, and background.</string>
+    <string name="home_elapsed_customize_helper">Personnalisez l\'affichage du chronomètre : alignement, taille, police, accent du drapeau et arrière-plan.</string>
 
-<string name="home_elapsed_display_option">Display format</string>
+    <string name="home_elapsed_display_option">Format d\'affichage</string>
 
-<string name="home_elapsed_display_option_desc">Switch between compact inline elapsed time and a digital clock format</string>
+    <string name="home_elapsed_display_option_desc">Choisir entre un temps écoulé compact et un format horloge numérique</string>
 
-<string name="home_elapsed_display_helper">Choose how the elapsed timer is shown on the card.</string>
+    <string name="home_elapsed_display_helper">Choisissez comment le chronomètre est affiché sur la carte.</string>
 
-<string name="home_elapsed_display_compact">Compact inline (Default)</string>
+    <string name="home_elapsed_display_compact">Compact en ligne (par défaut)</string>
 
-<string name="home_elapsed_display_compact_desc">Shows elapsed time as 5h 16m 23s with compact inline units</string>
+    <string name="home_elapsed_display_compact_desc">Affiche le temps écoulé sous la forme 5h 16m 23s avec des unités compactes</string>
 
-<string name="home_elapsed_display_digital">Digital clock</string>
+    <string name="home_elapsed_display_digital">Horloge numérique</string>
 
-<string name="home_elapsed_display_digital_desc">Shows elapsed time as 00:00 or 01:05:23 without inline labels</string>
+    <string name="home_elapsed_display_digital_desc">Affiche le temps écoulé sous la forme 00:00 ou 01:05:23 sans libellés en ligne</string>
 
-<string name="home_elapsed_alignment_option">Alignment</string>
+    <string name="home_elapsed_alignment_option">Alignement</string>
 
-<string name="home_elapsed_alignment_option_desc">Choose how the elapsed content is positioned inside its card</string>
+    <string name="home_elapsed_alignment_option_desc">Choisir comment le contenu du temps écoulé est positionné dans sa carte</string>
 
-<string name="home_elapsed_alignment_helper">Pick the alignment for the elapsed timer.</string>
+    <string name="home_elapsed_alignment_helper">Choisissez l\'alignement du chronomètre.</string>
 
-<string name="home_elapsed_align_center">Centered (Default)</string>
+    <string name="home_elapsed_align_center">Centré (par défaut)</string>
 
-<string name="home_elapsed_align_center_desc">Keep the elapsed timer centered</string>
+    <string name="home_elapsed_align_center_desc">Garder le chronomètre centré</string>
 
-<string name="home_elapsed_align_left">Left aligned</string>
+    <string name="home_elapsed_align_left">Aligné à gauche</string>
 
-<string name="home_elapsed_align_left_desc">Anchor the elapsed timer to the start</string>
+    <string name="home_elapsed_align_left_desc">Ancrer le chronomètre au début</string>
 
-<string name="home_elapsed_size_option">Size</string>
+    <string name="home_elapsed_size_option">Taille</string>
 
-<string name="home_elapsed_size_option_desc">Switch between compact and larger elapsed timer presets</string>
+    <string name="home_elapsed_size_option_desc">Basculer entre des préréglages de chronomètre compact et plus grand</string>
 
-<string name="home_elapsed_size_helper">Choose how prominent the elapsed timer should appear.</string>
+    <string name="home_elapsed_size_helper">Choisissez la proéminence du chronomètre.</string>
 
-<string name="home_elapsed_size_small">Small</string>
+    <string name="home_elapsed_size_small">Petite</string>
 
-<string name="home_elapsed_size_small_desc">Most compact timer size for a tighter card</string>
+    <string name="home_elapsed_size_small_desc">Taille la plus compacte pour une carte plus serrée</string>
 
-<string name="home_elapsed_size_medium">Medium (Default)</string>
+    <string name="home_elapsed_size_medium">Moyenne (par défaut)</string>
 
-<string name="home_elapsed_size_medium_desc">Balanced default size for the elapsed timer</string>
+    <string name="home_elapsed_size_medium_desc">Taille par défaut équilibrée pour le chronomètre</string>
 
-<string name="home_elapsed_size_large">Large</string>
+    <string name="home_elapsed_size_large">Grande</string>
 
-<string name="home_elapsed_size_large_desc">Largest timer size for maximum emphasis</string>
+    <string name="home_elapsed_size_large_desc">Taille la plus grande pour une mise en avant maximale</string>
 
-<string name="home_elapsed_font_option">Font</string>
+    <string name="home_elapsed_font_option">Police</string>
 
-<string name="home_elapsed_font_option_desc">Choose the font used by the elapsed timer value</string>
+    <string name="home_elapsed_font_option_desc">Choisir la police utilisée par la valeur du chronomètre</string>
 
-<string name="home_elapsed_font_helper">Pick the font used by the elapsed timer numbers.</string>
+    <string name="home_elapsed_font_helper">Choisissez la police des chiffres du chronomètre.</string>
 
-<string name="home_elapsed_font_ubuntu">Ubuntu (Default)</string>
+    <string name="home_elapsed_font_ubuntu">Ubuntu (par défaut)</string>
 
-<string name="home_elapsed_font_ubuntu_desc">Uses the app’s default Ubuntu font for the timer</string>
+    <string name="home_elapsed_font_ubuntu_desc">Utilise la police Ubuntu par défaut de l\'application</string>
 
-<string name="home_elapsed_font_monospace">Monospace</string>
+    <string name="home_elapsed_font_monospace">Monospace</string>
 
-<string name="home_elapsed_font_monospace_desc">Uses Android’s built-in monospace font for clearer fixed-width digits</string>
+    <string name="home_elapsed_font_monospace_desc">Utilise la police monospace intégrée d\'Android pour des chiffres à largeur fixe plus lisibles</string>
 
-<string name="home_elapsed_font_doto">Doto</string>
+    <string name="home_elapsed_font_doto">Doto</string>
 
-<string name="home_elapsed_font_doto_desc">Uses the Doto font for a more distinctive digital timer look</string>
+    <string name="home_elapsed_font_doto_desc">Utilise la police Doto pour un rendu de chronomètre numérique plus distinctif</string>
 
-<string name="home_elapsed_flag_option">Flag accent</string>
+    <string name="home_elapsed_flag_option">Accent du drapeau</string>
 
-<string name="home_elapsed_flag_option_desc">Show or hide the FadSec Lab flag accent behind the timer</string>
+    <string name="home_elapsed_flag_option_desc">Afficher ou masquer l\'accent du drapeau FadSec Lab derrière le chronomètre</string>
 
-<string name="home_elapsed_flag_helper">Choose whether the FadSec Lab flag accent is shown behind the elapsed timer.</string>
+    <string name="home_elapsed_flag_helper">Choisissez si l\'accent du drapeau FadSec Lab est affiché derrière le chronomètre.</string>
 
-<string name="home_elapsed_flag_show">Show FadSec Lab flag (Default)</string>
+    <string name="home_elapsed_flag_show">Afficher le drapeau FadSec Lab (par défaut)</string>
 
-<string name="home_elapsed_flag_show_desc">Display the branded flag accent behind the timer</string>
+    <string name="home_elapsed_flag_show_desc">Afficher l\'accent du drapeau de marque derrière le chronomètre</string>
 
-<string name="home_elapsed_flag_hide">Hide FadSec Lab flag</string>
+    <string name="home_elapsed_flag_hide">Masquer le drapeau FadSec Lab</string>
 
-<string name="home_elapsed_flag_hide_desc">Keep the elapsed timer area clean without the flag accent</string>
+    <string name="home_elapsed_flag_hide_desc">Garder la zone du chronomètre nette sans l\'accent du drapeau</string>
 
-<string name="home_elapsed_background_option">Background</string>
+    <string name="home_elapsed_background_option">Arrière-plan</string>
 
-<string name="home_elapsed_background_option_desc">Choose whether the elapsed timer sits on a black, white, or transparent card</string>
+    <string name="home_elapsed_background_option_desc">Choisir si le chronomètre repose sur une carte noire, blanche ou transparente</string>
 
-<string name="home_elapsed_background_helper">Pick the background treatment used by the elapsed timer card.</string>
+    <string name="home_elapsed_background_helper">Choisissez le traitement d\'arrière-plan de la carte du chronomètre.</string>
 
-<string name="home_elapsed_background_black">Black card (Default)</string>
+    <string name="home_elapsed_background_black">Carte noire (par défaut)</string>
 
-<string name="home_elapsed_background_black_desc">Give the elapsed timer a solid black card background for a stronger container</string>
+    <string name="home_elapsed_background_black_desc">Donner au chronomètre un fond de carte noir uni pour un conteneur plus marqué</string>
 
-<string name="home_elapsed_background_white">White card</string>
+    <string name="home_elapsed_background_white">Carte blanche</string>
 
-<string name="home_elapsed_background_white_desc">Use a clean white card background with dark text for the timer</string>
+    <string name="home_elapsed_background_white_desc">Utiliser un fond de carte blanc net avec du texte sombre pour le chronomètre</string>
 
-<string name="home_elapsed_background_transparent">Transparent</string>
+    <string name="home_elapsed_background_transparent">Transparent</string>
 
-<string name="home_elapsed_background_transparent_desc">Keep the elapsed timer card visually light and open</string>
+    <string name="home_elapsed_background_transparent_desc">Garder la carte du chronomètre visuellement légère et ouverte</string>
 
-<string name="home_storage_customize_title">Storage Display</string>
+    <string name="home_storage_customize_title">Affichage du stockage</string>
 
-<string name="home_storage_customize_helper">Customize the storage indicator style and total-storage visibility.</string>
+    <string name="home_storage_customize_helper">Personnalisez le style de l\'indicateur de stockage et la visibilité du stockage total.</string>
 
-<string name="home_storage_indicator_option">Indicator style</string>
+    <string name="home_storage_indicator_option">Style d\'indicateur</string>
 
-<string name="home_storage_indicator_option_desc">Choose how available storage is visualized in the icon slot</string>
+    <string name="home_storage_indicator_option_desc">Choisir comment l\'espace disponible est visualisé dans l\'emplacement de l\'icône</string>
 
-<string name="home_storage_indicator_helper">Pick the style used to visualize available storage.</string>
+    <string name="home_storage_indicator_helper">Choisissez le style utilisé pour visualiser l\'espace disponible.</string>
 
-<string name="home_storage_indicator_title">Storage Indicator</string>
+    <string name="home_storage_indicator_title">Indicateur de stockage</string>
 
-<string name="home_storage_indicator_ring">Ring (Default)</string>
+    <string name="home_storage_indicator_ring">Anneau (par défaut)</string>
 
-<string name="home_storage_indicator_ring_desc">Show available space as a compact circular ring</string>
+    <string name="home_storage_indicator_ring_desc">Afficher l\'espace disponible sous forme d\'anneau circulaire compact</string>
 
-<string name="home_storage_indicator_bar">Micro pill bar</string>
+    <string name="home_storage_indicator_bar">Micro-barre</string>
 
-<string name="home_storage_indicator_bar_desc">Show available space as a tiny horizontal pill bar</string>
+    <string name="home_storage_indicator_bar_desc">Afficher l\'espace disponible sous forme de minuscule barre horizontale</string>
 
-<string name="home_storage_indicator_vertical">Vertical bar</string>
+    <string name="home_storage_indicator_vertical">Barre verticale</string>
 
-<string name="home_storage_indicator_vertical_desc">Show available space as a compact vertical fill bar</string>
+    <string name="home_storage_indicator_vertical_desc">Afficher l\'espace disponible sous forme de barre verticale compacte</string>
 
-<string name="home_storage_total_option">Total storage</string>
+    <string name="home_storage_total_option">Stockage total</string>
 
-<string name="home_storage_total_option_desc">Show or hide the slash and total-capacity value</string>
+    <string name="home_storage_total_option_desc">Afficher ou masquer la barre oblique et la capacité totale</string>
 
-<string name="home_storage_total_helper">Choose whether the total storage value is shown beside available space.</string>
+    <string name="home_storage_total_helper">Choisissez si la valeur du stockage total est affichée à côté de l\'espace disponible.</string>
 
-<string name="home_storage_total_show">Show total storage (Default)</string>
+    <string name="home_storage_total_show">Afficher le stockage total (par défaut)</string>
 
-<string name="home_storage_total_show_desc">Display the slash and total-capacity value inline</string>
+    <string name="home_storage_total_show_desc">Afficher la barre oblique et la capacité totale en ligne</string>
 
-<string name="home_storage_total_hide">Hide total storage</string>
+    <string name="home_storage_total_hide">Masquer le stockage total</string>
 
-<string name="home_storage_total_hide_desc">Keep only the available-space value visible</string>
+    <string name="home_storage_total_hide_desc">Ne garder visible que la valeur de l\'espace disponible</string>
 
-<string name="home_time_left_color_title">Time Left Color</string>
+    <string name="home_time_left_color_title">Couleur du temps restant</string>
 
-<string name="home_time_left_color_helper">Choose the accent color for the time-left row. Red is the default.</string>
+    <string name="home_time_left_color_helper">Choisissez la couleur d\'accent de la ligne du temps restant. Le rouge est la valeur par défaut.</string>
 
-<string name="home_time_left_color_choice_desc">Accent color %1$s</string>
+    <string name="home_time_left_color_choice_desc">Couleur d\'accent %1$s</string>
 
-<string name="home_clock_customize_title">Clock Appearance</string>
+    <string name="home_clock_customize_title">Apparence de l\'horloge</string>
 
 <string name="home_clock_customize_helper">Modifiez l\'affichage de l\'horloge, la couleur, le format de l\'heure et le style de la date arabe.</string>
 
-<string name="home_clock_display_option">Clock display</string>
+    <string name="home_clock_display_option">Affichage de l\'horloge</string>
 
-<string name="home_clock_display_option_desc">Choose which date and time lines appear in the clock card</string>
+    <string name="home_clock_display_option_desc">Choisir les lignes de date et d\'heure affichées dans la carte de l\'horloge</string>
 
-<string name="home_clock_display_helper">Pick the layout used by the clock card.</string>
+    <string name="home_clock_display_helper">Choisissez la disposition utilisée par la carte de l\'horloge.</string>
 
-<string name="home_clock_display_timeonly_desc">Show only the main time line</string>
+    <string name="home_clock_display_timeonly_desc">Afficher uniquement la ligne principale de l\'heure</string>
 
-<string name="home_clock_display_english_desc">Show time with the English date line</string>
+    <string name="home_clock_display_english_desc">Afficher l\'heure avec la ligne de date en anglais</string>
 
-<string name="home_clock_display_islamic_desc">Show time with English and Islamic calendar lines</string>
+    <string name="home_clock_display_islamic_desc">Afficher l\'heure avec les lignes des calendriers anglais et islamique</string>
 
-<string name="home_clock_color_option">Clock color</string>
+    <string name="home_clock_color_option">Couleur de l\'horloge</string>
 
-<string name="home_clock_color_option_desc">Choose the accent/background color used by the clock card</string>
+    <string name="home_clock_color_option_desc">Choisir la couleur d\'accent et d\'arrière-plan de la carte de l\'horloge</string>
 
-<string name="home_clock_color_helper">Choose a clock card color from the Home palette.</string>
+    <string name="home_clock_color_helper">Choisissez une couleur de carte d\'horloge dans la palette d\'accueil.</string>
 
-<string name="home_clock_color_choice_desc">Clock color %1$s</string>
+    <string name="home_clock_color_choice_desc">Couleur de l\'horloge %1$s</string>
 
-<string name="home_clock_hour_format_option">Hour format</string>
+    <string name="home_clock_hour_format_option">Format de l\'heure</string>
 
-<string name="home_clock_hour_format_option_desc">Choose whether the clock shows 12-hour or 24-hour time</string>
+    <string name="home_clock_hour_format_option_desc">Choisir si l\'horloge affiche l\'heure en 12 ou 24 heures</string>
 
-<string name="home_clock_hour_format_helper">Pick the hour format used by the Home clock.</string>
+    <string name="home_clock_hour_format_helper">Choisissez le format d\'heure utilisé par l\'horloge d\'accueil.</string>
 
-<string name="home_clock_hour_format_12">12-hour (Default)</string>
+    <string name="home_clock_hour_format_12">12 heures (par défaut)</string>
 
-<string name="home_clock_hour_format_12_desc">Show time with AM and PM</string>
+    <string name="home_clock_hour_format_12_desc">Afficher l\'heure avec AM et PM</string>
 
-<string name="home_clock_hour_format_24">24-hour</string>
+    <string name="home_clock_hour_format_24">24 heures</string>
 
-<string name="home_clock_hour_format_24_desc">Show time in 24-hour format without AM or PM</string>
+    <string name="home_clock_hour_format_24_desc">Afficher l\'heure au format 24 heures sans AM ni PM</string>
 
-<string name="home_cards_fold_toggle">Toggle Home cards</string>
+    <string name="home_cards_fold_toggle">Afficher/masquer les cartes d\'accueil</string>
 
 <string name="mainpage_recording_to_sd">Recording to SD card</string>
 
@@ -835,11 +835,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="whats_new_subtitle">See latest features and updates</string>
 
-<string name="home_menu">Home Menu</string>
+    <string name="home_menu">Menu d\'accueil</string>
 
-<string name="home_sidebar_title">Home</string>
+    <string name="home_sidebar_title">Accueil</string>
 
-<string name="home_options_title">Home Options</string>
+    <string name="home_options_title">Options d\'accueil</string>
 
 <string name="help_section">Help</string>
 
@@ -1592,23 +1592,23 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="note_debug_detailed">When enabled, FadCam writes a debug log HTML file (FADCAM_debug.html) into the public Downloads/FadCam/ folder. Share this file when reporting issues. Turn off to stop future writes.\nNote: Debug logging may add performance overhead during recording — keep it off unless you are troubleshooting.</string>
 
-<string name="watermark_preview_heading">Preview</string>
+    <string name="watermark_preview_heading">Aperçu</string>
 
-<string name="watermark_options_heading">Options</string>
+    <string name="watermark_options_heading">Options</string>
 
-<string name="watermark_style_row_title">Watermark Style</string>
+    <string name="watermark_style_row_title">Style de filigrane</string>
 
-<string name="watermark_preview_sample_fadcam">Captured by FadCam - %1$s</string>
+    <string name="watermark_preview_sample_fadcam">Capturé par FadCam - %1$s</string>
 
 <string name="watermark_preview_sample_timeonly">%1$s</string>
 
-<string name="watermark_style_time_fadcam_label">Time with FadCam</string>
+    <string name="watermark_style_time_fadcam_label">Heure avec FadCam</string>
 
-<string name="watermark_style_timeonly_label">Timestamp</string>
+    <string name="watermark_style_timeonly_label">Horodatage</string>
 
-<string name="watermark_style_badge_label">Brand Label Only</string>
+    <string name="watermark_style_badge_label">Étiquette de marque seule</string>
 
-<string name="watermark_style_none_label">No Watermark</string>
+    <string name="watermark_style_none_label">Aucun filigrane</string>
 
 <string name="helper_watermark_preview">This is how the watermark will appear at the top-left of your recorded video.\nFun fact: 10/Jul/2024 04:47 PM is when FadCam v1.0 first shipped.</string>
 
@@ -1636,13 +1636,13 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="helper_language_option">Choose the app language.</string>
 
-<string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message">Filigrane désactivé (aucun filigrane n\'apparaîtra dans les enregistrements).</string>
 
-<string name="watermark_custom_text_title">Custom Watermark Text</string>
+    <string name="watermark_custom_text_title">Texte de filigrane personnalisé</string>
 
-<string name="watermark_custom_text_hint">Enter custom text</string>
+    <string name="watermark_custom_text_hint">Saisir un texte personnalisé</string>
 
-<string name="watermark_custom_text_empty">Not set</string>
+    <string name="watermark_custom_text_empty">Non défini</string>
 
 <string name="helper_watermark_custom_text">Add a custom line of text that will appear below the timestamp and location (if enabled) in your watermark.\n\nExamples: ABC-1234 (dashcam), Camera #3, Conference Hall A</string>
 
@@ -3542,7 +3542,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="home_sidebar_discord_sub">Join the community</string>
 
-<string name="home_sidebar_copyright" translatable="false">© FadSec Lab 2024 – 2026</string>
+    <string name="home_sidebar_copyright">© FadSec Lab 2024 – 2026</string>
 
 <string name="privacy_black_mode_title">Privacy Black Screen</string>
 
@@ -3678,71 +3678,71 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <!-- screen_rec_orientation_auto_value -->
 <string name="screen_rec_orientation_auto_value">Automatique (%1$s)</string>
 
-<string name="watermark_speed_title">Speed (km/h)</string>
+    <string name="watermark_speed_title">Vitesse (km/h)</string>
 
-<string name="watermark_speed_off">Off</string>
+    <string name="watermark_speed_off">Désactivé</string>
 
-<string name="watermark_speed_on">On — Speed from GPS satellite data</string>
+    <string name="watermark_speed_on">Activé — Vitesse depuis les données GPS</string>
 
-<string name="watermark_altitude_title">Altitude (m)</string>
+    <string name="watermark_altitude_title">Altitude (m)</string>
 
-<string name="watermark_altitude_off">Off</string>
+    <string name="watermark_altitude_off">Désactivé</string>
 
-<string name="watermark_altitude_on">On — Altitude from GPS satellites</string>
+    <string name="watermark_altitude_on">Activé — Altitude depuis les satellites GPS</string>
 
-<string name="watermark_accuracy_title">GPS Accuracy (m)</string>
+    <string name="watermark_accuracy_title">Précision GPS (m)</string>
 
-<string name="watermark_accuracy_off">Off</string>
+    <string name="watermark_accuracy_off">Désactivé</string>
 
-<string name="watermark_accuracy_on">On — Horizontal accuracy from GPS satellites</string>
+    <string name="watermark_accuracy_on">Activé — Précision horizontale depuis les satellites GPS</string>
 
-<string name="watermark_compass_title">Compass Direction</string>
+    <string name="watermark_compass_title">Direction de la boussole</string>
 
-<string name="watermark_compass_off">Off</string>
+    <string name="watermark_compass_off">Désactivé</string>
 
-<string name="watermark_compass_on_sensor">On — Direction from device compass sensor</string>
+    <string name="watermark_compass_on_sensor">Activé — Direction depuis le capteur de boussole de l\'appareil</string>
 
-<string name="watermark_compass_no_sensor">No compass sensor — Direction from GPS movement only (works while moving)</string>
+    <string name="watermark_compass_no_sensor">Aucun capteur de boussole — Direction depuis les déplacements GPS uniquement (fonctionne en mouvement)</string>
 
-<string name="watermark_noise_title">Noise Level (dB)</string>
+    <string name="watermark_noise_title">Niveau sonore (dB)</string>
 
-<string name="watermark_noise_off">Off</string>
+    <string name="watermark_noise_off">Désactivé</string>
 
-<string name="watermark_noise_on">On — Ambient sound level from microphone</string>
+    <string name="watermark_noise_on">Activé — Niveau sonore ambiant depuis le microphone</string>
 
-<string name="watermark_weather_title">Weather</string>
+    <string name="watermark_weather_title">Météo</string>
 
-<string name="watermark_weather_off">Off</string>
+    <string name="watermark_weather_off">Désactivé</string>
 
-<string name="watermark_weather_on">On — Weather from Open-Meteo API (requires internet)</string>
+    <string name="watermark_weather_on">Activé — Météo depuis l\'API Open-Meteo (nécessite Internet)</string>
 
-<string name="watermark_network_warning_title">Network Warning</string>
+    <string name="watermark_network_warning_title">Avertissement réseau</string>
 
-<string name="watermark_network_warning_message">This feature requires network requests which could potentially be traced. Disable if you need full anonymity. Continue?</string>
+    <string name="watermark_network_warning_message">Cette fonction nécessite des requêtes réseau qui pourraient potentiellement être tracées. Désactivez-la si vous avez besoin d\'un anonymat complet.</string>
 
-<string name="watermark_network_warning_enable">Enable</string>
+    <string name="watermark_network_warning_enable">Activer</string>
 
-<string name="watermark_audio_permission_required">Microphone permission required for noise monitoring</string>
+    <string name="watermark_audio_permission_required">Autorisation du microphone requise pour la surveillance du bruit</string>
 
-<string name="watermark_gps_disabled_warning">⚠ GPS is off — enable device location for this feature to work</string>
+    <string name="watermark_gps_disabled_warning">⚠ Le GPS est désactivé — activez la localisation de l\'appareil pour que cette fonction marche</string>
 
-<string name="watermark_gps_disabled_home_toast">Location-dependent watermark features enabled but GPS is off. Enable device location for them to work.</string>
+    <string name="watermark_gps_disabled_home_toast">Les fonctions de filigrane dépendant de la localisation sont activées mais le GPS est désactivé. Activez la localisation de l\'appareil pour qu\'elles fonctionnent.</string>
 
-<string name="watermark_gps_disabled_banner_message">Location-dependent watermark features will not appear until device location is enabled</string>
+    <string name="watermark_gps_disabled_banner_message">Les fonctions de filigrane dépendant de la localisation n\'apparaîtront pas tant que la localisation de l\'appareil n\'est pas activée</string>
 
 <string name="watermark_day_title">Jour</string>
 
-<string name="watermark_timezone_title">Timezone</string>
+    <string name="watermark_timezone_title">Fuseau horaire</string>
 
-<string name="watermark_timezone_off">Off</string>
+    <string name="watermark_timezone_off">Désactivé</string>
 
-<string name="watermark_timezone_on_gmt">On — GMT offset in watermark</string>
+    <string name="watermark_timezone_on_gmt">Activé — Décalage GMT dans le filigrane</string>
 
-<string name="watermark_timezone_format_title">Timezone Format</string>
+    <string name="watermark_timezone_format_title">Format du fuseau horaire</string>
 
-<string name="watermark_timezone_format_gmt_only">GMT Offset Only</string>
+    <string name="watermark_timezone_format_gmt_only">Décalage GMT seulement</string>
 
-<string name="watermark_timezone_format_gmt_name">GMT Offset + Name</string>
+    <string name="watermark_timezone_format_gmt_name">Décalage GMT + nom</string>
 
 <string name="audio_device_type_wired_headset">Casque filaire</string>
 
@@ -4822,7 +4822,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="applock__fingerprint_error_none">Aucune empreinte n’est encore configurée dans Android. Ajoutez-en une dans les paramètres Android, puis réessayez.</string>
     <string name="applock__fingerprint_error_hardware">L’empreinte n’est pas disponible pour le moment. Configurez une empreinte dans les paramètres Android, puis réessayez.</string>
     <string name="applock__action_settings">Ouvrir les paramètres Android</string>
-<string name="watermark_preview_funny">For Real? :( \n    ＞﹏＜</string>
+    <string name="watermark_preview_funny">Sérieusement ? :( \n    ＞﹏＜</string>
     <string name="review_dialog_title">Écrire un avis</string>
     <string name="report_dialog_title">Signaler un bug / Demander une fonction</string>
     <string name="button_setting_report">Signaler un bug / Demander une fonction</string>
@@ -5018,4 +5018,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="open_source_licenses_footer">FadCam est lui-même sous licence GPL-3.0. Les mentions ci-dessus couvrent le code tiers sur lequel il repose.</string>
     <string name="settings_tab_fadcam">FadCam</string>
     <string name="settings_tab_fadrec">FadRec</string>
+    <string name="watermark_preview_fadcam">FadCam</string>
+    <string name="watermark_preview_fadrec">FadRec</string>
 </resources>
