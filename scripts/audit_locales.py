@@ -47,6 +47,11 @@ COGNATES = {
     "et": {"d", "h", "m", "s", "min", "Original", "Automaatne"},
     "it": {"Originale", "g", "h", "min", "s"},
     "in": {"m", "d", "j", "hr", "Bodycam &amp; dashcam", "Bodycam"},
+    # Pashto borrows these English technical terms and uses them across the
+    # whole file (Default x44, Recording x48, Watermark x13...), so an
+    # identical value is the established spelling, not a missing translation.
+    "ps": {"Timer", "Preview", "Watermark", "Recording", "Download",
+           "Default", "Normal (Default)", "Video", "Status", "Auto"},
     "de": {"Original", "d", "h", "min", "s", "T", "Std", "Min", "Sek",
            "Countdown", "Automatisch", "Analyseauflösung",
            "Erkennungsintervall"},
@@ -83,6 +88,8 @@ for loc in LOCALES:
             continue
         if k in TOKEN_KEYS:
             continue
+        if v.strip() in COGNATES.get(loc, set()):
+            continue                                # established loanword/cognate
         if k in old and old[k][1] != enval:
             regressed.append(k)                     # had translation, now English
         elif k not in old:
