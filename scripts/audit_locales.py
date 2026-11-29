@@ -41,7 +41,8 @@ COGNATES = {
            "Clients", "Volume", "Codec", "Photo", "Selfie", "Audio", "Lab",
            "Excellent", "Original", "Doto", "Zoom", "AF", "EV", "USB",
            "Bluetooth (SCO)", "Bluetooth (A2DP)", "Auto (VBR)", "Altitude (m)",
-           "Gyroscope (X, Y, Z)", "Duo", "15 minutes", "Open source"},
+           "Gyroscope (X, Y, Z)", "Duo", "15 minutes", "Open source",
+           "h", "s", "d", "min"},
     "es": {"Original", "d", "h", "min", "s", "Ultra", "Visible", "Páginas"},
     "et": {"d", "h", "m", "s", "min", "Original", "Automaatne"},
     "it": {"Originale", "g", "h", "min", "s"},
@@ -96,9 +97,13 @@ for loc in LOCALES:
                if k not in new and k in en and v.strip()
                and v.strip() != en[k][1].strip()
                and k not in TOKEN_KEYS
+               and 'translatable="false"' not in en[k][0]
                and v.strip() not in COGNATES.get(loc, set())]
 
-    missing = [k for k in en if k not in new]
+    # Only genuinely translatable keys count as gaps; a translatable="false"
+    # string is deliberately absent from every locale.
+    missing = [k for k in en if k not in new
+               and 'translatable="false"' not in en[k][0] and en[k][1].strip()]
     flag = "" if not (regressed or fake or deleted) else "  <-- FAIL"
     print(f"{loc:<8}{len(regressed):>11}{len(fake):>7}{len(missing):>9}"
           f"{len(deleted):>9}{flag}")

@@ -11,11 +11,10 @@ FadCam a été présenté dans les chaînes YouTube populaires comme <font color
     ]]>
 </string>
     <string name="view_source_code">Voir Code Source</string>
-    <string name="contact">Contact</string>
     <string name="send_email">Envoyer email</string>
     <string name="join_community">Rejoignez la communauté pour obtenir de l\'aide, partager des idées et les mises à jour futur de l\'application</string>
     <string name="privacy_information">Information Confidentialité</string>
-    <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\nLicensed under GPL-3.0</string>
+    <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\nSous licence GPL-3.0</string>
     <string name="mainpage_storage_indicator" formatted="false">\n    <![CDATA[
     <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Disponible :</b></font><br>
     <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>%.2f GB / %.2f GB</font><br><br>
@@ -46,7 +45,6 @@ FadCam a été présenté dans les chaînes YouTube populaires comme <font color
     <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%s</font>
     ]]>\n</string>
     <string name="button_start">Démarrer</string>
-    <string name="button_pause">Pause</string>
     <string name="button_stop">Arrêter</string>
     <string name="button_resume">Reprendre</string>
     <string name="video_recording_started">Enregistrement vidéo commencé</string>
@@ -91,7 +89,6 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="dialog_clock_title">Choisir l\'affichage de l\'horloge</string>
     <string name="dialog_clock_timeonly">Heure seulement</string>
     <string name="dialog_clock_englishtime">Date Anglaise avec l\'heure</string>
-    <string name="dialog_clock_Islamic_calendar">تاريخ التقويم الإسلامي</string>
     <string name="ui_preview_area">Zone Prévisualisation</string>
     <string-array name="questions_array" tools:ignore="InconsistentArrays">
         <item>AVERTISSEMENT</item>
@@ -247,7 +244,6 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="bitrate_save_success">Débit enregistré avec succès.</string>
     <string name="bitrate_reset_success">Débit réinitialisé à la valeur par défaut.</string>
     <string name="bitrate_current">Actuel: %1$s Mbps</string>
-    <string name="bitrate_unit">Mbps</string>
     <string name="bitrate_explanation">Qu\'est-ce que le débit?</string>
     <string name="bitrate_explanation_text">Le débit est la quantité de données utilisées par seconde de vidéo. Un débit plus élevé signifie une meilleure qualité mais des fichiers plus volumineux. Trop élevé ou trop bas peut causer des problèmes. Les valeurs par défaut sont basées sur les normes de caméras professionnelles.</string>
     <!-- Video Orientation -->
@@ -535,7 +531,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadrec_notification_paused">Enregistrement en pause</string>
 
-    <string name="floating_controls_title">Menu</string>
 
     <string name="floating_controls_permission_needed">Autorisation de superposition requise</string>
 
@@ -551,7 +546,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="floating_menu_start_short">Démarrer</string>
 
-    <string name="floating_menu_pause">Pause</string>
 
     <string name="floating_menu_resume">Reprendre</string>
 
@@ -606,7 +600,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadrec_audio_source_none">Aucun audio</string>
 
-    <string name="fadrec_audio_source_mic">Microphone</string>
 
     <string name="fadrec_audio_source_internal">Audio de l\'appareil (interne)</string>
 
@@ -694,11 +687,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="home_elapsed_font_helper">Choisissez la police des chiffres du chronomètre.</string>
 
-    <string name="home_elapsed_font_ubuntu">Ubuntu (par défaut)</string>
 
     <string name="home_elapsed_font_ubuntu_desc">Utilise la police Ubuntu par défaut de l\'application</string>
 
-    <string name="home_elapsed_font_monospace">Monospace</string>
 
     <string name="home_elapsed_font_monospace_desc">Utilise la police monospace intégrée d\'Android pour des chiffres à largeur fixe plus lisibles</string>
 
@@ -733,7 +724,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="home_elapsed_background_white_desc">Utiliser un fond de carte blanc net avec du texte sombre pour le chronomètre</string>
 
-    <string name="home_elapsed_background_transparent">Transparent</string>
 
     <string name="home_elapsed_background_transparent_desc">Garder la carte du chronomètre visuellement légère et ouverte</string>
 
@@ -947,7 +937,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_delete_header_default_title">Suppression des enregistrements</string>
 
-    <string name="records_delete_header_action_ok">OK</string>
 
     <string name="records_delete_header_action_cancel">Annuler</string>
 
@@ -1037,7 +1026,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
         <item quantity="other">Deleting %d items in background.</item>
     </plurals>
 
-    <string name="video_menu_info">Informations</string>
 
     <string name="video_menu_copy_filename">Copier le nom du fichier</string>
 
@@ -1079,11 +1067,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="image_viewer_title">Visionneuse de photos</string>
 
-    <string name="media_type_photo">Photo</string>
 
     <string name="media_type_photo_back">Arrière</string>
 
-    <string name="media_type_photo_selfie">Selfie</string>
 
 
     <string name="photo_capture_saved">Photo enregistrée</string>
@@ -1105,7 +1091,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="records_filter_stream">Flux</string>
 
 
-<string name="records_filter_camera_all">All</string>
+    <string name="records_filter_camera_all">Tout</string>
 
     <string name="records_filter_camera_back">Arrière</string>
 
@@ -1125,7 +1111,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_filter_shot_back">Arrière</string>
 
-    <string name="records_filter_shot_selfie">Selfie</string>
 
 
     <string name="records_filter_checklist_desc">Activer le mode sélection</string>
@@ -1241,7 +1226,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="nav_remote">Télécommande</string>
 
 
-    <string name="nav_lab">Lab</string>
 
     <string name="button_settings_cam_dual">Duo (PiP)</string>
 
@@ -1287,7 +1271,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="dual_cam_pip_margin_title">Marge du PiP</string>
 
-    <string name="dual_cam_pip_margin_hint">0 – 48 dp</string>
 
     <string name="dual_cam_layout_helper">Configurez la position, la taille et la caméra principale de l\'incrustation PiP pendant un enregistrement en caméra duo.</string>
 
@@ -1297,7 +1280,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="dual_cam_preview_primary">Caméra principale</string>
 
-    <string name="dual_cam_preview_pip">PiP</string>
 
     <string name="dual_cam_preview_helper">Voici à quoi ressemblera le mode PiP en orientation paysage, par exemple.</string>
 
@@ -1385,14 +1367,10 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="quick_speed_option_default">2x (par défaut)</string>
 
-<string name="quick_speed_option_1_25">1.25x</string>
-
-<string name="quick_speed_option_1_5">1.5x</string>
-
-<string name="quick_speed_option_1_75">1.75x</string>
 
 
-<string name="quick_speed_option_2_5">2.5x</string>
+
+
 
     <string name="quick_speed_option_custom">Personnalisée</string>
 
@@ -1416,7 +1394,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="rename_dialog_toast_success">✏️ Renommé en : %1$s</string>
 
-    <string name="project_meta_format">%1$s • %2$s</string>
 
     <string name="project_meta_unknown_size">Taille inconnue</string>
 
@@ -1507,7 +1484,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="settings_haptics_preset_custom">Personnalisé…</string>
     <string name="settings_haptics_section_recording">Événements d\'enregistrement</string>
     <string name="settings_haptics_section_interface">Retour d\'interface</string>
-    <string name="settings_haptics_value_format">%1$s · %2$d ms</string>
     <string name="settings_haptics_custom_title">Durée personnalisée</string>
     <string name="settings_haptics_custom_hint">Millisecondes (0 – 10000)</string>
     <string name="settings_haptics_custom_start_footer">Impulsion courte au début d\'un enregistrement. 100 ms par défaut. Appuyez sur le bouton d\'aperçu pour la ressentir.</string>
@@ -1550,7 +1526,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="duration_picker_helper_hint">Touchez une valeur pour la saisir · 0:00:00 = Pas de minuteur</string>
     <string name="duration_picker_minutes">Minutes</string>
     <string name="duration_picker_seconds">Secondes</string>
-    <string name="duration_picker_ok">OK</string>
     <string name="seek_amount_footer">Combien de secondes le bouton de recherche avance ou recule.</string>
     <string name="controls_hide_delay_footer">Combien de temps les commandes restent visibles après avoir arrêté de toucher l\'écran.</string>
     <string name="background_playback_timer_footer">Arrête la lecture en arrière-plan après la durée sélectionnée.</string>
@@ -1624,7 +1599,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="helper_language_option">Choisissez la langue de l\'application.</string>
 
-    <string name="watermark_disabled_message">Filigrane désactivé (aucun filigrane n\'apparaîtra dans les enregistrements).</string>
 
     <string name="watermark_custom_text_title">Texte de filigrane personnalisé</string>
 
@@ -1634,7 +1608,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="helper_watermark_custom_text">Ajoutez une ligne de texte personnalisée qui apparaîtra sous l\'horodatage et la localisation (si activée)</string>
 
-<string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
 
     <string name="torch_shortcut_short_label">Lampe</string>
 
@@ -1697,11 +1670,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="arabic_date_full_english">Anglais complet</string>
 
-<string name="arabic_date_sample_full_arabic">٧ صفر ١٤٤٧</string>
 
-<string name="arabic_date_sample_mixed">7 صفر 1447</string>
 
-<string name="arabic_date_sample_english">7 Safar 1447</string>
 
     <string name="arabic_date_description_full_arabic">Arabe complet (٧ صفر ١٤٤٧)</string>
 
@@ -1934,9 +1904,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="stop_recording">Arrêter</string>
 
-    <string name="shortcut_take_photo">Photo</string>
 
-    <string name="shortcut_take_photo_front">Selfie</string>
 
 
     <string name="screenshot_capture_saved">Capture d\'écran enregistrée</string>
@@ -1960,7 +1928,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="home_icon_picker_title">Icône d\'accueil</string>
 <string name="home_icon_home">Accueil</string>
 <string name="home_icon_jet">Avion de chasse</string>
-<string name="home_icon_pilot">Pilote</string>
 <string name="quick_mute_label">Couper le son</string>
 <string name="quick_unmute_label">Son</string>
 <string name="grid_lines_subtitle">Grille des tiers sur l\'aperçu</string>
@@ -1983,27 +1950,19 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
         <item>Snow Veil</item>
     </string-array>
 
-    <string name="theme_red">Crimson Bloom</string>
 
-    <string name="theme_gold">Premium Gold</string>
 
-    <string name="theme_silentforest">Silent Forest</string>
 
-    <string name="theme_shadowalloy">Shadow Alloy</string>
 
-    <string name="theme_pookiepink">Pookie Pink</string>
 
-    <string name="theme_snowveil">Snow Veil</string>
 
     <string name="stream_view_all_endpoints_desc">Voir tous les points d\'accès de l\'API (GET/POST)</string>
 
     <string name="stream_uptime_label">Durée de fonctionnement</string>
 
-    <string name="stream_clients_label">Clients</string>
 
     <string name="stream_battery_label">Batterie</string>
 
-    <string name="stream_segments_label">Segments</string>
 
     <string name="stream_network_label">Réseau</string>
 
@@ -2032,7 +1991,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_select_video">Choisir une vidéo</string>
 
-    <string name="faditor_editor_title">Faditor Mini</string>
 
     <string name="faditor_close">Fermer l\'éditeur</string>
 
@@ -2066,7 +2024,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_tool_trim">Découper</string>
 
-<string name="faditor_tool_speed">1x</string>
 
     <string name="faditor_tool_muted">Muet</string>
 
@@ -2076,7 +2033,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_speed_reset">Revenir à 1x</string>
 
-    <string name="faditor_volume_title">Volume</string>
 
     <string name="faditor_volume_warning">Au-delà de 100 %%, la qualité audio peut se dégrader</string>
 
@@ -2084,7 +2040,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_volume_unmute">Rétablir le son</string>
 
-    <string name="faditor_tool_volume">Volume</string>
 
     <string name="faditor_tool_rotate">Pivoter</string>
 
@@ -2208,7 +2163,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="export_complete">Terminé</string>
 
-<string name="export_file_size">%s</string>
 
     <string name="export_error_hint">Toucher pour fermer</string>
 
@@ -2296,9 +2250,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_video_count">%1$d vidéo(s)</string>
 
-<string name="faditor_fadcam_source">FadCam</string>
 
-<string name="faditor_fadrec_source">FadRec</string>
 
     <string name="faditor_browse_device_desc">Choisir n\'importe quelle vidéo de votre appareil</string>
 
@@ -2353,7 +2305,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="universal_enter_number">Saisissez un nombre</string>
 
-    <string name="universal_ok">OK</string>
 
     <string name="universal_enable">Activer</string>
 
@@ -2424,7 +2375,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="tab_lock_screen_title">Verrouillé</string>
     <string name="tab_lock_screen_message">Déverrouillez pour continuer</string>
     <string name="tab_lock_unlock">Déverrouiller</string>
-    <string name="version_format">v%s</string>
 
     <string name="edit_with_faditorx">Modifier avec Faditor Mini</string>
 
@@ -2434,7 +2384,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="update_visit_github">Voir sur GitHub</string>
 
-    <string name="update_version_arrow">  >>  </string>
 
     <string name="update_variation_1">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> ? C\'est… nostalgique.&lt;br>Pendant ce temps, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> est déjà sortie.</string>
 
@@ -2448,61 +2397,35 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="setting_eye_color_desc">Choisir la couleur de lueur des yeux de l\'avatar</string>
 
-    <string name="eye_color_white">Blanc</string>
 
-    <string name="eye_color_ruby">Rubis</string>
 
-    <string name="eye_color_teal">Cyan</string>
 
-    <string name="eye_color_violet">Violet</string>
 
-    <string name="eye_color_cobalt">Cobalt</string>
 
-    <string name="eye_color_amber">Ambre</string>
 
-    <string name="eye_color_jade">Lime</string>
 
-    <string name="eye_color_magenta">Magenta</string>
 
     <string name="setting_header_logo_title">Logo d\'en-tête</string>
 
     <string name="setting_header_logo_desc">Choisir le style du logo d\'en-tête</string>
 
-<string name="header_logo_default" translatable="false">FadCam</string>
 
-    <string name="header_logo_avatar">Avatar</string>
 
-<string name="app_icon_default" translatable="false">FadCam</string>
 
-    <string name="app_icon_alternative">Caméra</string>
 
-<string name="app_icon_faded" translatable="false">0xFF0000</string>
 
-<string name="app_icon_palestine" translatable="false">I❤️Palestine</string>
 
-<string name="app_icon_pakistan" translatable="false">FadCam</string>
 
-<string name="app_icon_fadseclab" translatable="false">FadSec Lab</string>
 
-<string name="app_icon_nooristic" translatable="false">FadCam ++</string>
 
-<string name="app_icon_bat" translatable="false">FadCam</string>
 
-<string name="app_icon_redbinary" translatable="false">$ ~/r00t</string>
 
-    <string name="app_icon_notes">Notes</string>
 
-    <string name="app_icon_calculator">Calculatrice</string>
 
-    <string name="app_icon_clock">Horloge</string>
 
-    <string name="app_icon_weather">Météo</string>
 
-<string name="app_icon_football" translatable="false">FootballX 2024</string>
 
-<string name="app_icon_car" translatable="false">ClutchX</string>
 
-<string name="app_icon_jet" translatable="false">JF-17: ThunderX</string>
 
     <string name="changelog_label">Nouveautés</string>
 
@@ -2512,7 +2435,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="settings_section_app">Application</string>
 
-    <string name="settings_notifications_title">Notifications</string>
 
     <string name="settings_notifications_subtitle">Enregistrement et préréglage</string>
 
@@ -2720,7 +2642,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_delete_selected_helper">Les preuves sélectionnées seront déplacées vers la corbeille et pourront être restaurées depuis Éléments supprimés récemment.</string>
 
-    <string name="forensics_filter_with_count">%1$s (%2$d)</string>
 
     <string name="forensics_grid_option">Disposition en grille</string>
 
@@ -2792,7 +2713,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_detected_label">Détecté : %1$s</string>
 
-    <string name="forensics_section_actions">Actions</string>
 
     <string name="forensics_section_appearance">Apparence</string>
 
@@ -2868,9 +2788,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="storage_helper_current_custom_prefix">Dossier personnalisé actuel :</string>
 
-    <string name="storage_helper_current_custom_uri_prefix">URI :</string>
 
-<string name="app_icon_minimal" translatable="false">FadCam</string>
 
     <string name="records_sort_helper">Choisissez l\'ordre des enregistrements dans la liste.</string>
 
@@ -2906,15 +2824,12 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="notification_stop_button_row_title">Bouton d\'arrêt</string>
 
-    <string name="notification_stop_button_visible">Visible</string>
 
     <string name="notification_stop_button_hidden">Masqué</string>
 
-    <string name="notification_setup_ok">OK</string>
 
     <string name="universal_play">Lire</string>
 
-    <string name="universal_pause">Pause</string>
 
     <string name="universal_playing">Lecture</string>
 
@@ -3064,12 +2979,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadcam_pro_free">Gratuit</string>
 
-    <string name="fadcam_pro_column_label">Pro</string>
 
 
-    <string name="fadcam_pro_lab_label">Lab</string>
 
-    <string name="fadcam_pro_plus_label">Pro</string>
 
     <string name="fadcam_pro_early_bird">🎉 Gratuit jusqu\'au 23 décembre 2025 ! Ensuite, accès à vie pour seulement 15 $.</string>
 
@@ -3257,13 +3169,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="stream_notes_android14_screen">⚠️ Android 14+ : une restriction système empêche l\'enregistrement lorsque l\'écran est éteint. Contournements : (1) Activez…</string>
 
-    <string name="cloud_account_button_desc">FadSec Cloud</string>
 
-    <string name="cloud_button_label">FadSec Cloud</string>
 
-    <string name="cloud_button_title">FadSec Cloud</string>
 
-    <string name="cloud_account_title">FadSec Cloud</string>
 
     <string name="cloud_account_link">Lier l\'appareil</string>
 
@@ -3291,7 +3199,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="cloud_account_unlink_success">Appareil dissocié</string>
 
-    <string name="cloud_account_webview_title">FadSec Cloud</string>
 
     <string name="cloud_account_login_required">Veuillez vous connecter pour lier votre appareil</string>
 
@@ -3325,7 +3232,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="streaming_mode_local_desc">Diffuser vers les appareils du même WiFi</string>
 
-    <string name="streaming_mode_cloud">FadSec Cloud</string>
 
     <string name="streaming_mode_cloud_desc">Diffuser n\'importe où via Internet</string>
 
@@ -3363,11 +3269,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fullscreen_label_shot">Photo</string>
 
-    <string name="fullscreen_label_af">AF</string>
 
-    <string name="fullscreen_label_exposure">EV</string>
 
-    <string name="fullscreen_label_zoom">Zoom</string>
 
     <string name="front_video_mirror_enable">Activer le miroir vidéo avant</string>
 
@@ -3495,13 +3398,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="motion_lab_info_body">Ceci est la fonction d\'enregistrement automatique sur mouvement de FadCam.\n\nEn termes simples :\n- Votre caméra reste active et surveille les mouvements.\n- Lorsqu\'un mouvement significatif est détecté, l\'enregistrement démarre automatiquement.\n- Lorsque le mouvement cesse, l\'enregistrement s\'arrête après un court délai.</string>
 
-    <string name="motion_lab_percent_value">%1$d %%</string>
 
-    <string name="motion_lab_fps_value">%1$d ips</string>
 
-    <string name="motion_lab_ms_value">%1$d ms</string>
 
-    <string name="motion_lab_seconds_value">%1$d s</string>
 
     <string name="motion_lab_footer">Ne personnalisez les contrôles ci-dessus que si vous avez besoin d\'un comportement particulier. Pour la plupart des configurations, les valeurs par défaut sont les plus sûres et les plus fiables.</string>
 
@@ -3514,7 +3413,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="home_sidebar_discord_sub">Rejoindre la communauté</string>
 
-    <string name="home_sidebar_copyright">© FadSec Lab 2024 – 2026</string>
 
     <string name="privacy_black_mode_title">Écran noir de confidentialité</string>
 
@@ -3540,7 +3438,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="privacy_black_enable_needed_hint">Activez d\'abord l\'écran noir de confidentialité dans les paramètres de sécurité</string>
 
-<string name="watch_status_recording">● REC</string>
+    <string name="watch_status_recording">● ENR</string>
 
     <string name="watch_status_paused">⏸ EN PAUSE</string>
 
@@ -3588,7 +3486,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watch_audio_muted">Muet</string>
 
-    <string name="watch_pause_label">Pause</string>
 
     <string name="watch_resume_label">Reprendre</string>
 
@@ -3623,20 +3520,17 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="screen_rec_resolution">Résolution</string>
 
     <string name="screen_rec_framerate">Fréquence d\'images</string>
-    <string name="screen_rec_codec">Codec</string>
     <string name="note_screen_codec">Choisissez le codec d’enregistrement d’écran\n(Par défaut : %1$s)\nAstuce : H.265 (HEVC) produit des fichiers plus petits à qualité égale. Si cet appareil n’a pas d’encodeur HEVC utilisable, FadCam enregistre automatiquement en H.264.</string>
 
     <string name="screen_rec_bitrate">Débit</string>
 
     <string name="screen_rec_orientation">Orientation</string>
 
-    <string name="screen_rec_bitrate_mode_auto">Auto (VBR)</string>
 
     <string name="screen_rec_bitrate_mode_manual">Manuel (CBR)</string>
 
     <string name="screen_rec_bitrate_helper">Le VBR s\'adapte à la complexité du contenu. Le CBR utilise un débit cible fixe.</string>
 
-    <string name="screen_rec_bitrate_range">1 \u2013 50 Mbps</string>
 
     <string name="screen_rec_bitrate_low_hint">Des valeurs plus basses économisent du stockage</string>
 
@@ -3656,7 +3550,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watermark_speed_on">Activé — Vitesse depuis les données GPS</string>
 
-    <string name="watermark_altitude_title">Altitude (m)</string>
 
     <string name="watermark_altitude_off">Désactivé</string>
 
@@ -3716,16 +3609,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watermark_timezone_format_gmt_name">Décalage GMT + nom</string>
 
-<string name="audio_device_type_wired_headset">Casque filaire</string>
 
 
-<string name="audio_device_type_usb_headset">Casque USB</string>
 
-    <string name="audio_device_type_bt_sco">Bluetooth (SCO)</string>
 
-    <string name="audio_device_type_bt_a2dp">Bluetooth (A2DP)</string>
 
-<string name="audio_device_type_ble_headset">Casque BLE</string>
 
 <string name="audio_device_type_external">Microphone externe</string>
 
@@ -3793,7 +3681,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="torch_pattern_strobe">Stroboscope</string>
 
-    <string name="torch_pattern_sos">SOS</string>
 
 <string name="torch_pattern_morse">Code Morse</string>
 
@@ -3839,7 +3726,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="button_close">Fermer</string>
 
-<string name="button_info">Infos</string>
 
 <string name="button_copy">Copier</string>
 
@@ -3912,7 +3798,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="torch_notification_channel_desc">Notification lorsque la lampe torche est allumée</string>
 <string name="torch_notification_title">La lampe torche est allumée</string>
 <string name="torch_notification_text">Appuyez pour éteindre</string>
-<string name="qr_scanner_format_badge">CODE QR</string>
 <string name="qr_scanner_hint">Placez l\'appareil devant un QR code ou un code-barres</string>
 <string name="qr_scanner_camera_permission_required">Autorisation de la caméra requise</string>
 <string name="qr_scanner_copied">Copié dans le presse-papier</string>
@@ -3987,7 +3872,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="remote_status">Statut</string>
 
-    <string name="remote_excellent">Excellent</string>
 
 <string name="remote_test_now">Tester maintenant</string>
 
@@ -4059,7 +3943,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="remote_choose_orientation">Choisir l\'orientation pour le streaming uniquement</string>
 
-    <string name="remote_portrait">Portrait</string>
 
 <string name="remote_vertical_orientation">Orientation verticale (9:16)</string>
 
@@ -4077,13 +3960,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="remote_quality_high">Haute</string>
 
-    <string name="remote_quality_ultra">Ultra</string>
 
 <string name="remote_event_logs">Journaux d\'événements</string>
 
 <string name="remote_client_events">Événements clients</string>
 
-    <string name="remote_pages">Pages</string>
 
 <string name="remote_layers">Couches</string>
 
@@ -4110,7 +3991,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="sidebar_beta_release">Version bêta</string>
 
 
-<string name="badge_new">NOUVEAU</string>
 
 <string name="update_pro_title">Mise à jour FadCam Pro</string>
 <string name="update_pro_desc">Une nouvelle version de FadCam Pro est disponible.\n\nPour les utilisateurs gratuits, la version stable arrivera dans environ 60 jours. Les utilisateurs Pro reçoivent les mises à jour immédiatement.</string>
@@ -4173,7 +4053,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="remote_mode_stream_save_desc">Streaming et sauvegarde de l\'enregistrement sur le stockage</string>
     <string name="remote_not_started">Pas démarré</string>
     <string name="remote_uptime_seconds_label">secondes</string>
-    <string name="remote_uptime_unix_prefix">Unix :</string>
 
     <!-- Battery Info Sheet -->
     <string name="battery_threshold_desc">Lorsque la batterie atteint ou descend en dessous de ce pourcentage, un avertissement s\'affiche</string>
@@ -4200,14 +4079,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="battery_estimate_at_100">\u2022 À 100%% batterie : ~%.1f heures</string>
 
     <!-- Home screen camera info -->
-    <string name="home_fps_format">%dfps</string>
     <string name="home_orientation_auto">Automatique</string>
     <string name="home_orientation_auto_value">Automatique (%1$s)</string>
-    <string name="home_orientation_portrait">Portrait</string>
     <string name="home_orientation_portrait_inverted">Portrait (inversé)</string>
     <string name="home_orientation_landscape">Paysage</string>
     <string name="home_orientation_landscape_inverted">Paysage (inversé)</string>
-    <string name="home_storage_format">%.2f Go</string>
 
     <!-- Appearance Settings -->
     <string name="settings_appearance_title">Apparence</string>
@@ -4225,11 +4101,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="setting_enabled">Activé</string>
     <string name="setting_disabled">Désactivé</string>
     <string name="setting_no_mic_headphones">(Casque sans micro)</string>
-    <string name="setting_audio_advanced_summary">%1$d kbps @ %2$d Hz</string>
-    <string name="audio_device_type_wired_headphones">Écouteurs filaires</string>
-    <string name="audio_device_type_ble_broadcast">Diffusion BLE</string>
-    <string name="audio_device_type_ble_speaker">Enceinte BLE</string>
-    <string name="audio_device_type_builtin_mic">Microphone intégré</string>
 
     <!-- Settings titles -->
     <string name="settings_behavior_title">Comportement</string>
@@ -4240,30 +4111,22 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <!-- Settings values -->
     <string name="setting_off">Éteint</string>
-    <string name="setting_portrait">Portrait</string>
-    <string name="setting_microphone">Microphone</string>
     <string name="setting_coordinates_only">Coordonnées uniquement</string>
 
     <!-- About fragment -->
     <string name="about_update_failed">Échec de la vérification des mises à jour. Veuillez réessayer plus tard.</string>
     <string name="about_beta_available">\n\nVersion bêta v%s disponible</string>
     <string name="about_dialog_error">Erreur</string>
-    <string name="about_dialog_ok">OK</string>
     <string name="about_get_beta">Obtenir la bêta</string>
     <string name="about_fadcam_feedback">Avis FadCam</string>
 
     <!-- Video split sizes -->
     <string name="video_split_enabled_format">Activé (%s)</string>
-    <string name="video_split_size_500mb">500 Mo</string>
-    <string name="video_split_size_1gb">1 Go</string>
-    <string name="video_split_size_2gb">2 Go</string>
-    <string name="video_split_size_4gb">4 Go</string>
     <string name="video_split_size_custom_format">Personnalisé (%d Mo)</string>
     <string name="video_split_change_format">Modifier la taille de fractionnement (Actuelle : %s)</string>
     <string name="video_split_custom_title">Taille de fractionnement personnalisée (Mo)</string>
 
     <!-- Screen recording values -->
-    <string name="screen_rec_splitting_value_format">%s (FadCam + FadRec)</string>
 
     <!-- Settings home tabs -->
     <string name="settings_tab_all">Tout</string>
@@ -4297,10 +4160,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <!-- Shape picker dialog -->
     <string name="shape_picker_title">📐 Ajouter une forme</string>
     <string name="shape_picker_choose_shape">Choisir une forme</string>
-    <string name="shape_picker_rectangle">Rectangle</string>
     <string name="shape_picker_circle">Cercle</string>
     <string name="shape_picker_arrow">Flèche</string>
-    <string name="shape_picker_triangle">Triangle</string>
     <string name="shape_picker_star">Étoile</string>
     <string name="shape_picker_line">Ligne</string>
     <string name="shape_picker_fill_shape">Remplir la forme</string>
@@ -4426,7 +4287,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="scan_value_copied">Valeur copiée</string>
 
     <!-- UpdateAvailableBottomSheet -->
-    <string name="update_version_prefix">v</string>
 
     <!-- ClientEventLogsBottomSheet -->
     <string name="events_title">Événements pour %s</string>
@@ -4528,19 +4388,15 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_dossier_eyes_only">CONFIDENTIEL</string>
     <string name="pro_dossier_subject">OBJET // PROTOCOLE DE MISE À NIVEAU</string>
     <string name="pro_dossier_file_no">N° DE DOSSIER</string>
-    <string name="pro_dossier_file_value">FC-PR-%1$02d</string>
     <string name="pro_dossier_clearance">AUTORISATION</string>
     <string name="pro_dossier_clearance_value">PUBLIC / GRATUIT</string>
     <string name="pro_dossier_status">STATUT</string>
     <string name="pro_dossier_status_value">EN ATTENTE DE CONFIRMATION</string>
     <string name="pro_dossier_ref">RÉF. : FADSEC/PR-07</string>
-    <string name="pro_dossier_page">PAGE 1/1</string>
     <string name="pro_dossier_drag">GLISSE POUR INSPECTER // AVANT</string>
-    <string name="pro_dossier_cycle">CYCLE %1$02d/06</string>
     <string name="pro_dossier_after_header">FADSEC LAB // RAPPORT POST-ACTION</string>
     <string name="pro_dossier_after_stamp">DÉBRIEF</string>
     <string name="pro_dossier_after_subject">OBJET // CONTACT HEBDOMADAIRE</string>
-    <string name="pro_dossier_after_status">DISPOSITION</string>
     <string name="pro_dossier_after_status_value">CONFIRMATION REQUISE</string>
     <string name="pro_dossier_after_ref">RÉF. : FADSEC/PR-07-AAR</string>
     <string name="pro_dossier_got_it">Compris</string>
@@ -4606,7 +4462,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_screen_stay_connected_title">Restons en contact</string>
     <string name="pro_screen_stay_connected_body">Des questions, des retours ou juste envie de dire bonjour ? Nous serions ravis de te lire.</string>
     <string name="pro_screen_link_email">E-mail</string>
-    <string name="pro_screen_link_x">X</string>
     <string name="pro_screen_support_email_subject">Demande d\'assistance FadCam</string>
     <string name="pro_screen_everything">Toutes les fonctions gratuites</string>
     <string name="pro_screen_everything_desc">Tout ce que propose la version gratuite est inclus.</string>
@@ -4616,7 +4471,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_screen_free">Gratuit</string>
     <string name="pro_screen_included">Inclus</string>
     <string name="pro_screen_link_error">Impossible d\'ouvrir le lien. Vérifie qu\'un navigateur est disponible et réessaie.</string>
-    <string name="pro_screen_navigation">Explore Pro</string>
+    <string name="pro_screen_navigation">Découvrir Pro</string>
     <string name="pro_screen_navigation_owned">Ton Pro</string>
     <string name="pro_screen_no_ads">Sans pub ni traçage</string>
     <string name="pro_screen_no_ads_desc">Pas de publicité. Pas de traçage. Pas de collecte de rapports de plantage.</string>
@@ -4641,7 +4496,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_screen_scroll_top">Remonter en haut</string>
     <string name="pro_screen_soon">Bientôt</string>
     <string name="pro_screen_soon_legend">Les niveaux Pro+ et Lab arrivent bientôt.</string>
-    <string name="pro_screen_status_description">%1$s : %2$s</string>
     <string name="pro_screen_updates">Mises à jour anticipées</string>
     <string name="pro_screen_updates_desc">Reçois les nouvelles versions environ 60 jours avant tout le monde.</string>
     <string name="pro_screen_weather">Météo</string>
@@ -4664,12 +4518,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_showcase_phone_desc">Maquette d\'appareil FadSec Lab. L\'écran montre les trois applis Pro. Glissez sur le côté pour tourner le téléphone.</string>
     <string name="pro_showcase_privacy_mark">Confidentiel par conception</string>
     <string name="pro_showcase_notes_hint">Saisissez pour ajouter une note</string>
-    <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">Humidité</string>
     <string name="pro_showcase_weather_row2">Vent</string>
-    <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">Redémarrer</string>
-    <string name="pro_showcase_torch">Lampe torche</string>
     <string name="pro_showcase_access_title">Caméra et micro</string>
     <string name="pro_showcase_access_body">L\'app Météo utilise votre caméra et votre micro dans cet aperçu. C\'est une démo des notifications discrètes de FadCam — rien n\'est réellement enregistré.</string>
     <string name="pro_showcase_access_ok">Compris</string>
@@ -4684,7 +4535,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_showcase_weather_line">Ensoleillé · 24°</string>
     <string name="pro_showcase_notif_now">maintenant</string>
     <string name="pro_showcase_swipe_unlock">Balayez vers le haut pour déverrouiller</string>
-    <string name="fadcam_pro_price_amount">49 $</string>
     <!-- Onboarding (redesigned) -->
     <string name="permissions_required">Quelques autorisations</string>
     <string name="permissions_description">FadCam a besoin de quelques autorisations pour enregistrer et sauvegarder vos vidéos.</string>
@@ -4731,9 +4581,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="onboarding_feature_forensic_desc">L\'IA sur l\'appareil détecte les personnes et les objets. Enregistrés comme preuves.</string>
     <string name="onboarding_feature_remote_title">CCTV à distance</string>
     <string name="onboarding_feature_remote_desc">Transformez votre téléphone en caméra de vidéosurveillance (CCTV). Diffusez en direct et contrôlez-la à distance.</string>
-    <string name="onboarding_feature_bodycam_solo_title">Bodycam</string>
     <string name="onboarding_feature_bodycam_solo_desc">Portez-la pour votre sécurité personnelle et un enregistrement mains libres.</string>
-    <string name="onboarding_feature_dashcam_title">Dashcam</string>
     <string name="onboarding_feature_dashcam_desc">Enregistrez la route ou vos motovlogs en douceur grâce à la stabilisation vidéo.</string>
     <string name="onboarding_scroll_hint">Faites défiler pour en voir plus</string>
     <string name="onboarding_scroll_short">Défiler</string>
@@ -4753,7 +4601,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="onboarding_demo_knife">COUTEAU</string>
     <string name="onboarding_swipe_instruction">Balayez pour continuer</string>
     <string name="onboarding_camera">Caméra</string>
-    <string name="onboarding_microphone">Microphone</string>
     <string name="onboarding_storage">Stockage</string>
     <string name="onboarding_open_settings">Ouvrir les paramètres</string>
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
@@ -4845,7 +4692,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="assets_ready">Installé</string>
     <string name="assets_pulse_opencv">Mouvement</string>
     <string name="assets_pulse_ffmpeg">Vidéo</string>
-    <string name="assets_pulse_models">IA</string>
     <string name="assets_pulse_bundled">dans l\'app</string>
     <string name="assets_in_apk">Inclus dans l\'app</string>
     <string name="assets_download">Télécharger</string>
@@ -4917,9 +4763,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="assets_row_meta_bundled">%1$s · inclus dans l\'app · %3$s</string>
     <string name="assets_used_by">Utilisé par : %1$s</string>
     <string name="assets_subtitle">Moteurs et modèles que vous pouvez ajouter ou retirer</string>
-    <string name="assets_size_download">%1$s Mo</string>
-    <string name="assets_size_both">%1$s Mo</string>
-    <string name="assets_size_installed">%1$s Mo</string>
     <string name="assets_intro">Certaines fonctions de FadCam restent désactivées tant que vous n\'ajoutez pas un composant ici. Rien ne se télécharge avant que vous touchiez Télécharger. Tout est open source, publié sur [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) avec sa recette de compilation.</string>
     <string name="assets_source_row_title">Sources et licences</string>
     <string name="assets_source_row_subtitle">s\'ouvre sur GitHub</string>
@@ -4958,7 +4801,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="motion_lab_ai_interval">Intervalle de détection</string>
     <string name="motion_lab_ai_interval_hint">Fréquence à laquelle les objets et les personnes sont reconnus. Automatique s\'adapte à la vitesse mesurée de ce téléphone. Une valeur fixe impose un intervalle constant.</string>
     <string name="motion_lab_ai_interval_auto">Automatique</string>
-    <string name="screen_rec_framerate_value">30 fps</string>
     <string name="open_source_licenses_title">Licences open source</string>
     <string name="open_source_licenses_row_title">Licences tierces</string>
     <string name="open_source_licenses_row_subtitle">Bibliothèques qui composent cette version</string>
@@ -5024,7 +4866,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="faditor_export_settings_title">Réglages d\'exportation</string>
     <string name="faditor_export_resolution">Résolution</string>
     <string name="faditor_export_quality">Qualité</string>
-    <string name="faditor_export_resolution_original">Originale</string>
     <string name="faditor_export_quality_high">Haute</string>
     <string name="faditor_export_quality_medium">Moyenne</string>
     <string name="faditor_export_quality_low">Basse</string>
@@ -5037,6 +4878,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="duration_picker_reset_minutes">Réinitialiser les minutes</string>
     <string name="duration_picker_reset_seconds">Réinitialiser les secondes</string>
     <string name="duration_unit_days">j</string>
+    <string name="duration_unit_hours">h</string>
+    <string name="duration_unit_minutes">min</string>
+    <string name="duration_unit_seconds">s</string>
     <string name="quick_countdown_label">Compte à rebours</string>
     <string name="quick_countdown_desc">Démarrer l\'enregistrement après un compte à rebours</string>
     <string name="language_change_later_note">Vous pourrez la modifier plus tard dans les Paramètres.</string>
@@ -5071,16 +4915,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="torchtimer_custom_apply">Appliquer</string>
     <string name="torchtimer_custom_error_positive">La durée doit être supérieure à 0</string>
     <string name="torchtimer_custom_error_invalid">Nombre invalide</string>
-    <string name="motion_lab_ai_interval_value">%1$d ms</string>
-    <string name="screen_rec_codec_value">H.264</string>
-    <string name="screen_rec_resolution_value">1920×1080</string>
-    <string name="screen_rec_bitrate_value">8 Mbps</string>
-    <string name="http_get">GET</string>
-    <string name="http_post">POST</string>
-    <string name="watermark_preview_fadcam">FadCam</string>
-    <string name="watermark_preview_fadrec">FadRec</string>
-    <string name="settings_tab_fadcam">FadCam</string>
-    <string name="settings_tab_fadrec">FadRec</string>
     <string name="maximum_recording_duration_1_minute">1 minute</string>
     <string name="maximum_recording_duration_2_minutes">2 minutes</string>
     <string name="maximum_recording_duration_3_minutes">3 minutes</string>
@@ -5092,4 +4926,19 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="torchtimer_15m">15 minutes</string>
     <string name="torchtimer_30m">30 minutes</string>
     <string name="fadcam_pro_tile_open">Open source</string>
+    <string name="watermark_disabled_message">Filigrane désactivé (aucun filigrane n\'apparaîtra dans les enregistrements).</string>
+    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="setting_microphone">Microphone</string>
+    <string name="fadrec_audio_source_mic">Microphone</string>
+    <string name="onboarding_microphone">Microphone</string>
+    <string name="settings_notifications_title">Notifications</string>
+    <string name="watermark_altitude_title">Altitude (m)</string>
+    <string name="stream_segments_label">Segments</string>
+    <string name="remote_portrait">Portrait</string>
+    <string name="home_orientation_portrait">Portrait</string>
+    <string name="setting_portrait">Portrait</string>
+    <string name="shape_picker_rectangle">Rectangle</string>
+    <string name="shape_picker_triangle">Triangle</string>
+    <string name="remote_excellent">Excellent</string>
+    <string name="home_elapsed_font_ubuntu">Ubuntu (par défaut)</string>
 </resources>
