@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">FadCam</string>
     <string name="app_icon_description">Επιλέξτε ένα εικονίδιο και όνομα για την εφαρμογή σας. Αυτό θα αλλάξει την εμφάνισή της στην αρχική σας οθόνη.</string>
     <string name="check_for_updates">Έλεγχος για Ενημερώσεις</string>
     <string name="accessibility_thumbnail_progress">%1$d%% παρακολουθήθηκε</string>
@@ -2727,19 +2726,19 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="video_split_custom_title">Προσαρμοσμένο Μέγεθος Διαχωρισμού (MB)</string>
 
     <!-- Screen recording values -->
-    <string name="screen_rec_resolution_value" translatable="false">1920×1080</string>
-    <string name="screen_rec_framerate_value" translatable="false">30 fps</string>
-    <string name="screen_rec_bitrate_value" translatable="false">8 Mbps</string>
+    <string name="screen_rec_resolution_value">1920×1080</string>
+    <string name="screen_rec_framerate_value">30 fps</string>
+    <string name="screen_rec_bitrate_value">8 Mbps</string>
     <string name="screen_rec_splitting_value_format">%s (FadCam + FadRec)</string>
 
     <!-- Settings home tabs -->
     <string name="settings_tab_all">Όλα</string>
-    <string name="settings_tab_fadcam" translatable="false">FadCam</string>
-    <string name="settings_tab_fadrec" translatable="false">FadRec</string>
+    <string name="settings_tab_fadcam">FadCam</string>
+    <string name="settings_tab_fadrec">FadRec</string>
 
     <!-- Watermark preview labels -->
-    <string name="watermark_preview_fadcam" translatable="false">FadCam</string>
-    <string name="watermark_preview_fadrec" translatable="false">FadRec</string>
+    <string name="watermark_preview_fadcam">FadCam</string>
+    <string name="watermark_preview_fadrec">FadRec</string>
     <string name="settings_location_update_interval_5s">5.0 δευτερόλεπτα</string>
 
     <!-- Annotation toolbar -->
@@ -3432,4 +3431,14 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="shortcut_camera_switch">Αλλαγή</string>
     <string name="shortcut_camera_switch_long">Εναλλαγή μπροστινής/πίσω κάμερας</string>
     <string name="shortcut_purpose_camera_switch">Αυτή η συντόμευση εναλλάσσει την μπροστινή και την πίσω κάμερα — ζωντανά κατά τη διάρκεια εγγραφής ή ως αποθηκευμένη κάμερα για την επόμενη.</string>
+    <string name="onboarding_dossier_page">01 / 04</string>
+    <string name="onboarding_capabilities_page">02 / 04</string>
+    <string name="onboarding_permissions_page">03 / 04</string>
+    <string name="onboarding_human_page">04 / 04</string>
+    <string name="fadcam_pro_header_button_pro">Pro</string>
+    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="motion_lab_ai_interval_value">%1$d ms</string>
+    <string name="screen_rec_codec_value">H.264</string>
+    <string name="http_get">GET</string>
+    <string name="http_post">POST</string>
 </resources>

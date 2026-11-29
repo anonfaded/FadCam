@@ -461,7 +461,6 @@
 
     <!-- ===== NEW TRANSLATED ENTRIES ===== -->
 
-    <string name="app_name" translatable="false">FadCam</string>
 
     <string name="accessibility_thumbnail_progress">تمت مشاهدة %1$d%%</string>
 
@@ -1577,7 +1576,7 @@
     <string name="maximum_recording_duration_no_limit">بدون حد</string>
     <string name="maximum_recording_duration_5_minutes">5 دقائق</string>
     <string name="maximum_recording_duration_10_minutes">10 دقائق</string>
-    <string name="maximum_recording_duration_30_minutes">30 دقيقة</string>
+    <string name="maximum_recording_duration_30_minutes">30 دقائق</string>
     <string name="maximum_recording_duration_1_hour">ساعة واحدة</string>
     <string name="maximum_recording_duration_custom">مدة مخصصة</string>
     <string name="maximum_recording_duration_custom_value">مخصص (%1$d دقيقة)</string>
@@ -1681,7 +1680,7 @@
 
     <string name="helper_language_option">اختر لغة التطبيق.</string>
 
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message">العلامة المائية معطلة (لن تظهر علامة مائية في التسجيلات).</string>
 
     <string name="watermark_custom_text_title">نص العلامة المائية المخصص</string>
 
@@ -2533,7 +2532,7 @@
 
     <string name="header_logo_default" translatable="false">FadCam</string>
 
-    <string name="header_logo_avatar" translatable="false">Avatar</string>
+    <string name="header_logo_avatar">Avatar</string>
 
     <string name="app_icon_default" translatable="false">FadCam</string>
 
@@ -3612,7 +3611,7 @@
 
     <string name="home_sidebar_discord_sub">انضم إلى المجتمع</string>
 
-    <string name="home_sidebar_copyright" translatable="false">© FadSec Lab 2024 – 2026</string>
+    <string name="home_sidebar_copyright">© FadSec Lab 2024 – 2026</string>
 
     <string name="privacy_black_mode_title">شاشة الخصوصية السوداء</string>
 
@@ -3960,41 +3959,41 @@
 
     <string name="pattern_morse_desc">نمط شفرة مورس للإشارة المتقدمة</string>
 
-    <string name="torchtimer_label">مؤقت الإيقاف التلقائي</string>
+    <string name="torchtimer_label">مؤقت إيقاف تلقائي</string>
 
-    <string name="torchtimer_desc">ينطفئ الفلاش تلقائيًا بعد الوقت المحدد</string>
+    <string name="torchtimer_desc">تُطفأ الكشاف تلقائيًا بعد الوقت المحدد</string>
 
     <string name="torchtimer_off">إيقاف</string>
 
-    <string name="torchtimer_picker_helper">المؤقت يبدأ فقط عندما يكون الفلاش مفعّلاً</string>
+    <string name="torchtimer_picker_helper">يبدأ المؤقت فقط عندما تكون الكشاف قيد التشغيل</string>
 
-    <string name="torchtimer_cancel">إلغاء المؤقت</string>
+    <string name="torchtimer_cancel">إلغاء</string>
 
     <string name="torchtimer_30s">30 ثانية</string>
 
-    <string name="torchtimer_1m">دقيقة واحدة</string>
+    <string name="torchtimer_1m">دقيقة</string>
 
-    <string name="torchtimer_2m">دقيقتان</string>
+    <string name="torchtimer_2m">2 دقائق</string>
 
     <string name="torchtimer_5m">5 دقائق</string>
 
     <string name="torchtimer_10m">10 دقائق</string>
 
-    <string name="torchtimer_15m">15 دقيقة</string>
+    <string name="torchtimer_15m">15 دقائق</string>
 
-    <string name="torchtimer_30m">30 دقيقة</string>
+    <string name="torchtimer_30m">30 دقائق</string>
 
-    <string name="torchtimer_1h">ساعة واحدة</string>
+    <string name="torchtimer_1h">ساعة</string>
 
     <string name="torchtimer_custom_title">تعيين مؤقت مخصص</string>
 
     <string name="torchtimer_custom_unit_helper">اختر وحدة الوقت</string>
 
-    <string name="torchtimer_custom_hint">أدخل المدة</string>
+    <string name="torchtimer_custom_hint">أدخل</string>
 
-    <string name="torchtimer_custom_minutes_example">مثال: 5 لـ 5 دقائق</string>
+    <string name="torchtimer_custom_minutes_example">مثال: 5 يعني 5 دقائق</string>
 
-    <string name="torchtimer_custom_hours_example">مثال: 2 لـ ساعتين</string>
+    <string name="torchtimer_custom_hours_example">مثال: 2 يعني ساعتين</string>
 
     <string name="torchtimer_custom_apply">تطبيق</string>
 
@@ -5065,4 +5064,151 @@
     <string name="shortcut_camera_switch">تبديل</string>
     <string name="shortcut_camera_switch_long">تبديل الكاميرا الأمامية/الخلفية</string>
     <string name="shortcut_purpose_camera_switch">يبدّل هذا الاختصار بين الكاميرا الأمامية والخلفية — مباشرة أثناء التسجيل، أو ككاميرا محفوظة للتسجيل التالي.</string>
+    <string name="torch_timer_1m">دقيقة</string>
+    <string name="torch_timer_2m">2 دقائق</string>
+    <string name="torch_timer_5m">5 دقائق</string>
+    <string name="torch_timer_10m">10 دقائق</string>
+    <string name="torch_timer_15m">15 دقائق</string>
+    <string name="torch_timer_30m">30 دقائق</string>
+    <string name="torch_timer_1h">ساعة</string>
+    <string name="torch_timer_30s">30 ثانية</string>
+    <string name="torch_timer_off">إيقاف</string>
+    <string name="torch_timer_cancel">إلغاء</string>
+    <string name="torch_timer_custom_apply">تطبيق</string>
+    <string name="torch_timer_custom_hint">أدخل</string>
+    <string name="torch_timer_custom_error_invalid">رقم غير صالح</string>
+    <string name="torch_timer_custom_error_positive">يجب أن تكون المدة أكبر من 0</string>
+    <string name="torch_timer_custom_unit_helper">اختر وحدة الوقت</string>
+    <string name="torch_timer_custom_title">تعيين مؤقت مخصص</string>
+    <string name="torch_timer_custom_minutes_example">مثال: 5 يعني 5 دقائق</string>
+    <string name="torch_timer_custom_hours_example">مثال: 2 يعني ساعتين</string>
+    <string name="torch_timer_label">مؤقت إيقاف تلقائي</string>
+    <string name="torch_timer_desc">تُطفأ الكشاف تلقائيًا بعد الوقت المحدد</string>
+    <string name="torch_timer_picker_helper">يبدأ المؤقت فقط عندما تكون الكشاف قيد التشغيل</string>
+    <string name="faditor_export_quality">الجودة</string>
+    <string name="faditor_export_quality_high">عالية</string>
+    <string name="faditor_export_quality_medium">متوسطة</string>
+    <string name="faditor_export_quality_low">منخفضة</string>
+    <string name="faditor_export_resolution">الدقة</string>
+    <string name="faditor_export_resolution_original">الأصلية</string>
+    <string name="faditor_export_settings_title">إعدادات التصدير</string>
+    <string name="faditor_error_read_video">تعذر قراءة هذا الفيديو</string>
+    <string name="faditor_delete_last_segments">لا يمكن حذف المقطع الوحيد</string>
+    <string name="records_hide_details_title">إخفاء التفاصيل</string>
+    <string name="records_hide_details_desc">الصور المصغرة فقط</string>
+    <string name="settings_search_label">بحث</string>
+    <string name="settings_search_coming_soon">البحث قريبًا.</string>
+    <string name="quick_countdown_label">العد التنازلي</string>
+    <string name="quick_countdown_desc">بدء التسجيل بعد العد التنازلي</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="language_change_later_note">يمكنك تغيير هذا لاحقًا في الإعدادات.</string>
+    <string name="onboarding_select_language">اختر لغة التطبيق المفضلة لديك.</string>
+    <string name="onboarding_dossier_meta">OPEN SOURCE · بدون إعلانات · بدون تتبع</string>
+    <string name="onboarding_feature_bodycam_title">كاميرا الجسم ولوحة القيادة</string>
+    <string name="onboarding_feature_bodycam_desc">ارتدها لأمانك الشخصي والتسجيل دون استخدام اليدين.</string>
+    <string name="onboarding_intro_line1">مسجّل وسائط متعددة—</string>
+    <string name="onboarding_intro_line2">فيديو خلفي، شاشة وبث مباشر،</string>
+    <string name="onboarding_intro_line3">تحكم عن بعد بالكاميرا،</string>
+    <string name="onboarding_intro_line4">مفتوح المصدر. بدون إعلانات. ملكك.</string>
+    <string name="onboarding_human_checkbox1">سأستخدم FadCam بشكل قانوني وأحترم خصوصية الآخرين. إذا أسات استخدامه فأنا المسؤول.</string>
+    <string name="onboarding_human_checkbox2">أنا هنا من أجل كاميرا خاصة وخالية من الإعلانات. (ليس اختياريًا)</string>
+    <string name="onboarding_human_checkbox3">أوافق على سياسة الخصوصية</string>
+    <string name="onboarding_and">و</string>
+    <string name="onboarding_or">أو</string>
+    <string name="open_source_licenses_title">تراخيص مفتوحة المصدر</string>
+    <string name="open_source_licenses_row_title">تراخيص الجهات الخارجية</string>
+    <string name="open_source_licenses_row_subtitle">المكتبات التي تتكون منها هذه النسخة</string>
+    <string name="open_source_licenses_summary">%1$d مكتبة عبر %2$d نوع من التراخيص. اضغط على ترخيص لقراءته.</string>
+    <string name="open_source_licenses_expand">عرض نص الترخيص</string>
+    <string name="open_source_licenses_unavailable">معلومات الترخيص مفقودة من هذه النسخة.</string>
+    <string name="open_source_licenses_external_terms">لا يمكن تضمين هذه الشروط وهي متاحة على الإنترنت:</string>
+    <string name="open_source_licenses_no_text">هذه الشروط غير قابلة لإعادة التوزيع ولا توجد نسخة على الإنترنت.</string>
+    <string name="open_source_licenses_footer">FadCam نفسه مرخّص بموجب GPL-3.0. تغطي الإشعارات أعلاه الشيفرة الخارجية التي بُني عليها.</string>
+    <string name="duration_picker_reset_hours">إعادة تعيين الساعات</string>
+    <string name="duration_picker_reset_minutes">إعادة تعيين الدقائق</string>
+    <string name="duration_picker_reset_seconds">إعادة تعيين الثواني</string>
+    <string name="duration_picker_selected_caption">المدة المحددة</string>
+    <string name="maximum_recording_duration_1_minute">دقيقة</string>
+    <string name="maximum_recording_duration_2_minutes">2 دقائق</string>
+    <string name="maximum_recording_duration_3_minutes">3 دقائق</string>
+    <string name="maximum_recording_duration_4_minutes">4 دقائق</string>
+    <string name="maximum_recording_duration_2_hours">2 ساعات</string>
+    <string name="maximum_recording_duration_3_hours">3 ساعات</string>
+    <string name="maximum_recording_duration_4_hours">4 ساعات</string>
+    <string name="maximum_recording_duration_5_hours">5 ساعات</string>
+    <string name="fadcam_pro_offer_badge">مجاني خلال النسخة التجريبية</string>
+    <string name="fadcam_pro_offer_price">وصول مدى الحياة · 49 دولارًا مرة واحدة</string>
+    <string name="fadcam_pro_offer_after_beta">دفعة واحدة، وكل التحديثات المستقبلية مشمولة.</string>
+    <string name="fadcam_pro_eyebrow_compare">ما يضيفه Pro</string>
+    <string name="fadcam_pro_eyebrow_offer">العرض</string>
+    <string name="fadcam_pro_eyebrow_benefits">مشمول</string>
+    <string name="fadcam_pro_owned_title">أنت على %1$s</string>
+    <string name="fadcam_pro_owned_subtitle">هذا التطبيق مفتوح بالفعل. إليك ما هو نشط — وما تضيفه المستويات الأخرى.</string>
+    <string name="fadcam_pro_owned_active">نشط</string>
+    <string name="fadcam_pro_owned_cta">نشط على هذا الجهاز</string>
+    <string name="fadcam_pro_owned_note">شكرًا لدعمك المشروع. أسئلة أو مشكلة؟ تواصل معنا على Discord في أي وقت.</string>
+    <string name="fadcam_pro_other_tiers">مستويات أخرى</string>
+    <string name="fadcam_pro_price_pill">مرة واحدة</string>
+    <string name="fadcam_pro_price_note">التطبيقات الثلاثة · تحديثات مدى الحياة</string>
+    <string name="fadcam_pro_feature_support_desc">اطرح أسئلتك أو أبلغ عن مشاكل على Discord.</string>
+    <string name="fadcam_pro_feature_notes">تطبيق الملاحظات</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam خلف تطبيق ملاحظات بسيط.</string>
+    <string name="fadcam_pro_feature_calc">تطبيق الآلة الحاسبة</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam خلف آلة حاسبة تعمل.</string>
+    <string name="fadcam_pro_feature_weather">تطبيق الطقس</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam خلف تطبيق طقس.</string>
+    <string name="fadcam_pro_feature_disguise">تطبيق متنكر</string>
+    <string name="fadcam_pro_feature_disguise_desc">استخدم FadCam خلف آلة حاسبة أو ملاحظات أو تطبيق طقس.</string>
+    <string name="fadcam_pro_feature_updates">وصول مبكر إلى الإصدارات الجديدة</string>
+    <string name="fadcam_pro_feature_updates_desc">احصل على الإصدارات قبل نشرها.</string>
+    <string name="fadcam_pro_feature_support">دعم مباشر من المطور</string>
+    <string name="fadcam_pro_feature_no_ads">بدون إعلانات، بدون تتبع</string>
+    <string name="fadcam_pro_feature_no_ads_desc">يبقى صحيحًا في كل المستويات، بما في ذلك المجاني.</string>
+    <string name="fadcam_pro_feature_everything_desc">كل ميزة في التطبيق المجاني، دون تغيير.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">استبدل إشعار التسجيل بأيقونة محايدة.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">ارفع أيقونة المشغّل الخاصة بك.</string>
+    <string name="fadcam_pro_feature_app_name_desc">أعد تسمية التطبيق وتسميته كما تشاء.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">انسخ التسجيلات احتياطيًا إلى تخزين سحابي تملكه.</string>
+    <string name="fadcam_pro_privacy_title">خاص بالتصميم</string>
+    <string name="fadcam_pro_privacy_body">بدون إعلانات، بدون متتبعات، بدون حسابات. تبقى تسجيلاتك على هاتفك.</string>
+    <string name="fadcam_pro_privacy_offline">يعمل بالكامل دون اتصال</string>
+    <string name="fadcam_pro_privacy_no_ads">بدون إعلانات، بدون تتبع، بدون تحليلات</string>
+    <string name="fadcam_pro_privacy_open">مفتوح المصدر — كل سطر علني</string>
+    <string name="fadcam_pro_claim_title">مسجّل الفيديو الخلفي رقم 1</string>
+    <string name="fadcam_pro_claim_body">مبني على مسار Hybrid MP4 مقاوم للأعطال: أغلق التطبيق أو انفد البطارية، يبقى التسجيل سليمًا.</string>
+    <string name="fadcam_pro_tile_background">الخلفية</string>
+    <string name="fadcam_pro_tile_background_body">يسجل والشاشة مقفلة</string>
+    <string name="fadcam_pro_tile_open_body">شيفرة علنية</string>
+    <string name="fadcam_pro_tile_hybrid_body">لا يتلف أبدًا</string>
+    <string name="fadcam_pro_chip_updates">تحديثات مدى الحياة</string>
+    <string name="fadcam_pro_chip_support">دعم Discord</string>
+    <string name="fadcam_pro_chip_discreet">متخفٍ بالتصميم</string>
+    <string name="fadcam_pro_discord_button">دعم Discord</string>
+    <string name="fadcam_pro_entry_point_soon">قريبًا: ستخصص الملاحظات والآلة الحاسبة والطقس نقاط دخول متخفية خاصة بها.</string>
+    <string name="digital_forensics_slow_device_notice">يستغرق معالج GPU لهذا الهاتف حوالي %1$d ثانية لكل كشف، وهو أبطأ من تحليل كل إطار. تُجمع الأدلة بوتيرة أقل.</string>
+    <string name="follow_on_x_sub">أخبار وتحديثات من FadSec Lab</string>
+    <string name="whats_new_discord">انضم إلى مجتمع Discord الخاص بنا</string>
+    <string name="prefs_preview_ready">%1$d إعداد جاهز للاستيراد</string>
+    <string name="motion_lab_ai_interval_hint">عدد المرات التي يتم فيها التعرف على الأشياء والأشخاص. الوضع التلقائي يتكيف مع سرعة هذا الهاتف. القيمة الثابتة تفرض فاصلًا محددًا.</string>
+    <string name="motion_lab_analysis_resolution_hint">دقة الإطار الذي يحلله كاشف الحركة. يتم دائمًا تحليل مجال رؤية الكاميرا بالكامل؛ تتغير دقة التحليل فقط.</string>
+    <string name="motion_lab_analysis_resolution_480_hint">أخف حمل على المعالج. يلتقط الحركة الكبيرة والقريبة؛ التفاصيل البعيدة أقل وضوحًا.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">متوازن (افتراضي). تفاصيل أكثر عن بُعد مع بقاء التحليل فوريًا.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">أدق التفاصيل للمواضيع الصغيرة أو البعيدة. أعلى حمل على المعالج؛ قد يقلل معدل التحليل على الأجهزة الأبطأ.</string>
+    <string name="onboarding_dossier_page">01 / 04</string>
+    <string name="onboarding_capabilities_page">02 / 04</string>
+    <string name="onboarding_permissions_page">03 / 04</string>
+    <string name="onboarding_human_page">04 / 04</string>
+    <string name="fadcam_pro_header_button_pro">Pro</string>
+    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="motion_lab_ai_interval_value">%1$d ms</string>
+    <string name="screen_rec_codec_value">H.264</string>
+    <string name="screen_rec_framerate_value">30 fps</string>
+    <string name="screen_rec_resolution_value">1920×1080</string>
+    <string name="screen_rec_bitrate_value">8 Mbps</string>
+    <string name="http_get">GET</string>
+    <string name="http_post">POST</string>
+    <string name="watermark_preview_fadcam">FadCam</string>
+    <string name="watermark_preview_fadrec">FadRec</string>
+    <string name="settings_tab_fadcam">FadCam</string>
+    <string name="settings_tab_fadrec">FadRec</string>
 </resources>

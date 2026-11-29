@@ -469,7 +469,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="next">Suivant</string>
     <string name="done">Terminé</string>
     <string name="full_changelog_info">Pour le changelog complet, allez dans l\'onglet Accueil, ouvrez le menu hamburger, puis sélectionnez «Quoi de neuf».</string>
-<string name="app_name" translatable="false">FadCam</string>
 
     <string name="accessibility_thumbnail_progress">%1$d%% visionnés</string>
 
@@ -5003,10 +5002,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="motion_lab_ai_interval">Intervalle de détection</string>
     <string name="motion_lab_ai_interval_hint">Fréquence à laquelle les objets et les personnes sont reconnus. Automatique s\'adapte à la vitesse mesurée de ce téléphone. Une valeur fixe impose un intervalle constant.</string>
     <string name="motion_lab_ai_interval_auto">Automatique</string>
-    <string name="motion_lab_ai_interval_value">%1$d ms</string>
-    <string name="screen_rec_resolution_value">1920×1080</string>
-    <string name="screen_rec_framerate_value">30 ips</string>
-    <string name="screen_rec_bitrate_value">8 Mbps</string>
+    <string name="screen_rec_framerate_value">30 fps</string>
     <string name="open_source_licenses_title">Licences open source</string>
     <string name="open_source_licenses_row_title">Licences tierces</string>
     <string name="open_source_licenses_row_subtitle">Bibliothèques qui composent cette version</string>
@@ -5016,14 +5012,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="open_source_licenses_external_terms">Ces conditions ne peuvent pas être intégrées et sont disponibles en ligne :</string>
     <string name="open_source_licenses_no_text">Ces conditions ne sont pas redistribuables et aucune copie en ligne n\'est enregistrée.</string>
     <string name="open_source_licenses_footer">FadCam est lui-même sous licence GPL-3.0. Les mentions ci-dessus couvrent le code tiers sur lequel il repose.</string>
-    <string name="settings_tab_fadcam">FadCam</string>
-    <string name="settings_tab_fadrec">FadRec</string>
-    <string name="watermark_preview_fadcam">FadCam</string>
-    <string name="watermark_preview_fadrec">FadRec</string>
     <string name="records_hide_details_title">Masquer les détails</string>
     <string name="records_hide_details_desc">Miniatures uniquement</string>
-    <string name="fadcam_pro_header_button_pro">Pro</string>
-    <string name="fadcam_pro_header_button_proplus">Pro+</string>
     <string name="fadcam_pro_eyebrow_compare">Ce que Pro ajoute</string>
     <string name="fadcam_pro_eyebrow_offer">Offre</string>
     <string name="fadcam_pro_eyebrow_benefits">Inclus</string>
@@ -5063,11 +5053,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="fadcam_pro_discord_button">Assistance Discord</string>
     <string name="fadcam_pro_claim_title">Le n°1 des enregistreurs vidéo en arrière-plan</string>
     <string name="fadcam_pro_claim_body">Bâti sur un pipeline Hybrid MP4 résistant aux pannes : tuez l\'application, videz la batterie, l\'enregistrement reste intact.</string>
-    <string name="fadcam_pro_tile_hybrid">Hybrid MP4</string>
     <string name="fadcam_pro_tile_hybrid_body">Jamais corrompu</string>
     <string name="fadcam_pro_tile_background">Arrière-plan</string>
     <string name="fadcam_pro_tile_background_body">Enregistre écran verrouillé</string>
-    <string name="fadcam_pro_tile_open">Open source</string>
     <string name="fadcam_pro_tile_open_body">Code public</string>
     <string name="fadcam_pro_privacy_title">Confidentiel par conception</string>
     <string name="fadcam_pro_privacy_body">Aucune publicité, aucun traqueur, aucun compte. Vos enregistrements restent sur votre téléphone — et le pipeline Hybrid MP4 résistant aux pannes garantit leur intégrité.</string>
@@ -5084,10 +5072,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="faditor_export_quality_high">Haute</string>
     <string name="faditor_export_quality_medium">Moyenne</string>
     <string name="faditor_export_quality_low">Basse</string>
-    <string name="maximum_recording_duration_1_minute">1 minute</string>
-    <string name="maximum_recording_duration_2_minutes">2 minutes</string>
-    <string name="maximum_recording_duration_3_minutes">3 minutes</string>
-    <string name="maximum_recording_duration_4_minutes">4 minutes</string>
     <string name="maximum_recording_duration_2_hours">2 heures</string>
     <string name="maximum_recording_duration_3_hours">3 heures</string>
     <string name="maximum_recording_duration_4_hours">4 heures</string>
@@ -5097,9 +5081,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="duration_picker_reset_minutes">Réinitialiser les minutes</string>
     <string name="duration_picker_reset_seconds">Réinitialiser les secondes</string>
     <string name="duration_unit_days">j</string>
-    <string name="duration_unit_hours">h</string>
-    <string name="duration_unit_minutes">m</string>
-    <string name="duration_unit_seconds">s</string>
     <string name="quick_countdown_label">Compte à rebours</string>
     <string name="quick_countdown_desc">Démarrer l\'enregistrement après un compte à rebours</string>
     <string name="language_change_later_note">Vous pourrez la modifier plus tard dans les Paramètres.</string>
@@ -5107,11 +5088,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="onboarding_human_checkbox1">J\'utiliserai FadCam légalement et je respecterai la vie privée des autres. Si j\'en fais un mauvais usage, j\'en assume la responsabilité.</string>
     <string name="onboarding_human_checkbox2">Je suis ici pour une caméra privée et sans publicité. (Non facultatif)</string>
     <string name="onboarding_human_checkbox3">J\'accepte la politique de confidentialité</string>
-    <string name="onboarding_permissions_page">03 / 04</string>
-    <string name="onboarding_human_page">04 / 04</string>
-    <string name="onboarding_dossier_page">01 / 04</string>
     <string name="onboarding_dossier_meta">OPEN SOURCE · SANS PUB · SANS PISTAGE</string>
-    <string name="onboarding_capabilities_page">02 / 04</string>
     <string name="onboarding_feature_bodycam_title">Bodycam et dashcam</string>
     <string name="onboarding_feature_bodycam_desc">Portez-le pour votre sécurité personnelle et un enregistrement mains libres.</string>
     <string name="onboarding_select_language">Choisissez la langue de l\'application souhaitée.</string>
@@ -5129,12 +5106,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="torchtimer_picker_helper">Le minuteur démarre uniquement lorsque la lampe est active</string>
     <string name="torchtimer_cancel">Annuler le minuteur</string>
     <string name="torchtimer_30s">30 secondes</string>
-    <string name="torchtimer_1m">1 minute</string>
-    <string name="torchtimer_2m">2 minutes</string>
-    <string name="torchtimer_5m">5 minutes</string>
-    <string name="torchtimer_10m">10 minutes</string>
-    <string name="torchtimer_15m">15 minutes</string>
-    <string name="torchtimer_30m">30 minutes</string>
     <string name="torchtimer_1h">1 heure</string>
     <string name="torchtimer_custom_title">Définir un minuteur personnalisé</string>
     <string name="torchtimer_custom_unit_helper">Choisir l\'unité de temps</string>
@@ -5144,6 +5115,20 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="torchtimer_custom_apply">Appliquer</string>
     <string name="torchtimer_custom_error_positive">La durée doit être supérieure à 0</string>
     <string name="torchtimer_custom_error_invalid">Nombre invalide</string>
+    <string name="onboarding_dossier_page">01 / 04</string>
+    <string name="onboarding_capabilities_page">02 / 04</string>
+    <string name="onboarding_permissions_page">03 / 04</string>
+    <string name="onboarding_human_page">04 / 04</string>
+    <string name="fadcam_pro_header_button_pro">Pro</string>
+    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="motion_lab_ai_interval_value">%1$d ms</string>
+    <string name="screen_rec_codec_value">H.264</string>
+    <string name="screen_rec_resolution_value">1920×1080</string>
+    <string name="screen_rec_bitrate_value">8 Mbps</string>
     <string name="http_get">GET</string>
     <string name="http_post">POST</string>
+    <string name="watermark_preview_fadcam">FadCam</string>
+    <string name="watermark_preview_fadrec">FadRec</string>
+    <string name="settings_tab_fadcam">FadCam</string>
+    <string name="settings_tab_fadrec">FadRec</string>
 </resources>

@@ -627,7 +627,6 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="fix_video_saf_export">Exportiere oder teile die reparierte Datei bei Bedarf aus dem App-Speicher.</string>
     <string name="full_changelog_info">Für das vollständige Changelog gehe zum Home-Tab, öffne das Hamburger-Menü und wähle «Neuigkeiten».</string>
 
-    <string name="app_name" translatable="false">FadCam</string>
     <string name="accessibility_thumbnail_progress">%1$d%% angesehen</string>
     <string name="readme_github_subtitle">Quellcode &amp; Versionen</string>
     <string name="readme_discord_subtitle">Tritt der Community bei</string>
@@ -1239,7 +1238,7 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="helper_location_overlay_short">Fügt ungefähre Koordinaten unter dem Wasserzeichen hinzu.</string>
     <string name="helper_theme_option">Wähle ein Theme. Wird sofort angewendet.</string>
     <string name="helper_language_option">Wähle die App-Sprache.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
+    <string name="watermark_disabled_message">Wasserzeichen deaktiviert (es erscheint keins in Aufnahmen).</string>
     <string name="watermark_custom_text_title">Benutzerdefinierter Wasserzeichen-Text</string>
     <string name="watermark_custom_text_hint">Benutzerdefinierten Text eingeben</string>
     <string name="watermark_custom_text_empty">Nicht gesetzt</string>
@@ -1770,7 +1769,7 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="fullscreen_preview_tap_hint">Tippe auf den Bildschirm, um Steuerungen umzuschalten</string>
     <string name="fullscreen_torch">Taschenlampe</string>
     <string name="general">Allgemein</string>
-    <string name="header_logo_avatar" translatable="false">Avatar</string>
+    <string name="header_logo_avatar">Avatar</string>
     <string name="header_logo_default" translatable="false">FadCam</string>
     <string name="helper_audio_advanced">Passe Bitrate &amp; Abtastrate für Qualitäts-/Größenverhältnis an.</string>
     <string name="helper_audio_bitrate_detail">Empfohlen: 192000 bps für hochwertiges Stereo. Niedrigere Werte reduzieren die Dateigröße, können aber die Klarheit beeinträchtigen. Bereich 64000–384000 bps.</string>
@@ -1786,7 +1785,7 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="helper_watermark_option">Wähle Overlay-Inhalt: Zeitstempel + Marke, nur Zeitstempel oder keines.</string>
     <string name="home_sidebar_discord">Discord</string>
     <string name="home_sidebar_discord_sub">Tritt der Community bei</string>
-    <string name="home_sidebar_copyright" translatable="false">© FadSec Lab 2024 – 2026</string>
+    <string name="home_sidebar_copyright">© FadSec Lab 2024 – 2026</string>
     <string name="intel_activity_timeline">AKTIVITÄTSZEITLEISTE</string>
     <string name="intel_animals">TIERE</string>
     <string name="intel_detection_breakdown">ERKENNUNGSAUFSCHLÜSSELUNG</string>
@@ -2237,7 +2236,7 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="torch_timer_30m">30 Minuten</string>
     <string name="torch_timer_30s">30 Sekunden</string>
     <string name="torch_timer_5m">5 Minuten</string>
-    <string name="torch_timer_cancel">Timer abbrechen</string>
+    <string name="torch_timer_cancel">Abbrechen</string>
     <string name="torch_timer_custom_apply">Anwenden</string>
     <string name="torch_timer_custom_error_invalid">Ungültige Zahl</string>
     <string name="torch_timer_custom_duration">Benutzerdefinierte Dauer</string>
@@ -2255,16 +2254,16 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="qr_scanner_could_not_load">Bild konnte nicht geladen werden</string>
     <string name="qr_scanner_no_barcode">Kein Barcode im Bild gefunden</string>
     <string name="qr_scanner_failed_process">Bildverarbeitung fehlgeschlagen</string>
-    <string name="torch_timer_custom_error_positive">Dauer muss größer als 0 sein</string>
+    <string name="torch_timer_custom_error_positive">Die Dauer muss größer als 0 sein</string>
     <string name="torch_timer_custom_hint">Dauer eingeben</string>
-    <string name="torch_timer_custom_hours_example">z.B. 2 für 2 Stunden</string>
-    <string name="torch_timer_custom_minutes_example">z.B. 5 für 5 Minuten</string>
-    <string name="torch_timer_custom_title">Benutzerdefinierten Timer festlegen</string>
-    <string name="torch_timer_custom_unit_helper">Wähle die Zeiteinheit</string>
-    <string name="torch_timer_desc">Taschenlampe schaltet sich nach der eingestellten Zeit automatisch aus</string>
+    <string name="torch_timer_custom_hours_example">Beispiel: 2 für 2 Stunden</string>
+    <string name="torch_timer_custom_minutes_example">Beispiel: 5 für 5 Minuten</string>
+    <string name="torch_timer_custom_title">Eigenen Timer festlegen</string>
+    <string name="torch_timer_custom_unit_helper">Zeiteinheit wählen</string>
+    <string name="torch_timer_desc">Die Taschenlampe schaltet nach der eingestellten Zeit automatisch ab</string>
     <string name="torch_timer_label">Auto-Aus-Timer</string>
     <string name="torch_timer_off">Aus</string>
-    <string name="torch_timer_picker_helper">Timer startet nur, wenn die Taschenlampe an ist</string>
+    <string name="torch_timer_picker_helper">Der Timer startet nur, wenn die Taschenlampe aktiv ist</string>
     <string name="torch_unavailable">Taschenlampe für diese Kamera nicht verfügbar</string>
     <string name="trash_auto_delete_picker_helper">Wähle, wann Elemente im Papierkorb automatisch gelöscht werden sollen.</string>
     <string name="trash_item_thumbnail_desc">Miniaturansicht des gelöschten Elements</string>
@@ -2574,19 +2573,19 @@ Empfohlen: 192000 bps, 48000 Hz für die meisten Benutzer.</string>
     <string name="video_split_custom_title">Benutzerdefinierte Aufteilungsgröße (MB)</string>
 
     <!-- Screen recording values -->
-    <string name="screen_rec_resolution_value" translatable="false">1920×1080</string>
-    <string name="screen_rec_framerate_value" translatable="false">30 fps</string>
-    <string name="screen_rec_bitrate_value" translatable="false">8 Mbps</string>
+    <string name="screen_rec_resolution_value">1920×1080</string>
+    <string name="screen_rec_framerate_value">30 fps</string>
+    <string name="screen_rec_bitrate_value">8 Mbps</string>
     <string name="screen_rec_splitting_value_format">%s (FadCam + FadRec)</string>
 
     <!-- Settings home tabs -->
     <string name="settings_tab_all">Alle</string>
-    <string name="settings_tab_fadcam" translatable="false">FadCam</string>
-    <string name="settings_tab_fadrec" translatable="false">FadRec</string>
+    <string name="settings_tab_fadcam">FadCam</string>
+    <string name="settings_tab_fadrec">FadRec</string>
 
     <!-- Watermark preview labels -->
-    <string name="watermark_preview_fadcam" translatable="false">FadCam</string>
-    <string name="watermark_preview_fadrec" translatable="false">FadRec</string>
+    <string name="watermark_preview_fadcam">FadCam</string>
+    <string name="watermark_preview_fadrec">FadRec</string>
     <string name="settings_location_update_interval_5s">5,0 Sekunden</string>
 
     <!-- Annotation toolbar -->
@@ -3278,4 +3277,143 @@ Für immer dein.</string>
     <string name="shortcut_camera_switch">Wechseln</string>
     <string name="shortcut_camera_switch_long">Front-/Rückkamera wechseln</string>
     <string name="shortcut_purpose_camera_switch">Diese Verknüpfung wechselt zwischen Front- und Rückkamera — live während einer Aufnahme oder als gespeicherte Kamera für die nächste.</string>
+    <string name="torchtimer_1m">1 Minute</string>
+    <string name="torchtimer_2m">2 Minuten</string>
+    <string name="torchtimer_5m">5 Minuten</string>
+    <string name="torchtimer_10m">10 Minuten</string>
+    <string name="torchtimer_15m">15 Minuten</string>
+    <string name="torchtimer_30m">30 Minuten</string>
+    <string name="torchtimer_1h">1 Stunde</string>
+    <string name="torchtimer_30s">30 Sekunden</string>
+    <string name="torchtimer_off">Aus</string>
+    <string name="torchtimer_cancel">Abbrechen</string>
+    <string name="torchtimer_custom_apply">Anwenden</string>
+    <string name="torchtimer_custom_hint">Dauer eingeben</string>
+    <string name="torchtimer_custom_error_invalid">Ungültige Zahl</string>
+    <string name="torchtimer_custom_error_positive">Die Dauer muss größer als 0 sein</string>
+    <string name="torchtimer_custom_unit_helper">Zeiteinheit wählen</string>
+    <string name="torchtimer_custom_title">Eigenen Timer festlegen</string>
+    <string name="torchtimer_custom_minutes_example">Beispiel: 5 für 5 Minuten</string>
+    <string name="torchtimer_custom_hours_example">Beispiel: 2 für 2 Stunden</string>
+    <string name="torchtimer_label">Auto-Aus-Timer</string>
+    <string name="torchtimer_desc">Die Taschenlampe schaltet nach der eingestellten Zeit automatisch ab</string>
+    <string name="torchtimer_picker_helper">Der Timer startet nur, wenn die Taschenlampe aktiv ist</string>
+    <string name="faditor_export_quality">Qualität</string>
+    <string name="faditor_export_quality_high">Hoch</string>
+    <string name="faditor_export_quality_medium">Mittel</string>
+    <string name="faditor_export_quality_low">Niedrig</string>
+    <string name="faditor_export_resolution">Auflösung</string>
+    <string name="faditor_export_settings_title">Exporteinstellungen</string>
+    <string name="faditor_error_read_video">Dieses Video konnte nicht gelesen werden</string>
+    <string name="faditor_delete_last_segments">Das einzige Segment kann nicht gelöscht werden</string>
+    <string name="records_hide_details_title">Details ausblenden</string>
+    <string name="records_hide_details_desc">Nur Miniaturansichten</string>
+    <string name="settings_search_label">Suchen</string>
+    <string name="settings_search_coming_soon">Die Suche kommt bald.</string>
+    <string name="quick_countdown_desc">Aufnahme nach einem Countdown starten</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="language_change_later_note">Du kannst dies später in den Einstellungen ändern.</string>
+    <string name="onboarding_select_language">Wähle deine bevorzugte App-Sprache.</string>
+    <string name="onboarding_dossier_meta">OPEN SOURCE · KEINE WERBUNG · KEIN TRACKING</string>
+    <string name="onboarding_feature_bodycam_title">Bodycam &amp; Dashcam</string>
+    <string name="onboarding_feature_bodycam_desc">Für persönliche Sicherheit und freihändiges Aufnehmen tragen.</string>
+    <string name="onboarding_intro_line1">ein Multimedia-Recorder—</string>
+    <string name="onboarding_intro_line2">Hintergrundvideo, Bildschirm &amp; Livestream,</string>
+    <string name="onboarding_intro_line3">Fernsteuerung der Kamera,</string>
+    <string name="onboarding_intro_line4">open source. werbefrei. deins.</string>
+    <string name="onboarding_human_checkbox1">Ich nutze FadCam legal und respektiere die Privatsphäre anderer. Bei Missbrauch trage ich die Verantwortung.</string>
+    <string name="onboarding_human_checkbox2">Ich bin hier für eine private, werbefreie Kamera. (Nicht optional)</string>
+    <string name="onboarding_human_checkbox3">Ich stimme der Datenschutzerklärung zu</string>
+    <string name="onboarding_and">UND</string>
+    <string name="onboarding_or">ODER</string>
+    <string name="open_source_licenses_title">Open-Source-Lizenzen</string>
+    <string name="open_source_licenses_row_title">Lizenzen Dritter</string>
+    <string name="open_source_licenses_row_subtitle">Bibliotheken, aus denen dieser Build besteht</string>
+    <string name="open_source_licenses_summary">%1$d Bibliotheken über %2$d Lizenztypen. Tippe auf eine Lizenz, um sie zu lesen.</string>
+    <string name="open_source_licenses_expand">Lizenztext anzeigen</string>
+    <string name="open_source_licenses_unavailable">Lizenzinformationen fehlen in diesem Build.</string>
+    <string name="open_source_licenses_external_terms">Diese Bedingungen können nicht gebündelt werden und sind online verfügbar:</string>
+    <string name="open_source_licenses_no_text">Diese Bedingungen sind nicht weiterverbreitbar und es ist keine Online-Kopie erfasst.</string>
+    <string name="open_source_licenses_footer">FadCam selbst steht unter GPL-3.0. Die Hinweise oben betreffen den Drittanbieter-Code.</string>
+    <string name="duration_picker_reset_hours">Stunden zurücksetzen</string>
+    <string name="duration_picker_reset_minutes">Minuten zurücksetzen</string>
+    <string name="duration_picker_reset_seconds">Sekunden zurücksetzen</string>
+    <string name="duration_picker_selected_caption">Gewählte Dauer</string>
+    <string name="maximum_recording_duration_1_minute">1 Minute</string>
+    <string name="maximum_recording_duration_2_minutes">2 Minuten</string>
+    <string name="maximum_recording_duration_3_minutes">3 Minuten</string>
+    <string name="maximum_recording_duration_4_minutes">4 Minuten</string>
+    <string name="maximum_recording_duration_2_hours">2 Stunden</string>
+    <string name="maximum_recording_duration_3_hours">3 Stunden</string>
+    <string name="maximum_recording_duration_4_hours">4 Stunden</string>
+    <string name="maximum_recording_duration_5_hours">5 Stunden</string>
+    <string name="fadcam_pro_offer_badge">Kostenlos während der Beta</string>
+    <string name="fadcam_pro_offer_price">Lebenslanger Zugang · 49 $ einmalig</string>
+    <string name="fadcam_pro_offer_after_beta">Eine Zahlung, alle zukünftigen Updates inklusive.</string>
+    <string name="fadcam_pro_eyebrow_compare">Was Pro hinzufügt</string>
+    <string name="fadcam_pro_eyebrow_offer">Angebot</string>
+    <string name="fadcam_pro_eyebrow_benefits">Inklusive</string>
+    <string name="fadcam_pro_owned_title">Du bist auf %1$s</string>
+    <string name="fadcam_pro_owned_subtitle">Diese App ist bereits freigeschaltet. Hier ist, was aktiv ist — und was die anderen Stufen hinzufügen.</string>
+    <string name="fadcam_pro_owned_active">Aktiv</string>
+    <string name="fadcam_pro_owned_cta">Auf diesem Gerät aktiv</string>
+    <string name="fadcam_pro_owned_note">Danke für deine Unterstützung. Fragen oder Probleme? Melde dich jederzeit auf Discord.</string>
+    <string name="fadcam_pro_other_tiers">Andere Stufen</string>
+    <string name="fadcam_pro_price_pill">einmalig</string>
+    <string name="fadcam_pro_price_note">Alle drei Apps · lebenslange Updates</string>
+    <string name="fadcam_pro_feature_support_desc">Stelle Fragen oder melde Probleme auf Discord.</string>
+    <string name="fadcam_pro_feature_notes">Notizen-App</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam hinter einer schlichten Notizen-App.</string>
+    <string name="fadcam_pro_feature_calc">Taschenrechner-App</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam hinter einem funktionierenden Taschenrechner.</string>
+    <string name="fadcam_pro_feature_weather">Wetter-App</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam hinter einer Wetter-App.</string>
+    <string name="fadcam_pro_feature_disguise">Getarnte App</string>
+    <string name="fadcam_pro_feature_disguise_desc">Nutze FadCam hinter einem Taschenrechner, Notizen oder einer Wetter-App.</string>
+    <string name="fadcam_pro_feature_updates">Früher Zugang zu neuen Builds</string>
+    <string name="fadcam_pro_feature_updates_desc">Erhalte Releases, bevor sie öffentlich sind.</string>
+    <string name="fadcam_pro_feature_support">Direkter Entwickler-Support</string>
+    <string name="fadcam_pro_feature_no_ads">Keine Werbung, kein Tracking</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Gilt in jeder Stufe, auch kostenlos.</string>
+    <string name="fadcam_pro_feature_everything_desc">Jede Funktion der kostenlosen App, unverändert.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Ersetze die Aufnahme-Benachrichtigung durch ein neutrales Symbol.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Lade dein eigenes Launcher-Symbol hoch.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Benenne die App und ihr Label beliebig um.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Sichere Aufnahmen in deinem eigenen Cloud-Speicher.</string>
+    <string name="fadcam_pro_privacy_title">Privat by Design</string>
+    <string name="fadcam_pro_privacy_body">Keine Werbung, keine Tracker, keine Konten. Deine Aufnahmen bleiben auf deinem Telefon.</string>
+    <string name="fadcam_pro_privacy_offline">Funktioniert vollständig offline</string>
+    <string name="fadcam_pro_privacy_no_ads">Keine Werbung, kein Tracking, keine Analysen</string>
+    <string name="fadcam_pro_privacy_open">Open Source — jede Zeile ist öffentlich</string>
+    <string name="fadcam_pro_claim_title">Der #1 Hintergrund-Videorecorder</string>
+    <string name="fadcam_pro_claim_body">Auf einer absturzsicheren Hybrid-MP4-Pipeline gebaut: App beenden, Akku leer — die Aufnahme bleibt intakt.</string>
+    <string name="fadcam_pro_tile_background">Hintergrund</string>
+    <string name="fadcam_pro_tile_background_body">Nimmt bei gesperrtem Gerät auf</string>
+    <string name="fadcam_pro_tile_open_body">Öffentlicher Code</string>
+    <string name="fadcam_pro_tile_hybrid_body">Nie beschädigt</string>
+    <string name="fadcam_pro_chip_updates">Lebenslange Updates</string>
+    <string name="fadcam_pro_chip_support">Discord-Support</string>
+    <string name="fadcam_pro_chip_discreet">Diskret by Design</string>
+    <string name="fadcam_pro_discord_button">Discord-Support</string>
+    <string name="fadcam_pro_entry_point_soon">Demnächst: Notizen, Taschenrechner und Wetter erhalten eigene diskrete Einstiegspunkte.</string>
+    <string name="digital_forensics_slow_device_notice">Die GPU dieses Telefons braucht etwa %1$d s pro Erkennung, zu langsam für jedes Frame. Die Beweise werden langsamer erfasst.</string>
+    <string name="follow_on_x_sub">Neuigkeiten und Updates von FadSec Lab</string>
+    <string name="whats_new_discord">Tritt unserer Discord-Community bei</string>
+    <string name="stream_server_room">Serverraum</string>
+    <string name="prefs_preview_ready">%1$d Einstellungen bereit zum Import</string>
+    <string name="motion_lab_ai_interval_hint">Wie oft Objekte und Personen erkannt werden. Automatisch passt sich an die gemessene Geschwindigkeit dieses Telefons an. Ein fester Wert erzwingt ein konstantes Intervall.</string>
+    <string name="motion_lab_analysis_resolution_hint">Auflösung des Bildes, das die Bewegungsanalyse auswertet. Das volle Sichtfeld der Kamera wird immer ausgewertet; nur die Analyseresolution ändert sich.</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Geringste CPU-Last. Erkennt große, nahe Bewegungen; ferne Details sind gröber.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Ausgewogen (Standard). Mehr Details in der Ferne bei Echtzeit-Analyse.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Feinste Details für kleine oder weit entfernte Motive. Höchste CPU-Last; kann die Analyserate auf langsameren Geräten senken.</string>
+    <string name="onboarding_dossier_page">01 / 04</string>
+    <string name="onboarding_capabilities_page">02 / 04</string>
+    <string name="onboarding_permissions_page">03 / 04</string>
+    <string name="onboarding_human_page">04 / 04</string>
+    <string name="fadcam_pro_header_button_pro">Pro</string>
+    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="motion_lab_ai_interval_value">%1$d ms</string>
+    <string name="screen_rec_codec_value">H.264</string>
+    <string name="http_get">GET</string>
+    <string name="http_post">POST</string>
 </resources>

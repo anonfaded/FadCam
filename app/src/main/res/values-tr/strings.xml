@@ -1153,7 +1153,6 @@
     <string name="mini_app_qr_generator_desc">Metin, URL ve kişilerden QR kodları oluşturun</string>
     <string name="mini_apps_planned_shortcuts_title">Planlanan: Kısayollar ve Otomasyon</string>
     <string name="mini_apps_planned_shortcuts_desc">Herhangi bir Mini Uygulama\'ya FadCam\'i açmadan anında erişim için ana ekran kısayolları.\n\nMini Uygulamaları programlı olarak tetiklemek için intent tabanlı otomasyon desteği (Tasker, MacroDroid, vb.) — otomatik iş akışlarınızdan QR tarama, fener ve daha fazlasını kullanın.</string>
-    <string name="app_name" translatable="false">FadCam</string>
     <string name="accessibility_thumbnail_progress">%1$d%% izlendi</string>
     <string name="readme_github_subtitle">Kaynak kodu &amp; sürümler</string>
     <string name="readme_discord_subtitle">Topluluğa katıl</string>
@@ -3233,4 +3232,21 @@ Sonsuza dek senin.</string>
     <string name="shortcut_camera_switch">Değiştir</string>
     <string name="shortcut_camera_switch_long">Ön/arka kamerayı değiştir</string>
     <string name="shortcut_purpose_camera_switch">Bu kısayol ön ve arka kamera arasında geçiş yapar — kayıt sırasında canlı olarak veya sonraki kayıt için seçili kamera olarak.</string>
+    <string name="onboarding_dossier_page">01 / 04</string>
+    <string name="onboarding_capabilities_page">02 / 04</string>
+    <string name="onboarding_permissions_page">03 / 04</string>
+    <string name="onboarding_human_page">04 / 04</string>
+    <string name="fadcam_pro_header_button_pro">Pro</string>
+    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="motion_lab_ai_interval_value">%1$d ms</string>
+    <string name="screen_rec_codec_value">H.264</string>
+    <string name="screen_rec_framerate_value">30 fps</string>
+    <string name="screen_rec_resolution_value">1920×1080</string>
+    <string name="screen_rec_bitrate_value">8 Mbps</string>
+    <string name="http_get">GET</string>
+    <string name="http_post">POST</string>
+    <string name="watermark_preview_fadcam">FadCam</string>
+    <string name="watermark_preview_fadrec">FadRec</string>
+    <string name="settings_tab_fadcam">FadCam</string>
+    <string name="settings_tab_fadrec">FadRec</string>
 </resources>

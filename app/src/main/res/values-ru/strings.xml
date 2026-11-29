@@ -1369,7 +1369,6 @@
     <string name="stream_notes_cellular">⚠️ Ограничение только WiFi: сотовые сети блокируют входящие соединения, поэтому трансляция работает только когда телефон и зритель в одной сети WiFi.\n\nFadCam Pro+ — отдельный уровень, и он пока недоступен. Он позволит транслировать из любого места — по WiFi или сотовой сети — через сквозной зашифрованный relay-сервер FadCam, без проброса портов и настроек роутера.</string>
     <string name="stream_notes_android14_screen">⚠️ Android 14+: Системное ограничение блокирует запись при выключенном экране. Решения: (1) Включите «Черный экран» в Настройки → Безопасность, или (2) Отключите блокировку экрана (без PIN/пароля/отпечатка). Оба способа позволяют беспроблемной удаленной записи</string>
 
-    <string name="app_name" translatable="false">FadCam</string>
 
     <string name="stats_label_videos">Файлы:</string>
 
@@ -4002,4 +4001,21 @@
     <string name="shortcut_camera_switch">Сменить</string>
     <string name="shortcut_camera_switch_long">Переключить переднюю/заднюю камеру</string>
     <string name="shortcut_purpose_camera_switch">Этот ярлык переключает переднюю и заднюю камеру — на ходу во время записи или как сохранённую камеру для следующей.</string>
+    <string name="onboarding_dossier_page">01 / 04</string>
+    <string name="onboarding_capabilities_page">02 / 04</string>
+    <string name="onboarding_permissions_page">03 / 04</string>
+    <string name="onboarding_human_page">04 / 04</string>
+    <string name="fadcam_pro_header_button_pro">Pro</string>
+    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="motion_lab_ai_interval_value">%1$d ms</string>
+    <string name="screen_rec_codec_value">H.264</string>
+    <string name="screen_rec_framerate_value">30 fps</string>
+    <string name="screen_rec_resolution_value">1920×1080</string>
+    <string name="screen_rec_bitrate_value">8 Mbps</string>
+    <string name="http_get">GET</string>
+    <string name="http_post">POST</string>
+    <string name="watermark_preview_fadcam">FadCam</string>
+    <string name="watermark_preview_fadrec">FadRec</string>
+    <string name="settings_tab_fadcam">FadCam</string>
+    <string name="settings_tab_fadrec">FadRec</string>
 </resources>
