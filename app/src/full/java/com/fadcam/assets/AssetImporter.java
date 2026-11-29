@@ -273,7 +273,7 @@ public final class AssetImporter {
                 progress.onInstalling(asset);
             }
             AssetInstaller.installAll(asset, store, required, ordered);
-            registry.notifyAssetChanged(asset);
+            registry.onInstalled(asset);
             return new Result(Outcome.INSTALLED, asset, null, required.get(0).abi,
                     java.util.Collections.emptyList(), required.size() + " file(s)");
         } catch (AssetException e) {
