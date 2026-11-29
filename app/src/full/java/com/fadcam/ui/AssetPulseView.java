@@ -168,16 +168,37 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         }
     }
 
+    /**
+     * How many components were usable at the last read, so completion can be detected.
+     *
+     * <p>-1 means "not read yet". Starting at 0 would treat a screen opened with all three
+     * already installed as a fresh completion and buzz on every visit, which is the opposite of
+     * what a completion reward should do.
+     */
+    private int usableCount = -1;
+
     private void readState() {
         com.fadcam.assets.AssetRegistry registry =
                 com.fadcam.assets.AssetRegistry.get(getContext());
+        int usable = 0;
         for (int i = 0; i < ORDER.length; i++) {
             AssetState s = registry.state(ORDER[i]);
             states[i] = s;
+            if (s.isUsable()) {
+                usable++;
+            }
             if (s != AssetState.DOWNLOADING) {
                 progress[i] = 0;
             }
         }
+        // Completion is announced only on a real transition, never on the first read: a screen
+        // that merely opens with everything installed has not just completed anything.
+        if (usableCount >= 0
+                && usable == ORDER.length && usableCount < ORDER.length
+                && isAttachedToWindow()) {
+            com.fadcam.Utils.vibrateAllAssetsReady(getContext());
+        }
+        usableCount = usable;
         invalidate();
     }
 
@@ -313,19 +334,27 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         // arm reads as part of the same assembly. Its colour matches the ring for the same
         // reason — a differently coloured lever looks like a separate object that happens to be
         // nearby.
-        double diag = Math.toRadians(-42);
-        float leverX = cx + (float) (radius * Math.cos(diag));
-        float leverY = gearY + (float) (radius * Math.sin(diag));
-        drawLever(canvas, leverX, leverY, radius * 0.72f, p, usable || downloading,
-                usable || downloading ? accent : dim);
-
         // Shaft: the mount. Always drawn, because the station exists whether or not the gear is
         // powered; only the gear's motion and the lever position say otherwise.
         stroke.setStrokeWidth(dp(1.2f));
-        stroke.setColor(withAlpha(usable || downloading ? accent : dim,
-                usable || downloading ? 0.34f : 0.30f));
+        // Opaque, not translucent: the lever pivot sits on this ring, and two translucent
+        // shapes meeting at a point composite into a visibly different shade there. Flattening
+        // the ring removes the overlap entirely rather than masking it.
+        int ringColor = usable || downloading ? accent : dim;
+        stroke.setColor(blend(ringColor, usable || downloading ? 0.34f : 0.30f));
         oval.set(cx - radius, gearY - radius, cx + radius, gearY + radius);
         canvas.drawCircle(cx, gearY, radius, stroke);
+
+        // Lever LAST, so it sits on top of the ring rather than being crossed by it.
+        //
+        // The pivot is on the ring's circumference by design, so drawing the lever first put
+        // the ring's translucent stroke over the arm; the two alphas composited into a visible
+        // lighter patch at the pivot. Drawing it after, with an opaque backing disc, gives one
+        // solid colour where they meet.
+        double diag = Math.toRadians(-42);
+        float leverX = cx + (float) (radius * Math.cos(diag));
+        float leverY = gearY + (float) (radius * Math.sin(diag));
+        drawLever(canvas, leverX, leverY, radius * 0.72f, p, usable || downloading, ringColor);
 
         // The gear is always present. Installed means it turns and is accent-coloured; missing
         // means it is stationary and dim. Hiding it entirely, as an earlier version did, made an
@@ -420,13 +449,21 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         // The pivot sits at the ring's upper right and the arm is drawn pointing straight up at
         // zero rotation. Positive rotation is clockwise.
         //
-        // Disengaged is 38 degrees — leaning out and down a little, which reads as "resting,
-        // not engaged". Engaged swings to 78, laid out past the ring. Twenty degrees (the
-        // previous value) stood nearly vertical and looked like a pin stuck in the gear rather
-        // than a lever at rest.
-        float degrees = 38f + 40f * Math.max(0f, Math.min(1f, engaged));
+        // Resting (disengaged) is the swung-down angle; engaged stands the lever up.
+        //
+        // This is the opposite of the previous mapping, and it matches how the lever reads:
+        // a machine at rest has its lever down and slack, and pulling it into the up position
+        // is what engages it. 78 at rest, 38 when running.
+        float degrees = 78f - 40f * Math.max(0f, Math.min(1f, engaged));
 
-        int color = withAlpha(ringColor, hasPower ? 0.95f : 0.42f);
+        int solid = hasPower ? ringColor : blend(dim, 0.42f);
+        int color = solid;
+
+        // Backing disc under the pivot, in the same solid colour as the arm. Without it the
+        // ring's translucent stroke and the arm's translucent fill overlapped and the join
+        // showed as a different shade — the "visible mask" at the intersection.
+        paint.setColor(solid);
+        canvas.drawCircle(x, y, dp(2.9f), paint);
 
         canvas.save();
         canvas.rotate(degrees, x, y);
@@ -537,6 +574,20 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /**
+     * Flattens a colour against black at the given opacity.
+     *
+     * <p>Used where two translucent shapes meet: compositing them would double up the alpha and
+     * produce a clearly different shade at the overlap. A single pre-blended opaque colour has
+     * nothing to show through.
+     */
+    private static int blend(int color, float alpha) {
+        int r = Math.round(((color >> 16) & 0xFF) * alpha);
+        int g = Math.round(((color >> 8) & 0xFF) * alpha);
+        int b = Math.round((color & 0xFF) * alpha);
+        return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
     private static int withAlpha(int color, float alpha) {

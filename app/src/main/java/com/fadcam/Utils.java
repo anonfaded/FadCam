@@ -436,6 +436,88 @@ public class Utils {
     }
 
     /**
+     * A soft confirmation pulse when an optional component finishes installing or is removed.
+     *
+     * <p>Deliberately gentler than the recording pulses: this is a background convenience, not
+     * a capture event, so it should register as "that landed" rather than interrupt. Uses the
+     * short duration from the same master Haptic feedback toggle that governs every other
+     * pulse in the app, so turning haptics off silences this too.
+     */
+    public static void vibrateAssetInstalled(android.content.Context context) {
+        try {
+            com.fadcam.SharedPreferencesManager prefs =
+                    com.fadcam.SharedPreferencesManager.getInstance(context);
+            if (!prefs.isHapticFeedbackEnabled()) {
+                com.fadcam.FLog.d("Haptics", "asset installed: skipped, master toggle off");
+                return;
+            }
+            com.fadcam.FLog.d("Haptics", "asset installed: pulse");
+            // Fixed and short on purpose: a component install is not a user-configurable event
+            // the way recording start/stop are, so it does not read a duration preference.
+            vibrateEvent(context, 18L);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * A rising three-pulse flourish for the moment the third component completes the set.
+     *
+     * <p>Distinct from the single install pulse on purpose: the screen shows a completed machine
+     * at that point, and the haptic is what makes the completion feel like an event rather than
+     * just one more install. Escalating durations with even gaps, ending cleanly.
+     */
+    public static void vibrateAllAssetsReady(android.content.Context context) {
+        try {
+            com.fadcam.SharedPreferencesManager prefs =
+                    com.fadcam.SharedPreferencesManager.getInstance(context);
+            if (!prefs.isHapticFeedbackEnabled()) {
+                com.fadcam.FLog.d("Haptics", "all assets ready: skipped, master toggle off");
+                return;
+            }
+            com.fadcam.FLog.d("Haptics", "all assets ready: flourish");
+            android.os.Vibrator vibrator =
+                    androidx.core.content.ContextCompat.getSystemService(context,
+                            android.os.Vibrator.class);
+            if (vibrator == null || !vibrator.hasVibrator()) {
+                return;
+            }
+            long[] pattern = {0L, 16L, 44L, 22L, 44L, 30L};
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                vibrator.vibrate(android.os.VibrationEffect.createWaveform(pattern, -1));
+            } else {
+                vibrator.vibrate(pattern, -1);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Two short pulses, for removing a component: distinct from the single install pulse. */
+    public static void vibrateAssetRemoved(android.content.Context context) {
+        try {
+            com.fadcam.SharedPreferencesManager prefs =
+                    com.fadcam.SharedPreferencesManager.getInstance(context);
+            if (!prefs.isHapticFeedbackEnabled()) {
+                com.fadcam.FLog.d("Haptics", "asset removed: skipped, master toggle off");
+                return;
+            }
+            com.fadcam.FLog.d("Haptics", "asset removed: double pulse");
+            android.os.Vibrator vibrator =
+                    androidx.core.content.ContextCompat.getSystemService(context,
+                            android.os.Vibrator.class);
+            if (vibrator == null || !vibrator.hasVibrator()) {
+                return;
+            }
+            long[] pattern = {0L, 14L, 60L, 14L};
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                vibrator.vibrate(android.os.VibrationEffect.createWaveform(pattern, -1));
+            } else {
+                vibrator.vibrate(pattern, -1);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
      * Longer vibration when a recording STOPS (distinct from the start pulse).
      * Duration is user-configurable; gated by the master toggle.
      */

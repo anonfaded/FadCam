@@ -289,6 +289,19 @@ public final class AssetRegistry {
         return loaded.contains(asset) || state(asset).isUsable();
     }
 
+    /**
+     * Called after files were successfully installed, by any route: download, manual import or
+     * repair.
+     *
+     * <p>The haptic lives here, not in the installer or the service, because those are separate
+     * paths that all end in the same event. Firing from the registry means one pulse per
+     * install regardless of which route produced it, and every surface sees the same state.
+     */
+    public void onInstalled(@NonNull Asset asset) {
+        com.fadcam.Utils.vibrateAssetInstalled(appContext);
+        AssetEvents.notifyChanged(asset);
+    }
+
     /** Records that a download started, so state reports DOWNLOADING. */
     public void onDownloadStarted(@NonNull Asset asset) {
         synchronized (downloadingSince) {
@@ -336,6 +349,11 @@ public final class AssetRegistry {
                 break;
         }
         FLog.i(TAG, "deleted " + asset.id + " (removed=" + removed + ")");
+        if (removed) {
+            // One haptic here rather than in each view: several screens can be listening to
+            // AssetEvents at once, and buzzing once per listener would fire twice.
+            com.fadcam.Utils.vibrateAssetRemoved(appContext);
+        }
         AssetEvents.notifyChanged(asset);
     }
 

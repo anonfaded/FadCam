@@ -237,6 +237,9 @@ public class AssetDownloadService extends Service {
         updateNotification(getString(R.string.asset_download_verifying), asset, 0, 0);
         AssetInstaller.installAll(asset, store, entries, completed);
 
+        // onInstalled fires the confirmation haptic once and announces the change. Using it
+        // instead of notifyListener means a download and a manual import feel identical.
+        AssetRegistry.get(this).onInstalled(asset);
         notifyListener(asset);
         FLog.i(TAG, "asset ready: " + asset.id);
     }
