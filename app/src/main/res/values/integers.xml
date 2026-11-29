@@ -16,4 +16,8 @@
     <!-- Additional retry-related values just to be thorough -->
     <integer name="pin__input_view_count">4</integer>
     <integer name="applock__input_view_count">4</integer>
+    <!-- Cells per row in Shortcuts & Widgets. Three fits every locale: at four,
+         no language leaves room for its longest unbreakable word (~80dp at
+         14sp), so labels would break mid-word. -->
+    <integer name="shortcut_grid_columns">3</integer>
 </resources> 

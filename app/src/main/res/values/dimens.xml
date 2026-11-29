@@ -388,4 +388,22 @@
     <dimen name="sidebar_usage_value_gap">2dp</dimen>
     <dimen name="sidebar_usage_updated_size">9.5sp</dimen>
     <dimen name="sidebar_usage_updated_gap">2dp</dimen>
+
+    <!-- Shortcuts & Widgets grid. Compact bucket (smallestWidth < 320dp).
+         Sized so a 4-up row keeps ~52dp of usable text width per cell, which is
+         what lets long locales wrap to two lines instead of overflowing the row.
+         Keep the KEY SET in sync with values-sw320dp and values-sw400dp. -->
+    <dimen name="shortcut_cell_pad">6dp</dimen>
+    <dimen name="shortcut_cell_icon">44dp</dimen>
+    <dimen name="shortcut_cell_title_size">11sp</dimen>
+    <dimen name="shortcut_cell_title_margin_top">6dp</dimen>
+    <dimen name="shortcut_cell_badge_size">10sp</dimen>
+    <dimen name="shortcut_cell_badge_margin_top">3dp</dimen>
+    <!-- Fixed cell height: pad + icon + gap + two title lines + gap + badge + pad
+         (6+44+6+30+3+20+6). A fixed height is what keeps every badge on the same
+         baseline when one label wraps and its neighbour does not. -->
+    <dimen name="shortcut_cell_height">116dp</dimen>
+    <dimen name="shortcut_cell_width">86dp</dimen>
+    <dimen name="shortcut_badge_min_size">8sp</dimen>
+    <dimen name="shortcut_grid_row_gap">2dp</dimen>
 </resources>

@@ -27,6 +27,7 @@ public class ShortcutsManager {
     public static final String ID_START_FRONT = "record_start_front";
     public static final String ID_START_CURRENT = "record_start_current";
     public static final String ID_START_DUAL = "record_start_dual";
+    public static final String ID_CAMERA_SWITCH = "camera_switch";
     public static final String ID_STOP = "record_stop";
     public static final String ID_SHOT = "capture_photo";
     public static final String ID_SHOT_FRONT = "capture_photo_front";
@@ -271,6 +272,21 @@ public class ShortcutsManager {
                 ctx.getString(com.fadcam.R.string.shortcut_start_dual)
             )
         );
+        // Camera switch — grouped with the other camera controls, and placed
+        // before the capture shortcuts so it survives the
+        // getMaxShortcutCountPerActivity() truncation below.
+        list.add(
+            buildShortcut(
+                ID_CAMERA_SWITCH,
+                new Intent(Intent.ACTION_VIEW).setClassName(
+                    ctx,
+                    "com.fadcam.CameraSwitchActivity"
+                ),
+                com.fadcam.R.drawable.camera_switch_shortcut,
+                ctx.getString(com.fadcam.R.string.shortcut_camera_switch),
+                ctx.getString(com.fadcam.R.string.shortcut_camera_switch_long)
+            )
+        );
         // Torch
         list.add(
             buildShortcut(
@@ -409,6 +425,18 @@ public class ShortcutsManager {
                         ),
                         com.fadcam.R.drawable.stop_shortcut,
                         ctx.getString(com.fadcam.R.string.stop_recording)
+                    )
+                );
+
+                pinned.add(
+                    buildShortcutForPin(
+                        ID_CAMERA_SWITCH,
+                        new Intent(Intent.ACTION_VIEW).setClassName(
+                            ctx,
+                            "com.fadcam.CameraSwitchActivity"
+                        ),
+                        com.fadcam.R.drawable.camera_switch_shortcut,
+                        ctx.getString(com.fadcam.R.string.shortcut_camera_switch)
                     )
                 );
 

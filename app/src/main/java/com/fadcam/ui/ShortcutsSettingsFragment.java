@@ -110,6 +110,10 @@ public class ShortcutsSettingsFragment extends Fragment {
                 getString(R.string.torch_shortcut_short_label),
                 new Intent(Intent.ACTION_VIEW).setClassName(requireContext(), "com.fadcam.TorchToggleActivity"),
                 ShortcutsManager.ID_TORCH);
+        wireShortcutRow(view, R.id.cell_camera_switch, R.id.icon_camera_switch, R.drawable.camera_switch_shortcut,
+                getString(R.string.shortcut_camera_switch),
+                new Intent(Intent.ACTION_VIEW).setClassName(requireContext(), "com.fadcam.CameraSwitchActivity"),
+                ShortcutsManager.ID_CAMERA_SWITCH);
         wireShortcutRow(view, R.id.cell_photo, R.id.icon_photo, R.drawable.fadshot_shortcut,
                 getString(R.string.shortcut_take_photo),
                 new Intent(Intent.ACTION_VIEW).setClassName(requireContext(), "com.fadcam.PhotoCaptureActivity"),
@@ -158,6 +162,8 @@ public class ShortcutsSettingsFragment extends Fragment {
             subtitle = root.findViewById(R.id.subtitle_stop);
         } else if (rowId == R.id.cell_torch) {
             subtitle = root.findViewById(R.id.subtitle_torch);
+        } else if (rowId == R.id.cell_camera_switch) {
+            subtitle = root.findViewById(R.id.subtitle_camera_switch);
         } else if (rowId == R.id.cell_photo) {
             subtitle = root.findViewById(R.id.subtitle_photo);
         } else if (rowId == R.id.cell_photo_front) {
@@ -197,6 +203,8 @@ public class ShortcutsSettingsFragment extends Fragment {
                 subtitle.setBackgroundResource(R.drawable.badge_teal);
             } else if (ShortcutsManager.ID_SCREENSHOT.equals(shortcutId)) {
                 subtitle.setBackgroundResource(R.drawable.badge_orange);
+            } else if (ShortcutsManager.ID_CAMERA_SWITCH.equals(shortcutId)) {
+                subtitle.setBackgroundResource(R.drawable.badge_pink);
             }
         }
         if (icon != null)
@@ -226,6 +234,8 @@ public class ShortcutsSettingsFragment extends Fragment {
             return R.id.title_stop;
         if (rowId == R.id.cell_torch)
             return R.id.title_torch;
+        if (rowId == R.id.cell_camera_switch)
+            return R.id.title_camera_switch;
         if (rowId == R.id.cell_photo_front)
             return R.id.title_photo_front;
         if (rowId == R.id.cell_screenshot)
@@ -420,7 +430,7 @@ public class ShortcutsSettingsFragment extends Fragment {
     /** Descriptive 1-2 word badge per shortcut (title case, consistent with icons). */
     private String badgeTextFor(String shortcutId) {
         if (ShortcutsManager.ID_TOGGLE.equals(shortcutId)) {
-            return "Rec Toggle";
+            return "Rec";
         } else if (ShortcutsManager.ID_START.equals(shortcutId)) {
             return "Back";
         } else if (ShortcutsManager.ID_START_FRONT.equals(shortcutId)) {
@@ -439,6 +449,8 @@ public class ShortcutsSettingsFragment extends Fragment {
             return "FadShot Front";
         } else if (ShortcutsManager.ID_SCREENSHOT.equals(shortcutId)) {
             return "Screen Rec";
+        } else if (ShortcutsManager.ID_CAMERA_SWITCH.equals(shortcutId)) {
+            return "Switch";
         }
         return "Shortcut";
     }
@@ -454,6 +466,8 @@ public class ShortcutsSettingsFragment extends Fragment {
             return getString(R.string.shortcut_purpose_start_current);
         } else if (ShortcutsManager.ID_START_DUAL.equals(shortcutId)) {
             return getString(R.string.shortcut_purpose_start_dual);
+        } else if (ShortcutsManager.ID_CAMERA_SWITCH.equals(shortcutId)) {
+            return getString(R.string.shortcut_purpose_camera_switch);
         } else if (ShortcutsManager.ID_STOP.equals(shortcutId)) {
             return getString(R.string.shortcut_purpose_stop);
         } else if (ShortcutsManager.ID_SHOT.equals(shortcutId)) {
@@ -516,6 +530,11 @@ public class ShortcutsSettingsFragment extends Fragment {
                 getString(R.string.torch_shortcut_short_label),
                 new Intent(Intent.ACTION_VIEW).setClassName(requireContext(), "com.fadcam.TorchToggleActivity"),
                 ShortcutsManager.ID_TORCH);
+        // Camera switch
+        wireShortcutRow(view, R.id.cell_camera_switch, R.id.icon_camera_switch, R.drawable.camera_switch_shortcut,
+                getString(R.string.shortcut_camera_switch),
+                new Intent(Intent.ACTION_VIEW).setClassName(requireContext(), "com.fadcam.CameraSwitchActivity"),
+                ShortcutsManager.ID_CAMERA_SWITCH);
         // Photo
         wireShortcutRow(view, R.id.cell_photo, R.id.icon_photo, R.drawable.fadshot_shortcut,
                 getString(R.string.shortcut_take_photo),

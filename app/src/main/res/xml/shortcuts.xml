@@ -102,6 +102,18 @@
     </shortcut>
 
     <shortcut
+        android:id="@+id/camera_switch"
+        android:enabled="true"
+        android:icon="@drawable/camera_switch_shortcut"
+        android:shortcutShortLabel="@string/shortcut_camera_switch"
+        android:shortcutLongLabel="@string/shortcut_camera_switch_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.fadcam.CameraSwitchActivity"
+            android:targetPackage="com.fadcam" />
+    </shortcut>
+
+    <shortcut
         android:id="@+id/capture_photo"
         android:enabled="true"
         android:icon="@drawable/fadshot_shortcut"
