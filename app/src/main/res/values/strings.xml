@@ -195,7 +195,7 @@
     <string name="home_elapsed_font_ubuntu_desc">Uses the app’s default Ubuntu font for the timer</string>
     <string name="home_elapsed_font_monospace">Monospace</string>
     <string name="home_elapsed_font_monospace_desc">Uses Android’s built-in monospace font for clearer fixed-width digits</string>
-    <string name="home_elapsed_font_doto">Doto</string>
+    <string name="home_elapsed_font_doto" translatable="false">Doto</string>
     <string name="home_elapsed_font_doto_desc">Uses the Doto font for a more distinctive digital timer look</string>
     <string name="home_elapsed_flag_option">Flag accent</string>
     <string name="home_elapsed_flag_option_desc">Show or hide the FadSec Lab flag accent behind the timer</string>
@@ -409,7 +409,7 @@
     <string name="media_type_photo">Photo</string>
     <string name="media_type_photo_back">Back</string>
     <string name="media_type_photo_selfie">Selfie</string>
-    <string name="media_type_photo_fadrec">FadRec</string>
+    <string name="media_type_photo_fadrec" translatable="false">FadRec</string>
     <string name="photo_capture_saved">Photo saved</string>
     <string name="photo_capture_failed">Could not capture photo</string>
     <string name="photo_capture_preview_unavailable">Preview is not available</string>
@@ -445,12 +445,12 @@
         <item quantity="one">%d yr ago</item>
         <item quantity="other">%d yrs ago</item>
     </plurals>
-    <string name="records_filter_camera">FadCam</string>
+    <string name="records_filter_camera" translatable="false">FadCam</string>
     <string name="records_filter_dual">Dual</string>
-    <string name="records_filter_screen">FadRec</string>
-    <string name="records_filter_faditor">Faditor</string>
+    <string name="records_filter_screen" translatable="false">FadRec</string>
+    <string name="records_filter_faditor" translatable="false">Faditor</string>
     <string name="records_filter_stream">Stream</string>
-    <string name="records_filter_shot">FadShot</string>
+    <string name="records_filter_shot" translatable="false">FadShot</string>
     <string name="records_filter_camera_all">All</string>
     <string name="records_filter_camera_back">Back</string>
     <string name="records_filter_camera_front">Front</string>
@@ -462,7 +462,7 @@
     <string name="records_filter_miniapps_all">All</string>
     <string name="records_filter_shot_back">Back</string>
     <string name="records_filter_shot_selfie">Selfie</string>
-    <string name="records_filter_shot_fadrec">FadRec</string>
+    <string name="records_filter_shot_fadrec" translatable="false">FadRec</string>
     <string name="records_filter_checklist_desc">Toggle selection mode</string>
     <string name="records_filter_helper_camera_all">Camera recordings (Back, Front, Dual)</string>
     <string name="records_filter_helper_camera_back">Captured with back camera</string>
@@ -523,7 +523,7 @@
     <string name="nav_settings">Settings</string>
     <string name="nav_about">About</string>
     <string name="nav_remote">Remote</string>
-    <string name="nav_faditor_mini">Faditor Mini</string>
+    <string name="nav_faditor_mini" translatable="false">Faditor Mini</string>
     <string name="nav_lab">Lab</string>
     <string name="button_settings_readme">Read Me</string>
     <string name="setting_cam_title">Camera Selection</string>
@@ -608,7 +608,7 @@
     <string name="zoom_slider_title">Zoom Ratio</string>
     <string name="zoom_slider_helper">Adjust zoom level for recording. For ultra-wide lens recordings, use the 0.5x option to record with the ultra-wide field of view.</string>
     <string name="zoom_lens_unavailable_banner">This phone doesn\'t expose its ultra-wide camera to apps. Zoom below 1.0x will stay at 1.0x.</string>
-    <string name="icon_zoom_in_ligature">zoom_in</string>
+    <string name="icon_zoom_in_ligature" translatable="false">zoom_in</string>
     <string name="note_quailty">Choose quality\n(Default: HD)</string>
     <string name="note_framerate">Choose framerate\n(Default: %1$d)</string>
     <string name="note_zoom_ratio">Choose zoom ratio\n(Default: %1$.1fx - no zoom)</string>
@@ -700,7 +700,7 @@
     <string name="quick_speed_option_1_25">1.25x</string>
     <string name="quick_speed_option_1_5">1.5x</string>
     <string name="quick_speed_option_1_75">1.75x</string>
-    <string name="quick_speed_option_2">2x</string>
+    <string name="quick_speed_option_2" translatable="false">2x</string>
     <string name="quick_speed_option_2_5">2.5x</string>
     <string name="quick_speed_option_custom">Custom</string>
     <string name="toast_video_saved">Video saved to FadCam folder in Downloads</string>
@@ -892,7 +892,7 @@
     <string name="watermark_options_heading">Options</string>
     <string name="watermark_style_row_title">Watermark Style</string>
     <string name="watermark_preview_sample_fadcam">Captured by FadCam - %1$s</string>
-    <string name="watermark_preview_sample_timeonly">%1$s</string>
+    <string name="watermark_preview_sample_timeonly" translatable="false">%1$s</string>
     <string name="watermark_style_time_fadcam_label">Time with FadCam</string>
     <string name="watermark_style_timeonly_label">Timestamp</string>
     <string name="watermark_style_badge_label">Brand Label Only</string>
@@ -904,9 +904,9 @@
     <string name="watermark_info_title">Watermark</string>
     <string name="watermark_info_intro_title">Two separate watermark settings</string>
     <string name="watermark_info_intro_body">The tabs on this screen are not just a preview switch. Each tab holds its own watermark settings, and each one applies only to that kind of recording.</string>
-    <string name="watermark_info_fadcam_title">FadCam</string>
+    <string name="watermark_info_fadcam_title" translatable="false">FadCam</string>
     <string name="watermark_info_fadcam_body">Applies to camera video recordings and dual camera recordings. Anything you change on this tab affects camera recordings only.</string>
-    <string name="watermark_info_fadrec_title">FadRec</string>
+    <string name="watermark_info_fadrec_title" translatable="false">FadRec</string>
     <string name="watermark_info_fadrec_body">Applies to screen recordings only. Anything you change on this tab affects screen recordings only.</string>
     <string name="helper_location_watermark_option">Toggle adding your device location as an overlay. Requires location permission.</string>
     <string name="location_format_title">Location Format</string>
@@ -1110,7 +1110,7 @@
     <string name="stop_recording">Stop</string>
     <string name="shortcut_take_photo">Photo</string>
     <string name="shortcut_take_photo_front">Selfie</string>
-    <string name="shortcut_take_screenshot">FadRec</string>
+    <string name="shortcut_take_screenshot" translatable="false">FadRec</string>
     <string name="screenshot_capture_saved">Screenshot saved</string>
     <string name="screenshot_capture_failed">Could not capture screenshot</string>
     <string name="screenshot_capture_system_saved">Screenshot captured by system. Saved in system screenshots.</string>
@@ -1186,7 +1186,7 @@
     <string name="coming_soon_toast">Coming soon! In Sha Allah</string>
     <string name="remote_coming_soon">Remote control for FadCam is coming soon.</string>
     <string name="remote_feature_description">Pair FadCam clients using a QR code for secure, local-network remote control: start/stop recording, preview, zoom, switch camera, and more—all with end-to-end encryption.</string>
-    <string name="faditor_mini_title">Faditor Mini</string>
+    <string name="faditor_mini_title" translatable="false">Faditor Mini</string>
     <string name="faditor_mini_coming_soon">Coming soon — lightweight editor</string>
     <string name="faditor_mini_subtitle">Trim and export your videos with precision</string>
     <string name="faditor_mini_toast">Faditor Mini — coming soon</string>
@@ -1725,7 +1725,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="settings_notifications_subtitle">Recording &amp; preset</string>
     <string name="settings_security_title">Security</string>
     <string name="settings_advanced_subtitle">Motion Lab and power-user controls</string>
-    <string name="fadcrypt_title">FadCrypt</string>
+    <string name="fadcrypt_title" translatable="false">FadCrypt</string>
     <string name="fadcrypt_row_subtitle">Encrypt and protect your recordings</string>
     <string name="digital_forensics_title">Digital Forensics</string>
     <string name="forensic_intelligence_title">Forensic Intelligence</string>
@@ -1947,20 +1947,20 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="onboarding_mini_qr">QR scanner</string>
     <string name="onboarding_mini_qr_desc">Scan QR codes and save scans to Records.</string>
     <string name="onboarding_permissions_kicker">ACCESS // REQUIRED</string>
-    <string name="onboarding_permissions_page">03 / 04</string>
+    <string name="onboarding_permissions_page" translatable="false">03 / 04</string>
     <string name="onboarding_human_kicker">OATH // RULES OF USE</string>
-    <string name="onboarding_human_page">04 / 04</string>
+    <string name="onboarding_human_page" translatable="false">04 / 04</string>
 
     <!-- Dossier onboarding (slides 01-02) -->
     <string name="onboarding_dossier_kicker">FADCAM // PRIVATE RECORDER</string>
-    <string name="onboarding_dossier_page">01 / 04</string>
+    <string name="onboarding_dossier_page" translatable="false">01 / 04</string>
     <string name="onboarding_dossier_title">The #1 background video recorder.</string>
     <string name="onboarding_dossier_lede">Powered by FadCam\'s Hybrid MP4 pipeline. Your recordings survive crashes, dead batteries, and sudden shutdowns — playable right up to the last second.</string>
     <string name="onboarding_dossier_meta">OPEN SOURCE · NO ADS · NO TRACKING</string>
 
     <!-- Slide 02: multimedia suite -->
     <string name="onboarding_capabilities_kicker">FADCAM // MULTIMEDIA SUITE</string>
-    <string name="onboarding_capabilities_page">02 / 04</string>
+    <string name="onboarding_capabilities_page" translatable="false">02 / 04</string>
     <string name="onboarding_capabilities_title">Time to uninstall\na few apps.</string>
     <string name="onboarding_capabilities_lede">FadCam does their jobs too. Yes, all of these. Without any trackers or dark patterns.</string>
 
@@ -2000,7 +2000,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
 
     <string name="onboarding_demo_car">CAR</string>
     <string name="onboarding_demo_knife">KNIFE</string>
-    <string name="onboarding_demo_confidence">%1$s %2$d%%</string>
+    <string name="onboarding_demo_confidence" translatable="false">%1$s %2$d%%</string>
     <string name="onboarding_demo_score" translatable="false">%1$d%%</string>
     <string name="onboarding_demo_evidence_gallery">EVIDENCE GALLERY</string>
     <string name="onboarding_demo_saved">SAVED</string>
@@ -2219,12 +2219,12 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="delete">Delete</string>
 
     <!-- FadCam Pro Strings -->
-    <string name="fadcam_pro_title">FadCam Pro</string>
+    <string name="fadcam_pro_title" translatable="false">FadCam Pro</string>
     <string name="fadcam_pro_subtitle">Premium features for complete discretion</string>
     <string name="fadcam_pro_get_button">Get FadCam Pro</string>
     <string name="fadcam_pro_free">Free</string>
     <string name="fadcam_pro_column_label">Pro</string>
-    <string name="fadcam_pro_proplus_label">Pro+</string>
+    <string name="fadcam_pro_proplus_label" translatable="false">Pro+</string>
     <string name="fadcam_pro_lab_label">Lab</string>
     <string name="fadcam_pro_plus_label">Pro</string>
     <string name="fadcam_pro_early_bird">🎉 Free until December 23, 2025! After that, get lifetime access for just $15.</string>
@@ -2535,7 +2535,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="lab_section_about">About</string>
 
     <!-- Home sidebar branding -->
-    <string name="home_sidebar_discord">Discord</string>
+    <string name="home_sidebar_discord" translatable="false">Discord</string>
     <string name="home_sidebar_discord_sub">Join the community</string>
     <string name="follow_on_x">Follow on X</string>
     <string name="follow_on_x_sub">News and updates from FadSec Lab</string>
@@ -2654,7 +2654,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="watermark_timezone_format_gmt_only">GMT Offset Only</string>
     <string name="watermark_timezone_format_gmt_name">GMT Offset + Name</string>
     <string name="audio_device_type_wired_headset">Wired Headset</string>
-    <string name="audio_device_type_usb">USB</string>
+    <string name="audio_device_type_usb" translatable="false">USB</string>
     <string name="audio_device_type_usb_headset">USB Headset</string>
     <string name="audio_device_type_bt_sco">Bluetooth (SCO)</string>
     <string name="audio_device_type_bt_a2dp">Bluetooth (A2DP)</string>
@@ -2915,7 +2915,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="sidebar_update_available">Update Available</string>
     <string name="sidebar_stable_release">Stable Release</string>
     <string name="sidebar_beta_release">Beta Release</string>
-    <string name="sidebar_fadcam_pro">FadCam Pro</string>
+    <string name="sidebar_fadcam_pro" translatable="false">FadCam Pro</string>
     <string name="badge_new">NEW</string>
 
     <!-- Update Bottom Sheets -->
@@ -2937,7 +2937,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="qs_tile_fadrec_subtitle">Record screen</string>
     <string name="qs_tile_fadrec_recording">Recording</string>
     <string name="qs_tile_fadrec_paused">Paused</string>
-    <string name="qs_tile_fadrec_label">FadRec</string>
+    <string name="qs_tile_fadrec_label" translatable="false">FadRec</string>
     <string name="screen_recording_notif_title">FadRec - Screen Recording</string>
     <string name="screen_recording_saved">Screen Recording Saved</string>
     <string name="screen_recording_tap_to_view">Tap to view your recording</string>
@@ -3021,7 +3021,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="tab_transition_very_slow">Very slow</string>
     <string name="splash_screen_dialog_title">Choose Splash Screen</string>
     <string name="splash_screen_helper">Choose what FadCam shows when it starts.</string>
-    <string name="splash_style_avatar">Fadex</string>
+    <string name="splash_style_avatar" translatable="false">Fadex</string>
     <string name="splash_style_avatar_desc">Awake avatar falls asleep and settles into Home</string>
     <string name="splash_style_flag">FadSec Lab Flag</string>
     <string name="splash_style_flag_desc">Classic flag splash screen</string>
@@ -3301,16 +3301,16 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <!-- Cross-promotion between the two editions. Each build advertises the OTHER one:
          the full app points at Lite, and Lite points at the full app. -->
     <string name="lite_promo_header">FadCam\'s little brother</string>
-    <string name="lite_promo_title">FadCam Lite</string>
+    <string name="lite_promo_title" translatable="false">FadCam Lite</string>
     <string name="lite_promo_subtitle">A smaller FadCam for everyday recording. Free, no ads.</string>
-    <string name="github_badge_text">GitHub</string>
+    <string name="github_badge_text" translatable="false">GitHub</string>
     <string name="github_get_on">Get it on</string>
-    <string name="fadcam_card_title">FadCam</string>
+    <string name="fadcam_card_title" translatable="false">FadCam</string>
 
     <!-- ── Pro screen (redesigned) ───────────────────────────────────────── -->
     <!-- Header pill: what the running APK IS, not what it can buy. -->
-    <string name="fadcam_pro_header_button_pro">Pro</string>
-    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="fadcam_pro_header_button_pro" translatable="false">Pro</string>
+    <string name="fadcam_pro_header_button_proplus" translatable="false">Pro+</string>
 
     <string name="fadcam_pro_eyebrow_compare">What Pro adds</string>
     <string name="fadcam_pro_eyebrow_offer">Offer</string>
@@ -3358,7 +3358,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="fadcam_pro_discord_button">Discord support</string>
     <string name="fadcam_pro_claim_title">The #1 background video recorder</string>
     <string name="fadcam_pro_claim_body">Built on a crash-proof Hybrid MP4 pipeline: kill the app, lose the battery, the recording still plays.</string>
-    <string name="fadcam_pro_tile_hybrid">Hybrid MP4</string>
+    <string name="fadcam_pro_tile_hybrid" translatable="false">Hybrid MP4</string>
     <string name="fadcam_pro_tile_hybrid_body">Never corrupts</string>
     <string name="fadcam_pro_tile_background">Background</string>
     <string name="fadcam_pro_tile_background_body">Records locked</string>
@@ -3372,7 +3372,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="fadcam_pro_entry_point_soon">Coming soon: Notes, Calculator and Weather get their own discreet entry points, so the camera opens straight from the disguise.</string>
 
     <!-- ═══════════ FadCam Pro screen ═══════════ -->
-    <string name="pro_screen_title">FadCam Pro</string>
+    <string name="pro_screen_title" translatable="false">FadCam Pro</string>
     <string name="pro_screen_claim_title">The #1 background video recorder</string>
     <string name="pro_screen_claim_body">Powered by FadCam’s exclusive Hybrid MP4 pipeline — custom-engineered for Android to keep recordings playable through crashes, dead batteries, and sudden shutdowns, right up to the final second.</string>
     <string name="pro_screen_scroll_hint">Scroll for more</string>
@@ -3423,7 +3423,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="pro_showcase_notes_hint">Type to add a note</string>
     <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">Humidity</string>
-    <string name="pro_showcase_weather_row1_value">62%</string>
+    <string name="pro_showcase_weather_row1_value" translatable="false">62%</string>
     <string name="pro_showcase_weather_row2">Wind</string>
     <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">Restart</string>
@@ -3452,9 +3452,9 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="pro_screen_compare_hint">Swipe to compare editions</string>
     <string name="pro_screen_features">Features</string>
     <string name="pro_screen_free">Free</string>
-    <string name="pro_screen_tier">Pro</string>
-    <string name="pro_screen_tier_plus">Pro+</string>
-    <string name="pro_screen_tier_lab">Lab</string>
+    <string name="pro_screen_tier" translatable="false">Pro</string>
+    <string name="pro_screen_tier_plus" translatable="false">Pro+</string>
+    <string name="pro_screen_tier_lab" translatable="false">Lab</string>
     <string name="pro_screen_active">Active</string>
     <string name="pro_screen_owned_title">%1$s is active</string>
     <string name="pro_screen_owned_subtitle">Included with this edition</string>
@@ -3467,13 +3467,13 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="pro_screen_why_pro_body">FadCam Free already includes features that many other apps charge for. We believe useful software shouldn\'t come at the cost of your privacy.\n\nIf you find FadCam valuable and want to support our work, Pro is a way to give back while getting even more in return: three standalone private apps, early updates, and other extras, on top of everything FadCam Free already offers.\n\nYour support also helps us continue building open-source, privacy-first apps and solutions at FadSec Lab.</string>
     <string name="pro_screen_support_title">Other ways to support</string>
     <string name="pro_screen_support_body">Not interested in Pro? You can still support FadCam through Patreon or cryptocurrency donations. Every contribution helps us build more free, open-source software.</string>
-    <string name="pro_screen_patreon_title">Patreon</string>
+    <string name="pro_screen_patreon_title" translatable="false">Patreon</string>
     <string name="pro_screen_patreon_desc">One-time donations or monthly memberships.</string>
     <string name="pro_screen_crypto_title">Cryptocurrency donations</string>
     <string name="pro_screen_crypto_desc">Contact us through Discord or email.</string>
     <string name="pro_screen_stay_connected_title">Stay connected</string>
     <string name="pro_screen_stay_connected_body">Questions, feedback, or just want to say hi? We\'d love to hear from you.</string>
-    <string name="pro_screen_link_discord">Discord</string>
+    <string name="pro_screen_link_discord" translatable="false">Discord</string>
     <string name="pro_screen_link_email">Email</string>
     <string name="pro_screen_link_x">X</string>
     <string name="pro_screen_support_email_subject">FadCam support enquiry</string>
@@ -3700,7 +3700,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="settings_section_downloads">Download manager</string>
     <string name="assets_row_meta_installed">%1$s · %2$s on device · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · included in the app · %3$s</string>
-    <string name="assets_pending_progress">%1$d%%</string>
+    <string name="assets_pending_progress" translatable="false">%1$d%%</string>
     <string name="assets_used_by">Used by: %1$s</string>
     <string name="assets_subtitle">Engines and models you can add or remove</string>
     <string name="assets_size_download">%1$s MB</string>

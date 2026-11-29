@@ -962,10 +962,8 @@
     <string name="quick_speed_option_1_25">1.25x</string>
     <string name="quick_speed_option_1_5">1.5x</string>
     <string name="quick_speed_option_1_75">1.75x</string>
-    <string name="quick_speed_option_2">2x</string>
     <string name="quick_speed_option_2_5">2.5x</string>
     <string name="watermark_preview_sample_fadcam">由 FadCam 拍摄 - %1$s</string>
-    <string name="watermark_preview_sample_timeonly">%1$s</string>
     <string name="controls_hide_delay_subtitle">%1$ds</string>
     <string name="seek_amount_subtitle">%1$ds</string>
     <string name="timer_off">关闭</string>
@@ -973,8 +971,6 @@
     <string name="version_format">v%s</string>
     <string name="settings_section_app">App</string>
     <string name="storage_helper_current_custom_uri_prefix">URI:</string>
-    <string name="icon_zoom_in_ligature">zoom_in</string>
-    <string name="nav_faditor_mini">Faditor Mini</string>
     <string name="arabic_date_sample_full_arabic">٧ صفر ١٤٤٧</string>
     <string name="arabic_date_sample_mixed">7 صفر 1447</string>
     <string name="arabic_date_sample_english">7 Safar 1447</string>
@@ -985,7 +981,6 @@
     <string name="theme_pookiepink">软糯粉甜</string>
     <string name="theme_snowveil">雪色薄纱</string>
     <string name="coming_soon_toast">即将到来！因沙安拉。</string>
-    <string name="faditor_mini_title">Faditor Mini</string>
     <string name="full_changelog_info">完整的更新日志请前往首页：打开汉堡菜单，然后选择「更新内容」。</string>
     <string name="fadrec_start_screen_recording">开始屏幕录制</string>
     <string name="fadrec_stop_screen_recording">停止屏幕录制</string>
@@ -1062,7 +1057,6 @@
     <string name="delete_all">删除全部</string>
     <string name="new_project">新建项目</string>
     <string name="delete">删除</string>
-    <string name="fadcam_pro_title">FadCam Pro</string>
     <string name="fadcam_pro_subtitle">完全私密的高级功能</string>
     <string name="fadcam_pro_get_button">获取 FadCam Pro</string>
     <string name="fadcam_pro_free">免费</string>
@@ -1165,7 +1159,6 @@
 <string name="audio_device_type_external">外部麦克风</string>
 
 <!-- audio_device_type_usb -->
-<string name="audio_device_type_usb">USB</string>
 
 <!-- audio_device_type_usb_headset -->
 <string name="audio_device_type_usb_headset">USB耳机</string>
@@ -1607,7 +1600,6 @@
 <string name="fadcam_pro_plus_label">专业版</string>
 
 <!-- fadcam_pro_proplus_label -->
-<string name="fadcam_pro_proplus_label">Pro+</string>
 
 <!-- faditor_add_asset_image -->
 <string name="faditor_add_asset_image">图片（5秒静态）</string>
@@ -2553,7 +2545,6 @@
 <string name="home_elapsed_flag_show_desc">在计时器后显示品牌旗帜装饰</string>
 
 <!-- home_elapsed_font_doto -->
-<string name="home_elapsed_font_doto">Doto</string>
 
 <!-- home_elapsed_font_doto_desc -->
 <string name="home_elapsed_font_doto_desc">使用Doto字体以获得更具特色的数字计时器外观</string>
@@ -2607,7 +2598,6 @@
 <string name="home_elapsed_size_small_desc">最紧凑的计时器尺寸，适用于更紧凑的卡片</string>
 
 <!-- home_sidebar_discord -->
-<string name="home_sidebar_discord">Discord</string>
 
 <!-- home_sidebar_discord_sub -->
 <string name="home_sidebar_discord_sub">加入社区</string>
@@ -2782,7 +2772,6 @@
 <string name="media_type_photo_back">返回</string>
 
 <!-- media_type_photo_fadrec -->
-<string name="media_type_photo_fadrec">FadRec</string>
 
 <!-- media_type_photo_selfie -->
 <string name="media_type_photo_selfie">自拍</string>
@@ -3493,7 +3482,6 @@
 <string name="mode_all">全部</string>
 
 <!-- records_filter_camera -->
-<string name="records_filter_camera">FadCam</string>
 
 <!-- records_filter_camera_all -->
 <string name="records_filter_camera_all">全部</string>
@@ -3514,7 +3502,6 @@
 <string name="records_filter_dual">双摄</string>
 
 <!-- records_filter_faditor -->
-<string name="records_filter_faditor">Faditor</string>
 
 <!-- records_filter_faditor_all -->
 <string name="records_filter_faditor_all">全部</string>
@@ -3574,10 +3561,8 @@
 <string name="records_filter_miniapps_all">全部</string>
 
 <!-- records_filter_screen -->
-<string name="records_filter_screen">FadRec</string>
 
 <!-- records_filter_shot -->
-<string name="records_filter_shot">FadShot</string>
 
 <!-- records_filter_shot_all -->
 <string name="records_filter_shot_all">全部</string>
@@ -3586,7 +3571,6 @@
 <string name="records_filter_shot_back">返回</string>
 
 <!-- records_filter_shot_fadrec -->
-<string name="records_filter_shot_fadrec">FadRec</string>
 
 <!-- records_filter_shot_selfie -->
 <string name="records_filter_shot_selfie">自拍</string>
@@ -3803,7 +3787,6 @@
 
 <!-- settings_advanced_subtitle -->
 <string name="settings_advanced_subtitle">Motion Lab和高级用户控制</string>
-<string name="fadcrypt_title">FadCrypt</string>
 <string name="fadcrypt_row_subtitle">加密并保护您的录制内容</string>
 
 <!-- shortcut_purpose_photo -->
@@ -3845,7 +3828,6 @@
 <string name="shortcut_take_photo_front">自拍</string>
 
 <!-- shortcut_take_screenshot -->
-<string name="shortcut_take_screenshot">FadRec</string>
 
 <!-- shortcuts_picture_category -->
 <string name="shortcuts_picture_category">拍照</string>
@@ -4419,7 +4401,6 @@
     <string name="sidebar_update_available">有可用更新</string>
     <string name="sidebar_stable_release">稳定版</string>
     <string name="sidebar_beta_release">测试版</string>
-    <string name="sidebar_fadcam_pro">FadCam Pro</string>
     <string name="badge_new">新</string>
     <string name="update_pro_title">FadCam Pro 更新</string>
     <string name="update_pro_desc">新版本的 FadCam Pro 已可用。\n\n对于免费用户，稳定版将在约 60 天后发布。Pro 用户可立即收到更新。</string>
@@ -4433,7 +4414,6 @@
     <string name="mini_apps_qr_scanner_reference">二维码扫描器参考</string>
     <string name="screen_recording_title">屏幕录制</string>
     <string name="qs_tile_fadrec_subtitle">录制屏幕</string>
-    <string name="qs_tile_fadrec_label">FadRec</string>
     <string name="qs_tile_fadrec_recording">录制中</string>
     <string name="qs_tile_fadrec_paused">已暂停</string>
     <string name="screen_recording_notif_title">FadRec - 屏幕录制</string>
@@ -4503,7 +4483,6 @@
     <string name="setting_splash_screen">启动画面</string>
     <string name="splash_screen_dialog_title">选择启动画面</string>
     <string name="splash_screen_helper">选择 FadCam 启动时显示的内容。</string>
-    <string name="splash_style_avatar">Fadex</string>
     <string name="splash_style_avatar_desc">头像醒来、入睡并落入主页</string>
     <string name="splash_style_flag">FadSec Lab 旗帜</string>
     <string name="splash_style_flag_desc">经典旗帜启动画面</string>
@@ -4812,8 +4791,6 @@
     <string name="fadcam_full_title">FadCam 高级用户</string>
     <string name="fadcam_full_subtitle">远程控制、运动侦测录像、取证分析等功能。试用完整版。</string>
     <string name="github_get_on">获取于</string>
-    <string name="github_badge_text">GitHub</string>
-    <string name="fadcam_card_title">FadCam</string>
     <string name="app_usage_since_install">你已经使用 FadCam %1$s 了</string>
     <string name="app_usage_since_install_title">已使用 FadCam</string>
 
@@ -4896,13 +4873,11 @@
     <string name="pro_screen_direct_support_desc">在 Discord 上获得开发者的帮助。</string>
         <string name="pro_screen_support_title">其他支持方式</string>
     <string name="pro_screen_support_body">对 Pro 不感兴趣？你仍然可以通过 Patreon 或加密货币捐赠支持 FadCam。每一份贡献都帮助我们打造更多免费的开源软件。</string>
-    <string name="pro_screen_patreon_title">Patreon</string>
     <string name="pro_screen_patreon_desc">一次性捐赠或月度会员。</string>
     <string name="pro_screen_crypto_title">加密货币捐赠</string>
     <string name="pro_screen_crypto_desc">通过 Discord 或电子邮件联系我们。</string>
     <string name="pro_screen_stay_connected_title">保持联系</string>
     <string name="pro_screen_stay_connected_body">有问题、反馈，还是只想打个招呼？我们很乐意听到你的声音。</string>
-    <string name="pro_screen_link_discord">Discord</string>
     <string name="pro_screen_link_email">电子邮件</string>
     <string name="pro_screen_link_x">X</string>
     <string name="pro_screen_support_email_subject">FadCam 支持咨询</string>
@@ -4940,10 +4915,6 @@
     <string name="pro_screen_soon">即将</string>
     <string name="pro_screen_soon_legend">Pro+ 和 Lab 等级即将推出。</string>
     <string name="pro_screen_status_description">%1$s: %2$s</string>
-    <string name="pro_screen_tier">Pro</string>
-    <string name="pro_screen_tier_lab">Lab</string>
-    <string name="pro_screen_tier_plus">Pro+</string>
-    <string name="pro_screen_title">FadCam Pro</string>
     <string name="pro_screen_updates">抢先更新</string>
     <string name="pro_screen_updates_desc">比其他人提前约 60 天获得新版本。</string>
     <string name="pro_screen_weather">天气</string>
@@ -4968,7 +4939,6 @@
     <string name="pro_showcase_notes_hint">输入以添加备注</string>
     <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">湿度</string>
-    <string name="pro_showcase_weather_row1_value">62%</string>
     <string name="pro_showcase_weather_row2">风力</string>
     <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">重启</string>
@@ -5101,9 +5071,7 @@
     <string name="watermark_info_title">水印</string>
     <string name="watermark_info_intro_title">两套独立的水印设置</string>
     <string name="watermark_info_intro_body">此页面上的标签页不只是切换预览。每个标签页都有自己的水印设置，且仅适用于该类录制。</string>
-    <string name="watermark_info_fadcam_title">FadCam</string>
     <string name="watermark_info_fadcam_body">适用于摄像头视频录制和双摄像头录制。在此标签页上的任何更改仅影响摄像头录制。</string>
-    <string name="watermark_info_fadrec_title">FadRec</string>
     <string name="watermark_info_fadrec_body">仅适用于屏幕录制。在此标签页上的任何更改仅影响屏幕录制。</string>
     <string name="update_fdroid_note">从 F-Droid 安装？请忽略此项 — 更新将在几天内到达 F-Droid。从 GitHub 安装？使用 GitHub 按钮打开发布页面并直接更新。</string>
     <!-- Relative "time ago" labels for record cards. -->
@@ -5133,7 +5101,6 @@
         <item quantity="other">%d 年前</item>
     </plurals>
     <string name="lite_promo_header">FadCam 的小兄弟</string>
-    <string name="lite_promo_title">FadCam Lite</string>
     <string name="lite_promo_subtitle">更小巧的 FadCam，适合日常录制。免费，无广告。</string>
     <string name="setting_tab_transition_speed">标签页切换速度</string>
     <string name="helper_tab_transition_speed">切换标签页时淡入淡出的持续时间。选择关闭可立即切换。</string>
@@ -5221,7 +5188,6 @@
     <string name="settings_section_downloads">下载管理器</string>
     <string name="assets_row_meta_installed">%1$s · 设备上占用 %2$s · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · 内置于应用 · %3$s</string>
-    <string name="assets_pending_progress">%1$d%%</string>
     <string name="assets_used_by">使用者：%1$s</string>
     <string name="assets_subtitle">可添加或移除的引擎与模型</string>
     <string name="assets_size_download">%1$s MB</string>
@@ -5253,12 +5219,6 @@
     <string name="shortcut_camera_switch">切换</string>
     <string name="shortcut_camera_switch_long">切换前置/后置摄像头</string>
     <string name="shortcut_purpose_camera_switch">此快捷方式可在前置与后置摄像头之间切换——录制中实时切换，或作为下次录制使用的已保存摄像头。</string>
-    <string name="onboarding_dossier_page">01 / 04</string>
-    <string name="onboarding_capabilities_page">02 / 04</string>
-    <string name="onboarding_permissions_page">03 / 04</string>
-    <string name="onboarding_human_page">04 / 04</string>
-    <string name="fadcam_pro_header_button_pro">Pro</string>
-    <string name="fadcam_pro_header_button_proplus">Pro+</string>
     <string name="motion_lab_ai_interval_value">%1$d ms</string>
     <string name="screen_rec_codec_value">H.264</string>
     <string name="http_get">GET</string>

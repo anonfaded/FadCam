@@ -28,6 +28,7 @@ TOKEN_KEYS = {
     "watermark_preview_fadcam", "watermark_preview_fadrec",
     "settings_tab_fadcam", "settings_tab_fadrec",
     "copyright_info",
+    "shortcut_take_screenshot",
 }
 
 # Values that are identical in the target language (real translation, not a copy).

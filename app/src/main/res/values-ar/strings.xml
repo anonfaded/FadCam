@@ -706,7 +706,6 @@
 
     <string name="home_elapsed_font_monospace_desc">يستخدم خط Android المدمج monospace لأرقام ثابتة العرض أوضح</string>
 
-    <string name="home_elapsed_font_doto">Doto</string>
 
     <string name="home_elapsed_font_doto_desc">يستخدم خط Doto لمظهر مؤقت رقمي مميز</string>
 
@@ -1111,7 +1110,6 @@
 
     <string name="media_type_photo_selfie">سيلفي</string>
 
-    <string name="media_type_photo_fadrec">FadRec</string>
 
     <string name="photo_capture_saved">تم حفظ الصورة</string>
 
@@ -1124,17 +1122,13 @@
     <string name="records_filter_all">الكل</string>
     <string name="mode_all">الكل</string>
 
-    <string name="records_filter_camera">FadCam</string>
 
     <string name="records_filter_dual">مزدوج</string>
 
-    <string name="records_filter_screen">FadRec</string>
 
-    <string name="records_filter_faditor">Faditor</string>
 
     <string name="records_filter_stream">بث</string>
 
-    <string name="records_filter_shot">FadShot</string>
 
     <string name="records_filter_camera_all">الكل</string>
 
@@ -1158,7 +1152,6 @@
 
     <string name="records_filter_shot_selfie">سيلفي</string>
 
-    <string name="records_filter_shot_fadrec">FadRec</string>
 
     <string name="records_filter_checklist_desc">تبديل وضع التحديد</string>
 
@@ -1272,7 +1265,6 @@
 
     <string name="nav_remote">عن بعد</string>
 
-    <string name="nav_faditor_mini">Faditor Mini</string>
 
     <string name="nav_lab">المختبر</string>
 
@@ -1388,7 +1380,6 @@
 
     <string name="zoom_slider_helper">ضبط مستوى التكبير للتسجيل. لتسجيلات العدسة فائقة الاتساع، استخدم خيار 0.5x للتسجيل بمجال رؤية فائق الاتساع.</string>
 
-    <string name="icon_zoom_in_ligature">zoom_in</string>
 
     <string name="note_zoom_ratio">اختر نسبة التكبير\n(الافتراضي: %1$.1fx - بدون تكبير)</string>
 
@@ -1425,7 +1416,6 @@
 
     <string name="quick_speed_option_1_75">1.75x</string>
 
-    <string name="quick_speed_option_2">2x</string>
 
     <string name="quick_speed_option_2_5">2.5x</string>
 
@@ -1644,7 +1634,6 @@
 
     <string name="watermark_preview_sample_fadcam">التقط بواسطة FadCam - %1$s</string>
 
-    <string name="watermark_preview_sample_timeonly">%1$s</string>
 
     <string name="watermark_style_time_fadcam_label">الوقت مع FadCam</string>
 
@@ -1998,7 +1987,6 @@
 
     <string name="shortcut_take_photo_front">سيلفي</string>
 
-    <string name="shortcut_take_screenshot">FadRec</string>
 
     <string name="screenshot_capture_saved">تم حفظ لقطة الشاشة</string>
 
@@ -2094,7 +2082,6 @@
 
     <string name="coming_soon_toast">قريباً! إن شاء الله</string>
 
-    <string name="faditor_mini_title">Faditor Mini</string>
 
     <string name="faditor_mini_coming_soon">قريباً — محرر خفيف</string>
 
@@ -2581,7 +2568,6 @@
     <string name="settings_security_title">الأمان</string>
 
     <string name="settings_advanced_subtitle">Motion Lab وعناصر التحكم للمستخدم المتقدم</string>
-    <string name="fadcrypt_title">FadCrypt</string>
     <string name="fadcrypt_row_subtitle">تشفير وحماية تسجيلاتك</string>
 
     <string name="digital_forensics_title">التحليل الجنائي الرقمي</string>
@@ -3148,7 +3134,6 @@
 
     <string name="delete">حذف</string>
 
-    <string name="fadcam_pro_title">FadCam Pro</string>
 
     <string name="fadcam_pro_subtitle">ميزات مميزة للتقدير الكامل</string>
 
@@ -3158,7 +3143,6 @@
 
     <string name="fadcam_pro_column_label">Pro</string>
 
-    <string name="fadcam_pro_proplus_label">Pro+</string>
 
     <string name="fadcam_pro_lab_label">Lab</string>
 
@@ -3607,7 +3591,6 @@
 
     <string name="lab_section_about">حول</string>
 
-    <string name="home_sidebar_discord">Discord</string>
 
     <string name="home_sidebar_discord_sub">انضم إلى المجتمع</string>
 
@@ -3813,7 +3796,6 @@
 
     <string name="audio_device_type_wired_headset">سماعة سلكية</string>
 
-    <string name="audio_device_type_usb">USB</string>
 
     <string name="audio_device_type_usb_headset">سماعة USB</string>
 
@@ -4203,7 +4185,6 @@
 
     <string name="sidebar_beta_release">إصدار تجريبي</string>
 
-    <string name="sidebar_fadcam_pro">FadCam Pro</string>
 
     <string name="badge_new">جديد</string>
 
@@ -4229,7 +4210,6 @@
 
     <string name="screen_recording_title">تسجيل الشاشة</string>
     <string name="qs_tile_fadrec_subtitle">سجّل الشاشة</string>
-    <string name="qs_tile_fadrec_label">FadRec</string>
     <string name="qs_tile_fadrec_recording">جارٍ التسجيل</string>
     <string name="qs_tile_fadrec_paused">متوقف مؤقتًا</string>
 
@@ -4315,7 +4295,6 @@
     <string name="setting_splash_screen">شاشة البدء</string>
     <string name="splash_screen_dialog_title">اختر شاشة البدء</string>
     <string name="splash_screen_helper">اختر ما يعرضه FadCam عند بدء التشغيل.</string>
-    <string name="splash_style_avatar">Fadex</string>
     <string name="splash_style_avatar_desc">يستيقظ الأفاتار ثم ينام ويستقر في الشاشة الرئيسية</string>
     <string name="splash_style_flag">علم FadSec Lab</string>
     <string name="splash_style_flag_desc">شاشة البدء الكلاسيكية بالعلم</string>
@@ -4618,8 +4597,6 @@
     <string name="fadcam_full_title">FadCam للمستخدمين المحترفين</string>
     <string name="fadcam_full_subtitle">التحكم عن بُعد، التسجيل عند الحركة، والتحليل الجنائي والمزيد. جرّب النسخة الكاملة.</string>
     <string name="github_get_on">احصل عليه على</string>
-    <string name="github_badge_text">GitHub</string>
-    <string name="fadcam_card_title">FadCam</string>
     <string name="app_usage_since_install">أنت تستخدم FadCam منذ %1$s</string>
     <string name="app_usage_since_install_title">لقد استخدمت FadCam لمدة</string>
 
@@ -4707,13 +4684,11 @@
     <string name="pro_screen_direct_support_desc">احصل على المساعدة من المطور على ديسكورد.</string>
         <string name="pro_screen_support_title">طرق أخرى للدعم</string>
     <string name="pro_screen_support_body">لست مهتمًا بـ Pro؟ يمكنك دعم FadCam عبر Patreon أو التبرعات بالعملات الرقمية. كل مساهمة تساعدنا في بناء المزيد من البرامج الحرة مفتوحة المصدر.</string>
-    <string name="pro_screen_patreon_title">Patreon</string>
     <string name="pro_screen_patreon_desc">تبرعات لمرة واحدة أو عضويات شهرية.</string>
     <string name="pro_screen_crypto_title">التبرعات بالعملات الرقمية</string>
     <string name="pro_screen_crypto_desc">تواصل معنا عبر Discord أو البريد الإلكتروني.</string>
     <string name="pro_screen_stay_connected_title">ابقَ على تواصل</string>
     <string name="pro_screen_stay_connected_body">أسئلة أو ملاحظات أو تريد فقط إلقاء التحية؟ يسعدنا أن نسمع منك.</string>
-    <string name="pro_screen_link_discord">Discord</string>
     <string name="pro_screen_link_email">البريد</string>
     <string name="pro_screen_link_x">X</string>
     <string name="pro_screen_support_email_subject">استفسار دعم FadCam</string>
@@ -4751,10 +4726,6 @@
     <string name="pro_screen_soon">قريبًا</string>
     <string name="pro_screen_soon_legend">إصدارا Pro+ وLab قادمان قريبًا.</string>
     <string name="pro_screen_status_description">%1$s: %2$s</string>
-    <string name="pro_screen_tier">Pro</string>
-    <string name="pro_screen_tier_lab">Lab</string>
-    <string name="pro_screen_tier_plus">Pro+</string>
-    <string name="pro_screen_title">FadCam Pro</string>
     <string name="pro_screen_updates">تحديثات مبكرة</string>
     <string name="pro_screen_updates_desc">احصل على الإصدارات الجديدة قبل الجميع بنحو 60 يومًا.</string>
     <string name="pro_screen_weather">الطقس</string>
@@ -4779,7 +4750,6 @@
     <string name="pro_showcase_notes_hint">اكتب لإضافة ملاحظة</string>
     <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">الرطوبة</string>
-    <string name="pro_showcase_weather_row1_value">62%</string>
     <string name="pro_showcase_weather_row2">الرياح</string>
     <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">إعادة تشغيل</string>
@@ -4912,9 +4882,7 @@
     <string name="watermark_info_title">العلامة المائية</string>
     <string name="watermark_info_intro_title">إعدادان منفصلان للعلامة المائية</string>
     <string name="watermark_info_intro_body">التبويبان في هذه الشاشة ليسا مجرد مفتاح للمعاينة. كل تبويب يحتوي على إعدادات العلامة المائية الخاصة به، وكل واحد منها ينطبق فقط على ذلك النوع من التسجيل.</string>
-    <string name="watermark_info_fadcam_title">FadCam</string>
     <string name="watermark_info_fadcam_body">ينطبق على تسجيلات الفيديو بالكاميرا وتسجيلات الكاميرا المزدوجة. أي تغيير تجريه في هذا التبويب يؤثر على تسجيلات الكاميرا فقط.</string>
-    <string name="watermark_info_fadrec_title">FadRec</string>
     <string name="watermark_info_fadrec_body">ينطبق على تسجيلات الشاشة فقط. أي تغيير تجريه في هذا التبويب يؤثر على تسجيلات الشاشة فقط.</string>
     <string name="update_fdroid_note">ثبّت التطبيق من F-Droid؟ تجاهل هذا — سيصل التحديث إلى F-Droid خلال أيام قليلة. ثبّته من GitHub؟ استخدم زر GitHub لفتح صفحة الإصدارات والتحديث مباشرة.</string>
     <!-- Relative "time ago" labels for record cards. -->
@@ -4944,7 +4912,6 @@
         <item quantity="other">منذ %d سنوات</item>
     </plurals>
     <string name="lite_promo_header">الأخ الصغير لـ FadCam</string>
-    <string name="lite_promo_title">FadCam Lite</string>
     <string name="lite_promo_subtitle">نسخة أصغر من FadCam للتسجيل اليومي. مجانية، بلا إعلانات.</string>
     <string name="setting_tab_transition_speed">سرعة انتقال التبويبات</string>
     <string name="helper_tab_transition_speed">مدة التلاشي عند تبديل التبويبات. اختر إيقاف للتبديل الفوري.</string>
@@ -5032,7 +4999,6 @@
     <string name="settings_section_downloads">مدير التنزيلات</string>
     <string name="assets_row_meta_installed">%1$s · %2$s على الجهاز · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · مضمّن في التطبيق · %3$s</string>
-    <string name="assets_pending_progress">%1$d%%</string>
     <string name="assets_used_by">يُستخدم في: %1$s</string>
     <string name="assets_subtitle">محرّكات ونماذج يمكنك إضافتها أو إزالتها</string>
     <string name="assets_size_download">%1$s MB</string>
@@ -5197,12 +5163,6 @@
     <string name="motion_lab_analysis_resolution_480_hint">أخف حمل على المعالج. يلتقط الحركة الكبيرة والقريبة؛ التفاصيل البعيدة أقل وضوحًا.</string>
     <string name="motion_lab_analysis_resolution_720_hint">متوازن (افتراضي). تفاصيل أكثر عن بُعد مع بقاء التحليل فوريًا.</string>
     <string name="motion_lab_analysis_resolution_1080_hint">أدق التفاصيل للمواضيع الصغيرة أو البعيدة. أعلى حمل على المعالج؛ قد يقلل معدل التحليل على الأجهزة الأبطأ.</string>
-    <string name="onboarding_dossier_page">01 / 04</string>
-    <string name="onboarding_capabilities_page">02 / 04</string>
-    <string name="onboarding_permissions_page">03 / 04</string>
-    <string name="onboarding_human_page">04 / 04</string>
-    <string name="fadcam_pro_header_button_pro">Pro</string>
-    <string name="fadcam_pro_header_button_proplus">Pro+</string>
     <string name="motion_lab_ai_interval_value">%1$d ms</string>
     <string name="screen_rec_codec_value">H.264</string>
     <string name="screen_rec_framerate_value">30 fps</string>

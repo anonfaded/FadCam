@@ -198,7 +198,6 @@
     <string name="home_elapsed_font_ubuntu_desc">Utilizza il font Ubuntu predefinito dell\'app per il timer</string>
     <string name="home_elapsed_font_monospace">Monospace</string>
     <string name="home_elapsed_font_monospace_desc">Utilizza il font monospace integrato di Android per cifre a larghezza fissa più chiare</string>
-    <string name="home_elapsed_font_doto">Doto</string>
     <string name="home_elapsed_font_doto_desc">Utilizza il font Doto per un aspetto timer digitale più distintivo</string>
     <string name="home_elapsed_flag_option">Accento bandiera</string>
     <string name="home_elapsed_flag_option_desc">Mostra o nascondi l\'accento bandiera FadSec Lab dietro il timer</string>
@@ -412,7 +411,6 @@
     <string name="media_type_photo">Foto</string>
     <string name="media_type_photo_back">Posteriore</string>
     <string name="media_type_photo_selfie">Selfie</string>
-    <string name="media_type_photo_fadrec">FadRec</string>
     <string name="photo_capture_saved">Foto salvata</string>
     <string name="photo_capture_failed">Impossibile catturare la foto</string>
     <string name="photo_capture_preview_unavailable">L\'anteprima non è disponibile</string>
@@ -422,12 +420,8 @@
     <string name="records_title">Registrazioni</string>
     <string name="records_filter_all">Tutte</string>
     <string name="mode_all">Tutti</string>
-    <string name="records_filter_camera">FadCam</string>
     <string name="records_filter_dual">Doppia</string>
-    <string name="records_filter_screen">FadRec</string>
-    <string name="records_filter_faditor">Faditor</string>
     <string name="records_filter_stream">Stream</string>
-    <string name="records_filter_shot">FadShot</string>
     <string name="records_filter_camera_all">Tutte</string>
     <string name="records_filter_camera_back">Posteriore</string>
     <string name="records_filter_camera_front">Frontale</string>
@@ -439,7 +433,6 @@
     <string name="records_filter_miniapps_all">Tutte</string>
     <string name="records_filter_shot_back">Posteriore</string>
     <string name="records_filter_shot_selfie">Selfie</string>
-    <string name="records_filter_shot_fadrec">FadRec</string>
     <string name="records_filter_checklist_desc">Attiva/disattiva modalità selezione</string>
     <string name="records_filter_helper_camera_all">Registrazioni fotocamera (Posteriore, Frontale, Doppia)</string>
     <string name="records_filter_helper_camera_back">Catturate con fotocamera posteriore</string>
@@ -500,7 +493,6 @@
     <string name="nav_settings">Impostazioni</string>
     <string name="nav_about">Informazioni</string>
     <string name="nav_remote">Remoto</string>
-    <string name="nav_faditor_mini">Faditor Mini</string>
     <string name="nav_lab">Lab</string>
     <string name="button_settings_readme">Leggimi</string>
     <string name="setting_cam_title">Selezione fotocamera</string>
@@ -582,7 +574,6 @@
     <string name="zoom_not_available_toast">Zoom non disponibile</string>
     <string name="zoom_slider_title">Rapporto zoom</string>
     <string name="zoom_slider_helper">Regola il livello di zoom per la registrazione. Per registrazioni con lente ultra-grandangolare, usa l\'opzione 0.5x per registrare con il campo visivo ultra-grandangolare.</string>
-    <string name="icon_zoom_in_ligature">zoom_in</string>
     <string name="note_quailty">Scegli qualità\n(Predefinita: HD)</string>
     <string name="note_framerate">Scegli frequenza fotogrammi\n(Predefinita: %1$d)</string>
     <string name="note_zoom_ratio">Scegli rapporto zoom\n(Predefinito: %1$.1fx - nessuno zoom)</string>
@@ -672,7 +663,6 @@
     <string name="quick_speed_option_1_25">1.25x</string>
     <string name="quick_speed_option_1_5">1.5x</string>
     <string name="quick_speed_option_1_75">1.75x</string>
-    <string name="quick_speed_option_2">2x</string>
     <string name="quick_speed_option_2_5">2.5x</string>
     <string name="quick_speed_option_custom">Personalizzata</string>
     <string name="toast_video_saved">Video salvato nella cartella FadCam in Downloads</string>
@@ -855,7 +845,6 @@
     <string name="watermark_options_heading">Opzioni</string>
     <string name="watermark_style_row_title">Stile filigrana</string>
     <string name="watermark_preview_sample_fadcam">Catturato da FadCam - %1$s</string>
-    <string name="watermark_preview_sample_timeonly">%1$s</string>
     <string name="watermark_style_time_fadcam_label">Ora con FadCam</string>
     <string name="watermark_style_timeonly_label">Timestamp</string>
     <string name="watermark_style_badge_label">Solo etichetta marchio</string>
@@ -1032,14 +1021,13 @@
     <string name="start_recording">Avvia registrazione</string>
     <string name="shortcut_start_back">Avvia posteriore</string>
     <string name="shortcut_start_front">Avvia frontale</string>
-    <string name="shortcut_start_current">Avvia fotocamera corrente</string>
+    <string name="shortcut_start_current">Avvia corrente</string>
     <string name="shortcut_toggle_recording">Avvia / Ferma</string>
     <string name="shortcut_toggle_recording_long">Avvia o ferma la registrazione</string>
     <string name="shortcut_start_dual">Avvia doppia</string>
-    <string name="stop_recording">Ferma registrazione</string>
+    <string name="stop_recording">Ferma</string>
     <string name="shortcut_take_photo">Scatta foto</string>
     <string name="shortcut_take_photo_front">Scatta selfie</string>
-    <string name="shortcut_take_screenshot">Acquisisci screenshot</string>
     <string name="screenshot_capture_saved">Screenshot salvato</string>
     <string name="screenshot_capture_failed">Acquisizione screenshot fallita</string>
     <string name="screenshot_capture_system_saved">Screenshot salvato dal sistema</string>
@@ -1093,7 +1081,6 @@
     <string name="coming_soon_toast">Prossimamente</string>
     <string name="remote_coming_soon">Accesso remoto</string>
     <string name="remote_feature_description">Controlla e visualizza FadCam da qualsiasi browser sulla stessa rete.</string>
-    <string name="faditor_mini_title">Faditor Mini</string>
     <string name="faditor_mini_coming_soon">Faditor Mini</string>
     <string name="faditor_mini_subtitle">Modifica video in movimento</string>
     <string name="faditor_mini_toast">Faditor Mini in arrivo.</string>
@@ -1463,7 +1450,6 @@
     <string name="settings_notifications_subtitle">Registrazione e preimpostazioni</string>
     <string name="settings_security_title">Sicurezza</string>
     <string name="settings_advanced_subtitle">Motion Lab e controlli avanzati</string>
-    <string name="fadcrypt_title">FadCrypt</string>
     <string name="fadcrypt_row_subtitle">Crittografa e proteggi le tue registrazioni</string>
     <string name="digital_forensics_title">Forensics digitale</string>
     <string name="forensic_intelligence_title">Intelligence forense</string>
@@ -1818,12 +1804,10 @@
     <string name="delete_all">Elimina tutto</string>
     <string name="new_project">Nuovo progetto</string>
     <string name="delete">Elimina</string>
-    <string name="fadcam_pro_title">FadCam Pro</string>
     <string name="fadcam_pro_subtitle">Funzionalità premium</string>
     <string name="fadcam_pro_get_button">Ottieni FadCam Pro</string>
     <string name="fadcam_pro_free">Gratis</string>
     <string name="fadcam_pro_column_label">Pro</string>
-    <string name="fadcam_pro_proplus_label">Pro+</string>
     <string name="fadcam_pro_lab_label">Lab</string>
     <string name="fadcam_pro_plus_label">Pro</string>
     <string name="fadcam_pro_early_bird">Gratuito fino al 23 dicembre 2025!</string>
@@ -2051,7 +2035,6 @@
     <string name="lab_hide_thumbnails_title">Nascondi miniature</string>
     <string name="lab_hide_thumbnails_redacted">Rimosse</string>
     <string name="lab_section_about">Informazioni</string>
-    <string name="home_sidebar_discord">Discord</string>
     <string name="home_sidebar_discord_sub">Unisciti alla community</string>
     <string name="privacy_black_mode_title">Modalità nera</string>
     <string name="privacy_black_mode_helper">Schermo nero durante registrazione.</string>
@@ -2155,7 +2138,6 @@
     <string name="watermark_timezone_format_gmt_only">Solo GMT</string>
     <string name="watermark_timezone_format_gmt_name">GMT + nome</string>
     <string name="audio_device_type_wired_headset">Cuffie cablate</string>
-    <string name="audio_device_type_usb">USB</string>
     <string name="audio_device_type_usb_headset">Cuffie USB</string>
     <string name="audio_device_type_bt_sco">Bluetooth SCO</string>
     <string name="audio_device_type_bt_a2dp">Bluetooth A2DP</string>
@@ -2470,7 +2452,6 @@
 
     <string name="sidebar_beta_release">Versione beta</string>
 
-    <string name="sidebar_fadcam_pro">FadCam Pro</string>
 
     <string name="badge_new">NUOVO</string>
 
@@ -2494,7 +2475,6 @@
 
     <string name="screen_recording_title">Registrazione schermo</string>
     <string name="qs_tile_fadrec_subtitle">Registra schermo</string>
-    <string name="qs_tile_fadrec_label">FadRec</string>
     <string name="qs_tile_fadrec_recording">Registrazione</string>
     <string name="qs_tile_fadrec_paused">In pausa</string>
 
@@ -2580,7 +2560,6 @@
     <string name="setting_splash_screen">Schermata iniziale</string>
     <string name="splash_screen_dialog_title">Scegli schermata iniziale</string>
     <string name="splash_screen_helper">Scegli cosa mostra FadCam all\'avvio.</string>
-    <string name="splash_style_avatar">Fadex</string>
     <string name="splash_style_avatar_desc">L\'avatar si sveglia, si addormenta e si posa nella Home</string>
     <string name="splash_style_flag">Bandiera FadSec Lab</string>
     <string name="splash_style_flag_desc">Schermata iniziale classica con bandiera</string>
@@ -2889,8 +2868,6 @@
     <string name="fadcam_full_title">FadCam Power User</string>
     <string name="fadcam_full_subtitle">Controllo remoto, registrazione su movimento, analisi forense e altro. Prova la versione completa.</string>
     <string name="github_get_on">Scarica su</string>
-    <string name="github_badge_text">GitHub</string>
-    <string name="fadcam_card_title">FadCam</string>
     <string name="app_usage_since_install">Usi FadCam da %1$s</string>
     <string name="app_usage_since_install_title">Usi FadCam da</string>
 
@@ -2974,13 +2951,11 @@
     <string name="pro_screen_direct_support_desc">Ricevi aiuto dallo sviluppatore su Discord.</string>
         <string name="pro_screen_support_title">Altri modi per sostenere</string>
     <string name="pro_screen_support_body">Pro non ti interessa? Puoi comunque sostenere FadCam con Patreon o donazioni in criptovaluta. Ogni contributo ci aiuta a creare più software libero e open source.</string>
-    <string name="pro_screen_patreon_title">Patreon</string>
     <string name="pro_screen_patreon_desc">Donazioni singole o abbonamenti mensili.</string>
     <string name="pro_screen_crypto_title">Donazioni in criptovaluta</string>
     <string name="pro_screen_crypto_desc">Contattaci su Discord o via email.</string>
     <string name="pro_screen_stay_connected_title">Resta in contatto</string>
     <string name="pro_screen_stay_connected_body">Domande, feedback o solo voglia di salutare? Ci farebbe piacere sentirti.</string>
-    <string name="pro_screen_link_discord">Discord</string>
     <string name="pro_screen_link_email">Email</string>
     <string name="pro_screen_link_x">X</string>
     <string name="pro_screen_support_email_subject">Richiesta di assistenza FadCam</string>
@@ -3018,10 +2993,6 @@
     <string name="pro_screen_soon">Presto</string>
     <string name="pro_screen_soon_legend">I livelli Pro+ e Lab arriveranno presto.</string>
     <string name="pro_screen_status_description">%1$s: %2$s</string>
-    <string name="pro_screen_tier">Pro</string>
-    <string name="pro_screen_tier_lab">Lab</string>
-    <string name="pro_screen_tier_plus">Pro+</string>
-    <string name="pro_screen_title">FadCam Pro</string>
     <string name="pro_screen_updates">Aggiornamenti anticipati</string>
     <string name="pro_screen_updates_desc">Ricevi le nuove versioni circa 60 giorni prima di tutti gli altri.</string>
     <string name="pro_screen_weather">Meteo</string>
@@ -3046,7 +3017,6 @@ Tue per sempre.</string>
     <string name="pro_showcase_notes_hint">Digita per aggiungere una nota</string>
     <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">Umidità</string>
-    <string name="pro_showcase_weather_row1_value">62%</string>
     <string name="pro_showcase_weather_row2">Vento</string>
     <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">Riavvia</string>
@@ -3179,9 +3149,7 @@ Tue per sempre.</string>
     <string name="watermark_info_title">Filigrana</string>
     <string name="watermark_info_intro_title">Due impostazioni della filigrana separate</string>
     <string name="watermark_info_intro_body">Le schede in questa schermata non sono solo un cambio di anteprima. Ogni scheda ha le proprie impostazioni della filigrana e ciascuna si applica solo a quel tipo di registrazione.</string>
-    <string name="watermark_info_fadcam_title">FadCam</string>
     <string name="watermark_info_fadcam_body">Si applica alle registrazioni video con fotocamera e alle registrazioni con doppia fotocamera. Qualsiasi modifica in questa scheda influisce solo sulle registrazioni con fotocamera.</string>
-    <string name="watermark_info_fadrec_title">FadRec</string>
     <string name="watermark_info_fadrec_body">Si applica solo alle registrazioni dello schermo. Qualsiasi modifica in questa scheda influisce solo sulle registrazioni dello schermo.</string>
     <string name="update_fdroid_note">Installato da F-Droid? Ignora questo — l\'aggiornamento arriverà su F-Droid tra qualche giorno. Installato da GitHub? Usa il pulsante GitHub per aprire la pagina delle release e aggiornare direttamente.</string>
     <!-- Relative "time ago" labels for record cards. -->
@@ -3211,7 +3179,6 @@ Tue per sempre.</string>
         <item quantity="other">%d anni fa</item>
     </plurals>
     <string name="lite_promo_header">Il fratellino di FadCam</string>
-    <string name="lite_promo_title">FadCam Lite</string>
     <string name="lite_promo_subtitle">Un FadCam più leggero per registrare ogni giorno. Gratuito, senza pubblicità.</string>
     <string name="setting_tab_transition_speed">Velocità transizione schede</string>
     <string name="helper_tab_transition_speed">Durata della dissolvenza quando cambi scheda. Scegli Disattivato per un cambio istantaneo.</string>
@@ -3299,7 +3266,6 @@ Tue per sempre.</string>
     <string name="settings_section_downloads">Gestore download</string>
     <string name="assets_row_meta_installed">%1$s · %2$s sul dispositivo · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · incluso nell\'app · %3$s</string>
-    <string name="assets_pending_progress">%1$d%%</string>
     <string name="assets_used_by">Usato da: %1$s</string>
     <string name="assets_subtitle">Motori e modelli che puoi aggiungere o rimuovere</string>
     <string name="assets_size_download">%1$s MB</string>
@@ -3463,12 +3429,6 @@ Tue per sempre.</string>
     <string name="motion_lab_analysis_resolution_480_hint">Carico CPU più leggero. Rileva movimenti ampi e vicini; i dettagli lontani sono più grossolani.</string>
     <string name="motion_lab_analysis_resolution_720_hint">Bilanciato (predefinito). Più dettaglio a distanza restando in tempo reale.</string>
     <string name="motion_lab_analysis_resolution_1080_hint">Massimo dettaglio per soggetti piccoli o lontani. Carico CPU più alto; può ridurre la frequenza di analisi sui dispositivi più lenti.</string>
-    <string name="onboarding_dossier_page">01 / 04</string>
-    <string name="onboarding_capabilities_page">02 / 04</string>
-    <string name="onboarding_permissions_page">03 / 04</string>
-    <string name="onboarding_human_page">04 / 04</string>
-    <string name="fadcam_pro_header_button_pro">Pro</string>
-    <string name="fadcam_pro_header_button_proplus">Pro+</string>
     <string name="motion_lab_ai_interval_value">%1$d ms</string>
     <string name="screen_rec_codec_value">H.264</string>
     <string name="http_get">GET</string>
