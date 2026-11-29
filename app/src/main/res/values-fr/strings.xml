@@ -1252,7 +1252,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="nav_lab">Lab</string>
 
-<string name="button_settings_cam_dual">Dual (PiP)</string>
+    <string name="button_settings_cam_dual">Duo (PiP)</string>
 
 <string name="note_cam_dual_unsupported">Your device does not support concurrent dual camera recording.</string>
 
@@ -1356,7 +1356,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="dual_cam_settings_row_subtitle">Configure PiP layout and appearance</string>
 
-<string name="setting_zoom_ratio_title">Zoom Ratio</string>
+    <string name="setting_zoom_ratio_title">Rapport de zoom</string>
 
 <string name="zoom_not_available_toast">Zoom not available</string>
 
@@ -1386,9 +1386,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="exposure_title">Exposure Compensation (EV)</string>
 
-<string name="note_from_developer_title">Note from Developer</string>
+    <string name="note_from_developer_title">Note du développeur</string>
 
-<string name="note_from_developer_subtitle">README, links &amp; updates</string>
+    <string name="note_from_developer_subtitle">Lisez-moi, liens et mises à jour</string>
 
 
 <string name="quick_speed_title">Quick Speed</string>
@@ -1439,41 +1439,41 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="project_list_empty_description">Create a new project to get started</string>
 
-<string name="prefs_backup_title">Preferences Backup</string>
+    <string name="prefs_backup_title">Sauvegarde des préférences</string>
 
-<string name="prefs_export_label">Export Preferences</string>
+    <string name="prefs_export_label">Exporter les préférences</string>
 
-<string name="prefs_export_subtitle">Save all settings to JSON</string>
+    <string name="prefs_export_subtitle">Enregistrer tous les réglages au format JSON</string>
 
-<string name="prefs_import_label">Import Preferences</string>
+    <string name="prefs_import_label">Importer les préférences</string>
 
-<string name="prefs_import_subtitle">Load settings from JSON</string>
+    <string name="prefs_import_subtitle">Charger les réglages depuis un fichier JSON</string>
 
-<string name="prefs_reset_label">Reset All Preferences</string>
+    <string name="prefs_reset_label">Réinitialiser toutes les préférences</string>
 
-<string name="prefs_reset_subtitle">Factory defaults (type DELETE)</string>
+    <string name="prefs_reset_subtitle">Valeurs d\'usine (tapez DELETE)</string>
 
-<string name="prefs_export_success">Export completed</string>
+    <string name="prefs_export_success">Exportation terminée</string>
 
-<string name="prefs_export_failed">Export failed</string>
+    <string name="prefs_export_failed">Échec de l\'exportation</string>
 
-<string name="prefs_import_success">Import completed</string>
+    <string name="prefs_import_success">Importation terminée</string>
 
-<string name="prefs_import_failed">Import failed</string>
+    <string name="prefs_import_failed">Échec de l\'importation</string>
 
-<string name="prefs_reset_done">All preferences reset</string>
+    <string name="prefs_reset_done">Toutes les préférences ont été réinitialisées</string>
 
-<string name="prefs_reset_failed">Reset failed</string>
+    <string name="prefs_reset_failed">Échec de la réinitialisation</string>
 
-<string name="prefs_reset_type_delete">Type DELETE (all caps) to confirm reset</string>
+    <string name="prefs_reset_type_delete">Tapez DELETE (en majuscules) pour confirmer la réinitialisation</string>
 
-<string name="prefs_reset_not_matched">Input did not match DELETE</string>
+    <string name="prefs_reset_not_matched">La saisie ne correspond pas à DELETE</string>
 
-<string name="prefs_preview_label">Preview JSON</string>
+    <string name="prefs_preview_label">Aperçu du JSON</string>
 
-<string name="prefs_preview_subtitle">Open &amp; view a preferences file</string>
+    <string name="prefs_preview_subtitle">Ouvrir et consulter un fichier de préférences</string>
 
-<string name="prefs_preview_none">No JSON loaded yet</string>
+    <string name="prefs_preview_none">Aucun JSON chargé pour l\'instant</string>
 
 <string name="universal_confirm">Confirm</string>
 
@@ -1483,13 +1483,13 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="camera_permission_denied">Camera permission denied.</string>
 
-<string name="settings_video_title">Video Recording</string>
+    <string name="settings_video_title">Enregistrement vidéo</string>
 
-<string name="settings_audio_title">Audio Settings</string>
+    <string name="settings_audio_title">Paramètres audio</string>
 
-<string name="settings_watermark_title">Watermark</string>
+    <string name="settings_watermark_title">Filigrane</string>
 
-<string name="settings_advanced_title">Advanced</string>
+    <string name="settings_advanced_title">Avancé</string>
     <string name="settings_haptics_stop_subtitle">Impulsion plus longue à la fin d\'un enregistrement</string>
     <string name="duration_picker_preview">Aperçu</string>
     <string name="settings_haptics_stop_helper">Impulsion plus longue à la fin d\'un enregistrement. Par défaut : 300 ms.</string>
@@ -1586,7 +1586,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="row_raw_audio_title">Audio brut</string>
 <string name="raw_audio_banner">L\'audio entièrement brut n\'est pas disponible sur cet appareil</string>
 
-<string name="settings_location_watermark_title">Location Watermark</string>
+    <string name="settings_location_watermark_title">Filigrane de localisation</string>
 
 <string name="delete_single_video_subtitle">Remove this recording</string>
 
@@ -2407,15 +2407,15 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="universal_delete_failed">Delete failed</string>
 
-<string name="setting_cloak_recents_title">Block Screenshots &amp; Hide in Recents</string>
+    <string name="setting_cloak_recents_title">Bloquer les captures et masquer dans les récents</string>
 
-<string name="setting_cloak_recents_switch">Hide preview</string>
+    <string name="setting_cloak_recents_switch">Masquer l\'aperçu</string>
 
-<string name="setting_cloak_recents_helper">Hides app preview in recent apps and blocks screenshots within the app. This prevents sensitive content from being captured or visible in the app switcher.\n(Default: Disabled)</string>
+    <string name="setting_cloak_recents_helper">Masque l\'aperçu de l\'application dans les applications récentes et bloque les captures d\'écran dans l\'application. Cela empêche le contenu sensible d\'être visible dans la barre des tâches.</string>
 
-<string name="setting_enabled_msg">Enabled</string>
+    <string name="setting_enabled_msg">Activé</string>
 
-<string name="setting_disabled_msg">Disabled</string>
+    <string name="setting_disabled_msg">Désactivé</string>
 
 <string name="essential_permissions_missing">Essential permissions are missing. Please grant them to proceed.</string>
 
@@ -2468,9 +2468,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> has served you well, but &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is calling!&lt;br>Enjoy the latest improvements and a smoother experience—just a tap away.</string>
 
-<string name="setting_eye_color_title">Eye Color</string>
+    <string name="setting_eye_color_title">Couleur des yeux</string>
 
-<string name="setting_eye_color_desc">Choose the avatar eye glow color</string>
+    <string name="setting_eye_color_desc">Choisir la couleur de lueur des yeux de l\'avatar</string>
 
 <string name="eye_color_white" translatable="false">White</string>
 
@@ -2488,9 +2488,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="eye_color_magenta" translatable="false">Magenta</string>
 
-<string name="setting_header_logo_title">Header Logo</string>
+    <string name="setting_header_logo_title">Logo d\'en-tête</string>
 
-<string name="setting_header_logo_desc">Choose the header logo style</string>
+    <string name="setting_header_logo_desc">Choisir le style du logo d\'en-tête</string>
 
 <string name="header_logo_default" translatable="false">FadCam</string>
 
@@ -2530,103 +2530,103 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="changelog_label">What\'s New</string>
 
-<string name="general">General</string>
+    <string name="general">Général</string>
 
-<string name="recording_quick_access">Recording Quick Access</string>
+    <string name="recording_quick_access">Accès rapide à l\'enregistrement</string>
 
-<string name="settings_section_app">App</string>
+    <string name="settings_section_app">Application</string>
 
-<string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_title">Notifications</string>
 
-<string name="settings_notifications_subtitle">Recording &amp; preset</string>
+    <string name="settings_notifications_subtitle">Enregistrement et préréglage</string>
 
-<string name="settings_security_title">Security</string>
+    <string name="settings_security_title">Sécurité</string>
 
-<string name="settings_advanced_subtitle">Motion Lab and power-user controls</string>
+    <string name="settings_advanced_subtitle">Motion Lab et contrôles avancés</string>
 <string name="fadcrypt_title">FadCrypt</string>
 <string name="fadcrypt_row_subtitle">Chiffrez et protégez vos enregistrements</string>
 
-<string name="digital_forensics_title">Digital Forensics</string>
+    <string name="digital_forensics_title">Investigation numérique</string>
 
 <string name="forensic_intelligence_title">Forensic Intelligence</string>
 
-<string name="digital_forensics_row_subtitle">Evidence timeline, identity relink, and smart insights</string>
+    <string name="digital_forensics_row_subtitle">Chronologie des preuves, reliaison d\'identité et analyses intelligentes</string>
 
-<string name="digital_forensics_enable">Enable Digital Forensics</string>
+    <string name="digital_forensics_enable">Activer l\'investigation numérique</string>
 
-<string name="digital_forensics_status_enabled">Enabled (collecting forensic event metadata)</string>
+    <string name="digital_forensics_status_enabled">Activé (collecte des métadonnées d\'événements)</string>
 
-<string name="digital_forensics_status_enabled_short">Enabled</string>
+    <string name="digital_forensics_status_enabled_short">Activé</string>
 
-<string name="digital_forensics_status_disabled">Disabled</string>
+    <string name="digital_forensics_status_disabled">Désactivé</string>
 
-<string name="digital_forensics_event_person">Person Events</string>
+    <string name="digital_forensics_event_person">Événements de personne</string>
 
-<string name="digital_forensics_event_vehicle">Vehicle Events</string>
+    <string name="digital_forensics_event_vehicle">Événements de véhicule</string>
 
-<string name="digital_forensics_event_pet">Pet Events</string>
+    <string name="digital_forensics_event_pet">Événements d\'animal</string>
 
-<string name="digital_forensics_event_dangerous_object">Dangerous Object Tags</string>
+    <string name="digital_forensics_event_dangerous_object">Étiquettes d\'objet dangereux</string>
 
-<string name="digital_forensics_overlay">Show AI Overlay in Live Preview</string>
+    <string name="digital_forensics_overlay">Afficher la superposition IA dans l\'aperçu</string>
 
-<string name="digital_forensics_daily_summary">Daily Summary</string>
+    <string name="digital_forensics_daily_summary">Résumé quotidien</string>
 
-<string name="digital_forensics_heatmap">Heatmap Insights</string>
+    <string name="digital_forensics_heatmap">Analyse par carte de chaleur</string>
 
-<string name="digital_forensics_discord_alerts">Discord Alerts</string>
+    <string name="digital_forensics_discord_alerts">Alertes Discord</string>
 
-<string name="digital_forensics_coming_soon">Planned for a future update.</string>
+    <string name="digital_forensics_coming_soon">Prévu dans une prochaine mise à jour.</string>
 
-<string name="digital_forensics_coming_soon_short">Coming Soon</string>
+    <string name="digital_forensics_coming_soon_short">Bientôt</string>
 
-<string name="digital_forensics_discord_coming_soon_toast">Discord alerts will be added in a future update.</string>
+    <string name="digital_forensics_discord_coming_soon_toast">Les alertes Discord seront ajoutées dans une prochaine mise à jour.</string>
 
-<string name="digital_forensics_helper">Digital Forensics has two parts: live preview overlay and saved evidence. If you only want live visual AI labels, keep Evidence Collection off. If you need forensic history, turn Evidence Collection on and choose what to store.</string>
+    <string name="digital_forensics_helper">L\'investigation numérique comporte deux parties : la superposition dans l\'aperçu en direct et les preuves enregistrées. Si vous ne souhaitez que des étiquettes visuelles en direct, laissez la collecte de preuves désactivée.</string>
 
-<string name="digital_forensics_enable_helper">Think of this as your smart evidence sensor. When enabled, FadCam keeps a timeline of detected activity so you can jump to important moments later.</string>
+    <string name="digital_forensics_enable_helper">Considérez cela comme votre capteur de preuves intelligent. Une fois activé, FadCam conserve une chronologie de l\'activité détectée afin que vous puissiez la consulter plus tard.</string>
 
-<string name="digital_forensics_evidence_enable">Enable Evidence Collection</string>
+    <string name="digital_forensics_evidence_enable">Activer la collecte de preuves</string>
 
-<string name="digital_forensics_evidence_helper">When enabled, detections are written to the forensic database with saved proof frames in real time. Keep this off if you only want live preview labels without storage growth.</string>
+    <string name="digital_forensics_evidence_helper">Une fois activé, les détections sont écrites dans la base de données d\'investigation avec des images de preuve enregistrées en temps réel. Laissez ceci activé si vous souhaitez des preuves vérifiables.</string>
 
-<string name="digital_forensics_capture_scope">Evidence Capture Scope</string>
+    <string name="digital_forensics_capture_scope">Portée de la collecte de preuves</string>
 
-<string name="digital_forensics_scope_both">People and Objects</string>
+    <string name="digital_forensics_scope_both">Personnes et objets</string>
 
-<string name="digital_forensics_scope_people">People only</string>
+    <string name="digital_forensics_scope_people">Personnes uniquement</string>
 
-<string name="digital_forensics_scope_objects">Objects only</string>
+    <string name="digital_forensics_scope_objects">Objets uniquement</string>
 
-<string name="digital_forensics_scope_both_helper">Best for full security evidence: people plus non-person objects.</string>
+    <string name="digital_forensics_scope_both_helper">Idéal pour une preuve de sécurité complète : les personnes et les objets non humains.</string>
 
-<string name="digital_forensics_scope_people_helper">Store only person detections to reduce storage and focus on human activity.</string>
+    <string name="digital_forensics_scope_people_helper">Ne stocker que les détections de personnes pour réduire l\'espace utilisé et se concentrer sur l\'activité humaine.</string>
 
-<string name="digital_forensics_scope_objects_helper">Store only non-person detections (vehicles, pets, objects).</string>
+    <string name="digital_forensics_scope_objects_helper">Ne stocker que les détections non humaines (véhicules, animaux, objets).</string>
 
-<string name="digital_forensics_scope_picker_helper">Choose what should be persisted as evidence. This affects database rows and saved proof frames.</string>
+    <string name="digital_forensics_scope_picker_helper">Choisissez ce qui doit être conservé comme preuve. Cela affecte les lignes de la base de données et les images de preuve enregistrées.</string>
 
-<string name="digital_forensics_motion_lab_dependency">Motion Lab is currently disabled. Forensics recording depends on Motion Lab analysis. Enable Motion Lab first to capture forensic events.</string>
+    <string name="digital_forensics_motion_lab_dependency">Motion Lab est actuellement désactivé. L\'enregistrement d\'investigation dépend de l\'analyse Motion Lab. Activez d\'abord Motion Lab dans Paramètres → Avancé.</string>
 
-<string name="digital_forensics_person_helper">Records events when a person is detected in motion sessions. Best option for home room monitoring and entry-point logs.</string>
+    <string name="digital_forensics_person_helper">Enregistre des événements lorsqu\'une personne est détectée pendant les sessions de mouvement. Meilleure option pour la surveillance d\'une pièce et des points d\'entrée.</string>
 
-<string name="digital_forensics_vehicle_helper">Vehicle tagging needs a dedicated model and is still being expanded. You can keep this off until model support lands.</string>
+    <string name="digital_forensics_vehicle_helper">Le marquage des véhicules nécessite un modèle dédié et est encore en cours d\'extension. Laissez ceci désactivé jusqu\'à ce que ce modèle soit disponible.</string>
 
-<string name="digital_forensics_pet_helper">Pet tagging needs a dedicated model and is still being expanded. Turn on only if you are testing early support.</string>
+    <string name="digital_forensics_pet_helper">Le marquage des animaux nécessite un modèle dédié et est encore en cours d\'extension. Activez uniquement si vous testez un support précoce.</string>
 
-<string name="digital_forensics_dangerous_helper">Advanced safety labeling is optional and strict. Keep this off unless you specifically want high-sensitivity security labels.</string>
+    <string name="digital_forensics_dangerous_helper">Le marquage avancé de sécurité est facultatif et strict. Laissez ceci désactivé sauf si vous souhaitez une sensibilité de sécurité élevée.</string>
 
-<string name="digital_forensics_overlay_helper">When available, this draws simple labels in live preview so you can see what AI is noticing in real time. Turn off for a clean preview.</string>
+    <string name="digital_forensics_overlay_helper">Lorsque disponible, cela dessine des étiquettes simples dans l\'aperçu en direct afin que vous puissiez voir ce que l\'IA remarque en temps réel. Désactivez si vous préférez un aperçu propre.</string>
 
-<string name="digital_forensics_daily_helper">Shows a simple daily report like total events and event types, so you can quickly review activity without opening every video.</string>
+    <string name="digital_forensics_daily_helper">Affiche un rapport quotidien simple comme le total des événements et leurs types, afin de revoir rapidement l\'activité sans ouvrir la chronologie.</string>
 
-<string name="digital_forensics_heatmap_helper">Builds a movement map from detected positions. Brighter zones mean repeated activity in that area of the camera view.</string>
+    <string name="digital_forensics_heatmap_helper">Construit une carte des mouvements à partir des positions détectées. Les zones plus lumineuses indiquent une activité répétée à cet endroit du champ de la caméra.</string>
 
-<string name="digital_forensics_picker_enabled_desc">Turn this option on.</string>
+    <string name="digital_forensics_picker_enabled_desc">Activer cette option.</string>
 
-<string name="digital_forensics_picker_disabled_desc">Turn this option off.</string>
+    <string name="digital_forensics_picker_disabled_desc">Désactiver cette option.</string>
 
-<string name="digital_forensics_picker_switch_label">Enable this option</string>
+    <string name="digital_forensics_picker_switch_label">Activer cette option</string>
 
 <string name="universal_enabled">Enabled</string>
 
@@ -2851,17 +2851,17 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="forensics_copy_done">Evidence details copied</string>
 
-<string name="digital_forensics_preview_title">Live Detection Preview</string>
+    <string name="digital_forensics_preview_title">Aperçu de la détection en direct</string>
 
-<string name="digital_forensics_preview_subtitle">Simulated overlay preview so users understand labels, confidence, and evidence framing.</string>
+    <string name="digital_forensics_preview_subtitle">Aperçu simulé de la superposition pour comprendre les étiquettes, la confiance et le cadrage des preuves.</string>
 
-<string name="settings_watermark_subtitle">Overlay branding mode</string>
+    <string name="settings_watermark_subtitle">Mode d\'incrustation de l\'image de marque</string>
 
-<string name="prefs_import_export_title">Import / Export</string>
+    <string name="prefs_import_export_title">Importer / Exporter</string>
 
-<string name="prefs_import_export_subtitle">Backup, restore, reset</string>
+    <string name="prefs_import_export_subtitle">Sauvegarder, restaurer, réinitialiser</string>
 
-<string name="about_version_update_licenses">Version, update, licenses</string>
+    <string name="about_version_update_licenses">Version, mise à jour, licences</string>
 
 <string name="share_feedback">Share feedback</string>
 
@@ -3414,7 +3414,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="motion_lab_title">Laboratoire de mouvement</string>
 
-<string name="motion_lab_row_subtitle">Smart event recording for CCTV-style use</string>
+    <string name="motion_lab_row_subtitle">Enregistrement intelligent d\'événements pour un usage type vidéosurveillance</string>
 
 <string name="automation_title">Automatisation</string>
 <string name="automation_row_subtitle">Mapping de boutons, télécommandes Bluetooth, touches de volume</string>
@@ -3432,105 +3432,105 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="profiles_title">Profils</string>
 <string name="profiles_row_subtitle">Sauvegarder et charger des réglages d\'enregistrement instantanément</string>
 
-<string name="motion_lab_enable">Enable Motion Recording</string>
+    <string name="motion_lab_enable">Activer l\'enregistrement sur mouvement</string>
 
-<string name="motion_lab_enable_sensor">Enable Motion Sensor</string>
+    <string name="motion_lab_enable_sensor">Activer le capteur de mouvement</string>
 
-<string name="motion_lab_status_enabled">Active (records only when needed)</string>
+    <string name="motion_lab_status_enabled">Actif (enregistre uniquement en cas de besoin)</string>
 
-<string name="motion_lab_status_disabled">Disabled</string>
+    <string name="motion_lab_status_disabled">Désactivé</string>
 
-<string name="motion_lab_trigger_mode">Trigger Mode</string>
+    <string name="motion_lab_trigger_mode">Mode de déclenchement</string>
 
-<string name="motion_lab_trigger_mode_helper">Choose what should start recording. If you are unsure, keep Any Motion.</string>
+    <string name="motion_lab_trigger_mode_helper">Choisissez ce qui doit déclencher l\'enregistrement. En cas de doute, gardez Tout mouvement.</string>
 
-<string name="motion_lab_trigger_any_motion">Any Motion</string>
+    <string name="motion_lab_trigger_any_motion">Tout mouvement</string>
 
-<string name="motion_lab_trigger_any_motion_desc">Starts when movement is detected, like a normal CCTV motion camera.</string>
+    <string name="motion_lab_trigger_any_motion_desc">Démarre lorsqu\'un mouvement est détecté, comme une caméra de surveillance classique.</string>
 
-<string name="motion_lab_trigger_person_confirmed">Person Confirmed</string>
+    <string name="motion_lab_trigger_person_confirmed">Personne confirmée</string>
 
-<string name="motion_lab_trigger_person_confirmed_desc">Starts only when movement looks like a person. Helps reduce false alerts from fan/shadows.</string>
+    <string name="motion_lab_trigger_person_confirmed_desc">Démarre uniquement lorsque le mouvement ressemble à une personne. Aide à réduire les fausses alertes dues aux ventilateurs ou aux ombres.</string>
 
-<string name="motion_lab_sensitivity">Sensitivity</string>
+    <string name="motion_lab_sensitivity">Sensibilité</string>
 
-<string name="motion_lab_sensitivity_hint">Think of this like a motion \"hearing\" knob. Higher reacts to smaller movement (like a hand near the edge). Lower ignores tiny movement. Keep the default 80 for most rooms.</string>
+    <string name="motion_lab_sensitivity_hint">Considérez cela comme un réglage de \"sensibilité\" au mouvement. Plus la valeur est élevée, plus les petits mouvements sont détectés (comme une main près du bord). Plus elle est basse, plus il faut de mouvement.</string>
 
-<string name="motion_lab_analysis_fps">Analysis FPS</string>
+    <string name="motion_lab_analysis_fps">Images/s d\'analyse</string>
 
 <string name="motion_lab_analysis_helper">How often AI checks the scene every second. More checks react faster, but also use more battery and can heat the phone. For EfficientDet multi-class detection, keep around 6 fps for daily use (5-8 is the reliable zone).</string>
 
-<string name="motion_lab_analysis_2_desc">Power saving, slower response.</string>
+    <string name="motion_lab_analysis_2_desc">Économie d\'énergie, réaction plus lente.</string>
 
-<string name="motion_lab_analysis_3_desc">Balanced default.</string>
+    <string name="motion_lab_analysis_3_desc">Équilibré par défaut.</string>
 
-<string name="motion_lab_analysis_5_desc">Faster response, more CPU.</string>
+    <string name="motion_lab_analysis_5_desc">Réaction plus rapide, plus de CPU.</string>
 
-<string name="motion_lab_debounce">Debounce</string>
+    <string name="motion_lab_debounce">Anti-rebond</string>
 
-<string name="motion_lab_debounce_hint">A short confirmation delay before recording starts. Think of it like waiting a tiny moment to confirm the movement is real. Lower starts faster, higher avoids false starts. Keep around 220 ms for most rooms.</string>
+    <string name="motion_lab_debounce_hint">Un court délai de confirmation avant le début de l\'enregistrement. C\'est comme attendre un instant pour confirmer que le mouvement est réel.</string>
 
-<string name="motion_lab_post_roll">Post-roll</string>
+    <string name="motion_lab_post_roll">Post-enregistrement</string>
 
-<string name="motion_lab_post_roll_hint">How long recording continues after movement stops. Example: if someone leaves the room, this keeps recording so the ending is not cut off. Keep around 10 s for most rooms.</string>
+    <string name="motion_lab_post_roll_hint">Durée pendant laquelle l\'enregistrement continue après l\'arrêt du mouvement. Par exemple, si quelqu\'un quitte la pièce, cela continue d\'enregistrer quelques secondes de plus.</string>
 
-<string name="motion_lab_pre_roll">Pre-roll</string>
+    <string name="motion_lab_pre_roll">Pré-enregistrement</string>
 
-<string name="motion_lab_pre_roll_hint">How many seconds before the trigger we try to include. Example: if someone appears suddenly, pre-roll helps include the moment right before entry. Keep around 2 s for most rooms.</string>
+    <string name="motion_lab_pre_roll_hint">Combien de secondes avant le déclenchement nous essayons d\'inclure. Par exemple, si quelqu\'un apparaît soudainement, le pré-enregistrement aide à capturer le début.</string>
 
-<string name="motion_lab_set_value_row_title">Set value</string>
+    <string name="motion_lab_set_value_row_title">Définir la valeur</string>
 
-<string name="motion_lab_set_value_row_subtitle">Current value: %1$d</string>
+    <string name="motion_lab_set_value_row_subtitle">Valeur actuelle : %1$d</string>
 
-<string name="motion_lab_auto_torch">Auto Torch on Motion</string>
+    <string name="motion_lab_auto_torch">Lampe automatique sur mouvement</string>
 
-<string name="motion_lab_auto_torch_helper">Turns flashlight ON when recording starts from motion, and OFF when recording pauses. Useful for dark rooms.</string>
+    <string name="motion_lab_auto_torch_helper">Allume la lampe lorsque l\'enregistrement démarre sur un mouvement, et l\'éteint lorsque l\'enregistrement est en pause. Utile pour les pièces sombres.</string>
 
-<string name="motion_lab_debug_title">Live Motion Monitor</string>
+    <string name="motion_lab_debug_title">Moniteur de mouvement en direct</string>
 
-<string name="motion_lab_debug_state_placeholder">State: -</string>
+    <string name="motion_lab_debug_state_placeholder">État : -</string>
 
-<string name="motion_lab_debug_score_placeholder">Score raw/smoothed: -</string>
+    <string name="motion_lab_debug_score_placeholder">Score brut/lissé : -</string>
 
-<string name="motion_lab_debug_threshold_placeholder">Threshold start/stop: -</string>
+    <string name="motion_lab_debug_threshold_placeholder">Seuil départ/arrêt : -</string>
 
-<string name="motion_lab_debug_action_placeholder">Last action: -</string>
+    <string name="motion_lab_debug_action_placeholder">Dernière action : -</string>
 
-<string name="motion_lab_debug_person_placeholder">Person: -</string>
+    <string name="motion_lab_debug_person_placeholder">Personne : -</string>
 
-<string name="motion_lab_debug_metrics_placeholder">Area/Strong/Mean/BG/Max/Global: -</string>
+    <string name="motion_lab_debug_metrics_placeholder">Zone/Fort/Moyenne/Fond/Max/Global : -</string>
 
 <string name="motion_lab_debug_frame">Live analyzer frame preview</string>
 
-<string name="motion_lab_debug_copy_snapshot">Copy monitor snapshot</string>
+    <string name="motion_lab_debug_copy_snapshot">Copier l\'instantané du moniteur</string>
 
-<string name="motion_lab_debug_copy_done">Motion snapshot copied</string>
+    <string name="motion_lab_debug_copy_done">Instantané de mouvement copié</string>
 
-<string name="motion_lab_debug_no_snapshot">No motion snapshot is available yet.</string>
+    <string name="motion_lab_debug_no_snapshot">Aucun instantané de mouvement disponible pour l\'instant.</string>
 
-<string name="motion_lab_debug_score_value">Score raw/smoothed: %1$.3f / %2$.3f</string>
+    <string name="motion_lab_debug_score_value">Score brut/lissé : %1$.3f / %2$.3f</string>
 
-<string name="motion_lab_debug_threshold_value">Threshold start/stop: %1$.3f / %2$.3f</string>
+    <string name="motion_lab_debug_threshold_value">Seuil départ/arrêt : %1$.3f / %2$.3f</string>
 
-<string name="motion_lab_debug_person_value">Detected: %1$s (%2$.3f) • Person: %3$s (%4$.3f)</string>
+    <string name="motion_lab_debug_person_value">Détecté : %1$s (%2$.3f) • Personne : %3$s (%4$.3f)</string>
 
-<string name="motion_lab_debug_metrics_value">Area %1$.3f, Strong %2$.3f, Mean %3$.3f, BG %4$.3f, Max %5$.3f, Global %6$s</string>
+    <string name="motion_lab_debug_metrics_value">Zone %1$.3f, Fort %2$.3f, Moyenne %3$.3f, Fond %4$.3f, Max %5$.3f, Global %6$s</string>
 
-<string name="motion_lab_info_cd">Motion Lab info</string>
+    <string name="motion_lab_info_cd">Informations sur Motion Lab</string>
 
-<string name="motion_lab_info_title">Auto Record on Motion</string>
+    <string name="motion_lab_info_title">Enregistrement auto sur mouvement</string>
 
-<string name="motion_lab_info_body">This is FadCam\'s Auto Record on Motion feature.\n\nHow it works in simple words:\n- Your camera stays active and analyzes frames on-device in real time.\n- The on-device machine learning model and motion logic look for movement.\n- When valid motion is detected, recording starts/resumes.\n- Recording keeps going while motion continues.\n- After motion stops, Post-roll keeps recording for your selected extra seconds.\n- Then recording pauses and waits for the next motion event.\n\nWhen recording is paused, the app is still analyzing frames in memory, but it is not writing new video data until motion is detected again.\n\nHow to use (most users):\n- Keep all options at default values.\n- Turn ON Motion Sensor on this screen.\n- Go to Home tab and start recording normally.\n- Motion-based auto record will run automatically.\n\nEasy test from far distance:\n- Turn ON Auto Torch on this screen.\n- Start recording from Home tab.\n- Place the phone tilted on a table or shelf facing the room.\n- Leave the room, then enter and walk in.\n- Torch turning ON helps you instantly notice from far away that recording started.\n- Recording will continue for your selected Post-roll duration after motion stops.\n\nTip: This feature runs continuously, so very high advanced values can increase heat and can reduce device health over time. For long sessions, keep defaults unless you have a specific reason.</string>
+    <string name="motion_lab_info_body">Ceci est la fonction d\'enregistrement automatique sur mouvement de FadCam.\n\nEn termes simples :\n- Votre caméra reste active et surveille les mouvements.\n- Lorsqu\'un mouvement significatif est détecté, l\'enregistrement démarre automatiquement.\n- Lorsque le mouvement cesse, l\'enregistrement s\'arrête après un court délai.</string>
 
-<string name="motion_lab_percent_value">%1$d%%</string>
+    <string name="motion_lab_percent_value">%1$d %%</string>
 
-<string name="motion_lab_fps_value">%1$d fps</string>
+    <string name="motion_lab_fps_value">%1$d ips</string>
 
-<string name="motion_lab_ms_value">%1$d ms</string>
+    <string name="motion_lab_ms_value">%1$d ms</string>
 
-<string name="motion_lab_seconds_value">%1$d s</string>
+    <string name="motion_lab_seconds_value">%1$d s</string>
 
-<string name="motion_lab_footer">Customize the controls above only if you need special behavior. For most setups, defaults are the safest and most reliable choice.</string>
+    <string name="motion_lab_footer">Ne personnalisez les contrôles ci-dessus que si vous avez besoin d\'un comportement particulier. Pour la plupart des configurations, les valeurs par défaut sont les plus sûres et les plus fiables.</string>
 
 <string name="lab_hide_thumbnails_title">Classified Mode</string>
 
@@ -3644,35 +3644,35 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="watch_fullscreen_not_recording">Not recording</string>
 
-<string name="screen_rec_settings_title">Screen Recording</string>
+    <string name="screen_rec_settings_title">Enregistrement d\'écran</string>
 
-<string name="screen_rec_settings_subtitle">Quality, audio &amp; output settings</string>
+    <string name="screen_rec_settings_subtitle">Qualité, audio et paramètres de sortie</string>
 
-<string name="screen_rec_resolution">Resolution</string>
+    <string name="screen_rec_resolution">Résolution</string>
 
-<string name="screen_rec_framerate">Frame Rate</string>
+    <string name="screen_rec_framerate">Fréquence d\'images</string>
     <string name="screen_rec_codec">Codec</string>
     <string name="note_screen_codec">Choisissez le codec d’enregistrement d’écran\n(Par défaut : %1$s)\nAstuce : H.265 (HEVC) produit des fichiers plus petits à qualité égale. Si cet appareil n’a pas d’encodeur HEVC utilisable, FadCam enregistre automatiquement en H.264.</string>
 
-<string name="screen_rec_bitrate">Bitrate</string>
+    <string name="screen_rec_bitrate">Débit</string>
 
-<string name="screen_rec_orientation">Orientation</string>
+    <string name="screen_rec_orientation">Orientation</string>
 
-<string name="screen_rec_bitrate_mode_auto">Auto (VBR)</string>
+    <string name="screen_rec_bitrate_mode_auto">Auto (VBR)</string>
 
-<string name="screen_rec_bitrate_mode_manual">Manual (CBR)</string>
+    <string name="screen_rec_bitrate_mode_manual">Manuel (CBR)</string>
 
-<string name="screen_rec_bitrate_helper">VBR adapts to content complexity. CBR uses a fixed target bitrate.</string>
+    <string name="screen_rec_bitrate_helper">Le VBR s\'adapte à la complexité du contenu. Le CBR utilise un débit cible fixe.</string>
 
-<string name="screen_rec_bitrate_range">1 \u2013 50 Mbps</string>
+    <string name="screen_rec_bitrate_range">1 \u2013 50 Mbps</string>
 
-<string name="screen_rec_bitrate_low_hint">Lower values save storage</string>
+    <string name="screen_rec_bitrate_low_hint">Des valeurs plus basses économisent du stockage</string>
 
-<string name="screen_rec_bitrate_high_hint">Higher values improve quality</string>
+    <string name="screen_rec_bitrate_high_hint">Des valeurs plus hautes améliorent la qualité</string>
 
-<string name="screen_rec_orientation_portrait">Portrait</string>
+    <string name="screen_rec_orientation_portrait">Portrait</string>
 
-<string name="screen_rec_orientation_landscape">Landscape</string>
+    <string name="screen_rec_orientation_landscape">Paysage</string>
 <!-- screen_rec_orientation_auto -->
 <string name="screen_rec_orientation_auto">Automatique</string>
 <!-- screen_rec_orientation_auto_value -->
@@ -4265,7 +4265,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <!-- Settings titles -->
     <string name="settings_behavior_title">Comportement</string>
-    <string name="settings_onboarding_title">Onboarding</string>
+    <string name="settings_onboarding_title">Présentation</string>
     <string name="settings_auto_update_check">Vérification automatique des mises à jour</string>
     <string name="settings_location_privacy_title">Localisation et confidentialité</string>
     <string name="settings_embed_location_metadata">Intégrer les métadonnées de localisation</string>
@@ -4991,4 +4991,31 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="shortcut_camera_switch">Changer</string>
     <string name="shortcut_camera_switch_long">Changer de caméra avant/arrière</string>
     <string name="shortcut_purpose_camera_switch">Ce raccourci bascule entre la caméra avant et arrière — en direct pendant un enregistrement, ou comme caméra mémorisée pour le suivant.</string>
+    <string name="settings_search_label">Rechercher</string>
+    <string name="settings_search_coming_soon">La recherche arrive bientôt.</string>
+    <string name="prefs_preview_ready">%1$d réglages prêts à être importés</string>
+    <string name="digital_forensics_slow_device_notice">Le GPU de ce téléphone prend environ %1$d s par détection, ce qui est trop lent pour analyser chaque image. Les preuves sont tout de même collectées, mais à un rythme réduit.</string>
+    <string name="motion_lab_analysis_resolution">Résolution de l\'analyseur</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Charge CPU la plus faible. Détecte les mouvements importants et proches ; les détails lointains sont plus grossiers.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Équilibré (par défaut). Plus de détails au loin tout en restant en temps réel.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Détails les plus fins pour les sujets petits ou éloignés. Charge CPU la plus élevée ; peut réduire la cadence d\'analyse sur les appareils lents.</string>
+    <string name="motion_lab_analysis_resolution_hint">Résolution de l\'image analysée par le détecteur de mouvement. Le champ de vision complet de la caméra est toujours analysé ; seule la résolution de l\'analyse change.</string>
+    <string name="motion_lab_ai_interval">Intervalle de détection</string>
+    <string name="motion_lab_ai_interval_hint">Fréquence à laquelle les objets et les personnes sont reconnus. Automatique s\'adapte à la vitesse mesurée de ce téléphone. Une valeur fixe impose un intervalle constant.</string>
+    <string name="motion_lab_ai_interval_auto">Automatique</string>
+    <string name="motion_lab_ai_interval_value">%1$d ms</string>
+    <string name="screen_rec_resolution_value">1920×1080</string>
+    <string name="screen_rec_framerate_value">30 ips</string>
+    <string name="screen_rec_bitrate_value">8 Mbps</string>
+    <string name="open_source_licenses_title">Licences open source</string>
+    <string name="open_source_licenses_row_title">Licences tierces</string>
+    <string name="open_source_licenses_row_subtitle">Bibliothèques qui composent cette version</string>
+    <string name="open_source_licenses_summary">%1$d bibliothèques réparties sur %2$d types de licences. Touchez une licence pour la lire.</string>
+    <string name="open_source_licenses_expand">Afficher le texte de la licence</string>
+    <string name="open_source_licenses_unavailable">Les informations de licence sont absentes de cette version.</string>
+    <string name="open_source_licenses_external_terms">Ces conditions ne peuvent pas être intégrées et sont disponibles en ligne :</string>
+    <string name="open_source_licenses_no_text">Ces conditions ne sont pas redistribuables et aucune copie en ligne n\'est enregistrée.</string>
+    <string name="open_source_licenses_footer">FadCam est lui-même sous licence GPL-3.0. Les mentions ci-dessus couvrent le code tiers sur lequel il repose.</string>
+    <string name="settings_tab_fadcam">FadCam</string>
+    <string name="settings_tab_fadrec">FadRec</string>
 </resources>
