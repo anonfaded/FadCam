@@ -147,7 +147,6 @@
                 <LinearLayout
                     android:id="@+id/row_asset_source"
                     style="@style/SettingsGroupRow"
-                    android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
                     android:paddingStart="16dp"
