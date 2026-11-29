@@ -845,19 +845,19 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="display_settings_title">Display</string>
 
-<string name="video_menu_save_helper_downloads_fadcam">Video will be saved to Downloads/FadCam</string>
+    <string name="video_menu_save_helper_downloads_fadcam">La vidéo sera enregistrée dans Downloads/FadCam</string>
 
-<string name="video_menu_save_copy_or_move_title">Save to Gallery</string>
+    <string name="video_menu_save_copy_or_move_title">Enregistrer dans la galerie</string>
 
-<string name="video_menu_save_copy">Copy to Gallery</string>
+    <string name="video_menu_save_copy">Copier dans la galerie</string>
 
-<string name="video_menu_save_copy_desc">Create a copy in Downloads/FadCam (original file kept)</string>
+    <string name="video_menu_save_copy_desc">Créer une copie dans Downloads/FadCam (le fichier d\'origine est conservé)</string>
 
-<string name="video_menu_save_move">Move to Gallery</string>
+    <string name="video_menu_save_move">Déplacer vers la galerie</string>
 
-<string name="video_menu_save_move_desc">Move file to Downloads/FadCam (saves storage space)</string>
+    <string name="video_menu_save_move_desc">Déplacer le fichier vers Downloads/FadCam (économise de l\'espace)</string>
 
-<string name="video_menu_save_longpress_helper">Long press "Save to Gallery" to choose between copy or move</string>
+    <string name="video_menu_save_longpress_helper">Appuyez longuement sur « Enregistrer dans la galerie » pour choisir entre copier et déplacer</string>
 
 <string name="watch_video_saved_toast">Saved to Downloads/FadCam</string>
 
@@ -891,123 +891,123 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="background_restore_progress">Restoring %1$s in background…</string>
 
-<string name="records_delete_notification_channel_name">Deletion Progress</string>
+    <string name="records_delete_notification_channel_name">Progression de la suppression</string>
 
-<string name="records_delete_notification_channel_desc">Progress and results for background deletion in Records.</string>
+    <string name="records_delete_notification_channel_desc">Progression et résultats de la suppression en arrière-plan dans Enregistrements.</string>
 
-<string name="records_delete_notification_title">Deleting recordings</string>
+    <string name="records_delete_notification_title">Suppression des enregistrements</string>
 
-<string name="records_delete_notification_progress_text">%1$d of %2$d complete • %3$s</string>
+    <string name="records_delete_notification_progress_text">%1$d sur %2$d terminés • %3$s</string>
 
-<string name="records_delete_notification_summary_text">Deleted %1$d • Failed %2$d</string>
+    <string name="records_delete_notification_summary_text">Supprimés %1$d • Échoués %2$d</string>
 
-<string name="records_save_notification_summary_text_copy">Saved %1$d • Failed %2$d</string>
+    <string name="records_save_notification_summary_text_copy">Enregistrés %1$d • Échoués %2$d</string>
 
-<string name="records_save_notification_summary_text_move">Moved %1$d • Failed %2$d</string>
+    <string name="records_save_notification_summary_text_move">Déplacés %1$d • Échoués %2$d</string>
 
-<string name="records_save_notification_summary_text_export">Exported %1$d • Failed %2$d</string>
+    <string name="records_save_notification_summary_text_export">Exportés %1$d • Échoués %2$d</string>
 
-<string name="records_delete_notification_complete_success">Deletion complete</string>
+    <string name="records_delete_notification_complete_success">Suppression terminée</string>
 
-<string name="records_delete_notification_complete_partial">Deletion finished with issues</string>
+    <string name="records_delete_notification_complete_partial">Suppression terminée avec des problèmes</string>
 
-<string name="records_delete_notification_complete_failed">Deletion failed</string>
+    <string name="records_delete_notification_complete_failed">Échec de la suppression</string>
 
-<string name="records_delete_notification_cancelled">Deletion cancelled</string>
+    <string name="records_delete_notification_cancelled">Suppression annulée</string>
 
-<string name="records_delete_notification_cancel">Cancel</string>
+    <string name="records_delete_notification_cancel">Annuler</string>
 
-<string name="records_save_notification_title_copy">Saving to gallery</string>
+    <string name="records_save_notification_title_copy">Enregistrement dans la galerie</string>
 
-<string name="records_save_notification_title_move">Moving to gallery</string>
+    <string name="records_save_notification_title_move">Déplacement vers la galerie</string>
 
-<string name="records_save_notification_title_export">Exporting</string>
+    <string name="records_save_notification_title_export">Exportation</string>
 
-<string name="records_save_notification_complete_success_copy">Save complete</string>
+    <string name="records_save_notification_complete_success_copy">Enregistrement terminé</string>
 
-<string name="records_save_notification_complete_success_move">Move complete</string>
+    <string name="records_save_notification_complete_success_move">Déplacement terminé</string>
 
-<string name="records_save_notification_complete_success_export">Export complete</string>
+    <string name="records_save_notification_complete_success_export">Exportation terminée</string>
 
-<string name="records_save_notification_complete_partial">Save finished with issues</string>
+    <string name="records_save_notification_complete_partial">Enregistrement terminé avec des problèmes</string>
 
-<string name="records_save_notification_complete_failed">Save failed</string>
+    <string name="records_save_notification_complete_failed">Échec de l\'enregistrement</string>
 
-<string name="records_save_notification_cancelled">Save cancelled</string>
+    <string name="records_save_notification_cancelled">Enregistrement annulé</string>
 
-<string name="records_delete_error_invalid_item">Could not delete one of the selected items.</string>
+    <string name="records_delete_error_invalid_item">Impossible de supprimer l\'un des éléments sélectionnés.</string>
 
-<string name="records_delete_error_failed_item">Could not delete %1$s.</string>
+    <string name="records_delete_error_failed_item">Impossible de supprimer %1$s.</string>
 
-<string name="records_save_error_failed_item">Couldn\'t save %1$s.</string>
+    <string name="records_save_error_failed_item">Impossible d\'enregistrer %1$s.</string>
 
-<string name="records_save_error_create_destination">Couldn\'t create destination folder.</string>
+    <string name="records_save_error_create_destination">Impossible de créer le dossier de destination.</string>
 
-<string name="records_save_error_open_source">Couldn\'t read source file.</string>
+    <string name="records_save_error_open_source">Impossible de lire le fichier source.</string>
 
-<string name="records_save_error_delete_original">Copied, but couldn\'t remove original file.</string>
+    <string name="records_save_error_delete_original">Copié, mais impossible de supprimer le fichier d\'origine.</string>
 
-<string name="records_delete_header_default_title">Deleting recordings</string>
+    <string name="records_delete_header_default_title">Suppression des enregistrements</string>
 
-<string name="records_delete_header_action_ok">OK</string>
+    <string name="records_delete_header_action_ok">OK</string>
 
-<string name="records_delete_header_action_cancel">Cancel</string>
+    <string name="records_delete_header_action_cancel">Annuler</string>
 
-<string name="records_delete_header_done_success">Deletion complete</string>
+    <string name="records_delete_header_done_success">Suppression terminée</string>
 
-<string name="records_delete_header_done_partial">Deletion finished with issues</string>
+    <string name="records_delete_header_done_partial">Suppression terminée avec des problèmes</string>
 
-<string name="records_delete_header_done_failed">Deletion failed</string>
+    <string name="records_delete_header_done_failed">Échec de la suppression</string>
 
-<string name="records_delete_header_done_body_success">%1$d item(s) removed.</string>
+    <string name="records_delete_header_done_body_success">%1$d élément(s) supprimé(s).</string>
 
-<string name="records_delete_header_done_body_partial">%1$d removed • %2$d failed.</string>
+    <string name="records_delete_header_done_body_partial">%1$d supprimé(s) • %2$d échoué(s).</string>
 
-<string name="records_delete_header_done_body_failed">%1$d item(s) failed.</string>
+    <string name="records_delete_header_done_body_failed">%1$d élément(s) en échec.</string>
 
-<string name="records_delete_header_preparing">Preparing deletion…</string>
+    <string name="records_delete_header_preparing">Préparation de la suppression…</string>
 
-<string name="records_save_header_preparing_copy">Preparing save…</string>
+    <string name="records_save_header_preparing_copy">Préparation de l\'enregistrement…</string>
 
-<string name="records_save_header_preparing_move">Preparing move…</string>
+    <string name="records_save_header_preparing_move">Préparation du déplacement…</string>
 
-<string name="records_save_header_preparing_export">Preparing export…</string>
+    <string name="records_save_header_preparing_export">Préparation de l\'exportation…</string>
 
-<string name="records_delete_header_working">Working…</string>
+    <string name="records_delete_header_working">En cours…</string>
 
-<string name="records_delete_header_finishing">Finishing…</string>
+    <string name="records_delete_header_finishing">Finalisation…</string>
 
-<string name="records_delete_header_dismiss_hint">Tap OK to dismiss</string>
+    <string name="records_delete_header_dismiss_hint">Touchez OK pour fermer</string>
 
-<string name="records_delete_header_eta_seconds">ETA %1$ds</string>
+    <string name="records_delete_header_eta_seconds">Restant %1$ds</string>
 
-<string name="records_delete_header_eta_minutes">ETA %1$dm %2$02ds</string>
+    <string name="records_delete_header_eta_minutes">Restant %1$dm %2$02ds</string>
 
-<string name="records_delete_header_summary">%1$d of %2$d complete • %3$d failed</string>
+    <string name="records_delete_header_summary">%1$d sur %2$d terminés • %3$d échoués</string>
 
-<string name="records_delete_header_running_summary">%1$d done • %2$d failed</string>
+    <string name="records_delete_header_running_summary">%1$d faits • %2$d échoués</string>
 
-<string name="records_delete_header_issue_prefix">Issue: %1$s</string>
+    <string name="records_delete_header_issue_prefix">Problème : %1$s</string>
 
-<string name="records_save_header_done_success_copy">Save complete</string>
+    <string name="records_save_header_done_success_copy">Enregistrement terminé</string>
 
-<string name="records_save_header_done_success_move">Move complete</string>
+    <string name="records_save_header_done_success_move">Déplacement terminé</string>
 
-<string name="records_save_header_done_success_export">Export complete</string>
+    <string name="records_save_header_done_success_export">Exportation terminée</string>
 
-<string name="records_save_header_done_partial">Save finished with issues</string>
+    <string name="records_save_header_done_partial">Enregistrement terminé avec des problèmes</string>
 
-<string name="records_save_header_done_failed">Save failed</string>
+    <string name="records_save_header_done_failed">Échec de l\'enregistrement</string>
 
-<string name="records_save_header_done_body_success_copy">%1$d item(s) saved to gallery.</string>
+    <string name="records_save_header_done_body_success_copy">%1$d élément(s) enregistré(s) dans la galerie.</string>
 
-<string name="records_save_header_done_body_success_move">%1$d item(s) moved to gallery.</string>
+    <string name="records_save_header_done_body_success_move">%1$d élément(s) déplacé(s) vers la galerie.</string>
 
-<string name="records_save_header_done_body_success_export">%1$d item(s) exported.</string>
+    <string name="records_save_header_done_body_success_export">%1$d élément(s) exporté(s).</string>
 
-<string name="records_save_header_done_body_partial">%1$d done • %2$d failed.</string>
+    <string name="records_save_header_done_body_partial">%1$d fait(s) • %2$d échoué(s).</string>
 
-<string name="records_save_header_done_body_failed">%1$d item(s) failed.</string>
+    <string name="records_save_header_done_body_failed">%1$d élément(s) en échec.</string>
 
 <plurals name="records_delete_header_running_title">
         <item quantity="one">Deleting %d item</item>
@@ -1039,43 +1039,43 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
         <item quantity="other">Deleting %d items in background.</item>
     </plurals>
 
-<string name="video_menu_info">Info</string>
+    <string name="video_menu_info">Informations</string>
 
-<string name="video_menu_copy_filename">Copy Filename</string>
+    <string name="video_menu_copy_filename">Copier le nom du fichier</string>
 
-<string name="video_info_file_name">File Name</string>
+    <string name="video_info_file_name">Nom du fichier</string>
 
-<string name="video_info_file_size">File Size</string>
+    <string name="video_info_file_size">Taille du fichier</string>
 
-<string name="video_info_file_path">File Path</string>
+    <string name="video_info_file_path">Chemin du fichier</string>
 
-<string name="video_info_last_modified">Last Modified</string>
+    <string name="video_info_last_modified">Dernière modification</string>
 
-<string name="video_info_duration">Duration</string>
+    <string name="video_info_duration">Durée</string>
 
-<string name="video_info_resolution">Resolution</string>
+    <string name="video_info_resolution">Résolution</string>
 
-<string name="video_info_fps">Frame Rate</string>
+    <string name="video_info_fps">Fréquence d\'images</string>
 
-<string name="video_info_codec">Codec</string>
+    <string name="video_info_codec">Codec</string>
 
-<string name="video_info_bitrate">Bitrate</string>
+    <string name="video_info_bitrate">Débit</string>
 
-<string name="video_info_geotag">Location</string>
+    <string name="video_info_geotag">Lieu</string>
 
-<string name="video_info_copy_clipboard">Copy to Clipboard</string>
+    <string name="video_info_copy_clipboard">Copier dans le presse-papiers</string>
 
-<string name="video_info_copy_subtitle">Copy video information</string>
+    <string name="video_info_copy_subtitle">Copier les informations de la vidéo</string>
 
-<string name="video_info_unknown">Unknown</string>
+    <string name="video_info_unknown">Inconnu</string>
 
-<string name="video_info_no_location">No location data</string>
+    <string name="video_info_no_location">Aucune donnée de localisation</string>
 
-<string name="video_menu_mark_viewed">Mark as Viewed</string>
+    <string name="video_menu_mark_viewed">Marquer comme vu</string>
 
-<string name="video_menu_mark_unviewed">Mark as Unviewed</string>
+    <string name="video_menu_mark_unviewed">Marquer comme non vu</string>
 
-<string name="video_menu_open_with">Open with...</string>
+    <string name="video_menu_open_with">Ouvrir avec…</string>
 
 <string name="chooser_open_with">Open with</string>
 
@@ -1095,156 +1095,156 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="photo_capture_preview_unavailable">Preview is not available</string>
 
-<string name="video_menu_upload_faddrive">Upload to FadDrive</string>
+    <string name="video_menu_upload_faddrive">Envoyer vers FadDrive</string>
 
-<string name="records_filter_all">All</string>
+    <string name="records_filter_all">Tout</string>
 <string name="mode_all">Tout</string>
 
 <string name="records_filter_camera">FadCam</string>
 
-<string name="records_filter_dual">Dual</string>
+    <string name="records_filter_dual">Duo</string>
 
 <string name="records_filter_screen">FadRec</string>
 
 <string name="records_filter_faditor">Faditor</string>
 
-<string name="records_filter_stream">Stream</string>
+    <string name="records_filter_stream">Flux</string>
 
 <string name="records_filter_shot">FadShot</string>
 
 <string name="records_filter_camera_all">All</string>
 
-<string name="records_filter_camera_back">Back</string>
+    <string name="records_filter_camera_back">Arrière</string>
 
-<string name="records_filter_camera_front">Front</string>
+    <string name="records_filter_camera_front">Avant</string>
 
 <string name="records_filter_camera_dual">Dual</string>
 
-<string name="records_filter_faditor_all">All</string>
+    <string name="records_filter_faditor_all">Tout</string>
 
-<string name="records_filter_faditor_converted">Converted</string>
+    <string name="records_filter_faditor_converted">Converti</string>
 
-<string name="records_filter_faditor_merge">Merge</string>
+    <string name="records_filter_faditor_merge">Fusion</string>
 
-<string name="records_filter_shot_all">All</string>
+    <string name="records_filter_shot_all">Tout</string>
 
-<string name="records_filter_miniapps_all">All</string>
+    <string name="records_filter_miniapps_all">Tout</string>
 
-<string name="records_filter_shot_back">Back</string>
+    <string name="records_filter_shot_back">Arrière</string>
 
-<string name="records_filter_shot_selfie">Selfie</string>
+    <string name="records_filter_shot_selfie">Selfie</string>
 
 <string name="records_filter_shot_fadrec">FadRec</string>
 
-<string name="records_filter_checklist_desc">Toggle selection mode</string>
+    <string name="records_filter_checklist_desc">Activer le mode sélection</string>
 
-<string name="records_filter_helper_camera_all">Camera recordings (Back, Front, Dual)</string>
+    <string name="records_filter_helper_camera_all">Enregistrements caméra (arrière, avant, duo)</string>
 
-<string name="records_filter_helper_camera_back">Captured with back camera</string>
+    <string name="records_filter_helper_camera_back">Capturé avec la caméra arrière</string>
 
-<string name="records_filter_helper_camera_front">Captured with front camera (selfie)</string>
+    <string name="records_filter_helper_camera_front">Capturé avec la caméra avant (selfie)</string>
 
-<string name="records_filter_helper_camera_dual">Captured with dual camera mode</string>
+    <string name="records_filter_helper_camera_dual">Capturé en mode caméra duo</string>
 
-<string name="records_filter_helper_dual">Dual camera recordings</string>
+    <string name="records_filter_helper_dual">Enregistrements caméra duo</string>
 
-<string name="records_filter_helper_screen">Screen recordings (FadRec)</string>
+    <string name="records_filter_helper_screen">Enregistrements d\'écran (FadRec)</string>
 
-<string name="records_filter_helper_faditor">Edited/Exported videos (Faditor)</string>
+    <string name="records_filter_helper_faditor">Vidéos éditées ou exportées (Faditor)</string>
 
-<string name="records_filter_helper_faditor_all">All Faditor outputs and related files.</string>
+    <string name="records_filter_helper_faditor_all">Toutes les sorties Faditor et fichiers associés.</string>
 
-<string name="records_filter_helper_faditor_converted">Converted fragmented MP4 into standard seekable MP4 for external players.</string>
+    <string name="records_filter_helper_faditor_converted">MP4 fragmenté converti en MP4 standard à lecture réversible pour les lecteurs externes.</string>
 
-<string name="records_filter_helper_faditor_merge">Merged multiple clips into one output video.</string>
+    <string name="records_filter_helper_faditor_merge">Plusieurs clips fusionnés en une seule vidéo.</string>
 
-<string name="records_filter_helper_stream">Saved stream recordings</string>
+    <string name="records_filter_helper_stream">Enregistrements de flux sauvegardés</string>
 
-<string name="records_filter_helper_shot_all">Captured photos and screenshots</string>
+    <string name="records_filter_helper_shot_all">Photos et captures d\'écran capturées</string>
 
-<string name="records_filter_helper_shot_back">Captured photos with back camera</string>
+    <string name="records_filter_helper_shot_back">Photos capturées avec la caméra arrière</string>
 
-<string name="records_filter_helper_shot_selfie">Captured photos with front camera (selfie)</string>
+    <string name="records_filter_helper_shot_selfie">Photos capturées avec la caméra avant (selfie)</string>
 
-<string name="records_filter_helper_shot_fadrec">Captured screenshots (FadRec)</string>
+    <string name="records_filter_helper_shot_fadrec">Captures d\'écran capturées (FadRec)</string>
 
-<string name="records_location_format">Location: %1$s/%2$s</string>
+    <string name="records_location_format">Lieu : %1$s/%2$s</string>
 
-<string name="records_batch_select_all">Select all</string>
+    <string name="records_batch_select_all">Tout sélectionner</string>
 
-<string name="records_batch_deselect_all">Deselect all</string>
+    <string name="records_batch_deselect_all">Tout désélectionner</string>
 
-<string name="records_batch_save">Save to Gallery</string>
+    <string name="records_batch_save">Enregistrer dans la galerie</string>
 
-<string name="records_batch_faditor">Faditor Automations</string>
+    <string name="records_batch_faditor">Automatisations Faditor</string>
 
-<string name="records_batch_delete">Delete</string>
+    <string name="records_batch_delete">Supprimer</string>
 
-<string name="records_batch_coming_soon">This batch action will be added next.</string>
+    <string name="records_batch_coming_soon">Cette action groupée sera ajoutée prochainement.</string>
 
-<string name="records_batch_select_items_first">Select one or more videos first.</string>
+    <string name="records_batch_select_items_first">Sélectionnez d\'abord une ou plusieurs vidéos.</string>
 
-<string name="records_batch_actions_title">Batch Actions</string>
+    <string name="records_batch_actions_title">Actions groupées</string>
 
-<string name="records_batch_fab_label">Batch</string>
+    <string name="records_batch_fab_label">Grouper</string>
 
-<string name="records_batch_select_all_desc">Select or clear all videos in the current filter.</string>
+    <string name="records_batch_select_all_desc">Sélectionner ou désélectionner toutes les vidéos du filtre actuel.</string>
 
-<string name="records_batch_save_desc">Copy, move, or export selected videos to another folder.</string>
+    <string name="records_batch_save_desc">Copier, déplacer ou exporter les vidéos sélectionnées vers un autre dossier.</string>
 
-<string name="records_batch_faditor_desc">Run background automations without opening the Faditor tab.</string>
+    <string name="records_batch_faditor_desc">Lancer des automatisations en arrière-plan sans ouvrir l\'onglet Faditor.</string>
 
-<string name="records_batch_delete_desc">Move selected videos to Trash.</string>
+    <string name="records_batch_delete_desc">Déplacer les vidéos sélectionnées vers la corbeille.</string>
 
-<string name="records_batch_save_queued">%1$d save task(s) added to queue.</string>
+    <string name="records_batch_save_queued">%1$d tâche(s) d\'enregistrement ajoutée(s) à la file.</string>
 
-<string name="records_batch_faditor_first_only">Opened first video. %1$d selected; multi-edit queue coming next.</string>
+    <string name="records_batch_faditor_first_only">Première vidéo ouverte. %1$d sélectionnées ; la file de modification multiple arrive prochainement.</string>
 
-<string name="records_batch_save_copy_helper">Keeps originals; saves copies to %1$s.</string>
+    <string name="records_batch_save_copy_helper">Conserve les originaux ; enregistre des copies dans %1$s.</string>
 
-<string name="records_batch_save_move_helper">Moves selected videos to %1$s and removes originals after successful save.</string>
+    <string name="records_batch_save_move_helper">Déplace les vidéos sélectionnées vers %1$s et supprime les originaux après un enregistrement réussi.</string>
 
-<string name="records_batch_save_custom_location">Export to New Location</string>
+    <string name="records_batch_save_custom_location">Exporter vers un nouvel emplacement</string>
 
-<string name="records_batch_save_custom_location_desc">Pick one folder for all selected videos in this run.</string>
+    <string name="records_batch_save_custom_location_desc">Choisissez un dossier pour toutes les vidéos sélectionnées dans cette opération.</string>
 
-<string name="records_batch_custom_export_started">Exporting %1$d videos to selected folder…</string>
+    <string name="records_batch_custom_export_started">Exportation de %1$d vidéos vers le dossier choisi…</string>
 
-<string name="records_batch_custom_export_invalid_folder">Selected folder is not writable.</string>
+    <string name="records_batch_custom_export_invalid_folder">Le dossier choisi n\'est pas accessible en écriture.</string>
 
-<string name="records_batch_custom_export_done">Export finished. Success: %1$d • Failed: %2$d</string>
+    <string name="records_batch_custom_export_done">Exportation terminée. Réussies : %1$d • Échouées : %2$d</string>
 
-<string name="records_batch_faditor_sheet_title">Batch Faditor Actions</string>
+    <string name="records_batch_faditor_sheet_title">Actions Faditor groupées</string>
 
-<string name="records_batch_faditor_export_standard">Export to Standard MP4</string>
+    <string name="records_batch_faditor_export_standard">Exporter en MP4 standard</string>
 
-<string name="records_batch_faditor_export_standard_desc">Converts fragmented MP4 to seekable standard MP4 for external players.</string>
+    <string name="records_batch_faditor_export_standard_desc">Convertit un MP4 fragmenté en MP4 standard à lecture réversible pour les lecteurs externes.</string>
 
-<string name="records_batch_faditor_merge">Merge Selected Videos</string>
+    <string name="records_batch_faditor_merge">Fusionner les vidéos sélectionnées</string>
 
-<string name="records_batch_faditor_merge_desc">Combines selected clips into one video in background.</string>
+    <string name="records_batch_faditor_merge_desc">Combine les clips sélectionnés en une seule vidéo, en arrière-plan.</string>
 
-<string name="records_batch_faditor_queued">%1$d batch item(s) queued in background.</string>
+    <string name="records_batch_faditor_queued">%1$d élément(s) groupé(s) mis en file en arrière-plan.</string>
 
-<string name="records_batch_completed">Batch operation completed.</string>
+    <string name="records_batch_completed">Opération groupée terminée.</string>
 
-<string name="records_batch_notif_channel_name">Batch Media Actions</string>
+    <string name="records_batch_notif_channel_name">Actions groupées sur les médias</string>
 
-<string name="records_batch_notif_channel_desc">Progress and results for Records batch save and Faditor automation tasks.</string>
+    <string name="records_batch_notif_channel_desc">Progression et résultats des enregistrements groupés et des automatisations Faditor.</string>
 
-<string name="records_batch_starting">Preparing batch operation…</string>
+    <string name="records_batch_starting">Préparation de l\'opération groupée…</string>
 
-<string name="records_batch_progress_item">Processing %1$d of %2$d</string>
+    <string name="records_batch_progress_item">Traitement de %1$d sur %2$d</string>
 
-<string name="records_batch_progress_counts">Completed %1$d • Skipped %2$d • Failed %3$d</string>
+    <string name="records_batch_progress_counts">Terminés %1$d • Ignorés %2$d • Échoués %3$d</string>
 
-<string name="records_batch_summary">Batch completed. Done: %1$d • Skipped: %2$d • Failed: %3$d</string>
+    <string name="records_batch_summary">Groupe terminé. Réussis : %1$d • Ignorés : %2$d • Échoués : %3$d</string>
 
-<string name="records_batch_export_done_title">Standard MP4 Export Finished</string>
+    <string name="records_batch_export_done_title">Exportation MP4 standard terminée</string>
 
-<string name="records_batch_merge_done_title">Batch Merge Finished</string>
+    <string name="records_batch_merge_done_title">Fusion groupée terminée</string>
 
-<string name="records_hide_thumbnails_row_title">Hide</string>
+    <string name="records_hide_thumbnails_row_title">Masquer</string>
 
 <string name="nav_remote">Remote</string>
 
@@ -1733,11 +1733,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="shortcuts_and_widgets">Widgets</string>
 
-<string name="video_player_settings_title">Video Player Settings</string>
+    <string name="video_player_settings_title">Paramètres du lecteur vidéo</string>
 
-<string name="video_player_settings_helper">Playback Speed changes the normal speed of video playback. Quick Speed is a temporary boost applied only while you press and hold on the video. You can change these settings here or directly from the Video Player screen.</string>
+    <string name="video_player_settings_helper">La vitesse de lecture modifie la vitesse normale de lecture d\'une vidéo. La vitesse rapide est un coup d\'accélération temporaire appliqué pendant l\'appui.</string>
 
-<string name="video_player_settings_subtitle">Playback &amp; Quick Speed</string>
+    <string name="video_player_settings_subtitle">Lecture et vitesse rapide</string>
 
 <string name="playback_speed_label">Playback Speed</string>
 
@@ -1767,11 +1767,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="mute_off_toast">Playback unmuted</string>
 
-<string name="records_hide_thumbnails_title">Hide Thumbnails</string>
+    <string name="records_hide_thumbnails_title">Masquer les miniatures</string>
 
-<string name="records_hide_thumbnails_subtitle">Show a minimal list without thumbnails</string>
+    <string name="records_hide_thumbnails_subtitle">Afficher une liste minimale sans miniatures</string>
 
-<string name="video_player_settings_helper_player">You can change these options here or from the Settings tab as well.</string>
+    <string name="video_player_settings_helper_player">Vous pouvez aussi modifier ces options ici ou depuis l\'onglet Paramètres.</string>
 
 <string name="playback_controls_heading">Playback controls</string>
 
@@ -2362,16 +2362,16 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="helper_location_embed">Embeds GPS coordinates into video metadata (geotag).</string>
 
-<string name="video_setting_location_embed_title">Embed Location Metadata</string>
+    <string name="video_setting_location_embed_title">Intégrer les métadonnées de lieu</string>
 <string name="setting_video_stabilization_title">Stabilisation vidéo</string>
 <string name="setting_not_supported">Non pris en charge sur cet appareil</string>
 <string name="video_stabilization_footer">Stabilise vos vidéos en compensant les mouvements de main grâce à la stabilisation électronique (EIS) et optique (OIS). Une petite partie du cadre est recadrée pour y parvenir.</string>
     <string name="video_stabilization_unsupported_banner">Stabilisation : non prise en charge sur ton téléphone patate. C\'est la faute du matériel, pas la nôtre.</string>
     <string name="video_stabilization_unsupported_short">Non pris en charge</string>
 
-<string name="video_setting_location_embed_enabled">Enabled</string>
+    <string name="video_setting_location_embed_enabled">Activé</string>
 
-<string name="video_setting_location_embed_disabled">Disabled</string>
+    <string name="video_setting_location_embed_disabled">Désactivé</string>
 
 <string name="helper_watermark_option">Choose overlay content: timestamp + brand, timestamp only, or none.</string>
 
@@ -2419,7 +2419,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="essential_permissions_missing">Essential permissions are missing. Please grant them to proceed.</string>
 
-<string name="records_search_hint">Search recordings…</string>
+    <string name="records_search_hint">Rechercher des enregistrements…</string>
 
 <string name="saf_permission_missing_dialog_instructions">SAF permission missing. Please grant access to the chosen folder.</string>
 
@@ -2897,29 +2897,29 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="app_icon_minimal" translatable="false">FadCam</string>
 
-<string name="records_sort_helper">Choose how recordings are ordered in the list.</string>
+    <string name="records_sort_helper">Choisissez l\'ordre des enregistrements dans la liste.</string>
 
-<string name="records_sort_order_title">Sorting order</string>
+    <string name="records_sort_order_title">Ordre de tri</string>
 
-<string name="records_view_mode_title">View mode</string>
+    <string name="records_view_mode_title">Mode d\'affichage</string>
 
 <string name="view_mode_grid">Grid</string>
 
 <string name="view_mode_list">List</string>
 
-<string name="records_grid_1">1 column</string>
+    <string name="records_grid_1">1 colonne</string>
 
-<string name="records_grid_2">2 columns</string>
+    <string name="records_grid_2">2 colonnes</string>
 
-<string name="records_grid_3">3 columns</string>
+    <string name="records_grid_3">3 colonnes</string>
 
-<string name="records_grid_4">4 columns</string>
+    <string name="records_grid_4">4 colonnes</string>
 
-<string name="records_grid_5">5 columns</string>
+    <string name="records_grid_5">5 colonnes</string>
 
-<string name="records_grid_option">Grid Layout</string>
+    <string name="records_grid_option">Disposition en grille</string>
 
-<string name="records_grid_helper">Pick how many columns to show in gallery.</string>
+    <string name="records_grid_helper">Choisissez le nombre de colonnes de la galerie.</string>
 
 <string name="trash_item_thumbnail_desc">Trashed item thumbnail</string>
 
@@ -3638,7 +3638,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="watch_trash_delete_one">Delete permanently</string>
 
-<string name="video_moved_to_trash">Video moved to trash</string>
+    <string name="video_moved_to_trash">Vidéo déplacée dans la corbeille</string>
 
 <string name="watch_fullscreen_hint">Camera is recording</string>
 
@@ -5020,4 +5020,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="settings_tab_fadrec">FadRec</string>
     <string name="watermark_preview_fadcam">FadCam</string>
     <string name="watermark_preview_fadrec">FadRec</string>
+    <string name="records_hide_details_title">Masquer les détails</string>
+    <string name="records_hide_details_desc">Miniatures uniquement</string>
 </resources>
