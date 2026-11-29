@@ -3307,6 +3307,7 @@ Für immer dein.</string>
     <string name="faditor_export_quality_medium">Mittel</string>
     <string name="faditor_export_quality_low">Niedrig</string>
     <string name="faditor_export_resolution">Auflösung</string>
+    <string name="faditor_export_resolution_original">Original</string>
     <string name="faditor_export_settings_title">Exporteinstellungen</string>
     <string name="faditor_error_read_video">Dieses Video konnte nicht gelesen werden</string>
     <string name="faditor_delete_last_segments">Das einzige Segment kann nicht gelöscht werden</string>
@@ -3314,6 +3315,7 @@ Für immer dein.</string>
     <string name="records_hide_details_desc">Nur Miniaturansichten</string>
     <string name="settings_search_label">Suchen</string>
     <string name="settings_search_coming_soon">Die Suche kommt bald.</string>
+    <string name="quick_countdown_label">Countdown</string>
     <string name="quick_countdown_desc">Aufnahme nach einem Countdown starten</string>
     <string name="open_settings">Einstellungen öffnen</string>
     <string name="language_change_later_note">Du kannst dies später in den Einstellungen ändern.</string>
@@ -3405,8 +3407,11 @@ Für immer dein.</string>
     <string name="whats_new_discord">Tritt unserer Discord-Community bei</string>
     <string name="stream_server_room">Serverraum</string>
     <string name="prefs_preview_ready">%1$d Einstellungen bereit zum Import</string>
-    <string name="motion_lab_ai_interval_hint">Wie oft Objekte und Personen erkannt werden. Automatisch passt sich an die gemessene Geschwindigkeit dieses Telefons an. Ein fester Wert erzwingt ein konstantes Intervall.</string>
-    <string name="motion_lab_analysis_resolution_hint">Auflösung des Bildes, das die Bewegungsanalyse auswertet. Das volle Sichtfeld der Kamera wird immer ausgewertet; nur die Analyseresolution ändert sich.</string>
+    <string name="motion_lab_ai_interval">Erkennungsintervall</string>
+    <string name="motion_lab_ai_interval_hint">Wie oft Objekte und Personen erkannt werden. Automatisch passt sich an die gemessene Geschwindigkeit dieses Telefons an. Ein fester Wert wird genau wie eingestellt übernommen und sofort angewendet.</string>
+    <string name="motion_lab_ai_interval_auto">Automatisch</string>
+    <string name="motion_lab_analysis_resolution">Analyseauflösung</string>
+    <string name="motion_lab_analysis_resolution_hint">Auflösung des Bildes, das die Bewegungsanalyse auswertet. Das volle Sichtfeld der Kamera wird immer ausgewertet; nur das Abtastraster ändert sich. 720p hält alles bei höherer Analyserate sichtbar; 1080p tastet feinere Details ab, aber mit niedrigerer Rate. Die OpenCV-Dokumentation betrachtet ~300–600 px als praktischen Verarbeitungsbereich für Echtzeit-Hintergrundsubtraktion mit MOG2, beide liegen also bereits über dem Standard.</string>
     <string name="motion_lab_analysis_resolution_480_hint">Geringste CPU-Last. Erkennt große, nahe Bewegungen; ferne Details sind gröber.</string>
     <string name="motion_lab_analysis_resolution_720_hint">Ausgewogen (Standard). Mehr Details in der Ferne bei Echtzeit-Analyse.</string>
     <string name="motion_lab_analysis_resolution_1080_hint">Feinste Details für kleine oder weit entfernte Motive. Höchste CPU-Last; kann die Analyserate auf langsameren Geräten senken.</string>
