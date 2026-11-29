@@ -215,7 +215,29 @@ public class AssetManagerFragment extends BaseFragment
                 row.findViewById(R.id.asset_progress);
 
         title.setText(asset.title);
-        icon.setText(iconLigature(asset));
+        // A drawable if the component has one, else the ligature.
+        //
+        // setCompoundDrawables keeps the icon inside the 24dp box the row already reserves.
+        // Setting it as a background would stretch the vector across the whole row, which is
+        // what "the icon is still old" looked like: the glyph was there but scaled unusably.
+        icon.setText(null);
+        icon.setCompoundDrawables(null, null, null, null);
+        int grey = requireContext().getResources()
+                .getColor(android.R.color.darker_gray, requireContext().getTheme());
+        if (asset.iconRes != 0) {
+            android.graphics.drawable.Drawable d =
+                    requireContext().getDrawable(asset.iconRes);
+            if (d != null) {
+                d = d.mutate();
+                d.setTint(grey);
+                int px = Math.round(24 * getResources().getDisplayMetrics().density);
+                d.setBounds(0, 0, px, px);
+                icon.setCompoundDrawables(d, null, null, null);
+            }
+        } else {
+            icon.setText(asset.iconLigature);
+            icon.setTextColor(grey);
+        }
 
         // Size here is the download size only: this is a download manager, and that is the
         // number that matters. What it occupies once installed is on the detail sheet, where
@@ -321,16 +343,6 @@ public class AssetManagerFragment extends BaseFragment
     }
 
     /** Material icon ligature for this component, so rows are identifiable at a glance. */
-    private static String iconLigature(@NonNull Asset asset) {
-        switch (asset) {
-            case OPENCV:
-                return "directions_walk";
-            case FFMPEG:
-                return "movie";
-            default:
-                return "center_focus_strong";
-        }
-    }
 
     private void openDetail(@NonNull Asset asset) {
         AssetDetailSheet sheet = AssetDetailSheet.newInstance(asset);

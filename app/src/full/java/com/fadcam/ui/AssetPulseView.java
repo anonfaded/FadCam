@@ -48,10 +48,6 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
 
     private static final Asset[] ORDER = {Asset.OPENCV, Asset.FFMPEG, Asset.MODELS};
 
-    /** Same ligatures the manager rows use, so a station and its row are visually the same
-     *  component. Keeping them identical is what lets a user match column to row at a glance. */
-    private static final String[] GLYPH = {"directions_walk", "movie", "center_focus_strong"};
-
     private static final long LOOP_MS = 6000L;
     private static final float GEAR_DEG_PER_SEC = 22f;
     private static final float GEAR_DOWNLOAD_DEG_PER_SEC = 46f;
@@ -346,7 +342,10 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         text.setTypeface(Typeface.create(getResources().getFont(R.font.materialicons),
                 Typeface.NORMAL));
         text.setColor(usable || downloading ? withAlpha(accent, 0.95f) : dim);
-        canvas.drawText(GLYPH[index], cx, getHeight() - dp(14f), text);
+        // Canvas cannot draw a vector drawable without rasterising it every frame, so the panel
+        // uses the ligature while rows use the drawable. Both names come from the same enum, so
+        // they cannot drift.
+        canvas.drawText(ORDER[index].iconLigature, cx, getHeight() - dp(14f), text);
 
         // Live percentage while downloading, in small type under the icon.
         if (downloading && progress[index] > 0) {
@@ -418,28 +417,41 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
 
         // Off points outward to the right, engaged swings it down onto the ring.
         //
-        // The pivot sits at the ring's upper right, and the arm is drawn pointing straight up at
-        // zero rotation. A positive rotation is clockwise, so +78 puts it out to the right
-        // (disengaged) and +134 lays it down along the ring (engaged). Negative angles leaned it
-        // left, over the gear, which read as the lever being in the way.
-        float degrees = 78f + 56f * Math.max(0f, Math.min(1f, engaged));
+        // The pivot sits at the ring's upper right and the arm is drawn pointing straight up at
+        // zero rotation. Positive rotation is clockwise.
+        //
+        // Disengaged is 38 degrees — leaning out and down a little, which reads as "resting,
+        // not engaged". Engaged swings to 78, laid out past the ring. Twenty degrees (the
+        // previous value) stood nearly vertical and looked like a pin stuck in the gear rather
+        // than a lever at rest.
+        float degrees = 38f + 40f * Math.max(0f, Math.min(1f, engaged));
+
+        int color = withAlpha(ringColor, hasPower ? 0.95f : 0.42f);
 
         canvas.save();
         canvas.rotate(degrees, x, y);
 
-        // Arm, same colour and weight as the ring it is mounted to.
-        paint.setColor(withAlpha(ringColor, hasPower ? 0.95f : 0.42f));
-        float w = dp(1.7f);
-        oval.set(x - w / 2f, y - armLen, x + w / 2f, y);
-        canvas.drawRoundRect(oval, w / 2f, w / 2f, paint);
+        // One body: arm and knob are a single Path, so there is no seam where the two shapes
+        // meet. Drawing them as separate primitives left a visible joint — the knob's edge
+        // showed through the arm at the join.
+        lever.reset();
+        float w = dp(1.8f);
+        float knobR = dp(2.7f);
 
-        // Knob.
-        canvas.drawCircle(x, y - armLen, dp(2.6f), paint);
+        // Arm as a rounded tapered bar.
+        lever.addRoundRect(new RectF(x - w / 2f, y - armLen, x + w / 2f, y),
+                w / 2f, w / 2f, Path.Direction.CW);
+        // Knob merged into the same path.
+        lever.addCircle(x, y - armLen, knobR, Path.Direction.CW);
+        lever.setFillType(Path.FillType.WINDING);
+
+        paint.setColor(color);
+        canvas.drawPath(lever, paint);
         canvas.restore();
 
-        // Pivot pin sits on the ring, tying the arm to the housing.
-        paint.setColor(withAlpha(ringColor, hasPower ? 0.95f : 0.45f));
-        canvas.drawCircle(x, y, dp(1.8f), paint);
+        // Pivot pin, same colour, drawn over the joint so the arm appears to emerge from it.
+        paint.setColor(color);
+        canvas.drawCircle(x, y, dp(2.0f), paint);
     }
 
     /**

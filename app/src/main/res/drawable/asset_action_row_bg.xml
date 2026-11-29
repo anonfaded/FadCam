@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Transparent row with a press ripple. Used for the action rows inside the asset detail
-  sheet's single group card, so the card supplies the surface and the rows only react to
-  touch — the same structure as the settings group cards.
+  Transparent row with a press ripple. Used for the action rows inside a group card, so the
+  card supplies the surface and the rows only react to touch.
+
+  Matched to settings_home_row_bg on purpose:
+  - same ripple colour (#7A000000). This was #33FFFFFF, a light ripple on a dark sheet, while
+    every settings row uses a dark one, so sheet rows flashed differently from the rest of the
+    app.
+  - same 8dp corner radius on the mask, so the ripple is clipped to the card's rounding instead
+    of washing over the corners as a hard rectangle.
 -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#33FFFFFF">
+    android:color="#7A000000">
     <item android:id="@android:id/mask">
         <shape android:shape="rectangle">
             <solid android:color="#FFFFFFFF" />
+            <corners android:radius="8dp" />
         </shape>
     </item>
 </ripple>
