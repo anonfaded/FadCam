@@ -2046,183 +2046,183 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="coming_soon_toast">Coming soon! In Sha Allah</string>
 
-<string name="faditor_mini_title">Faditor Mini</string>
+    <string name="faditor_mini_title">Faditor Mini</string>
 
-<string name="faditor_mini_coming_soon">Coming soon — lightweight editor</string>
+    <string name="faditor_mini_coming_soon">Bientôt — éditeur léger</string>
 
-<string name="faditor_mini_subtitle">Trim and export your videos with precision</string>
+    <string name="faditor_mini_subtitle">Découpez et exportez vos vidéos avec précision</string>
 
-<string name="faditor_mini_toast">Faditor Mini — coming soon</string>
+    <string name="faditor_mini_toast">Faditor Mini — bientôt disponible</string>
 
-<string name="faditor_select_video">Select Video</string>
+    <string name="faditor_select_video">Choisir une vidéo</string>
 
-<string name="faditor_editor_title">Faditor Mini</string>
+    <string name="faditor_editor_title">Faditor Mini</string>
 
-<string name="faditor_close">Close editor</string>
+    <string name="faditor_close">Fermer l\'éditeur</string>
 
-<string name="faditor_undo">Undo</string>
+    <string name="faditor_undo">Annuler</string>
 
-<string name="faditor_redo">Redo</string>
+    <string name="faditor_redo">Rétablir</string>
 
-<string name="faditor_play_pause">Play or pause</string>
+    <string name="faditor_play_pause">Lire ou mettre en pause</string>
 
-<string name="faditor_export">Export</string>
+    <string name="faditor_export">Exporter</string>
 
-<string name="faditor_cancel">Cancel</string>
+    <string name="faditor_cancel">Annuler</string>
 
-<string name="faditor_exporting">Exporting…</string>
+    <string name="faditor_exporting">Exportation…</string>
 
-<string name="faditor_exporting_percent">Exporting… %1$d%%</string>
+    <string name="faditor_exporting_percent">Exportation… %1$d%%</string>
 
-<string name="faditor_export_success">Video exported successfully</string>
+    <string name="faditor_export_success">Vidéo exportée avec succès</string>
 
-<string name="faditor_export_error">Export failed: %1$s</string>
+    <string name="faditor_export_error">Échec de l\'exportation : %1$s</string>
 
-<string name="faditor_export_in_progress">Export already in progress</string>
+    <string name="faditor_export_in_progress">Une exportation est déjà en cours</string>
 
-<string name="faditor_remuxing">Optimizing for preview…</string>
+    <string name="faditor_remuxing">Optimisation pour l\'aperçu…</string>
 
-<string name="faditor_remuxing_percent">Optimizing… %1$ds processed</string>
+    <string name="faditor_remuxing_percent">Optimisation… %1$ds traités</string>
 
-<string name="faditor_error_no_video">No video selected</string>
+    <string name="faditor_error_no_video">Aucune vidéo sélectionnée</string>
 
-<string name="faditor_error_picker">Could not open file picker</string>
+    <string name="faditor_error_picker">Impossible d\'ouvrir le sélecteur de fichiers</string>
 
-<string name="faditor_tool_trim">Trim</string>
+    <string name="faditor_tool_trim">Découper</string>
 
 <string name="faditor_tool_speed">1x</string>
 
-<string name="faditor_tool_muted">Muted</string>
+    <string name="faditor_tool_muted">Muet</string>
 
-<string name="faditor_tool_sound">Sound</string>
+    <string name="faditor_tool_sound">Son</string>
 
-<string name="faditor_speed_title">Playback Speed</string>
+    <string name="faditor_speed_title">Vitesse de lecture</string>
 
-<string name="faditor_speed_reset">Reset to 1x</string>
+    <string name="faditor_speed_reset">Revenir à 1x</string>
 
-<string name="faditor_volume_title">Volume</string>
+    <string name="faditor_volume_title">Volume</string>
 
-<string name="faditor_volume_warning">Above 100%% may degrade audio quality</string>
+    <string name="faditor_volume_warning">Au-delà de 100 %%, la qualité audio peut se dégrader</string>
 
-<string name="faditor_volume_mute">Mute Audio</string>
+    <string name="faditor_volume_mute">Couper le son</string>
 
-<string name="faditor_volume_unmute">Unmute Audio</string>
+    <string name="faditor_volume_unmute">Rétablir le son</string>
 
-<string name="faditor_tool_volume">Volume</string>
+    <string name="faditor_tool_volume">Volume</string>
 
-<string name="faditor_tool_rotate">Rotate</string>
+    <string name="faditor_tool_rotate">Pivoter</string>
 
-<string name="faditor_tool_flip">Flip</string>
+    <string name="faditor_tool_flip">Retourner</string>
 
-<string name="faditor_tool_crop">Crop</string>
+    <string name="faditor_tool_crop">Recadrer</string>
 
-<string name="faditor_tool_crop_free">Free</string>
+    <string name="faditor_tool_crop_free">Libre</string>
 
-<string name="faditor_tool_canvas">Canvas</string>
+    <string name="faditor_tool_canvas">Canevas</string>
 
-<string name="faditor_canvas_title">Canvas</string>
+    <string name="faditor_canvas_title">Canevas</string>
 
-<string name="faditor_canvas_applied">Canvas set to %s</string>
+    <string name="faditor_canvas_applied">Canevas défini sur %s</string>
 
-<string name="faditor_tool_audio">Extract Audio</string>
+    <string name="faditor_tool_audio">Extraire l\'audio</string>
 
-<string name="faditor_audio_extract_current">Extract from video</string>
+    <string name="faditor_audio_extract_current">Extraire de la vidéo</string>
 
-<string name="faditor_audio_extract_current_desc">Extract the audio track from the current video</string>
+    <string name="faditor_audio_extract_current_desc">Extraire la piste audio de la vidéo actuelle</string>
 
-<string name="faditor_audio_extracting">Extracting audio…</string>
+    <string name="faditor_audio_extracting">Extraction de l\'audio…</string>
 
-<string name="faditor_audio_extracted">Audio extracted and added to timeline</string>
+    <string name="faditor_audio_extracted">Audio extrait et ajouté à la chronologie</string>
 
-<string name="faditor_audio_extract_failed">Could not extract audio</string>
+    <string name="faditor_audio_extract_failed">Impossible d\'extraire l\'audio</string>
 
-<string name="faditor_audio_added">Audio added to timeline</string>
+    <string name="faditor_audio_added">Audio ajouté à la chronologie</string>
 
-<string name="faditor_audio_no_track">No audio track found in this video</string>
+    <string name="faditor_audio_no_track">Aucune piste audio trouvée dans cette vidéo</string>
 
-<string name="faditor_tool_split">Split</string>
+    <string name="faditor_tool_split">Diviser</string>
 
-<string name="faditor_tool_delete">Delete</string>
+    <string name="faditor_tool_delete">Supprimer</string>
 
-<string name="faditor_tool_duplicate">Duplicate</string>
+    <string name="faditor_tool_duplicate">Dupliquer</string>
 
-<string name="faditor_tool_add">Add</string>
+    <string name="faditor_tool_add">Ajouter</string>
 
-<string name="faditor_add_asset_title">Add Asset</string>
+    <string name="faditor_add_asset_title">Ajouter un élément</string>
 
-<string name="faditor_add_asset_image">Image (5s still)</string>
+    <string name="faditor_add_asset_image">Image (5 s fixe)</string>
 
-<string name="faditor_add_asset_video">Video clip</string>
+    <string name="faditor_add_asset_video">Clip vidéo</string>
 
-<string name="faditor_asset_added">Asset added to timeline</string>
+    <string name="faditor_asset_added">Élément ajouté à la chronologie</string>
 
-<string name="faditor_asset_error">Could not add asset</string>
+    <string name="faditor_asset_error">Impossible d\'ajouter l\'élément</string>
 
-<string name="faditor_split_success">Segment split into two</string>
+    <string name="faditor_split_success">Segment divisé en deux</string>
 
-<string name="faditor_split_error">Cannot split here — too close to edge</string>
+    <string name="faditor_split_error">Impossible de diviser ici — trop près du bord</string>
 
-<string name="faditor_delete_last_segment">Cannot delete the only segment</string>
+    <string name="faditor_delete_last_segment">Impossible de supprimer l\'unique segment</string>
 
-<string name="faditor_segment_deleted">Segment deleted</string>
+    <string name="faditor_segment_deleted">Segment supprimé</string>
 
-<string name="faditor_segment_duplicated">Segment duplicated</string>
+    <string name="faditor_segment_duplicated">Segment dupliqué</string>
 
-<string name="faditor_crop_title">Crop Aspect Ratio</string>
+    <string name="faditor_crop_title">Rapport de recadrage</string>
 
-<string name="faditor_crop_free">Free</string>
+    <string name="faditor_crop_free">Libre</string>
 
-<string name="faditor_crop_applied">Crop applied</string>
+    <string name="faditor_crop_applied">Recadrage appliqué</string>
 
-<string name="faditor_crop_cancelled">Crop cancelled</string>
+    <string name="faditor_crop_cancelled">Recadrage annulé</string>
 
-<string name="faditor_crop_reset">Crop reset</string>
+    <string name="faditor_crop_reset">Recadrage réinitialisé</string>
 
-<string name="faditor_close_confirm_title">Close Editor?</string>
+    <string name="faditor_close_confirm_title">Fermer l\'éditeur ?</string>
 
-<string name="faditor_close_confirm_action">Close &amp; Save</string>
+    <string name="faditor_close_confirm_action">Fermer et enregistrer</string>
 
-<string name="faditor_close_confirm_subtitle">Save project and return</string>
+    <string name="faditor_close_confirm_subtitle">Enregistrer le projet et revenir</string>
 
-<string name="faditor_close_confirm_helper">Your project will be saved automatically. You can reopen it from recent projects anytime.</string>
+    <string name="faditor_close_confirm_helper">Votre projet sera enregistré automatiquement. Vous pourrez le rouvrir depuis les projets récents à tout moment.</string>
 
-<string name="faditor_back_press_exit">Press again to exit editor</string>
+    <string name="faditor_back_press_exit">Appuyez à nouveau pour quitter l\'éditeur</string>
 
-<string name="faditor_export_back_confirm">Export in progress. Go back to editor?</string>
+    <string name="faditor_export_back_confirm">Exportation en cours. Revenir à l\'éditeur ?</string>
 
-<string name="faditor_export_done">Done</string>
+    <string name="faditor_export_done">Terminé</string>
 
-<string name="faditor_export_back">Back</string>
+    <string name="faditor_export_back">Retour</string>
 
-<string name="faditor_export_eta">Estimated time: %s</string>
+    <string name="faditor_export_eta">Temps estimé : %s</string>
 
-<string name="faditor_export_complete_title">Export Complete</string>
+    <string name="faditor_export_complete_title">Exportation terminée</string>
 
-<string name="faditor_export_complete_summary">Your video has been saved to the Records Tab.</string>
+    <string name="faditor_export_complete_summary">Votre vidéo a été enregistrée dans l\'onglet Enregistrements.</string>
 
-<string name="faditor_export_confirm_title">Export Video</string>
+    <string name="faditor_export_confirm_title">Exporter la vidéo</string>
 
-<string name="faditor_export_confirm_action">Export Now</string>
+    <string name="faditor_export_confirm_action">Exporter maintenant</string>
 
-<string name="faditor_export_confirm_subtitle">Export will continue in background</string>
+    <string name="faditor_export_confirm_subtitle">L\'exportation continuera en arrière-plan</string>
 
-<string name="faditor_export_confirm_helper">%1$s • %2$d clip(s)%3$s\nExport runs as a background service — you can close the app and it will keep exporting.</string>
+    <string name="faditor_export_confirm_helper">%1$s • %2$d clip(s)%3$s\nL\'exportation s\'exécute en service d\'arrière-plan — vous pouvez fermer l\'application et elle continuera.</string>
 
-<string name="faditor_export_notif_channel">Faditor Export</string>
+    <string name="faditor_export_notif_channel">Exportation Faditor</string>
 
-<string name="faditor_export_notif_channel_desc">Notifications for ongoing video exports</string>
+    <string name="faditor_export_notif_channel_desc">Notifications pour les exportations vidéo en cours</string>
 
-<string name="faditor_export_notif_title">Exporting video…</string>
+    <string name="faditor_export_notif_title">Exportation de la vidéo…</string>
 
-<string name="faditor_export_notif_error_title">Export Failed</string>
+    <string name="faditor_export_notif_error_title">Échec de l\'exportation</string>
 
-<string name="faditor_export_progress">Exporting…</string>
+    <string name="faditor_export_progress">Exportation…</string>
 
-<string name="faditor_export_completed">Export Complete</string>
+    <string name="faditor_export_completed">Exportation terminée</string>
 
-<string name="faditor_export_cancelled">Export Cancelled</string>
+    <string name="faditor_export_cancelled">Exportation annulée</string>
 
-<string name="faditor_export_failed">Export Failed</string>
+    <string name="faditor_export_failed">Échec de l\'exportation</string>
 
 <string name="export_eta_seconds">ETA %d s</string>
 
@@ -2238,99 +2238,99 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="export_status">Export Status</string>
 
-<string name="faditor_export_info">%1$s • %2$d clip(s)%3$s • H.264 + AAC</string>
+    <string name="faditor_export_info">%1$s • %2$d clip(s)%3$s • H.264 + AAC</string>
 
-<string name="faditor_flip_title">Flip</string>
+    <string name="faditor_flip_title">Retourner</string>
 
-<string name="faditor_home_tagline">Lightweight video editor</string>
+    <string name="faditor_home_tagline">Éditeur vidéo léger</string>
 
-<string name="faditor_new_project">New Project</string>
+    <string name="faditor_new_project">Nouveau projet</string>
 
-<string name="faditor_start_project">Start New Project</string>
+    <string name="faditor_start_project">Démarrer un nouveau projet</string>
 
-<string name="faditor_recent_projects">Recent Projects</string>
+    <string name="faditor_recent_projects">Projets récents</string>
 
-<string name="faditor_capabilities_title">What You Can Do</string>
+    <string name="faditor_capabilities_title">Ce que vous pouvez faire</string>
 
-<string name="faditor_feature_trim">Precision Trim</string>
+    <string name="faditor_feature_trim">Découpe précise</string>
 
-<string name="faditor_feature_trim_desc">Cut your videos to the exact frame you want</string>
+    <string name="faditor_feature_trim_desc">Coupez vos vidéos à l\'image exacte que vous voulez</string>
 
-<string name="faditor_feature_export">Quick Export</string>
+    <string name="faditor_feature_export">Exportation rapide</string>
 
-<string name="faditor_feature_export_desc">Export in MP4 with hardware-accelerated encoding</string>
+    <string name="faditor_feature_export_desc">Exportez en MP4 avec encodage accéléré par le matériel</string>
 
-<string name="faditor_feature_preview">Live Preview</string>
+    <string name="faditor_feature_preview">Aperçu en direct</string>
 
-<string name="faditor_feature_preview_desc">Instant playback of your trimmed clips</string>
+    <string name="faditor_feature_preview_desc">Lecture instantanée de vos clips découpés</string>
 
-<string name="faditor_feature_privacy">100% Offline</string>
+    <string name="faditor_feature_privacy">100 % hors ligne</string>
 
-<string name="faditor_feature_privacy_desc">All editing happens locally — no uploads, no cloud</string>
+    <string name="faditor_feature_privacy_desc">Tout le montage se fait localement — aucun envoi, aucun cloud</string>
 
-<string name="faditor_feature_convert">Smart Convert</string>
+    <string name="faditor_feature_convert">Conversion intelligente</string>
 
-<string name="faditor_feature_convert_desc">Auto-converts crash-safe recordings to seekable MP4 for smooth playback everywhere</string>
+    <string name="faditor_feature_convert_desc">Convertit automatiquement les enregistrements résistants aux pannes en MP4 à lecture réversible pour une lecture fluide partout</string>
 
-<string name="faditor_select_items">Select items</string>
+    <string name="faditor_select_items">Sélectionner des éléments</string>
 
-<string name="faditor_selected_count">%1$d selected</string>
+    <string name="faditor_selected_count">%1$d sélectionné(s)</string>
 
-<string name="faditor_delete_projects_title">Delete projects?</string>
+    <string name="faditor_delete_projects_title">Supprimer les projets ?</string>
 
-<string name="faditor_delete_projects_message">Delete %1$d project(s)? This cannot be undone.</string>
+    <string name="faditor_delete_projects_message">Supprimer %1$d projet(s) ? Cette action est irréversible.</string>
 
-<string name="faditor_delete_confirm">Delete</string>
+    <string name="faditor_delete_confirm">Supprimer</string>
 
-<string name="faditor_version_info">Faditor Mini · Phase 1 · Trim + Export</string>
+    <string name="faditor_version_info">Faditor Mini · Phase 1 · Découpe + exportation</string>
 
-<string name="faditor_empty_title">No projects yet</string>
+    <string name="faditor_empty_title">Aucun projet pour l\'instant</string>
 
-<string name="faditor_empty_desc">Tap \"Start New Project\" to pick a video and begin editing</string>
+    <string name="faditor_empty_desc">Touchez « Démarrer un nouveau projet » pour choisir une vidéo et commencer le montage</string>
 
-<string name="faditor_info_title">About Faditor Mini</string>
+    <string name="faditor_info_title">À propos de Faditor Mini</string>
 
-<string name="faditor_info_subtitle">Everything you need to know about the built-in editor</string>
+    <string name="faditor_info_subtitle">Tout ce qu\'il faut savoir sur l\'éditeur intégré</string>
 
-<string name="faditor_info_how_title">How it works</string>
+    <string name="faditor_info_how_title">Fonctionnement</string>
 
-<string name="faditor_info_how_desc">Pick any video from your device or your FadCam recordings. Trim it frame-by-frame using the timeline, then export. All processing happens locally on your device — nothing is uploaded.\n\nYour editing progress is auto-saved every few seconds and whenever you leave the editor, so no work is lost if the app closes unexpectedly.</string>
+    <string name="faditor_info_how_desc">Choisissez n\'importe quelle vidéo de votre appareil ou de vos enregistrements FadCam. Découpez-la image par image à l\'aide des contrôles.</string>
 
-<string name="faditor_info_convert_title">Smart conversion</string>
+    <string name="faditor_info_convert_title">Conversion intelligente</string>
 
-<string name="faditor_info_convert_desc">FadCam records in a crash-safe format called fragmented MP4 (fMP4). Unlike a standard MP4 which has one finalized container, fMP4 writes video in small independent chunks. This means your footage stays intact even if the app crashes or recording stops suddenly.\n\nHowever, external video players, gallery apps, and file managers will not be able to seek, scrub, or display the correct duration of these files. This is not a bug — it is a deliberate design trade-off for reliability.\n\nIf you plan to store your videos outside FadCam — on Google Drive, a computer, or any other location — you must convert them first. Otherwise the files will be unusable for normal playback.\n\nTo convert: simply open the video here in Faditor Mini and tap Export. The converted standard MP4 will appear in your Records tab, ready to save to your gallery or share anywhere. The process is instant and lossless — no re-encoding or quality loss.</string>
+    <string name="faditor_info_convert_desc">FadCam enregistre dans un format résistant aux pannes appelé MP4 fragmenté (fMP4). Contrairement à un MP4 standard, il reste lisible même après une coupure.</string>
 
-<string name="faditor_info_export_title">Exported files</string>
+    <string name="faditor_info_export_title">Fichiers exportés</string>
 
-<string name="faditor_info_export_desc">Exported videos are saved to your active storage location (the same one configured in Settings) with the prefix \"Faditor_\" followed by a timestamp. They appear in the Records tab alongside your original recordings.</string>
+    <string name="faditor_info_export_desc">Les vidéos exportées sont enregistrées dans votre emplacement de stockage actif (celui configuré dans les Paramètres).</string>
 
-<string name="faditor_info_temp_title">Temporary files and cache</string>
+    <string name="faditor_info_temp_title">Fichiers temporaires et cache</string>
 
-<string name="faditor_info_temp_desc">When you load an fMP4 video for editing, Faditor detects if the file needs \"remuxing\" — a fast conversion that adds seeking markers without re-encoding. Remuxed files are cached on your device so they can be reused if you edit the same video again, saving time and processing.\n\nYou can see the cache size for each project listed next to its modified date. If your device storage is running low, you can delete unused projects to clear their cached remuxed files.\n\nThese temporary cache files are automatically cleaned up when you delete a project from this tab.</string>
+    <string name="faditor_info_temp_desc">Lorsque vous chargez une vidéo fMP4 pour le montage, Faditor détecte si le fichier doit être « remuxé » — une conversion sans perte qui rend la lecture réversible.</string>
 
-<string name="faditor_info_projects_title">Recent projects</string>
+    <string name="faditor_info_projects_title">Projets récents</string>
 
-<string name="faditor_info_projects_desc">All your editing sessions are shown for quick access. Each project is stored as a small JSON file on your device containing the video URI, trim points, and timestamps — no copies of your videos are made. Projects are auto-saved every few seconds, so your progress is never lost.\n\nYou can delete projects you no longer need using the multi-select checklist icon. Deleting a project only removes the editing session data; your original video files remain untouched.</string>
+    <string name="faditor_info_projects_desc">Toutes vos sessions de montage sont affichées pour un accès rapide. Chaque projet est stocké sous forme d\'un petit fichier JSON.</string>
 
-<string name="faditor_your_recordings">Your Recordings</string>
+    <string name="faditor_your_recordings">Vos enregistrements</string>
 
-<string name="faditor_browse_device">Browse Device</string>
+    <string name="faditor_browse_device">Parcourir l\'appareil</string>
 
-<string name="faditor_no_recordings">No recordings found yet. Start recording with FadCam to see your videos here.</string>
+    <string name="faditor_no_recordings">Aucun enregistrement trouvé pour l\'instant. Commencez un enregistrement avec FadCam pour voir vos vidéos ici.</string>
 
-<string name="faditor_video_count">%1$d video(s)</string>
+    <string name="faditor_video_count">%1$d vidéo(s)</string>
 
 <string name="faditor_fadcam_source">FadCam</string>
 
 <string name="faditor_fadrec_source">FadRec</string>
 
-<string name="faditor_browse_device_desc">Select any video from your device</string>
+    <string name="faditor_browse_device_desc">Choisir n\'importe quelle vidéo de votre appareil</string>
 
-<string name="faditor_scanning">Scanning recordings…</string>
+    <string name="faditor_scanning">Analyse des enregistrements…</string>
 
-<string name="faditor_source_chooser_desc">Choose a video from your gallery or pick one from your FadCam recordings</string>
+    <string name="faditor_source_chooser_desc">Choisissez une vidéo de votre galerie ou sélectionnez-en une dans vos enregistrements FadCam</string>
 
-<string name="faditor_recordings_helper">Videos recorded with FadCam from your active storage location</string>
+    <string name="faditor_recordings_helper">Vidéos enregistrées avec FadCam depuis votre emplacement de stockage actif</string>
 
 <string name="helper_record_audio">Toggle capturing microphone audio in videos.</string>
 
@@ -2632,33 +2632,33 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="universal_disabled">Disabled</string>
 
-<string name="forensics_events_title">Events Timeline</string>
+    <string name="forensics_events_title">Chronologie des événements</string>
 
-<string name="forensics_events_subtitle">Filter detections and jump to exact moments.</string>
+    <string name="forensics_events_subtitle">Filtrer les détections et accéder aux moments exacts.</string>
 
-<string name="forensics_events_empty">No events found for the selected filters.</string>
+    <string name="forensics_events_empty">Aucun événement trouvé pour les filtres sélectionnés.</string>
 
-<string name="forensics_filter_all">All</string>
+    <string name="forensics_filter_all">Tout</string>
 
-<string name="forensics_filter_person">Person</string>
+    <string name="forensics_filter_person">Personne</string>
 
-<string name="forensics_filter_vehicle">Vehicle</string>
+    <string name="forensics_filter_vehicle">Véhicule</string>
 
-<string name="forensics_filter_pet">Pet</string>
+    <string name="forensics_filter_pet">Animal</string>
 
-<string name="forensics_filter_object">Object</string>
+    <string name="forensics_filter_object">Objet</string>
 
-<string name="forensics_filter_high_conf">High confidence only</string>
+    <string name="forensics_filter_high_conf">Haute confiance uniquement</string>
 
-<string name="forensics_filter_all_subtypes">All subtypes</string>
+    <string name="forensics_filter_all_subtypes">Tous les sous-types</string>
 
-<string name="forensics_insights_title">Intelligence Briefing</string>
+    <string name="forensics_insights_title">Synthèse analytique</string>
 
-<string name="forensics_insights_subtitle">24-hour threat analysis and situation report.</string>
+    <string name="forensics_insights_subtitle">Analyse des menaces sur 24 heures et rapport de situation.</string>
 
-<string name="forensics_heatmap_cd">Activity heatmap</string>
+    <string name="forensics_heatmap_cd">Carte de chaleur d\'activité</string>
 
-<string name="forensics_heatmap_legend">Brighter spots mean repeated movement. Dim spots mean less activity.</string>
+    <string name="forensics_heatmap_legend">Les zones plus lumineuses indiquent des mouvements répétés. Les zones sombres indiquent moins d\'activité.</string>
 
 <string name="intel_total_detections">TOTAL DETECTIONS</string>
 
@@ -2706,150 +2706,150 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="intel_zone_desc_v2">Your camera view divided into 9 zones. Brighter = more activity detected in that area.</string>
 
-<string name="forensics_event_proof_frame">Event proof frame</string>
+    <string name="forensics_event_proof_frame">Image de preuve de l\'événement</string>
 
-<string name="forensics_frames_hint">Swipe frames to preview moments</string>
+    <string name="forensics_frames_hint">Faites glisser les images pour prévisualiser les moments</string>
 
-<string name="forensics_frames_hint_fallback">Fallback preview (exact keyframes may vary)</string>
+    <string name="forensics_frames_hint_fallback">Aperçu de secours (les images clés exactes peuvent varier)</string>
 
-<string name="forensics_media_missing">Original media is unavailable. Using saved evidence only.</string>
+    <string name="forensics_media_missing">Le média d\'origine est indisponible. Utilisation des preuves enregistrées uniquement.</string>
 
-<string name="forensics_sort_newest">Newest first</string>
+    <string name="forensics_sort_newest">Plus récents d\'abord</string>
 
-<string name="forensics_sort_confidence">Highest confidence</string>
+    <string name="forensics_sort_confidence">Confiance la plus élevée</string>
 
-<string name="forensics_sort_evidence_rich">Evidence-rich</string>
+    <string name="forensics_sort_evidence_rich">Preuves les plus complètes</string>
 
-<string name="forensics_media_all">All sources</string>
+    <string name="forensics_media_all">Toutes les sources</string>
 
-<string name="forensics_media_available">Video available</string>
+    <string name="forensics_media_available">Vidéo disponible</string>
 
-<string name="forensics_media_missing_only">Video missing</string>
+    <string name="forensics_media_missing_only">Vidéo manquante</string>
 
-<string name="forensics_sort_label">Sort: %1$s</string>
+    <string name="forensics_sort_label">Tri : %1$s</string>
 
-<string name="forensics_source_label">Source: %1$s</string>
+    <string name="forensics_source_label">Source : %1$s</string>
 
-<string name="forensics_gallery_title">Evidence Gallery</string>
+    <string name="forensics_gallery_title">Galerie de preuves</string>
 
-<string name="forensics_gallery_selected_count">%1$d selected</string>
+    <string name="forensics_gallery_selected_count">%1$d sélectionné(s)</string>
 
-<string name="forensics_gallery_deleted_toast">%1$d moved to trash • %2$d removed</string>
+    <string name="forensics_gallery_deleted_toast">%1$d déplacé(s) vers la corbeille • %2$d supprimé(s)</string>
 
 <plurals name="forensics_gallery_selected_count_plural">
         <item quantity="one">%1$d selected</item>
         <item quantity="other">%1$d selected</item>
     </plurals>
 
-<string name="forensics_delete_selected_title">Delete %1$d selected evidence item(s)?</string>
+    <string name="forensics_delete_selected_title">Supprimer %1$d preuve(s) sélectionnée(s) ?</string>
 
-<string name="forensics_delete_selected_helper">Selected evidence will be moved to Trash and can be restored from Recently Deleted.</string>
+    <string name="forensics_delete_selected_helper">Les preuves sélectionnées seront déplacées vers la corbeille et pourront être restaurées depuis Éléments supprimés récemment.</string>
 
-<string name="forensics_filter_with_count">%1$s (%2$d)</string>
+    <string name="forensics_filter_with_count">%1$s (%2$d)</string>
 
-<string name="forensics_grid_option">Grid Layout</string>
+    <string name="forensics_grid_option">Disposition en grille</string>
 
-<string name="forensics_grid_helper">Pick how many columns to show in gallery.</string>
+    <string name="forensics_grid_helper">Choisissez le nombre de colonnes de la galerie.</string>
 
-<string name="forensics_grid_2">2 columns</string>
+    <string name="forensics_grid_2">2 colonnes</string>
 
-<string name="forensics_grid_3">3 columns</string>
+    <string name="forensics_grid_3">3 colonnes</string>
 
-<string name="forensics_grid_4">4 columns</string>
+    <string name="forensics_grid_4">4 colonnes</string>
 
-<string name="forensics_grid_1">1 column</string>
+    <string name="forensics_grid_1">1 colonne</string>
 
-<string name="forensics_grid_5">5 columns</string>
+    <string name="forensics_grid_5">5 colonnes</string>
 
 <string name="forensics_serial_strip">evidence</string>
 
-<string name="forensics_info_title">Evidence Info</string>
+    <string name="forensics_info_title">Informations sur la preuve</string>
 
-<string name="forensics_info_body">Evidence Gallery stores snapshots captured during active recording sessions.\n\nSnapshots are standalone evidence files and remain viewable even if the source video is moved or deleted.\n\nFor video-linked items, use evidence details inside the photo viewer to jump to source footage when available.</string>
+    <string name="forensics_info_body">La galerie de preuves conserve les instantanés capturés pendant les sessions d\'enregistrement actives.\n\nLes instantanés sont ajoutés au fur et à mesure de leur capture.</string>
 
-<string name="forensics_info_helper">Evidence appears here as soon as snapshots are captured during recording.</string>
+    <string name="forensics_info_helper">Les preuves apparaissent ici dès que des instantanés sont capturés pendant l\'enregistrement.</string>
 
-<string name="forensics_info_line_1">Source video actions are available only while original video link exists.</string>
+    <string name="forensics_info_line_1">Les actions sur la vidéo source ne sont disponibles que tant que le lien vers la vidéo d\'origine existe.</string>
 
-<string name="forensics_info_line_2">If video is altered or removed, snapshots remain available as standalone evidence.</string>
+    <string name="forensics_info_line_2">Si la vidéo est modifiée ou supprimée, les instantanés restent disponibles comme preuves autonomes.</string>
 
-<string name="forensics_info_line_3">Use Export Center to bundle snapshots and metadata into an archive.</string>
+    <string name="forensics_info_line_3">Utilisez le centre d\'exportation pour regrouper les instantanés et les métadonnées dans une archive.</string>
 
-<string name="forensics_gallery_sort_event_type">Event type</string>
+    <string name="forensics_gallery_sort_event_type">Type d\'événement</string>
 
-<string name="forensics_export_title">Export Center</string>
+    <string name="forensics_export_title">Centre d\'exportation</string>
 
-<string name="forensics_gallery_empty">No evidence snapshots for current filters.</string>
+    <string name="forensics_gallery_empty">Aucun instantané de preuve pour les filtres actuels.</string>
 
-<string name="forensics_gallery_empty_title">Evidence Board Is Clear</string>
+    <string name="forensics_gallery_empty_title">Le tableau de preuves est vide</string>
 
-<string name="forensics_gallery_empty_subtitle_no_data">AI-detected frames from your recordings will appear here</string>
+    <string name="forensics_gallery_empty_subtitle_no_data">Les images détectées par l\'IA dans vos enregistrements apparaîtront ici</string>
 
-<string name="forensics_gallery_empty_subtitle_filtered">No evidence matches this filter</string>
+    <string name="forensics_gallery_empty_subtitle_filtered">Aucune preuve ne correspond à ce filtre</string>
 
-<string name="forensics_export_action">Export evidence package</string>
+    <string name="forensics_export_action">Exporter le paquet de preuves</string>
 
-<string name="forensics_export_subtitle">Creates JSON metadata + snapshots package from saved forensic evidence.</string>
+    <string name="forensics_export_subtitle">Crée un paquet de métadonnées JSON et d\'instantanés à partir des preuves conservées.</string>
 
-<string name="forensics_export_source_warning">Source video links are included for traceability. If media is moved or deleted from original location, playback links may fail and snapshots remain as primary evidence.</string>
+    <string name="forensics_export_source_warning">Les liens vers la vidéo source sont inclus pour la traçabilité. Si le média est déplacé ou supprimé de son emplacement d\'origine, les instantanés restent la preuve disponible.</string>
 
-<string name="forensics_export_done">Evidence export saved to: %1$s</string>
+    <string name="forensics_export_done">Exportation des preuves enregistrée dans : %1$s</string>
 
-<string name="forensics_export_running">Building evidence export…</string>
+    <string name="forensics_export_running">Construction de l\'exportation des preuves…</string>
 
-<string name="forensics_gallery_source_missing">Video missing: snapshot-only evidence is available.</string>
+    <string name="forensics_gallery_source_missing">Vidéo manquante : seules les preuves par instantané sont disponibles.</string>
 
-<string name="forensics_gallery_stats">Items: %1$d • Snapshot storage: %2$s</string>
+    <string name="forensics_gallery_stats">Éléments : %1$d • Stockage des instantanés : %2$s</string>
 
-<string name="forensics_export_stats">Ready to export: %1$d snapshots • %2$s</string>
+    <string name="forensics_export_stats">Prêt à exporter : %1$d instantanés • %2$s</string>
 
-<string name="forensics_export_pick_path">Choose export destination</string>
+    <string name="forensics_export_pick_path">Choisir la destination de l\'exportation</string>
 
-<string name="forensics_export_pick_path_first">Choose export destination first.</string>
+    <string name="forensics_export_pick_path_first">Choisissez d\'abord une destination d\'exportation.</string>
 
-<string name="forensics_export_no_path">No export destination selected yet.</string>
+    <string name="forensics_export_no_path">Aucune destination d\'exportation choisie pour l\'instant.</string>
 
-<string name="forensics_export_selected_path">Destination: %1$s</string>
+    <string name="forensics_export_selected_path">Destination : %1$s</string>
 
-<string name="forensics_open_source_video">Open source video</string>
+    <string name="forensics_open_source_video">Ouvrir la vidéo source</string>
 
-<string name="forensics_evidence_details">Evidence details</string>
+    <string name="forensics_evidence_details">Détails de la preuve</string>
 
-<string name="forensics_detected_label">Detected: %1$s</string>
+    <string name="forensics_detected_label">Détecté : %1$s</string>
 
-<string name="forensics_section_actions">Actions</string>
+    <string name="forensics_section_actions">Actions</string>
 
-<string name="forensics_section_appearance">Appearance</string>
+    <string name="forensics_section_appearance">Apparence</string>
 
-<string name="forensics_clip_style_title">Binder Clip Style</string>
+    <string name="forensics_clip_style_title">Style de pince à linge</string>
 
-<string name="forensics_clip_style_helper">Choose clip color for gallery cards.</string>
+    <string name="forensics_clip_style_helper">Choisissez la couleur de pince des cartes de la galerie.</string>
 
-<string name="forensics_clip_black">Black clip</string>
+    <string name="forensics_clip_black">Pince noire</string>
 
-<string name="forensics_clip_red">Red clip</string>
+    <string name="forensics_clip_red">Pince rouge</string>
 
-<string name="forensics_tape_style_title">Tape Style</string>
+    <string name="forensics_tape_style_title">Style de ruban</string>
 
-<string name="forensics_tape_style_helper">Choose tape design for evidence index tags.</string>
+    <string name="forensics_tape_style_helper">Choisissez le design du ruban pour les étiquettes d\'index des preuves.</string>
 
-<string name="forensics_tape_torn">Torn tape</string>
+    <string name="forensics_tape_torn">Ruban déchiré</string>
 
-<string name="forensics_tape_classic">Classic tape</string>
+    <string name="forensics_tape_classic">Ruban classique</string>
 
-<string name="forensics_unknown_time">Unknown time</string>
+    <string name="forensics_unknown_time">Heure inconnue</string>
 
-<string name="forensics_not_available">Not available</string>
+    <string name="forensics_not_available">Non disponible</string>
 
-<string name="forensics_video_linked">Video linked</string>
+    <string name="forensics_video_linked">Vidéo liée</string>
 
-<string name="forensics_snapshot_only">Snapshot only</string>
+    <string name="forensics_snapshot_only">Instantané seulement</string>
 
-<string name="forensics_unknown_source">Unknown source</string>
+    <string name="forensics_unknown_source">Source inconnue</string>
 
-<string name="forensics_timeline_label">Timeline position</string>
+    <string name="forensics_timeline_label">Position dans la chronologie</string>
 
-<string name="forensics_copy_done">Evidence details copied</string>
+    <string name="forensics_copy_done">Détails de la preuve copiés</string>
 
     <string name="digital_forensics_preview_title">Aperçu de la détection en direct</string>
 
@@ -5075,4 +5075,13 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="fadcam_pro_privacy_no_ads">Sans publicité, sans pistage, sans analyse</string>
     <string name="fadcam_pro_privacy_open">Open source — chaque ligne est publique</string>
     <string name="fadcam_pro_entry_point_soon">Bientôt : Notes, Calculatrice et Météo auront leurs propres points d\'entrée discrets, afin que l\'application caméra…</string>
+    <string name="faditor_error_read_video">Impossible de lire cette vidéo</string>
+    <string name="faditor_delete_last_segments">Impossible de supprimer l\'unique segment</string>
+    <string name="faditor_export_settings_title">Réglages d\'exportation</string>
+    <string name="faditor_export_resolution">Résolution</string>
+    <string name="faditor_export_quality">Qualité</string>
+    <string name="faditor_export_resolution_original">Originale</string>
+    <string name="faditor_export_quality_high">Haute</string>
+    <string name="faditor_export_quality_medium">Moyenne</string>
+    <string name="faditor_export_quality_low">Basse</string>
 </resources>
