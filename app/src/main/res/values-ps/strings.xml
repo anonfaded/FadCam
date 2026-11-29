@@ -241,7 +241,7 @@ Yadona: da H.265 (HEVC) sara, taso kawalai shai da H.264 pa nisbatan neema bitra
     <string name="setting_video_orientation_title">Da Video Samt</string>
     <string name="setting_video_orientation_summary">Da khpalo videogano lapara samt entekhab ka. Portrait (walaro) da social media lapara kha de; Landscape (paltano) da YouTube, presentations aw gharo lapara kha de.</string>
     <string name="video_orientation_auto">Automatiki</string>
-    <string name="video_orientation_portrait">Walaro (Asli)</string>
+    <string name="video_orientation_portrait">Walaro (Default)</string>
     <string name="video_orientation_portrait_inverted">Walaro (Baraks)</string>
     <string name="video_orientation_landscape">Paltano</string>
     <!-- Video Splitting -->
@@ -724,7 +724,7 @@ Would you like to switch to H.264 and start recording?</string>
     <string name="eye_color_white" translatable="false">White</string>
     <string name="fadcam_pro_benefit_early_access">Peshdasti rasai: Public release na pesh enha version hasil ka</string>
     <string name="fadcam_pro_benefit_lifetime_updates">Da umar updates: Har wakht nawi features, behtari, aw bug fixes akhesta ka</string>
-    <string name="fadcam_pro_benefit_support">Sari\'a madad: da Discord tickets pa mreshta da khpalwaki madad</string>
+    <string name="fadcam_pro_benefit_support">Sari\'a madad: da Discord pa mreshta da khpalwaki madad</string>
     <string name="fadcam_pro_coming_soon">Pro+ aw Lab features zur razee custom icon uploads, custom app names, aw FadDrive cloud sync sara.</string>
     <string name="fadcam_pro_early_bird">🎉 Free until December 23, 2025! Pas na, sirf $15 ki lifetime access hasil ka.</string>
     <string name="fadcam_pro_feature_app_name">Custom App Num</string>
@@ -2147,9 +2147,9 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
 
     <string name="remote_speed_metrics">Da Suraat Andaz</string>
 
-    <string name="remote_download">Shkata</string>
+    <string name="remote_download">Shkata Suraat</string>
 
-    <string name="remote_upload">Porta</string>
+    <string name="remote_upload">Porta Suraat</string>
 
     <string name="remote_signal_strength">Da Signal Zor</string>
 
@@ -2227,9 +2227,9 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
 
     <string name="remote_quality_low">Kam</string>
 
-    <string name="remote_quality_medium">Manzanai</string>
+    <string name="remote_quality_medium">Manzani</string>
 
-    <string name="remote_quality_high">Lawr</string>
+    <string name="remote_quality_high">Lwar</string>
 
 
     <string name="remote_event_logs">Da Peshay Logs</string>
@@ -2758,7 +2758,7 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
     <string name="pro_screen_active">Faal</string>
     <string name="pro_screen_calc_desc">Yaw juda app che calculator ghwandi.</string>
     <string name="pro_screen_calc_feature">Hisab App</string>
-    <string name="pro_screen_calculator">Hisab</string>
+    <string name="pro_screen_calculator">Hisab App</string>
     <string name="pro_screen_claim_body">Da FadCam da khaas Hybrid MP4 pipeline pa zari — da Android da paara khaas jor shwe, da dasee che recordings da crash, da battery khatma aw naa khati bandedo la wrusta ham, ter wrusti sekand porsa da katlo wradi.</string>
     <string name="pro_screen_claim_title">Da background video recorder #1</string>
     <string name="pro_screen_cloud_desc">Khpal recordings pa khaas encrypted cloud ke safely backup kawa.</string>
@@ -2838,8 +2838,8 @@ Da tase da hamisha paara.</string>
     <string name="pro_showcase_notes_hint">Da note ziyatolo la paara type kae</string>
     <string name="pro_showcase_weather_row1">Lambdi</string>
     <string name="pro_showcase_weather_row2">Baad</string>
-    <string name="pro_showcase_restart">Biya Shuru</string>
-    <string name="pro_showcase_torch">Tseragh</string>
+    <string name="pro_showcase_restart">Bya Shuru</string>
+    <string name="pro_showcase_torch">Torch</string>
     <string name="pro_showcase_access_title">Camera aw Microphone</string>
     <string name="pro_showcase_access_body">Weather app pa de preview ke sta camera aw microphone kari. Da FadCam da petawe notifications product demo de — pa raseedanee hich tsal na kegee.</string>
     <string name="pro_showcase_access_ok">Poh shod</string>
@@ -3133,7 +3133,7 @@ Da tase da hamisha paara.</string>
     <string name="http_get">GET</string>
     <string name="http_post">POST</string>
 
-    <string name="digital_forensics_slow_device_notice">Da de telefon GPU har detection dapara %1$d s akhli, che da har frame tahleel dapara der wro de. Saboot os ham sabt kegi, yawaz kam wakhuna sample kegi, no keda shi che yaw pesha da pail shwalo na dher sawe wroraste sabt shi. Da Motion Lab analysis resolution 720p ta kamawal aw da any-motion trigger istemalol telefon reaktiv satawi.</string>
+    <string name="digital_forensics_slow_device_notice">Da de telefon GPU har detection dapara %1$d s akhli, che da har frame tahleel dapara der wro de. Saboot os ham sabt kegi, yawaz kam wakhuna sample kegi, no keda shi che yaw pesha da pail shwalo na dher sawe wroraste sabt shi. Da Motion Lab analysis resolution 720p ta kamawal aw da any-motion trigger istemalol telefon jawabdar pati satawi.</string>
     <string name="fadcam_pro_eyebrow_compare">Pro tsa zyada kai</string>
     <string name="fadcam_pro_eyebrow_offer">Peshkash</string>
     <string name="fadcam_pro_eyebrow_benefits">Shamil</string>
