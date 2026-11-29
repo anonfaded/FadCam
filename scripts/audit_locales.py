@@ -65,8 +65,8 @@ def at_commit(path):
 en = parse(open(f"{BASE}/values/strings.xml").read())
 problems = 0
 
-print(f"{'locale':<8}{'regressed':>11}{'fake':>7}{'missing':>9}")
-print("-" * 36)
+print(f"{'locale':<8}{'regressed':>11}{'fake':>7}{'missing':>9}{'deleted':>9}")
+print("-" * 45)
 for loc in LOCALES:
     path = f"{BASE}/values-{loc}/strings.xml"
     old = at_commit(path)
@@ -88,14 +88,26 @@ for loc in LOCALES:
                 continue                            # legitimate cognate
             fake.append(k)                          # invented English "translation"
 
+    # 3. DELETED — a key that had a real translation at the baseline and is now
+    #    gone entirely. Removing a translated key silently regresses the UI back
+    #    to English; only brand/token keys may be dropped.
+    deleted = [k for k, (_a, v) in old.items()
+               if k not in new and k in en and v.strip()
+               and v.strip() != en[k][1].strip()
+               and k not in TOKEN_KEYS
+               and v.strip() not in COGNATES.get(loc, set())]
+
     missing = [k for k in en if k not in new]
-    flag = "" if not (regressed or fake) else "  <-- FAIL"
-    print(f"{loc:<8}{len(regressed):>11}{len(fake):>7}{len(missing):>9}{flag}")
+    flag = "" if not (regressed or fake or deleted) else "  <-- FAIL"
+    print(f"{loc:<8}{len(regressed):>11}{len(fake):>7}{len(missing):>9}"
+          f"{len(deleted):>9}{flag}")
     for k in regressed:
         print(f"    regressed: {k}")
     for k in fake:
         print(f"    fake English: {k} = {new[k][1][:50]!r}")
-    problems += len(regressed) + len(fake)
+    for k in deleted:
+        print(f"    deleted translation: {k}")
+    problems += len(regressed) + len(fake) + len(deleted)
 
 print()
 if problems:
