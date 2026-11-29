@@ -995,6 +995,10 @@
     <string name="timer_seconds_short">%1$ds</string>
     <string name="timer_minutes_short">%1$dm</string>
     <string name="timer_hours_short">%1$dh</string>
+    <string name="duration_unit_days">d</string>
+    <string name="duration_unit_hours">h</string>
+    <string name="duration_unit_minutes">min</string>
+    <string name="duration_unit_seconds">s</string>
     <string name="timer_custom_label">Personalizado...</string>
     <string name="timer_custom_title">Temporizador personalizado en segundo plano</string>
     <string name="timer_custom_low_hint">Temporizadores muy cortos pueden detener la reproducción antes de lo esperado.</string>
@@ -3461,6 +3465,7 @@ Tuyas para siempre.</string>
     <string name="faditor_export_quality_medium">Media</string>
     <string name="faditor_export_quality_low">Baja</string>
     <string name="faditor_export_resolution">Resolución</string>
+    <string name="faditor_export_resolution_original">Original</string>
     <string name="faditor_export_settings_title">Ajustes de exportación</string>
     <string name="faditor_error_read_video">No se pudo leer este vídeo</string>
     <string name="faditor_delete_last_segments">No se puede eliminar el único segmento</string>
@@ -3560,10 +3565,13 @@ Tuyas para siempre.</string>
     <string name="whats_new_discord">Únete a nuestra comunidad de Discord</string>
     <string name="prefs_preview_ready">%1$d ajustes listos para importar</string>
     <string name="motion_lab_ai_interval_hint">Con qué frecuencia se reconocen objetos y personas. Automático se adapta a la velocidad medida de este teléfono. Un valor fijo impone un intervalo constante.</string>
-    <string name="motion_lab_analysis_resolution_hint">Resolución del fotograma que analiza el detector de movimiento. Siempre se analiza todo el campo de visión de la cámara; solo cambia la resolución del análisis.</string>
+    <string name="motion_lab_ai_interval">Intervalo de detección</string>
+    <string name="motion_lab_ai_interval_auto">Automático</string>
+    <string name="motion_lab_analysis_resolution">Resolución del analizador</string>
     <string name="motion_lab_analysis_resolution_480_hint">Menor carga de CPU. Detecta movimiento grande y cercano; el detalle lejano es más grueso.</string>
     <string name="motion_lab_analysis_resolution_720_hint">Equilibrado (predeterminado). Más detalle a distancia manteniendo el tiempo real.</string>
     <string name="motion_lab_analysis_resolution_1080_hint">Máximo detalle para sujetos pequeños o lejanos. Mayor carga de CPU; puede reducir la tasa de análisis en dispositivos lentos.</string>
+    <string name="motion_lab_analysis_resolution_hint">Resolución del fotograma que analiza el detector de movimiento. Siempre se analiza todo el campo de visión de la cámara; solo cambia la cuadrícula de muestreo. 720p mantiene todo visible a una tasa de análisis más alta; 1080p muestrea más detalle pero a una tasa menor. La documentación de OpenCV considera que ~300–600 px es el rango práctico de procesamiento para la sustracción de fondo MOG2 en tiempo real, así que ambos ya superan el estándar.</string>
     <string name="onboarding_dossier_page">01 / 04</string>
     <string name="onboarding_capabilities_page">02 / 04</string>
     <string name="onboarding_permissions_page">03 / 04</string>

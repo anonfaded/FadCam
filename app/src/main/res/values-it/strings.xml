@@ -982,6 +982,10 @@
     <string name="timer_seconds_short">s</string>
     <string name="timer_minutes_short">min</string>
     <string name="timer_hours_short">h</string>
+    <string name="duration_unit_days">g</string>
+    <string name="duration_unit_hours">h</string>
+    <string name="duration_unit_minutes">min</string>
+    <string name="duration_unit_seconds">s</string>
     <string name="timer_custom_label">Personalizzato</string>
     <string name="timer_custom_title">Timer personalizzato</string>
     <string name="timer_custom_low_hint">Secondi</string>
@@ -3452,6 +3456,9 @@ Tue per sempre.</string>
     <string name="whats_new_discord">Unisciti alla nostra community Discord</string>
     <string name="prefs_preview_ready">%1$d impostazioni pronte per l\'importazione</string>
     <string name="motion_lab_ai_interval_hint">Ogni quanto vengono riconosciuti oggetti e persone. Automatico si adatta alla velocità misurata di questo telefono. Un valore fisso impone un intervallo costante.</string>
+    <string name="motion_lab_ai_interval">Intervallo di rilevamento</string>
+    <string name="motion_lab_ai_interval_auto">Automatico</string>
+    <string name="motion_lab_analysis_resolution">Risoluzione analisi</string>
     <string name="motion_lab_analysis_resolution_hint">Risoluzione del fotogramma analizzato dal rilevatore di movimento. Viene sempre analizzato l\'intero campo visivo della fotocamera; cambia solo la risoluzione dell\'analisi.</string>
     <string name="motion_lab_analysis_resolution_480_hint">Carico CPU più leggero. Rileva movimenti ampi e vicini; i dettagli lontani sono più grossolani.</string>
     <string name="motion_lab_analysis_resolution_720_hint">Bilanciato (predefinito). Più dettaglio a distanza restando in tempo reale.</string>

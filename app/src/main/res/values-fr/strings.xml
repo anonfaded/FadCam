@@ -1117,7 +1117,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_filter_camera_front">Avant</string>
 
-<string name="records_filter_camera_dual">Dual</string>
+    <string name="records_filter_camera_dual">Duo</string>
 
     <string name="records_filter_faditor_all">Tout</string>
 
@@ -1981,17 +1981,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="preview_quick_actions_state_recording_only">Visible uniquement pendant l\'enregistrement</string>
 
-<string name="warning_temp_file_detail">
-        <![CDATA[
-        <b>IMPORTANT NOTE:</b><br/>
-        This is an <b>unprocessed temporary file</b>. Video processing (like adding a watermark) may have failed or been interrupted.<br/><br/>
-        <b>Recommended Action:</b><br/>
-        <b>1. Rename</b> this file now (using the menu).<br/>
-        <b>2. Save</b> it to your Gallery (using the menu).<br/><br/>
-        This secures your recording. After confirming it saved correctly in your gallery app, you can safely <b>delete this temporary file</b> from this Records list if you wish.<br/><br/>
-        Continuing to record without saving may risk losing this file if the app cache is cleared unexpectedly.
-        ]]>
-    </string>
+    <string name="warning_temp_file_detail">\n        <![CDATA[\n        <b>NOTE IMPORTANTE :</b><br/>\n        Il s\'agit d\'un fichier <b>non traité</b>. Si l\'application a été interrompue (batterie vide, arrêt forcé), il peut être illisible. Ouvrez-le dans Faditor pour le réparer et l\'exporter.\n        ]]>\n    </string>
 
     <string name="recording_already_active">Un enregistrement est déjà en cours ou en pause.</string>
 
@@ -2459,13 +2449,13 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="update_version_arrow">  >>  </string>
 
-<string name="update_variation_1">Still on &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>? That\'s... nostalgic.&lt;br>Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is out there making waves. Time to catch up!</string>
+    <string name="update_variation_1">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> ? C\'est… nostalgique.&lt;br>Pendant ce temps, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> est déjà sortie.</string>
 
-<string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> is so last season.&lt;br>Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is ready to impress with new features and bug fixes. Upgrade for a better ride!</string>
+    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font>, c\'est tellement la saison dernière.&lt;br>Pendant ce temps, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> vous attend.</string>
 
-<string name="update_variation_3">Your app is living in the past with &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>.&lt;br>Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is the future—faster, smarter, and shinier. Why not join in?</string>
+    <string name="update_variation_3">Votre application vit dans le passé avec &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>.&lt;br>&lt;font color=\'#77DD77\'>v%2$s&lt;/font> est là, avec ses correctifs.</string>
 
-<string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> has served you well, but &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is calling!&lt;br>Enjoy the latest improvements and a smoother experience—just a tap away.</string>
+    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> vous a bien servi, mais &lt;font color=\'#77DD77\'>v%2$s&lt;/font> fait mieux. Et sans les bugs.</string>
 
     <string name="setting_eye_color_title">Couleur des yeux</string>
 
@@ -2760,7 +2750,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_grid_5">5 colonnes</string>
 
-<string name="forensics_serial_strip">evidence</string>
+    <string name="forensics_serial_strip">preuve</string>
 
     <string name="forensics_info_title">Informations sur la preuve</string>
 
@@ -5131,4 +5121,15 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="watermark_preview_fadrec">FadRec</string>
     <string name="settings_tab_fadcam">FadCam</string>
     <string name="settings_tab_fadrec">FadRec</string>
+    <string name="maximum_recording_duration_1_minute">1 minute</string>
+    <string name="maximum_recording_duration_2_minutes">2 minutes</string>
+    <string name="maximum_recording_duration_3_minutes">3 minutes</string>
+    <string name="maximum_recording_duration_4_minutes">4 minutes</string>
+    <string name="torchtimer_1m">1 minute</string>
+    <string name="torchtimer_2m">2 minutes</string>
+    <string name="torchtimer_5m">5 minutes</string>
+    <string name="torchtimer_10m">10 minutes</string>
+    <string name="torchtimer_15m">15 minutes</string>
+    <string name="torchtimer_30m">30 minutes</string>
+    <string name="fadcam_pro_tile_open">Open source</string>
 </resources>

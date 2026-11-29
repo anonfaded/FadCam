@@ -5189,7 +5189,10 @@
     <string name="follow_on_x_sub">أخبار وتحديثات من FadSec Lab</string>
     <string name="whats_new_discord">انضم إلى مجتمع Discord الخاص بنا</string>
     <string name="prefs_preview_ready">%1$d إعداد جاهز للاستيراد</string>
+    <string name="motion_lab_ai_interval">فاصل الكشف</string>
+    <string name="motion_lab_ai_interval_auto">تلقائي</string>
     <string name="motion_lab_ai_interval_hint">عدد المرات التي يتم فيها التعرف على الأشياء والأشخاص. الوضع التلقائي يتكيف مع سرعة هذا الهاتف. القيمة الثابتة تفرض فاصلًا محددًا.</string>
+    <string name="motion_lab_analysis_resolution">دقة المحلل</string>
     <string name="motion_lab_analysis_resolution_hint">دقة الإطار الذي يحلله كاشف الحركة. يتم دائمًا تحليل مجال رؤية الكاميرا بالكامل؛ تتغير دقة التحليل فقط.</string>
     <string name="motion_lab_analysis_resolution_480_hint">أخف حمل على المعالج. يلتقط الحركة الكبيرة والقريبة؛ التفاصيل البعيدة أقل وضوحًا.</string>
     <string name="motion_lab_analysis_resolution_720_hint">متوازن (افتراضي). تفاصيل أكثر عن بُعد مع بقاء التحليل فوريًا.</string>
