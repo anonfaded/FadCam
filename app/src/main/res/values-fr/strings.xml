@@ -1256,105 +1256,105 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="note_cam_dual_unsupported">Your device does not support concurrent dual camera recording.</string>
 
-<string name="dual_recording_started">Dual camera recording started</string>
+    <string name="dual_recording_started">Enregistrement caméra duo démarré</string>
 
-<string name="dual_recording_stopped">Dual camera recording stopped</string>
+    <string name="dual_recording_stopped">Enregistrement caméra duo arrêté</string>
 
-<string name="dual_cameras_swapped">Cameras swapped</string>
+    <string name="dual_cameras_swapped">Caméras inversées</string>
 
-<string name="dual_camera_error">Dual camera error: %s</string>
+    <string name="dual_camera_error">Erreur caméra duo : %s</string>
 
-<string name="dual_camera_not_supported_toast">Dual camera not supported on this device</string>
+    <string name="dual_camera_not_supported_toast">La caméra duo n\'est pas prise en charge sur cet appareil</string>
 
 <string name="watch_recording_hardware_not_supported">This device does not have required camera/microphone hardware for video recording.</string>
 
-<string name="dual_camera_pip_settings">Dual Camera PiP Settings</string>
+    <string name="dual_camera_pip_settings">Réglages PiP caméra duo</string>
 
-<string name="dual_cam_section_layout">Layout</string>
+    <string name="dual_cam_section_layout">Disposition</string>
 
-<string name="dual_cam_section_appearance">Appearance</string>
+    <string name="dual_cam_section_appearance">Apparence</string>
 
-<string name="dual_cam_pip_position_title">PiP Position</string>
+    <string name="dual_cam_pip_position_title">Position du PiP</string>
 
-<string name="dual_cam_pip_position_helper">Choose which corner the secondary camera (PiP) overlay is placed in.</string>
+    <string name="dual_cam_pip_position_helper">Choisissez le coin où l\'incrustation de la caméra secondaire (PiP) est placée.</string>
 
-<string name="dual_cam_pip_size_title">PiP Size</string>
+    <string name="dual_cam_pip_size_title">Taille du PiP</string>
 
-<string name="dual_cam_pip_size_helper">Controls how large the PiP overlay is relative to the full output width.</string>
+    <string name="dual_cam_pip_size_helper">Détermine la taille de l\'incrustation PiP par rapport à la largeur totale de sortie.</string>
 
-<string name="dual_cam_primary_camera_title">Primary Camera</string>
+    <string name="dual_cam_primary_camera_title">Caméra principale</string>
 
-<string name="dual_cam_primary_camera_helper">Select which camera fills the full frame. The other camera will appear as the PiP overlay.</string>
+    <string name="dual_cam_primary_camera_helper">Choisissez la caméra qui remplit tout le cadre. L\'autre caméra apparaîtra en incrustation PiP.</string>
 
-<string name="dual_cam_show_border_title">PiP Border</string>
+    <string name="dual_cam_show_border_title">Bordure du PiP</string>
 
-<string name="dual_cam_show_border_helper">Show a thin border around the PiP overlay to visually separate it from the background.</string>
+    <string name="dual_cam_show_border_helper">Afficher une fine bordure autour de l\'incrustation PiP pour la séparer visuellement de l\'arrière-plan.</string>
 
-<string name="dual_cam_round_corners_title">Rounded Corners</string>
+    <string name="dual_cam_round_corners_title">Coins arrondis</string>
 
-<string name="dual_cam_round_corners_helper">Apply rounded corners to the PiP overlay for a modern look.</string>
+    <string name="dual_cam_round_corners_helper">Appliquer des coins arrondis à l\'incrustation PiP pour un rendu moderne.</string>
 
-<string name="dual_cam_pip_margin_title">PiP Margin</string>
+    <string name="dual_cam_pip_margin_title">Marge du PiP</string>
 
-<string name="dual_cam_pip_margin_hint">0 – 48 dp</string>
+    <string name="dual_cam_pip_margin_hint">0 – 48 dp</string>
 
-<string name="dual_cam_layout_helper">Configure the position, size and primary camera for the Picture-in-Picture overlay during dual camera recording.</string>
+    <string name="dual_cam_layout_helper">Configurez la position, la taille et la caméra principale de l\'incrustation PiP pendant un enregistrement en caméra duo.</string>
 
-<string name="dual_cam_appearance_helper">Customise the visual appearance of the PiP overlay including border, corners and spacing.</string>
+    <string name="dual_cam_appearance_helper">Personnalisez l\'apparence visuelle de l\'incrustation PiP : bordure, coins et espacement.</string>
 
-<string name="dual_cam_section_preview">Preview</string>
+    <string name="dual_cam_section_preview">Aperçu</string>
 
-<string name="dual_cam_preview_primary">Main Camera</string>
+    <string name="dual_cam_preview_primary">Caméra principale</string>
 
-<string name="dual_cam_preview_pip">PiP</string>
+    <string name="dual_cam_preview_pip">PiP</string>
 
-<string name="dual_cam_preview_helper">This is how the PiP mode will look like in landscape mode for example.</string>
+    <string name="dual_cam_preview_helper">Voici à quoi ressemblera le mode PiP en orientation paysage, par exemple.</string>
 
-<string name="dual_cam_banner_checking">Checking device compatibility…</string>
+    <string name="dual_cam_banner_checking">Vérification de la compatibilité de l\'appareil…</string>
 
-<string name="dual_cam_banner_supported">Both cameras detected, but concurrent support is not confirmed. Tap for details.</string>
+    <string name="dual_cam_banner_supported">Les deux caméras sont détectées, mais la prise en charge simultanée n\'est pas confirmée. Touchez pour les détails.</string>
 
-<string name="dual_cam_banner_supported_confirmed">Dual camera is fully supported and confirmed by your device.</string>
+    <string name="dual_cam_banner_supported_confirmed">La caméra duo est entièrement prise en charge et confirmée par votre appareil.</string>
 
-<string name="dual_cam_banner_unsupported">Dual camera is not supported on this device.</string>
+    <string name="dual_cam_banner_unsupported">La caméra duo n\'est pas prise en charge sur cet appareil.</string>
 
-<string name="dual_cam_banner_tap_details">Details</string>
+    <string name="dual_cam_banner_tap_details">Détails</string>
 
-<string name="dual_cam_info_title">Device Compatibility</string>
+    <string name="dual_cam_info_title">Compatibilité de l\'appareil</string>
 
-<string name="dual_cam_info_device_label">Device</string>
+    <string name="dual_cam_info_device_label">Appareil</string>
 
-<string name="dual_cam_info_processor_label">Processor</string>
+    <string name="dual_cam_info_processor_label">Processeur</string>
 
-<string name="dual_cam_info_android_label">Android Version</string>
+    <string name="dual_cam_info_android_label">Version d\'Android</string>
 
-<string name="dual_cam_info_api_label">API Level</string>
+    <string name="dual_cam_info_api_label">Niveau d\'API</string>
 
-<string name="dual_cam_info_concurrent_label">Concurrent Camera API</string>
+    <string name="dual_cam_info_concurrent_label">API caméra simultanée</string>
 
-<string name="dual_cam_info_concurrent_yes">Confirmed ✓</string>
+    <string name="dual_cam_info_concurrent_yes">Confirmée ✓</string>
 
-<string name="dual_cam_info_concurrent_no">Not confirmed</string>
+    <string name="dual_cam_info_concurrent_no">Non confirmée</string>
 
-<string name="dual_cam_info_status_label">Status</string>
+    <string name="dual_cam_info_status_label">État</string>
 
-<string name="dual_cam_info_supported_status">✓ Your device supports dual camera recording.</string>
+    <string name="dual_cam_info_supported_status">✓ Votre appareil prend en charge l\'enregistrement en caméra duo.</string>
 
-<string name="dual_cam_info_supported_unconfirmed">⚠ Your device has both cameras, but concurrent support is not confirmed. It may or may not work.</string>
+    <string name="dual_cam_info_supported_unconfirmed">⚠ Votre appareil possède les deux caméras, mais la prise en charge simultanée n\'est pas confirmée. Cela peut fonctionner ou non.</string>
 
-<string name="dual_cam_info_unsupported_status">✗ Your device does not support dual camera recording.</string>
+    <string name="dual_cam_info_unsupported_status">✗ Votre appareil ne prend pas en charge l\'enregistrement en caméra duo.</string>
 
-<string name="dual_cam_info_why_unsupported">Why is dual camera not supported?</string>
+    <string name="dual_cam_info_why_unsupported">Pourquoi la caméra duo n\'est-elle pas prise en charge ?</string>
 
-<string name="dual_cam_info_unsupported_explanation">Dual camera recording requires your device to operate both front and back cameras simultaneously. This is a hardware capability that depends on your device\'s processor and camera hardware. Most flagship phones from 2020 onwards support this feature. Mid-range and older devices typically do not.\n\nThis is NOT a bug — it\'s a hardware limitation of your device.</string>
+    <string name="dual_cam_info_unsupported_explanation">L\'enregistrement en caméra duo exige que votre appareil utilise simultanément les caméras avant et arrière.</string>
 
-<string name="dual_cam_info_which_devices">Which devices support it?</string>
+    <string name="dual_cam_info_which_devices">Quels appareils le prennent en charge ?</string>
 
-<string name="dual_cam_info_devices_explanation">Devices with Qualcomm Snapdragon 855 or newer, Google Tensor, Samsung Exynos 990 or newer, and MediaTek Dimensity 1000 or newer typically support concurrent camera access.</string>
+    <string name="dual_cam_info_devices_explanation">Les appareils équipés d\'un Qualcomm Snapdragon 855 ou plus récent, d\'un Google Tensor, d\'un Samsung Exynos 990 ou plus récent en sont généralement capables.</string>
 
-<string name="dual_cam_settings_row_title">Dual Camera Settings</string>
+    <string name="dual_cam_settings_row_title">Réglages caméra duo</string>
 
-<string name="dual_cam_settings_row_subtitle">Configure PiP layout and appearance</string>
+    <string name="dual_cam_settings_row_subtitle">Configurer la disposition et l\'apparence du PiP</string>
 
     <string name="setting_zoom_ratio_title">Rapport de zoom</string>
 
@@ -2018,31 +2018,31 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="theme_snowveil" translatable="false">Snow Veil</string>
 
-<string name="stream_view_all_endpoints_desc">View all API endpoints (GET/POST)</string>
+    <string name="stream_view_all_endpoints_desc">Voir tous les points d\'accès de l\'API (GET/POST)</string>
 
-<string name="stream_uptime_label">Uptime</string>
+    <string name="stream_uptime_label">Durée de fonctionnement</string>
 
-<string name="stream_clients_label">Clients</string>
+    <string name="stream_clients_label">Clients</string>
 
-<string name="stream_battery_label">Battery</string>
+    <string name="stream_battery_label">Batterie</string>
 
-<string name="stream_segments_label">Segments</string>
+    <string name="stream_segments_label">Segments</string>
 
-<string name="stream_network_label">Network</string>
+    <string name="stream_network_label">Réseau</string>
 
-<string name="stream_storage_label">Storage</string>
+    <string name="stream_storage_label">Stockage</string>
 
-<string name="stream_memory_label">Memory</string>
+    <string name="stream_memory_label">Mémoire</string>
 
-<string name="stream_data_sent_label">Data Sent</string>
+    <string name="stream_data_sent_label">Données envoyées</string>
 
-<string name="stream_server_url_label">Server URL</string>
+    <string name="stream_server_url_label">URL du serveur</string>
 
-<string name="stream_server_room_label">Server Room</string>
+    <string name="stream_server_room_label">Salle de serveurs</string>
 
-<string name="stream_stream_quality_label">Stream Quality</string>
+    <string name="stream_stream_quality_label">Qualité du flux</string>
 
-<string name="stream_notes_title">Notes</string>
+    <string name="stream_notes_title">Remarques</string>
 
 <string name="coming_soon_toast">Coming soon! In Sha Allah</string>
 
@@ -3082,51 +3082,51 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="delete">Delete</string>
 
-<string name="fadcam_pro_title">FadCam Pro</string>
+    <string name="fadcam_pro_title">FadCam Pro</string>
 
-<string name="fadcam_pro_subtitle">Premium features for complete discretion</string>
+    <string name="fadcam_pro_subtitle">Des fonctions premium pour une discrétion totale</string>
 
-<string name="fadcam_pro_get_button">Get FadCam Pro</string>
+    <string name="fadcam_pro_get_button">Obtenir FadCam Pro</string>
 
-<string name="fadcam_pro_free">Free</string>
+    <string name="fadcam_pro_free">Gratuit</string>
 
-<string name="fadcam_pro_column_label">Pro</string>
+    <string name="fadcam_pro_column_label">Pro</string>
 
-<string name="fadcam_pro_proplus_label">Pro+</string>
+    <string name="fadcam_pro_proplus_label">Pro+</string>
 
-<string name="fadcam_pro_lab_label">Lab</string>
+    <string name="fadcam_pro_lab_label">Lab</string>
 
-<string name="fadcam_pro_plus_label">Pro</string>
+    <string name="fadcam_pro_plus_label">Pro</string>
 
-<string name="fadcam_pro_early_bird">🎉 Free until December 23, 2025! After that, get lifetime access for just $15.</string>
+    <string name="fadcam_pro_early_bird">🎉 Gratuit jusqu\'au 23 décembre 2025 ! Ensuite, accès à vie pour seulement 15 $.</string>
 
-<string name="fadcam_pro_paid_offer">After December 23, 2025, get Lifetime Access for $15 — one-time payment, forever updates.</string>
+    <string name="fadcam_pro_paid_offer">Après le 23 décembre 2025, obtenez l\'accès à vie pour 15 $ — paiement unique, mises à jour à vie.</string>
 
-<string name="fadcam_pro_benefit_early_access">Early access: Get the latest version before public release</string>
+    <string name="fadcam_pro_benefit_early_access">Accès anticipé : recevez la dernière version avant sa publication</string>
 
-<string name="fadcam_pro_benefit_lifetime_updates">Lifetime updates: Always receive new features, improvements, and bug fixes</string>
+    <string name="fadcam_pro_benefit_lifetime_updates">Mises à jour à vie : nouvelles fonctions, améliorations et corrections toujours incluses</string>
 
-<string name="fadcam_pro_benefit_support">Instant support: Direct help through tickets via Discord</string>
+    <string name="fadcam_pro_benefit_support">Assistance immédiate : aide directe par tickets sur Discord</string>
 
-<string name="fadcam_pro_coming_soon">Pro+ and Lab features coming soon with custom icon uploads, custom app names, and FadDrive cloud sync.</string>
+    <string name="fadcam_pro_coming_soon">Les fonctions Pro+ et Lab arrivent bientôt : icônes personnalisées, noms d\'application personnalisés et synchronisation cloud FadDrive</string>
 
 <string name="fadcam_pro_support_message">FadCam will always remain free, with no ads and no tracking. I handle the entire project on my own, and it takes ongoing time and work. Upgrading to Pro (currently free) helps support development, and in return I’m able to offer additional value through the Pro features on top of the full free version. Thank you for supporting the project :)</string>
 
-<string name="fadcam_pro_separate_apk">Standalone app • Works alongside FadCam</string>
+    <string name="fadcam_pro_separate_apk">Application autonome • Fonctionne avec FadCam</string>
 
-<string name="fadcam_pro_feature_everything_icon">Everything</string>
+    <string name="fadcam_pro_feature_everything_icon">Tout</string>
 
-<string name="fadcam_pro_feature_everything">Everything</string>
+    <string name="fadcam_pro_feature_everything">Tout</string>
 
-<string name="fadcam_pro_feature_custom_icon">Custom App Icon</string>
+    <string name="fadcam_pro_feature_custom_icon">Icône d\'application personnalisée</string>
 
-<string name="fadcam_pro_feature_notification_icon">Notification Discreet Icon</string>
+    <string name="fadcam_pro_feature_notification_icon">Icône de notification discrète</string>
 
-<string name="fadcam_pro_feature_user_icon">User Uploaded Icon</string>
+    <string name="fadcam_pro_feature_user_icon">Icône importée par l\'utilisateur</string>
 
-<string name="fadcam_pro_feature_app_name">Custom App Name</string>
+    <string name="fadcam_pro_feature_app_name">Nom d\'application personnalisé</string>
 
-<string name="fadcam_pro_feature_faddrive">FadDrive Cloud Sync</string>
+    <string name="fadcam_pro_feature_faddrive">Synchronisation cloud FadDrive</string>
 
 <string name="fadcam_pro_header_button">Obtenir Pro</string>
 
@@ -3144,87 +3144,87 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="codec_go_to_settings">Go to Settings</string>
 
-<string name="stream_title">Remote</string>
+    <string name="stream_title">Télécommande</string>
 
-<string name="stream_server_room">Server Room</string>
+    <string name="stream_server_room">Salle de serveurs</string>
 
-<string name="stream_server_status">Server Status</string>
+    <string name="stream_server_status">État du serveur</string>
 
-<string name="stream_active">Active</string>
+    <string name="stream_active">Actif</string>
 
-<string name="stream_inactive">Server inactive :(</string>
+    <string name="stream_inactive">Serveur inactif :(</string>
 
-<string name="stream_idle">Idle - Start recording to stream</string>
+    <string name="stream_idle">Inactif — démarrez un enregistrement pour diffuser</string>
 
-<string name="stream_start_server">Stream Server</string>
+    <string name="stream_start_server">Serveur de diffusion</string>
 
-<string name="stream_url_label">Stream URL</string>
+    <string name="stream_url_label">URL du flux</string>
 
-<string name="stream_copy_url">Copy URL</string>
+    <string name="stream_copy_url">Copier l\'URL</string>
 
-<string name="stream_url_copied">Stream URL copied to clipboard</string>
+    <string name="stream_url_copied">URL du flux copiée dans le presse-papiers</string>
 
-<string name="stream_recording_mode">Recording Mode</string>
+    <string name="stream_recording_mode">Mode d\'enregistrement</string>
 
-<string name="stream_select_mode">Select Mode</string>
+    <string name="stream_select_mode">Choisir le mode</string>
 
-<string name="stream_and_save">Stream &amp; Save</string>
+    <string name="stream_and_save">Diffuser et enregistrer</string>
 
-<string name="stream_only">Stream Only</string>
+    <string name="stream_only">Diffuser seulement</string>
 
-<string name="stream_only_desc">Stream without saving to storage</string>
+    <string name="stream_only_desc">Diffuser sans enregistrer dans le stockage</string>
 
-<string name="stream_and_save_desc">Stream and save recording to storage</string>
+    <string name="stream_and_save_desc">Diffuser et enregistrer dans le stockage</string>
 
-<string name="stream_save_videos">Saved to device storage with Stream_ prefix</string>
+    <string name="stream_save_videos">Enregistré dans le stockage de l\'appareil avec le préfixe Stream_</string>
 
-<string name="stream_no_save">Segments auto-deleted after streaming</string>
+    <string name="stream_no_save">Segments supprimés automatiquement après diffusion</string>
 
-<string name="stream_server_health">Server Health</string>
+    <string name="stream_server_health">Santé du serveur</string>
 
-<string name="stream_uptime">Uptime: %1$s</string>
+    <string name="stream_uptime">Durée : %1$s</string>
 
-<string name="stream_connections">Clients: %1$d</string>
+    <string name="stream_connections">Clients : %1$d</string>
 
-<string name="stream_client_ips">Client IPs:</string>
+    <string name="stream_client_ips">Adresses IP des clients :</string>
 
-<string name="stream_no_clients">No clients connected</string>
+    <string name="stream_no_clients">Aucun client connecté</string>
 
-<string name="stream_fragments">Buffered: %1$d segments</string>
+    <string name="stream_fragments">En mémoire : %1$d segments</string>
 
-<string name="stream_battery">Battery: %1$d%%</string>
+    <string name="stream_battery">Batterie : %1$d%%</string>
 
-<string name="stream_recording_mode_label">Mode: %1$s</string>
+    <string name="stream_recording_mode_label">Mode : %1$s</string>
 
-<string name="stream_endpoints">Server Endpoints</string>
+    <string name="stream_endpoints">Points d\'accès du serveur</string>
 
-<string name="stream_server_url">Server URL</string>
+    <string name="stream_server_url">URL du serveur</string>
 
-<string name="stream_view_all_endpoints">View All Endpoints</string>
+    <string name="stream_view_all_endpoints">Voir tous les points d\'accès</string>
 
-<string name="stream_endpoint_root">Server Root (Web Player)</string>
+    <string name="stream_endpoint_root">Racine du serveur (lecteur web)</string>
 
-<string name="stream_endpoint_hls">HLS Stream URL</string>
+    <string name="stream_endpoint_hls">URL du flux HLS</string>
 
-<string name="stream_endpoint_live">Live Stream (M3U8)</string>
+    <string name="stream_endpoint_live">Flux en direct (M3U8)</string>
 
-<string name="stream_endpoint_status">Status API (JSON)</string>
+    <string name="stream_endpoint_status">API d\'état (JSON)</string>
 
-<string name="stream_endpoint_init">Init Segment (MP4)</string>
+    <string name="stream_endpoint_init">Segment d\'initialisation (MP4)</string>
 
-<string name="stream_endpoint_torch">Torch Toggle (POST)</string>
+    <string name="stream_endpoint_torch">Bascule de la lampe (POST)</string>
 
-<string name="stream_specs">Stream Specs</string>
+    <string name="stream_specs">Caractéristiques du flux</string>
 
-<string name="stream_quality_preset">Stream Quality Preset</string>
+    <string name="stream_quality_preset">Préréglage de qualité du flux</string>
 
-<string name="stream_fps_resolution">FPS: %1$d • Resolution: %2$dx%3$d</string>
+    <string name="stream_fps_resolution">Images/s : %1$d • Résolution : %2$dx%3$d</string>
 
-<string name="stream_bitrate">Bitrate: %1$s</string>
+    <string name="stream_bitrate">Débit : %1$s</string>
 
-<string name="stream_codec">Codec: H.264</string>
+    <string name="stream_codec">Codec : H.264</string>
 
-<string name="stream_instructions">How to Use</string>
+    <string name="stream_instructions">Comment l\'utiliser</string>
 
 <string name="stream_instr_1">1. Activez l\'interrupteur Serveur de flux ci-dessus</string>
 
@@ -3234,7 +3234,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="stream_instr_4">4. Le tableau de bord s\'ouvre. Appuyez sur le même bouton de démarrage que pour enregistrer depuis l\'accueil — la vidéo est diffusée vers le tableau de bord et jouée en direct</string>
 
-<string name="stream_network_info">Same WiFi network required for streaming</string>
+    <string name="stream_network_info">Un même réseau WiFi est nécessaire pour la diffusion</string>
 
 <string name="battery_estimate_title">Estimated Streaming Time Remaining</string>
 
@@ -3274,15 +3274,15 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="remote_security_auto_lock_never">Never</string>
 
-<string name="stream_notes_wifi">• Clients must be on the same WiFi network to access the stream</string>
+    <string name="stream_notes_wifi">• Les clients doivent être sur le même réseau WiFi pour accéder au flux</string>
 
-<string name="stream_notes_quality">• Stream quality (LOW/MEDIUM/HIGH/ULTRA) controls FPS cap and bitrate to prevent network issues</string>
+    <string name="stream_notes_quality">• La qualité du flux (FAIBLE/MOYENNE/HAUTE/ULTRA) contrôle le plafond d\'images/s et le débit pour éviter les problèmes réseau</string>
 
-<string name="stream_notes_resolution">• Stream orientation and resolution are taken from your normal recording settings (Video Settings → Resolution &amp; Orientation). Adjust those if you want to change stream dimensions</string>
+    <string name="stream_notes_resolution">• L\'orientation et la résolution du flux proviennent de vos réglages d\'enregistrement habituels (Paramètres vidéo)</string>
 
     <string name="stream_notes_cellular">⚠️ Limitation WiFi uniquement : les réseaux mobiles bloquent les connexions entrantes, le streaming ne fonctionne donc que lorsque votre téléphone et le spectateur sont sur le même réseau WiFi.\n\nFadCam Pro+ est un palier distinct et n\'est pas encore disponible. Il permettra de diffuser depuis n\'importe où — WiFi ou réseau mobile — via le serveur relais chiffré de bout en bout de FadCam, sans redirection de ports ni modification du routeur.</string>
 
-<string name="stream_notes_android14_screen">⚠️ Android 14+: System restriction prevents recording when screen is off. Workarounds: (1) Enable "Black Screen Mode" in Settings → Security, or (2) Disable screen lock (no PIN/password/fingerprint). Both allow seamless remote recording</string>
+    <string name="stream_notes_android14_screen">⚠️ Android 14+ : une restriction système empêche l\'enregistrement lorsque l\'écran est éteint. Contournements : (1) Activez…</string>
 
 <string name="cloud_account_button_desc">FadSec Cloud</string>
 
@@ -4725,7 +4725,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_showcase_weather_line">Ensoleillé · 24°</string>
     <string name="pro_showcase_notif_now">maintenant</string>
     <string name="pro_showcase_swipe_unlock">Balayez vers le haut pour déverrouiller</string>
-    <string name="fadcam_pro_price_amount">$49</string>
+    <string name="fadcam_pro_price_amount">49 $</string>
     <!-- Onboarding (redesigned) -->
     <string name="permissions_required">Quelques autorisations</string>
     <string name="permissions_description">FadCam a besoin de quelques autorisations pour enregistrer et sauvegarder vos vidéos.</string>
@@ -5022,4 +5022,57 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="watermark_preview_fadrec">FadRec</string>
     <string name="records_hide_details_title">Masquer les détails</string>
     <string name="records_hide_details_desc">Miniatures uniquement</string>
+    <string name="fadcam_pro_header_button_pro">Pro</string>
+    <string name="fadcam_pro_header_button_proplus">Pro+</string>
+    <string name="fadcam_pro_eyebrow_compare">Ce que Pro ajoute</string>
+    <string name="fadcam_pro_eyebrow_offer">Offre</string>
+    <string name="fadcam_pro_eyebrow_benefits">Inclus</string>
+    <string name="fadcam_pro_owned_title">Vous êtes sur %1$s</string>
+    <string name="fadcam_pro_owned_subtitle">Cette application est déjà débloquée. Voici ce qui est actif — et ce que les autres niveaux ajoutent.</string>
+    <string name="fadcam_pro_owned_active">Actif</string>
+    <string name="fadcam_pro_owned_cta">Actif sur cet appareil</string>
+    <string name="fadcam_pro_owned_note">Merci de soutenir le projet. Une question ou un problème ? Contactez-nous sur Discord à tout moment.</string>
+    <string name="fadcam_pro_other_tiers">Autres niveaux</string>
+    <string name="fadcam_pro_offer_badge">Gratuit pendant la bêta</string>
+    <string name="fadcam_pro_offer_price">Accès à vie · 49 $ une seule fois</string>
+    <string name="fadcam_pro_offer_after_beta">Un seul paiement, toutes les mises à jour futures incluses.</string>
+    <string name="fadcam_pro_feature_everything_desc">Toutes les fonctions de l\'application gratuite, inchangées.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Remplacez la notification d\'enregistrement par une icône neutre.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Importez votre propre icône de lanceur.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Renommez l\'application et son libellé comme vous le souhaitez.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Sauvegardez vos enregistrements vers le stockage cloud de votre choix.</string>
+    <string name="fadcam_pro_feature_disguise">Application déguisée</string>
+    <string name="fadcam_pro_feature_disguise_desc">Utilisez FadCam derrière une calculatrice, des notes ou une application météo.</string>
+    <string name="fadcam_pro_feature_updates">Accès anticipé aux nouvelles versions</string>
+    <string name="fadcam_pro_feature_updates_desc">Recevez les versions avant leur publication.</string>
+    <string name="fadcam_pro_feature_support">Assistance directe du développeur</string>
+    <string name="fadcam_pro_feature_support_desc">Posez vos questions ou signalez des problèmes sur Discord.</string>
+    <string name="fadcam_pro_feature_no_ads">Sans publicité, sans pistage</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Vrai dans tous les niveaux, y compris la version gratuite.</string>
+    <string name="fadcam_pro_chip_updates">Mises à jour à vie</string>
+    <string name="fadcam_pro_chip_support">Assistance Discord</string>
+    <string name="fadcam_pro_chip_discreet">Discret par conception</string>
+    <string name="fadcam_pro_price_pill">paiement unique</string>
+    <string name="fadcam_pro_price_note">Les trois applications · mises à jour à vie</string>
+    <string name="fadcam_pro_feature_notes">Application Notes</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam derrière une application de notes simple.</string>
+    <string name="fadcam_pro_feature_calc">Application Calculatrice</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam derrière une calculatrice fonctionnelle.</string>
+    <string name="fadcam_pro_feature_weather">Application Météo</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam derrière une application météo.</string>
+    <string name="fadcam_pro_discord_button">Assistance Discord</string>
+    <string name="fadcam_pro_claim_title">Le n°1 des enregistreurs vidéo en arrière-plan</string>
+    <string name="fadcam_pro_claim_body">Bâti sur un pipeline Hybrid MP4 résistant aux pannes : tuez l\'application, videz la batterie, l\'enregistrement reste intact.</string>
+    <string name="fadcam_pro_tile_hybrid">Hybrid MP4</string>
+    <string name="fadcam_pro_tile_hybrid_body">Jamais corrompu</string>
+    <string name="fadcam_pro_tile_background">Arrière-plan</string>
+    <string name="fadcam_pro_tile_background_body">Enregistre écran verrouillé</string>
+    <string name="fadcam_pro_tile_open">Open source</string>
+    <string name="fadcam_pro_tile_open_body">Code public</string>
+    <string name="fadcam_pro_privacy_title">Confidentiel par conception</string>
+    <string name="fadcam_pro_privacy_body">Aucune publicité, aucun traqueur, aucun compte. Vos enregistrements restent sur votre téléphone — et le pipeline Hybrid MP4 résistant aux pannes garantit leur intégrité.</string>
+    <string name="fadcam_pro_privacy_offline">Fonctionne entièrement hors ligne</string>
+    <string name="fadcam_pro_privacy_no_ads">Sans publicité, sans pistage, sans analyse</string>
+    <string name="fadcam_pro_privacy_open">Open source — chaque ligne est publique</string>
+    <string name="fadcam_pro_entry_point_soon">Bientôt : Notes, Calculatrice et Météo auront leurs propres points d\'entrée discrets, afin que l\'application caméra…</string>
 </resources>
