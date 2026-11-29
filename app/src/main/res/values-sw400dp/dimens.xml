@@ -273,4 +273,19 @@
     <dimen name="sidebar_usage_value_gap">3dp</dimen>
     <dimen name="sidebar_usage_updated_size">11sp</dimen>
     <dimen name="sidebar_usage_updated_gap">2dp</dimen>
+
+    <!-- Shortcuts & Widgets grid. Large bucket (>= 400dp smallestWidth). -->
+    <dimen name="shortcut_cell_pad">10dp</dimen>
+    <dimen name="shortcut_cell_icon">64dp</dimen>
+    <dimen name="shortcut_cell_title_size">14sp</dimen>
+    <dimen name="shortcut_cell_title_margin_top">10dp</dimen>
+    <dimen name="shortcut_cell_badge_size">12sp</dimen>
+    <dimen name="shortcut_cell_badge_margin_top">5dp</dimen>
+    <!-- Fixed cell height: pad + icon + gap + two title lines + gap + badge + pad
+         (10+64+10+36+5+24+10). A fixed height is what keeps every badge on the same
+         baseline when one label wraps and its neighbour does not. -->
+    <dimen name="shortcut_cell_height">158dp</dimen>
+    <dimen name="shortcut_cell_width">115dp</dimen>
+    <dimen name="shortcut_badge_min_size">9sp</dimen>
+    <dimen name="shortcut_grid_row_gap">4dp</dimen>
 </resources>

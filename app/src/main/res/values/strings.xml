@@ -535,6 +535,8 @@
     <string name="dual_recording_started">Dual camera recording started</string>
     <string name="dual_recording_stopped">Dual camera recording stopped</string>
     <string name="dual_cameras_swapped">Cameras swapped</string>
+    <string name="camera_switch_dual_unsupported">Can\'t switch cameras in Dual mode</string>
+    <string name="camera_switch_failed">Couldn\'t switch camera</string>
     <string name="dual_camera_error">Dual camera error: %s</string>
     <string name="dual_camera_not_supported_toast">Dual camera not supported on this device</string>
     <string name="watch_recording_hardware_not_supported">This device does not have required camera/microphone hardware for video recording.</string>
@@ -1078,6 +1080,7 @@
     <string name="shortcut_purpose_start_front">This shortcut starts recording with the front camera.</string>
     <string name="shortcut_purpose_start_current">This shortcut starts recording with the currently selected camera mode.</string>
     <string name="shortcut_purpose_start_dual">This shortcut starts dual camera recording (PiP).</string>
+    <string name="shortcut_purpose_camera_switch">This shortcut flips between the front and back camera — live during a recording, or as the saved camera for the next one.</string>
     <string name="shortcut_purpose_stop">This shortcut stops the current recording.</string>
     <string name="shortcut_purpose_toggle">A single dynamic shortcut that starts or stops the recording using the default camera — use the separate Start and Stop shortcuts for manual control.</string>
     <string name="shortcut_purpose_torch">This shortcut toggles the torch.</string>
@@ -1100,6 +1103,8 @@
     <string name="shortcut_start_front">Start Front</string>
     <string name="shortcut_start_current">Start Current</string>
     <string name="shortcut_start_dual">Start Dual</string>
+    <string name="shortcut_camera_switch">Switch Cam</string>
+    <string name="shortcut_camera_switch_long">Switch front / back camera</string>
     <string name="shortcut_toggle_recording">Start / Stop</string>
     <string name="shortcut_toggle_recording_long">Start or stop recording</string>
     <string name="stop_recording">Stop</string>
