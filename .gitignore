@@ -52,7 +52,3 @@ tasks/*
 .commandcode/settings.json
 # Downloadable-assets upload staging (generated, ~99 MB, never committed)
 /assets-upload/
-
-# Python
-__pycache__/
-*.pyc
