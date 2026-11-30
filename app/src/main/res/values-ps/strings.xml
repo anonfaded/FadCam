@@ -2857,7 +2857,7 @@ Da tase da hamisha paara.</string>
     <string name="helper_tab_transition_speed">Da tab pa badalolo ke da fade wakht. Wakh sara badal lapara Band intikhab ka.</string>
     <string name="tab_transition_off">Band (wakh sara)</string>
     <string name="tab_transition_fast">Chattak</string>
-    <string name="tab_transition_normal">Normal (Default)</string>
+    <string name="tab_transition_normal">Normal (Asli)</string>
     <string name="tab_transition_slow">Wro</string>
     <string name="tab_transition_very_slow">Der wro</string>
 
@@ -3300,7 +3300,7 @@ Da tase da hamisha paara.</string>
     <string name="setting_microphone">Maekrophon</string>
     <string name="fadrec_audio_source_mic">Microphone</string>
     <string name="onboarding_microphone">Microphone</string>
-    <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_title">Da Notification</string>
     <string name="watermark_altitude_title">Bulandi (m)</string>
     <string name="stream_segments_label">Segmentuna</string>
     <string name="remote_portrait">Walaro</string>
