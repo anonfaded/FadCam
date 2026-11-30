@@ -88,7 +88,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:layout_weight="1"/>
         <FrameLayout
             android:id="@+id/settings_search_btn"
-            android:layout_width="44dp"
+            android:layout_width="wrap_content"
             android:layout_height="44dp"
             android:clickable="true"
             android:focusable="true"
@@ -114,6 +114,8 @@ app:layout_constraintTop_toTopOf="parent"
                 android:textSize="9sp"
                 android:textStyle="bold"
                 android:textAllCaps="true"
+                android:maxLines="1"
+                android:singleLine="true"
                 android:background="@drawable/bg_coming_soon_badge"/>
         </FrameLayout>
     </com.fadcam.ui.widgets.TabHeaderLayout>
@@ -1728,7 +1730,7 @@ app:layout_constraintTop_toTopOf="parent"
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
+                                android:layout_alignParentTop="true"
                                 android:layout_alignParentEnd="true"
                                 android:layout_margin="8dp"
                                 android:paddingHorizontal="7dp"
@@ -1740,6 +1742,8 @@ app:layout_constraintTop_toTopOf="parent"
                                     android:text="@string/badge_soon"
                                     android:textColor="#FFFFFF"
                                     android:textSize="9sp"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
                                     android:textStyle="bold"/>
                             </LinearLayout>
                         </RelativeLayout>
@@ -1794,7 +1798,7 @@ app:layout_constraintTop_toTopOf="parent"
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
+                                android:layout_alignParentTop="true"
                                 android:layout_alignParentEnd="true"
                                 android:layout_margin="8dp"
                                 android:paddingHorizontal="7dp"
@@ -1806,6 +1810,8 @@ app:layout_constraintTop_toTopOf="parent"
                                     android:text="@string/badge_soon"
                                     android:textColor="#FFFFFF"
                                     android:textSize="9sp"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
                                     android:textStyle="bold"/>
                             </LinearLayout>
                         </RelativeLayout>
@@ -1860,7 +1866,7 @@ app:layout_constraintTop_toTopOf="parent"
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
+                                android:layout_alignParentTop="true"
                                 android:layout_alignParentEnd="true"
                                 android:layout_margin="8dp"
                                 android:paddingHorizontal="7dp"
@@ -1872,6 +1878,8 @@ app:layout_constraintTop_toTopOf="parent"
                                     android:text="@string/badge_soon"
                                     android:textColor="#FFFFFF"
                                     android:textSize="9sp"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
                                     android:textStyle="bold"/>
                             </LinearLayout>
                         </RelativeLayout>
@@ -1926,7 +1934,7 @@ app:layout_constraintTop_toTopOf="parent"
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
+                                android:layout_alignParentTop="true"
                                 android:layout_alignParentEnd="true"
                                 android:layout_margin="8dp"
                                 android:paddingHorizontal="7dp"
@@ -1938,6 +1946,8 @@ app:layout_constraintTop_toTopOf="parent"
                                     android:text="@string/badge_soon"
                                     android:textColor="#FFFFFF"
                                     android:textSize="9sp"
+                                    android:maxLines="1"
+                                    android:singleLine="true"
                                     android:textStyle="bold"/>
                             </LinearLayout>
                         </RelativeLayout>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Inactive page dot. Deliberately a dim neutral so the accent-coloured active
+     dot is the only thing that draws the eye. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <solid android:color="?attr/colorOutline" />
+    <solid android:color="?attr/colorOutlineVariant" />
 </shape>

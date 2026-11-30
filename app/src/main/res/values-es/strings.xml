@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">FadCam</string>
     <string name="app_icon_description">Elige un ícono y nombre para tu app. Esto cambiará cómo aparece en tu pantalla de inicio.</string>
     <string name="check_for_updates">Buscar actualizaciones</string>
     <string name="accessibility_thumbnail_progress">%1$d%% visto</string>
@@ -17,7 +16,6 @@
 
 
     <string name="view_source_code">Ver código fuente</string>
-    <string name="contact">Contacto</string>
     <string name="send_email">Enviar correo</string>
     <string name="join_community">Únete a la comunidad para ayuda, compartir ideas y futuras actualizaciones</string>
     <string name="readme_github_subtitle">Código fuente y lanzamientos</string>
@@ -25,7 +23,7 @@
     <string name="website_title">Sitio web</string>
     <string name="readme_website_subtitle">Sitio oficial</string>
     <string name="privacy_information">Información de privacidad</string>
-    <string name="copyright_info"> 2024-2025 https://fadcam.faded.dev\nLicenciado bajo GPL-3.0</string>
+    <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\nLicenciado bajo GPL-3.0</string>
     <string-array name="video_resolutions_keys">
         <item>7680x4320</item>
         <item>3840x2160</item>
@@ -84,7 +82,6 @@
     <string name="stats_label_videos">Archivos:</string>
     <string name="stats_label_used">Usado:</string>
     <string name="button_start">Iniciar</string>
-    <string name="button_pause">Pausar</string>
     <string name="button_stop">Detener</string>
     <string name="button_resume">Reanudar</string>
 
@@ -100,7 +97,6 @@
     <string name="fadrec_notification_title">Grabación de pantalla</string>
     <string name="fadrec_notification_recording">Grabando pantalla…</string>
     <string name="fadrec_notification_paused">Grabación pausada</string>
-    <string name="floating_controls_title">Menú</string>
     <string name="floating_controls_permission_needed">Se requiere permiso de superposición</string>
     <string name="floating_controls_permission_title">Se requiere permiso de superposición</string>
     <string name="floating_controls_permission_message">El menú flotante rápido aparece como superposición sobre otras apps, proporcionando acceso instantáneo a los controles de grabación desde cualquier lugar.\n\nPara habilitar esta función, debes conceder el permiso \"Mostrar sobre otras apps\" en la siguiente pantalla.</string>
@@ -108,7 +104,6 @@
     <string name="floating_menu_title">Menú rápido</string>
     <string name="floating_menu_start">Iniciar grabación</string>
     <string name="floating_menu_start_short">Iniciar</string>
-    <string name="floating_menu_pause">Pausar</string>
     <string name="floating_menu_resume">Reanudar</string>
     <string name="floating_menu_stop">Detener grabación</string>
     <string name="floating_menu_stop_short">Detener</string>
@@ -139,7 +134,6 @@
 	<string name="fadrec_audio_source_helper">Elige qué audio capturan las grabaciones de pantalla. \"Predeterminado (enrutamiento del sistema)\" es lo recomendado con micrófonos USB y con cable, o elige un dispositivo específico para enrutamiento explícito.</string>
 	<string name="fadrec_audio_source_mic_default">Micrófono (enrutamiento predeterminado)</string>
     <string name="fadrec_audio_source_none">Sin audio</string>
-    <string name="fadrec_audio_source_mic">Micrófono</string>
     <string name="fadrec_audio_source_internal">Audio del dispositivo (interno)</string>
 
 	<string name="screen_rec_audio_device_title">Dispositivo de entrada de audio</string>
@@ -195,11 +189,8 @@
     <string name="home_elapsed_font_option">Fuente</string>
     <string name="home_elapsed_font_option_desc">Elige la fuente usada por el valor del temporizador transcurrido</string>
     <string name="home_elapsed_font_helper">Selecciona la fuente para los números del temporizador transcurrido.</string>
-    <string name="home_elapsed_font_ubuntu">Ubuntu (predeterminada)</string>
     <string name="home_elapsed_font_ubuntu_desc">Usa la fuente Ubuntu predeterminada de la app para el temporizador</string>
-    <string name="home_elapsed_font_monospace">Monoespaciada</string>
     <string name="home_elapsed_font_monospace_desc">Usa la fuente monoespaciada integrada de Android para dígitos de ancho fijo más claros</string>
-    <string name="home_elapsed_font_doto">Doto</string>
     <string name="home_elapsed_font_doto_desc">Usa la fuente Doto para un aspecto de temporizador digital más distintivo</string>
     <string name="home_elapsed_flag_option">Indicador de acento</string>
     <string name="home_elapsed_flag_option_desc">Mostrar u ocultar el indicador de acento FadSec Lab detrás del temporizador</string>
@@ -215,7 +206,6 @@
     <string name="home_elapsed_background_black_desc">Dar al temporizador transcurrido un fondo de tarjeta negro sólido para un contenedor más fuerte</string>
     <string name="home_elapsed_background_white">Tarjeta blanca</string>
     <string name="home_elapsed_background_white_desc">Usar un fondo de tarjeta blanca limpia con texto oscuro para el temporizador</string>
-    <string name="home_elapsed_background_transparent">Transparente</string>
     <string name="home_elapsed_background_transparent_desc">Mantener la tarjeta del temporizador transcurrido visualmente ligera y abierta</string>
     <string name="home_storage_customize_title">Visualización de almacenamiento</string>
     <string name="home_storage_customize_helper">Personaliza el estilo del indicador de almacenamiento y la visibilidad del almacenamiento total.</string>
@@ -330,7 +320,6 @@
     <string name="records_save_error_open_source">No se pudo leer el archivo de origen.</string>
     <string name="records_save_error_delete_original">Copiado, pero no se pudo eliminar el archivo original.</string>
     <string name="records_delete_header_default_title">Eliminando grabaciones</string>
-    <string name="records_delete_header_action_ok">Aceptar</string>
     <string name="records_delete_header_action_cancel">Cancelar</string>
     <string name="records_delete_header_done_success">Eliminación completada</string>
     <string name="records_delete_header_done_partial">Eliminación finalizada con problemas</string>
@@ -345,8 +334,8 @@
     <string name="records_delete_header_working">Trabajando…</string>
     <string name="records_delete_header_finishing">Finalizando…</string>
     <string name="records_delete_header_dismiss_hint">Toca Aceptar para cerrar</string>
-    <string name="records_delete_header_eta_seconds">ETA %1$ds</string>
-    <string name="records_delete_header_eta_minutes">ETA %1$dm %2$02ds</string>
+    <string name="records_delete_header_eta_seconds">Restante %1$ds</string>
+    <string name="records_delete_header_eta_minutes">Restante %1$dm %2$02ds</string>
     <string name="records_delete_header_summary">%1$d de %2$d completado • %3$d fallido</string>
     <string name="records_delete_header_running_summary">%1$d hecho(s) • %2$d fallido(s)</string>
     <string name="records_delete_header_issue_prefix">Problema: %1$s</string>
@@ -385,7 +374,6 @@
         <item quantity="other">Eliminando %d elementos en segundo plano.</item>
     </plurals>
     <string name="video_menu_rename">Renombrar</string>
-    <string name="video_menu_info">Información</string>
     <string name="video_menu_copy_filename">Copiar nombre de archivo</string>
 
     <!-- Video Info Strings -->
@@ -410,10 +398,7 @@
     <string name="video_menu_open_with">Abrir con...</string>
     <string name="chooser_open_with">Abrir con</string>
     <string name="image_viewer_title">Visor de fotos</string>
-    <string name="media_type_photo">Foto</string>
     <string name="media_type_photo_back">Trasera</string>
-    <string name="media_type_photo_selfie">Selfie</string>
-    <string name="media_type_photo_fadrec">FadRec</string>
     <string name="photo_capture_saved">Foto guardada</string>
     <string name="photo_capture_failed">No se pudo capturar la foto</string>
     <string name="photo_capture_preview_unavailable">La vista previa no está disponible</string>
@@ -423,24 +408,18 @@
     <string name="records_title">Grabaciones</string>
     <string name="records_filter_all">Todas</string>
     <string name="mode_all">Todo</string>
-    <string name="records_filter_camera">FadCam</string>
-    <string name="records_filter_dual">Dual</string>
-    <string name="records_filter_screen">FadRec</string>
-    <string name="records_filter_faditor">Faditor</string>
+    <string name="records_filter_dual">Cámara dual</string>
     <string name="records_filter_stream">Transmisión</string>
-    <string name="records_filter_shot">FadShot</string>
     <string name="records_filter_camera_all">Todas</string>
     <string name="records_filter_camera_back">Trasera</string>
     <string name="records_filter_camera_front">Frontal</string>
-    <string name="records_filter_camera_dual">Dual</string>
+    <string name="records_filter_camera_dual">Cámara dual</string>
     <string name="records_filter_faditor_all">Todas</string>
     <string name="records_filter_faditor_converted">Convertido</string>
     <string name="records_filter_faditor_merge">Unir</string>
     <string name="records_filter_shot_all">Todas</string>
     <string name="records_filter_miniapps_all">Todas</string>
     <string name="records_filter_shot_back">Trasera</string>
-    <string name="records_filter_shot_selfie">Selfie</string>
-    <string name="records_filter_shot_fadrec">FadRec</string>
     <string name="records_filter_checklist_desc">Alternar modo de selección</string>
     <string name="records_filter_helper_camera_all">Grabaciones de cámara (Trasera, Frontal, Dual)</string>
     <string name="records_filter_helper_camera_back">Capturada con cámara trasera</string>
@@ -501,14 +480,12 @@
     <string name="nav_settings">Ajustes</string>
     <string name="nav_about">Acerca de</string>
     <string name="nav_remote">Remoto</string>
-    <string name="nav_faditor_mini">Faditor Mini</string>
-    <string name="nav_lab">Lab</string>
     <string name="button_settings_readme">Léeme</string>
     <string name="setting_cam_title">Selección de cámara</string>
     <string name="note_cam_sele">Seleccionar cámara \n(Predeterminada: Trasera)</string>
     <string name="button_settings_cam_back">Trasera</string>
     <string name="button_settings_cam_front">Frontal</string>
-    <string name="button_settings_cam_dual">Dual (PiP)</string>
+    <string name="button_settings_cam_dual">Cámara dual (PiP)</string>
     <string name="note_cam_dual_unsupported">Tu dispositivo no admite grabación dual de cámara simultánea.</string>
     <string name="dual_recording_started">Grabación de cámara dual iniciada</string>
     <string name="dual_recording_stopped">Grabación de cámara dual detenida</string>
@@ -532,14 +509,12 @@
     <string name="dual_cam_round_corners_title">Esquinas redondeadas</string>
     <string name="dual_cam_round_corners_helper">Aplicar esquinas redondeadas a la superposición PiP para un aspecto moderno.</string>
     <string name="dual_cam_pip_margin_title">Margen PiP</string>
-    <string name="dual_cam_pip_margin_hint">0 – 48 dp</string>
     <string name="dual_cam_layout_helper">Configura la posición, tamaño y cámara principal para la superposición Picture-in-Picture durante la grabación de cámara dual.</string>
     <string name="dual_cam_appearance_helper">Personaliza la apariencia visual de la superposición PiP incluyendo borde, esquinas y espaciado.</string>
 
     <!-- Dual Camera – Preview section -->
     <string name="dual_cam_section_preview">Vista previa</string>
     <string name="dual_cam_preview_primary">Cámara principal</string>
-    <string name="dual_cam_preview_pip">PiP</string>
     <string name="dual_cam_preview_helper">Así es como se verá el modo PiP en modo horizontal, por ejemplo.</string>
 
     <!-- Dual Camera – Compatibility banner -->
@@ -583,7 +558,6 @@
     <string name="zoom_not_available_toast">Zoom no disponible</string>
     <string name="zoom_slider_title">Relación de zoom</string>
     <string name="zoom_slider_helper">Ajusta el nivel de zoom para grabación. Para grabaciones con lente ultra gran angular, usa la opción 0.5x para grabar con el campo de visión ultra gran angular.</string>
-    <string name="icon_zoom_in_ligature">zoom_in</string>
     <string name="note_quailty">Elegir calidad\n(Predeterminada: HD)</string>
     <string name="note_framerate">Elegir velocidad de fotogramas\n(Predeterminada: %1$d)</string>
     <string name="note_zoom_ratio">Elegir relación de zoom\n(Predeterminada: %1$.1fx - sin zoom)</string>
@@ -602,7 +576,6 @@
     <string name="dialog_clock_title">Elegir visualización del reloj</string>
     <string name="dialog_clock_timeonly">Solo hora</string>
     <string name="dialog_clock_englishtime">Fecha en inglés con hora</string>
-    <string name="dialog_clock_Islamic_calendar">تاريخ التقويم الإسلامي</string>
     <string name="ui_preview_area">Área de vista previa</string>
     <string name="preview_area_title">Área de vista previa</string>
     <string name="preview_state_enable">Habilitar</string>
@@ -670,11 +643,6 @@
     <string name="toast_video_not_found">Error: Video no encontrado</string>
     <string name="quick_speed_title">Velocidad rápida</string>
     <string name="quick_speed_option_default">2x (predeterminado)</string>
-    <string name="quick_speed_option_1_25">1.25x</string>
-    <string name="quick_speed_option_1_5">1.5x</string>
-    <string name="quick_speed_option_1_75">1.75x</string>
-    <string name="quick_speed_option_2">2x</string>
-    <string name="quick_speed_option_2_5">2.5x</string>
     <string name="quick_speed_option_custom">Personalizado</string>
     <string name="toast_video_saved">Video guardado en la carpeta FadCam en Descargas</string>
     <string name="toast_video_save_fail">Error al guardar el video</string>
@@ -694,7 +662,6 @@
     <string name="rename_dialog_negative">Cancelar</string>
     <string name="rename_dialog_error_empty">El nombre no puede estar vacío</string>
     <string name="rename_dialog_toast_success">✏️ Renombrado a: %1$s</string>
-    <string name="project_meta_format">%1$s • %2$s</string>
     <string name="project_meta_unknown_size">Tamaño desconocido</string>
     <string name="project_meta_unknown_date">Fecha desconocida</string>
     <string name="project_description_placeholder">Sin descripción agregada</string>
@@ -774,7 +741,6 @@
     <string name="settings_haptics_preset_custom">Personalizado…</string>
     <string name="settings_haptics_section_recording">Eventos de grabación</string>
     <string name="settings_haptics_section_interface">Retroalimentación de la interfaz</string>
-    <string name="settings_haptics_value_format">%1$s · %2$d ms</string>
     <string name="settings_haptics_custom_title">Duración personalizada</string>
     <string name="settings_haptics_custom_hint">Milisegundos (0 – 10000)</string>
     <string name="settings_haptics_custom_start_footer">Pulso corto al iniciar una grabación. 100 ms por defecto. Pulsa el botón de vista previa para sentirlo.</string>
@@ -809,7 +775,6 @@
     <string name="duration_picker_helper_hint">Toca un valor para escribirlo · 0:00:00 = Sin temporizador</string>
     <string name="duration_picker_minutes">Minutos</string>
     <string name="duration_picker_seconds">Segundos</string>
-    <string name="duration_picker_ok">Aceptar</string>
     <string name="seek_amount_footer">Cuántos segundos salta el botón de avance hacia delante o hacia atrás.</string>
     <string name="controls_hide_delay_footer">Cuánto tiempo permanecen visibles los controles tras dejar de tocar la pantalla.</string>
     <string name="background_playback_timer_footer">Detiene la reproducción en segundo plano tras la duración seleccionada.</string>
@@ -856,7 +821,6 @@
     <string name="watermark_options_heading">Opciones</string>
     <string name="watermark_style_row_title">Estilo de marca de agua</string>
     <string name="watermark_preview_sample_fadcam">Capturado por FadCam - %1$s</string>
-    <string name="watermark_preview_sample_timeonly">%1$s</string>
     <string name="watermark_style_time_fadcam_label">Hora con FadCam</string>
     <string name="watermark_style_timeonly_label">Marca de tiempo</string>
     <string name="watermark_style_badge_label">Solo etiqueta de marca</string>
@@ -874,12 +838,10 @@
     <string name="helper_location_overlay_short">Agrega coordenadas aproximadas debajo de la marca de agua.</string>
     <string name="helper_theme_option">Selecciona un tema. Se aplica al instante.</string>
     <string name="helper_language_option">Elige el idioma de la app.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
     <string name="watermark_custom_text_title">Texto personalizado de marca de agua</string>
     <string name="watermark_custom_text_hint">Ingresa texto personalizado</string>
     <string name="watermark_custom_text_empty">No establecido</string>
     <string name="helper_watermark_custom_text">Agrega una línea de texto personalizada que aparecerá debajo de la marca de tiempo y ubicación (si están habilitadas) en tu marca de agua.\n\nEjemplos: ABC-1234 (cámara de auto), Cámara #3, Sala de Conferencias A</string>
-    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <!-- End watermark unified strings -->
     <string name="torch_shortcut_short_label">Linterna</string>
     <string name="torch_shortcut_long_label">Alternar linterna</string>
@@ -918,9 +880,6 @@
     <string name="arabic_date_full_arabic">Árabe completo</string>
     <string name="arabic_date_month_arabic_numbers_english">Mes árabe, números en inglés</string>
     <string name="arabic_date_full_english">Inglés completo</string>
-    <string name="arabic_date_sample_full_arabic">٧ صفر ١٤٤٧</string>
-    <string name="arabic_date_sample_mixed">7 صفر 1447</string>
-    <string name="arabic_date_sample_english">7 Safar 1447</string>
     <string name="arabic_date_description_full_arabic">Árabe completo (٧ صفر ١٤٤٧)</string>
     <string name="arabic_date_description_mixed">Mes árabe, números en inglés</string>
     <string name="arabic_date_description_english">Inglés completo</string>
@@ -996,6 +955,10 @@
     <string name="timer_seconds_short">%1$ds</string>
     <string name="timer_minutes_short">%1$dm</string>
     <string name="timer_hours_short">%1$dh</string>
+    <string name="duration_unit_days">d</string>
+    <string name="duration_unit_hours">h</string>
+    <string name="duration_unit_minutes">min</string>
+    <string name="duration_unit_seconds">s</string>
     <string name="timer_custom_label">Personalizado...</string>
     <string name="timer_custom_title">Temporizador personalizado en segundo plano</string>
     <string name="timer_custom_low_hint">Temporizadores muy cortos pueden detener la reproducción antes de lo esperado.</string>
@@ -1049,9 +1012,6 @@
     <string name="shortcut_toggle_recording_long">Iniciar o detener la grabación</string>
     <string name="shortcut_start_dual">Iniciar dual</string>
     <string name="stop_recording">Detener</string>
-    <string name="shortcut_take_photo">Foto</string>
-    <string name="shortcut_take_photo_front">Selfie</string>
-    <string name="shortcut_take_screenshot">FadRec</string>
     <string name="screenshot_capture_saved">Captura de pantalla guardada</string>
     <string name="screenshot_capture_failed">No se pudo capturar la captura de pantalla</string>
     <string name="screenshot_capture_system_saved">Captura de pantalla capturada por el sistema. Guardada en capturas del sistema.</string>
@@ -1065,7 +1025,6 @@
     <string name="home_icon_picker_title">Icono de inicio</string>
     <string name="home_icon_home">Inicio</string>
     <string name="home_icon_jet">Avión de combate</string>
-    <string name="home_icon_pilot">Piloto</string>
     <string name="quick_mute_label">Silenciar</string>
     <string name="quick_unmute_label">Sonido</string>
     <string name="grid_lines_subtitle">Cuadrícula de tercios en la vista previa</string>
@@ -1098,17 +1057,9 @@
         <item>Pookie Pink</item>
         <item>Snow Veil</item>
     </string-array>
-    <string name="theme_red" translatable="false">Crimson Bloom</string>
-    <string name="theme_gold" translatable="false">Premium Gold</string>
-    <string name="theme_silentforest" translatable="false">Silent Forest</string>
-    <string name="theme_shadowalloy" translatable="false">Shadow Alloy</string>
-    <string name="theme_pookiepink" translatable="false">Pookie Pink</string>
-    <string name="theme_snowveil" translatable="false">Snow Veil</string>
     <string name="stream_view_all_endpoints_desc">Ver todos los endpoints de API (GET/POST)</string>
     <string name="stream_uptime_label">Tiempo activo</string>
-    <string name="stream_clients_label">Clientes</string>
     <string name="stream_battery_label">Batería</string>
-    <string name="stream_segments_label">Segmentos</string>
     <string name="stream_network_label">Red</string>
     <string name="stream_storage_label">Almacenamiento</string>
     <string name="stream_memory_label">Memoria</string>
@@ -1123,12 +1074,10 @@
     <string name="coming_soon_toast">¡Próximamente! In Sha Allah</string>
     <string name="remote_coming_soon">El control remoto para FadCam llegará próximamente.</string>
     <string name="remote_feature_description">Empareja clientes FadCam usando un código QR para control remoto seguro en red local: iniciar/detener grabación, vista previa, zoom, cambiar cámara y más — todo con cifrado de extremo a extremo.</string>
-    <string name="faditor_mini_title">Faditor Mini</string>
     <string name="faditor_mini_coming_soon">Próximamente — editor ligero</string>
     <string name="faditor_mini_subtitle">Recorta y exporta tus videos con precisión</string>
     <string name="faditor_mini_toast">Faditor Mini — próximamente</string>
     <string name="faditor_select_video">Seleccionar video</string>
-    <string name="faditor_editor_title">Faditor Mini</string>
     <string name="faditor_close">Cerrar editor</string>
     <string name="faditor_undo">Deshacer</string>
     <string name="faditor_redo">Rehacer</string>
@@ -1145,16 +1094,13 @@
     <string name="faditor_error_no_video">Ningún video seleccionado</string>
     <string name="faditor_error_picker">No se pudo abrir el selector de archivos</string>
     <string name="faditor_tool_trim">Recortar</string>
-    <string name="faditor_tool_speed">1x</string>
     <string name="faditor_tool_muted">Silenciado</string>
     <string name="faditor_tool_sound">Sonido</string>
     <string name="faditor_speed_title">Velocidad de reproducción</string>
     <string name="faditor_speed_reset">Restablecer a 1x</string>
-    <string name="faditor_volume_title">Volumen</string>
     <string name="faditor_volume_warning">Arriba de 100%% puede degradar la calidad de audio</string>
     <string name="faditor_volume_mute">Silenciar audio</string>
     <string name="faditor_volume_unmute">Activar audio</string>
-    <string name="faditor_tool_volume">Volumen</string>
     <string name="faditor_tool_rotate">Rotar</string>
     <string name="faditor_tool_flip">Voltear</string>
     <string name="faditor_tool_crop">Recortar</string>
@@ -1218,11 +1164,10 @@
     <string name="faditor_export_completed">Exportación completada</string>
     <string name="faditor_export_cancelled">Exportación cancelada</string>
     <string name="faditor_export_failed">Exportación fallida</string>
-    <string name="export_eta_seconds">ETA %d s</string>
-    <string name="export_eta_minutes">ETA %d m</string>
-    <string name="export_eta_hours">ETA %d h</string>
+    <string name="export_eta_seconds">Restante %d s</string>
+    <string name="export_eta_minutes">Restante %d m</string>
+    <string name="export_eta_hours">Restante %d h</string>
     <string name="export_complete">Completado</string>
-    <string name="export_file_size">%s</string>
     <string name="export_error_hint">Toca para cerrar</string>
     <string name="export_status">Estado de exportación</string>
 
@@ -1270,8 +1215,6 @@
     <string name="faditor_browse_device">Explorar dispositivo</string>
     <string name="faditor_no_recordings">Aún no se encontraron grabaciones. Inicia grabación con FadCam para ver tus videos aquí.</string>
     <string name="faditor_video_count">%1$d video(s)</string>
-    <string name="faditor_fadcam_source">FadCam</string>
-    <string name="faditor_fadrec_source">FadRec</string>
     <string name="faditor_browse_device_desc">Selecciona cualquier video de tu dispositivo</string>
     <string name="faditor_scanning">Escaneando grabaciones…</string>
     <string name="faditor_source_chooser_desc">Elige un video de tu galería o selecciona uno de tus grabaciones de FadCam</string>
@@ -1341,11 +1284,9 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="bitrate_save_success">Tasa de bits guardada exitosamente.</string>
     <string name="bitrate_reset_success">Tasa de bits restablecida a predeterminado.</string>
     <string name="bitrate_current">Actual: %1$s Mbps</string>
-    <string name="bitrate_unit">Mbps</string>
     <string name="bitrate_explanation">¿Qué es la tasa de bits?</string>
     <string name="bitrate_explanation_text">La tasa de bits es la cantidad de datos usados por segundo de video. Mayor tasa de bits significa mejor calidad pero archivos más grandes. Demasiado alto o demasiado bajo puede causar problemas. Los valores predeterminados se basan en estándares de cámaras profesionales.</string>
     <string name="universal_enter_number">Ingresa un número</string>
-    <string name="universal_ok">Aceptar</string>
     <string name="universal_enable">Habilitar</string>
     <string name="universal_disable">Desactivar</string>
 
@@ -1500,7 +1441,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="applock_verify_to_remove">Verificar PIN para eliminar</string>
     <string name="applock_verification_canceled">Verificación cancelada</string>
 
-    <string name="version_format">v%s</string>
 
     <string name="edit_with_faditorx">Editar con Faditor Mini</string>
     <string name="remote_coming_soon_badge">Próximamente</string>
@@ -1508,7 +1448,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Update Bottom Sheet Strings -->
     <string name="update_sarcastic_heading">📦 Oh mira, otra actualización...</string>
     <string name="update_visit_github">Visitar GitHub</string>
-    <string name="update_version_arrow">  >>  </string>
     <string name="update_variation_1">¿Sigues en &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>? Eso es... nostálgico.&lt;br>Mientras tanto, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> está ahí fuera causando olas. ¡Hora de ponerse al día!</string>
     <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> es de la temporada pasada.&lt;br>Mientras tanto, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> está listo para impresionar con nuevas funciones y correcciones de errores. ¡Actualiza para un mejor viaje!</string>
     <string name="update_variation_3">Tu app está viviendo en el pasado con &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>.&lt;br>Mientras tanto, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> es el futuro — más rápido, más inteligente y más brillante. ¿Por qué no unirte?</string>
@@ -1520,39 +1459,13 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Avatar Eye Color Strings -->
     <string name="setting_eye_color_title">Color de ojos</string>
     <string name="setting_eye_color_desc">Elige el color de brillo de ojos del avatar</string>
-    <string name="eye_color_white" translatable="false">White</string>
-    <string name="eye_color_ruby" translatable="false">Ruby</string>
-    <string name="eye_color_teal" translatable="false">Cyan</string>
-    <string name="eye_color_violet" translatable="false">Violet</string>
-    <string name="eye_color_cobalt" translatable="false">Cobalt</string>
-    <string name="eye_color_amber" translatable="false">Amber</string>
-    <string name="eye_color_jade" translatable="false">Lime</string>
-    <string name="eye_color_magenta" translatable="false">Magenta</string>
 
     <!-- Header Logo Style Strings -->
     <string name="setting_header_logo_title">Logo del encabezado</string>
     <string name="setting_header_logo_desc">Elige el estilo del logo del encabezado</string>
-    <string name="header_logo_default" translatable="false">FadCam</string>
-    <string name="header_logo_avatar" translatable="false">Avatar</string>
 
     <string name="setting_app_icon_desc">Cambiar el ícono y nombre del launcher de la app</string>
     <string name="app_icon_dialog_title">Elegir ícono de la app</string>
-    <string name="app_icon_default" translatable="false">FadCam</string>
-    <string name="app_icon_alternative" translatable="false">Camera</string>
-    <string name="app_icon_faded" translatable="false">0xFF0000</string>
-    <string name="app_icon_palestine" translatable="false">I❤️Palestine</string>
-    <string name="app_icon_pakistan" translatable="false">FadCam</string>
-    <string name="app_icon_fadseclab" translatable="false">FadSec Lab</string>
-    <string name="app_icon_nooristic" translatable="false">FadCam ++</string>
-    <string name="app_icon_bat" translatable="false">FadCam</string>
-    <string name="app_icon_redbinary" translatable="false">$ ~/r00t</string>
-    <string name="app_icon_notes" translatable="false">Notes</string>
-    <string name="app_icon_calculator" translatable="false">Calculator</string>
-    <string name="app_icon_clock" translatable="false">Clock</string>
-    <string name="app_icon_weather" translatable="false">Weather</string>
-    <string name="app_icon_football" translatable="false">FootballX 2024</string>
-    <string name="app_icon_car" translatable="false">ClutchX</string>
-    <string name="app_icon_jet" translatable="false">JF-17: ThunderX</string>
     <string name="app_icon_changed">Ícono de la app cambiado</string>
     <string name="app_icon_preview">Vista previa del ícono de la app</string>
 
@@ -1568,12 +1481,10 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Settings Home section headers and rows -->
     <string name="general">General</string>
     <string name="recording_quick_access">Acceso rápido de grabación</string>
-    <string name="settings_section_app">App</string>
-    <string name="settings_notifications_title">Notificaciones</string>
+    <string name="settings_section_app">Aplicación</string>
     <string name="settings_notifications_subtitle">Grabación y preajuste</string>
     <string name="settings_security_title">Seguridad</string>
     <string name="settings_advanced_subtitle">Motion Lab y controles de usuario avanzado</string>
-    <string name="fadcrypt_title">FadCrypt</string>
     <string name="fadcrypt_row_subtitle">Cifra y protege tus grabaciones</string>
     <string name="digital_forensics_title">Forensia digital</string>
     <string name="forensic_intelligence_title">Inteligencia forense</string>
@@ -1647,7 +1558,7 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="intel_objects">OBJETOS</string>
     <string name="intel_no_data">No hay datos de inteligencia disponibles.\nEl monitoreo de activos está activo.</string>
     <string name="intel_time_window">Ventana de monitoreo de 24 horas</string>
-    <string name="intel_range_24h">24H</string>
+    <string name="intel_range_24h">24 H</string>
     <string name="intel_range_7d">7 DÍAS</string>
     <string name="intel_range_30d">30 DÍAS</string>
     <string name="intel_range_all">TODO EL TIEMPO</string>
@@ -1678,7 +1589,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     </plurals>
     <string name="forensics_delete_selected_title">¿Eliminar %1$d elemento(s) de evidencia seleccionado(s)?</string>
     <string name="forensics_delete_selected_helper">La evidencia seleccionada se moverá a la Papelera y se podrá restaurar desde Eliminados recientemente.</string>
-    <string name="forensics_filter_with_count">%1$s (%2$d)</string>
     <string name="forensics_grid_option">Diseño de cuadrícula</string>
     <string name="forensics_grid_helper">Elige cuántas columnas mostrar en la galería.</string>
     <string name="forensics_grid_2">2 columnas</string>
@@ -1714,7 +1624,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="forensics_open_source_video">Abrir video de origen</string>
     <string name="forensics_evidence_details">Detalles de evidencia</string>
     <string name="forensics_detected_label">Detectado: %1$s</string>
-    <string name="forensics_section_actions">Acciones</string>
     <string name="forensics_section_appearance">Apariencia</string>
     <string name="forensics_clip_style_title">Estilo de clip de carpeta</string>
     <string name="forensics_clip_style_helper">Elige color de clip para tarjetas de galería.</string>
@@ -1756,12 +1665,10 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="storage_value_none">(Ninguno)</string>
     <string name="storage_value_selected_folder">Carpeta seleccionada</string>
     <string name="storage_helper_current_custom_prefix">Carpeta personalizada actual:</string>
-    <string name="storage_helper_current_custom_uri_prefix">URI:</string>
     <string name="storage_icon_description">Ícono de almacenamiento</string>
     <string name="location_icon_description">Ícono de ubicación</string>
     <string name="location_embedding_icon_description">Ícono de incrustación de ubicación</string>
 
-    <string name="app_icon_minimal" translatable="false">FadCam</string>
 
 
     <!-- Records Options and Empty State Strings -->
@@ -1801,7 +1708,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="notification_hide_stop_button">Ocultar botón de detener</string>
     <string name="notification_hide_stop_button_description">Eliminar el botón de detener de la notificación</string>
     <string name="notification_stop_button_row_title">Botón de detener</string>
-    <string name="notification_stop_button_visible">Visible</string>
     <string name="notification_stop_button_hidden">Oculto</string>
     <string name="notification_custom_title">Título personalizado</string>
     <string name="notification_custom_text">Texto personalizado</string>
@@ -1810,7 +1716,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="notification_setup_description">Personaliza cómo aparece la notificación de grabación</string>
     <string name="notification_setup_save">Guardar</string>
     <string name="notification_setup_cancel">Cancelar</string>
-    <string name="notification_setup_ok">Aceptar</string>
 
     <!-- Additional Notification Customization Strings -->
     <string name="notification_channel_recording">Grabación %s</string>
@@ -1832,7 +1737,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="notification_title_syncing">Sincronizando datos</string>
     <string name="notification_title_custom_default">Notificación</string>
     <string name="universal_play">Reproducir</string>
-    <string name="universal_pause">Pausar</string>
     <string name="universal_playing">Reproduciendo</string>
     <string name="universal_paused">Pausado</string>
     <string name="universal_stop">Detener</string>
@@ -1958,14 +1862,9 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="delete">Eliminar</string>
 
     <!-- FadCam Pro Strings -->
-    <string name="fadcam_pro_title">FadCam Pro</string>
     <string name="fadcam_pro_subtitle">Funciones premium para discreción completa</string>
     <string name="fadcam_pro_get_button">Obtener FadCam Pro</string>
     <string name="fadcam_pro_free">Gratis</string>
-    <string name="fadcam_pro_column_label">Pro</string>
-    <string name="fadcam_pro_proplus_label">Pro+</string>
-    <string name="fadcam_pro_lab_label">Lab</string>
-    <string name="fadcam_pro_plus_label">Pro</string>
     <string name="fadcam_pro_early_bird">🎉 ¡Gratis hasta el 23 de diciembre de 2025! Después, obtén acceso de por vida por solo $15.</string>
     <string name="fadcam_pro_paid_offer">Después del 23 de diciembre de 2025, obtén Acceso de por vida por $15 — pago único, actualizaciones para siempre.</string>
     <string name="fadcam_pro_benefit_early_access">Acceso anticipado: Obtén la última versión antes del lanzamiento público</string>
@@ -1993,7 +1892,7 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="codec_go_to_settings">Ir a Ajustes</string>
     <!-- Live Streaming Tab Strings -->
     <string name="stream_title">Remoto</string>
-    <string name="stream_server_room">Sala del servidor</string>
+    <string name="stream_server_room">Sala de servidores</string>
     <string name="stream_server_status">Estado del servidor</string>
     <string name="stream_active">Activo</string>
     <string name="stream_inactive">Servidor inactivo :(</string>
@@ -2079,10 +1978,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="stream_notes_android14_screen">⚠️ Android 14+: La restricción del sistema impide grabar con la pantalla apagada. Soluciones: (1) Habilita \"Modo de pantalla negra\" en Ajustes → Seguridad, o (2) Desactiva el bloqueo de pantalla (sin PIN/contraseña/huella). Ambos permiten grabación remota fluida</string>
 
     <!-- FadSec Cloud / Remote Streaming -->
-    <string name="cloud_account_button_desc">FadSec Cloud</string>
-    <string name="cloud_button_label">FadSec Cloud</string>
-    <string name="cloud_button_title">FadSec Cloud</string>
-    <string name="cloud_account_title">FadSec Cloud</string>
     <string name="cloud_account_link">Vincular dispositivo</string>
     <string name="cloud_account_unlink">Desvincular dispositivo</string>
     <string name="cloud_account_connecting">Conectando…</string>
@@ -2096,7 +1991,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="cloud_account_link_failed">Error al vincular dispositivo. Por favor intenta de nuevo.</string>
     <string name="cloud_account_unlink_confirm">¿Estás seguro de que quieres desvincular este dispositivo?</string>
     <string name="cloud_account_unlink_success">Dispositivo desvinculado</string>
-    <string name="cloud_account_webview_title">FadSec Cloud</string>
     <string name="cloud_account_login_required">Por favor inicia sesión para vincular tu dispositivo</string>
     <string name="cloud_account_helper_text">Desvincula para desconectar de tu cuenta. Puedes vincular de nuevo con un nombre diferente.</string>
 
@@ -2119,7 +2013,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="streaming_mode_title">Destino de transmisión</string>
     <string name="streaming_mode_local">Red local</string>
     <string name="streaming_mode_local_desc">Transmitir a dispositivos en la misma WiFi</string>
-    <string name="streaming_mode_cloud">FadSec Cloud</string>
     <string name="streaming_mode_cloud_desc">Transmitir desde cualquier lugar vía internet</string>
     <string name="streaming_mode_cloud_featured">DESTACADO</string>
     <string name="streaming_mode_link_required">Vincula dispositivo para habilitar</string>
@@ -2140,9 +2033,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="fullscreen_label_mirror">Voltear video</string>
     <string name="fullscreen_label_torch">Linterna</string>
     <string name="fullscreen_label_shot">Foto</string>
-    <string name="fullscreen_label_af">AF</string>
-    <string name="fullscreen_label_exposure">EV</string>
-    <string name="fullscreen_label_zoom">Zoom</string>
     <string name="front_video_mirror_enable">Habilitar volteo de video frontal</string>
     <string name="front_video_mirror_disable">Desactivar volteo de video frontal</string>
     <string name="preview_dual_not_supported">La vista previa solo funciona en cámaras frontal/trasera</string>
@@ -2187,9 +2077,9 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="motion_lab_analysis_5_desc">Respuesta más rápida, más CPU.</string>
     <string name="motion_lab_debounce">Antirrebote</string>
     <string name="motion_lab_debounce_hint">Un breve retraso de confirmación antes de que inicie la grabación. Piensa en ello como esperar un pequeño momento para confirmar que el movimiento es real. Más bajo inicia más rápido, más alto evita inicios falsos. Mantén alrededor de 220 ms para la mayoría de habitaciones.</string>
-    <string name="motion_lab_post_roll">Post-roll</string>
+    <string name="motion_lab_post_roll">Post-grabación</string>
     <string name="motion_lab_post_roll_hint">Cuánto tiempo continúa la grabación después de que el movimiento se detiene. Ejemplo: si alguien sale de la habitación, esto sigue grabando para que el final no se corte. Mantén alrededor de 10 s para la mayoría de habitaciones.</string>
-    <string name="motion_lab_pre_roll">Pre-roll</string>
+    <string name="motion_lab_pre_roll">Pre-grabación</string>
     <string name="motion_lab_pre_roll_hint">Cuántos segundos antes del activador intentamos incluir. Ejemplo: si alguien aparece de repente, el pre-roll ayuda a incluir el momento justo antes de la entrada. Mantén alrededor de 2 s para la mayoría de habitaciones.</string>
     <string name="motion_lab_set_value_row_title">Establecer valor</string>
     <string name="motion_lab_set_value_row_subtitle">Valor actual: %1$d</string>
@@ -2213,10 +2103,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="motion_lab_info_cd">Información de Motion Lab</string>
     <string name="motion_lab_info_title">Grabación automática por motion</string>
     <string name="motion_lab_info_body">Esta es la función de Grabación Automática por Motion de FadCam.\n\nCómo funciona en palabras simples:\n- Tu cámara permanece activa y analiza marcos en el dispositivo en tiempo real.\n- El modelo de aprendizaje automático en el dispositivo y la lógica de motion buscan movimiento.\n- Cuando se detecta motion válida, la grabación inicia/reanuda.\n- La grabación continúa mientras el motion continúa.\n- Después de que el motion se detiene, Post-roll sigue grabando por tus segundos extra seleccionados.\n- Luego la grabación se pausa y espera el siguiente evento de motion.\n\nCuando la grabación está pausada, la app sigue analizando marcos en memoria, pero no está escribiendo nuevos datos de video hasta que se detecte motion de nuevo.\n\nCómo usar (la mayoría de usuarios):\n- Mantén todas las opciones en valores predeterminados.\n- Activa Sensor de Motion en esta pantalla.\n- Ve a la pestaña Inicio e inicia grabación normalmente.\n- La grabación automática por motion se ejecutará automáticamente.\n\nPrueba fácil desde lejos:\n- Activa Linterna automática en esta pantalla.\n- Inicia grabación desde la pestaña Inicio.\n- Coloca el teléfono inclinado sobre una mesa o estante mirando a la habitación.\n- Sal de la habitación, luego entra y camina.\n- La linterna encendiéndose te ayuda a notar instantáneamente desde lejos que la grabación inició.\n- La grabación continuará por tu duración de Post-roll seleccionada después de que el motion se detenga.\n\nConsejo: Esta función se ejecuta continuamente, así que valores avanzados muy altos pueden aumentar el calor y reducir la salud del dispositivo con el tiempo. Para sesiones largas, mantén los predeterminados a menos que tengas una razón específica.</string>
-    <string name="motion_lab_percent_value">%1$d%%</string>
-    <string name="motion_lab_fps_value">%1$d fps</string>
-    <string name="motion_lab_ms_value">%1$d ms</string>
-    <string name="motion_lab_seconds_value">%1$d s</string>
     <string name="motion_lab_footer">Personaliza los controles de arriba solo si necesitas un comportamiento especial. Para la mayoría de configuraciones, los predeterminados son la opción más segura y confiable.</string>
 
     <!-- Lab sidebar – Hide Thumbnails -->
@@ -2225,9 +2111,7 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="lab_section_about">Acerca de</string>
 
     <!-- Home sidebar branding -->
-    <string name="home_sidebar_discord">Discord</string>
     <string name="home_sidebar_discord_sub">Únete a la comunidad</string>
-    <string name="home_sidebar_copyright" translatable="false">© FadSec Lab 2024 – 2026</string>
 
     <!-- Privacy Black Mode Settings -->
     <string name="privacy_black_mode_title">Pantalla negra de privacidad</string>
@@ -2244,7 +2128,7 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="privacy_black_enable_needed_hint">Primero habilita Pantalla Negra de Privacidad en Ajustes de Seguridad</string>
 
     <!-- Watch (Wear OS) UI strings -->
-    <string name="watch_status_recording">● REC</string>
+    <string name="watch_status_recording">● GRAB</string>
     <string name="watch_status_paused">⏸ PAUSADO</string>
     <string name="watch_audio_toggle_desc">Alternar grabación de audio</string>
     <string name="watch_cam_flip_desc">Voltear cámara</string>
@@ -2268,7 +2152,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="watch_records_empty">Aún no hay grabaciones</string>
     <string name="watch_audio_on">Mic activado</string>
     <string name="watch_audio_muted">Silenciado</string>
-    <string name="watch_pause_label">Pausar</string>
     <string name="watch_resume_label">Reanudar</string>
     <string name="watch_pause_desc">Pausar o reanudar grabación</string>
     <string name="watch_fullscreen_label">Ver</string>
@@ -2288,14 +2171,11 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="screen_rec_settings_subtitle">Calidad, audio y ajustes de salida</string>
     <string name="screen_rec_resolution">Resolución</string>
     <string name="screen_rec_framerate">Velocidad de fotogramas</string>
-    <string name="screen_rec_codec">Códec</string>
     <string name="note_screen_codec">Elige el códec de grabación de pantalla\n(Predeterminado: %1$s)\nConsejo: H.265 (HEVC) produce archivos más pequeños con la misma calidad. Si este dispositivo no tiene un codificador HEVC utilizable, FadCam graba en H.264 automáticamente.</string>
     <string name="screen_rec_bitrate">Tasa de bits</string>
     <string name="screen_rec_orientation">Orientación</string>
-    <string name="screen_rec_bitrate_mode_auto">Auto (VBR)</string>
     <string name="screen_rec_bitrate_mode_manual">Manual (CBR)</string>
     <string name="screen_rec_bitrate_helper">VBR se adapta a la complejidad del contenido. CBR usa una tasa de bits fija objetivo.</string>
-    <string name="screen_rec_bitrate_range">1 \u2013 50 Mbps</string>
     <string name="screen_rec_bitrate_low_hint">Valores más bajos ahorran almacenamiento</string>
     <string name="screen_rec_bitrate_high_hint">Valores más altos mejoran la calidad</string>
     <string name="screen_rec_orientation_portrait">Retrato</string>
@@ -2307,7 +2187,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="watermark_speed_title">Velocidad (km/h)</string>
     <string name="watermark_speed_off">Desactivado</string>
     <string name="watermark_speed_on">Activado — Velocidad desde datos satelitales GPS</string>
-    <string name="watermark_altitude_title">Altitud (m)</string>
     <string name="watermark_altitude_off">Desactivado</string>
     <string name="watermark_altitude_on">Activado — Altitud desde satélites GPS</string>
     <string name="watermark_accuracy_title">Precisión GPS (m)</string>
@@ -2337,16 +2216,10 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="watermark_timezone_format_title">Formato de zona horaria</string>
     <string name="watermark_timezone_format_gmt_only">Solo desplazamiento GMT</string>
     <string name="watermark_timezone_format_gmt_name">Desplazamiento GMT + Nombre</string>
-    <string name="audio_device_type_wired_headset">Auriculares cableados</string>
-    <string name="audio_device_type_usb">USB</string>
-    <string name="audio_device_type_usb_headset">Auriculares USB</string>
-    <string name="audio_device_type_bt_sco">Bluetooth (SCO)</string>
-    <string name="audio_device_type_bt_a2dp">Bluetooth (A2DP)</string>
-    <string name="audio_device_type_ble_headset">Auriculares BLE</string>
     <string name="audio_device_type_external">Micrófono externo</string>
 
     <!-- Mini Apps Section -->
-    <string name="mini_apps_title">Mini Apps</string>
+    <string name="mini_apps_title">Mini apps</string>
     <string name="mini_apps_subtitle">Utilidades y herramientas rápidas</string>
     <string name="mini_app_coming_soon">Próximamente</string>
     <string name="sidebar_see_all_mini_apps">Ver todas las mini apps</string>
@@ -2380,7 +2253,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="torch_patterns">Patrones</string>
     <string name="torch_pattern_steady">Fijo</string>
     <string name="torch_pattern_strobe">Estroboscópico</string>
-    <string name="torch_pattern_sos">SOS</string>
     <string name="torch_pattern_morse">Código Morse</string>
     <string name="torch_status_on">ENCENDIDO</string>
     <string name="torch_status_off">Apagado</string>
@@ -2411,7 +2283,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
 
     <!-- Generic Buttons -->
     <string name="button_close">Cerrar</string>
-    <string name="button_info">Información</string>
     <string name="button_copy">Copiar</string>
     <string name="button_scan_again">Escanear de nuevo</string>
     <string name="button_torch">Linterna</string>
@@ -2427,11 +2298,11 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="pattern_morse_desc">Patrón de código Morse para señalización avanzada</string>
 
     <!-- Torch Auto-off Timer -->
-    <string name="torch_timer_label">Temporizador de apagado automático</string>
-    <string name="torch_timer_desc">La linterna se apaga automáticamente después del tiempo establecido</string>
+    <string name="torch_timer_label">Temporizador de apagado</string>
+    <string name="torch_timer_desc">La linterna se apaga automáticamente tras el tiempo definido</string>
     <string name="torch_timer_off">Desactivado</string>
-    <string name="torch_timer_picker_helper">El temporizador solo inicia cuando la linterna está encendida</string>
-    <string name="torch_timer_cancel">Cancelar temporizador</string>
+    <string name="torch_timer_picker_helper">El temporizador solo se inicia cuando la linterna está encendida</string>
+    <string name="torch_timer_cancel">Cancelar</string>
     <string name="torch_timer_30s">30 segundos</string>
     <string name="torch_timer_1m">1 minuto</string>
     <string name="torch_timer_2m">2 minutos</string>
@@ -2442,14 +2313,14 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="torch_timer_1h">1 hora</string>
 
     <!-- Torch Custom Timer -->
-    <string name="torch_timer_custom_title">Establecer temporizador personalizado</string>
+    <string name="torch_timer_custom_title">Definir temporizador</string>
     <string name="torch_timer_custom_unit_helper">Elige la unidad de tiempo</string>
-    <string name="torch_timer_custom_hint">Ingresa duración</string>
-    <string name="torch_timer_custom_minutes_example">ej., 5 para 5 minutos</string>
-    <string name="torch_timer_custom_hours_example">ej., 2 para 2 horas</string>
+    <string name="torch_timer_custom_hint">Introduce la duración</string>
+    <string name="torch_timer_custom_minutes_example">Ejemplo: 5 para 5 minutos</string>
+    <string name="torch_timer_custom_hours_example">Ejemplo: 2 para 2 horas</string>
     <string name="torch_timer_custom_apply">Aplicar</string>
-    <string name="torch_timer_custom_error_positive">La duración debe ser mayor a 0</string>
-    <string name="torch_timer_custom_error_invalid">Número inválido</string>
+    <string name="torch_timer_custom_error_positive">La duración debe ser mayor que 0</string>
+    <string name="torch_timer_custom_error_invalid">Número no válido</string>
     <string name="torch_timer_custom_duration">Duración personalizada</string>
     <string name="torch_custom_unit_seconds">Segundos</string>
     <string name="torch_custom_unit_minutes">Minutos</string>
@@ -2458,7 +2329,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="torch_notification_channel_desc">Notificación cuando la linterna está encendida</string>
     <string name="torch_notification_title">La linterna está encendida</string>
     <string name="torch_notification_text">Toca para apagar</string>
-    <string name="qr_scanner_format_badge">CÓDIGO QR</string>
     <string name="qr_scanner_hint">Apunta la cámara a un código QR o código de barras</string>
     <string name="qr_scanner_camera_permission_required">Permiso de cámara requerido</string>
     <string name="qr_scanner_copied">Copiado al portapapeles</string>
@@ -2509,7 +2379,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Remote Network -->
     <string name="remote_network_health">Estado de la red</string>
     <string name="remote_status">Estado</string>
-    <string name="remote_excellent">Excelente</string>
     <string name="remote_test_now">Probar ahora</string>
     <string name="remote_speed_metrics">Métricas de velocidad</string>
     <string name="remote_download">Descarga</string>
@@ -2553,7 +2422,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Remote Orientation -->
     <string name="remote_stream_orientation">Orientación del stream</string>
     <string name="remote_choose_orientation">Elige la orientación solo para streaming</string>
-    <string name="remote_portrait">Vertical</string>
     <string name="remote_vertical_orientation">Orientación vertical (9:16)</string>
     <string name="remote_landscape">Horizontal</string>
     <string name="remote_horizontal_orientation">Orientación horizontal (16:9)</string>
@@ -2564,12 +2432,10 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="remote_quality_low">Baja</string>
     <string name="remote_quality_medium">Media</string>
     <string name="remote_quality_high">Alta</string>
-    <string name="remote_quality_ultra">Ultra</string>
 
     <!-- Remote Events -->
     <string name="remote_event_logs">Registros de eventos</string>
     <string name="remote_client_events">Eventos de cliente</string>
-    <string name="remote_pages">Páginas</string>
     <string name="remote_layers">Capas</string>
 
     <!-- Remote Descriptions -->
@@ -2588,10 +2454,8 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="sidebar_update_available">Actualización disponible</string>
     <string name="sidebar_stable_release">Versión estable</string>
     <string name="sidebar_beta_release">Versión beta</string>
-    <string name="sidebar_fadcam_pro">FadCam Pro</string>
 
     <!-- Badge -->
-    <string name="badge_new">NUEVO</string>
 
     <!-- Update Dialogs -->
     <string name="update_pro_title">Actualización de FadCam Pro</string>
@@ -2610,7 +2474,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Screen Recording -->
     <string name="screen_recording_title">Grabación de pantalla</string>
     <string name="qs_tile_fadrec_subtitle">Grabar pantalla</string>
-    <string name="qs_tile_fadrec_label">FadRec</string>
     <string name="qs_tile_fadrec_recording">Grabando</string>
     <string name="qs_tile_fadrec_paused">Pausado</string>
     <string name="screen_recording_notif_title">FadRec - Grabación de pantalla</string>
@@ -2641,7 +2504,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="remote_mode_stream_save_desc">Transmitir y guardar la grabación en almacenamiento</string>
     <string name="remote_not_started">No iniciado</string>
     <string name="remote_uptime_seconds_label">segundos</string>
-    <string name="remote_uptime_unix_prefix">Unix:</string>
 
     <!-- Battery Info Sheet -->
     <string name="battery_threshold_desc">Cuando la batería caiga a este porcentaje o menos, se mostrará una advertencia</string>
@@ -2668,14 +2530,11 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="battery_estimate_at_100">\u2022 Al 100%% de batería: ~%.1f horas</string>
 
     <!-- Home screen camera info -->
-    <string name="home_fps_format">%dfps</string>
     <string name="home_orientation_auto">Automático</string>
     <string name="home_orientation_auto_value">Automático (%1$s)</string>
-    <string name="home_orientation_portrait">Retrato</string>
     <string name="home_orientation_portrait_inverted">Retrato (invertido)</string>
     <string name="home_orientation_landscape">Paisaje</string>
     <string name="home_orientation_landscape_inverted">Paisaje (invertido)</string>
-    <string name="home_storage_format">%.2f GB</string>
 
     <!-- Appearance Settings -->
     <string name="settings_appearance_title">Apariencia</string>
@@ -2685,7 +2544,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="setting_splash_screen">Pantalla de inicio</string>
     <string name="splash_screen_dialog_title">Elegir pantalla de inicio</string>
     <string name="splash_screen_helper">Elige qué muestra FadCam al iniciarse.</string>
-    <string name="splash_style_avatar">Fadex</string>
     <string name="splash_style_avatar_desc">El avatar se despierta, se duerme y se posa en Inicio</string>
     <string name="splash_style_flag">Bandera de FadSec Lab</string>
     <string name="splash_style_flag_desc">Pantalla de inicio clásica con bandera</string>
@@ -2694,11 +2552,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="setting_enabled">Activado</string>
     <string name="setting_disabled">Desactivado</string>
     <string name="setting_no_mic_headphones">(Auriculares sin micrófono)</string>
-    <string name="setting_audio_advanced_summary">%1$d kbps @ %2$d Hz</string>
-    <string name="audio_device_type_wired_headphones">Wired Headphones</string>
-    <string name="audio_device_type_ble_broadcast">BLE Broadcast</string>
-    <string name="audio_device_type_ble_speaker">BLE Speaker</string>
-    <string name="audio_device_type_builtin_mic">Built-in Mic</string>
 
     <!-- Settings titles -->
     <string name="settings_behavior_title">Comportamiento</string>
@@ -2709,42 +2562,27 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
 
     <!-- Settings values -->
     <string name="setting_off">Desactivado</string>
-    <string name="setting_portrait">Vertical</string>
-    <string name="setting_microphone">Micrófono</string>
     <string name="setting_coordinates_only">Solo coordenadas</string>
 
     <!-- About fragment -->
     <string name="about_update_failed">Error al buscar actualizaciones. Inténtalo de nuevo más tarde.</string>
     <string name="about_beta_available">\n\nBeta v%s disponible</string>
     <string name="about_dialog_error">Error</string>
-    <string name="about_dialog_ok">Aceptar</string>
     <string name="about_get_beta">Obtener beta</string>
     <string name="about_fadcam_feedback">Comentarios de FadCam</string>
 
     <!-- Video split sizes -->
     <string name="video_split_enabled_format">Habilitado (%s)</string>
-    <string name="video_split_size_500mb">500 MB</string>
-    <string name="video_split_size_1gb">1 GB</string>
-    <string name="video_split_size_2gb">2 GB</string>
-    <string name="video_split_size_4gb">4 GB</string>
     <string name="video_split_size_custom_format">Personalizado (%d MB)</string>
     <string name="video_split_change_format">Cambiar tamaño de división (Actual: %s)</string>
     <string name="video_split_custom_title">Tamaño de división personalizado (MB)</string>
 
     <!-- Screen recording values -->
-    <string name="screen_rec_resolution_value" translatable="false">1920×1080</string>
-    <string name="screen_rec_framerate_value" translatable="false">30 fps</string>
-    <string name="screen_rec_bitrate_value" translatable="false">8 Mbps</string>
-    <string name="screen_rec_splitting_value_format" translatable="false">%s (FadCam + FadRec)</string>
 
     <!-- Settings home tabs -->
     <string name="settings_tab_all">Todo</string>
-    <string name="settings_tab_fadcam" translatable="false">FadCam</string>
-    <string name="settings_tab_fadrec" translatable="false">FadRec</string>
 
     <!-- Watermark preview labels -->
-    <string name="watermark_preview_fadcam" translatable="false">FadCam</string>
-    <string name="watermark_preview_fadrec" translatable="false">FadRec</string>
     <string name="settings_location_update_interval_5s">5.0 segundos</string>
 
     <!-- Annotation toolbar -->
@@ -2775,10 +2613,8 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Shape picker dialog -->
     <string name="shape_picker_title">📐 Agregar forma</string>
     <string name="shape_picker_choose_shape">Elegir forma</string>
-    <string name="shape_picker_rectangle">Rectángulo</string>
     <string name="shape_picker_circle">Círculo</string>
     <string name="shape_picker_arrow">Flecha</string>
-    <string name="shape_picker_triangle">Triángulo</string>
     <string name="shape_picker_star">Estrella</string>
     <string name="shape_picker_line">Línea</string>
     <string name="shape_picker_fill_shape">Rellenar forma</string>
@@ -2904,7 +2740,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="scan_value_copied">Valor copiado</string>
 
     <!-- UpdateAvailableBottomSheet -->
-    <string name="update_version_prefix">v</string>
 
     <!-- ClientEventLogsBottomSheet -->
     <string name="events_title">Eventos para %s</string>
@@ -2991,11 +2826,9 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <!-- Trash: Show in Settings toggle -->
     <string name="trash_show_in_settings_title">Mostrar en Ajustes</string>
     <string name="trash_show_in_settings_desc">Añade una fila de Papelera a la página de Ajustes para acceso rápido</string>
-    <string name="fadcam_full_title">FadCam Power User</string>
+    <string name="fadcam_full_title">Usuario avanzado de FadCam</string>
     <string name="fadcam_full_subtitle">Control remoto, grabación por movimiento, análisis forense y más. Prueba la versión completa.</string>
     <string name="github_get_on">Disponible en</string>
-    <string name="github_badge_text">GitHub</string>
-    <string name="fadcam_card_title">FadCam</string>
     <string name="app_usage_since_install">Llevas usando FadCam desde hace %1$s</string>
     <string name="app_usage_since_install_title">Usas FadCam desde hace</string>
 
@@ -3007,19 +2840,15 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="pro_dossier_eyes_only">CONFIDENCIAL</string>
     <string name="pro_dossier_subject">ASUNTO // PROTOCOLO DE MEJORA</string>
     <string name="pro_dossier_file_no">Nº DE EXPEDIENTE</string>
-    <string name="pro_dossier_file_value">FC-PR-%1$02d</string>
     <string name="pro_dossier_clearance">AUTORIZACIÓN</string>
     <string name="pro_dossier_clearance_value">PÚBLICO / GRATIS</string>
     <string name="pro_dossier_status">ESTADO</string>
     <string name="pro_dossier_status_value">PENDIENTE DE CONFIRMACIÓN</string>
     <string name="pro_dossier_ref">REF.: FADSEC/PR-07</string>
-    <string name="pro_dossier_page">PÁGINA 1/1</string>
     <string name="pro_dossier_drag">ARRASTRA PARA INSPECCIONAR // FRENTE</string>
-    <string name="pro_dossier_cycle">CICLO %1$02d/06</string>
     <string name="pro_dossier_after_header">FADSEC LAB // INFORME POSTERIOR</string>
     <string name="pro_dossier_after_stamp">INFORME</string>
     <string name="pro_dossier_after_subject">ASUNTO // CONTACTO SEMANAL</string>
-    <string name="pro_dossier_after_status">DISPOSICIÓN</string>
     <string name="pro_dossier_after_status_value">CONFIRMACIÓN REQUERIDA</string>
     <string name="pro_dossier_after_ref">REF.: FADSEC/PR-07-AAR</string>
     <string name="pro_dossier_got_it">Entendido</string>
@@ -3079,15 +2908,12 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="pro_screen_direct_support_desc">Obtén ayuda del desarrollador en Discord.</string>
         <string name="pro_screen_support_title">Otras formas de apoyar</string>
     <string name="pro_screen_support_body">¿No te interesa Pro? Aun así puedes apoyar FadCam con Patreon o donaciones en criptomonedas. Cada aporte nos ayuda a crear más software libre y de código abierto.</string>
-    <string name="pro_screen_patreon_title">Patreon</string>
     <string name="pro_screen_patreon_desc">Donaciones únicas o membresías mensuales.</string>
     <string name="pro_screen_crypto_title">Donaciones en criptomonedas</string>
     <string name="pro_screen_crypto_desc">Contáctanos por Discord o correo.</string>
     <string name="pro_screen_stay_connected_title">Mantente en contacto</string>
     <string name="pro_screen_stay_connected_body">¿Preguntas, comentarios o solo quieres saludar? Nos encantaría saber de ti.</string>
-    <string name="pro_screen_link_discord">Discord</string>
     <string name="pro_screen_link_email">Correo</string>
-    <string name="pro_screen_link_x">X</string>
     <string name="pro_screen_support_email_subject">Consulta de soporte de FadCam</string>
     <string name="pro_screen_everything">Todas las funciones gratuitas</string>
     <string name="pro_screen_everything_desc">Todo lo de la versión gratuita está incluido.</string>
@@ -3122,11 +2948,6 @@ Recomendado: 192000 bps, 48000 Hz para la mayoría de usuarios.</string>
     <string name="pro_screen_scroll_top">Ir arriba</string>
     <string name="pro_screen_soon">Pronto</string>
     <string name="pro_screen_soon_legend">Los niveles Pro+ y Lab llegarán pronto.</string>
-    <string name="pro_screen_status_description">%1$s: %2$s</string>
-    <string name="pro_screen_tier">Pro</string>
-    <string name="pro_screen_tier_lab">Lab</string>
-    <string name="pro_screen_tier_plus">Pro+</string>
-    <string name="pro_screen_title">FadCam Pro</string>
     <string name="pro_screen_updates">Actualizaciones anticipadas</string>
     <string name="pro_screen_updates_desc">Recibe las nuevas versiones unos 60 días antes que los demás.</string>
     <string name="pro_screen_weather">Tiempo</string>
@@ -3149,13 +2970,9 @@ Tuyas para siempre.</string>
     <string name="pro_showcase_phone_desc">Maqueta del dispositivo FadSec Lab. La pantalla muestra las tres apps Pro. Arrastra de lado para girar el teléfono.</string>
     <string name="pro_showcase_privacy_mark">Privacidad por diseño</string>
     <string name="pro_showcase_notes_hint">Escribe para añadir una nota</string>
-    <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">Humedad</string>
-    <string name="pro_showcase_weather_row1_value">62%</string>
     <string name="pro_showcase_weather_row2">Viento</string>
-    <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">Reiniciar</string>
-    <string name="pro_showcase_torch">Linterna</string>
     <string name="pro_showcase_access_title">Cámara y micrófono</string>
     <string name="pro_showcase_access_body">La app del tiempo está usando tu cámara y micrófono en esta vista previa. Es una demo de las notificaciones discretas de FadCam: no se graba nada.</string>
     <string name="pro_showcase_access_ok">Entendido</string>
@@ -3170,7 +2987,6 @@ Tuyas para siempre.</string>
     <string name="pro_showcase_weather_line">Soleado · 24°</string>
     <string name="pro_showcase_notif_now">ahora</string>
     <string name="pro_showcase_swipe_unlock">Desliza hacia arriba para desbloquear</string>
-    <string name="fadcam_pro_price_amount">$49</string>
     <!-- Onboarding (redesigned) -->
     <string name="permissions_required">Unos permisos</string>
     <string name="permissions_description">FadCam necesita unos permisos para grabar y guardar tus vídeos.</string>
@@ -3217,9 +3033,7 @@ Tuyas para siempre.</string>
     <string name="onboarding_feature_forensic_desc">La IA en el dispositivo detecta personas y objetos. Se guarda como evidencia.</string>
     <string name="onboarding_feature_remote_title">CCTV remoto</string>
     <string name="onboarding_feature_remote_desc">Convierte tu teléfono en una cámara de circuito cerrado (CCTV). Transmite en directo y contrólala a distancia.</string>
-    <string name="onboarding_feature_bodycam_solo_title">Bodycam</string>
     <string name="onboarding_feature_bodycam_solo_desc">Llévala para seguridad personal y grabación manos libres.</string>
-    <string name="onboarding_feature_dashcam_title">Dashcam</string>
     <string name="onboarding_feature_dashcam_desc">Graba la carretera o motovlogs con fluidez gracias a la estabilización de vídeo.</string>
     <string name="onboarding_scroll_hint">Desplázate para ver más</string>
     <string name="onboarding_scroll_short">Desplazar</string>
@@ -3239,7 +3053,6 @@ Tuyas para siempre.</string>
     <string name="onboarding_demo_knife">CUCHILLO</string>
     <string name="onboarding_swipe_instruction">Desliza para continuar</string>
     <string name="onboarding_camera">Cámara</string>
-    <string name="onboarding_microphone">Micrófono</string>
     <string name="onboarding_storage">Almacenamiento</string>
     <string name="onboarding_open_settings">Abrir ajustes</string>
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
@@ -3284,9 +3097,7 @@ Tuyas para siempre.</string>
     <string name="watermark_info_title">Marca de agua</string>
     <string name="watermark_info_intro_title">Dos ajustes de marca de agua separados</string>
     <string name="watermark_info_intro_body">Las pestañas de esta pantalla no son solo un cambio de vista previa. Cada pestaña tiene sus propios ajustes de marca de agua, y cada uno se aplica solo a ese tipo de grabación.</string>
-    <string name="watermark_info_fadcam_title">FadCam</string>
     <string name="watermark_info_fadcam_body">Se aplica a grabaciones de vídeo con cámara y grabaciones con cámara doble. Cualquier cambio en esta pestaña afecta solo a las grabaciones de cámara.</string>
-    <string name="watermark_info_fadrec_title">FadRec</string>
     <string name="watermark_info_fadrec_body">Se aplica solo a grabaciones de pantalla. Cualquier cambio en esta pestaña afecta solo a las grabaciones de pantalla.</string>
     <string name="update_fdroid_note">¿Instalado desde F-Droid? Ignora esto: la actualización llegará a F-Droid en unos días. ¿Instalado desde GitHub? Usa el botón de GitHub para abrir la página de versiones y actualizar directamente.</string>
     <!-- Relative "time ago" labels for record cards. -->
@@ -3316,7 +3127,6 @@ Tuyas para siempre.</string>
         <item quantity="other">hace %d años</item>
     </plurals>
     <string name="lite_promo_header">El hermano pequeño de FadCam</string>
-    <string name="lite_promo_title">FadCam Lite</string>
     <string name="lite_promo_subtitle">Un FadCam más pequeño para grabar a diario. Gratis, sin anuncios.</string>
     <string name="setting_tab_transition_speed">Velocidad de transición de pestañas</string>
     <string name="helper_tab_transition_speed">Cuánto dura el fundido al cambiar de pestaña. Elige Desactivado para cambio instantáneo.</string>
@@ -3334,7 +3144,6 @@ Tuyas para siempre.</string>
     <string name="assets_ready">Instalado</string>
     <string name="assets_pulse_opencv">Movimiento</string>
     <string name="assets_pulse_ffmpeg">Vídeo</string>
-    <string name="assets_pulse_models">IA</string>
     <string name="assets_pulse_bundled">en la app</string>
     <string name="assets_in_apk">Incluido en la app</string>
     <string name="assets_download">Descargar</string>
@@ -3404,12 +3213,8 @@ Tuyas para siempre.</string>
     <string name="settings_section_downloads">Gestor de descargas</string>
     <string name="assets_row_meta_installed">%1$s · %2$s en el dispositivo · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · incluido en la app · %3$s</string>
-    <string name="assets_pending_progress">%1$d%%</string>
     <string name="assets_used_by">Usado por: %1$s</string>
     <string name="assets_subtitle">Motores y modelos que puedes añadir o quitar</string>
-    <string name="assets_size_download">%1$s MB</string>
-    <string name="assets_size_both">%1$s MB</string>
-    <string name="assets_size_installed">%1$s MB</string>
     <string name="assets_intro">Algunas funciones de FadCam permanecen desactivadas hasta que añadas un componente aquí. Nada se descarga hasta que toques Descargar. Todo es de código abierto y está publicado en [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) junto con su receta de compilación.</string>
     <string name="assets_source_row_title">Fuente y licencias</string>
     <string name="assets_source_row_subtitle">se abre en GitHub</string>
@@ -3436,4 +3241,152 @@ Tuyas para siempre.</string>
     <string name="shortcut_camera_switch">Cambiar</string>
     <string name="shortcut_camera_switch_long">Cambiar cámara frontal/trasera</string>
     <string name="shortcut_purpose_camera_switch">Este atajo alterna entre la cámara frontal y la trasera: en directo durante una grabación o como cámara guardada para la siguiente.</string>
+    <string name="torchtimer_1m">1 minuto</string>
+    <string name="torchtimer_2m">2 minutos</string>
+    <string name="torchtimer_5m">5 minutos</string>
+    <string name="torchtimer_10m">10 minutos</string>
+    <string name="torchtimer_15m">15 minutos</string>
+    <string name="torchtimer_30m">30 minutos</string>
+    <string name="torchtimer_1h">1 hora</string>
+    <string name="torchtimer_30s">30 segundos</string>
+    <string name="torchtimer_off">Desactivado</string>
+    <string name="torchtimer_cancel">Cancelar</string>
+    <string name="torchtimer_custom_apply">Aplicar</string>
+    <string name="torchtimer_custom_hint">Introduce la duración</string>
+    <string name="torchtimer_custom_error_invalid">Número no válido</string>
+    <string name="torchtimer_custom_error_positive">La duración debe ser mayor que 0</string>
+    <string name="torchtimer_custom_unit_helper">Elige la unidad de tiempo</string>
+    <string name="torchtimer_custom_title">Definir temporizador</string>
+    <string name="torchtimer_custom_minutes_example">Ejemplo: 5 para 5 minutos</string>
+    <string name="torchtimer_custom_hours_example">Ejemplo: 2 para 2 horas</string>
+    <string name="torchtimer_label">Temporizador de apagado</string>
+    <string name="torchtimer_desc">La linterna se apaga automáticamente tras el tiempo definido</string>
+    <string name="torchtimer_picker_helper">El temporizador solo se inicia cuando la linterna está encendida</string>
+    <string name="faditor_export_quality">Calidad</string>
+    <string name="faditor_export_quality_high">Alta</string>
+    <string name="faditor_export_quality_medium">Media</string>
+    <string name="faditor_export_quality_low">Baja</string>
+    <string name="faditor_export_resolution">Resolución</string>
+    <string name="faditor_export_settings_title">Ajustes de exportación</string>
+    <string name="faditor_error_read_video">No se pudo leer este vídeo</string>
+    <string name="faditor_delete_last_segments">No se puede eliminar el único segmento</string>
+    <string name="records_hide_details_title">Ocultar detalles</string>
+    <string name="records_hide_details_desc">Solo miniaturas</string>
+    <string name="settings_search_label">Buscar</string>
+    <string name="settings_search_coming_soon">La búsqueda llegará pronto.</string>
+    <string name="quick_countdown_label">Cuenta atrás</string>
+    <string name="quick_countdown_desc">Iniciar la grabación tras una cuenta atrás</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="language_change_later_note">Puedes cambiarlo más tarde en Ajustes.</string>
+    <string name="onboarding_select_language">Elige tu idioma preferido para la app.</string>
+    <string name="onboarding_dossier_meta">OPEN SOURCE · SIN ANUNCIOS · SIN RASTREO</string>
+    <string name="onboarding_feature_bodycam_title">Bodycam y dashcam</string>
+    <string name="onboarding_feature_bodycam_desc">Llévala para seguridad personal y grabación manos libres.</string>
+    <string name="onboarding_intro_line1">un grabador multimedia—</string>
+    <string name="onboarding_intro_line2">vídeo en segundo plano, pantalla y streaming,</string>
+    <string name="onboarding_intro_line3">control remoto de cámara,</string>
+    <string name="onboarding_intro_line4">código abierto. sin anuncios. tuyo.</string>
+    <string name="onboarding_human_checkbox1">Usaré FadCam legalmente y respetaré la privacidad de los demás. Si hago mal uso, es mi responsabilidad.</string>
+    <string name="onboarding_human_checkbox2">Estoy aquí por una cámara privada y sin anuncios. (No es opcional)</string>
+    <string name="onboarding_human_checkbox3">Acepto la Política de privacidad</string>
+    <string name="onboarding_and">Y</string>
+    <string name="onboarding_or">O</string>
+    <string name="open_source_licenses_title">Licencias de código abierto</string>
+    <string name="open_source_licenses_row_title">Licencias de terceros</string>
+    <string name="open_source_licenses_row_subtitle">Bibliotecas que componen esta versión</string>
+    <string name="open_source_licenses_summary">%1$d bibliotecas en %2$d tipos de licencia. Toca una licencia para leerla.</string>
+    <string name="open_source_licenses_expand">Mostrar el texto de la licencia</string>
+    <string name="open_source_licenses_unavailable">Falta la información de licencias en esta versión.</string>
+    <string name="open_source_licenses_external_terms">Estos términos no se pueden incluir y están disponibles en línea:</string>
+    <string name="open_source_licenses_no_text">Estos términos no son redistribuibles y no hay copia en línea registrada.</string>
+    <string name="open_source_licenses_footer">FadCam está licenciado bajo GPL-3.0. Los avisos anteriores cubren el código de terceros.</string>
+    <string name="duration_picker_reset_hours">Restablecer horas</string>
+    <string name="duration_picker_reset_minutes">Restablecer minutos</string>
+    <string name="duration_picker_reset_seconds">Restablecer segundos</string>
+    <string name="duration_picker_selected_caption">Duración seleccionada</string>
+    <string name="maximum_recording_duration_1_minute">1 minuto</string>
+    <string name="maximum_recording_duration_2_minutes">2 minutos</string>
+    <string name="maximum_recording_duration_3_minutes">3 minutos</string>
+    <string name="maximum_recording_duration_4_minutes">4 minutos</string>
+    <string name="maximum_recording_duration_2_hours">2 horas</string>
+    <string name="maximum_recording_duration_3_hours">3 horas</string>
+    <string name="maximum_recording_duration_4_hours">4 horas</string>
+    <string name="maximum_recording_duration_5_hours">5 horas</string>
+    <string name="fadcam_pro_offer_badge">Gratis durante la beta</string>
+    <string name="fadcam_pro_offer_price">Acceso de por vida · 49 $ único pago</string>
+    <string name="fadcam_pro_offer_after_beta">Un solo pago, todas las actualizaciones futuras incluidas.</string>
+    <string name="fadcam_pro_eyebrow_compare">Qué añade Pro</string>
+    <string name="fadcam_pro_eyebrow_offer">Oferta</string>
+    <string name="fadcam_pro_eyebrow_benefits">Incluido</string>
+    <string name="fadcam_pro_owned_title">Estás en %1$s</string>
+    <string name="fadcam_pro_owned_subtitle">Esta app ya está desbloqueada. Esto es lo activo — y lo que añaden los otros niveles.</string>
+    <string name="fadcam_pro_owned_active">Activo</string>
+    <string name="fadcam_pro_owned_cta">Activo en este dispositivo</string>
+    <string name="fadcam_pro_owned_note">Gracias por apoyar el proyecto. ¿Dudas o problemas? Escríbenos en Discord.</string>
+    <string name="fadcam_pro_other_tiers">Otros niveles</string>
+    <string name="fadcam_pro_price_pill">pago único</string>
+    <string name="fadcam_pro_price_note">Las tres apps · actualizaciones de por vida</string>
+    <string name="fadcam_pro_feature_support_desc">Haz preguntas o reporta problemas en Discord.</string>
+    <string name="fadcam_pro_feature_notes">App de notas</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam tras una app de notas simple.</string>
+    <string name="fadcam_pro_feature_calc">App de calculadora</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam tras una calculadora funcional.</string>
+    <string name="fadcam_pro_feature_weather">App del tiempo</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam tras una app del tiempo.</string>
+    <string name="fadcam_pro_feature_disguise">App camuflada</string>
+    <string name="fadcam_pro_feature_disguise_desc">Usa FadCam tras una calculadora, notas o una app del tiempo.</string>
+    <string name="fadcam_pro_feature_updates">Acceso anticipado a nuevas versiones</string>
+    <string name="fadcam_pro_feature_updates_desc">Recibe versiones antes de que sean públicas.</string>
+    <string name="fadcam_pro_feature_support">Soporte directo del desarrollador</string>
+    <string name="fadcam_pro_feature_no_ads">Sin anuncios, sin rastreo</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Se mantiene en todos los niveles, incluido el gratis.</string>
+    <string name="fadcam_pro_feature_everything_desc">Todas las funciones de la app gratuita, sin cambios.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Sustituye la notificación de grabación por un icono neutro.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Sube tu propio icono de lanzador.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Renombra la app y su etiqueta como quieras.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Respalda grabaciones en el almacenamiento en la nube que tú controles.</string>
+    <string name="fadcam_pro_privacy_title">Privado por diseño</string>
+    <string name="fadcam_pro_privacy_body">Sin anuncios, sin rastreadores, sin cuentas. Tus grabaciones se quedan en tu teléfono.</string>
+    <string name="fadcam_pro_privacy_offline">Funciona totalmente sin conexión</string>
+    <string name="fadcam_pro_privacy_no_ads">Sin anuncios, sin rastreo, sin analíticas</string>
+    <string name="fadcam_pro_privacy_open">Código abierto — cada línea es pública</string>
+    <string name="fadcam_pro_claim_title">El grabador de vídeo en segundo plano n.º 1</string>
+    <string name="fadcam_pro_claim_body">Construido sobre un flujo Hybrid MP4 a prueba de fallos: cierra la app o agota la batería y la grabación sigue intacta.</string>
+    <string name="fadcam_pro_tile_background">Segundo plano</string>
+    <string name="fadcam_pro_tile_background_body">Graba con el móvil bloqueado</string>
+    <string name="fadcam_pro_tile_open">Código abierto</string>
+    <string name="fadcam_pro_tile_open_body">Código público</string>
+    <string name="fadcam_pro_tile_hybrid_body">Nunca se corrompe</string>
+    <string name="fadcam_pro_chip_updates">Actualizaciones de por vida</string>
+    <string name="fadcam_pro_chip_support">Soporte en Discord</string>
+    <string name="fadcam_pro_chip_discreet">Discreto por diseño</string>
+    <string name="fadcam_pro_discord_button">Soporte en Discord</string>
+    <string name="fadcam_pro_entry_point_soon">Próximamente: Notas, Calculadora y Tiempo tendrán sus propios accesos discretos.</string>
+    <string name="digital_forensics_slow_device_notice">La GPU de este teléfono tarda unos %1$d s por detección, demasiado lento para analizar cada fotograma. La evidencia se recoge a menor ritmo.</string>
+    <string name="follow_on_x_sub">Noticias y novedades de FadSec Lab</string>
+    <string name="whats_new_discord">Únete a nuestra comunidad de Discord</string>
+    <string name="prefs_preview_ready">%1$d ajustes listos para importar</string>
+    <string name="motion_lab_ai_interval_hint">Con qué frecuencia se reconocen objetos y personas. Automático se adapta a la velocidad medida de este teléfono. Un valor fijo impone un intervalo constante.</string>
+    <string name="motion_lab_ai_interval">Intervalo de detección</string>
+    <string name="motion_lab_ai_interval_auto">Automático</string>
+    <string name="motion_lab_analysis_resolution">Resolución del analizador</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Menor carga de CPU. Detecta movimiento grande y cercano; el detalle lejano es más grueso.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Equilibrado (predeterminado). Más detalle a distancia manteniendo el tiempo real.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Máximo detalle para sujetos pequeños o lejanos. Mayor carga de CPU; puede reducir la tasa de análisis en dispositivos lentos.</string>
+    <string name="motion_lab_analysis_resolution_hint">Resolución del fotograma que analiza el detector de movimiento. Siempre se analiza todo el campo de visión de la cámara; solo cambia la cuadrícula de muestreo. 720p mantiene todo visible a una tasa de análisis más alta; 1080p muestrea más detalle pero a una tasa menor. La documentación de OpenCV considera que ~300–600 px es el rango práctico de procesamiento para la sustracción de fondo MOG2 en tiempo real, así que ambos ya superan el estándar.</string>
+    <string name="watermark_disabled_message">Marca de agua desactivada (no aparecerá ninguna en las grabaciones).</string>
+    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="setting_microphone">Micrófono</string>
+    <string name="fadrec_audio_source_mic">Micrófono</string>
+    <string name="onboarding_microphone">Micrófono</string>
+    <string name="settings_notifications_title">Notificaciones</string>
+    <string name="watermark_altitude_title">Altitud (m)</string>
+    <string name="stream_segments_label">Segmentos</string>
+    <string name="remote_portrait">Vertical</string>
+    <string name="home_orientation_portrait">Retrato</string>
+    <string name="setting_portrait">Vertical</string>
+    <string name="shape_picker_rectangle">Rectángulo</string>
+    <string name="shape_picker_triangle">Triángulo</string>
+    <string name="remote_excellent">Excelente</string>
+    <string name="home_elapsed_font_ubuntu">Ubuntu (predeterminada)</string>
 </resources>

@@ -150,12 +150,14 @@
                 android:paddingTop="14dp"
                 android:paddingBottom="14dp">
 
-                <ImageView
+                <TextView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_scales"
-                    android:tint="?attr/colorOnPrimary" />
+                    android:fontFamily="@font/materialicons"
+                    android:text="balance"
+                    android:textColor="?attr/colorOnPrimary"
+                    android:textSize="22sp"
+                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"

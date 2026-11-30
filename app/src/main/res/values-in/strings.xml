@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">FadCam</string>
     <string name="app_icon_description">Pilih ikon dan nama untuk aplikasi Anda. Ini akan mengubah tampilannya di layar utama Anda.</string>
     <string name="check_for_updates">Periksa pembaruan</string>
     <string name="accessibility_thumbnail_progress">%1$d%% ditonton</string>
@@ -15,7 +14,6 @@
 
 
     <string name="view_source_code">Lihat Kode Sumber</string>
-    <string name="contact">Kontak</string>
     <string name="send_email">Kirim email</string>
     <string name="join_community">Bergabunglah dengan komunitas untuk mendapatkan bantuan, berbagi ide, dan pembaruan aplikasi di masa mendatang</string>
     <string name="readme_github_subtitle">Kode sumber &amp; rilis</string>
@@ -23,7 +21,7 @@
     <string name="website_title">Situs web</string>
     <string name="readme_website_subtitle">Situs resmi</string>
     <string name="privacy_information">Informasi Privasi</string>
-    <string name="copyright_info">© 2024 https://fadcam.faded.dev\nLicensed under GPL-3.0</string>
+    <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\nDilisensikan di bawah GPL-3.0</string>
     <string-array name="video_resolutions_keys">
         <item>7680x4320</item>        <!-- 8K -->
         <item>3840x2160</item>        <!-- 4K -->
@@ -51,13 +49,13 @@
         <item name="90">90</item>
     </integer-array>
     <string name="mainpage_storage_indicator" formatted="false">\n                                            <![CDATA[
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Available:</b></font><br>
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Tersedia:</b></font><br>
     <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>%.2f GB / %.2f GB</font><br><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Record time (est.):</b></font><br>
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Perkiraan waktu rekam:</b></font><br>
     <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>FHD: %s<br>HD: %s<br>SD: %s</font><br><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Elapsed time:</b></font><br>
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Waktu berjalan:</b></font><br>
     <font color=\'#77DD77\' style=\'font-size:14sp;\'>%02d:%02d</font><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Remaining time:</b></font><br>
+    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Sisa waktu:</b></font><br>
     <font color=\'#E43C3C\' style=\'font-size:14sp;\'>%s</font>
     ]]>\n</string>
     <string-array name="tips_widget">
@@ -83,7 +81,6 @@
     <string name="stats_label_videos">File:</string>
     <string name="stats_label_used">Digunakan:</string>
     <string name="button_start">Mulai</string>
-    <string name="button_pause">Jeda</string>
     <string name="button_stop">Hentikan</string>
     <string name="button_resume">Lanjutkan</string>
 
@@ -99,7 +96,6 @@
     <string name="fadrec_notification_title">Perekaman Layar</string>
     <string name="fadrec_notification_recording">Merekam layar…</string>
     <string name="fadrec_notification_paused">Perekaman dijeda</string>
-    <string name="floating_controls_title">Menu</string>
     <string name="floating_controls_permission_needed">Izin overlay diperlukan</string>
     <string name="floating_controls_permission_title">Izin Overlay Diperlukan</string>
     <string name="floating_controls_permission_message">Menu cepat mengambang muncul sebagai overlay di atas aplikasi lain, memberikan akses instan ke kontrol perekaman dari mana saja.\n\nUntuk mengaktifkan fitur ini, Anda perlu memberikan izin \"Tampilkan di atas aplikasi lain\" di layar berikutnya.</string>
@@ -107,7 +103,6 @@
     <string name="floating_menu_title">Menu Cepat</string>
     <string name="floating_menu_start">Mulai Merekam</string>
     <string name="floating_menu_start_short">Mulai</string>
-    <string name="floating_menu_pause">Jeda</string>
     <string name="floating_menu_resume">Lanjutkan</string>
     <string name="floating_menu_stop">Hentikan Perekaman</string>
     <string name="floating_menu_stop_short">Hentikan</string>
@@ -138,7 +133,6 @@
 	<string name="fadrec_audio_source_helper">Pilih audio yang direkam oleh rekaman layar. \"Default (rute sistem)\" disarankan untuk mikrofon USB dan berkabel — atau pilih perangkat tertentu untuk rute eksplisit.</string>
 	<string name="fadrec_audio_source_mic_default">Mikrofon (rute default)</string>
     <string name="fadrec_audio_source_none">Tanpa Audio</string>
-    <string name="fadrec_audio_source_mic">Mikrofon</string>
     <string name="fadrec_audio_source_internal">Audio Perangkat (Internal)</string>
 
 	<string name="screen_rec_audio_device_title">Perangkat Masukan Audio</string>
@@ -191,14 +185,11 @@
     <string name="home_elapsed_size_medium_desc">Ukuran default seimbang untuk timer berjalan</string>
     <string name="home_elapsed_size_large">Besar</string>
     <string name="home_elapsed_size_large_desc">Ukuran timer terbesar untuk penekanan maksimal</string>
-    <string name="home_elapsed_font_option">Font</string>
+    <string name="home_elapsed_font_option">Jenis Huruf</string>
     <string name="home_elapsed_font_option_desc">Pilih font yang digunakan oleh nilai timer berjalan</string>
     <string name="home_elapsed_font_helper">Pilih font yang digunakan oleh angka timer berjalan.</string>
-    <string name="home_elapsed_font_ubuntu">Ubuntu (Default)</string>
     <string name="home_elapsed_font_ubuntu_desc">Menggunakan font default Ubuntu aplikasi untuk timer</string>
-    <string name="home_elapsed_font_monospace">Monospace</string>
     <string name="home_elapsed_font_monospace_desc">Menggunakan font monospace bawaan Android untuk digit lebar tetap yang lebih jelas</string>
-    <string name="home_elapsed_font_doto">Doto</string>
     <string name="home_elapsed_font_doto_desc">Menggunakan font Doto untuk tampilan timer digital yang lebih khas</string>
     <string name="home_elapsed_flag_option">Bendera aksen</string>
     <string name="home_elapsed_flag_option_desc">Tampilkan atau sembunyikan bendera aksen FadSec Lab di belakang timer</string>
@@ -214,7 +205,6 @@
     <string name="home_elapsed_background_black_desc">Berikan latar belakang kartu hitam solid untuk timer berjalan</string>
     <string name="home_elapsed_background_white">Kartu putih</string>
     <string name="home_elapsed_background_white_desc">Gunakan latar belakang kartu putih bersih dengan teks gelap untuk timer</string>
-    <string name="home_elapsed_background_transparent">Transparan</string>
     <string name="home_elapsed_background_transparent_desc">Jaga kartu timer berjalan tetap ringan dan terbuka secara visual</string>
     <string name="home_storage_customize_title">Tampilan Penyimpanan</string>
     <string name="home_storage_customize_helper">Sesuaikan gaya indikator penyimpanan dan visibilitas total penyimpanan.</string>
@@ -259,7 +249,7 @@
     <string name="home_clock_hour_format_24_desc">Tampilkan waktu dalam format 24 jam tanpa AM atau PM</string>
     <string name="home_cards_fold_toggle">Alihkan kartu Beranda</string>
     <string name="mainpage_recording_to_sd">Merekam ke kartu SD</string>
-    <string name="tips_title">Tips</string>
+    <string name="tips_title">Kiat</string>
     <string name="tips_subtitle">Tips penggunaan yang bermanfaat</string>
     <string name="whats_new_title">Yang Baru</string>
     <string name="whats_new_no_browser">Tidak ada aplikasi untuk membuka tautan ini</string>
@@ -329,7 +319,6 @@
     <string name="records_save_error_open_source">Tidak dapat membaca file sumber.</string>
     <string name="records_save_error_delete_original">Disalin, tetapi tidak dapat menghapus file asli.</string>
     <string name="records_delete_header_default_title">Menghapus rekaman</string>
-    <string name="records_delete_header_action_ok">OK</string>
     <string name="records_delete_header_action_cancel">Batal</string>
     <string name="records_delete_header_done_success">Penghapusan selesai</string>
     <string name="records_delete_header_done_partial">Penghapusan selesai dengan masalah</string>
@@ -384,7 +373,6 @@
         <item quantity="other">Deleting %d items in background.</item>
     </plurals>
     <string name="video_menu_rename">Ganti nama</string>
-    <string name="video_menu_info">Info</string>
     <string name="video_menu_copy_filename">Salin Nama File</string>
 
     <!-- Video Info Strings -->
@@ -395,8 +383,8 @@
     <string name="video_info_duration">Durasi</string>
     <string name="video_info_resolution">Resolusi</string>
     <string name="video_info_fps">Kecepatan Bingkai</string>
-    <string name="video_info_codec">Codec</string>
-    <string name="video_info_bitrate">Bitrate</string>
+    <string name="video_info_codec">Kodek</string>
+    <string name="video_info_bitrate">Laju Bit</string>
     <string name="video_info_geotag">Lokasi</string>
     <string name="video_info_copy_clipboard">Salin ke Papan Klip</string>
     <string name="video_info_copy_subtitle">Salin informasi video</string>
@@ -409,10 +397,7 @@
     <string name="video_menu_open_with">Buka dengan...</string>
     <string name="chooser_open_with">Buka dengan</string>
     <string name="image_viewer_title">Penampil Foto</string>
-    <string name="media_type_photo">Foto</string>
     <string name="media_type_photo_back">Belakang</string>
-    <string name="media_type_photo_selfie">Selfie</string>
-    <string name="media_type_photo_fadrec">FadRec</string>
     <string name="photo_capture_saved">Foto disimpan</string>
     <string name="photo_capture_failed">Tidak dapat mengambil foto</string>
     <string name="photo_capture_preview_unavailable">Pratinjau tidak tersedia</string>
@@ -420,26 +405,20 @@
     <string name="toast_no_youtube_app">Aplikasi YouTube tidak ditemukan</string>
     <string name="toast_no_drive_app">Aplikasi Google Drive tidak ditemukan</string>
     <string name="records_title">Rekaman</string>
-    <string name="records_filter_all">All</string>
+    <string name="records_filter_all">Semua</string>
     <string name="mode_all">Semua</string>
-    <string name="records_filter_camera">FadCam</string>
-    <string name="records_filter_dual">Dual</string>
-    <string name="records_filter_screen">FadRec</string>
-    <string name="records_filter_faditor">Faditor</string>
-    <string name="records_filter_stream">Stream</string>
-    <string name="records_filter_shot">FadShot</string>
-    <string name="records_filter_camera_all">All</string>
-    <string name="records_filter_camera_back">Back</string>
-    <string name="records_filter_camera_front">Front</string>
-    <string name="records_filter_camera_dual">Dual</string>
-    <string name="records_filter_faditor_all">All</string>
-    <string name="records_filter_faditor_converted">Converted</string>
-    <string name="records_filter_faditor_merge">Merge</string>
-    <string name="records_filter_shot_all">All</string>
-    <string name="records_filter_miniapps_all">All</string>
-    <string name="records_filter_shot_back">Back</string>
-    <string name="records_filter_shot_selfie">Selfie</string>
-    <string name="records_filter_shot_fadrec">FadRec</string>
+    <string name="records_filter_dual">Ganda</string>
+    <string name="records_filter_stream">Streaming</string>
+    <string name="records_filter_camera_all">Semua</string>
+    <string name="records_filter_camera_back">Belakang</string>
+    <string name="records_filter_camera_front">Depan</string>
+    <string name="records_filter_camera_dual">Ganda</string>
+    <string name="records_filter_faditor_all">Semua</string>
+    <string name="records_filter_faditor_converted">Dikonversi</string>
+    <string name="records_filter_faditor_merge">Gabung</string>
+    <string name="records_filter_shot_all">Semua</string>
+    <string name="records_filter_miniapps_all">Semua</string>
+    <string name="records_filter_shot_back">Belakang</string>
     <string name="records_filter_checklist_desc">Alihkan mode pemilihan</string>
     <string name="records_filter_helper_camera_all">Rekaman kamera (Belakang, Depan, Dual)</string>
     <string name="records_filter_helper_camera_back">Direkam dengan kamera belakang</string>
@@ -465,7 +444,7 @@
     <string name="records_batch_coming_soon">Aksi batch ini akan ditambahkan berikutnya.</string>
     <string name="records_batch_select_items_first">Pilih satu atau lebih video terlebih dahulu.</string>
     <string name="records_batch_actions_title">Aksi Batch</string>
-    <string name="records_batch_fab_label">Batch</string>
+    <string name="records_batch_fab_label">Massal</string>
     <string name="records_batch_select_all_desc">Pilih atau hapus semua video di filter saat ini.</string>
     <string name="records_batch_save_desc">Salin, pindahkan, atau ekspor video yang dipilih ke folder lain.</string>
     <string name="records_batch_faditor_desc">Jalankan otomasi latar belakang tanpa membuka tab Faditor.</string>
@@ -500,14 +479,12 @@
     <string name="nav_settings">Pengaturan</string>
     <string name="nav_about">Tentang</string>
     <string name="nav_remote">Jarak Jauh</string>
-    <string name="nav_faditor_mini">Faditor Mini</string>
-    <string name="nav_lab">Lab</string>
     <string name="button_settings_readme">Baca saya</string>
     <string name="setting_cam_title">Pemilihan Kamera</string>
     <string name="note_cam_sele">Pilih kamera \n(Default: Bagian belakang)</string>
     <string name="button_settings_cam_back">Bagian belakang</string>
     <string name="button_settings_cam_front">Bagian Depan</string>
-    <string name="button_settings_cam_dual">Dual (PiP)</string>
+    <string name="button_settings_cam_dual">Ganda (PiP)</string>
     <string name="note_cam_dual_unsupported">Perangkat Anda tidak mendukung perekaman kamera dual bersamaan.</string>
     <string name="dual_recording_started">Perekaman kamera dual dimulai</string>
     <string name="dual_recording_stopped">Perekaman kamera dual dihentikan</string>
@@ -531,14 +508,12 @@
     <string name="dual_cam_round_corners_title">Sudut Membulat</string>
     <string name="dual_cam_round_corners_helper">Terapkan sudut membulat pada overlay PiP untuk tampilan modern.</string>
     <string name="dual_cam_pip_margin_title">Margin PiP</string>
-    <string name="dual_cam_pip_margin_hint">0 – 48 dp</string>
     <string name="dual_cam_layout_helper">Konfigurasi posisi, ukuran, dan kamera utama untuk overlay Picture-in-Picture selama perekaman kamera dual.</string>
     <string name="dual_cam_appearance_helper">Sesuaikan tampilan visual overlay PiP termasuk batas, sudut, dan jarak.</string>
 
     <!-- Dual Camera – Preview section -->
     <string name="dual_cam_section_preview">Pratinjau</string>
     <string name="dual_cam_preview_primary">Kamera Utama</string>
-    <string name="dual_cam_preview_pip">PiP</string>
     <string name="dual_cam_preview_helper">Begini tampilan mode PiP dalam mode lanskap misalnya.</string>
 
     <!-- Dual Camera – Compatibility banner -->
@@ -584,7 +559,6 @@ Ini BUKAN bug — ini adalah batasan perangkat keras perangkat Anda.</string>
     <string name="zoom_not_available_toast">Zoom tidak tersedia</string>
     <string name="zoom_slider_title">Rasio Zoom</string>
     <string name="zoom_slider_helper">Sesuaikan tingkat zoom untuk perekaman. Untuk perekaman lensa ultra-wide, gunakan opsi 0,5x untuk merekam dengan bidang pandang ultra-wide.</string>
-    <string name="icon_zoom_in_ligature">zoom_in</string>
     <string name="note_quailty">Pilih kualitas\n(Default: HD)</string>
     <string name="note_framerate">Pilih framerate\n(Default: %1$d)</string>
     <string name="note_zoom_ratio">Pilih rasio zoom\n(Default: %1$.1fx - tanpa zoom)</string>
@@ -592,7 +566,7 @@ Ini BUKAN bug — ini adalah batasan perangkat keras perangkat Anda.</string>
     <string name="note_codec">Pilih codec
 (Default: %1$s)
 Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264 untuk kualitas yang sama. Contoh: Untuk FHD, gunakan 8 Mbps, bukan 16 Mbps.</string>
-    <string name="setting_watermark">Watermark</string>
+    <string name="setting_watermark">Tanda Air</string>
     <string name="note_watermark">Pilih opsi watermark\n(Default: Waktu dengan FadCam)</string>
     <string name="note_watermark_extra">Untuk menyimpan dengan cepat, pilih \'Tidak ada Watermark\'. Menambahkan watermark? Layak untuk ditunggu, hanya perlu waktu sedikit lebih lama untuk memprosesnya!</string>
     <string name="setting_location_title">Lokasi Data</string>
@@ -605,7 +579,6 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="dialog_clock_title">Pilih Tampilan Jam</string>
     <string name="dialog_clock_timeonly">Hanya waktu</string>
     <string name="dialog_clock_englishtime">Tanggal B.Inggris dengan waktu</string>
-    <string name="dialog_clock_Islamic_calendar">تاريخ التقويم الإسلامي</string>
     <string name="ui_preview_area">Area Pratinjau</string>
     <string name="preview_area_title">Area Pratinjau</string>
     <string name="preview_state_enable">Aktifkan</string>
@@ -672,12 +645,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="array_watermark_nomark">Tidak ada Watermark</string>
     <string name="toast_video_not_found">Error: Video tidak ditemukan</string>
     <string name="quick_speed_title">Kecepatan Cepat</string>
-    <string name="quick_speed_option_default">2x (Default)</string>
-    <string name="quick_speed_option_1_25">1,25x</string>
-    <string name="quick_speed_option_1_5">1,5x</string>
-    <string name="quick_speed_option_1_75">1,75x</string>
-    <string name="quick_speed_option_2">2x</string>
-    <string name="quick_speed_option_2_5">2,5x</string>
+    <string name="quick_speed_option_default">2x (Bawaan)</string>
     <string name="quick_speed_option_custom">Kustom</string>
     <string name="toast_video_saved">Video disimpan ke folder FadCam di Unduhan</string>
     <string name="toast_video_save_fail">Gagal menyimpan video</string>
@@ -697,7 +665,6 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="rename_dialog_negative">Batal</string>
     <string name="rename_dialog_error_empty">Nama tidak boleh kosong</string>
     <string name="rename_dialog_toast_success">✏️ Diubah namanya menjadi: %1$s</string>
-    <string name="project_meta_format">"%1$s -  %2$s"</string>
     <string name="project_meta_unknown_size">Ukuran tidak diketahui</string>
     <string name="project_meta_unknown_date">Tanggal tidak diketahui</string>
     <string name="project_description_placeholder">Tidak ada deskripsi yang ditambahkan</string>
@@ -772,12 +739,11 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="settings_haptics_footer">Saklar di atas menyalakan atau mematikan SEMUA getaran dan umpan balik haptik di aplikasi. Saat mati, semua yang di bawah dinonaktifkan.</string>
     <string name="settings_haptics_preset_off">Mati</string>
     <string name="settings_haptics_preset_soft">Lembut</string>
-    <string name="settings_haptics_preset_default">Default</string>
+    <string name="settings_haptics_preset_default">Bawaan</string>
     <string name="settings_haptics_preset_strong">Kuat</string>
     <string name="settings_haptics_preset_custom">Kustom…</string>
     <string name="settings_haptics_section_recording">Peristiwa rekaman</string>
     <string name="settings_haptics_section_interface">Umpan balik antarmuka</string>
-    <string name="settings_haptics_value_format">%1$s · %2$d ms</string>
     <string name="settings_haptics_custom_title">Durasi kustom</string>
     <string name="settings_haptics_custom_hint">Milidetik (0 – 10000)</string>
     <string name="settings_haptics_custom_start_footer">Denyut pendek saat rekaman dimulai. Default 100 ms. Tekan tombol pratinjau untuk merasakannya.</string>
@@ -791,8 +757,8 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="row_lens_title">Lensa</string>
     <string name="row_resolution_title">Resolusi</string>
     <string name="row_frame_rate_title">Kecepatan Bingkai</string>
-    <string name="row_codec_title">Codec</string>
-    <string name="row_bitrate_title">Bitrate</string>
+    <string name="row_codec_title">Kodek</string>
+    <string name="row_bitrate_title">Laju Bit</string>
     <string name="row_zoom_ratio_title">Rasio Zoom</string>
     <string name="row_video_splitting_title">Pemisahan Video</string>
 
@@ -812,7 +778,6 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="duration_picker_helper_hint">Ketuk nilai untuk mengetiknya · 0:00:00 = Tanpa pengatur waktu</string>
     <string name="duration_picker_minutes">Menit</string>
     <string name="duration_picker_seconds">Detik</string>
-    <string name="duration_picker_ok">OK</string>
     <string name="seek_amount_footer">Berapa detik tombol cari melompat maju atau mundur.</string>
     <string name="controls_hide_delay_footer">Berapa lama kontrol pemutaran tetap terlihat setelah berhenti menyentuh layar.</string>
     <string name="background_playback_timer_footer">Menghentikan pemutaran latar belakang setelah durasi yang dipilih.</string>
@@ -824,7 +789,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="number_input_selected_caption">Nilai yang dipilih</string>
     <string name="duration_picker_tap_hint">Ketuk nilai untuk mengetiknya</string>
     <string name="duration_picker_cancel">Batal</string>
-    <string name="quick_timer_label">Timer</string>
+    <string name="quick_timer_label">Pengatur Waktu</string>
     <string name="quick_timer_desc">Atur durasi perekaman maksimum</string>
     <string name="maximum_recording_duration_custom_description">Masukkan angka bulat menit dari 1 hingga 1440. Nilai khusus sebelumnya dipertahankan.</string>
     <string name="row_orientation_title">Orientasi</string>
@@ -859,7 +824,6 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="watermark_options_heading">Opsi</string>
     <string name="watermark_style_row_title">Gaya Tanda Air</string>
     <string name="watermark_preview_sample_fadcam">Direkam oleh FadCam - %1$s</string>
-    <string name="watermark_preview_sample_timeonly">%1$s</string>
     <string name="watermark_style_time_fadcam_label">Waktu bersama FadCam</string>
     <string name="watermark_style_timeonly_label">Stempel Waktu</string>
     <string name="watermark_style_badge_label">Label Merek Saja</string>
@@ -877,12 +841,10 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="helper_location_overlay_short">Menambahkan koordinat perkiraan di bawah tanda air.</string>
     <string name="helper_theme_option">Pilih tema. Diterapkan secara langsung.</string>
     <string name="helper_language_option">Pilih bahasa aplikasi.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
     <string name="watermark_custom_text_title">Teks Tanda Air Kustom</string>
     <string name="watermark_custom_text_hint">Masukkan teks kustom</string>
     <string name="watermark_custom_text_empty">Belum diatur</string>
     <string name="helper_watermark_custom_text">Tambahkan baris teks kustom yang akan muncul di bawah stempel waktu dan lokasi (jika diaktifkan) pada tanda air Anda.\n\nContoh: ABC-1234 (dashcam), Kamera #3, Aula Konferensi A</string>
-    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <!-- End watermark unified strings -->
     <string name="torch_shortcut_short_label">Senter</string>
     <string name="torch_shortcut_long_label">Aktifkan/Nonaktifkan Senter</string>
@@ -921,9 +883,6 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="arabic_date_full_arabic">Arab Penuh</string>
     <string name="arabic_date_month_arabic_numbers_english">Bulan Arab, Angka Inggris</string>
     <string name="arabic_date_full_english">Inggris Penuh</string>
-    <string name="arabic_date_sample_full_arabic">٧ صفر ١٤٤٧</string>
-    <string name="arabic_date_sample_mixed">7 صفر 1447</string>
-    <string name="arabic_date_sample_english">7 Safar 1447</string>
     <string name="arabic_date_description_full_arabic">Arab Penuh (٧ صفر ١٤٤٧)</string>
     <string name="arabic_date_description_mixed">Bulan Arab, Angka Inggris</string>
     <string name="arabic_date_description_english">Inggris Penuh</string>
@@ -1001,7 +960,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="timer_30_minutes">30 menit</string>
     <string name="timer_1_hour">1 jam</string>
     <string name="timer_seconds_short">%1$dd</string>
-    <string name="timer_minutes_short">%1$dm</string>
+    <string name="timer_minutes_short">%1$d mnt</string>
     <string name="timer_hours_short">%1$dj</string>
     <string name="timer_custom_label">Kustom...</string>
     <string name="timer_custom_title">Timer latar belakang kustom</string>
@@ -1050,44 +1009,40 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="note_theme">Pilih tema aplikasi yang Anda sukai</string>
     <!-- Below are the start and stop shortcut texts for the shortcuts that appears when we Íss on app icon   -->
     <string name="start_recording">Mulai</string>
-    <string name="shortcut_start_back">Start Back</string>
-    <string name="shortcut_start_front">Start Front</string>
-    <string name="shortcut_start_current">Start Current</string>
+    <string name="shortcut_start_back">Mulai Belakang</string>
+    <string name="shortcut_start_front">Mulai Depan</string>
+    <string name="shortcut_start_current">Mulai Saat Ini</string>
     <string name="shortcut_toggle_recording">Mulai / Hentikan</string>
     <string name="shortcut_toggle_recording_long">Mulai atau hentikan perekaman</string>
-    <string name="shortcut_start_dual">Start Dual</string>
+    <string name="shortcut_start_dual">Mulai Ganda</string>
     <string name="stop_recording">Hentikan</string>
-    <string name="shortcut_take_photo">Photo</string>
-    <string name="shortcut_take_photo_front">Selfie</string>
-    <string name="shortcut_take_screenshot">FadRec</string>
-    <string name="screenshot_capture_saved">Screenshot saved</string>
-    <string name="screenshot_capture_failed">Could not capture screenshot</string>
-    <string name="screenshot_capture_system_saved">Screenshot captured by system. Saved in system screenshots.</string>
-    <string name="screenshot_accessibility_enable_needed">Enable "FadRec Screenshot" in Accessibility to use this shortcut without recording prompt.</string>
-    <string name="screenshot_accessibility_service_desc">Captures a screenshot for the FadRec shortcut and saves it in FadCam/FadShot.</string>
-    <string name="shortcuts_video_category">Video Recording</string>
-    <string name="shortcuts_picture_category">Picture</string>
-    <string name="preview_quick_actions_title">Preview quick actions</string>
-    <string name="preview_quick_actions_sub">Show FadShot and Fullscreen icons even when recording is idle.</string>
+    <string name="screenshot_capture_saved">Tangkapan layar disimpan</string>
+    <string name="screenshot_capture_failed">Tidak dapat mengambil tangkapan layar</string>
+    <string name="screenshot_capture_system_saved">Tangkapan layar diambil oleh sistem. Disimpan di folder tangkapan layar sistem.</string>
+    <string name="screenshot_accessibility_enable_needed">Aktifkan "FadRec Screenshot" di Aksesibilitas untuk memakai pintasan ini tanpa dialog perekaman.</string>
+    <string name="screenshot_accessibility_service_desc">Mengambil tangkapan layar untuk pintasan FadRec dan menyimpannya di FadCam/FadShot.</string>
+    <string name="shortcuts_video_category">Perekaman Video</string>
+    <string name="shortcuts_picture_category">Foto</string>
+    <string name="preview_quick_actions_title">Aksi cepat pratinjau</string>
+    <string name="preview_quick_actions_sub">Tampilkan ikon FadShot dan Layar Penuh bahkan saat perekaman menganggur.</string>
     <string name="grid_lines_title">Garis kisi</string>
     <string name="home_icon_picker_title">Ikon beranda</string>
     <string name="home_icon_home">Beranda</string>
     <string name="home_icon_jet">Jet tempur</string>
-    <string name="home_icon_pilot">Pilot</string>
     <string name="quick_mute_label">Bisukan</string>
     <string name="quick_unmute_label">Suara</string>
     <string name="grid_lines_subtitle">Kisi sepertiga di pratinjau</string>
-    <string name="preview_quick_actions_state_always">Always visible (idle + recording)</string>
-    <string name="preview_quick_actions_state_recording_only">Visible only while recording</string>
+    <string name="preview_quick_actions_state_always">Selalu terlihat (menganggur + merekam)</string>
+    <string name="preview_quick_actions_state_recording_only">Hanya terlihat saat merekam</string>
     <string name="warning_temp_file_detail">
         <![CDATA[
-        <b>IMPORTANT NOTE:</b><br/>
-        This is an <b>unprocessed temporary file</b>. Video processing (like adding a watermark) may have failed or been interrupted.<br/><br/>
-        <b>Recommended Action:</b><br/>
-        <b>1. Rename</b> this file now (using the menu).<br/>
-        <b>2. Save</b> it to your Gallery (using the menu).<br/><br/>
-        This secures your recording. After confirming it saved correctly in your gallery app, you can safely <b>delete this temporary file</b> from this Records list if you wish.<br/><br/>
-        Continuing to record without saving may risk losing this file if the app cache is cleared unexpectedly.
+        <b>CATATAN PENTING:</b><br/>
+        Ini adalah <b>file sementara yang belum diproses</b>. Pemrosesan video (seperti menambahkan tanda air) mungkin gagal atau terhenti di tengah jalan.<br/><br/>
+        <b>Tindakan yang Disarankan:</b><br/>
+        <b>1. Ganti nama</b> file ini sekarang (melalui menu).<br/>
+        <b>2. Simpan</b> ke Galeri Anda (melalui menu).<br/><br/>
+        Ini mengamankan rekaman Anda. Setelah Anda memastikan file tersimpan dengan benar di aplikasi galeri, Anda dapat dengan aman <b>menghapus file sementara ini</b> dari daftar Rekaman jika mau.<br/><br/>
+        Melanjutkan perekaman tanpa menyimpan dapat membuat file ini berisiko hilang jika tembolok aplikasi terhapus tanpa diduga.
         ]]>
     </string>
     <string name="recording_already_active">Perekaman sedang berlangsung atau dijeda.</string>
@@ -1106,17 +1061,9 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
         <item>Pookie Pink</item>
         <item>Snow Veil</item>
     </string-array>
-    <string name="theme_red" translatable="false">Crimson Bloom</string>
-    <string name="theme_gold" translatable="false">Premium Gold</string>
-    <string name="theme_silentforest" translatable="false">Silent Forest</string>
-    <string name="theme_shadowalloy" translatable="false">Shadow Alloy</string>
-    <string name="theme_pookiepink" translatable="false">Pookie Pink</string>
-    <string name="theme_snowveil" translatable="false">Snow Veil</string>
     <string name="stream_view_all_endpoints_desc">Lihat semua endpoint API (GET/POST)</string>
     <string name="stream_uptime_label">Waktu Aktif</string>
-    <string name="stream_clients_label">Klien</string>
     <string name="stream_battery_label">Baterai</string>
-    <string name="stream_segments_label">Segmen</string>
     <string name="stream_network_label">Jaringan</string>
     <string name="stream_storage_label">Penyimpanan</string>
     <string name="stream_memory_label">Memori</string>
@@ -1131,159 +1078,151 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="coming_soon_toast">Segera hadir! In Sha Allah</string>
     <string name="remote_coming_soon">Kontrol jarak jauh untuk FadCam akan segera hadir.</string>
     <string name="remote_feature_description">Pasangkan klien FadCam menggunakan kode QR untuk kontrol jarak jauh yang aman melalui jaringan lokal: mulai/hentikan perekaman, pratinjau, zoom, beralih kamera, dan lainnya—semua dengan enkripsi end-to-end.</string>
-    <string name="faditor_mini_title">Faditor Mini</string>
     <string name="faditor_mini_coming_soon">Segera hadir — editor ringan</string>
-    <string name="faditor_mini_subtitle">Trim and export your videos with precision</string>
+    <string name="faditor_mini_subtitle">Pangkas dan ekspor video Anda dengan presisi</string>
     <string name="faditor_mini_toast">Faditor Mini — segera hadir</string>
-    <string name="faditor_select_video">Select Video</string>
-    <string name="faditor_editor_title">Faditor Mini</string>
-    <string name="faditor_close">Close editor</string>
-    <string name="faditor_undo">Undo</string>
-    <string name="faditor_redo">Redo</string>
-    <string name="faditor_play_pause">Play or pause</string>
-    <string name="faditor_export">Export</string>
-    <string name="faditor_cancel">Cancel</string>
-    <string name="faditor_exporting">Exporting…</string>
-    <string name="faditor_exporting_percent">Exporting… %1$d%%</string>
-    <string name="faditor_export_success">Video exported successfully</string>
-    <string name="faditor_export_error">Export failed: %1$s</string>
-    <string name="faditor_export_in_progress">Export already in progress</string>
-    <string name="faditor_remuxing">Optimizing for preview…</string>
-    <string name="faditor_remuxing_percent">Optimizing… %1$ds processed</string>
-    <string name="faditor_error_no_video">No video selected</string>
-    <string name="faditor_error_picker">Could not open file picker</string>
-    <string name="faditor_tool_trim">Trim</string>
-    <string name="faditor_tool_speed">1x</string>
-    <string name="faditor_tool_muted">Muted</string>
-    <string name="faditor_tool_sound">Sound</string>
-    <string name="faditor_speed_title">Playback Speed</string>
-    <string name="faditor_speed_reset">Reset to 1x</string>
-    <string name="faditor_volume_title">Volume</string>
-    <string name="faditor_volume_warning">Above 100%% may degrade audio quality</string>
-    <string name="faditor_volume_mute">Mute Audio</string>
-    <string name="faditor_volume_unmute">Unmute Audio</string>
-    <string name="faditor_tool_volume">Volume</string>
-    <string name="faditor_tool_rotate">Rotate</string>
-    <string name="faditor_tool_flip">Flip</string>
-    <string name="faditor_tool_crop">Crop</string>
-    <string name="faditor_tool_crop_free">Free</string>
-    <string name="faditor_tool_canvas">Canvas</string>
-    <string name="faditor_canvas_title">Canvas</string>
-    <string name="faditor_canvas_applied">Canvas set to %s</string>
-    <string name="faditor_tool_audio">Extract Audio</string>
-    <string name="faditor_audio_extract_current">Extract from video</string>
-    <string name="faditor_audio_extract_current_desc">Extract the audio track from the current video</string>
-    <string name="faditor_audio_extracting">Extracting audio…</string>
-    <string name="faditor_audio_extracted">Audio extracted and added to timeline</string>
-    <string name="faditor_audio_extract_failed">Could not extract audio</string>
-    <string name="faditor_audio_added">Audio added to timeline</string>
-    <string name="faditor_audio_no_track">No audio track found in this video</string>
-    <string name="faditor_tool_split">Split</string>
-    <string name="faditor_tool_delete">Delete</string>
-    <string name="faditor_tool_duplicate">Duplicate</string>
-    <string name="faditor_tool_add">Add</string>
-    <string name="faditor_add_asset_title">Add Asset</string>
-    <string name="faditor_add_asset_image">Image (5s still)</string>
-    <string name="faditor_add_asset_video">Video clip</string>
-    <string name="faditor_asset_added">Asset added to timeline</string>
-    <string name="faditor_asset_error">Could not add asset</string>
-    <string name="faditor_split_success">Segment split into two</string>
-    <string name="faditor_split_error">Cannot split here — too close to edge</string>
-    <string name="faditor_delete_last_segment">Cannot delete the only segment</string>
-    <string name="faditor_segment_deleted">Segment deleted</string>
-    <string name="faditor_segment_duplicated">Segment duplicated</string>
-    <string name="faditor_crop_title">Crop Aspect Ratio</string>
-    <string name="faditor_crop_free">Free</string>
-    <string name="faditor_crop_applied">Crop applied</string>
-    <string name="faditor_crop_cancelled">Crop cancelled</string>
-    <string name="faditor_crop_reset">Crop reset</string>
-    <string name="faditor_close_confirm_title">Close Editor?</string>
-    <string name="faditor_close_confirm_action">Close &amp; Save</string>
-    <string name="faditor_close_confirm_subtitle">Save project and return</string>
-    <string name="faditor_close_confirm_helper">Your project will be saved automatically. You can reopen it from recent projects anytime.</string>
-    <string name="faditor_back_press_exit">Press again to exit editor</string>
-    <string name="faditor_export_back_confirm">Export in progress. Go back to editor?</string>
-    <string name="faditor_export_done">Done</string>
-    <string name="faditor_export_back">Back</string>
-    <string name="faditor_export_eta">Estimated time: %s</string>
-    <string name="faditor_export_complete_title">Export Complete</string>
-    <string name="faditor_export_complete_summary">Your video has been saved to the Records Tab.</string>
+    <string name="faditor_select_video">Pilih Video</string>
+    <string name="faditor_close">Tutup editor</string>
+    <string name="faditor_undo">Urungkan</string>
+    <string name="faditor_redo">Ulangi</string>
+    <string name="faditor_play_pause">Putar atau jeda</string>
+    <string name="faditor_export">Ekspor</string>
+    <string name="faditor_cancel">Batal</string>
+    <string name="faditor_exporting">Mengekspor…</string>
+    <string name="faditor_exporting_percent">Mengekspor… %1$d%%</string>
+    <string name="faditor_export_success">Video berhasil diekspor</string>
+    <string name="faditor_export_error">Ekspor gagal: %1$s</string>
+    <string name="faditor_export_in_progress">Ekspor sedang berlangsung</string>
+    <string name="faditor_remuxing">Mengoptimalkan untuk pratinjau…</string>
+    <string name="faditor_remuxing_percent">Mengoptimalkan… %1$d diproses</string>
+    <string name="faditor_error_no_video">Tidak ada video yang dipilih</string>
+    <string name="faditor_error_picker">Tidak dapat membuka pemilih file</string>
+    <string name="faditor_tool_trim">Pangkas</string>
+    <string name="faditor_tool_muted">Dibisukan</string>
+    <string name="faditor_tool_sound">Suara</string>
+    <string name="faditor_speed_title">Kecepatan Putar</string>
+    <string name="faditor_speed_reset">Atur ulang ke 1x</string>
+    <string name="faditor_volume_warning">Di atas 100%% dapat menurunkan kualitas audio</string>
+    <string name="faditor_volume_mute">Bisukan Audio</string>
+    <string name="faditor_volume_unmute">Nyalakan Audio</string>
+    <string name="faditor_tool_rotate">Putar</string>
+    <string name="faditor_tool_flip">Balik</string>
+    <string name="faditor_tool_crop">Potong</string>
+    <string name="faditor_tool_crop_free">Bebas</string>
+    <string name="faditor_tool_canvas">Kanvas</string>
+    <string name="faditor_canvas_title">Kanvas</string>
+    <string name="faditor_canvas_applied">Kanvas diatur ke %s</string>
+    <string name="faditor_tool_audio">Ekstrak Audio</string>
+    <string name="faditor_audio_extract_current">Ekstrak dari video</string>
+    <string name="faditor_audio_extract_current_desc">Ekstrak trek audio dari video saat ini</string>
+    <string name="faditor_audio_extracting">Mengekstrak audio…</string>
+    <string name="faditor_audio_extracted">Audio diekstrak dan ditambahkan ke linimasa</string>
+    <string name="faditor_audio_extract_failed">Tidak dapat mengekstrak audio</string>
+    <string name="faditor_audio_added">Audio ditambahkan ke linimasa</string>
+    <string name="faditor_audio_no_track">Tidak ada trek audio di video ini</string>
+    <string name="faditor_tool_split">Bagi</string>
+    <string name="faditor_tool_delete">Hapus</string>
+    <string name="faditor_tool_duplicate">Duplikat</string>
+    <string name="faditor_tool_add">Tambah</string>
+    <string name="faditor_add_asset_title">Tambah Aset</string>
+    <string name="faditor_add_asset_image">Gambar (diam 5d)</string>
+    <string name="faditor_add_asset_video">Klip video</string>
+    <string name="faditor_asset_added">Aset ditambahkan ke linimasa</string>
+    <string name="faditor_asset_error">Tidak dapat menambahkan aset</string>
+    <string name="faditor_split_success">Segmen dibagi menjadi dua</string>
+    <string name="faditor_split_error">Tidak dapat membagi di sini — terlalu dekat ke tepi</string>
+    <string name="faditor_delete_last_segment">Tidak dapat menghapus satu-satunya segmen</string>
+    <string name="faditor_segment_deleted">Segmen dihapus</string>
+    <string name="faditor_segment_duplicated">Segmen diduplikasi</string>
+    <string name="faditor_crop_title">Rasio Aspek Pemotongan</string>
+    <string name="faditor_crop_free">Bebas</string>
+    <string name="faditor_crop_applied">Pemotongan diterapkan</string>
+    <string name="faditor_crop_cancelled">Pemotongan dibatalkan</string>
+    <string name="faditor_crop_reset">Pemotongan diatur ulang</string>
+    <string name="faditor_close_confirm_title">Tutup Editor?</string>
+    <string name="faditor_close_confirm_action">Tutup &amp; Simpan</string>
+    <string name="faditor_close_confirm_subtitle">Simpan proyek dan kembali</string>
+    <string name="faditor_close_confirm_helper">Proyek Anda akan disimpan otomatis. Anda dapat membukanya lagi dari proyek terbaru kapan saja.</string>
+    <string name="faditor_back_press_exit">Tekan lagi untuk keluar dari editor</string>
+    <string name="faditor_export_back_confirm">Ekspor sedang berlangsung. Kembali ke editor?</string>
+    <string name="faditor_export_done">Selesai</string>
+    <string name="faditor_export_back">Kembali</string>
+    <string name="faditor_export_eta">Perkiraan waktu: %s</string>
+    <string name="faditor_export_complete_title">Ekspor Selesai</string>
+    <string name="faditor_export_complete_summary">Video Anda telah disimpan ke Tab Rekaman.</string>
 
     <!-- Export confirmation bottom sheet -->
-    <string name="faditor_export_confirm_title">Export Video</string>
-    <string name="faditor_export_confirm_action">Export Now</string>
-    <string name="faditor_export_confirm_subtitle">Export will continue in background</string>
-    <string name="faditor_export_confirm_helper">%1$s • %2$d clip(s)%3$s\nExport runs as a background service — you can close the app and it will keep exporting.</string>
+    <string name="faditor_export_confirm_title">Ekspor Video</string>
+    <string name="faditor_export_confirm_action">Ekspor Sekarang</string>
+    <string name="faditor_export_confirm_subtitle">Ekspor akan berlanjut di latar belakang</string>
+    <string name="faditor_export_confirm_helper">%1$s • %2$d klip%3$s\nEkspor berjalan sebagai layanan latar belakang — Anda dapat menutup aplikasi dan ekspor akan tetap berjalan.</string>
 
     <!-- Export notification -->
-    <string name="faditor_export_notif_channel">Faditor Export</string>
-    <string name="faditor_export_notif_channel_desc">Notifications for ongoing video exports</string>
-    <string name="faditor_export_notif_title">Exporting video…</string>
-    <string name="faditor_export_notif_error_title">Export Failed</string>
+    <string name="faditor_export_notif_channel">Ekspor Faditor</string>
+    <string name="faditor_export_notif_channel_desc">Notifikasi untuk ekspor video yang sedang berlangsung</string>
+    <string name="faditor_export_notif_title">Mengekspor video…</string>
+    <string name="faditor_export_notif_error_title">Ekspor Gagal</string>
 
     <!-- Export dock (Faditor Mini tab) -->
-    <string name="faditor_export_progress">Exporting…</string>
-    <string name="faditor_export_completed">Export Complete</string>
-    <string name="faditor_export_cancelled">Export Cancelled</string>
-    <string name="faditor_export_failed">Export Failed</string>
-    <string name="export_eta_seconds">ETA %d s</string>
-    <string name="export_eta_minutes">ETA %d m</string>
-    <string name="export_eta_hours">ETA %d h</string>
-    <string name="export_complete">Complete</string>
-    <string name="export_file_size">%s</string>
-    <string name="export_error_hint">Tap to dismiss</string>
-    <string name="export_status">Export Status</string>
+    <string name="faditor_export_progress">Mengekspor…</string>
+    <string name="faditor_export_completed">Ekspor Selesai</string>
+    <string name="faditor_export_cancelled">Ekspor Dibatalkan</string>
+    <string name="faditor_export_failed">Ekspor Gagal</string>
+    <string name="export_eta_seconds">%d d lagi</string>
+    <string name="export_eta_minutes">%d m lagi</string>
+    <string name="export_eta_hours">%d j lagi</string>
+    <string name="export_complete">Selesai</string>
+    <string name="export_error_hint">Ketuk untuk menutup</string>
+    <string name="export_status">Status Ekspor</string>
 
     <!-- Export info on export screen -->
-    <string name="faditor_export_info">%1$s • %2$d clip(s)%3$s • H.264 + AAC</string>
-    <string name="faditor_flip_title">Flip</string>
-    <string name="faditor_home_tagline">Lightweight video editor</string>
-    <string name="faditor_new_project">New Project</string>
-    <string name="faditor_start_project">Start New Project</string>
-    <string name="faditor_recent_projects">Recent Projects</string>
-    <string name="faditor_capabilities_title">What You Can Do</string>
-    <string name="faditor_feature_trim">Precision Trim</string>
-    <string name="faditor_feature_trim_desc">Cut your videos to the exact frame you want</string>
-    <string name="faditor_feature_export">Quick Export</string>
-    <string name="faditor_feature_export_desc">Export in MP4 with hardware-accelerated encoding</string>
-    <string name="faditor_feature_preview">Live Preview</string>
-    <string name="faditor_feature_preview_desc">Instant playback of your trimmed clips</string>
-    <string name="faditor_feature_privacy">100% Offline</string>
-    <string name="faditor_feature_privacy_desc">All editing happens locally — no uploads, no cloud</string>
-    <string name="faditor_feature_convert">Smart Convert</string>
-    <string name="faditor_feature_convert_desc">Auto-converts crash-safe recordings to seekable MP4 for smooth playback everywhere</string>
-    <string name="faditor_select_items">Select items</string>
-    <string name="faditor_selected_count">%1$d selected</string>
-    <string name="faditor_delete_projects_title">Delete projects?</string>
-    <string name="faditor_delete_projects_message">Delete %1$d project(s)? This cannot be undone.</string>
-    <string name="faditor_delete_confirm">Delete</string>
-    <string name="faditor_version_info">Faditor Mini · Phase 1 · Trim + Export</string>
+    <string name="faditor_export_info">%1$s • %2$d klip%3$s • H.264 + AAC</string>
+    <string name="faditor_flip_title">Balik</string>
+    <string name="faditor_home_tagline">Editor video ringkas</string>
+    <string name="faditor_new_project">Proyek Baru</string>
+    <string name="faditor_start_project">Mulai Proyek Baru</string>
+    <string name="faditor_recent_projects">Proyek Terbaru</string>
+    <string name="faditor_capabilities_title">Yang Bisa Anda Lakukan</string>
+    <string name="faditor_feature_trim">Pangkas Presisi</string>
+    <string name="faditor_feature_trim_desc">Potong video Anda tepat pada bingkai yang diinginkan</string>
+    <string name="faditor_feature_export">Ekspor Cepat</string>
+    <string name="faditor_feature_export_desc">Ekspor ke MP4 dengan pengodean berakselerasi perangkat keras</string>
+    <string name="faditor_feature_preview">Pratinjau Langsung</string>
+    <string name="faditor_feature_preview_desc">Pemutaran instan klip hasil pangkas Anda</string>
+    <string name="faditor_feature_privacy">100% Tanpa Internet</string>
+    <string name="faditor_feature_privacy_desc">Semua pengeditan terjadi secara lokal — tanpa unggahan, tanpa server</string>
+    <string name="faditor_feature_convert">Konversi Pintar</string>
+    <string name="faditor_feature_convert_desc">Otomatis mengonversi rekaman tahan gangguan menjadi MP4 yang dapat dicari agar pemutaran mulus di mana saja</string>
+    <string name="faditor_select_items">Pilih item</string>
+    <string name="faditor_selected_count">%1$d dipilih</string>
+    <string name="faditor_delete_projects_title">Hapus proyek?</string>
+    <string name="faditor_delete_projects_message">Hapus %1$d proyek? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="faditor_delete_confirm">Hapus</string>
+    <string name="faditor_version_info">Faditor Mini · Fase 1 · Pangkas + Ekspor</string>
 
     <!-- Faditor Info Bottom Sheet -->
-    <string name="faditor_empty_title">No projects yet</string>
-    <string name="faditor_empty_desc">Tap \"Start New Project\" to pick a video and begin editing</string>
-    <string name="faditor_info_title">About Faditor Mini</string>
-    <string name="faditor_info_subtitle">Everything you need to know about the built-in editor</string>
-    <string name="faditor_info_how_title">How it works</string>
-    <string name="faditor_info_how_desc">Pick any video from your device or your FadCam recordings. Trim it frame-by-frame using the timeline, then export. All processing happens locally on your device — nothing is uploaded.\n\nYour editing progress is auto-saved every few seconds and whenever you leave the editor, so no work is lost if the app closes unexpectedly.</string>
-    <string name="faditor_info_convert_title">Smart conversion</string>
-    <string name="faditor_info_convert_desc">FadCam records in a crash-safe format called fragmented MP4 (fMP4). Unlike a standard MP4 which has one finalized container, fMP4 writes video in small independent chunks. This means your footage stays intact even if the app crashes or recording stops suddenly.\n\nHowever, external video players, gallery apps, and file managers will not be able to seek, scrub, or display the correct duration of these files. This is not a bug — it is a deliberate design trade-off for reliability.\n\nIf you plan to store your videos outside FadCam — on Google Drive, a computer, or any other location — you must convert them first. Otherwise the files will be unusable for normal playback.\n\nTo convert: simply open the video here in Faditor Mini and tap Export. The converted standard MP4 will appear in your Records tab, ready to save to your gallery or share anywhere. The process is instant and lossless — no re-encoding or quality loss.</string>
-    <string name="faditor_info_export_title">Exported files</string>
-    <string name="faditor_info_export_desc">Exported videos are saved to your active storage location (the same one configured in Settings) with the prefix \"Faditor_\" followed by a timestamp. They appear in the Records tab alongside your original recordings.</string>
-    <string name="faditor_info_temp_title">Temporary files and cache</string>
-    <string name="faditor_info_temp_desc">When you load an fMP4 video for editing, Faditor detects if the file needs \"remuxing\" — a fast conversion that adds seeking markers without re-encoding. Remuxed files are cached on your device so they can be reused if you edit the same video again, saving time and processing.\n\nYou can see the cache size for each project listed next to its modified date. If your device storage is running low, you can delete unused projects to clear their cached remuxed files.\n\nThese temporary cache files are automatically cleaned up when you delete a project from this tab.</string>
-    <string name="faditor_info_projects_title">Recent projects</string>
-    <string name="faditor_info_projects_desc">All your editing sessions are shown for quick access. Each project is stored as a small JSON file on your device containing the video URI, trim points, and timestamps — no copies of your videos are made. Projects are auto-saved every few seconds, so your progress is never lost.\n\nYou can delete projects you no longer need using the multi-select checklist icon. Deleting a project only removes the editing session data; your original video files remain untouched.</string>
-    <string name="faditor_your_recordings">Your Recordings</string>
-    <string name="faditor_browse_device">Browse Device</string>
-    <string name="faditor_no_recordings">No recordings found yet. Start recording with FadCam to see your videos here.</string>
-    <string name="faditor_video_count">%1$d video(s)</string>
-    <string name="faditor_fadcam_source">FadCam</string>
-    <string name="faditor_fadrec_source">FadRec</string>
-    <string name="faditor_browse_device_desc">Select any video from your device</string>
-    <string name="faditor_scanning">Scanning recordings…</string>
-    <string name="faditor_source_chooser_desc">Choose a video from your gallery or pick one from your FadCam recordings</string>
-    <string name="faditor_recordings_helper">Videos recorded with FadCam from your active storage location</string>
+    <string name="faditor_empty_title">Belum ada proyek</string>
+    <string name="faditor_empty_desc">Ketuk \"Mulai Proyek Baru\" untuk memilih video dan mulai mengedit</string>
+    <string name="faditor_info_title">Tentang Faditor Mini</string>
+    <string name="faditor_info_subtitle">Semua yang perlu Anda ketahui tentang editor bawaan</string>
+    <string name="faditor_info_how_title">Cara kerjanya</string>
+    <string name="faditor_info_how_desc">Pilih video mana pun dari perangkat Anda atau dari rekaman FadCam Anda. Pangkas per bingkai menggunakan linimasa, lalu ekspor. Semua pemrosesan terjadi secara lokal di perangkat Anda — tidak ada yang diunggah.\n\nProgres pengeditan Anda disimpan otomatis setiap beberapa detik dan setiap kali Anda meninggalkan editor, jadi tidak ada pekerjaan yang hilang jika aplikasi tertutup tanpa diduga.</string>
+    <string name="faditor_info_convert_title">Konversi pintar</string>
+    <string name="faditor_info_convert_desc">FadCam merekam dalam format tahan gangguan bernama MP4 terfragmentasi (fMP4). Berbeda dari MP4 standar yang memiliki satu wadah final, fMP4 menulis video dalam potongan kecil yang mandiri. Artinya rekaman Anda tetap utuh meskipun aplikasi berhenti mendadak atau perekaman terhenti tiba-tiba.\n\nNamun, pemutar video eksternal, aplikasi galeri, dan pengelola file tidak akan dapat mencari, menggeser, atau menampilkan durasi yang benar dari file ini. Ini bukan bug — ini kompromi desain yang disengaja demi keandalan.\n\nJika Anda berencana menyimpan video di luar FadCam — di Google Drive, komputer, atau lokasi lain — Anda harus mengonversinya terlebih dahulu. Jika tidak, file tidak akan dapat digunakan untuk pemutaran normal.\n\nUntuk mengonversi: cukup buka video di Faditor Mini dan ketuk Ekspor. MP4 standar hasil konversi muncul di tab Rekaman, siap disimpan ke galeri atau dibagikan ke mana saja. Prosesnya instan dan tanpa kehilangan kualitas — tanpa pengodean ulang.</string>
+    <string name="faditor_info_export_title">File yang Diekspor</string>
+    <string name="faditor_info_export_desc">Video hasil ekspor disimpan ke lokasi penyimpanan aktif Anda (yang sama dengan yang diatur di Pengaturan) dengan awalan \"Faditor_\" diikuti stempel waktu. File muncul di tab Rekaman bersama rekaman asli Anda.</string>
+    <string name="faditor_info_temp_title">File sementara dan tembolok</string>
+    <string name="faditor_info_temp_desc">Saat Anda memuat video fMP4 untuk diedit, Faditor mendeteksi apakah file perlu \"remux\" — konversi cepat yang menambahkan penanda pencarian tanpa pengodean ulang. File hasil remux disimpan di tembolok perangkat Anda agar dapat dipakai lagi jika Anda mengedit video yang sama, sehingga menghemat waktu dan pemrosesan.\n\nAnda dapat melihat ukuran tembolok setiap proyek di samping tanggal modifikasinya. Jika penyimpanan perangkat menipis, Anda dapat menghapus proyek yang tidak digunakan untuk membersihkan file remux di tembolok.\n\nFile tembolok sementara ini dibersihkan otomatis saat Anda menghapus proyek dari tab ini.</string>
+    <string name="faditor_info_projects_title">Proyek terbaru</string>
+    <string name="faditor_info_projects_desc">Semua sesi pengeditan Anda ditampilkan untuk akses cepat. Setiap proyek disimpan sebagai file JSON kecil di perangkat Anda yang berisi URI video, titik pangkas, dan stempel waktu — tidak ada salinan video yang dibuat. Proyek disimpan otomatis setiap beberapa detik, jadi progres Anda tidak pernah hilang.\n\nAnda dapat menghapus proyek yang tidak lagi diperlukan menggunakan ikon daftar centang multi-pilih. Menghapus proyek hanya membuang data sesi pengeditan; file video asli Anda tetap tidak tersentuh.</string>
+    <string name="faditor_your_recordings">Rekaman Anda</string>
+    <string name="faditor_browse_device">Telusuri Perangkat</string>
+    <string name="faditor_no_recordings">Belum ada rekaman. Mulai merekam dengan FadCam untuk melihat video Anda di sini.</string>
+    <string name="faditor_video_count">%1$d video</string>
+    <string name="faditor_browse_device_desc">Pilih video mana pun dari perangkat Anda</string>
+    <string name="faditor_scanning">Memindai rekaman…</string>
+    <string name="faditor_source_chooser_desc">Pilih video dari galeri Anda atau pilih salah satu dari rekaman FadCam Anda</string>
+    <string name="faditor_recordings_helper">Video yang direkam dengan FadCam dari lokasi penyimpanan aktif Anda</string>
     <string name="setting_audio_title">Perekaman Audio</string>
     <string name="note_audio">Aktifkan atau nonaktifkan perekaman audio untuk video.\n(Default: Diaktifkan)</string>
     <string name="button_audio_settings">Pengaturan Audio</string>
@@ -1296,10 +1235,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="dialog_audio_invalid_bitrate">Bitrate tidak valid. Masukkan nilai antara 64000 dan 384000.</string>
     <string name="dialog_audio_invalid_sampling_rate">Sample rate tidak valid. Masukkan 44100 atau 48000.</string>
     <string name="dialog_audio_settings_summary">Konfigurasikan bitrate audio dan sample rate untuk kualitas terbaik. Default: 192000 bps, 48000 Hz, Stereo.</string>
-    <string name="dialog_audio_info_text">• Bitrate (bps) controls audio quality and file size. Higher values mean better quality but larger files. 192000 is a good default for most uses.
-• Sampling Rate (Hz) is how many times per second audio is captured. 48000 Hz is standard for video, 44100 Hz is common for audio.
-
-Recommended: 192000 bps, 48000 Hz for most users.</string>
+    <string name="dialog_audio_info_text">• Laju bit (bps) mengontrol kualitas audio dan ukuran file. Nilai lebih tinggi berarti kualitas lebih baik tetapi file lebih besar. 192000 adalah nilai bawaan yang baik untuk sebagian besar penggunaan.\n• Laju Sampling (Hz) adalah jumlah pengambilan audio per detik. 48000 Hz adalah standar untuk video, 44100 Hz umum untuk audio.\n\nDisarankan: 192000 bps, 48000 Hz untuk sebagian besar pengguna.</string>
     <!-- Helper subtitles for new Audio rows -->
     <string name="helper_record_audio">Aktifkan/nonaktifkan pengambilan audio mikrofon dalam video.</string>
     <string name="helper_audio_input_source">Pilih mikrofon/input yang terhubung untuk digunakan.</string>
@@ -1308,7 +1244,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="helper_audio_bitrate_detail">Disarankan: 192000 bps untuk stereo berkualitas tinggi. Nilai yang lebih rendah mengurangi ukuran file tetapi dapat mengurangi kejernihan. Rentang 64000–384000 bps.</string>
     <string name="helper_audio_sampling_detail">Pilih 48000 Hz untuk video (disarankan) atau 44100 Hz untuk kompatibilitas audio umum.</string>
     <string name="helper_audio_sampling_recommended">Disarankan: 48000 Hz</string>
-    <string name="universal_reset">Reset</string>
+    <string name="universal_reset">Atur Ulang</string>
     <string name="label_recommended">(Disarankan)</string>
     <string name="universal_back">Kembali</string>
     <!-- Added: Audio bitrate threshold helper hints -->
@@ -1337,13 +1273,13 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <!-- Video Bitrate Settings -->
     <string name="setting_video_bitrate_title">Kualitas &amp; Performa Perekaman</string>
     <string name="button_video_bitrate_settings">Atur Bitrate</string>
-    <string name="bitrate_mode_default">Default</string>
+    <string name="bitrate_mode_default">Bawaan</string>
     <string name="bitrate_mode_custom">Kustom</string>
     <string name="bitrate_custom_label">Bitrate Kustom:</string>
     <string name="bitrate_custom_hint">mis. 16.000</string>
-    <string name="bitrate_reset_button">Reset</string>
+    <string name="bitrate_reset_button">Atur Ulang</string>
     <string name="bitrate_helper_text">Bitrate mengontrol kualitas video dan ukuran file. Lebih tinggi = kualitas lebih baik, tapi file lebih besar. Terlalu tinggi atau terlalu rendah dapat menyebabkan kesalahan perekaman atau kualitas buruk. Rentang yang direkomendasikan tergantung pada perangkat dan resolusi yang dipilih. Nilai default di atas didasarkan pada pengaturan Anda saat ini.</string>
-    <string name="bitrate_info_default">Default: %d Mbps</string>
+    <string name="bitrate_info_default">Bawaan: %d Mbps</string>
     <string name="bitrate_info_custom">Kustom: %d Mbps</string>
     <string name="bitrate_info_warning_low">Peringatan: Bitrate sangat rendah. Kualitas video mungkin buruk.</string>
     <string name="bitrate_info_warning_high">Peringatan: Bitrate sangat tinggi. Perekaman mungkin gagal atau perangkat terlalu panas.</string>
@@ -1352,12 +1288,10 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="bitrate_save_success">Bitrate berhasil disimpan.</string>
     <string name="bitrate_reset_success">Bitrate direset ke default.</string>
     <string name="bitrate_current">Saat ini: %1$s Mbps</string>
-    <string name="bitrate_unit">Mbps</string>
     <string name="bitrate_explanation">Apa itu bitrate?</string>
     <string name="bitrate_explanation_text">Bitrate adalah jumlah data yang digunakan per detik video. Bitrate lebih tinggi berarti kualitas lebih baik tapi file lebih besar. Terlalu tinggi atau terlalu rendah dapat menyebabkan masalah. Nilai default didasarkan pada standar kamera profesional.</string>
     <!-- Added helper utility strings for numeric input bottom sheet -->
     <string name="universal_enter_number">Masukkan angka</string>
-    <string name="universal_ok">OK</string>
     <string name="universal_enable">Aktifkan</string>
     <string name="universal_disable">Nonaktifkan</string>
 
@@ -1437,8 +1371,7 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
         <item quantity="one">Items are automatically deleted after %1$d hour.</item>
         <item quantity="other">Items are automatically deleted after %1$d hours.</item>
     </plurals>
-    <string name="trash_auto_delete_info_manual">Items in trash are never deleted, delete the
-    videos manually.</string>
+    <string name="trash_auto_delete_info_manual">Item di sampah tidak pernah dihapus, hapus video secara manual.</string>
     <plurals name="trash_item_remaining_days">
         <item quantity="one">%1$d day left</item>
         <item quantity="other">%1$d days left</item>
@@ -1535,7 +1468,6 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="applock_verify_to_remove">Verifikasi PIN untuk Menghapus</string>
     <string name="applock_verification_canceled">Verifikasi dibatalkan</string>
 
-    <string name="version_format">v%s</string>
 
     <string name="edit_with_faditorx">Edit dengan FaditorX</string>
     <string name="remote_coming_soon_badge">BARU</string>
@@ -1543,7 +1475,6 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <!-- Update Bottom Sheet Strings -->
     <string name="update_sarcastic_heading">📦 Oh lihat, ada pembaruan lagi...</string>
     <string name="update_visit_github">Kunjungi GitHub</string>
-    <string name="update_version_arrow">→</string>
     <!-- Update variations -->
     <string name="update_variation_1">Masih di &lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;? Itu... nostalgia.&lt;br&gt;Sementara itu, &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; sudah hadir membuat gebrakan. Saatnya ikut!</string>
     <string name="update_variation_2">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; sudah ketinggalan zaman.&lt;br&gt;Sementara itu, &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; siap memukau dengan fitur baru dan perbaikan bug. Upgrade untuk pengalaman lebih baik!</string>
@@ -1556,41 +1487,15 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="setting_app_icon_title">Ikon Aplikasi</string>
 
     <!-- Avatar Eye Color Strings -->
-    <string name="setting_eye_color_title">Eye Color</string>
-    <string name="setting_eye_color_desc">Choose the avatar eye glow color</string>
-    <string name="eye_color_white" translatable="false">White</string>
-    <string name="eye_color_ruby" translatable="false">Ruby</string>
-    <string name="eye_color_teal" translatable="false">Cyan</string>
-    <string name="eye_color_violet" translatable="false">Violet</string>
-    <string name="eye_color_cobalt" translatable="false">Cobalt</string>
-    <string name="eye_color_amber" translatable="false">Amber</string>
-    <string name="eye_color_jade" translatable="false">Lime</string>
-    <string name="eye_color_magenta" translatable="false">Magenta</string>
+    <string name="setting_eye_color_title">Warna Mata</string>
+    <string name="setting_eye_color_desc">Pilih warna cahaya mata avatar</string>
 
     <!-- Header Logo Style Strings -->
-    <string name="setting_header_logo_title">Header Logo</string>
-    <string name="setting_header_logo_desc">Choose the header logo style</string>
-    <string name="header_logo_default" translatable="false">FadCam</string>
-    <string name="header_logo_avatar" translatable="false">Avatar</string>
+    <string name="setting_header_logo_title">Logo Bagian Atas</string>
+    <string name="setting_header_logo_desc">Pilih gaya logo bagian atas</string>
 
     <string name="setting_app_icon_desc">Ubah ikon dan nama aplikasi di peluncur</string>
     <string name="app_icon_dialog_title">Pilih Ikon Aplikasi</string>
-    <string name="app_icon_default" translatable="false">FadCam</string>
-    <string name="app_icon_alternative" translatable="false">Camera</string>
-    <string name="app_icon_faded" translatable="false">0xFF0000</string>
-    <string name="app_icon_palestine" translatable="false">I❤️Palestine</string>
-    <string name="app_icon_pakistan" translatable="false">FadCam</string>
-    <string name="app_icon_fadseclab" translatable="false">FadSec Lab</string>
-    <string name="app_icon_nooristic" translatable="false">FadCam ++</string>
-    <string name="app_icon_bat" translatable="false">FadCam</string>
-    <string name="app_icon_redbinary" translatable="false">$ ~/r00t</string>
-    <string name="app_icon_notes" translatable="false">Notes</string>
-    <string name="app_icon_calculator" translatable="false">Calculator</string>
-    <string name="app_icon_clock" translatable="false">Clock</string>
-    <string name="app_icon_weather" translatable="false">Weather</string>
-    <string name="app_icon_football" translatable="false">FootballX 2024</string>
-    <string name="app_icon_car" translatable="false">ClutchX</string>
-    <string name="app_icon_jet" translatable="false">JF-17: ThunderX</string>
     <string name="app_icon_changed">Ikon aplikasi diubah</string>
     <string name="app_icon_preview">Pratinjau ikon aplikasi</string>
     <!-- Launcher alias label for the Black icon: use a single space to appear blank -->
@@ -1611,11 +1516,9 @@ Recommended: 192000 bps, 48000 Hz for most users.</string>
     <string name="general">Umum</string>
     <string name="recording_quick_access">Akses Cepat Perekaman</string>
     <string name="settings_section_app">Aplikasi</string>
-    <string name="settings_notifications_title">Notifikasi</string>
     <string name="settings_notifications_subtitle">Perekaman &amp; preset</string>
     <string name="settings_security_title">Keamanan</string>
     <string name="settings_advanced_subtitle">Motion Lab dan kontrol pengguna ahli</string>
-    <string name="fadcrypt_title">FadCrypt</string>
     <string name="fadcrypt_row_subtitle">Enkripsi dan lindungi rekaman Anda</string>
     <string name="digital_forensics_title">Forensik Digital</string>
     <string name="forensic_intelligence_title">Intelijen Forensik</string>
@@ -1721,7 +1624,6 @@ Pemantauan aset aktif.</string>
     </plurals>
     <string name="forensics_delete_selected_title">Hapus %1$d item bukti yang dipilih?</string>
     <string name="forensics_delete_selected_helper">Bukti yang dipilih akan dipindahkan ke Sampah dan dapat dipulihkan dari Baru Saja Dihapus.</string>
-    <string name="forensics_filter_with_count">%1$s (%2$d)</string>
     <string name="forensics_grid_option">Tata Letak Grid</string>
     <string name="forensics_grid_helper">Pilih berapa kolom yang ditampilkan di galeri.</string>
     <string name="forensics_grid_2">2 kolom</string>
@@ -1761,7 +1663,6 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="forensics_open_source_video">Buka video sumber</string>
     <string name="forensics_evidence_details">Detail bukti</string>
     <string name="forensics_detected_label">Terdeteksi: %1$s</string>
-    <string name="forensics_section_actions">Aksi</string>
     <string name="forensics_section_appearance">Tampilan</string>
     <string name="forensics_clip_style_title">Gaya Klip Binder</string>
     <string name="forensics_clip_style_helper">Pilih warna klip untuk kartu galeri.</string>
@@ -1803,12 +1704,10 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="storage_value_none">(Tidak ada)</string>
     <string name="storage_value_selected_folder">Folder yang Dipilih</string>
     <string name="storage_helper_current_custom_prefix">Folder kustom saat ini:</string>
-    <string name="storage_helper_current_custom_uri_prefix">URI:</string>
     <string name="storage_icon_description">Ikon Penyimpanan</string>
     <string name="location_icon_description">Ikon Lokasi</string>
     <string name="location_embedding_icon_description">Ikon Penyematan Lokasi</string>
 
-    <string name="app_icon_minimal" translatable="false">FadCam</string>
 
 
     <!-- Records Options and Empty State Strings -->
@@ -1849,7 +1748,6 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="notification_hide_stop_button">Sembunyikan Tombol Berhenti</string>
     <string name="notification_hide_stop_button_description">Hapus tombol berhenti dari notifikasi</string>
     <string name="notification_stop_button_row_title">Tombol Hentikan</string>
-    <string name="notification_stop_button_visible">Terlihat</string>
     <string name="notification_stop_button_hidden">Tersembunyi</string>
     <string name="notification_custom_title">Judul Kustom</string>
     <string name="notification_custom_text">Teks Kustom</string>
@@ -1858,7 +1756,6 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="notification_setup_description">Sesuaikan bagaimana notifikasi perekaman ditampilkan</string>
     <string name="notification_setup_save">Simpan</string>
     <string name="notification_setup_cancel">Batal</string>
-    <string name="notification_setup_ok">OK</string>
 
     <!-- Additional Notification Customization Strings -->
     <string name="notification_channel_recording">%s Perekaman</string>
@@ -1880,7 +1777,6 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="notification_title_syncing">Sinkronisasi Data</string>
     <string name="notification_title_custom_default">Notifikasi</string>
     <string name="universal_play">Putar</string>
-    <string name="universal_pause">Jeda</string>
     <string name="universal_playing">Sedang diputar</string>
     <string name="universal_paused">Dijeda</string>
     <string name="universal_stop">Hentikan</string>
@@ -2009,14 +1905,9 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="delete">Hapus</string>
 
     <!-- FadCam Pro Strings -->
-    <string name="fadcam_pro_title">FadCam Pro</string>
     <string name="fadcam_pro_subtitle">Fitur premium untuk privasi penuh</string>
     <string name="fadcam_pro_get_button">Dapatkan FadCam Pro</string>
     <string name="fadcam_pro_free">Gratis</string>
-    <string name="fadcam_pro_column_label">Pro</string>
-    <string name="fadcam_pro_proplus_label">Pro+</string>
-    <string name="fadcam_pro_lab_label">Lab</string>
-    <string name="fadcam_pro_plus_label">Pro</string>
     <string name="fadcam_pro_early_bird">🎉 Gratis hingga 23 Desember 2025! Setelah itu, dapatkan akses seumur hidup hanya dengan $15.</string>
     <string name="fadcam_pro_paid_offer">Setelah 23 Desember 2025, dapatkan Akses Seumur Hidup seharga $15 — pembayaran sekali, pembaruan selamanya.</string>
     <string name="fadcam_pro_benefit_early_access">Akses awal: Dapatkan versi terbaru sebelum rilis publik</string>
@@ -2077,7 +1968,7 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="stream_no_clients">Tidak ada klien yang terhubung</string>
     <string name="stream_fragments">Terpenyangga: %1$d segmen</string>
     <string name="stream_battery">Baterai: %1$d%%</string>
-    <string name="stream_recording_mode_label">Mode: %1$s</string>
+    <string name="stream_recording_mode_label">Mode Rekam: %1$s</string>
     
     <!-- Server Endpoints -->
     <string name="stream_endpoints">Endpoint Server</string>
@@ -2094,8 +1985,8 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="stream_specs">Spesifikasi Stream</string>
     <string name="stream_quality_preset">Preset Kualitas Stream</string>
     <string name="stream_fps_resolution">FPS: %1$d • Resolusi: %2$dx%3$d</string>
-    <string name="stream_bitrate">Bitrate: %1$s</string>
-    <string name="stream_codec">Codec: H.264</string>
+    <string name="stream_bitrate">Laju Bit: %1$s</string>
+    <string name="stream_codec">Kodek: H.264</string>
     
     <!-- Instructions -->
     <string name="stream_instructions">Cara Menggunakan</string>
@@ -2135,10 +2026,6 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="stream_notes_android14_screen">⚠️ Android 14+: Batasan sistem mencegah perekaman saat layar mati. Solusi: (1) Aktifkan "Mode Layar Hitam" di Pengaturan → Keamanan, atau (2) Nonaktifkan kunci layar (tanpa PIN/kata sandi/sidik jari). Keduanya memungkinkan perekaman jarak jauh yang mulus</string>
     
     <!-- FadSec Cloud / Remote Streaming -->
-    <string name="cloud_account_button_desc">FadSec Cloud</string>
-    <string name="cloud_button_label">FadSec Cloud</string>
-    <string name="cloud_button_title">FadSec Cloud</string>
-    <string name="cloud_account_title">FadSec Cloud</string>
     <string name="cloud_account_link">Tautkan Perangkat</string>
     <string name="cloud_account_unlink">Lepas Tautan Perangkat</string>
     <string name="cloud_account_connecting">Menghubungkan…</string>
@@ -2152,7 +2039,6 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="cloud_account_link_failed">Gagal menautkan perangkat. Silakan coba lagi.</string>
     <string name="cloud_account_unlink_confirm">Apakah Anda yakin ingin melepaskan tautan perangkat ini?</string>
     <string name="cloud_account_unlink_success">Perangkat dilepas</string>
-    <string name="cloud_account_webview_title">FadSec Cloud</string>
     <string name="cloud_account_login_required">Silakan masuk untuk menautkan perangkat Anda</string>
     <string name="cloud_account_helper_text">Lepas tautan untuk memutus dari akun Anda. Anda dapat menautkan lagi dengan nama berbeda.</string>
     
@@ -2175,7 +2061,6 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="streaming_mode_title">Tujuan Streaming</string>
     <string name="streaming_mode_local">Jaringan Lokal</string>
     <string name="streaming_mode_local_desc">Stream ke perangkat di WiFi yang sama</string>
-    <string name="streaming_mode_cloud">FadSec Cloud</string>
     <string name="streaming_mode_cloud_desc">Stream dari mana saja melalui internet</string>
     <string name="streaming_mode_cloud_featured">UNGGULAN</string>
     <string name="streaming_mode_link_required">Tautkan perangkat untuk mengaktifkan</string>
@@ -2196,9 +2081,6 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="fullscreen_label_mirror">Balik Video</string>
     <string name="fullscreen_label_torch">Senter</string>
     <string name="fullscreen_label_shot">Foto</string>
-    <string name="fullscreen_label_af">AF</string>
-    <string name="fullscreen_label_exposure">EV</string>
-    <string name="fullscreen_label_zoom">Zoom</string>
     <string name="front_video_mirror_enable">Aktifkan balik video depan</string>
     <string name="front_video_mirror_disable">Nonaktifkan balik video depan</string>
     <string name="preview_dual_not_supported">Pratinjau-saja berfungsi pada kamera depan/belakang saja</string>
@@ -2242,18 +2124,18 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="motion_lab_analysis_2_desc">Hemat daya, respons lebih lambat.</string>
     <string name="motion_lab_analysis_3_desc">Default seimbang.</string>
     <string name="motion_lab_analysis_5_desc">Respons lebih cepat, lebih banyak CPU.</string>
-    <string name="motion_lab_debounce">Debounce</string>
+    <string name="motion_lab_debounce">Penundaan Konfirmasi</string>
     <string name="motion_lab_debounce_hint">Penundaan konfirmasi singkat sebelum perekaman dimulai. Anggap seperti menunggu sebentar untuk mengonfirmasi gerakan itu nyata. Lebih rendah memulai lebih cepat, lebih tinggi menghindari awal palsu. Pertahankan sekitar 220 ms untuk sebagian besar ruangan.</string>
-    <string name="motion_lab_post_roll">Post-roll</string>
+    <string name="motion_lab_post_roll">Pasca-rekam</string>
     <string name="motion_lab_post_roll_hint">Berapa lama perekaman berlanjut setelah gerakan berhenti. Contoh: jika seseorang meninggalkan ruangan, ini terus merekam sehingga akhir tidak terpotong. Pertahankan sekitar 10 d untuk sebagian besar ruangan.</string>
-    <string name="motion_lab_pre_roll">Pre-roll</string>
+    <string name="motion_lab_pre_roll">Pra-rekam</string>
     <string name="motion_lab_pre_roll_hint">Berapa detik sebelum pemicu yang coba kita sertakan. Contoh: jika seseorang muncul tiba-tiba, pre-roll membantu menyertakan momen tepat sebelum masuk. Pertahankan sekitar 2 d untuk sebagian besar ruangan.</string>
     <string name="motion_lab_set_value_row_title">Atur nilai</string>
     <string name="motion_lab_set_value_row_subtitle">Nilai saat ini: %1$d</string>
     <string name="motion_lab_auto_torch">Senter Otomatis saat Motion</string>
     <string name="motion_lab_auto_torch_helper">Menyalakan senter saat perekaman dimulai dari motion, dan mematikan saat perekaman dijeda. Berguna untuk ruangan gelap.</string>
     <string name="motion_lab_debug_title">Monitor Motion Langsung</string>
-    <string name="motion_lab_debug_state_placeholder">State: -</string>
+    <string name="motion_lab_debug_state_placeholder">Status: -</string>
     <string name="motion_lab_debug_score_placeholder">Skor raw/halus: -</string>
     <string name="motion_lab_debug_threshold_placeholder">Ambang mulai/berhenti: -</string>
     <string name="motion_lab_debug_action_placeholder">Aksi terakhir: -</string>
@@ -2296,10 +2178,6 @@ Tes mudah dari jarak jauh:
 - Perekaman akan berlanjut selama durasi Post-roll yang Anda pilih setelah motion berhenti.
 
 Tips: Fitur ini berjalan terus menerus, sehingga nilai lanjutan yang sangat tinggi dapat meningkatkan panas dan dapat mengurangi kesehatan perangkat seiring waktu. Untuk sesi panjang, pertahankan default kecuali Anda memiliki alasan khusus.</string>
-    <string name="motion_lab_percent_value">%1$d%%</string>
-    <string name="motion_lab_fps_value">%1$d fps</string>
-    <string name="motion_lab_ms_value">%1$d ms</string>
-    <string name="motion_lab_seconds_value">%1$d d</string>
     <string name="motion_lab_footer">Sesuaikan kontrol di atas hanya jika Anda memerlukan perilaku khusus. Untuk sebagian besar pengaturan, default adalah pilihan paling aman dan andal.</string>
 
     <!-- Lab sidebar – Hide Thumbnails -->
@@ -2308,9 +2186,7 @@ Tips: Fitur ini berjalan terus menerus, sehingga nilai lanjutan yang sangat ting
     <string name="lab_section_about">Tentang</string>
 
     <!-- Home sidebar branding -->
-    <string name="home_sidebar_discord">Discord</string>
     <string name="home_sidebar_discord_sub">Bergabung dengan komunitas</string>
-    <string name="home_sidebar_copyright" translatable="false">© FadSec Lab 2024 – 2026</string>
 
     <!-- Privacy Black Mode Settings -->
     <string name="privacy_black_mode_title">Layar Hitam Privasi</string>
@@ -2333,7 +2209,7 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="privacy_black_enable_needed_hint">Aktifkan Layar Hitam Privasi di Pengaturan Keamanan terlebih dahulu</string>
 
     <!-- Watch (Wear OS) UI strings -->
-    <string name="watch_status_recording">● REC</string>
+    <string name="watch_status_recording">● REKAM</string>
     <string name="watch_status_paused">⏸ DIJEDA</string>
     <string name="watch_audio_toggle_desc">Alihkan perekaman audio</string>
     <string name="watch_cam_flip_desc">Balik kamera</string>
@@ -2341,7 +2217,7 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="watch_video_menu_desc">Opsi video</string>
     <string name="watch_storage_desc">Penyimpanan</string>
     <string name="watch_back_desc">Kembali</string>
-    <string name="watch_audio_label">Audio</string>
+    <string name="watch_audio_label">Suara</string>
     <string name="watch_cam_label">Kamera</string>
     <string name="watch_cam_front">Depan</string>
     <string name="watch_cam_back">Belakang</string>
@@ -2350,14 +2226,13 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="watch_remote_stream_off">Ketuk untuk stream</string>
     <string name="watch_settings_title">Pengaturan</string>
     <string name="watch_settings_camera">Kamera</string>
-    <string name="watch_settings_audio">Audio</string>
+    <string name="watch_settings_audio">Suara</string>
     <string name="watch_settings_video">Video</string>
     <string name="watch_settings_security">Keamanan</string>
     <string name="watch_records_title">Rekaman</string>
     <string name="watch_records_empty">Belum ada rekaman</string>
     <string name="watch_audio_on">Mikrofon Aktif</string>
     <string name="watch_audio_muted">Dibisukan</string>
-    <string name="watch_pause_label">Jeda</string>
     <string name="watch_resume_label">Lanjutkan</string>
     <string name="watch_pause_desc">Jeda atau lanjutkan perekaman</string>
     <string name="watch_fullscreen_label">Lihat</string>
@@ -2377,14 +2252,11 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="screen_rec_settings_subtitle">Pengaturan kualitas, audio &amp; output</string>
     <string name="screen_rec_resolution">Resolusi</string>
     <string name="screen_rec_framerate">Kecepatan Bingkai</string>
-    <string name="screen_rec_codec">Codec</string>
     <string name="note_screen_codec">Pilih codec perekaman layar\n(Default: %1$s)\nTips: H.265 (HEVC) menghasilkan file lebih kecil dengan kualitas sama. Jika perangkat ini tidak memiliki encoder HEVC yang dapat digunakan, FadCam akan merekam dalam H.264 secara otomatis.</string>
-    <string name="screen_rec_bitrate">Bitrate</string>
+    <string name="screen_rec_bitrate">Laju Bit</string>
     <string name="screen_rec_orientation">Orientasi</string>
-    <string name="screen_rec_bitrate_mode_auto">Otomatis (VBR)</string>
     <string name="screen_rec_bitrate_mode_manual">Manual (CBR)</string>
     <string name="screen_rec_bitrate_helper">VBR beradaptasi dengan kompleksitas konten. CBR menggunakan bitrate target tetap.</string>
-    <string name="screen_rec_bitrate_range">1 – 50 Mbps</string>
     <string name="screen_rec_bitrate_low_hint">Nilai lebih rendah menghemat penyimpanan</string>
     <string name="screen_rec_bitrate_high_hint">Nilai lebih tinggi meningkatkan kualitas</string>
     <string name="screen_rec_orientation_portrait">Potret</string>
@@ -2397,7 +2269,6 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="watermark_speed_title">Kecepatan (km/j)</string>
     <string name="watermark_speed_off">Mati</string>
     <string name="watermark_speed_on">Aktif — Kecepatan dari data satelit GPS</string>
-    <string name="watermark_altitude_title">Ketinggian (m)</string>
     <string name="watermark_altitude_off">Mati</string>
     <string name="watermark_altitude_on">Aktif — Ketinggian dari satelit GPS</string>
     <string name="watermark_accuracy_title">Akurasi GPS (m)</string>
@@ -2427,12 +2298,6 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="watermark_timezone_format_title">Format Zona Waktu</string>
     <string name="watermark_timezone_format_gmt_only">Hanya Offset GMT</string>
     <string name="watermark_timezone_format_gmt_name">Offset GMT + Nama</string>
-    <string name="audio_device_type_wired_headset">Headset Berkabel</string>
-    <string name="audio_device_type_usb">USB</string>
-    <string name="audio_device_type_usb_headset">Headset USB</string>
-    <string name="audio_device_type_bt_sco">Bluetooth (SCO)</string>
-    <string name="audio_device_type_bt_a2dp">Bluetooth (A2DP)</string>
-    <string name="audio_device_type_ble_headset">Headset BLE</string>
     <string name="audio_device_type_external">Mikrofon Eksternal</string>
 
     <!-- Mini Apps Section -->
@@ -2470,7 +2335,6 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="torch_patterns">Pola</string>
     <string name="torch_pattern_steady">Stabil</string>
     <string name="torch_pattern_strobe">Strobo</string>
-    <string name="torch_pattern_sos">SOS</string>
     <string name="torch_pattern_morse">Kode Morse</string>
     <string name="torch_status_on">AKTIF</string>
     <string name="torch_status_off">Mati</string>
@@ -2501,7 +2365,6 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
 
     <!-- Generic Buttons -->
     <string name="button_close">Tutup</string>
-    <string name="button_info">Info</string>
     <string name="button_copy">Salin</string>
     <string name="button_scan_again">Pindai Lagi</string>
     <string name="button_torch">Senter</string>
@@ -2548,7 +2411,6 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="torch_notification_channel_desc">Notifikasi saat senter menyala</string>
     <string name="torch_notification_title">Senter menyala</string>
     <string name="torch_notification_text">Ketuk untuk mematikan</string>
-    <string name="qr_scanner_format_badge">KODE QR</string>
     <string name="qr_scanner_hint">Arahkan kamera ke QR atau barcode</string>
     <string name="qr_scanner_camera_permission_required">Izin kamera diperlukan</string>
     <string name="qr_scanner_copied">Disalin ke clipboard</string>
@@ -2562,7 +2424,7 @@ Catatan: Setidaknya satu metode keluar harus tetap diaktifkan untuk mencegah ter
     <string name="watermark_utm_helper">UTM membagi Bumi menjadi 60 zona dan mengonversi lat/lon ke easting &amp; northing dalam meter. Digunakan oleh militer, surveyor, dan peta topografi untuk pemosisian grid yang tepat.
 
 Cara membaca: "Zona 42N — 372.684m T, 3.512.334m U" = Zona 42 di belahan utara, 372.684 meter Easting (timur-barat), 3.512.334 meter Northing (utara-selatan).</string>
-    <string name="mini_app_speedometer_title">Speedometer</string>
+    <string name="mini_app_speedometer_title">Pengukur Kecepatan</string>
     <string name="mini_app_speedometer_desc">Speedometer mobil real-time dengan pelacakan kecepatan GPS</string>
     <string name="mini_app_clinometer_title">Klinometer</string>
     <string name="mini_app_clinometer_desc">Ukur sudut dan kemiringan menggunakan giroskop</string>
@@ -2608,7 +2470,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <string name="remote_status">Status</string>
 
-    <string name="remote_excellent">Sangat Baik</string>
 
     <string name="remote_test_now">Uji Sekarang</string>
 
@@ -2680,7 +2541,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <string name="remote_choose_orientation">Pilih orientasi untuk streaming saja</string>
 
-    <string name="remote_portrait">Potret</string>
 
     <string name="remote_vertical_orientation">Orientasi vertikal (9:16)</string>
 
@@ -2698,13 +2558,11 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <string name="remote_quality_high">Tinggi</string>
 
-    <string name="remote_quality_ultra">Ultra</string>
 
     <string name="remote_event_logs">Log Peristiwa</string>
 
     <string name="remote_client_events">Peristiwa klien</string>
 
-    <string name="remote_pages">Halaman</string>
 
     <string name="remote_layers">Lapisan</string>
 
@@ -2730,9 +2588,7 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <string name="sidebar_beta_release">Rilis Beta</string>
 
-    <string name="sidebar_fadcam_pro">FadCam Pro</string>
 
-    <string name="badge_new">BARU</string>
 
     <string name="update_pro_title">Pembaruan FadCam Pro</string>
     <string name="update_pro_desc">Versi baru FadCam Pro tersedia.\n\nUntuk pengguna gratis, rilis stabil akan tiba setelah sekitar 60 hari. Pengguna Pro menerima pembaruan segera.</string>
@@ -2754,7 +2610,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <string name="screen_recording_title">Rekaman Layar</string>
     <string name="qs_tile_fadrec_subtitle">Rekam layar</string>
-    <string name="qs_tile_fadrec_label">FadRec</string>
     <string name="qs_tile_fadrec_recording">Merekam</string>
     <string name="qs_tile_fadrec_paused">Dijeda</string>
 
@@ -2796,7 +2651,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="remote_mode_stream_save_desc">Stream dan simpan rekaman ke penyimpanan</string>
     <string name="remote_not_started">Belum dimulai</string>
     <string name="remote_uptime_seconds_label">detik</string>
-    <string name="remote_uptime_unix_prefix">Unix:</string>
 
     <!-- Battery Info Sheet -->
     <string name="battery_threshold_desc">Ketika baterai turun ke atau di bawah persentase ini, peringatan akan ditampilkan</string>
@@ -2823,14 +2677,11 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="battery_estimate_at_100">\u2022 Pada baterai 100%%: ~%.1f jam</string>
 
     <!-- Home screen camera info -->
-    <string name="home_fps_format">%dfps</string>
     <string name="home_orientation_auto">Otomatis</string>
     <string name="home_orientation_auto_value">Otomatis (%1$s)</string>
-    <string name="home_orientation_portrait">Potret</string>
     <string name="home_orientation_portrait_inverted">Potret (terbalik)</string>
     <string name="home_orientation_landscape">Lanskap</string>
     <string name="home_orientation_landscape_inverted">Lanskap (terbalik)</string>
-    <string name="home_storage_format">%.2f GB</string>
 
     <!-- Appearance Settings -->
     <string name="settings_appearance_title">Tampilan</string>
@@ -2840,7 +2691,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="setting_splash_screen">Layar Pembuka</string>
     <string name="splash_screen_dialog_title">Pilih Layar Pembuka</string>
     <string name="splash_screen_helper">Pilih apa yang ditampilkan FadCam saat dimulai.</string>
-    <string name="splash_style_avatar">Fadex</string>
     <string name="splash_style_avatar_desc">Avatar terbangun, tertidur, lalu mendarat di Beranda</string>
     <string name="splash_style_flag">Bendera FadSec Lab</string>
     <string name="splash_style_flag_desc">Layar pembuka bendera klasik</string>
@@ -2849,11 +2699,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="setting_enabled">Diaktifkan</string>
     <string name="setting_disabled">Dinonaktifkan</string>
     <string name="setting_no_mic_headphones">(Headphone tanpa mic)</string>
-    <string name="setting_audio_advanced_summary">%1$d kbps @ %2$d Hz</string>
-    <string name="audio_device_type_wired_headphones">Wired Headphones</string>
-    <string name="audio_device_type_ble_broadcast">BLE Broadcast</string>
-    <string name="audio_device_type_ble_speaker">BLE Speaker</string>
-    <string name="audio_device_type_builtin_mic">Built-in Mic</string>
 
     <!-- Settings titles -->
     <string name="settings_behavior_title">Perilaku</string>
@@ -2864,42 +2709,27 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <!-- Settings values -->
     <string name="setting_off">Mati</string>
-    <string name="setting_portrait">Potret</string>
-    <string name="setting_microphone">Mikrofon</string>
     <string name="setting_coordinates_only">Hanya Koordinat</string>
 
     <!-- About fragment -->
     <string name="about_update_failed">Gagal memeriksa pembaruan. Silakan coba lagi nanti.</string>
     <string name="about_beta_available">\n\nBeta v%s tersedia</string>
     <string name="about_dialog_error">Kesalahan</string>
-    <string name="about_dialog_ok">OK</string>
     <string name="about_get_beta">Dapatkan Beta</string>
     <string name="about_fadcam_feedback">Masukan FadCam</string>
 
     <!-- Video split sizes -->
     <string name="video_split_enabled_format">Diaktifkan (%s)</string>
-    <string name="video_split_size_500mb">500 MB</string>
-    <string name="video_split_size_1gb">1 GB</string>
-    <string name="video_split_size_2gb">2 GB</string>
-    <string name="video_split_size_4gb">4 GB</string>
     <string name="video_split_size_custom_format">Kustom (%d MB)</string>
     <string name="video_split_change_format">Ubah Ukuran Pemisahan (Saat ini: %s)</string>
     <string name="video_split_custom_title">Ukuran Pemisahan Kustom (MB)</string>
 
     <!-- Screen recording values -->
-    <string name="screen_rec_resolution_value" translatable="false">1920×1080</string>
-    <string name="screen_rec_framerate_value" translatable="false">30 fps</string>
-    <string name="screen_rec_bitrate_value" translatable="false">8 Mbps</string>
-    <string name="screen_rec_splitting_value_format">%s (FadCam + FadRec)</string>
 
     <!-- Settings home tabs -->
     <string name="settings_tab_all">Semua</string>
-    <string name="settings_tab_fadcam" translatable="false">FadCam</string>
-    <string name="settings_tab_fadrec" translatable="false">FadRec</string>
 
     <!-- Watermark preview labels -->
-    <string name="watermark_preview_fadcam" translatable="false">FadCam</string>
-    <string name="watermark_preview_fadrec" translatable="false">FadRec</string>
     <string name="settings_location_update_interval_5s">5,0 detik</string>
 
     <!-- Annotation toolbar -->
@@ -2930,10 +2760,8 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <!-- Shape picker dialog -->
     <string name="shape_picker_title">📐 Tambah Bentuk</string>
     <string name="shape_picker_choose_shape">Pilih Bentuk</string>
-    <string name="shape_picker_rectangle">Persegi Panjang</string>
     <string name="shape_picker_circle">Lingkaran</string>
     <string name="shape_picker_arrow">Panah</string>
-    <string name="shape_picker_triangle">Segitiga</string>
     <string name="shape_picker_star">Bintang</string>
     <string name="shape_picker_line">Garis</string>
     <string name="shape_picker_fill_shape">Isi Bentuk</string>
@@ -3059,7 +2887,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="scan_value_copied">Nilai disalin</string>
 
     <!-- UpdateAvailableBottomSheet -->
-    <string name="update_version_prefix">v</string>
 
     <!-- ClientEventLogsBottomSheet -->
     <string name="events_title">Peristiwa untuk %s</string>
@@ -3149,8 +2976,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="fadcam_full_title">Pengguna Daya FadCam</string>
     <string name="fadcam_full_subtitle">Kontrol jarak jauh, perekaman gerak, forensik, dan lainnya. Coba versi lengkapnya.</string>
     <string name="github_get_on">Dapatkan di</string>
-    <string name="github_badge_text">GitHub</string>
-    <string name="fadcam_card_title">FadCam</string>
     <string name="app_usage_since_install">Kamu sudah menggunakan FadCam selama %1$s</string>
     <string name="app_usage_since_install_title">Menggunakan FadCam selama</string>
 
@@ -3162,19 +2987,15 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="pro_dossier_eyes_only">RAHASIA</string>
     <string name="pro_dossier_subject">SUBJEK // PROTOKOL UPGRADE</string>
     <string name="pro_dossier_file_no">NO. BERKAS</string>
-    <string name="pro_dossier_file_value">FC-PR-%1$02d</string>
     <string name="pro_dossier_clearance">IZIN AKSES</string>
     <string name="pro_dossier_clearance_value">PUBLIK / GRATIS</string>
     <string name="pro_dossier_status">STATUS</string>
     <string name="pro_dossier_status_value">MENUNGGU KONFIRMASI</string>
     <string name="pro_dossier_ref">REF: FADSEC/PR-07</string>
-    <string name="pro_dossier_page">HALAMAN 1/1</string>
     <string name="pro_dossier_drag">GESER UNTUK MEMERIKSA // DEPAN</string>
-    <string name="pro_dossier_cycle">SIKLUS %1$02d/06</string>
     <string name="pro_dossier_after_header">FADSEC LAB // LAPORAN PASCA-AKSI</string>
-    <string name="pro_dossier_after_stamp">DEBRIEF</string>
+    <string name="pro_dossier_after_stamp">DEBRIEFING</string>
     <string name="pro_dossier_after_subject">SUBJEK // KONTAK MINGGUAN</string>
-    <string name="pro_dossier_after_status">DISPOSISI</string>
     <string name="pro_dossier_after_status_value">KONFIRMASI DIPERLUKAN</string>
     <string name="pro_dossier_after_ref">REF: FADSEC/PR-07-AAR</string>
     <string name="pro_dossier_got_it">Mengerti</string>
@@ -3233,15 +3054,12 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="pro_screen_direct_support_desc">Dapatkan bantuan dari pengembang di Discord.</string>
         <string name="pro_screen_support_title">Cara lain untuk mendukung</string>
     <string name="pro_screen_support_body">Tidak tertarik dengan Pro? Kamu tetap bisa mendukung FadCam lewat Patreon atau donasi mata uang kripto. Setiap kontribusi membantu kami membangun lebih banyak perangkat lunak bebas dan open source.</string>
-    <string name="pro_screen_patreon_title">Patreon</string>
     <string name="pro_screen_patreon_desc">Donasi sekali atau keanggotaan bulanan.</string>
     <string name="pro_screen_crypto_title">Donasi mata uang kripto</string>
     <string name="pro_screen_crypto_desc">Hubungi kami lewat Discord atau email.</string>
     <string name="pro_screen_stay_connected_title">Tetap terhubung</string>
     <string name="pro_screen_stay_connected_body">Pertanyaan, masukan, atau sekadar ingin menyapa? Kami senang mendengar darimu.</string>
-    <string name="pro_screen_link_discord">Discord</string>
-    <string name="pro_screen_link_email">Email</string>
-    <string name="pro_screen_link_x">X</string>
+    <string name="pro_screen_link_email">Surel</string>
     <string name="pro_screen_support_email_subject">Permintaan dukungan FadCam</string>
     <string name="pro_screen_everything">Semua fitur gratis</string>
     <string name="pro_screen_everything_desc">Semua yang ada di versi gratis sudah termasuk.</string>
@@ -3276,11 +3094,6 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
     <string name="pro_screen_scroll_top">Kembali ke atas</string>
     <string name="pro_screen_soon">Segera</string>
     <string name="pro_screen_soon_legend">Tier Pro+ dan Lab segera hadir.</string>
-    <string name="pro_screen_status_description">%1$s: %2$s</string>
-    <string name="pro_screen_tier">Pro</string>
-    <string name="pro_screen_tier_lab">Lab</string>
-    <string name="pro_screen_tier_plus">Pro+</string>
-    <string name="pro_screen_title">FadCam Pro</string>
     <string name="pro_screen_updates">Pembaruan awal</string>
     <string name="pro_screen_updates_desc">Dapatkan versi baru sekitar 60 hari sebelum orang lain.</string>
     <string name="pro_screen_weather">Cuaca</string>
@@ -3303,13 +3116,9 @@ Milikmu selamanya.</string>
     <string name="pro_showcase_phone_desc">Mockup perangkat FadSec Lab. Layar menampilkan tiga aplikasi Pro. Geser ke samping untuk memutar ponsel.</string>
     <string name="pro_showcase_privacy_mark">Privasi sejak awal</string>
     <string name="pro_showcase_notes_hint">Ketik untuk menambah catatan</string>
-    <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">Kelembapan</string>
-    <string name="pro_showcase_weather_row1_value">62%</string>
     <string name="pro_showcase_weather_row2">Angin</string>
-    <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">Mulai ulang</string>
-    <string name="pro_showcase_torch">Senter</string>
     <string name="pro_showcase_access_title">Kamera &amp; Mikrofon</string>
     <string name="pro_showcase_access_body">Aplikasi Cuaca menggunakan kamera dan mikrofon Anda dalam pratinjau ini. Ini adalah demo notifikasi senyap FadCam — tidak ada yang benar-benar direkam.</string>
     <string name="pro_showcase_access_ok">Mengerti</string>
@@ -3324,7 +3133,6 @@ Milikmu selamanya.</string>
     <string name="pro_showcase_weather_line">Cerah · 24°</string>
     <string name="pro_showcase_notif_now">sekarang</string>
     <string name="pro_showcase_swipe_unlock">Geser ke atas untuk membuka kunci</string>
-    <string name="fadcam_pro_price_amount">$49</string>
     <!-- Onboarding (redesigned) -->
     <string name="permissions_required">Beberapa izin</string>
     <string name="permissions_description">FadCam memerlukan beberapa izin untuk merekam dan menyimpan video Anda.</string>
@@ -3344,7 +3152,7 @@ Milikmu selamanya.</string>
     <string name="onboarding_human_agreement_legal">Saya menyetujui %1$s dan mengakui %2$s.</string>
     <string name="onboarding_terms_of_use">Ketentuan Penggunaan</string>
     <string name="onboarding_privacy_policy">Kebijakan Privasi</string>
-    <string name="onboarding_cred_open">Open source</string>
+    <string name="onboarding_cred_open">Sumber terbuka</string>
     <string name="onboarding_cred_ads">Tanpa iklan</string>
     <string name="onboarding_cred_track">Tanpa pelacak</string>
     <string name="onboarding_mini_torch">Senter</string>
@@ -3371,9 +3179,7 @@ Milikmu selamanya.</string>
     <string name="onboarding_feature_forensic_desc">AI di perangkat mendeteksi orang dan objek. Disimpan sebagai bukti.</string>
     <string name="onboarding_feature_remote_title">CCTV jarak jauh</string>
     <string name="onboarding_feature_remote_desc">Ubah ponsel menjadi kamera televisi sirkuit tertutup (CCTV). Siarkan langsung dan kendalikan dari jarak jauh.</string>
-    <string name="onboarding_feature_bodycam_solo_title">Bodycam</string>
     <string name="onboarding_feature_bodycam_solo_desc">Kenakan untuk keamanan pribadi dan perekaman bebas genggam.</string>
-    <string name="onboarding_feature_dashcam_title">Dashcam</string>
     <string name="onboarding_feature_dashcam_desc">Rekam jalan atau motovlog dengan mulus berkat stabilisasi video.</string>
     <string name="onboarding_scroll_hint">Gulir untuk melihat lebih banyak</string>
     <string name="onboarding_scroll_short">Gulir</string>
@@ -3393,7 +3199,6 @@ Milikmu selamanya.</string>
     <string name="onboarding_demo_knife">PISAU</string>
     <string name="onboarding_swipe_instruction">Geser untuk melanjutkan</string>
     <string name="onboarding_camera">Kamera</string>
-    <string name="onboarding_microphone">Mikrofon</string>
     <string name="onboarding_storage">Penyimpanan</string>
     <string name="onboarding_open_settings">Buka Pengaturan</string>
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
@@ -3438,9 +3243,7 @@ Milikmu selamanya.</string>
     <string name="watermark_info_title">Tanda air</string>
     <string name="watermark_info_intro_title">Dua pengaturan tanda air terpisah</string>
     <string name="watermark_info_intro_body">Tab di layar ini bukan sekadar pengalih pratinjau. Setiap tab memiliki pengaturan tanda air sendiri, dan masing-masing hanya berlaku untuk jenis rekaman tersebut.</string>
-    <string name="watermark_info_fadcam_title">FadCam</string>
     <string name="watermark_info_fadcam_body">Berlaku untuk rekaman video kamera dan rekaman kamera ganda. Perubahan apa pun di tab ini hanya memengaruhi rekaman kamera.</string>
-    <string name="watermark_info_fadrec_title">FadRec</string>
     <string name="watermark_info_fadrec_body">Hanya berlaku untuk rekaman layar. Perubahan apa pun di tab ini hanya memengaruhi rekaman layar.</string>
     <string name="update_fdroid_note">Dipasang dari F-Droid? Abaikan ini — pembaruan akan tiba di F-Droid dalam beberapa hari. Dipasang dari GitHub? Gunakan tombol GitHub untuk membuka halaman rilis dan memperbarui langsung.</string>
     <!-- Relative "time ago" labels for record cards. -->
@@ -3470,7 +3273,6 @@ Milikmu selamanya.</string>
         <item quantity="other">%d thn lalu</item>
     </plurals>
     <string name="lite_promo_header">Adik kecil FadCam</string>
-    <string name="lite_promo_title">FadCam Lite</string>
     <string name="lite_promo_subtitle">FadCam yang lebih kecil untuk merekam sehari-hari. Gratis, tanpa iklan.</string>
     <string name="setting_tab_transition_speed">Kecepatan transisi tab</string>
     <string name="helper_tab_transition_speed">Berapa lama transisi saat berpindah tab. Pilih Nonaktif untuk perpindahan instan.</string>
@@ -3488,7 +3290,6 @@ Milikmu selamanya.</string>
     <string name="assets_ready">Terpasang</string>
     <string name="assets_pulse_opencv">Gerakan</string>
     <string name="assets_pulse_ffmpeg">Video</string>
-    <string name="assets_pulse_models">AI</string>
     <string name="assets_pulse_bundled">di aplikasi</string>
     <string name="assets_in_apk">Tersedia di dalam aplikasi</string>
     <string name="assets_download">Unduh</string>
@@ -3558,12 +3359,8 @@ Milikmu selamanya.</string>
     <string name="settings_section_downloads">Pengelola unduhan</string>
     <string name="assets_row_meta_installed">%1$s · %2$s di perangkat · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · tersedia di aplikasi · %3$s</string>
-    <string name="assets_pending_progress">%1$d%%</string>
     <string name="assets_used_by">Digunakan oleh: %1$s</string>
     <string name="assets_subtitle">Mesin dan model yang dapat Anda tambahkan atau hapus</string>
-    <string name="assets_size_download">%1$s MB</string>
-    <string name="assets_size_both">%1$s MB</string>
-    <string name="assets_size_installed">%1$s MB</string>
     <string name="assets_intro">Beberapa fitur FadCam tetap nonaktif sampai Anda menambahkan komponen di sini. Tidak ada yang diunduh sampai Anda mengetuk Unduh. Semuanya sumber terbuka, diterbitkan di [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) beserta resep build-nya.</string>
     <string name="assets_source_row_title">Sumber dan lisensi</string>
     <string name="assets_source_row_subtitle">terbuka di GitHub</string>
@@ -3590,4 +3387,208 @@ Milikmu selamanya.</string>
     <string name="shortcut_camera_switch">Ganti</string>
     <string name="shortcut_camera_switch_long">Ganti kamera depan/belakang</string>
     <string name="shortcut_purpose_camera_switch">Pintasan ini beralih antara kamera depan dan belakang — langsung saat merekam, atau sebagai kamera tersimpan untuk rekaman berikutnya.</string>
+
+    <!-- Settings search -->
+    <string name="settings_search_label">Cari</string>
+    <string name="settings_search_coming_soon">Pencarian segera hadir.</string>
+
+    <!-- Preference import preview -->
+    <string name="prefs_preview_ready">%1$d pengaturan siap diimpor</string>
+
+    <!-- Maximum recording duration presets -->
+    <string name="maximum_recording_duration_1_minute">1 menit</string>
+    <string name="maximum_recording_duration_2_minutes">2 menit</string>
+    <string name="maximum_recording_duration_3_minutes">3 menit</string>
+    <string name="maximum_recording_duration_4_minutes">4 menit</string>
+    <string name="maximum_recording_duration_2_hours">2 jam</string>
+    <string name="maximum_recording_duration_3_hours">3 jam</string>
+    <string name="maximum_recording_duration_4_hours">4 jam</string>
+    <string name="maximum_recording_duration_5_hours">5 jam</string>
+
+    <!-- Duration picker -->
+    <string name="duration_picker_selected_caption">Durasi yang dipilih</string>
+    <string name="duration_picker_reset_hours">Reset jam</string>
+    <string name="duration_picker_reset_minutes">Reset menit</string>
+    <string name="duration_picker_reset_seconds">Reset detik</string>
+
+    <!-- Compact duration units: hari, jam, menit, detik -->
+    <string name="duration_unit_days">hr</string>
+    <string name="duration_unit_hours">j</string>
+    <string name="duration_unit_minutes">mnt</string>
+    <string name="duration_unit_seconds">d</string>
+
+    <!-- Quick settings tile -->
+    <string name="quick_countdown_label">Hitung Mundur</string>
+    <string name="quick_countdown_desc">Mulai merekam setelah hitung mundur</string>
+
+    <!-- Faditor -->
+    <string name="faditor_error_read_video">Tidak dapat membaca video ini</string>
+    <string name="faditor_delete_last_segments">Tidak dapat menghapus satu-satunya segmen</string>
+    <string name="faditor_export_settings_title">Pengaturan ekspor</string>
+    <string name="faditor_export_resolution">Resolusi</string>
+    <string name="faditor_export_quality">Kualitas</string>
+    <string name="faditor_export_quality_high">Tinggi</string>
+    <string name="faditor_export_quality_medium">Sedang</string>
+    <string name="faditor_export_quality_low">Rendah</string>
+
+    <!-- Language selection -->
+    <string name="language_change_later_note">Anda dapat mengubahnya nanti di Pengaturan.</string>
+    <string name="open_settings">Buka Pengaturan</string>
+
+    <!-- Onboarding: rules of use -->
+    <string name="onboarding_human_checkbox1">Saya akan menggunakan FadCam secara legal dan menghormati privasi orang lain. Jika saya menyalahgunakannya, itu tanggung jawab saya.</string>
+    <string name="onboarding_human_checkbox2">Saya di sini untuk kamera privat tanpa iklan. (Wajib)</string>
+    <string name="onboarding_human_checkbox3">Saya menyetujui Kebijakan Privasi</string>
+
+    <!-- Open source licenses -->
+    <string name="open_source_licenses_title">Lisensi sumber terbuka</string>
+    <string name="open_source_licenses_row_title">Lisensi pihak ketiga</string>
+    <string name="open_source_licenses_row_subtitle">Pustaka yang membangun versi ini</string>
+    <string name="open_source_licenses_summary">%1$d pustaka dalam %2$d jenis lisensi. Ketuk lisensi untuk membacanya.</string>
+    <string name="open_source_licenses_expand">Tampilkan teks lisensi</string>
+    <string name="open_source_licenses_unavailable">Informasi lisensi tidak ada di versi ini.</string>
+    <string name="open_source_licenses_external_terms">Ketentuan ini tidak dapat disertakan dan tersedia secara online:</string>
+    <string name="open_source_licenses_no_text">Ketentuan ini tidak dapat didistribusikan ulang dan tidak ada salinan online yang tercatat.</string>
+    <string name="open_source_licenses_footer">FadCam sendiri dilisensikan di bawah GPL-3.0. Pemberitahuan di atas mencakup kode pihak ketiga yang menjadi dasarnya.</string>
+
+    <!-- Onboarding: dossier and intro -->
+    <string name="onboarding_dossier_meta">SUMBER TERBUKA · TANPA IKLAN · TANPA PELACAKAN</string>
+    <string name="onboarding_feature_bodycam_title">Kamera badan &amp; kamera dasbor</string>
+    <string name="onboarding_feature_bodycam_desc">Kenakan untuk keamanan pribadi dan perekaman bebas genggam.</string>
+    <string name="onboarding_select_language">Pilih bahasa aplikasi yang Anda inginkan.</string>
+    <string name="onboarding_or">ATAU</string>
+    <string name="onboarding_and">DAN</string>
+    <string name="onboarding_intro_line1">perekam multimedia—</string>
+    <string name="onboarding_intro_line2">video latar belakang, layar &amp; siaran langsung,</string>
+    <string name="onboarding_intro_line3">kontrol kamera jarak jauh,</string>
+    <string name="onboarding_intro_line4">sumber terbuka. tanpa iklan. milik Anda.</string>
+
+    <!-- Records: hide details -->
+    <string name="records_hide_details_title">Sembunyikan detail</string>
+    <string name="records_hide_details_desc">Hanya thumbnail</string>
+
+    <!-- Motion Lab: analyzer resolution -->
+    <string name="motion_lab_analysis_resolution">Resolusi penganalisis</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Beban CPU paling ringan. Menangkap gerakan besar yang dekat; detail di kejauhan lebih kasar.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Seimbang (default). Lebih detail di kejauhan sambil tetap real-time.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Detail paling halus untuk subjek kecil atau jauh. Beban CPU tertinggi; dapat menurunkan laju analisis di perangkat lambat.</string>
+    <string name="motion_lab_analysis_resolution_hint">Resolusi frame yang dianalisis detektor gerakan. Seluruh bidang pandang kamera selalu dianalisis; hanya kisi pengambilan sampelnya yang berubah. 720p menjaga semuanya terlihat pada laju analisis lebih tinggi; 1080p mengambil sampel detail lebih halus tetapi dengan laju lebih rendah. Dokumentasi OpenCV menganggap ~300–600 px sebagai rentang pemrosesan praktis untuk pengurangan latar belakang MOG2 secara real-time, jadi keduanya sudah di atas standar.</string>
+
+    <!-- Motion Lab: detection interval -->
+    <string name="motion_lab_ai_interval">Interval deteksi</string>
+    <string name="motion_lab_ai_interval_hint">Seberapa sering objek dan orang dikenali. Otomatis menyesuaikan dengan kecepatan ponsel ini yang terukur. Nilai tetap digunakan persis seperti yang diatur, dan langsung berlaku.</string>
+    <string name="motion_lab_ai_interval_auto">Otomatis</string>
+
+    <!-- Digital forensics: slow device notice -->
+    <string name="digital_forensics_slow_device_notice">GPU ponsel ini membutuhkan sekitar %1$d dtk per deteksi, terlalu lambat untuk menganalisis setiap frame. Bukti tetap direkam, hanya diambil sampelnya lebih jarang, sehingga sebuah peristiwa mungkin terekam beberapa detik setelah dimulai. Menurunkan resolusi analisis Lab Gerakan ke 720p dan menggunakan pemicu gerakan apa pun menjaga ponsel tetap responsif.</string>
+
+    <!-- About / community -->
+    <string name="follow_on_x_sub">Berita dan pembaruan dari FadSec Lab</string>
+    <string name="whats_new_discord">Bergabunglah dengan komunitas Discord kami</string>
+
+    <!-- Torch auto-off timer -->
+    <string name="torchtimer_label">Timer Mati Otomatis</string>
+    <string name="torchtimer_desc">Senter mati otomatis setelah waktu yang ditetapkan</string>
+    <string name="torchtimer_off">Mati</string>
+    <string name="torchtimer_picker_helper">Timer hanya dimulai saat senter menyala</string>
+    <string name="torchtimer_cancel">Batalkan Timer</string>
+    <string name="torchtimer_30s">30 detik</string>
+    <string name="torchtimer_1m">1 menit</string>
+    <string name="torchtimer_2m">2 menit</string>
+    <string name="torchtimer_5m">5 menit</string>
+    <string name="torchtimer_10m">10 menit</string>
+    <string name="torchtimer_15m">15 menit</string>
+    <string name="torchtimer_30m">30 menit</string>
+    <string name="torchtimer_1h">1 jam</string>
+    <string name="torchtimer_custom_title">Atur Timer Kustom</string>
+    <string name="torchtimer_custom_unit_helper">Pilih unit waktu</string>
+    <string name="torchtimer_custom_hint">Masukkan durasi</string>
+    <string name="torchtimer_custom_minutes_example">mis., 5 untuk 5 menit</string>
+    <string name="torchtimer_custom_hours_example">mis., 2 untuk 2 jam</string>
+    <string name="torchtimer_custom_apply">Terapkan</string>
+    <string name="torchtimer_custom_error_positive">Durasi harus lebih dari 0</string>
+    <string name="torchtimer_custom_error_invalid">Angka tidak valid</string>
+
+    <!-- FadCam Pro: owned state -->
+    <string name="fadcam_pro_owned_title">Anda menggunakan %1$s</string>
+    <string name="fadcam_pro_owned_subtitle">Aplikasi ini sudah terbuka. Berikut yang aktif di dalamnya — dan apa yang ditambahkan paket lain.</string>
+    <string name="fadcam_pro_owned_active">Aktif</string>
+    <string name="fadcam_pro_owned_cta">Aktif di perangkat ini</string>
+    <string name="fadcam_pro_owned_note">Terima kasih telah mendukung proyek ini. Ada pertanyaan atau masalah? Hubungi kami di Discord kapan saja.</string>
+    <string name="fadcam_pro_other_tiers">Paket lain</string>
+
+    <!-- FadCam Pro: section eyebrows -->
+    <string name="fadcam_pro_eyebrow_compare">Yang ditambahkan Pro</string>
+    <string name="fadcam_pro_eyebrow_offer">Penawaran</string>
+    <string name="fadcam_pro_eyebrow_benefits">Termasuk</string>
+
+    <!-- FadCam Pro: offer -->
+    <string name="fadcam_pro_offer_badge">Gratis selama beta</string>
+    <string name="fadcam_pro_offer_price">Akses seumur hidup · $49 sekali bayar</string>
+    <string name="fadcam_pro_offer_after_beta">Satu pembayaran, semua pembaruan mendatang termasuk.</string>
+    <string name="fadcam_pro_price_pill">sekali bayar</string>
+    <string name="fadcam_pro_price_note">Ketiga aplikasi · pembaruan seumur hidup</string>
+
+    <!-- FadCam Pro: feature list -->
+    <string name="fadcam_pro_feature_everything_desc">Semua fitur di aplikasi gratis, tanpa perubahan.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Ganti notifikasi perekaman dengan ikon netral.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Unggah ikon peluncur Anda sendiri.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Ganti nama aplikasi dan labelnya sesuai keinginan Anda.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Cadangkan rekaman ke penyimpanan cloud milik Anda.</string>
+    <string name="fadcam_pro_feature_disguise">Aplikasi penyamaran</string>
+    <string name="fadcam_pro_feature_disguise_desc">Gunakan FadCam di balik aplikasi kalkulator, catatan, atau cuaca.</string>
+    <string name="fadcam_pro_feature_updates">Akses awal ke versi baru</string>
+    <string name="fadcam_pro_feature_updates_desc">Dapatkan rilis sebelum tersedia untuk publik.</string>
+    <string name="fadcam_pro_feature_support">Dukungan pengembang langsung</string>
+    <string name="fadcam_pro_feature_support_desc">Ajukan pertanyaan atau laporkan masalah di Discord.</string>
+    <string name="fadcam_pro_feature_no_ads">Tanpa iklan, tanpa pelacakan</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Tetap berlaku di semua paket, termasuk yang gratis.</string>
+    <string name="fadcam_pro_feature_notes">Aplikasi catatan</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam di balik aplikasi catatan biasa.</string>
+    <string name="fadcam_pro_feature_calc">Aplikasi kalkulator</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam di balik kalkulator yang berfungsi.</string>
+    <string name="fadcam_pro_feature_weather">Aplikasi cuaca</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam di balik aplikasi cuaca.</string>
+
+    <!-- FadCam Pro: chips and badges -->
+    <string name="fadcam_pro_chip_updates">Pembaruan seumur hidup</string>
+    <string name="fadcam_pro_chip_support">Dukungan Discord</string>
+    <string name="fadcam_pro_chip_discreet">Diskret sejak awal</string>
+    <string name="fadcam_pro_discord_button">Dukungan Discord</string>
+
+    <!-- FadCam Pro: claim -->
+    <string name="fadcam_pro_claim_title">Perekam video latar belakang nomor 1</string>
+    <string name="fadcam_pro_claim_body">Dibangun di atas pipeline Hybrid MP4 yang tahan crash: tutup paksa aplikasi, baterai habis, rekaman tetap bisa diputar.</string>
+
+    <!-- FadCam Pro: proof tiles -->
+    <string name="fadcam_pro_tile_hybrid_body">Tidak pernah rusak</string>
+    <string name="fadcam_pro_tile_background">Latar belakang</string>
+    <string name="fadcam_pro_tile_background_body">Merekam saat terkunci</string>
+    <string name="fadcam_pro_tile_open">Sumber terbuka</string>
+    <string name="fadcam_pro_tile_open_body">Kode publik</string>
+
+    <!-- FadCam Pro: privacy -->
+    <string name="fadcam_pro_privacy_title">Privasi sejak awal</string>
+    <string name="fadcam_pro_privacy_body">Tanpa iklan, tanpa pelacak, tanpa akun. Rekaman Anda tetap di ponsel — dan pipeline Hybrid MP4 yang tahan crash menjaganya tetap bisa diputar meski aplikasi ditutup paksa atau baterai habis.</string>
+    <string name="fadcam_pro_privacy_offline">Berfungsi sepenuhnya offline</string>
+    <string name="fadcam_pro_privacy_no_ads">Tanpa iklan, tanpa pelacakan, tanpa analitik</string>
+    <string name="fadcam_pro_privacy_open">Sumber terbuka — setiap barisnya publik</string>
+
+    <!-- FadCam Pro: disguised entry points -->
+    <string name="fadcam_pro_entry_point_soon">Segera hadir: Catatan, Kalkulator, dan Cuaca mendapat pintu masuk tersendiri yang diskret, jadi kamera terbuka langsung dari penyamaran.</string>
+    <string name="watermark_disabled_message" translatable="false">Tanda air dinonaktifkan (tidak akan ada tanda air dalam rekaman).</string>
+    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="setting_microphone">Mikrofon</string>
+    <string name="fadrec_audio_source_mic">Mikrofon</string>
+    <string name="onboarding_microphone">Mikrofon</string>
+    <string name="settings_notifications_title">Notifikasi</string>
+    <string name="watermark_altitude_title">Ketinggian (m)</string>
+    <string name="stream_segments_label">Segmen</string>
+    <string name="remote_portrait">Potret</string>
+    <string name="home_orientation_portrait">Potret</string>
+    <string name="setting_portrait">Potret</string>
+    <string name="shape_picker_rectangle">Persegi Panjang</string>
+    <string name="shape_picker_triangle">Segitiga</string>
+    <string name="remote_excellent">Sangat Baik</string>
+    <string name="home_elapsed_font_ubuntu">Ubuntu (Default)</string>
 </resources>

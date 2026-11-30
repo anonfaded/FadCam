@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">FadCam</string>
     <string name="app_icon_description">Vali ikoon ja nimi oma rakendusele. See muudab seda, kuidas see kuvatakse avalehel.</string>
     <string name="check_for_updates">Kontrolli uuendusi</string>
     <string name="accessibility_thumbnail_progress">%1$d%% vaadatud</string>
@@ -17,7 +16,6 @@
 
 
     <string name="view_source_code">Vaata lähtekoodi</string>
-    <string name="contact">Kontakt</string>
     <string name="send_email">Saada e-kiri</string>
     <string name="join_community">Liitu kogukonnaga abi saamiseks, ideede jagamiseks ja tulevaste rakenduse uuenduste jaoks</string>
     <string name="readme_github_subtitle">Lähtekood ja väljalasked</string>
@@ -25,7 +23,7 @@
     <string name="website_title">Veebisait</string>
     <string name="readme_website_subtitle">Ametlik sait</string>
     <string name="privacy_information">Privaatsusteave</string>
-    <string name="copyright_info"> 2024-2025 https://fadcam.faded.dev\nLitsentseeritud GPL-3.0 alusel</string>
+    <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\nLitsentsitud GPL-3.0 alusel</string>
     <string-array name="video_resolutions_keys">
         <item>7680x4320</item>        <!-- 8K -->
         <item>3840x2160</item>        <!-- 4K -->
@@ -84,7 +82,6 @@
     <string name="stats_label_videos">Failid:</string>
     <string name="stats_label_used">Kasutatud:</string>
     <string name="button_start">Alusta</string>
-    <string name="button_pause">Paus</string>
     <string name="button_stop">Peata</string>
     <string name="button_resume">Jätka</string>
 
@@ -100,7 +97,6 @@
     <string name="fadrec_notification_title">Ekraani salvestamine</string>
     <string name="fadrec_notification_recording">Ekraani salvestamine…</string>
     <string name="fadrec_notification_paused">Salvestamine peatatud</string>
-    <string name="floating_controls_title">Menüü</string>
     <string name="floating_controls_permission_needed">Ülekatte luba on vajalik</string>
     <string name="floating_controls_permission_title">Ülekatte luba on vajalik</string>
     <string name="floating_controls_permission_message">Ujuv kiirmenüü kuvatakse ülekattena teiste rakenduste peal, pakkudes kiiret juurdepääsu salvestusjuhtnuppudele kõikjalt.\n\nSelle funktsiooni lubamiseks peate andma \"Kuva teiste rakenduste peal\" loa järgmisel ekraanil.</string>
@@ -108,7 +104,6 @@
     <string name="floating_menu_title">Kiirmenüü</string>
     <string name="floating_menu_start">Alusta salvestamist</string>
     <string name="floating_menu_start_short">Alusta</string>
-    <string name="floating_menu_pause">Paus</string>
     <string name="floating_menu_resume">Jätka</string>
     <string name="floating_menu_stop">Peata salvestamine</string>
     <string name="floating_menu_stop_short">Peata</string>
@@ -139,7 +134,6 @@
 	<string name="fadrec_audio_source_helper">Vali, millist heli ekraanisalvestused jäädvustavad. \"Vaikimisi (süsteemi marsruutimine)\" on soovitatav USB- ja juhtmega mikrofonide puhul — või vali konkreetne seade selgesõnaliseks marsruutimiseks.</string>
 	<string name="fadrec_audio_source_mic_default">Mikrofon (vaikimisi marsruutimine)</string>
     <string name="fadrec_audio_source_none">Helita</string>
-    <string name="fadrec_audio_source_mic">Mikrofon</string>
     <string name="fadrec_audio_source_internal">Seadme heli (sisemine)</string>
 
 	<string name="screen_rec_audio_device_title">Helisisendseade</string>
@@ -192,14 +186,11 @@
     <string name="home_elapsed_size_medium_desc">Tasakaalustatud vaikimisi suurus kulunud ajale</string>
     <string name="home_elapsed_size_large">Suur</string>
     <string name="home_elapsed_size_large_desc">Suurim taimeri suurus maksimaalse rõhuasetusega</string>
-    <string name="home_elapsed_font_option">Font</string>
+    <string name="home_elapsed_font_option">Kirjatüüp</string>
     <string name="home_elapsed_font_option_desc">Vali kulunud aja väärtuse font</string>
     <string name="home_elapsed_font_helper">Vali font, mida kulunud aja numbrid kasutavad.</string>
-    <string name="home_elapsed_font_ubuntu">Ubuntu (vaikimisi)</string>
     <string name="home_elapsed_font_ubuntu_desc">Kasutab rakenduse vaikimisi Ubuntu fonti taimerile</string>
-    <string name="home_elapsed_font_monospace">Monospace</string>
     <string name="home_elapsed_font_monospace_desc">Kasutab Androidi sisseehitatud monospace fonti selgemate fikseeritud laiusega numbrite jaoks</string>
-    <string name="home_elapsed_font_doto">Doto</string>
     <string name="home_elapsed_font_doto_desc">Kasutab Doto fonti digitaalse taimeri eristuvama välimuse jaoks</string>
     <string name="home_elapsed_flag_option">Lipu aktsent</string>
     <string name="home_elapsed_flag_option_desc">Kuva või peida FadSec Labi lipu aktsent taimeri taga</string>
@@ -215,7 +206,6 @@
     <string name="home_elapsed_background_black_desc">Anna kulunud taimerile tahke must kaardi taust tugevama konteineri jaoks</string>
     <string name="home_elapsed_background_white">Valge kaart</string>
     <string name="home_elapsed_background_white_desc">Kasuta puhast valget kaardi tausta tumeda tekstiga taimerile</string>
-    <string name="home_elapsed_background_transparent">Läbipaistev</string>
     <string name="home_elapsed_background_transparent_desc">Hoia kulunud taimeri kaart visuaalselt kerge ja avatuna</string>
     <string name="home_storage_customize_title">Mälu kuva</string>
     <string name="home_storage_customize_helper">Kohanda mälunäidiku stiili ja kogumahu nähtavust.</string>
@@ -330,7 +320,6 @@
     <string name="records_save_error_open_source">Lähtefaili lugemine nurjus.</string>
     <string name="records_save_error_delete_original">Kopeeritud, kuid algset faili ei saanud eemaldada.</string>
     <string name="records_delete_header_default_title">Salvestiste kustutamine</string>
-    <string name="records_delete_header_action_ok">OK</string>
     <string name="records_delete_header_action_cancel">Tühista</string>
     <string name="records_delete_header_done_success">Kustutamine lõpetatud</string>
     <string name="records_delete_header_done_partial">Kustutamine lõpetatud probleemidega</string>
@@ -385,7 +374,6 @@
         <item quantity="other">Kustutan %d elementi taustal.</item>
     </plurals>
     <string name="video_menu_rename">Nimeta ümber</string>
-    <string name="video_menu_info">Teave</string>
     <string name="video_menu_copy_filename">Kopeeri failinimi</string>
 
     <!-- Video Info Strings -->
@@ -410,10 +398,7 @@
     <string name="video_menu_open_with">Ava rakendusega...</string>
     <string name="chooser_open_with">Ava rakendusega</string>
     <string name="image_viewer_title">Pildivaatur</string>
-    <string name="media_type_photo">Foto</string>
     <string name="media_type_photo_back">Taga</string>
-    <string name="media_type_photo_selfie">Selfie</string>
-    <string name="media_type_photo_fadrec">FadRec</string>
     <string name="photo_capture_saved">Foto salvestatud</string>
     <string name="photo_capture_failed">Foto jäädvustamine nurjus</string>
     <string name="photo_capture_preview_unavailable">Eelvaade ei ole saadaval</string>
@@ -423,12 +408,8 @@
     <string name="records_title">Salvestised</string>
     <string name="records_filter_all">Kõik</string>
     <string name="mode_all">Kõik</string>
-    <string name="records_filter_camera">FadCam</string>
     <string name="records_filter_dual">Duaal</string>
-    <string name="records_filter_screen">FadRec</string>
-    <string name="records_filter_faditor">Faditor</string>
     <string name="records_filter_stream">Voogedastus</string>
-    <string name="records_filter_shot">FadShot</string>
     <string name="records_filter_camera_all">Kõik</string>
     <string name="records_filter_camera_back">Taga</string>
     <string name="records_filter_camera_front">Ees</string>
@@ -439,8 +420,6 @@
     <string name="records_filter_shot_all">Kõik</string>
     <string name="records_filter_miniapps_all">Kõik</string>
     <string name="records_filter_shot_back">Taga</string>
-    <string name="records_filter_shot_selfie">Selfie</string>
-    <string name="records_filter_shot_fadrec">FadRec</string>
     <string name="records_filter_checklist_desc">Lülita valikurežiimi</string>
     <string name="records_filter_helper_camera_all">Kaamerasalvestised (Taga, Ees, Duaal)</string>
     <string name="records_filter_helper_camera_back">Jäädvustatud tagakaameraga</string>
@@ -501,8 +480,6 @@
     <string name="nav_settings">Seaded</string>
     <string name="nav_about">Teave</string>
     <string name="nav_remote">Kaugjuhtimine</string>
-    <string name="nav_faditor_mini">Faditor Mini</string>
-    <string name="nav_lab">Labor</string>
     <string name="button_settings_readme">Loe mind</string>
     <string name="setting_cam_title">Kaamera valik</string>
     <string name="note_cam_sele">Vali kaamera \n(vaikimisi: Taga)</string>
@@ -532,14 +509,12 @@
     <string name="dual_cam_round_corners_title">Ümarad nurgad</string>
     <string name="dual_cam_round_corners_helper">Lisa PiP ülekattelle ümarad nurgad kaasaegse välimuse jaoks.</string>
     <string name="dual_cam_pip_margin_title">PiP marginaal</string>
-    <string name="dual_cam_pip_margin_hint">0 – 48 dp</string>
     <string name="dual_cam_layout_helper">Seadista Picture-in-Picture ülekatte asukoht, suurus ja põhikaamera duaalkaamera salvestamisel.</string>
     <string name="dual_cam_appearance_helper">Kohanda PiP ülekatte visuaalset välimust, sealhulgas äärist, nurki ja vahet.</string>
 
     <!-- Dual Camera – Preview section -->
     <string name="dual_cam_section_preview">Eelvaade</string>
     <string name="dual_cam_preview_primary">Põhikaamera</string>
-    <string name="dual_cam_preview_pip">PiP</string>
     <string name="dual_cam_preview_helper">Nii näeb PiP režiim välja näiteks maastikurežiimis.</string>
 
     <!-- Dual Camera – Compatibility banner -->
@@ -583,7 +558,6 @@
     <string name="zoom_not_available_toast">Suum ei ole saadaval</string>
     <string name="zoom_slider_title">Suumitase</string>
     <string name="zoom_slider_helper">Reguleeri suumitaset salvestamiseks. Ülilainurkobjektiivi salvestuste jaoks kasuta 0.5x valikut ülilainurkvaate salvestamiseks.</string>
-    <string name="icon_zoom_in_ligature">zoom_in</string>
     <string name="note_quailty">Vali kvaliteet\n(vaikimisi: HD)</string>
     <string name="note_framerate">Vali kaadrisagedus\n(vaikimisi: %1$d)</string>
     <string name="note_zoom_ratio">Vali suumitase\n(vaikimisi: %1$.1fx - ilma suumita)</string>
@@ -602,7 +576,6 @@
     <string name="dialog_clock_title">Vali kella kuva</string>
     <string name="dialog_clock_timeonly">Ainult aeg</string>
     <string name="dialog_clock_englishtime">Inglise kuupäev ajaga</string>
-    <string name="dialog_clock_Islamic_calendar">تاريخ التقويم الإسلامي</string>
     <string name="ui_preview_area">Eelvaate ala</string>
     <string name="preview_area_title">Eelvaate ala</string>
     <string name="preview_state_enable">Luba</string>
@@ -670,11 +643,6 @@
     <string name="toast_video_not_found">Viga: Videot ei leitud</string>
     <string name="quick_speed_title">Kiirkiirus</string>
     <string name="quick_speed_option_default">2x (vaikimisi)</string>
-    <string name="quick_speed_option_1_25">1.25x</string>
-    <string name="quick_speed_option_1_5">1.5x</string>
-    <string name="quick_speed_option_1_75">1.75x</string>
-    <string name="quick_speed_option_2">2x</string>
-    <string name="quick_speed_option_2_5">2.5x</string>
     <string name="quick_speed_option_custom">Kohandatud</string>
     <string name="toast_video_saved">Video salvestatud FadCam kausta Allalaadimistes</string>
     <string name="toast_video_save_fail">Video salvestamine nurjus</string>
@@ -694,7 +662,6 @@
     <string name="rename_dialog_negative">Tühista</string>
     <string name="rename_dialog_error_empty">Nimi ei saa olla tühi</string>
     <string name="rename_dialog_toast_success">✏️ Ümber nimetatud: %1$s</string>
-    <string name="project_meta_format">%1$s • %2$s</string>
     <string name="project_meta_unknown_size">Suurus tundmatu</string>
     <string name="project_meta_unknown_date">Kuupäev tundmatu</string>
     <string name="project_description_placeholder">Kirjeldus puudub</string>
@@ -772,7 +739,6 @@
     <string name="settings_haptics_preset_custom">Kohandatud…</string>
     <string name="settings_haptics_section_recording">Salvestamise sündmused</string>
     <string name="settings_haptics_section_interface">Liidese tagasiside</string>
-    <string name="settings_haptics_value_format">%1$s · %2$d ms</string>
     <string name="settings_haptics_custom_title">Kohandatud kestus</string>
     <string name="settings_haptics_custom_hint">Millisekundid (0 – 10000)</string>
     <string name="settings_haptics_custom_start_footer">Lühike impulss salvestamise alguses. Vaikimisi: 100 ms. Vajutage eelvaate nuppu, et seda tunda.</string>
@@ -807,7 +773,6 @@
     <string name="duration_picker_helper_hint">Puudutage väärtust, et see sisestada · 0:00:00 = Ilma taimerita</string>
     <string name="duration_picker_minutes">Minutid</string>
     <string name="duration_picker_seconds">Sekundid</string>
-    <string name="duration_picker_ok">OK</string>
     <string name="seek_amount_footer">Mitu sekundit hüppab otsingu nupp edasi või tagasi.</string>
     <string name="controls_hide_delay_footer">Kui kaua jäävad taasesituse juhtelemendid nähtavaks pärast ekraani puudutamise lõpetamist.</string>
     <string name="background_playback_timer_footer">Peatab taustal taasesituse pärast valitud kestust.</string>
@@ -853,7 +818,6 @@
     <string name="watermark_options_heading">Valikud</string>
     <string name="watermark_style_row_title">Vesimärgi stiil</string>
     <string name="watermark_preview_sample_fadcam">Jäädvustatud FadCamiga - %1$s</string>
-    <string name="watermark_preview_sample_timeonly">%1$s</string>
     <string name="watermark_style_time_fadcam_label">Aeg FadCamiga</string>
     <string name="watermark_style_timeonly_label">Ajatempel</string>
     <string name="watermark_style_badge_label">Ainult brändisilt</string>
@@ -871,12 +835,10 @@
     <string name="helper_location_overlay_short">Lisab ligikaudsed koordinaadid vesimärgi alla.</string>
     <string name="helper_theme_option">Vali teema. Rakendub koheselt.</string>
     <string name="helper_language_option">Vali rakenduse keel.</string>
-    <string name="watermark_disabled_message" translatable="false">Watermark disabled (no watermark will appear in recordings).</string>
     <string name="watermark_custom_text_title">Kohandatud vesimärgi tekst</string>
     <string name="watermark_custom_text_hint">Sisesta kohandatud tekst</string>
     <string name="watermark_custom_text_empty">Pole määratud</string>
     <string name="helper_watermark_custom_text">Lisa kohandatud tekstirida, mis kuvatakse ajatempli ja asukoha all (kui lubatud) sinu vesimärgil.\n\nNäited: ABC-1234 (armatuurlauakaamera), Kaamera nr 3, Konverentsisaal A</string>
-    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <string name="torch_shortcut_short_label">Taskulamp</string>
     <string name="torch_shortcut_long_label">Lülita taskulamp</string>
     <string name="torch_shortcut_disabled">Taskulambi lüliti ei ole hetkel saadaval</string>
@@ -908,9 +870,6 @@
     <string name="arabic_date_full_arabic">Täielik araabia</string>
     <string name="arabic_date_month_arabic_numbers_english">Araabia kuu, inglise numbrid</string>
     <string name="arabic_date_full_english">Täielik inglise</string>
-    <string name="arabic_date_sample_full_arabic">٧ صفر ١٤٤٧</string>
-    <string name="arabic_date_sample_mixed">7 صفر 1447</string>
-    <string name="arabic_date_sample_english">7 Safar 1447</string>
     <string name="arabic_date_description_full_arabic">Täielik araabia (٧ صفر ١٤٤٧)</string>
     <string name="arabic_date_description_mixed">Araabia kuu, inglise numbrid</string>
     <string name="arabic_date_description_english">Täielik inglise</string>
@@ -1032,9 +991,6 @@
     <string name="shortcut_toggle_recording_long">Salvestamise alustamine või lõpetamine</string>
     <string name="shortcut_start_dual">Alusta duaalselt</string>
     <string name="stop_recording">Peata</string>
-    <string name="shortcut_take_photo">Foto</string>
-    <string name="shortcut_take_photo_front">Selfie</string>
-    <string name="shortcut_take_screenshot">FadRec</string>
     <string name="screenshot_capture_saved">Ekraanipilt salvestatud</string>
     <string name="screenshot_capture_failed">Ekraanipildi jäädvustamine nurjus</string>
     <string name="screenshot_capture_system_saved">Süsteem jäädvustas ekraanipildi. Salvestatud süsteemi ekraanipiltidesse.</string>
@@ -1048,7 +1004,6 @@
     <string name="home_icon_picker_title">Avakuva ikoon</string>
     <string name="home_icon_home">Avakuva</string>
     <string name="home_icon_jet">Hävituslennuk</string>
-    <string name="home_icon_pilot">Piloot</string>
     <string name="quick_mute_label">Vaigista</string>
     <string name="quick_unmute_label">Heli sisse</string>
     <string name="grid_lines_subtitle">Kolmikute ruudustik eelvaates</string>
@@ -1080,17 +1035,9 @@
         <item>Pookie Pink</item>
         <item>Snow Veil</item>
     </string-array>
-    <string name="theme_red" translatable="false">Crimson Bloom</string>
-    <string name="theme_gold" translatable="false">Premium Gold</string>
-    <string name="theme_silentforest" translatable="false">Silent Forest</string>
-    <string name="theme_shadowalloy" translatable="false">Shadow Alloy</string>
-    <string name="theme_pookiepink" translatable="false">Pookie Pink</string>
-    <string name="theme_snowveil" translatable="false">Snow Veil</string>
     <string name="stream_view_all_endpoints_desc">Vaata kõiki API lõpp-punkte (GET/POST)</string>
     <string name="stream_uptime_label">Tööaeg</string>
-    <string name="stream_clients_label">Kliendid</string>
     <string name="stream_battery_label">Aku</string>
-    <string name="stream_segments_label">Segmendid</string>
     <string name="stream_network_label">Võrk</string>
     <string name="stream_storage_label">Mälu</string>
     <string name="stream_memory_label">Mälu (RAM)</string>
@@ -1104,12 +1051,10 @@
     <string name="coming_soon_toast">Tulekul! In Sha Allah</string>
     <string name="remote_coming_soon">FadCam\'i kaugjuhtimine on tulekul.</string>
     <string name="remote_feature_description">Paari FadCam kliendid QR-koodi abil turvaliseks kohaliku võrgu kaugjuhtimiseks: alusta/peata salvestamist, eelvaade, suum, vaheta kaamerat ja palju muud — kõik otspunktkrüpteerimisega.</string>
-    <string name="faditor_mini_title">Faditor Mini</string>
     <string name="faditor_mini_coming_soon">Tulekul — kergekaaluline redaktor</string>
     <string name="faditor_mini_subtitle">Lõika ja ekspordi videoid täpsusega</string>
     <string name="faditor_mini_toast">Faditor Mini — tulekul</string>
     <string name="faditor_select_video">Vali video</string>
-    <string name="faditor_editor_title">Faditor Mini</string>
     <string name="faditor_close">Sulge redaktor</string>
     <string name="faditor_undo">Võta tagasi</string>
     <string name="faditor_redo">Tee uuesti</string>
@@ -1126,16 +1071,13 @@
     <string name="faditor_error_no_video">Videot pole valitud</string>
     <string name="faditor_error_picker">Failivalija avamine nurjus</string>
     <string name="faditor_tool_trim">Lõika</string>
-    <string name="faditor_tool_speed">1x</string>
     <string name="faditor_tool_muted">Vaigistatud</string>
     <string name="faditor_tool_sound">Heli</string>
     <string name="faditor_speed_title">Esituskiirus</string>
     <string name="faditor_speed_reset">Lähtesta 1x-le</string>
-    <string name="faditor_volume_title">Helitugevus</string>
     <string name="faditor_volume_warning">Üle 100%% võib halvendada heli kvaliteeti</string>
     <string name="faditor_volume_mute">Vaigista heli</string>
     <string name="faditor_volume_unmute">Heli vaigistus välja</string>
-    <string name="faditor_tool_volume">Helitugevus</string>
     <string name="faditor_tool_rotate">Pööra</string>
     <string name="faditor_tool_flip">Pööra ümber</string>
     <string name="faditor_tool_crop">Lõika välja</string>
@@ -1194,10 +1136,9 @@
     <string name="faditor_export_cancelled">Eksportimine tühistatud</string>
     <string name="faditor_export_failed">Eksportimine nurjus</string>
     <string name="export_eta_seconds">ETA %d s</string>
-    <string name="export_eta_minutes">ETA %d m</string>
+    <string name="export_eta_minutes">ETA %d min</string>
     <string name="export_eta_hours">ETA %d t</string>
     <string name="export_complete">Valmis</string>
-    <string name="export_file_size">%s</string>
     <string name="export_error_hint">Puuduta sulgemiseks</string>
     <string name="export_status">Ekspordi olek</string>
     <string name="faditor_export_info">%1$s • %2$d klippi%3$s • H.264 + AAC</string>
@@ -1241,8 +1182,6 @@
     <string name="faditor_browse_device">Sirvi seadet</string>
     <string name="faditor_no_recordings">Salvestisi ei leitud. Alusta FadCam\'iga salvestamist, et oma videoid siin näha.</string>
     <string name="faditor_video_count">%1$d videot</string>
-    <string name="faditor_fadcam_source">FadCam</string>
-    <string name="faditor_fadrec_source">FadRec</string>
     <string name="faditor_browse_device_desc">Vali mis tahes video oma seadmest</string>
     <string name="faditor_scanning">Salvestiste skannimine…</string>
     <string name="faditor_source_chooser_desc">Vali video galeriist või vali FadCam\'i salvestistest</string>
@@ -1312,11 +1251,9 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="bitrate_save_success">Bitikiirus edukalt salvestatud.</string>
     <string name="bitrate_reset_success">Bitikiirus vaikimisi väärtusele lähtestatud.</string>
     <string name="bitrate_current">Praegune: %1$s Mbps</string>
-    <string name="bitrate_unit">Mbps</string>
     <string name="bitrate_explanation">Mis on bitikiirus?</string>
     <string name="bitrate_explanation_text">Bitikiirus on andmehulk, mida kasutatakse video iga sekundi jaoks. Kõrgem bitikiirus tähendab paremat kvaliteeti, kuid suuremaid faile. Liiga kõrge või madal võib põhjustada probleeme. Vaikimisi väärtused põhinevad professionaalsete kaamerate standarditel.</string>
     <string name="universal_enter_number">Sisesta number</string>
-    <string name="universal_ok">OK</string>
     <string name="universal_enable">Luba</string>
     <string name="universal_disable">Keela</string>
     <string name="delete_video_dialog_title">Kustutada video?</string>
@@ -1445,12 +1382,10 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="applock_verify_to_change">Kinnita praegune PIN</string>
     <string name="applock_verify_to_remove">Kinnita PIN eemaldamiseks</string>
     <string name="applock_verification_canceled">Kinnitamine tühistatud</string>
-    <string name="version_format">v%s</string>
     <string name="edit_with_faditorx">Redigeeri Faditor Mini-ga</string>
     <string name="remote_coming_soon_badge">Tulekul</string>
     <string name="update_sarcastic_heading">📦 Oh vaata, järjekordne uuendus...</string>
     <string name="update_visit_github">Külasta GitHubi</string>
-    <string name="update_version_arrow">  >>  </string>
     <string name="update_variation_1">Ikka veel &lt;font color=\'#E43C3C\'>v%1$s&lt;/font> peal? See on... nostalgiline.&lt;br>Vahepeal on &lt;font color=\'#77DD77\'>v%2$s&lt;/font> väljas ja laineid löömas. Aeg järele jõuda!</string>
     <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> on nii eelmisel hooajal.&lt;br>Vahepeal on &lt;font color=\'#77DD77\'>v%2$s&lt;/font> valmis muljet avaldama uute funktsioonide ja veaparandustega. Uuenda parema kogemuse jaoks!</string>
     <string name="update_variation_3">Sinu rakendus elab minevikus &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>-ga.&lt;br>Vahepeal on &lt;font color=\'#77DD77\'>v%2$s&lt;/font> tulevik — kiirem, targem ja läikivam. Miks mitte liituda?</string>
@@ -1458,36 +1393,10 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="setting_app_icon_title">Rakenduse ikoon</string>
     <string name="setting_eye_color_title">Silmavärv</string>
     <string name="setting_eye_color_desc">Vali avatar silmade helenduse värv</string>
-    <string name="eye_color_white" translatable="false">White</string>
-    <string name="eye_color_ruby" translatable="false">Ruby</string>
-    <string name="eye_color_teal" translatable="false">Cyan</string>
-    <string name="eye_color_violet" translatable="false">Violet</string>
-    <string name="eye_color_cobalt" translatable="false">Cobalt</string>
-    <string name="eye_color_amber" translatable="false">Amber</string>
-    <string name="eye_color_jade" translatable="false">Lime</string>
-    <string name="eye_color_magenta" translatable="false">Magenta</string>
     <string name="setting_header_logo_title">Päise logo</string>
     <string name="setting_header_logo_desc">Vali päise logo stiil</string>
-    <string name="header_logo_default" translatable="false">FadCam</string>
-    <string name="header_logo_avatar" translatable="false">Avatar</string>
     <string name="setting_app_icon_desc">Muuda rakenduse käivitaja ikooni ja nime</string>
     <string name="app_icon_dialog_title">Vali rakenduse ikoon</string>
-    <string name="app_icon_default" translatable="false">FadCam</string>
-    <string name="app_icon_alternative" translatable="false">Camera</string>
-    <string name="app_icon_faded" translatable="false">0xFF0000</string>
-    <string name="app_icon_palestine" translatable="false">I❤️Palestine</string>
-    <string name="app_icon_pakistan" translatable="false">FadCam</string>
-    <string name="app_icon_fadseclab" translatable="false">FadSec Lab</string>
-    <string name="app_icon_nooristic" translatable="false">FadCam ++</string>
-    <string name="app_icon_bat" translatable="false">FadCam</string>
-    <string name="app_icon_redbinary" translatable="false">$ ~/r00t</string>
-    <string name="app_icon_notes" translatable="false">Notes</string>
-    <string name="app_icon_calculator" translatable="false">Calculator</string>
-    <string name="app_icon_clock" translatable="false">Clock</string>
-    <string name="app_icon_weather" translatable="false">Weather</string>
-    <string name="app_icon_football" translatable="false">FootballX 2024</string>
-    <string name="app_icon_car" translatable="false">ClutchX</string>
-    <string name="app_icon_jet" translatable="false">JF-17: ThunderX</string>
     <string name="app_icon_changed">Rakenduse ikoon muudetud</string>
     <string name="app_icon_preview">Rakenduse ikooni eelvaade</string>
     <string name="changelog_label">Mis on uut</string>
@@ -1498,11 +1407,9 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="general">Üldine</string>
     <string name="recording_quick_access">Salvestuse kiirjuurdepääs</string>
     <string name="settings_section_app">Rakendus</string>
-    <string name="settings_notifications_title">Teavitused</string>
     <string name="settings_notifications_subtitle">Salvestamine ja eelseadistus</string>
     <string name="settings_security_title">Turvalisus</string>
     <string name="settings_advanced_subtitle">Motion Lab ja jõukasutaja juhtnupud</string>
-    <string name="fadcrypt_title">FadCrypt</string>
     <string name="fadcrypt_row_subtitle">Krüpteeri ja kaitse oma salvestisi</string>
     <string name="digital_forensics_title">Digitaalne kohtuekspertiis</string>
     <string name="forensic_intelligence_title">Kohtuekspertiisi analüüs</string>
@@ -1605,7 +1512,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     </plurals>
     <string name="forensics_delete_selected_title">Kustutada %1$d valitud tõendit?</string>
     <string name="forensics_delete_selected_helper">Valitud tõendid teisaldatakse prügikasti ja neid saab taastada hiljuti kustutatutest.</string>
-    <string name="forensics_filter_with_count">%1$s (%2$d)</string>
     <string name="forensics_grid_option">Ruudustiku paigutus</string>
     <string name="forensics_grid_helper">Vali, mitu veergu galeriis kuvada.</string>
     <string name="forensics_grid_2">2 veergu</string>
@@ -1641,7 +1547,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="forensics_open_source_video">Ava lähtevideo</string>
     <string name="forensics_evidence_details">Tõendi üksikasjad</string>
     <string name="forensics_detected_label">Tuvastatud: %1$s</string>
-    <string name="forensics_section_actions">Tegevused</string>
     <string name="forensics_section_appearance">Välimus</string>
     <string name="forensics_clip_style_title">Klambri stiil</string>
     <string name="forensics_clip_style_helper">Vali klambri värv galerii kaartide jaoks.</string>
@@ -1683,11 +1588,9 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="storage_value_none">(Puudub)</string>
     <string name="storage_value_selected_folder">Valitud kaust</string>
     <string name="storage_helper_current_custom_prefix">Praegune kohandatud kaust:</string>
-    <string name="storage_helper_current_custom_uri_prefix">URI:</string>
     <string name="storage_icon_description">Mälu ikoon</string>
     <string name="location_icon_description">Asukoha ikoon</string>
     <string name="location_embedding_icon_description">Asukoha lisamise ikoon</string>
-    <string name="app_icon_minimal" translatable="false">FadCam</string>
     <string name="sort_by">Sorteeri</string>
     <string name="records_sort_helper">Vali, kuidas salvestised loendis järjestatakse.</string>
     <string name="records_sort_order_title">Sorteerimise järjekord</string>
@@ -1723,7 +1626,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="notification_hide_stop_button">Peida peatamisnupp</string>
     <string name="notification_hide_stop_button_description">Eemalda peatamisnupp teavitusest</string>
     <string name="notification_stop_button_row_title">Peatamisnupp</string>
-    <string name="notification_stop_button_visible">Nähtav</string>
     <string name="notification_stop_button_hidden">Peidetud</string>
     <string name="notification_custom_title">Kohandatud pealkiri</string>
     <string name="notification_custom_text">Kohandatud tekst</string>
@@ -1732,7 +1634,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="notification_setup_description">Kohanda, kuidas salvestusteavitus kuvatakse</string>
     <string name="notification_setup_save">Salvesta</string>
     <string name="notification_setup_cancel">Tühista</string>
-    <string name="notification_setup_ok">OK</string>
     <string name="notification_channel_recording">%s salvestamine</string>
     <string name="notification_channel_system_updates">Süsteemi uuendused</string>
     <string name="notification_channel_downloads">Allalaadimised</string>
@@ -1751,7 +1652,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="notification_title_syncing">Andmete sünkroonimine</string>
     <string name="notification_title_custom_default">Teavitus</string>
     <string name="universal_play">Esita</string>
-    <string name="universal_pause">Paus</string>
     <string name="universal_playing">Esitamine</string>
     <string name="universal_paused">Peatatud</string>
     <string name="universal_stop">Peata</string>
@@ -1858,14 +1758,9 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="delete_all">Kustuta kõik</string>
     <string name="new_project">Uus projekt</string>
     <string name="delete">Kustuta</string>
-    <string name="fadcam_pro_title">FadCam Pro</string>
     <string name="fadcam_pro_subtitle">Premium funktsioonid täielikuks diskreetsuseks</string>
     <string name="fadcam_pro_get_button">Hangi FadCam Pro</string>
     <string name="fadcam_pro_free">Tasuta</string>
-    <string name="fadcam_pro_column_label">Pro</string>
-    <string name="fadcam_pro_proplus_label">Pro+</string>
-    <string name="fadcam_pro_lab_label">Lab</string>
-    <string name="fadcam_pro_plus_label">Pro</string>
     <string name="fadcam_pro_early_bird">🎉 Tasuta kuni 23. detsembrini 2025! Pärast seda saa eluaegne ligipääs vaid 15 dollari eest.</string>
     <string name="fadcam_pro_paid_offer">Pärast 23. detsembrit 2025 saa eluaegne ligipääs 15 dollari eest — ühekordne makse, igavesed uuendused.</string>
     <string name="fadcam_pro_benefit_early_access">Varajane ligipääs: saa uusim versioon enne avalikku väljalaset</string>
@@ -1958,10 +1853,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="stream_notes_resolution">• Voo suund ja eraldusvõime võetakse sinu tavalistest salvestusseadetest (Video seaded → Eraldusvõime ja suund). Kohanda neid, kui soovid muuta voo mõõtmeid</string>
     <string name="stream_notes_cellular">⚠️ Ainult WiFi piirang: mobiilivõrgud blokeerivad sissetulevad ühendused, seega voogedastus töötab ainult siis, kui sinu telefon ja vaataja on samas WiFi-võrgus.\n\nFadCam Pro+ on eraldi tase ja pole veel saadaval. See võimaldab voogedastust kõikjalt — WiFi või mobiilside — FadCami otsast-otsani krüpteeritud relay-serveri kaudu, ilma portide suunamise või ruuteri muudatusteta.</string>
     <string name="stream_notes_android14_screen">⚠️ Android 14+: Süsteemi piirang takistab salvestamist, kui ekraan on välja lülitatud. Töölahendused: (1) Luba \"Musta ekraani režiim\" seadetes → Turvalisus, või (2) Keela ekraani lukustus (ilma PIN/parool/sõrmejäljeta). Mõlemad võimaldavad sujuvat kaugsalvestamist</string>
-    <string name="cloud_account_button_desc">FadSec Cloud</string>
-    <string name="cloud_button_label">FadSec Cloud</string>
-    <string name="cloud_button_title">FadSec Cloud</string>
-    <string name="cloud_account_title">FadSec Cloud</string>
     <string name="cloud_account_link">Linki seade</string>
     <string name="cloud_account_unlink">Eemalda linkimine</string>
     <string name="cloud_account_connecting">Ühendamine…</string>
@@ -1975,7 +1866,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="cloud_account_link_failed">Seadme linkimine nurjus. Palun proovi uuesti.</string>
     <string name="cloud_account_unlink_confirm">Kas oled kindel, et soovid selle seadme linkimise eemaldada?</string>
     <string name="cloud_account_unlink_success">Seadme linkimine eemaldatud</string>
-    <string name="cloud_account_webview_title">FadSec Cloud</string>
     <string name="cloud_account_login_required">Palun logi sisse, et linkida oma seade</string>
     <string name="cloud_account_helper_text">Eemalda linkimine, et katkestada ühendus oma kontoga. Saad linkida uuesti teise nimega.</string>
     <string name="cloud_streaming_title">Pilve voogedastus</string>
@@ -1992,7 +1882,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="streaming_mode_title">Voogedastuse sihtkoht</string>
     <string name="streaming_mode_local">Kohalik võrk</string>
     <string name="streaming_mode_local_desc">Voogedasta samas WiFi-s olevatesse seadmetesse</string>
-    <string name="streaming_mode_cloud">FadSec Cloud</string>
     <string name="streaming_mode_cloud_desc">Voogedasta kõikjal interneti kaudu</string>
     <string name="streaming_mode_cloud_featured">ESILE TÕSTETUD</string>
     <string name="streaming_mode_link_required">Linki seade, et lubada</string>
@@ -2011,9 +1900,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="fullscreen_label_mirror">Pööra video</string>
     <string name="fullscreen_label_torch">Taskulamp</string>
     <string name="fullscreen_label_shot">Pilt</string>
-    <string name="fullscreen_label_af">AF</string>
-    <string name="fullscreen_label_exposure">EV</string>
-    <string name="fullscreen_label_zoom">Suum</string>
     <string name="front_video_mirror_enable">Luba esikaamera video peegeldamine</string>
     <string name="front_video_mirror_disable">Keela esikaamera video peegeldamine</string>
     <string name="preview_dual_not_supported">Ainult eelvaade töötab ainult esi/taga kaameratega</string>
@@ -2055,7 +1941,7 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="motion_lab_analysis_2_desc">Energiasäästlik, aeglasem reaktsioon.</string>
     <string name="motion_lab_analysis_3_desc">Tasakaalustatud vaikimisi.</string>
     <string name="motion_lab_analysis_5_desc">Kiirem reaktsioon, rohkem CPU.</string>
-    <string name="motion_lab_debounce">Debounce</string>
+    <string name="motion_lab_debounce">Viivitus</string>
     <string name="motion_lab_debounce_hint">Lühike kinnitusviivitus enne salvestamise alustamist. Mõtle sellest kui väikese hetke ootamisest, et kinnitada liikumise reaalsust. Madalam alustab kiiremini, kõrgem väldib valestareid. Hoia umbes 220 ms enamiku ruumide jaoks.</string>
     <string name="motion_lab_post_roll">Järelsalvestus</string>
     <string name="motion_lab_post_roll_hint">Kui kaua salvestamine pärast liikumise lõppemist jätkub. Näide: kui keegi ruumist lahkub, see hoiab salvestamist, et lõpp ei oleks ära lõigatud. Hoia umbes 10 s enamiku ruumide jaoks.</string>
@@ -2083,17 +1969,11 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="motion_lab_info_cd">Motion Lab teave</string>
     <string name="motion_lab_info_title">Automaatne salvestus liikumisel</string>
     <string name="motion_lab_info_body">See on FadCam\'i automaatse liikumissalvestuse funktsioon.\n\nKuidas see lihtsalt töötab:\n- Sinu kaamera jääb aktiivseks ja analüüsib kaadreid seadmes reaalajas.\n- Seadmesisene masinõppe mudel ja liikumisloogika otsivad liikumist.\n- Kui kehtiv liikumine tuvastatakse, salvestamine alustub/jätkub.\n- Salvestamine jätkub seni, kuni liikumine jätkub.\n- Pärast liikumise lõppemist hoiab järelsalvestus veel sinu valitud lisasekundid salvestamist.\n- Seejärel salvestamine peatub ja ootab järgmist liikumissündmust.\n\nKui salvestamine on peatatud, analüüsib rakendus endiselt kaadreid mälus, kuid ei kirjuta uusi videoid enne, kui liikumine uuesti tuvastatakse.\n\nKuidas kasutada (enamik kasutajaid):\n- Hoia kõik valikud vaikimisi väärtustel.\n- Lülita SELLEL ekraanil liikumisandur SISSE.\n- Mine Avalehe vahekaardile ja alusta tavalist salvestamist.\n- Liikumispõhine automaatne salvestus käivitub automaatselt.\n\nLihtne test kaugelt:\n- Lülita SELLEL ekraanil Automaatne taskulamp SISSE.\n- Alusta salvestamist Avalehe vahekaardilt.\n- Aseta telefon lauale või riiulile toa poole kallutatult.\n- Lahku ruumist, seejärel sisene ja kõnni sisse.\n- Taskulambi sisselülitamine aitab sul kaugelt koheselt märgata, et salvestamine algas.\n- Salvestamine jätkub sinu valitud järelsalvestuse kestuse pärast liikumise lõppemist.\n\nVihje: See funktsioon töötab pidevalt, seega väga kõrged täpsemad väärtused võivad suurendada kuumust ja vähendada seadme tervist ajas. Pikkade sessioonide jaoks hoia vaikimisi, kui sul pole konkreetset põhjust.</string>
-    <string name="motion_lab_percent_value">%1$d%%</string>
-    <string name="motion_lab_fps_value">%1$d fps</string>
-    <string name="motion_lab_ms_value">%1$d ms</string>
-    <string name="motion_lab_seconds_value">%1$d s</string>
     <string name="motion_lab_footer">Kohanda ülaltoodud juhtnuppe ainult siis, kui vajad erilist käitumist. Enamike seadistuste jaoks on vaikimisi kõige turvalisem ja usaldusväärsem valik.</string>
     <string name="lab_hide_thumbnails_title">Klassifitseeritud režiim</string>
     <string name="lab_hide_thumbnails_redacted">TSENSEERITUD</string>
     <string name="lab_section_about">Teave</string>
-    <string name="home_sidebar_discord">Discord</string>
     <string name="home_sidebar_discord_sub">Liitu kogukonnaga</string>
-    <string name="home_sidebar_copyright" translatable="false">© FadSec Lab 2024 – 2026</string>
     <string name="privacy_black_mode_title">Privaatsuse must ekraan</string>
     <string name="privacy_black_mode_helper">Kui sinu seade tapab rakenduse taustal, saad kasutada seda funktsiooni, et hoida rakendust esiplaanil töötamas.\n\nMusta ekraani ülekate ilmub, tehes sellest, nagu ekraan oleks välja lülitatud, samal ajal kui salvestamine jätkub.\n\nPuuduta FadCam ikooni avalehe vahekaardi ülemises päises, et seda aktiveerida.</string>
     <string name="privacy_black_mode_enable_title">Luba privaatsuse must režiim</string>
@@ -2130,7 +2010,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="watch_records_empty">Salvestisi pole veel</string>
     <string name="watch_audio_on">Mikrofon sees</string>
     <string name="watch_audio_muted">Vaigistatud</string>
-    <string name="watch_pause_label">Paus</string>
     <string name="watch_resume_label">Jätka</string>
     <string name="watch_pause_desc">Peata või jätka salvestamist</string>
     <string name="watch_fullscreen_label">Vaata</string>
@@ -2148,14 +2027,11 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="screen_rec_settings_subtitle">Kvaliteet, heli ja väljundi seaded</string>
     <string name="screen_rec_resolution">Eraldusvõime</string>
     <string name="screen_rec_framerate">Kaadrisagedus</string>
-    <string name="screen_rec_codec">Koodek</string>
     <string name="note_screen_codec">Vali ekraanikirje koodek\n(Vaikimisi: %1$s)\nNäpunäide: H.265 (HEVC) annab sama kvaliteedi juures väiksemad failid. Kui seadmes pole kasutatavat HEVC-kooderit, salvestab FadCam automaatselt H.264-s.</string>
     <string name="screen_rec_bitrate">Bitikiirus</string>
     <string name="screen_rec_orientation">Suund</string>
-    <string name="screen_rec_bitrate_mode_auto">Automaatne (VBR)</string>
     <string name="screen_rec_bitrate_mode_manual">Manuaalne (CBR)</string>
     <string name="screen_rec_bitrate_helper">VBR kohandub sisu keerukusega. CBR kasutab fikseeritud sihtbitikiirust.</string>
-    <string name="screen_rec_bitrate_range">1 \u2013 50 Mbps</string>
     <string name="screen_rec_bitrate_low_hint">Madalamad väärtused säästavad mälu</string>
     <string name="screen_rec_bitrate_high_hint">Kõrgemad väärtused parandavad kvaliteeti</string>
     <string name="screen_rec_orientation_portrait">Portree</string>
@@ -2165,7 +2041,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="watermark_speed_title">Kiirus (km/h)</string>
     <string name="watermark_speed_off">Väljas</string>
     <string name="watermark_speed_on">Sees — Kiirus GPS satelliidiandmetest</string>
-    <string name="watermark_altitude_title">Kõrgus (m)</string>
     <string name="watermark_altitude_off">Väljas</string>
     <string name="watermark_altitude_on">Sees — Kõrgus GPS satelliitidest</string>
     <string name="watermark_accuracy_title">GPS täpsus (m)</string>
@@ -2195,12 +2070,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="watermark_timezone_format_title">Ajavööndi vorming</string>
     <string name="watermark_timezone_format_gmt_only">Ainult GMT nihe</string>
     <string name="watermark_timezone_format_gmt_name">GMT nihe + Nimi</string>
-    <string name="audio_device_type_wired_headset">Juhtmega peakomplekt</string>
-    <string name="audio_device_type_usb">USB</string>
-    <string name="audio_device_type_usb_headset">USB peakomplekt</string>
-    <string name="audio_device_type_bt_sco">Bluetooth (SCO)</string>
-    <string name="audio_device_type_bt_a2dp">Bluetooth (A2DP)</string>
-    <string name="audio_device_type_ble_headset">BLE peakomplekt</string>
     <string name="audio_device_type_external">Väline mikrofon</string>
     <string name="mini_apps_title">Mini-rakendused</string>
     <string name="mini_apps_subtitle">Kiirutiliidid ja tööriistad</string>
@@ -2234,7 +2103,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="torch_patterns">Mustrid</string>
     <string name="torch_pattern_steady">Püsiv</string>
     <string name="torch_pattern_strobe">Strobo</string>
-    <string name="torch_pattern_sos">SOS</string>
     <string name="torch_pattern_morse">Morse kood</string>
     <string name="torch_status_on">SEES</string>
     <string name="torch_status_off">Väljas</string>
@@ -2257,7 +2125,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="mini_app_sensor_dashboard_feature_gyro">Güroskoop (X, Y, Z)</string>
     <string name="mini_app_sensor_dashboard_feature_mag">Magnetomeetri näidud</string>
     <string name="button_close">Sulge</string>
-    <string name="button_info">Teave</string>
     <string name="button_copy">Kopeeri</string>
     <string name="button_scan_again">Skanni uuesti</string>
     <string name="button_torch">Taskulamp</string>
@@ -2298,7 +2165,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="torch_notification_channel_desc">Teavitus, kui taskulamp põleb</string>
     <string name="torch_notification_title">Taskulamp põleb</string>
     <string name="torch_notification_text">Vajuta väljalülitamiseks</string>
-    <string name="qr_scanner_format_badge">QR-KOOD</string>
     <string name="qr_scanner_hint">Suuna kaamera QR- või vöötkoodile</string>
     <string name="qr_scanner_camera_permission_required">Kaamera luba on vajalik</string>
     <string name="qr_scanner_copied">Kopeeritud lõikelauale</string>
@@ -2352,7 +2218,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
 
     <string name="remote_status">Olek</string>
 
-    <string name="remote_excellent">Suurepärane</string>
 
     <string name="remote_test_now">Testi kohe</string>
 
@@ -2424,7 +2289,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
 
     <string name="remote_choose_orientation">Vali orientatsioon ainult voogedastuseks</string>
 
-    <string name="remote_portrait">Portree</string>
 
     <string name="remote_vertical_orientation">Vertikaalne orientatsioon (9:16)</string>
 
@@ -2442,13 +2306,11 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
 
     <string name="remote_quality_high">Kõrge</string>
 
-    <string name="remote_quality_ultra">Ultra</string>
 
     <string name="remote_event_logs">Sündmuste logid</string>
 
     <string name="remote_client_events">Kliendi sündmused</string>
 
-    <string name="remote_pages">Lehed</string>
 
     <string name="remote_layers">Kihid</string>
 
@@ -2474,9 +2336,7 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
 
     <string name="sidebar_beta_release">Beetaversioon</string>
 
-    <string name="sidebar_fadcam_pro">FadCam Pro</string>
 
-    <string name="badge_new">UUS</string>
 
     <string name="update_pro_title">FadCam Pro uuendus</string>
 
@@ -2500,7 +2360,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
 
     <string name="screen_recording_title">Ekraanisalvestus</string>
     <string name="qs_tile_fadrec_subtitle">Salvesta ekraan</string>
-    <string name="qs_tile_fadrec_label">FadRec</string>
     <string name="qs_tile_fadrec_recording">Salvestamine</string>
     <string name="qs_tile_fadrec_paused">Peatatud</string>
 
@@ -2542,7 +2401,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="remote_mode_stream_save_desc">Voogedasta ja salvesta salvestus mällu</string>
     <string name="remote_not_started">Pole käivitatud</string>
     <string name="remote_uptime_seconds_label">sekundit</string>
-    <string name="remote_uptime_unix_prefix">Unix:</string>
 
     <!-- Battery Info Sheet -->
     <string name="battery_threshold_desc">Kui aku langeb selle protsendini või alla selle, kuvatakse hoiatus</string>
@@ -2569,14 +2427,11 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="battery_estimate_at_100">\u2022 100%% aku juures: ~%.1f tundi</string>
 
     <!-- Home screen camera info -->
-    <string name="home_fps_format">%dfps</string>
     <string name="home_orientation_auto">Automaatne</string>
     <string name="home_orientation_auto_value">Automaatne (%1$s)</string>
-    <string name="home_orientation_portrait">Portree</string>
     <string name="home_orientation_portrait_inverted">Portree (pööratud)</string>
     <string name="home_orientation_landscape">Maastik</string>
     <string name="home_orientation_landscape_inverted">Maastik (pööratud)</string>
-    <string name="home_storage_format">%.2f GB</string>
 
     <!-- Appearance Settings -->
     <string name="settings_appearance_title">Välimus</string>
@@ -2586,7 +2441,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="setting_splash_screen">Avakuva</string>
     <string name="splash_screen_dialog_title">Vali avakuva</string>
     <string name="splash_screen_helper">Vali, mida FadCam käivitamisel näitab.</string>
-    <string name="splash_style_avatar">Fadex</string>
     <string name="splash_style_avatar_desc">Avatar ärkab, jääb magama ja maandub avakuvale</string>
     <string name="splash_style_flag">FadSec Labi lipp</string>
     <string name="splash_style_flag_desc">Klassikaline lipuga avakuva</string>
@@ -2595,11 +2449,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="setting_enabled">Lubatud</string>
     <string name="setting_disabled">Keelatud</string>
     <string name="setting_no_mic_headphones">(Kõrvaklapid ilma mikrofonita)</string>
-    <string name="setting_audio_advanced_summary">%1$d kbps @ %2$d Hz</string>
-    <string name="audio_device_type_wired_headphones">Wired Headphones</string>
-    <string name="audio_device_type_ble_broadcast">BLE Broadcast</string>
-    <string name="audio_device_type_ble_speaker">BLE Speaker</string>
-    <string name="audio_device_type_builtin_mic">Built-in Mic</string>
 
     <!-- Settings titles -->
     <string name="settings_behavior_title">Käitumine</string>
@@ -2610,42 +2459,27 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
 
     <!-- Settings values -->
     <string name="setting_off">Väljas</string>
-    <string name="setting_portrait">Portree</string>
-    <string name="setting_microphone">Mikrofon</string>
     <string name="setting_coordinates_only">Ainult koordinaadid</string>
 
     <!-- About fragment -->
     <string name="about_update_failed">Uuenduste kontrollimine ebaõnnestus. Palun proovi hiljem uuesti.</string>
     <string name="about_beta_available">\n\nBeeta v%s saadaval</string>
     <string name="about_dialog_error">Viga</string>
-    <string name="about_dialog_ok">OK</string>
     <string name="about_get_beta">Hangi beeta</string>
     <string name="about_fadcam_feedback">FadCam tagasiside</string>
 
     <!-- Video split sizes -->
     <string name="video_split_enabled_format">Lubatud (%s)</string>
-    <string name="video_split_size_500mb">500 MB</string>
-    <string name="video_split_size_1gb">1 GB</string>
-    <string name="video_split_size_2gb">2 GB</string>
-    <string name="video_split_size_4gb">4 GB</string>
     <string name="video_split_size_custom_format">Kohandatud (%d MB)</string>
     <string name="video_split_change_format">Muuda tükeldamise suurust (Praegune: %s)</string>
     <string name="video_split_custom_title">Kohandatud tükeldamise suurus (MB)</string>
 
     <!-- Screen recording values -->
-    <string name="screen_rec_resolution_value" translatable="false">1920×1080</string>
-    <string name="screen_rec_framerate_value" translatable="false">30 fps</string>
-    <string name="screen_rec_bitrate_value" translatable="false">8 Mbps</string>
-    <string name="screen_rec_splitting_value_format">%s (FadCam + FadRec)</string>
 
     <!-- Settings home tabs -->
     <string name="settings_tab_all">Kõik</string>
-    <string name="settings_tab_fadcam" translatable="false">FadCam</string>
-    <string name="settings_tab_fadrec" translatable="false">FadRec</string>
 
     <!-- Watermark preview labels -->
-    <string name="watermark_preview_fadcam" translatable="false">FadCam</string>
-    <string name="watermark_preview_fadrec" translatable="false">FadRec</string>
     <string name="settings_location_update_interval_5s">5.0 sekundit</string>
 
     <!-- Annotation toolbar -->
@@ -2676,10 +2510,8 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <!-- Shape picker dialog -->
     <string name="shape_picker_title">📐 Lisa kuju</string>
     <string name="shape_picker_choose_shape">Vali kuju</string>
-    <string name="shape_picker_rectangle">Ristkülik</string>
     <string name="shape_picker_circle">Ring</string>
     <string name="shape_picker_arrow">Nool</string>
-    <string name="shape_picker_triangle">Kolmnurk</string>
     <string name="shape_picker_star">Täht</string>
     <string name="shape_picker_line">Joon</string>
     <string name="shape_picker_fill_shape">Täida kuju</string>
@@ -2805,7 +2637,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="scan_value_copied">Väärtus kopeeritud</string>
 
     <!-- UpdateAvailableBottomSheet -->
-    <string name="update_version_prefix">v</string>
 
     <!-- ClientEventLogsBottomSheet -->
     <string name="events_title">Sündmused: %s</string>
@@ -2892,11 +2723,9 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <!-- Trash: Show in Settings toggle -->
     <string name="trash_show_in_settings_title">Näita Seadetes</string>
     <string name="trash_show_in_settings_desc">Lisab prügikasti rea Seadete lehele kiireks juurdepääsuks</string>
-    <string name="fadcam_full_title">FadCam Power User</string>
+    <string name="fadcam_full_title">FadCam edasijõudnud kasutaja</string>
     <string name="fadcam_full_subtitle">Kaugjuhtimine, liikumissalvestus, forensika ja palju muud. Proovi täisversiooni.</string>
     <string name="github_get_on">Hangi</string>
-    <string name="github_badge_text">GitHub</string>
-    <string name="fadcam_card_title">FadCam</string>
     <string name="app_usage_since_install">Oled FadCami kasutanud juba %1$s</string>
     <string name="app_usage_since_install_title">FadCam on kasutusel olnud</string>
 
@@ -2908,19 +2737,15 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="pro_dossier_eyes_only">KONFIDENTSIAALNE</string>
     <string name="pro_dossier_subject">TEEMA // UUENDUSPROTOKOLL</string>
     <string name="pro_dossier_file_no">TOIMIKU NR</string>
-    <string name="pro_dossier_file_value">FC-PR-%1$02d</string>
     <string name="pro_dossier_clearance">JUURDEPÄÄS</string>
     <string name="pro_dossier_clearance_value">AVALIK / TASUTA</string>
     <string name="pro_dossier_status">STAATUS</string>
     <string name="pro_dossier_status_value">OOTAB KINNITUST</string>
     <string name="pro_dossier_ref">VIIDE: FADSEC/PR-07</string>
-    <string name="pro_dossier_page">LEHT 1/1</string>
     <string name="pro_dossier_drag">LOHISTA UURIMISEKS // ESI</string>
-    <string name="pro_dossier_cycle">TSUKKEL %1$02d/06</string>
     <string name="pro_dossier_after_header">FADSEC LAB // TEGEVUSJÄRGNE ARUANNE</string>
-    <string name="pro_dossier_after_stamp">DEBRIEF</string>
+    <string name="pro_dossier_after_stamp">KOKKUVÕTE</string>
     <string name="pro_dossier_after_subject">TEEMA // NÄDALANE KONTAKT</string>
-    <string name="pro_dossier_after_status">OTSUS</string>
     <string name="pro_dossier_after_status_value">VAJAB KINNITUST</string>
     <string name="pro_dossier_after_ref">VIIDE: FADSEC/PR-07-AAR</string>
     <string name="pro_dossier_got_it">Selge</string>
@@ -2980,15 +2805,12 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="pro_screen_direct_support_desc">Küsi abi arendajalt Discordis.</string>
         <string name="pro_screen_support_title">Muud võimalused toetamiseks</string>
     <string name="pro_screen_support_body">Pro sind ei huvita? Saad FadCami siiski toetada Patreoni või krüptovaluuta annetustega. Iga panus aitab meil luua rohkem vaba avatud lähtekoodiga tarkvara.</string>
-    <string name="pro_screen_patreon_title">Patreon</string>
     <string name="pro_screen_patreon_desc">Ühekordsed annetused või igakuised liikmelisused.</string>
     <string name="pro_screen_crypto_title">Krüptovaluuta annetused</string>
     <string name="pro_screen_crypto_desc">Võta meiega ühendust Discordi või e-posti kaudu.</string>
     <string name="pro_screen_stay_connected_title">Püsi ühenduses</string>
     <string name="pro_screen_stay_connected_body">Küsimused, tagasiside või lihtsalt tere? Meil on hea meel sinust kuulda.</string>
-    <string name="pro_screen_link_discord">Discord</string>
     <string name="pro_screen_link_email">E-post</string>
-    <string name="pro_screen_link_x">X</string>
     <string name="pro_screen_support_email_subject">FadCami toe päring</string>
     <string name="pro_screen_everything">Kõik tasuta funktsioonid</string>
     <string name="pro_screen_everything_desc">Kõik tasuta versiooni funktsioonid on kaasas.</string>
@@ -3023,11 +2845,6 @@ Soovitatav: 192000 bps, 48000 Hz enamikele kasutajatele.</string>
     <string name="pro_screen_scroll_top">Keri üles</string>
     <string name="pro_screen_soon">Varsti</string>
     <string name="pro_screen_soon_legend">Pro+ ja Lab tasemed tulevad varsti.</string>
-    <string name="pro_screen_status_description">%1$s: %2$s</string>
-    <string name="pro_screen_tier">Pro</string>
-    <string name="pro_screen_tier_lab">Lab</string>
-    <string name="pro_screen_tier_plus">Pro+</string>
-    <string name="pro_screen_title">FadCam Pro</string>
     <string name="pro_screen_updates">Varased uuendused</string>
     <string name="pro_screen_updates_desc">Saa uued versioonid umbes 60 päeva enne kõiki teisi.</string>
     <string name="pro_screen_weather">Ilm</string>
@@ -3050,13 +2867,9 @@ Igavesti sinu.</string>
     <string name="pro_showcase_phone_desc">FadSec Labi seadme makett. Ekraanil on kolm Pro rakendust. Pööramiseks lohista küljele.</string>
     <string name="pro_showcase_privacy_mark">Privaatsus disainis</string>
     <string name="pro_showcase_notes_hint">Märkuse lisamiseks kirjuta</string>
-    <string name="pro_showcase_weather_temp">24°</string>
     <string name="pro_showcase_weather_row1">Niiskus</string>
-    <string name="pro_showcase_weather_row1_value">62%</string>
     <string name="pro_showcase_weather_row2">Tuul</string>
-    <string name="pro_showcase_weather_row2_value">8 km/h</string>
     <string name="pro_showcase_restart">Taaskäivita</string>
-    <string name="pro_showcase_torch">Taskulamp</string>
     <string name="pro_showcase_access_title">Kaamera ja mikrofon</string>
     <string name="pro_showcase_access_body">Ilmaäpp kasutab selles eelvaates kaamerat ja mikrofoni. See on FadCami märkamatu teavituse tootedemo – midagi ei salvestata.</string>
     <string name="pro_showcase_access_ok">Selge</string>
@@ -3071,7 +2884,6 @@ Igavesti sinu.</string>
     <string name="pro_showcase_weather_line">Päikeseline · 24°</string>
     <string name="pro_showcase_notif_now">praegu</string>
     <string name="pro_showcase_swipe_unlock">Avamiseks pühkige üles</string>
-    <string name="fadcam_pro_price_amount">$49</string>
     <!-- Onboarding (redesigned) -->
     <string name="permissions_required">Mõned load</string>
     <string name="permissions_description">FadCam vajab videote salvestamiseks ja hoidmiseks mõningaid lube.</string>
@@ -3118,9 +2930,7 @@ Igavesti sinu.</string>
     <string name="onboarding_feature_forensic_desc">Seadmes olev AI tuvastab inimesi ja objekte. Salvestatakse tõendina.</string>
     <string name="onboarding_feature_remote_title">Kaug-CCTV</string>
     <string name="onboarding_feature_remote_desc">Muuda telefon kinnise ringluse televisiooni (CCTV) kaameraks. Edasta otse ja juhti kaugelt.</string>
-    <string name="onboarding_feature_bodycam_solo_title">Bodycam</string>
     <string name="onboarding_feature_bodycam_solo_desc">Kanna seda isikliku turvalisuse ja käed-vabad salvestamise jaoks.</string>
-    <string name="onboarding_feature_dashcam_title">Dashcam</string>
     <string name="onboarding_feature_dashcam_desc">Salvesta tee või motovlogid sujuvalt videostabilisaatoriga.</string>
     <string name="onboarding_scroll_hint">Keri, et näha rohkem</string>
     <string name="onboarding_scroll_short">Keri</string>
@@ -3140,7 +2950,6 @@ Igavesti sinu.</string>
     <string name="onboarding_demo_knife">NUGU</string>
     <string name="onboarding_swipe_instruction">Jätkamiseks pühki</string>
     <string name="onboarding_camera">Kaamera</string>
-    <string name="onboarding_microphone">Mikrofon</string>
     <string name="onboarding_storage">Salvestusruum</string>
     <string name="onboarding_open_settings">Ava seaded</string>
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
@@ -3185,9 +2994,7 @@ Igavesti sinu.</string>
     <string name="watermark_info_title">Vesimärk</string>
     <string name="watermark_info_intro_title">Kaks eraldi vesimärgi seadet</string>
     <string name="watermark_info_intro_body">Selle ekraani vahekaardid ei ole lihtsalt eelvaate lüliti. Igal vahekaardil on oma vesimärgi seaded ja igaüks kehtib ainult selle salvestusliigi kohta.</string>
-    <string name="watermark_info_fadcam_title">FadCam</string>
     <string name="watermark_info_fadcam_body">Kehtib kaamera videote ja kahekamera salvestuste kohta. Sellel vahekaardil tehtud muudatused mõjutavad ainult kaamerasalvestusi.</string>
-    <string name="watermark_info_fadrec_title">FadRec</string>
     <string name="watermark_info_fadrec_body">Kehtib ainult ekraanisalvestuste kohta. Sellel vahekaardil tehtud muudatused mõjutavad ainult ekraanisalvestusi.</string>
     <string name="update_fdroid_note">Paigaldasid F-Droidist? Eira seda — uuendus jõuab F-Droidi mõne päeva jooksul. Paigaldasid GitHubist? Kasuta GitHubi nuppu, et avada väljaannete leht ja uuendada otse.</string>
     <!-- Relative "time ago" labels for record cards. -->
@@ -3217,7 +3024,6 @@ Igavesti sinu.</string>
         <item quantity="other">%d aastat tagasi</item>
     </plurals>
     <string name="lite_promo_header">FadCami väike vend</string>
-    <string name="lite_promo_title">FadCam Lite</string>
     <string name="lite_promo_subtitle">Väiksem FadCam igapäevaseks salvestamiseks. Tasuta, ilma reklaamideta.</string>
     <string name="setting_tab_transition_speed">Vahekaartide ülemineku kiirus</string>
     <string name="helper_tab_transition_speed">Kui kaua vahekaardi vahetuse hämardumine kestab. Vali Väljas koheseks vahetuseks.</string>
@@ -3235,7 +3041,6 @@ Igavesti sinu.</string>
     <string name="assets_ready">Installitud</string>
     <string name="assets_pulse_opencv">Liikumine</string>
     <string name="assets_pulse_ffmpeg">Video</string>
-    <string name="assets_pulse_models">AI</string>
     <string name="assets_pulse_bundled">rakenduses</string>
     <string name="assets_in_apk">Rakenduses sisalduv</string>
     <string name="assets_download">Laadi alla</string>
@@ -3305,12 +3110,8 @@ Igavesti sinu.</string>
     <string name="settings_section_downloads">Allalaadimiste haldur</string>
     <string name="assets_row_meta_installed">%1$s · %2$s seadmes · %3$s</string>
     <string name="assets_row_meta_bundled">%1$s · sisaldub rakenduses · %3$s</string>
-    <string name="assets_pending_progress">%1$d%%</string>
     <string name="assets_used_by">Kasutavad: %1$s</string>
     <string name="assets_subtitle">Mootorid ja mudelid, mida saad lisada või eemaldada</string>
-    <string name="assets_size_download">%1$s MB</string>
-    <string name="assets_size_both">%1$s MB</string>
-    <string name="assets_size_installed">%1$s MB</string>
     <string name="assets_intro">Osa FadCami funktsioone on väljas, kuni lisad siin komponendi. Midagi ei laadita alla enne, kui vajutad Laadi alla. Kõik on avatud lähtekoodiga, avaldatud aadressil [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) koos koostamisretseptiga.</string>
     <string name="assets_source_row_title">Allikas ja litsentsid</string>
     <string name="assets_source_row_subtitle">avaneb GitHubis</string>
@@ -3337,4 +3138,178 @@ Igavesti sinu.</string>
     <string name="shortcut_camera_switch">Vaheta</string>
     <string name="shortcut_camera_switch_long">Vaheta esi- ja tagakaamerat</string>
     <string name="shortcut_purpose_camera_switch">See otsetee vahetab esi- ja tagakaamerat — salvestamise ajal reaalajas või järgmiseks salvestuseks valitud kaamerana.</string>
+
+    <!-- Settings search -->
+    <string name="settings_search_label">Otsi</string>
+    <string name="settings_search_coming_soon">Otsing on tulekul.</string>
+    <string name="prefs_preview_ready">%1$d seadet valmis importimiseks</string>
+
+    <!-- Recording duration options -->
+    <string name="maximum_recording_duration_1_minute">1 minut</string>
+    <string name="maximum_recording_duration_2_minutes">2 minutit</string>
+    <string name="maximum_recording_duration_3_minutes">3 minutit</string>
+    <string name="maximum_recording_duration_4_minutes">4 minutit</string>
+    <string name="maximum_recording_duration_2_hours">2 tundi</string>
+    <string name="maximum_recording_duration_3_hours">3 tundi</string>
+    <string name="maximum_recording_duration_4_hours">4 tundi</string>
+    <string name="maximum_recording_duration_5_hours">5 tundi</string>
+    <string name="duration_picker_selected_caption">Valitud kestus</string>
+    <string name="duration_picker_reset_hours">Lähtesta tunnid</string>
+    <string name="duration_picker_reset_minutes">Lähtesta minutid</string>
+    <string name="duration_picker_reset_seconds">Lähtesta sekundid</string>
+    <string name="duration_unit_days">p</string>
+    <string name="duration_unit_hours">t</string>
+    <string name="duration_unit_minutes">min</string>
+    <string name="duration_unit_seconds">s</string>
+    <string name="quick_countdown_label">Pöördloendus</string>
+    <string name="quick_countdown_desc">Alusta salvestamist pärast pöördloendust</string>
+
+    <!-- Faditor export settings -->
+    <string name="faditor_error_read_video">Seda videot ei saanud lugeda</string>
+    <string name="faditor_delete_last_segment">Ainsat segmenti ei saa kustutada</string>
+    <string name="faditor_export_settings_title">Ekspordi seaded</string>
+    <string name="faditor_export_resolution">Eraldusvõime</string>
+    <string name="faditor_export_quality">Kvaliteet</string>
+    <string name="faditor_export_quality_high">Kõrge</string>
+    <string name="faditor_export_quality_medium">Keskmine</string>
+    <string name="faditor_export_quality_low">Madal</string>
+
+    <!-- Language picker -->
+    <string name="language_change_later_note">Saad seda hiljem seadetes muuta.</string>
+    <string name="open_settings">Ava seaded</string>
+    <string name="onboarding_human_checkbox1">Kasutan FadCami seaduslikult ja austan teiste inimeste privaatsust. Kui ma seda väärkasutan, on see minu vastutus.</string>
+    <string name="onboarding_human_checkbox2">Mind huvitab privaatne ja reklaamivaba kaamera. (Ei ole valikuline)</string>
+    <string name="onboarding_human_checkbox3">Nõustun privaatsuspoliitikaga</string>
+    <string name="onboarding_select_language">Vali oma eelistatud rakenduse keel.</string>
+    <string name="onboarding_or">VÕI</string>
+    <string name="onboarding_and">JA</string>
+    <string name="onboarding_intro_line1">multimeedia salvestaja—</string>
+    <string name="onboarding_intro_line2">taustavideo, ekraan &amp; otsevoog,</string>
+    <string name="onboarding_intro_line3">kaamera kaugjuhtimine,</string>
+    <string name="onboarding_intro_line4">avatud lähtekood. reklaamideta. sinu oma.</string>
+    <string name="onboarding_dossier_meta">AVATUD LÄHTEKOOD · REKLAAMIDETA · JÄLITAMISETA</string>
+    <string name="onboarding_feature_bodycam_title">Kehakaamera &amp; armatuurlauakaamera</string>
+    <string name="onboarding_feature_bodycam_desc">Kanna seda isiklikuks turvalisuseks ja käed-vabad salvestamiseks.</string>
+
+    <!-- Open source licenses -->
+    <string name="open_source_licenses_title">Avatud lähtekoodi litsentsid</string>
+    <string name="open_source_licenses_row_title">Kolmandate osapoolte litsentsid</string>
+    <string name="open_source_licenses_row_subtitle">Teegid, millest see versioon on kokku pandud</string>
+    <string name="open_source_licenses_summary">%1$d teeki, %2$d litsentsitüüpi. Puuduta litsentsi, et seda lugeda.</string>
+    <string name="open_source_licenses_expand">Kuva litsentsi tekst</string>
+    <string name="open_source_licenses_unavailable">Litsentsiteave puudub sellest versioonist.</string>
+    <string name="open_source_licenses_external_terms">Neid tingimusi ei saa rakendusega kaasa panna ja need on saadaval veebis:</string>
+    <string name="open_source_licenses_no_text">Neid tingimusi ei tohi edasi levitada ja veebikoopiat pole salvestatud.</string>
+    <string name="open_source_licenses_footer">FadCam ise on litsentsitud GPL-3.0 alusel. Ülaltoodud teatised hõlmavad kolmandate osapoolte koodi, millele see on ehitatud.</string>
+
+    <!-- Records list density -->
+    <string name="records_hide_details_title">Peida üksikasjad</string>
+    <string name="records_hide_details_desc">Ainult pisipildid</string>
+
+    <!-- Motion Lab analysis resolution -->
+    <string name="motion_lab_analysis_resolution">Analüsaatori eraldusvõime</string>
+    <string name="motion_lab_analysis_resolution_480_hint">Väikseim protsessori koormus. Tabab suuri lähedalasuvaid liikumisi; kaugem detail on jämedam.</string>
+    <string name="motion_lab_analysis_resolution_720_hint">Tasakaalustatud (vaikimisi). Rohkem detaile kaugusel, jäädes samal ajal reaalajas töötama.</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">Peenim detail väikeste või kaugete objektide jaoks. Suurim protsessori koormus; aeglasematel seadmetel võib analüüsi sagedus langeda.</string>
+    <string name="motion_lab_analysis_resolution_hint">Eraldusvõime kaadril, mida liikumistuvastaja analüüsib. Alati analüüsitakse kogu kaamera vaatevälja, muutub ainult valimisruudustik. 720p hoiab kõik nähtava kõrgema analüüsikiirusega; 1080p valib peenema detaili, kuid madalama kiirusega. OpenCV dokumentatsioon peab reaalajas MOG2 taustalahutuse praktiliseks töövahemikuks umbes 300–600 px, seega on mõlemad juba standardist kõrgemal.</string>
+
+    <!-- Motion Lab AI detection interval -->
+    <string name="motion_lab_ai_interval">Tuvastusintervall</string>
+    <string name="motion_lab_ai_interval_hint">Kui sageli objekte ja inimesi tuvastatakse. Automaatne kohandub selle telefoni mõõdetud kiirusega. Fikseeritud väärtust kasutatakse täpselt nii, nagu see on seatud, ja see rakendub kohe.</string>
+    <string name="motion_lab_ai_interval_auto">Automaatne</string>
+    <string name="digital_forensics_slow_device_notice">Selle telefoni GPU kulutab ühe tuvastuse kohta umbes %1$d s, mis on iga kaadri analüüsimiseks liiga aeglane. Tõendeid salvestatakse siiski, lihtsalt harvema sagedusega, nii et sündmus võidakse jäädvustada paar sekundit pärast selle algust. Kui langetad Motion Labi analüüsi eraldusvõime 720p-le ja kasutad mis tahes liikumise päästikut, püsib telefon reageerimisvõimelisena.</string>
+
+    <!-- About / community -->
+    <string name="follow_on_x_sub">Uudised ja uuendused FadSec Labilt</string>
+    <string name="whats_new_discord">Liitu meie Discordi kogukonnaga</string>
+
+    <!-- Torch auto-off timer -->
+    <string name="torchtimer_label">Automaatse väljalülitamise taimer</string>
+    <string name="torchtimer_desc">Välklamp lülitub pärast seatud aega automaatselt välja</string>
+    <string name="torchtimer_off">Väljas</string>
+    <string name="torchtimer_picker_helper">Taimer käivitub ainult siis, kui välklamp on aktiivne</string>
+    <string name="torchtimer_cancel">Tühista taimer</string>
+    <string name="torchtimer_30s">30 sekundit</string>
+    <string name="torchtimer_1m">1 minut</string>
+    <string name="torchtimer_2m">2 minutit</string>
+    <string name="torchtimer_5m">5 minutit</string>
+    <string name="torchtimer_10m">10 minutit</string>
+    <string name="torchtimer_15m">15 minutit</string>
+    <string name="torchtimer_30m">30 minutit</string>
+    <string name="torchtimer_1h">1 tund</string>
+    <string name="torchtimer_custom_title">Määra kohandatud taimer</string>
+    <string name="torchtimer_custom_unit_helper">Vali ajaühik</string>
+    <string name="torchtimer_custom_hint">Sisesta kestus</string>
+    <string name="torchtimer_custom_minutes_example">Näide: 5 tähendab 5 minutit</string>
+    <string name="torchtimer_custom_hours_example">Näide: 2 tähendab 2 tundi</string>
+    <string name="torchtimer_custom_apply">Rakenda</string>
+    <string name="torchtimer_custom_error_positive">Kestus peab olema suurem kui 0</string>
+    <string name="torchtimer_custom_error_invalid">Vigane number</string>
+
+    <!-- FadCam Pro -->
+    <string name="fadcam_pro_eyebrow_compare">Mida Pro lisab</string>
+    <string name="fadcam_pro_eyebrow_offer">Pakkumine</string>
+    <string name="fadcam_pro_eyebrow_benefits">Sisaldub</string>
+    <string name="fadcam_pro_owned_title">„Sul on %1$s“</string>
+    <string name="fadcam_pro_owned_subtitle">See rakendus on juba avatud. Siin on see, mis on aktiivne — ja mida teised astmed lisavad.</string>
+    <string name="fadcam_pro_owned_active">Aktiivne</string>
+    <string name="fadcam_pro_owned_cta">Aktiivne selles seadmes</string>
+    <string name="fadcam_pro_owned_note">Aitäh, et projekti toetad. Küsimus või probleem? Kirjuta meile igal ajal Discordis.</string>
+    <string name="fadcam_pro_other_tiers">Teised astmed</string>
+    <string name="fadcam_pro_offer_badge">Beetaversiooni ajal tasuta</string>
+    <string name="fadcam_pro_offer_price">Eluaegne ligipääs · 49 $ ühekordselt</string>
+    <string name="fadcam_pro_offer_after_beta">Üks makse, kõik tulevased uuendused kaasas.</string>
+    <string name="fadcam_pro_feature_everything_desc">Kõik tasuta rakenduse funktsioonid muutmata kujul.</string>
+    <string name="fadcam_pro_feature_notification_icon_desc">Vaheta salvestusteade neutraalse ikooni vastu.</string>
+    <string name="fadcam_pro_feature_user_icon_desc">Laadi üles oma käivitaja ikoon.</string>
+    <string name="fadcam_pro_feature_app_name_desc">Nimeta rakendus ja selle silt ümber ükskõik milleks.</string>
+    <string name="fadcam_pro_feature_faddrive_desc">Varunda salvestised sinu enda pilvesalvestusse.</string>
+    <string name="fadcam_pro_feature_disguise">Varjatud rakendus</string>
+    <string name="fadcam_pro_feature_disguise_desc">Kasuta FadCami kalkulaatori, märkmete või ilmarakenduse taga.</string>
+    <string name="fadcam_pro_feature_updates">Varajane ligipääs uutele versioonidele</string>
+    <string name="fadcam_pro_feature_updates_desc">Saa väljalasked enne nende avalikuks saamist.</string>
+    <string name="fadcam_pro_feature_support">Otsene arendaja tugi</string>
+    <string name="fadcam_pro_feature_support_desc">Küsi küsimusi või teata probleemidest Discordis.</string>
+    <string name="fadcam_pro_feature_no_ads">Reklaamideta, jälitamiseta</string>
+    <string name="fadcam_pro_feature_no_ads_desc">Kehtib igas astmes, ka tasuta versioonis.</string>
+    <string name="fadcam_pro_chip_updates">Eluaegsed uuendused</string>
+    <string name="fadcam_pro_chip_support">Discordi tugi</string>
+    <string name="fadcam_pro_chip_discreet">Disainilt diskreetne</string>
+    <string name="fadcam_pro_price_pill">ühekordne</string>
+    <string name="fadcam_pro_price_note">Kõik kolm rakendust · eluaegsed uuendused</string>
+    <string name="fadcam_pro_feature_notes">Märkmete rakendus</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam tavalise märkmete rakenduse taga.</string>
+    <string name="fadcam_pro_feature_calc">Kalkulaatori rakendus</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam töötava kalkulaatori taga.</string>
+    <string name="fadcam_pro_feature_weather">Ilmarakendus</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam ilmarakenduse taga.</string>
+    <string name="fadcam_pro_discord_button">Discordi tugi</string>
+    <string name="fadcam_pro_claim_title">Nr 1 taustavideo salvestaja</string>
+    <string name="fadcam_pro_claim_body">Ehitatud krahhikindlale Hybrid MP4 torujuhtmele: sulge rakendus jõuga, kaota aku — salvestis mängib ikka edasi.</string>
+    <string name="fadcam_pro_tile_hybrid_body">Ei lähe kunagi rikki</string>
+    <string name="fadcam_pro_tile_background">Taust</string>
+    <string name="fadcam_pro_tile_background_body">Salvestab lukustatud ekraaniga</string>
+    <string name="fadcam_pro_tile_open">Avatud lähtekood</string>
+    <string name="fadcam_pro_tile_open_body">Avalik kood</string>
+    <string name="fadcam_pro_privacy_title">Disainilt privaatne</string>
+    <string name="fadcam_pro_privacy_body">Ei reklaame, ei jälitajaid, ei kontosid. Sinu salvestised jäävad sinu telefoni — ja krahhikindel Hybrid MP4 torujuhe hoiab need esitatavana ka siis, kui rakendus tapetakse või aku sureb.</string>
+    <string name="fadcam_pro_privacy_offline">Töötab täielikult võrguühenduseta</string>
+    <string name="fadcam_pro_privacy_no_ads">Reklaame, jälitamist ja analüütikat pole</string>
+    <string name="fadcam_pro_privacy_open">Avatud lähtekood — iga rida on avalik</string>
+    <string name="fadcam_pro_entry_point_soon">Tulekul: märkmetel, kalkulaatoril ja ilmal on oma diskreetsed sisenemispunktid, nii et kaamera avaneb otse varjamiskattelt.</string>
+    <string name="watermark_disabled_message" translatable="false">Vesimärk on välja lülitatud (salvestustes vesimärki ei kuvata).</string>
+    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="setting_microphone">Mikrofon</string>
+    <string name="fadrec_audio_source_mic">Mikrofon</string>
+    <string name="onboarding_microphone">Mikrofon</string>
+    <string name="settings_notifications_title">Teavitused</string>
+    <string name="watermark_altitude_title">Kõrgus (m)</string>
+    <string name="stream_segments_label">Segmendid</string>
+    <string name="remote_portrait">Portree</string>
+    <string name="home_orientation_portrait">Portree</string>
+    <string name="setting_portrait">Portree</string>
+    <string name="shape_picker_rectangle">Ristkülik</string>
+    <string name="shape_picker_triangle">Kolmnurk</string>
+    <string name="remote_excellent">Suurepärane</string>
+    <string name="home_elapsed_font_ubuntu">Ubuntu (vaikimisi)</string>
 </resources>
