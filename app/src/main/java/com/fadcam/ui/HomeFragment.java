@@ -4006,7 +4006,9 @@ public class HomeFragment extends BaseFragment {
                     )
                 );
             } else {
-                vibrator.vibrate(android.os.VibrationEffect.createOneShot(50, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+                // VibrationEffect is API 26+. The whole point of this branch is to serve
+                // older devices, so it must use the legacy vibrate(ms) overload.
+                vibrator.vibrate(50);
             }
         }
     }
@@ -4044,7 +4046,9 @@ public class HomeFragment extends BaseFragment {
                 }
                 vibrator.vibrate(effect);
             } else {
-                vibrator.vibrate(android.os.VibrationEffect.createOneShot(50, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+                // VibrationEffect is API 26+. The whole point of this branch is to serve
+                // older devices, so it must use the legacy vibrate(ms) overload.
+                vibrator.vibrate(50);
             }
         }
     }

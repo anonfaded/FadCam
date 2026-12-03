@@ -5169,7 +5169,8 @@ public class RecordsFragment extends BaseFragment implements
                 vibrator.vibrate(VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE));
             } else {
                 // noinspection deprecation
-                vibrator.vibrate(android.os.VibrationEffect.createOneShot(50, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
+                // VibrationEffect needs API 26; this branch exists precisely for older devices.
+                vibrator.vibrate(50);
             }
         }
     }
