@@ -248,7 +248,9 @@ public class ScreenRecordingService extends Service {
         }
 
         Notification notification = createNotification();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        // The type-bearing overload was added in Q (29); on O/P only the two-argument form
+        // exists, so gating it on O would throw on Android 8 and 9.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
         } else {
             startForeground(NOTIFICATION_ID, notification);
@@ -312,7 +314,8 @@ public class ScreenRecordingService extends Service {
         recordingState = ScreenRecordingState.NONE;
         Notification notification = createNotification();
         
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        // Type-bearing overload is API 29+; O/P only have the two-argument form.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIFICATION_ID, notification,
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
                             | locationFgTypeIfNeeded());
@@ -744,7 +747,13 @@ public class ScreenRecordingService extends Service {
                 if (enableAudioForSession) {
                     fgTypes |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
                 }
-                startForeground(NOTIFICATION_ID, createNotification(), fgTypes);
+                // Type-bearing overload is API 29+; guard it instead of calling it
+                // unconditionally, which would fail on Android 7-9.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    startForeground(NOTIFICATION_ID, createNotification(), fgTypes);
+                } else {
+                    startForeground(NOTIFICATION_ID, createNotification());
+                }
                 
                 // Start notification updates
                 startNotificationUpdates();

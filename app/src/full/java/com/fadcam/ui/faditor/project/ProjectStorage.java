@@ -103,8 +103,9 @@ public class ProjectStorage {
             if (!temp.renameTo(file)) {
                 // Rename can fail on some filesystems; fall back to a direct copy.
                 FLog.w(TAG, "Atomic rename failed, copying directly: " + project.getId());
-                java.nio.file.Files.copy(temp.toPath(), file.toPath(),
-                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                // Files.copy requires API 26 but minSdk is 24, and this is exactly the
+                // recovery path that must not fail on an older device. Streams work everywhere.
+                copyFileStreams(temp, file);
                 temp.delete();
             }
             return true;
@@ -435,8 +436,8 @@ public class ProjectStorage {
             out.getFD().sync();
             out.close();
             if (!temp.renameTo(file)) {
-                java.nio.file.Files.copy(temp.toPath(), file.toPath(),
-                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                // Files.copy requires API 26; streams keep the fallback working on 24.
+                copyFileStreams(temp, file);
                 temp.delete();
             }
             FLog.d(TAG, "Saved " + count + " undo history entries for: " + projectId);
@@ -784,4 +785,18 @@ public class ProjectStorage {
             this.videoUri = videoUri;
         }
     }
+
+    /** Copies {@code from} over {@code to} using plain streams (API 24 compatible). */
+    private static void copyFileStreams(java.io.File from, java.io.File to) throws java.io.IOException {
+        try (java.io.InputStream in = new java.io.FileInputStream(from);
+             java.io.OutputStream out = new java.io.FileOutputStream(to, false)) {
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+            }
+            out.flush();
+        }
+    }
+
 }

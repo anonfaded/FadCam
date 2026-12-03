@@ -619,7 +619,7 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
     private TextView ligatureView(@NonNull String ligature, int tint) {
         TextView glyph = new TextView(getContext());
         glyph.setTypeface(Typeface.create(
-                getContext().getResources().getFont(R.font.materialicons), Typeface.NORMAL));
+                androidx.core.content.res.ResourcesCompat.getFont(getContext(), R.font.materialicons), Typeface.NORMAL));
         glyph.setText(ligature);
         glyph.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
         glyph.setTextColor(tint);

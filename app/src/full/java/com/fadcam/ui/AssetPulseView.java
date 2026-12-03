@@ -107,7 +107,7 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         stroke.setStrokeCap(Paint.Cap.ROUND);
         text.setTextAlign(Paint.Align.CENTER);
         text.setTextSize(dp(15f));
-        text.setTypeface(Typeface.create(context.getResources().getFont(R.font.materialicons),
+        text.setTypeface(Typeface.create(androidx.core.content.res.ResourcesCompat.getFont(context, R.font.materialicons),
                 Typeface.NORMAL));
 
         // One blur filter, reused for every lamp. Creating it per draw would be a per-frame
@@ -377,7 +377,7 @@ public class AssetPulseView extends View implements AssetEvents.Listener {
         // Icon, matching the row below. A shared glyph is what lets a user connect the column
         // to the row without reading anything.
         text.setTextSize(dp(17f));
-        text.setTypeface(Typeface.create(getResources().getFont(R.font.materialicons),
+        text.setTypeface(Typeface.create(androidx.core.content.res.ResourcesCompat.getFont(getContext(), R.font.materialicons),
                 Typeface.NORMAL));
         text.setColor(usable || downloading ? withAlpha(accent, 0.95f) : dim);
         // Canvas cannot draw a vector drawable without rasterising it every frame, so the panel
