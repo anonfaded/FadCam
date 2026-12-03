@@ -15,7 +15,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/loading_message"
-            android:text="Checking for updates..."
+            android:text="@string/dialog_checking_for_updates"
             android:textColor="#FFFFFF"
             android:paddingTop="8dp"/>
     </LinearLayout>

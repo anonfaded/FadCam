@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fillViewport="false">
@@ -361,7 +362,7 @@
                 android:id="@+id/batteryEstimateExample1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="• Per-hour consumption: ~7.6%"
+                tools:text="• Per-hour consumption: ~7.6%"
                 android:textSize="10sp"
                 android:textColor="#e6edf3"
                 android:layout_marginBottom="4dp" />
@@ -370,7 +371,7 @@
                 android:id="@+id/batteryEstimateExample2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="• At 100% battery: ~13.1 hours"
+                tools:text="• At 100% battery: ~13.1 hours"
                 android:textSize="10sp"
                 android:textColor="#e6edf3" />
         </LinearLayout>

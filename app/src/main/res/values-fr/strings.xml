@@ -15,16 +15,6 @@ FadCam a été présenté dans les chaînes YouTube populaires comme <font color
     <string name="join_community">Rejoignez la communauté pour obtenir de l\'aide, partager des idées et les mises à jour futur de l\'application</string>
     <string name="privacy_information">Information Confidentialité</string>
     <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\nSous licence GPL-3.0</string>
-    <string name="mainpage_storage_indicator" formatted="false">\n    <![CDATA[
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Disponible :</b></font><br>
-    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>%.2f GB / %.2f GB</font><br><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Durée d\'enregistrement (est.) :</b></font><br>
-    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>FHD: %s<br>HD: %s<br>SD: %s</font><br><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Durée écoulée :</b></font><br>
-    <font color=\'#77DD77\' style=\'font-size:14sp;\'>%02d:%02d</font><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Durée restante :</b></font><br>
-    <font color=\'#E43C3C\' style=\'font-size:14sp;\'>%s</font>
-    ]]>\n</string>
     <string-array name="tips_widget">
         <item>1/11 | Pressez la zone de prévisualisation pour la désactiver.</item>
         <item>2/11 | Pressez le widget date pour sélectionner l\'affichage de l\'horloge.</item>
@@ -38,17 +28,10 @@ FadCam a été présenté dans les chaînes YouTube populaires comme <font color
         <item>10/11 | Vos préférences sont sauvegardées et appliquées de manière transparente.</item>
         <item>11/11 | Besoin d\'aide ? Rejoignez notre Discorde via la section À propos.</item>
     </string-array>
-    <string name="mainpage_video_info" formatted="false">\n <![CDATA[
-    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'><b>Vidéos: </b></font>
-    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%d</font><br>
-    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'><b>Utilisé:</b></font>
-    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%s</font>
-    ]]>\n</string>
     <string name="button_start">Démarrer</string>
     <string name="button_stop">Arrêter</string>
     <string name="button_resume">Reprendre</string>
     <string name="video_recording_started">Enregistrement vidéo commencé</string>
-    <string name="video_recording_stopped">Enregistrement vidéo arrêté</string>
     <string name="video_recording_paused">Enregistrement vidéo en pause</string>
     <string name="video_recording_resumed">Enregistrement de la vidéo repris</string>
     <string name="current_camera">Caméra actuelle </string>
@@ -74,19 +57,11 @@ FadCam a été présenté dans les chaînes YouTube populaires comme <font color
     <string name="resolution_subtitle_current">Fonctionne uniquement avec la caméra actuelle</string>
     <string name="resolution_helper_all">Les résolutions marquées \"Les deux caméras\" sont prises en charge par les deux caméras et permettent le changement de caméra en direct pendant l\'enregistrement. Les résolutions marquées \"Caméra actuelle\" fonctionnent uniquement avec la caméra actuellement sélectionnée.</string>
     <string name="setting_framerate_title">Fréquence d\'Images Vidéo</string>
-    <string name="note_quailty">Choix de la qualité\n(Défaut: HD)</string>
     <string name="note_framerate">Choisir la fréquence d\'images\n(Par défaut: %1$d)</string>
     <string name="note_codec">Choisir le codec
 (Par défaut: %1$s)
 Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de H.264 pour une qualité équivalente. Exemple : Pour FHD, utilisez 8 Mbps au lieu de 16 Mbps.</string>
-    <string name="setting_watermark">Filigrane</string>
-    <string name="note_watermark">Sélectionner l\'option filigrane\n(Défaut: Horodatage avec Fadcam)</string>
-    <string name="note_watermark_extra">Pour une sauvegarde rapide, choisissez \'Aucun\'. Ajouter un filigrane ? Ça vaut la peine d\'attendre, juste un peu plus pour traiter !</string>
-    <string name="setting_location_title">Données localisation</string>
-    <string name="note_location">Inclure les données de localisation dans le filigrane. \nNécessite le GPS activé \n(Défaut: Désactivé)</string>
-    <string name="note_location_extra">Activez le GPS du téléphone pour ajouter des données de latitude et de longitude au filigrane.</string>
     <string name="button_setting_review">Écrire un Avis 🌟</string>
-    <string name="dialog_clock_title">Choisir l\'affichage de l\'horloge</string>
     <string name="dialog_clock_timeonly">Heure seulement</string>
     <string name="dialog_clock_englishtime">Date Anglaise avec l\'heure</string>
     <string name="ui_preview_area">Zone Prévisualisation</string>
@@ -133,11 +108,8 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
         <item>Vérifiez le dépôt officiel GitHub pour les mises à jour.</item>
         <item> </item>
     </string-array>
-    <string name="dialog_welcome_title">Bienvenue sur FadCam !</string>
     <string name="note_under_dev">Important: Cette application est en cours de développement. De nouvelles fonctionnalités sont ajoutées régulièrement.</string>
-    <string name="stay_updated_title">Restez à jour :</string>
     <string name="button_readme_github">Dépôt GitHub</string>
-    <string name="community_title">Rejoignez notre communauté :</string>
     <string name="discord_title">Serveur Discord</string>
     <string name="thankyou_msg">Merci d\'utiliser FadCam !</string>
     <string name="settings_title">Options</string>
@@ -145,31 +117,23 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="array_watermark_timeonly">Horodatage</string>
     <string name="array_watermark_nomark">Aucun</string>
     <string name="toast_video_not_found">Erreur : Vidéo introuvable</string>
-    <string name="toast_video_saved">Vidéo enregistrée dans le dossier FadCam dans Téléchargements</string>
-    <string name="toast_video_save_fail">Échec de sauvegarde de la vidéo</string>
     <string name="rename_video_title">Renommer la vidéo</string>
     <string name="rename_video_hint">Entrez un nouveau nom</string>
     <string name="toast_rename_name_empty">Nom ne peut pas être vide</string>
     <string name="toast_rename_failed">Échec du renommage de la vidéo</string>
     <string name="toast_rename_success">Vidéo renommée avec succès</string>
-    <string name="toast_rename_bad_video">Position non valide ou liste vidéo nulle</string>
-    <string name="dialog_del_title">Toujours supprimer ?</string>
-    <string name="dialog_del_notice">Êtes-vous sûr de vouloir supprimer cette vidéo ?</string>
     <string name="dialog_del_confirm">Supprimer</string>
     <string name="dialog_multi_video_del_title">Éradiquer vidéo(s)? 💣💣</string>
     <string name="dialog_multi_video_del_note">Êtes-vous absolument, positivement sûr que vous voulez tuer ces vidéos hors de l\'existence ? 🚀💥</string>
     <string name="dialog_multi_video_del_yes">Oui, Tuez-les ! 🌋</string>
     <string name="dialog_multi_video_del_no">Non, Gardez-les ! 😅</string>
     <string name="setting_language_title">Langage de l\'application</string>
-    <string name="note_language">Sélectionner depuis la liste déroulante.\n(Défaut: English)</string>
     <string name="location_permission_title">Permission localisation</string>
     <string name="location_permission_description">Cette application a besoin d\'une autorisation de localisation pour ajouter des données de localisation aux vidéos. S\'il vous plait, accordez la permission.</string>
     <string name="up_to_date">À Jour</string>
     <string name="up_to_date_description">Vous utilisez déjà la dernière version.</string>
     <string name="up_to_date_loading">Vérification des mises à jour…</string>
     <string name="update_available_title">Mise à jour disponible</string>
-    <string name="update_available_message">Une nouvelle version (%1$s) est disponible. Pour mettre à jour, s\'il vous plait allez sur F-Droid store ou notre dépôt GitHub pour plus de détails.</string>
-    <string name="visit_fdroid">Visiter F-Droid</string>
     <string name="visit_github">Visiter GitHub</string>
     <string name="delete_all_videos_title">Supprimer toutes les vidéos</string>
     <string name="delete_all_videos_description">Êtes-vous sûr de vouloir supprimer toutes les vidéos ?</string>
@@ -180,11 +144,8 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="notification_video_recording_paused_description">Enregistrement en pause</string>
     <string name="notification_video_recording_progress_description">Enregistrement en cours</string>
     <string name="torch_options_title">Options de la lampe torche</string>
-    <string name="torch_select_source">Sélectionnez la source :</string>
     <string name="torch_back">Lampe torche arrière</string>
     <string name="torch_front">Lampe torche avant</string>
-    <string name="torch_apply">Appliquer</string>
-    <string name="torch_cancel">Annuler</string>
     <string name="torch_recording_note">Impossible de changer les options de la lampe torche pendant l\'enregistrement</string>
     <string name="torch_both">Les deux lampes torches</string>
     <string name="back">Arrière</string>
@@ -193,23 +154,17 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="records_options_title">Options d\'Enregistrements</string>
     <string name="setting_theme_title">Thème de l\'Application</string>
     <string name="settings_option_theme">Choisir le Thème</string>
-    <string name="settings_theme_changed">Thème modifié. Application des changements…</string>
-    <string name="note_theme">Choisissez votre thème d\'application préféré</string>
     <!-- App Icon Strings -->
     <string name="setting_app_icon_title">Icône de l\'Application</string>
-    <string name="setting_app_icon_desc">Modifier l\'icône et le nom de l\'application dans le lanceur</string>
     <string name="app_icon_dialog_title">Choisir l\'Icône de l\'App</string>
     <string name="app_icon_changed">Icône de l\'application modifiée</string>
     <string name="app_icon_preview">Aperçu de l\'icône de l\'application</string>
     <string name="app_icon_description">Choisissez une icône et un nom pour votre application. Cela changera son apparence sur votre écran d\'accueil.</string>
     <!-- Tab Lock Strings -->
     <string name="setting_applock_title">Verrouillage d\'Onglet</string>
-    <string name="setting_applock_desc">Protégez les onglets sélectionnés avec un code PIN, un mot de passe ou une empreinte. Les onglets protégés se reverrouillent lorsque l’application passe en arrière-plan ou se ferme, et doivent être déverrouillés à nouveau à votre retour.</string>
-    <string name="setting_applock_configure">Configurer</string>
     <string name="applock_dialog_title">Options de Verrouillage d\'Onglet</string>
     <string name="applock_enable">Activer le Verrouillage d\'Onglet</string>
     <string name="applock_disable">Désactiver le Verrouillage d\'Onglet</string>
-    <string name="applock_set_pin">Définir le PIN</string>
     <string name="applock_change_pin">Modifier le verrouillage</string>
     <string name="applock_remove_pin">Supprimer le verrouillage</string>
     <string name="applock_pin_created">PIN créé avec succès</string>
@@ -222,84 +177,38 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="applock_verification_canceled">Vérification annulée</string>
     <!-- Camera Settings -->
     <string name="setting_back_lens_title">Objectif Caméra Arrière</string>
-    <string name="setting_back_lens_note">Utilisez le zoom 0.5x pour grand angle, 2x pour téléobjectif. Le changement est automatique via le zoom.
-(Défaut : Principal)</string>
-    <string name="setting_back_lens_info_single">Objectif principal — utilisez le zoom pour les autres</string>
     <string name="setting_back_lens_info_single_v2">Une seule caméra arrière détectée. Utilisez le zoom (0.5x/2x/5x) pour accéder aux autres objectifs.</string>
     <!-- Video Settings -->
     <string name="setting_video_bitrate_title">Débit Vidéo</string>
-    <string name="button_video_bitrate_settings">Définir le Débit</string>
-    <string name="bitrate_mode_default">Par défaut</string>
     <string name="bitrate_mode_custom">Personnalisé</string>
-    <string name="bitrate_custom_label">Débit Personnalisé:</string>
-    <string name="bitrate_custom_hint">ex. 16 000</string>
-    <string name="bitrate_reset_button">Réinitialiser</string>
-    <string name="bitrate_helper_text">Le débit contrôle la qualité vidéo et la taille du fichier. Plus élevé = meilleure qualité, mais fichiers plus volumineux. Trop élevé ou trop bas peut causer des erreurs d\'enregistrement ou une mauvaise qualité. La plage recommandée dépend de votre appareil et de la résolution sélectionnée. La valeur par défaut ci-dessus est basée sur vos paramètres actuels.</string>
-    <string name="bitrate_info_default">Par défaut: %d Mbps</string>
-    <string name="bitrate_info_custom">Personnalisé: %d Mbps</string>
     <string name="bitrate_info_warning_low">Attention: Le débit est très bas. La qualité vidéo pourrait être médiocre.</string>
     <string name="bitrate_info_warning_high">Attention: Le débit est très élevé. L\'enregistrement pourrait échouer ou surchauffer l\'appareil.</string>
-    <string name="bitrate_info_ok">Le débit est dans la plage recommandée.</string>
-    <string name="bitrate_invalid">Débit non valide. Veuillez entrer une valeur entre %1$d et %2$d Mbps.</string>
-    <string name="bitrate_save_success">Débit enregistré avec succès.</string>
-    <string name="bitrate_reset_success">Débit réinitialisé à la valeur par défaut.</string>
-    <string name="bitrate_current">Actuel: %1$s Mbps</string>
-    <string name="bitrate_explanation">Qu\'est-ce que le débit?</string>
     <string name="bitrate_explanation_text">Le débit est la quantité de données utilisées par seconde de vidéo. Un débit plus élevé signifie une meilleure qualité mais des fichiers plus volumineux. Trop élevé ou trop bas peut causer des problèmes. Les valeurs par défaut sont basées sur les normes de caméras professionnelles.</string>
     <!-- Video Orientation -->
     <string name="setting_video_orientation_title">Orientation Vidéo</string>
-    <string name="setting_video_orientation_summary">Choisissez l\'orientation de vos vidéos. Portrait est idéal pour les réseaux sociaux; Paysage est idéal pour YouTube, présentations, etc.</string>
     <string name="video_orientation_auto">Automatique</string>
     <string name="video_orientation_portrait">Portrait (par défaut)</string>
     <string name="video_orientation_portrait_inverted">Portrait (inversé)</string>
     <string name="video_orientation_landscape">Paysage</string>
     <string name="video_orientation_landscape_inverted">Paysage (inversé)</string>
     <string name="helper_video_orientation">Inversé enregistre à l\'envers et se corrige lorsque le téléphone est monté à l\'envers. Automatique choisit Portrait ou Paysage selon la position du téléphone au début de l\'enregistrement.</string>
-    <!-- Video Splitting -->
-    <string name="video_split_size_summary_mb">Actuel: %1$d MB</string>
-    <string name="video_split_size_summary_gb">Actuel: %1$s GB</string>
     <string name="video_splitting_title">Activer le Fractionnement Vidéo</string>
     <string name="video_splitting_description">Divise automatiquement les enregistrements en fichiers plus petits (Désactivé par défaut). Recommandé: 2 Go pour un bon équilibre. Des préréglages jusqu\'à 4 Go et des tailles personnalisées sont disponibles. Cela aide à gérer les grands enregistrements et évite les limites de taille de fichier de l\'appareil.</string>
-    <!-- Location Settings -->
-    <string name="setting_location_embed_title">Intégrer la Localisation dans les Vidéos</string>
-    <string name="note_location_embed">Ajouter les coordonnées GPS aux métadonnées vidéo (géotags). \nNécessite le GPS activé \n(Par défaut: Désactivé)</string>
-    <string name="note_location_embed_extra">Ajoute des données de localisation directement aux fichiers vidéo, qui peuvent être utilisées par les applications de galerie/cartes pour montrer où les vidéos ont été prises.</string>
-    <string name="location_embedding_enabled">Intégration de la localisation activée</string>
-    <string name="location_permission_granted_manual_toggle">Permission accordée! Vous pouvez maintenant activer les fonctionnalités de localisation dans les paramètres.</string>
-    <string name="allow_location_access">Accorder la Permission</string>
     <string name="location_permission_message">La permission de localisation est nécessaire pour ajouter des coordonnées GPS à vos vidéos. Veuillez accorder la permission pour utiliser cette fonctionnalité.</string>
     <!-- Audio Settings -->
     <string name="setting_audio_title">Enregistrement Audio</string>
-    <string name="note_audio">Activer ou désactiver l\'enregistrement audio pour les vidéos.\n(Par défaut: Activé)</string>
     <string name="button_audio_settings">Paramètres Audio</string>
     <string name="dialog_audio_settings_title">Paramètres Audio</string>
     <string name="dialog_audio_bitrate_label">Débit Audio (bps)</string>
     <string name="dialog_audio_sampling_rate_label">Taux d\'Échantillonnage (Hz)</string>
-    <string name="dialog_audio_reset">Réinitialiser aux Valeurs par Défaut</string>
-    <string name="dialog_audio_save">Enregistrer</string>
-    <string name="dialog_audio_cancel">Annuler</string>
-    <string name="dialog_audio_invalid_bitrate">Débit non valide. Entrez une valeur entre 64000 et 384000.</string>
-    <string name="dialog_audio_invalid_sampling_rate">Taux d\'échantillonnage non valide. Entrez 44100 ou 48000.</string>
     <string name="dialog_audio_settings_summary">Configurez le débit audio et le taux d\'échantillonnage pour une meilleure qualité. Par défaut : 192000 bps, 48000 Hz, Stéréo.</string>
-    <string name="dialog_audio_info_text">• Le Débit (bps) contrôle la qualité audio et la taille du fichier. Des valeurs plus élevées signifient une meilleure qualité mais des fichiers plus volumineux. 192000 est une bonne valeur par défaut pour la plupart des utilisations.
-• Le Taux d\'Échantillonnage (Hz) est le nombre de fois par seconde que l\'audio est capturé. 48000 Hz est standard pour la vidéo, 44100 Hz est courant pour l\'audio.
-
-Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="setting_audio_input_source_title">Source d\'Entrée Audio</string>
     <string name="setting_audio_input_source_status_default">Utilisation actuelle: Microphone du Téléphone</string>
-    <string name="setting_audio_input_source_status_wired">Utilisation actuelle: Microphone Filaire</string>
-    <string name="setting_audio_input_source_status_nowired">Aucun micro filaire détecté</string>
     <string name="audio_input_source_phone">Microphone du Téléphone (Par défaut)</string>
-    <string name="audio_input_source_wired">Microphone Filaire (si connecté)</string>
-    <string name="audio_input_source_wired_not_available">Microphone Filaire (non détecté)</string>
-    <string name="audio_input_source_note">Sélectionnez quel microphone utiliser pour l\'enregistrement audio. Si aucun micro filaire n\'est connecté, le micro du téléphone sera utilisé automatiquement.</string>
-    <string name="audio_input_source_wired_not_connected">Aucun micro filaire détecté. Utilisation du micro du téléphone.</string>
     <string name="audio_input_source_headphones_no_mic">Écouteurs détectés (sans micro)</string>
     <string name="choose">Choisir</string>
     <!-- Debug Settings -->
     <string name="setting_debug_title">Journalisation de Débogage</string>
-    <string name="note_debug">Activer la génération de fichiers journaux de débogage \n(Par défaut: Désactivé)</string>
-    <string name="note_debug_extra">Lorsqu\'activé, un fichier journal de débogage sera créé dans le dossier Téléchargements/FadCam. Cela peut aider à diagnostiquer les problèmes de l\'application.</string>
     <!-- Onboarding Settings -->
     <string name="setting_onboarding_title">Afficher l\'Introduction</string>
     <string name="note_onboarding">Activez pour voir la présentation de l\'application et le guide des permissions la prochaine fois que vous ouvrirez FadCam.</string>
@@ -309,13 +218,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <!-- Storage Location Settings -->
     <string name="storage_location_title">Emplacement de Stockage</string>
     <string name="storage_location_description">Choisissez où enregistrer les vidéos.</string>
-    <string name="storage_location_internal">Stockage interne de l\'application (Par défaut, Privé)</string>
-    <string name="storage_location_custom">Emplacement personnalisé (Carte SD/Autre, Visible dans la Galerie)</string>
-    <string name="storage_location_choose_folder">Choisir un dossier</string>
-    <string name="storage_location_note">Remarque : L\'utilisation d\'emplacements personnalisés rend les vidéos accessibles par d\'autres applications (par ex., Galerie). Le stockage interne les garde privées pour FadCam.</string>
-    <string name="storage_icon_description">Icône de stockage</string>
-    <string name="location_icon_description">Icône de localisation</string>
-    <string name="location_embedding_icon_description">Icône d\'intégration de localisation</string>
     <!-- Camera Messages -->
     <string name="camera_resources_cooldown">Veuillez patienter un moment avant de démarrer un nouvel enregistrement</string>
     <!-- Records Options and Empty State Strings -->
@@ -326,11 +228,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="sort_largest_first">Plus grands fichiers d\'abord</string>
     <string name="no_videos_found">Aucune vidéo trouvée</string>
     <string name="no_recordings_yet">Pas encore d\'enregistrements</string>
-    <!-- Remote Tab Strings -->
-    <string name="remote_access_title">Accès/Contrôle à distance</string>
     <string name="remote_toast_coming_soon">Bientôt disponible ! In Sha Allah</string>
-    <string name="remote_coming_soon">Le contrôle à distance pour FadCam arrive bientôt.</string>
-    <string name="remote_feature_description">Associez les clients FadCam à l\'aide d\'un code QR pour un contrôle à distance sécurisé sur réseau local : démarrer/arrêter l\'enregistrement, prévisualiser, zoomer, changer de caméra, et plus encore—le tout avec un chiffrement de bout en bout.</string>
     <!-- Strings for TrashFragment -->
     <string name="trash_auto_deleted_toast">%1$d élément(s) ancien(s) supprimé(s) automatiquement.</string>
     <string name="trash_empty_toast_message">Aucun élément à supprimer.</string>
@@ -348,14 +246,10 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="universal_delete">Supprimer</string>
     <!-- For TrashFragment - Restore Action -->
     <string name="trash_no_items_selected_toast">Aucun élément sélectionné.</string>
-    <string name="trash_dialog_restore_title">Restaurer la sélection ?</string>
-    <string name="trash_dialog_restore_message">Restaurer %1$d élément(s) dans le dossier public Downloads/FadCam/ ?</string>
     <string name="trash_restore_success_toast">%1$d élément(s) restauré(s).</string>
     <string name="trash_restore_fail_toast">Erreur lors de la restauration des éléments. Certains fichiers peuvent ne pas avoir été restaurés ou la galerie peut ne pas être mise à jour. Vérifiez les autorisations de stockage de l\'application.</string>
-    <string name="trash_restore_cancelled_toast">Restauration annulée.</string>
     <string name="trash_fragment_title_text">Récemment supprimés</string>
     <string name="universal_restore">Restaurer</string>
-    <string name="deleted_item_thumbnail_description">Miniature d\'élément supprimé</string>
     <string name="trash_empty_icon_description">Icône de corbeille vide</string>
     <string name="trash_empty_text">La corbeille est vide.</string>
     <!-- Strings for Trash Auto-Delete Feature -->
@@ -390,12 +284,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="auto_delete_never">Jamais (Suppression manuelle)</string>
     <string name="auto_delete_save_setting">Enregistrer</string>
     <string name="trash_select_all">Tout sélectionner</string>
-    <!-- Adding notification customization strings -->
-    <string name="setting_notification_appearance">Apparence de la notification</string>
-    <string name="note_notification_appearance">Personnaliser l\'apparence de la notification d\'enregistrement\n(Par défaut: FadCam)</string>
-    <string name="hide_stop_button">Masquer le bouton d\'arrêt</string>
-    <string name="note_hide_stop_button">Masquer le bouton d\'arrêt dans la notification\n(Par défaut: Désactivé)</string>
-    <string name="notification_preview">Aperçu de la notification</string>
     <string name="notification_preview_title">Aperçu</string>
     <string name="notification_stop">ARRÊTER</string>
     <string-array name="notification_appearance_options">
@@ -406,10 +294,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
         <item>Sauvegarde</item>
         <item>Personnalisé</item>
     </string-array>
-    <string name="setting_notification_customization_title">Personnalisation des notifications</string>
-    <string name="setting_notification_customization_description">Personnaliser l\'apparence de la notification d\'enregistrement</string>
-    <string name="notification_preset_title">Préréglage de notification</string>
-    <string name="notification_preset_description">Choisir comment la notification apparaît</string>
     <string name="notification_preset_default">Par défaut (Enregistrement)</string>
     <string name="notification_preset_system_update">Mise à jour système</string>
     <string name="notification_preset_downloading">Téléchargement</string>
@@ -417,12 +301,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="notification_preset_custom">Texte personnalisé</string>
     <string name="notification_hide_stop_button">Masquer le bouton d\'arrêt</string>
     <string name="notification_hide_stop_button_description">Retirer le bouton d\'arrêt de la notification</string>
-    <string name="notification_custom_title">Titre personnalisé</string>
-    <string name="notification_custom_text">Texte personnalisé</string>
-    <string name="notification_setup_title">Configuration de la notification</string>
-    <string name="notification_setup_description">Personnaliser l\'apparence de la notification d\'enregistrement</string>
-    <string name="notification_setup_save">Enregistrer</string>
-    <string name="notification_setup_cancel">Annuler</string>
     <string name="notification_settings_saved">Paramètres de notification enregistrés</string>
     <!-- Additional Notification Customization Strings -->
     <string name="notification_channel_recording">%s Enregistrement</string>
@@ -444,21 +322,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="notification_title_custom_default">Notification</string>
     <string name="video_menu_upload_youtube">Importer sur YouTube</string>
     <string name="video_menu_upload_drive">Importer sur Google Drive</string>
-    <string name="toast_no_youtube_app">Application YouTube introuvable</string>
-    <string name="toast_no_drive_app">Application Google Drive introuvable</string>
     <string name="raw_audio_unprocessed_note">L\'audio entièrement brut n\'est pas disponible sur cet appareil. Un mode micro de reconnaissance vocale (VOICE_RECOGNITION) est utilisé à la place, qui désactive la majeure partie du traitement — la différence avec l\'enregistrement normal peut être subtile.</string>
-    <string name="fix_video_menu_title">Réparer la vidéo (Lecture)</string>
-    <string name="fix_video_repairing">Réparation… Cela peut prendre quelques secondes.</string>
-    <string name="fix_video_success">Vidéo réparée ! Enregistrée sous : %1$s</string>
-    <string name="fix_video_fail">Échec de la réparation. Voir les logs pour plus de détails.</string>
-    <string name="fix_video_invalid">Fichier vidéo invalide.</string>
-    <string name="fix_video_file_not_exist">Le fichier n\'existe pas.</string>
-    <string name="fix_video_fixed_exists">Le fichier FIXED_ existe déjà.</string>
-    <string name="fix_video_internal_only">La réparation n\'est prise en charge que pour les fichiers internes ou accessibles.</string>
-    <string name="fix_video_saf_copy_fail">Échec de la copie du fichier SAF pour réparation.</string>
-    <string name="fix_video_saf_write_fail">Impossible d\'écrire le fichier réparé dans le dossier SAF. Enregistré dans le stockage de l\'application.</string>
-    <string name="fix_video_saf_success">Vidéo réparée ! Enregistrée sous : %1$s.</string>
-    <string name="fix_video_saf_export">Exportez ou partagez le fichier réparé depuis le stockage de l\'application si besoin.</string>
     <!-- Tips Navigation Strings -->
     <string name="close">Fermer</string>
     <string name="previous">Précédent</string>
@@ -513,9 +377,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadrec_stop_screen_recording">Arrêter l\'enregistrement d\'écran</string>
 
-    <string name="fadrec_pause_screen_recording">Mettre en pause l\'enregistrement d\'écran</string>
 
-    <string name="fadrec_resume_screen_recording">Reprendre l\'enregistrement d\'écran</string>
 
     <string name="fadrec_screen_recording_started">Enregistrement d\'écran démarré</string>
 
@@ -525,11 +387,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadrec_screen_recording_resumed">Enregistrement d\'écran repris</string>
 
-    <string name="fadrec_notification_title">Enregistrement d\'écran</string>
 
-    <string name="fadrec_notification_recording">Enregistrement de l\'écran…</string>
 
-    <string name="fadrec_notification_paused">Enregistrement en pause</string>
 
 
     <string name="floating_controls_permission_needed">Autorisation de superposition requise</string>
@@ -542,14 +401,12 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="floating_menu_title">Menu rapide</string>
 
-    <string name="floating_menu_start">Démarrer l\'enregistrement</string>
 
     <string name="floating_menu_start_short">Démarrer</string>
 
 
     <string name="floating_menu_resume">Reprendre</string>
 
-    <string name="floating_menu_stop">Arrêter l\'enregistrement</string>
 
     <string name="floating_menu_stop_short">Arrêter</string>
 
@@ -557,7 +414,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="annotation_notification_show_menu">Afficher le menu</string>
 
-    <string name="floating_menu_annotations">Annotations</string>
 
     <string name="recording_controls">Commandes d\'enregistrement</string>
 
@@ -579,11 +435,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadrec_permission_denied">Autorisation d\'enregistrement d\'écran refusée</string>
 
-    <string name="fadrec_mode_title">FadRec • Enregistrement d\'écran</string>
 
-    <string name="fadrec_mute_audio">Couper l\'audio de l\'enregistrement</string>
 
-    <string name="fadrec_unmute_audio">Rétablir l\'audio de l\'enregistrement</string>
 
     <string name="fadrec_mic_permission_needed_title">Autorisation du microphone requise</string>
 
@@ -593,7 +446,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadrec_audio_source_title">Source audio</string>
 
-    <string name="fadrec_audio_source_choose">Choisir la source audio</string>
 
 	<string name="fadrec_audio_source_helper">Choisissez ce que les enregistrements d\'écran capturent comme audio. « Par défaut (routage système) » est recommandé pour les micros USB et filaires — ou choisissez un périphérique précis pour un routage explicite.</string>
 	<string name="fadrec_audio_source_mic_default">Microphone (routage par défaut)</string>
@@ -623,13 +475,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="storage_available_space">Espace restant</string>
 
-    <string name="recording_estimated_time">Temps estimé</string>
 
     <string name="recording_time_left">Temps restant</string>
 
     <string name="recording_elapsed_time">Temps écoulé</string>
 
-    <string name="recording_remaining_time">Temps restant</string>
 
     <string name="home_elapsed_customize_title">Temps écoulé</string>
 
@@ -737,7 +587,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="home_storage_indicator_helper">Choisissez le style utilisé pour visualiser l\'espace disponible.</string>
 
-    <string name="home_storage_indicator_title">Indicateur de stockage</string>
 
     <string name="home_storage_indicator_ring">Anneau (par défaut)</string>
 
@@ -811,7 +660,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="home_cards_fold_toggle">Afficher/masquer les cartes d\'accueil</string>
 
-    <string name="mainpage_recording_to_sd">Enregistrement sur carte SD</string>
 
     <string name="tips_title">Astuces</string>
 
@@ -825,7 +673,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="home_menu">Menu d\'accueil</string>
 
-    <string name="home_sidebar_title">Accueil</string>
 
     <string name="home_options_title">Options d\'accueil</string>
 
@@ -833,7 +680,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="display_settings_title">Affichage</string>
 
-    <string name="video_menu_save_helper_downloads_fadcam">La vidéo sera enregistrée dans Downloads/FadCam</string>
 
     <string name="video_menu_save_copy_or_move_title">Enregistrer dans la galerie</string>
 
@@ -845,7 +691,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="video_menu_save_move_desc">Déplacer le fichier vers Downloads/FadCam (économise de l\'espace)</string>
 
-    <string name="video_menu_save_longpress_helper">Appuyez longuement sur « Enregistrer dans la galerie » pour choisir entre copier et déplacer</string>
 
     <string name="watch_video_saved_toast">Enregistré dans Downloads/FadCam</string>
 
@@ -925,15 +770,10 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_delete_error_invalid_item">Impossible de supprimer l\'un des éléments sélectionnés.</string>
 
-    <string name="records_delete_error_failed_item">Impossible de supprimer %1$s.</string>
 
-    <string name="records_save_error_failed_item">Impossible d\'enregistrer %1$s.</string>
 
-    <string name="records_save_error_create_destination">Impossible de créer le dossier de destination.</string>
 
-    <string name="records_save_error_open_source">Impossible de lire le fichier source.</string>
 
-    <string name="records_save_error_delete_original">Copié, mais impossible de supprimer le fichier d\'origine.</string>
 
     <string name="records_delete_header_default_title">Suppression des enregistrements</string>
 
@@ -996,10 +836,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_save_header_done_body_failed">%1$d élément(s) en échec.</string>
 
-<plurals name="records_delete_header_running_title">
-        <item quantity="one">Deleting %d item</item>
-        <item quantity="other">Deleting %d items</item>
-    </plurals>
 
 <plurals name="records_delete_header_progress_title">
         <item quantity="one">Deleting %1$d of %2$d item</item>
@@ -1027,7 +863,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     </plurals>
 
 
-    <string name="video_menu_copy_filename">Copier le nom du fichier</string>
 
     <string name="video_info_file_name">Nom du fichier</string>
 
@@ -1057,9 +892,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="video_info_no_location">Aucune donnée de localisation</string>
 
-    <string name="video_menu_mark_viewed">Marquer comme vu</string>
 
-    <string name="video_menu_mark_unviewed">Marquer comme non vu</string>
 
     <string name="video_menu_open_with">Ouvrir avec…</string>
 
@@ -1084,7 +917,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="mode_all">Tout</string>
 
 
-    <string name="records_filter_dual">Duo</string>
 
 
 
@@ -1123,11 +955,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_filter_helper_camera_dual">Capturé en mode caméra duo</string>
 
-    <string name="records_filter_helper_dual">Enregistrements caméra duo</string>
 
     <string name="records_filter_helper_screen">Enregistrements d\'écran (FadRec)</string>
 
-    <string name="records_filter_helper_faditor">Vidéos éditées ou exportées (Faditor)</string>
 
     <string name="records_filter_helper_faditor_all">Toutes les sorties Faditor et fichiers associés.</string>
 
@@ -1175,7 +1005,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_batch_save_queued">%1$d tâche(s) d\'enregistrement ajoutée(s) à la file.</string>
 
-    <string name="records_batch_faditor_first_only">Première vidéo ouverte. %1$d sélectionnées ; la file de modification multiple arrive prochainement.</string>
 
     <string name="records_batch_save_copy_helper">Conserve les originaux ; enregistre des copies dans %1$s.</string>
 
@@ -1221,7 +1050,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_batch_merge_done_title">Fusion groupée terminée</string>
 
-    <string name="records_hide_thumbnails_row_title">Masquer</string>
 
     <string name="nav_remote">Télécommande</string>
 
@@ -1239,7 +1067,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="dual_camera_error">Erreur caméra duo : %s</string>
 
-    <string name="dual_camera_not_supported_toast">La caméra duo n\'est pas prise en charge sur cet appareil</string>
 
     <string name="watch_recording_hardware_not_supported">Cet appareil ne dispose pas du matériel caméra/microphone requis pour l\'enregistrement vidéo.</string>
 
@@ -1309,7 +1136,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="dual_cam_info_concurrent_no">Non confirmée</string>
 
-    <string name="dual_cam_info_status_label">État</string>
 
     <string name="dual_cam_info_supported_status">✓ Votre appareil prend en charge l\'enregistrement en caméra duo.</string>
 
@@ -1338,19 +1164,14 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="zoom_slider_helper">Ajustez le niveau de zoom pour l\'enregistrement. Pour les objectifs ultra grand-angle, utilisez l\'option 0,5x.</string>
 
 
-    <string name="note_zoom_ratio">Choisir le rapport de zoom\n(Par défaut : %1$.1fx - aucun zoom)</string>
 
-    <string name="preview_area_title">Zone d\'aperçu</string>
 
-    <string name="preview_state_enable">Activer</string>
 
-    <string name="preview_state_disable">Désactiver</string>
 
     <string name="preview_enabled">Aperçu activé</string>
 
     <string name="preview_disabled">Aperçu désactivé</string>
 
-    <string name="ae_lock_title">Verrouillage AE</string>
 
     <string name="ae_lock_helper">Lorsque cette option est activée, l\'exposition automatique est figée à la luminosité actuelle afin que la caméra ne réajuste plus l\'exposition.</string>
 
@@ -1372,9 +1193,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 
 
-    <string name="quick_speed_option_custom">Personnalisée</string>
 
-    <string name="toast_rename_with_copy">Renommé en %1$s (nom en double)</string>
 
     <string name="rename_layer_title">Renommer le calque</string>
 
@@ -1441,7 +1260,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="prefs_preview_none">Aucun JSON chargé pour l\'instant</string>
 
-    <string name="universal_confirm">Confirmer</string>
 
     <string name="universal_close">Fermer</string>
 
@@ -1456,7 +1274,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="settings_watermark_title">Filigrane</string>
 
     <string name="settings_advanced_title">Avancé</string>
-    <string name="settings_haptics_stop_subtitle">Impulsion plus longue à la fin d\'un enregistrement</string>
     <string name="duration_picker_preview">Aperçu</string>
     <string name="settings_haptics_stop_helper">Impulsion plus longue à la fin d\'un enregistrement. Par défaut : 300 ms.</string>
     <string name="settings_haptics_start_helper">Impulsion courte au début d\'un enregistrement. Par défaut : 100 ms.</string>
@@ -1469,7 +1286,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="settings_haptics_torch_beat2">2e battement (ms)</string>
     <string name="settings_haptics_torch_beat1">1er battement (ms)</string>
     <string name="settings_haptics_torch_custom_title">Durées d\'impulsion de la lampe</string>
-    <string name="settings_haptics_torch_subtitle">Double impulsion quand la lampe s\'allume</string>
     <string name="settings_haptics_torch_title">Raccourci lampe torche</string>
     <string name="settings_haptics_ui_title">Boutons et commandes</string>
     <string name="settings_haptics_ui_subtitle">Lampe torche, changement de caméra, pause/reprise, appuis longs et touches de cartes</string>
@@ -1489,7 +1305,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="settings_haptics_custom_start_footer">Impulsion courte au début d\'un enregistrement. 100 ms par défaut. Appuyez sur le bouton d\'aperçu pour la ressentir.</string>
     <string name="settings_haptics_custom_stop_footer">Impulsion plus longue à la fin d\'un enregistrement. 300 ms par défaut. Appuyez sur le bouton d\'aperçu pour la ressentir.</string>
     <string name="settings_haptics_stop_title">Vibrer à l\'arrêt de l\'enregistrement</string>
-    <string name="settings_haptics_start_subtitle">Impulsion courte au début d\'un enregistrement</string>
     <string name="settings_haptics_start_title">Vibrer au démarrage de l\'enregistrement</string>
     <string name="settings_haptics_title">Retour haptique</string>
     <string name="settings_haptics_subtitle">Contrôlez la vibration et le retour haptique dans toute l\'application.</string>
@@ -1518,9 +1333,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="maximum_recording_duration_30_minutes">30 minutes</string>
     <string name="maximum_recording_duration_1_hour">1 heure</string>
     <string name="maximum_recording_duration_custom">Durée personnalisée</string>
-    <string name="maximum_recording_duration_custom_value">Personnalisée (%1$d min)</string>
     <string name="maximum_recording_duration_custom_title">Durée d\'enregistrement personnalisée</string>
-    <string name="maximum_recording_duration_custom_hint">Heures · Minutes · Secondes</string>
 
     <string name="duration_picker_hours">Heures</string>
     <string name="duration_picker_helper_hint">Touchez une valeur pour la saisir · 0:00:00 = Pas de minuteur</string>
@@ -1539,7 +1352,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="duration_picker_cancel">Annuler</string>
     <string name="quick_timer_label">Minuteur</string>
     <string name="quick_timer_desc">Définir la durée d\'enregistrement maximale</string>
-    <string name="maximum_recording_duration_custom_description">Saisissez un nombre entier de minutes entre 1 et 1440. La valeur personnalisée précédente est conservée.</string>
 
     <string name="row_orientation_title">Orientation</string>
 
@@ -1562,7 +1374,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watermark_style_row_title">Style de filigrane</string>
 
-    <string name="watermark_preview_sample_fadcam">Capturé par FadCam - %1$s</string>
 
 
     <string name="watermark_style_time_fadcam_label">Heure avec FadCam</string>
@@ -1575,7 +1386,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="helper_watermark_preview">Voici comment le filigrane apparaîtra en haut à gauche de votre vidéo enregistrée.\nAnecdote : il suit votre thème.</string>
 
-    <string name="helper_location_watermark_option">Ajouter la localisation de votre appareil en superposition. Nécessite l\'autorisation de localisation.</string>
 
     <string name="location_format_title">Format de localisation</string>
 
@@ -1615,14 +1425,12 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="torch_shortcut_disabled">La bascule de la lampe est actuellement indisponible</string>
 
-    <string name="widgets_helper_text">Épinglez des actions rapides à votre écran d\'accueil pour un accès instantané.</string>
 
     <string name="widgets_pin_unsupported">Votre lanceur ne prend pas en charge l\'épinglage des widgets.</string>
 
     <string name="widget_clock_title">Widget d\'horloge</string>
 <string name="widget_label_clock">Horloge</string>
 
-    <string name="widgets_pin_fallback">Si aucune invite n\'apparaît, appuyez longuement sur votre écran d\'accueil, ouvrez les widgets et ajoutez-le manuellement.</string>
 
     <string name="widget_customize_title">Personnaliser le widget d\'horloge</string>
 
@@ -1646,11 +1454,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="widget_time_format_24h">24 heures (15:30)</string>
 
-    <string name="widget_option_enabled">Activé</string>
 
     <string name="widget_option_disabled">Désactivé</string>
 
-    <string name="widget_background_transparent">Désactivé (transparent)</string>
 
     <string name="widget_date_format_sample">13 août 2025</string>
 
@@ -1658,7 +1464,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="widget_branding_disabled">Désactivée</string>
 
-    <string name="widget_branding_requires_background">Nécessite un fond noir</string>
 
     <string name="arabic_date_format_title">Format de date arabe</string>
 
@@ -1693,7 +1498,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="video_player_settings_title">Paramètres du lecteur vidéo</string>
 
-    <string name="video_player_settings_helper">La vitesse de lecture modifie la vitesse normale de lecture d\'une vidéo. La vitesse rapide est un coup d\'accélération temporaire appliqué pendant l\'appui.</string>
 
     <string name="video_player_settings_subtitle">Lecture et vitesse rapide</string>
 
@@ -1701,13 +1505,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="playback_speed_title">Vitesse de lecture</string>
 
-    <string name="playback_speed_subtitle">Modifier la vitesse de lecture de cette vidéo</string>
 
     <string name="toast_default_playback_speed_set">Vitesse de lecture par défaut définie sur %1$s</string>
 
     <string name="mute_playback_title">Couper le son de lecture</string>
 
-    <string name="mute_playback_subtitle">Lire les vidéos sans son</string>
 
     <string name="mute_playback_helper">Lorsque cette option est activée, les vidéos sont lues en muet par défaut. Vous pouvez la modifier ici ou depuis les paramètres du lecteur vidéo.</string>
 
@@ -1715,7 +1517,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="audio_waveform_title">Forme d\'onde audio</string>
 
-    <string name="audio_waveform_subtitle">Afficher la visualisation audio sur la barre de progression</string>
 
     <string name="waveform_helper_text">Contrôle si la visualisation de la forme d\'onde audio apparaît sur la barre de progression pendant la lecture.</string>
 
@@ -1727,7 +1528,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="records_hide_thumbnails_title">Masquer les miniatures</string>
 
-    <string name="records_hide_thumbnails_subtitle">Afficher une liste minimale sans miniatures</string>
 
     <string name="video_player_settings_helper_player">Vous pouvez aussi modifier ces options ici ou depuis l\'onglet Paramètres.</string>
 
@@ -1737,7 +1537,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="controls_hide_delay_title">Délai de masquage des commandes</string>
 
-    <string name="controls_hide_delay_subtitle">%1$ds</string>
 
     <string name="controls_hide_delay_helper">Choisissez combien de secondes les commandes du lecteur restent visibles avant de se masquer automatiquement.</string>
 
@@ -1773,9 +1572,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="af_manual_description">La mise au point est verrouillée. Touchez l\'aperçu pour faire la mise au point manuellement.</string>
 
-    <string name="tap_to_focus_help">Touchez n\'importe où sur l\'aperçu de la caméra pour faire la mise au point</string>
 
-    <string name="tap_to_focus_instruction">Touchez l\'aperçu pour faire la mise au point</string>
 
     <string name="af_picker_helper">L\'option par défaut est la mise au point automatique continue.</string>
 
@@ -1827,9 +1624,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="timer_custom_placeholder">ex. 5 (minutes)</string>
 
-    <string name="timer_custom_helper_static">Saisissez des minutes (nombre entier). Utilisez le calculateur ci-dessous pour voir les heures/minutes.</string>
 
-    <string name="timer_custom_calc_format">Arrêtera la lecture après %1$s (%2$.2f heures)</string>
 
     <string name="timer_disabled_hint">La lecture en arrière-plan est désactivée — activez « Lire en arrière-plan » pour utiliser le minuteur.</string>
 
@@ -1839,7 +1634,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="shortcuts_customize_dialog_title">Renommer le raccourci</string>
 
-    <string name="shortcuts_customize_dialog_save">Enregistrer</string>
 
     <string name="shortcuts_customize_action_rename">Renommer</string>
 
@@ -1888,7 +1682,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="widget_customize_action_subtitle">Heure, date, options de thème</string>
 
 
-    <string name="start_recording">Démarrer</string>
 
     <string name="shortcut_start_back">Démarrer arrière</string>
 
@@ -1936,7 +1729,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="preview_quick_actions_state_recording_only">Visible uniquement pendant l\'enregistrement</string>
 
-    <string name="warning_temp_file_detail">\n        <![CDATA[\n        <b>NOTE IMPORTANTE :</b><br/>\n        Il s\'agit d\'un fichier <b>non traité</b>. Si l\'application a été interrompue (batterie vide, arrêt forcé), il peut être illisible. Ouvrez-le dans Faditor pour le réparer et l\'exporter.\n        ]]>\n    </string>
 
     <string name="recording_already_active">Un enregistrement est déjà en cours ou en pause.</string>
 
@@ -1972,24 +1764,17 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="stream_data_sent_label">Données envoyées</string>
 
-    <string name="stream_server_url_label">URL du serveur</string>
 
     <string name="stream_server_room_label">Salle de serveurs</string>
 
-    <string name="stream_stream_quality_label">Qualité du flux</string>
 
     <string name="stream_notes_title">Remarques</string>
 
-    <string name="coming_soon_toast">Bientôt disponible ! In Sha Allah</string>
 
 
-    <string name="faditor_mini_coming_soon">Bientôt — éditeur léger</string>
 
-    <string name="faditor_mini_subtitle">Découpez et exportez vos vidéos avec précision</string>
 
-    <string name="faditor_mini_toast">Faditor Mini — bientôt disponible</string>
 
-    <string name="faditor_select_video">Choisir une vidéo</string>
 
 
     <string name="faditor_close">Fermer l\'éditeur</string>
@@ -2008,7 +1793,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_exporting_percent">Exportation… %1$d%%</string>
 
-    <string name="faditor_export_success">Vidéo exportée avec succès</string>
 
     <string name="faditor_export_error">Échec de l\'exportation : %1$s</string>
 
@@ -2031,7 +1815,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_speed_title">Vitesse de lecture</string>
 
-    <string name="faditor_speed_reset">Revenir à 1x</string>
 
 
     <string name="faditor_volume_warning">Au-delà de 100 %%, la qualité audio peut se dégrader</string>
@@ -2059,7 +1842,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_audio_extract_current">Extraire de la vidéo</string>
 
-    <string name="faditor_audio_extract_current_desc">Extraire la piste audio de la vidéo actuelle</string>
 
     <string name="faditor_audio_extracting">Extraction de l\'audio…</string>
 
@@ -2067,7 +1849,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_audio_extract_failed">Impossible d\'extraire l\'audio</string>
 
-    <string name="faditor_audio_added">Audio ajouté à la chronologie</string>
 
     <string name="faditor_audio_no_track">Aucune piste audio trouvée dans cette vidéo</string>
 
@@ -2101,7 +1882,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_crop_title">Rapport de recadrage</string>
 
-    <string name="faditor_crop_free">Libre</string>
 
     <string name="faditor_crop_applied">Recadrage appliqué</string>
 
@@ -2119,7 +1899,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_back_press_exit">Appuyez à nouveau pour quitter l\'éditeur</string>
 
-    <string name="faditor_export_back_confirm">Exportation en cours. Revenir à l\'éditeur ?</string>
 
     <string name="faditor_export_done">Terminé</string>
 
@@ -2131,13 +1910,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_export_complete_summary">Votre vidéo a été enregistrée dans l\'onglet Enregistrements.</string>
 
-    <string name="faditor_export_confirm_title">Exporter la vidéo</string>
 
     <string name="faditor_export_confirm_action">Exporter maintenant</string>
 
     <string name="faditor_export_confirm_subtitle">L\'exportation continuera en arrière-plan</string>
 
-    <string name="faditor_export_confirm_helper">%1$s • %2$d clip(s)%3$s\nL\'exportation s\'exécute en service d\'arrière-plan — vous pouvez fermer l\'application et elle continuera.</string>
 
     <string name="faditor_export_notif_channel">Exportation Faditor</string>
 
@@ -2161,7 +1938,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="export_eta_hours">Restant %d h</string>
 
-    <string name="export_complete">Terminé</string>
 
 
     <string name="export_error_hint">Toucher pour fermer</string>
@@ -2174,33 +1950,21 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_home_tagline">Éditeur vidéo léger</string>
 
-    <string name="faditor_new_project">Nouveau projet</string>
 
     <string name="faditor_start_project">Démarrer un nouveau projet</string>
 
     <string name="faditor_recent_projects">Projets récents</string>
 
-    <string name="faditor_capabilities_title">Ce que vous pouvez faire</string>
 
-    <string name="faditor_feature_trim">Découpe précise</string>
 
-    <string name="faditor_feature_trim_desc">Coupez vos vidéos à l\'image exacte que vous voulez</string>
 
-    <string name="faditor_feature_export">Exportation rapide</string>
 
-    <string name="faditor_feature_export_desc">Exportez en MP4 avec encodage accéléré par le matériel</string>
 
-    <string name="faditor_feature_preview">Aperçu en direct</string>
 
-    <string name="faditor_feature_preview_desc">Lecture instantanée de vos clips découpés</string>
 
-    <string name="faditor_feature_privacy">100 % hors ligne</string>
 
-    <string name="faditor_feature_privacy_desc">Tout le montage se fait localement — aucun envoi, aucun cloud</string>
 
-    <string name="faditor_feature_convert">Conversion intelligente</string>
 
-    <string name="faditor_feature_convert_desc">Convertit automatiquement les enregistrements résistants aux pannes en MP4 à lecture réversible pour une lecture fluide partout</string>
 
     <string name="faditor_select_items">Sélectionner des éléments</string>
 
@@ -2212,7 +1976,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_delete_confirm">Supprimer</string>
 
-    <string name="faditor_version_info">Faditor Mini · Phase 1 · Découpe + exportation</string>
 
     <string name="faditor_empty_title">Aucun projet pour l\'instant</string>
 
@@ -2248,7 +2011,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="faditor_no_recordings">Aucun enregistrement trouvé pour l\'instant. Commencez un enregistrement avec FadCam pour voir vos vidéos ici.</string>
 
-    <string name="faditor_video_count">%1$d vidéo(s)</string>
 
 
 
@@ -2262,11 +2024,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="helper_record_audio">Activer la capture de l\'audio du microphone dans les vidéos.</string>
 
-    <string name="helper_audio_input_source">Choisir le microphone ou la source d\'entrée connecté à utiliser.</string>
 
 <string name="helper_raw_audio">Capture le son brut du micro, sans la réduction de bruit ni l\'équilibrage du volume automatiques du téléphone. Idéal si vous comptez éditer le son vous-même plus tard. S\'applique aux nouveaux enregistrements.</string>
 
-    <string name="helper_audio_advanced">Personnalisez le débit et la fréquence d\'échantillonnage pour équilibrer qualité et taille.</string>
 
     <string name="helper_audio_bitrate_detail">Recommandé : 192000 bps pour une stéréo de haute qualité. Des valeurs plus basses réduisent la taille du fichier mais peuvent dégrader l\'audio.</string>
 
@@ -2286,13 +2046,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="audio_bitrate_recommended_line">Recommandé : 192000 bps</string>
 
-    <string name="helper_location_watermark">Ajoute une superposition de localisation en direct pendant l\'enregistrement.</string>
 
     <string name="helper_location_embed">Intègre les coordonnées GPS dans les métadonnées de la vidéo (géotag).</string>
 
     <string name="video_setting_location_embed_title">Intégrer les métadonnées de lieu</string>
 <string name="setting_video_stabilization_title">Stabilisation vidéo</string>
-<string name="setting_not_supported">Non pris en charge sur cet appareil</string>
 <string name="video_stabilization_footer">Stabilise vos vidéos en compensant les mouvements de main grâce à la stabilisation électronique (EIS) et optique (OIS). Une petite partie du cadre est recadrée pour y parvenir.</string>
     <string name="video_stabilization_unsupported_banner">Stabilisation : non prise en charge sur ton téléphone patate. C\'est la faute du matériel, pas la nôtre.</string>
     <string name="video_stabilization_unsupported_short">Non pris en charge</string>
@@ -2314,19 +2072,13 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="delete_video_dialog_message">Voulez-vous vraiment supprimer %1$s ?</string>
 
-    <string name="delete_video_progress">Suppression de %1$s…</string>
 
-    <string name="delete_video_success_toast">« %1$s » supprimé.</string>
 
-    <string name="delete_video_fail_toast">Impossible de supprimer « %1$s ».</string>
 
-    <string name="delete_video_cancelled_toast">Suppression annulée.</string>
 
     <string name="delete_video_error_null_toast">Erreur : impossible de supprimer un élément nul.</string>
 
-    <string name="delete_videos_success_toast">Les %1$d vidéos ont été supprimées.</string>
 
-    <string name="delete_videos_partial_success_toast">%1$d vidéo(s) supprimée(s). Impossible d\'en supprimer %2$d.</string>
 
     <string name="delete_videos_log">Suppression de %1$d vidéos sélectionnées…</string>
 
@@ -2344,17 +2096,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="setting_disabled_msg">Désactivé</string>
 
-    <string name="essential_permissions_missing">Des autorisations essentielles manquent. Accordez-les pour continuer.</string>
 
-    <string name="records_search_hint">Rechercher des enregistrements…</string>
 
-    <string name="saf_permission_missing_dialog_instructions">Autorisation SAF manquante. Accordez l\'accès au dossier choisi.</string>
 
-    <string name="saf_permission_missing_dialog_title">Autorisation SAF requise</string>
 
-    <string name="saf_permission_missing_dialog_message_for_start_recording">Pour enregistrer dans un emplacement personnalisé, FadCam a besoin d\'accéder au dossier sélectionné.</string>
 
-    <string name="grant_permission_button">Accorder l\'autorisation</string>
 
     <string name="trash_auto_delete_picker_helper">Choisissez quand les éléments de la corbeille doivent être supprimés automatiquement.</string>
 
@@ -2362,7 +2108,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 
 
-    <string name="choose_language">Choisir la langue</string>
 
 <string name="applock_set_pin_enable">Configurer et activer</string>
 
@@ -2440,7 +2185,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="settings_security_title">Sécurité</string>
 
-    <string name="settings_advanced_subtitle">Motion Lab et contrôles avancés</string>
 <string name="fadcrypt_row_subtitle">Chiffrez et protégez vos enregistrements</string>
 
     <string name="digital_forensics_title">Investigation numérique</string>
@@ -2451,33 +2195,22 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="digital_forensics_enable">Activer l\'investigation numérique</string>
 
-    <string name="digital_forensics_status_enabled">Activé (collecte des métadonnées d\'événements)</string>
 
     <string name="digital_forensics_status_enabled_short">Activé</string>
 
     <string name="digital_forensics_status_disabled">Désactivé</string>
 
-    <string name="digital_forensics_event_person">Événements de personne</string>
 
-    <string name="digital_forensics_event_vehicle">Événements de véhicule</string>
 
-    <string name="digital_forensics_event_pet">Événements d\'animal</string>
 
-    <string name="digital_forensics_event_dangerous_object">Étiquettes d\'objet dangereux</string>
 
     <string name="digital_forensics_overlay">Afficher la superposition IA dans l\'aperçu</string>
 
-    <string name="digital_forensics_daily_summary">Résumé quotidien</string>
 
-    <string name="digital_forensics_heatmap">Analyse par carte de chaleur</string>
 
-    <string name="digital_forensics_discord_alerts">Alertes Discord</string>
 
-    <string name="digital_forensics_coming_soon">Prévu dans une prochaine mise à jour.</string>
 
-    <string name="digital_forensics_coming_soon_short">Bientôt</string>
 
-    <string name="digital_forensics_discord_coming_soon_toast">Les alertes Discord seront ajoutées dans une prochaine mise à jour.</string>
 
     <string name="digital_forensics_helper">L\'investigation numérique comporte deux parties : la superposition dans l\'aperçu en direct et les preuves enregistrées. Si vous ne souhaitez que des étiquettes visuelles en direct, laissez la collecte de preuves désactivée.</string>
 
@@ -2505,29 +2238,19 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="digital_forensics_motion_lab_dependency">Motion Lab est actuellement désactivé. L\'enregistrement d\'investigation dépend de l\'analyse Motion Lab. Activez d\'abord Motion Lab dans Paramètres → Avancé.</string>
 
-    <string name="digital_forensics_person_helper">Enregistre des événements lorsqu\'une personne est détectée pendant les sessions de mouvement. Meilleure option pour la surveillance d\'une pièce et des points d\'entrée.</string>
 
-    <string name="digital_forensics_vehicle_helper">Le marquage des véhicules nécessite un modèle dédié et est encore en cours d\'extension. Laissez ceci désactivé jusqu\'à ce que ce modèle soit disponible.</string>
 
-    <string name="digital_forensics_pet_helper">Le marquage des animaux nécessite un modèle dédié et est encore en cours d\'extension. Activez uniquement si vous testez un support précoce.</string>
 
-    <string name="digital_forensics_dangerous_helper">Le marquage avancé de sécurité est facultatif et strict. Laissez ceci désactivé sauf si vous souhaitez une sensibilité de sécurité élevée.</string>
 
     <string name="digital_forensics_overlay_helper">Lorsque disponible, cela dessine des étiquettes simples dans l\'aperçu en direct afin que vous puissiez voir ce que l\'IA remarque en temps réel. Désactivez si vous préférez un aperçu propre.</string>
 
-    <string name="digital_forensics_daily_helper">Affiche un rapport quotidien simple comme le total des événements et leurs types, afin de revoir rapidement l\'activité sans ouvrir la chronologie.</string>
 
-    <string name="digital_forensics_heatmap_helper">Construit une carte des mouvements à partir des positions détectées. Les zones plus lumineuses indiquent une activité répétée à cet endroit du champ de la caméra.</string>
 
-    <string name="digital_forensics_picker_enabled_desc">Activer cette option.</string>
 
-    <string name="digital_forensics_picker_disabled_desc">Désactiver cette option.</string>
 
     <string name="digital_forensics_picker_switch_label">Activer cette option</string>
 
-    <string name="universal_enabled">Activé</string>
 
-    <string name="universal_disabled">Désactivé</string>
 
     <string name="forensics_events_title">Chronologie des événements</string>
 
@@ -2553,9 +2276,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_insights_subtitle">Analyse des menaces sur 24 heures et rapport de situation.</string>
 
-    <string name="forensics_heatmap_cd">Carte de chaleur d\'activité</string>
 
-    <string name="forensics_heatmap_legend">Les zones plus lumineuses indiquent des mouvements répétés. Les zones sombres indiquent moins d\'activité.</string>
 
     <string name="intel_total_detections">DÉTECTIONS TOTALES</string>
 
@@ -2567,7 +2288,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="intel_zone_analysis">ANALYSE DES ZONES</string>
 
-    <string name="intel_zone_desc">Répartition de l\'activité par secteur du cadre de la caméra</string>
 
     <string name="intel_key_observations">OBSERVATIONS CLÉS</string>
 
@@ -2581,7 +2301,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="intel_no_data">Aucune donnée de renseignement disponible.\nLa surveillance des actifs est active.</string>
 
-    <string name="intel_time_window">Fenêtre de surveillance de 24 heures</string>
 
     <string name="intel_range_24h">24 H</string>
 
@@ -2607,7 +2326,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_frames_hint">Faites glisser les images pour prévisualiser les moments</string>
 
-    <string name="forensics_frames_hint_fallback">Aperçu de secours (les images clés exactes peuvent varier)</string>
 
     <string name="forensics_media_missing">Le média d\'origine est indisponible. Utilisation des preuves enregistrées uniquement.</string>
 
@@ -2629,7 +2347,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_gallery_title">Galerie de preuves</string>
 
-    <string name="forensics_gallery_selected_count">%1$d sélectionné(s)</string>
 
     <string name="forensics_gallery_deleted_toast">%1$d déplacé(s) vers la corbeille • %2$d supprimé(s)</string>
 
@@ -2657,25 +2374,18 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_grid_5">5 colonnes</string>
 
-    <string name="forensics_serial_strip">preuve</string>
 
     <string name="forensics_info_title">Informations sur la preuve</string>
 
     <string name="forensics_info_body">La galerie de preuves conserve les instantanés capturés pendant les sessions d\'enregistrement actives.\n\nLes instantanés sont ajoutés au fur et à mesure de leur capture.</string>
 
-    <string name="forensics_info_helper">Les preuves apparaissent ici dès que des instantanés sont capturés pendant l\'enregistrement.</string>
 
-    <string name="forensics_info_line_1">Les actions sur la vidéo source ne sont disponibles que tant que le lien vers la vidéo d\'origine existe.</string>
 
-    <string name="forensics_info_line_2">Si la vidéo est modifiée ou supprimée, les instantanés restent disponibles comme preuves autonomes.</string>
 
-    <string name="forensics_info_line_3">Utilisez le centre d\'exportation pour regrouper les instantanés et les métadonnées dans une archive.</string>
 
-    <string name="forensics_gallery_sort_event_type">Type d\'événement</string>
 
     <string name="forensics_export_title">Centre d\'exportation</string>
 
-    <string name="forensics_gallery_empty">Aucun instantané de preuve pour les filtres actuels.</string>
 
     <string name="forensics_gallery_empty_title">Le tableau de preuves est vide</string>
 
@@ -2693,9 +2403,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="forensics_export_running">Construction de l\'exportation des preuves…</string>
 
-    <string name="forensics_gallery_source_missing">Vidéo manquante : seules les preuves par instantané sont disponibles.</string>
 
-    <string name="forensics_gallery_stats">Éléments : %1$d • Stockage des instantanés : %2$s</string>
 
     <string name="forensics_export_stats">Prêt à exporter : %1$d instantanés • %2$s</string>
 
@@ -2798,7 +2506,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="view_mode_grid">Grille</string>
 
-    <string name="view_mode_list">Liste</string>
 
     <string name="records_grid_1">1 colonne</string>
 
@@ -2853,21 +2560,16 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="notification_custom_text_placeholder">Description (ex. Mise à jour en cours)</string>
 
-    <string name="camera_resource_cooldown">Les ressources de la caméra sont en cours de libération</string>
 
     <string name="camera_interrupted_title">Enregistrement en pause (caméra utilisée)</string>
 
     <string name="camera_interrupted_description">Une autre application utilise la caméra. L\'enregistrement reprendra automatiquement dès que la caméra sera disponible.</string>
 
-    <string name="camera_reconnected_title">Caméra reconnectée</string>
 
-    <string name="camera_reconnected_description">L\'enregistrement a repris automatiquement</string>
 
-    <string name="camera_reconnection_attempts">Tentative de reconnexion à la caméra…</string>
 
     <string name="camera_reconnection_success">Caméra reconnectée, reprise de l\'enregistrement</string>
 
-    <string name="camera_reconnection_failed">Impossible de se reconnecter à la caméra, poursuite avec des images noires</string>
 
     <string name="camera_error_in_use">La caméra est utilisée par une autre application</string>
 
@@ -2883,7 +2585,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="debug_log_tools_title">Journal de débogage</string>
 
-    <string name="debug_log_tools_subtitle">Prévisualiser, rechercher, partager ou supprimer FADCAM_debug.html</string>
 
     <string name="debug_log_tools_helper">Affiche le fichier journal de débogage (FADCAM_debug.html). Activer la journalisation peut réduire les performances.</string>
 
@@ -2909,7 +2610,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="debug_log_max_lines_title">Lignes de log max</string>
 <string name="debug_log_max_lines_desc">Lignes maximales conservées avant suppression des plus anciennes</string>
 <string name="debug_log_max_lines_current">Actuellement %d lignes (par défaut : 5000)</string>
-<string name="debug_log_max_lines_message">Nombre maximal de lignes conservées dans le fichier de log de débogage avant suppression des plus anciennes. Plage : 100 – 50000.</string>
 
     <string name="scroll_to_top">Défiler en haut</string>
 
@@ -2933,7 +2633,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="restore_confirm_message">Restaurer %1$d élément(s) vers %2$s ?</string>
 
-    <string name="restore_progress_title">Restauration des fichiers</string>
 
     <string name="restore_success_message">%1$d élément(s) restauré(s) avec succès vers %2$s</string>
 
@@ -2955,7 +2654,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="tap_to_add_description">Toucher pour ajouter une description</string>
 
-    <string name="manage_projects">Gérer les projets</string>
 
     <string name="name_your_project">Nommez votre projet</string>
 
@@ -2977,23 +2675,16 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadcam_pro_get_button">Obtenir FadCam Pro</string>
 
-    <string name="fadcam_pro_free">Gratuit</string>
 
 
 
 
 
-    <string name="fadcam_pro_early_bird">🎉 Gratuit jusqu\'au 23 décembre 2025 ! Ensuite, accès à vie pour seulement 15 $.</string>
 
-    <string name="fadcam_pro_paid_offer">Après le 23 décembre 2025, obtenez l\'accès à vie pour 15 $ — paiement unique, mises à jour à vie.</string>
 
-    <string name="fadcam_pro_benefit_early_access">Accès anticipé : recevez la dernière version avant sa publication</string>
 
-    <string name="fadcam_pro_benefit_lifetime_updates">Mises à jour à vie : nouvelles fonctions, améliorations et corrections toujours incluses</string>
 
-    <string name="fadcam_pro_benefit_support">Assistance immédiate : aide directe par tickets sur Discord</string>
 
-    <string name="fadcam_pro_coming_soon">Les fonctions Pro+ et Lab arrivent bientôt : icônes personnalisées, noms d\'application personnalisés et synchronisation cloud FadDrive</string>
 
 <string name="fadcam_pro_support_message">FadCam will always remain free, with no ads and no tracking. I handle the entire project on my own, and it takes ongoing time and work. Upgrading to Pro (currently free) helps support development, and in return I’m able to offer additional value through the Pro features on top of the full free version. Thank you for supporting the project :)</string>
 
@@ -3003,15 +2694,10 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadcam_pro_feature_everything">Tout</string>
 
-    <string name="fadcam_pro_feature_custom_icon">Icône d\'application personnalisée</string>
 
-    <string name="fadcam_pro_feature_notification_icon">Icône de notification discrète</string>
 
-    <string name="fadcam_pro_feature_user_icon">Icône importée par l\'utilisateur</string>
 
-    <string name="fadcam_pro_feature_app_name">Nom d\'application personnalisé</string>
 
-    <string name="fadcam_pro_feature_faddrive">Synchronisation cloud FadDrive</string>
 
 <string name="fadcam_pro_header_button">Obtenir Pro</string>
 
@@ -3023,35 +2709,27 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="codec_switch_and_record">Passer en H.264 et enregistrer</string>
 
-    <string name="codec_switch_cancelled">Changement de codec annulé</string>
 
     <string name="codec_switched_to_h264">✓ Codec changé en H.264. Démarrage de l\'enregistrement…</string>
 
-    <string name="codec_go_to_settings">Aller aux paramètres</string>
 
-    <string name="stream_title">Télécommande</string>
 
     <string name="stream_server_room">Salle de serveurs</string>
 
-    <string name="stream_server_status">État du serveur</string>
 
     <string name="stream_active">Actif</string>
 
     <string name="stream_inactive">Serveur inactif :(</string>
 
-    <string name="stream_idle">Inactif — démarrez un enregistrement pour diffuser</string>
 
     <string name="stream_start_server">Serveur de diffusion</string>
 
-    <string name="stream_url_label">URL du flux</string>
 
-    <string name="stream_copy_url">Copier l\'URL</string>
 
     <string name="stream_url_copied">URL du flux copiée dans le presse-papiers</string>
 
     <string name="stream_recording_mode">Mode d\'enregistrement</string>
 
-    <string name="stream_select_mode">Choisir le mode</string>
 
     <string name="stream_and_save">Diffuser et enregistrer</string>
 
@@ -3061,53 +2739,34 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="stream_and_save_desc">Diffuser et enregistrer dans le stockage</string>
 
-    <string name="stream_save_videos">Enregistré dans le stockage de l\'appareil avec le préfixe Stream_</string>
 
-    <string name="stream_no_save">Segments supprimés automatiquement après diffusion</string>
 
-    <string name="stream_server_health">Santé du serveur</string>
 
-    <string name="stream_uptime">Durée : %1$s</string>
 
-    <string name="stream_connections">Clients : %1$d</string>
 
-    <string name="stream_client_ips">Adresses IP des clients :</string>
 
-    <string name="stream_no_clients">Aucun client connecté</string>
 
-    <string name="stream_fragments">En mémoire : %1$d segments</string>
 
-    <string name="stream_battery">Batterie : %1$d%%</string>
 
-    <string name="stream_recording_mode_label">Mode : %1$s</string>
 
-    <string name="stream_endpoints">Points d\'accès du serveur</string>
 
     <string name="stream_server_url">URL du serveur</string>
 
     <string name="stream_view_all_endpoints">Voir tous les points d\'accès</string>
 
-    <string name="stream_endpoint_root">Racine du serveur (lecteur web)</string>
 
-    <string name="stream_endpoint_hls">URL du flux HLS</string>
 
-    <string name="stream_endpoint_live">Flux en direct (M3U8)</string>
 
-    <string name="stream_endpoint_status">API d\'état (JSON)</string>
 
-    <string name="stream_endpoint_init">Segment d\'initialisation (MP4)</string>
 
-    <string name="stream_endpoint_torch">Bascule de la lampe (POST)</string>
 
     <string name="stream_specs">Caractéristiques du flux</string>
 
     <string name="stream_quality_preset">Préréglage de qualité du flux</string>
 
-    <string name="stream_fps_resolution">Images/s : %1$d • Résolution : %2$dx%3$d</string>
 
     <string name="stream_bitrate">Débit : %1$s</string>
 
-    <string name="stream_codec">Codec : H.264</string>
 
     <string name="stream_instructions">Comment l\'utiliser</string>
 
@@ -3119,11 +2778,10 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="stream_instr_4">4. Le tableau de bord s\'ouvre. Appuyez sur le même bouton de démarrage que pour enregistrer depuis l\'accueil — la vidéo est diffusée vers le tableau de bord et jouée en direct</string>
 
-    <string name="stream_network_info">Un même réseau WiFi est nécessaire pour la diffusion</string>
 
     <string name="battery_estimate_title">Durée de diffusion estimée restante</string>
 
-    <string name="battery_estimate_disclaimer">Basé sur un test réel : 8 heures de diffusion continue avec 61 % de batterie utilisée sur une batterie de 5000 mAh.</string>
+    <string name="battery_estimate_disclaimer">Basé sur un test réel : 8 heures de diffusion continue avec 61%% de batterie utilisée sur une batterie de 5000 mAh. Mettez à jour la capacité de votre appareil ci-dessous pour des estimations personnalisées.</string>
 
     <string name="remote_security_title">Sécurité de la télécommande</string>
 
@@ -3135,11 +2793,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="remote_security_password_desc">Modifier votre mot de passe d\'accès distant</string>
 
-    <string name="remote_security_password_hint">Saisir le nouveau mot de passe</string>
 
     <string name="remote_security_auto_lock">Délai de verrouillage automatique</string>
 
-    <string name="remote_security_auto_lock_desc">Se verrouiller automatiquement après inactivité</string>
 
     <string name="remote_security_logout_all">Déconnecter toutes les sessions</string>
 
@@ -3200,7 +2856,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="cloud_account_unlink_success">Appareil dissocié</string>
 
 
-    <string name="cloud_account_login_required">Veuillez vous connecter pour lier votre appareil</string>
 
     <string name="cloud_account_helper_text">Dissociez pour vous déconnecter de votre compte. Vous pourrez le lier à nouveau sous un autre nom.</string>
 
@@ -3210,7 +2865,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="cloud_streaming_status_on">Envoi vers FadSec Cloud</string>
 
-    <string name="cloud_streaming_not_linked">Liez d\'abord l\'appareil pour activer</string>
 
     <string name="e2e_encryption_title">Chiffrement de bout en bout du flux</string>
 
@@ -3239,7 +2893,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="streaming_mode_link_required">Liez l\'appareil pour activer</string>
 
-    <string name="streaming_mode_stream_url">URL du flux</string>
 
     <string name="streaming_mode_helper">Choisissez comment diffuser votre caméra</string>
 
@@ -3249,7 +2902,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fullscreen_preview_not_recording">Démarrez d\'abord un enregistrement pour utiliser l\'aperçu plein écran</string>
 
-    <string name="fullscreen_preview_tap_hint">Touchez l\'écran pour afficher ou masquer les commandes</string>
 
     <string name="fullscreen_focus_on">Mise au point : ACTIVÉE</string>
 
@@ -3280,11 +2932,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="preview_enable_hint">Maintenez pour réveiller la caméra</string>
 
-    <string name="preview_starting">Démarrage de l\'aperçu en direct…</string>
 
     <string name="fadrec_preview_enable_hint">Maintenez pour afficher l\'aperçu</string>
 
-    <string name="fadrec_preview_not_available">L\'aperçu de l\'écran en direct n\'est pas encore intégré à FadRec</string>
 
     <string name="torch_unavailable">Lampe indisponible pour cette caméra</string>
 
@@ -3308,7 +2958,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 <string name="profiles_title">Profils</string>
 <string name="profiles_row_subtitle">Sauvegarder et charger des réglages d\'enregistrement instantanément</string>
 
-    <string name="motion_lab_enable">Activer l\'enregistrement sur mouvement</string>
 
     <string name="motion_lab_enable_sensor">Activer le capteur de mouvement</string>
 
@@ -3336,11 +2985,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="motion_lab_analysis_helper">How often AI checks the scene every second. More checks react faster, but also use more battery and can heat the phone. For EfficientDet multi-class detection, keep around 6 fps for daily use (5-8 is the reliable zone).</string>
 
-    <string name="motion_lab_analysis_2_desc">Économie d\'énergie, réaction plus lente.</string>
 
-    <string name="motion_lab_analysis_3_desc">Équilibré par défaut.</string>
 
-    <string name="motion_lab_analysis_5_desc">Réaction plus rapide, plus de CPU.</string>
 
     <string name="motion_lab_debounce">Anti-rebond</string>
 
@@ -3406,7 +3052,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="lab_hide_thumbnails_title">Mode classifié</string>
 
-    <string name="lab_hide_thumbnails_redacted">MASQUÉ</string>
 
     <string name="lab_section_about">À propos</string>
 
@@ -3444,7 +3089,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watch_audio_toggle_desc">Activer ou désactiver l\'enregistrement audio</string>
 
-    <string name="watch_cam_flip_desc">Inverser la caméra</string>
 
     <string name="watch_hamburger_desc">Ouvrir le menu</string>
 
@@ -3454,13 +3098,9 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watch_back_desc">Retour</string>
 
-    <string name="watch_audio_label">Audio</string>
 
-    <string name="watch_cam_label">Caméra</string>
 
-    <string name="watch_cam_front">Avant</string>
 
-    <string name="watch_cam_back">Arrière</string>
 
     <string name="watch_remote_title">Télécommande</string>
 
@@ -3470,7 +3110,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watch_settings_title">Paramètres</string>
 
-    <string name="watch_settings_camera">Caméra</string>
 
     <string name="watch_settings_audio">Audio</string>
 
@@ -3509,7 +3148,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="video_moved_to_trash">Vidéo déplacée dans la corbeille</string>
 
-    <string name="watch_fullscreen_hint">La caméra enregistre</string>
 
     <string name="watch_fullscreen_not_recording">Enregistrement inactif</string>
 
@@ -3591,7 +3229,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="watermark_gps_disabled_warning">⚠ Le GPS est désactivé — activez la localisation de l\'appareil pour que cette fonction marche</string>
 
-    <string name="watermark_gps_disabled_home_toast">Les fonctions de filigrane dépendant de la localisation sont activées mais le GPS est désactivé. Activez la localisation de l\'appareil pour qu\'elles fonctionnent.</string>
 
     <string name="watermark_gps_disabled_banner_message">Les fonctions de filigrane dépendant de la localisation n\'apparaîtront pas tant que la localisation de l\'appareil n\'est pas activée</string>
 
@@ -3619,7 +3256,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="mini_apps_title">Mini-applications</string>
 
-<string name="mini_apps_subtitle">Utilitaires et outils rapides</string>
 
 <string name="mini_app_coming_soon">Bientôt</string>
 
@@ -3655,34 +3291,23 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="mini_app_torch_desc">Lampe LED avec motifs</string>
 
-<string name="mini_app_torch_feature_led">Utilise la LED de l\'appareil</string>
 
-<string name="mini_app_torch_feature_screen">Luminosité de l\'écran comme source lumineuse</string>
 
-<string name="mini_app_torch_feature_patterns">Motifs SOS et stroboscopiques</string>
 
-<string name="mini_app_torch_led_title">Lampe LED</string>
 
-<string name="mini_app_torch_led_desc">Contrôlez la lampe LED de votre appareil</string>
 
-<string name="mini_app_torch_screen_title">Lumière d\'écran</string>
 
-<string name="mini_app_torch_screen_desc">Utiliser la luminosité maximale de l\'écran comme source lumineuse</string>
 
 <string name="mini_app_torch_patterns_title">Motifs de flash</string>
 
-<string name="torch_brightness">Luminosité</string>
 
-<string name="torch_color">Couleur</string>
 
-<string name="torch_patterns">Motifs</string>
 
 <string name="torch_pattern_steady">Continu</string>
 
 <string name="torch_pattern_strobe">Stroboscope</string>
 
 
-<string name="torch_pattern_morse">Code Morse</string>
 
 <string name="torch_status_on">ALLUMÉ</string>
 
@@ -3747,7 +3372,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="pattern_sos_desc">Code Morse SOS : 3 courts + 3 longs + 3 courts éclairs</string>
 
-<string name="pattern_morse_desc">Code Morse pour signalement avancé</string>
 
 <string name="torch_timer_label">Minuterie d\'extinction</string>
 
@@ -3885,7 +3509,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="remote_latency_ping">Latence (Ping)</string>
 
-<string name="remote_last_tested">Dernier test : %s</string>
 
 <string name="remote_connected_clients">Clients connectés</string>
 
@@ -3992,10 +3615,7 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 
 
-<string name="update_pro_title">Mise à jour FadCam Pro</string>
-<string name="update_pro_desc">Une nouvelle version de FadCam Pro est disponible.\n\nPour les utilisateurs gratuits, la version stable arrivera dans environ 60 jours. Les utilisateurs Pro reçoivent les mises à jour immédiatement.</string>
 
-<string name="update_get_pro">Obtenir FadCam Pro</string>
 
 <string name="update_maybe_later">Peut-être plus tard</string>
 
@@ -4025,25 +3645,15 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
 <string name="fadmic_coming_soon">FadMic (Enregistrement micro) arrive bientôt !</string>
 
-<string name="toast_stream_server_starting">Serveur de streaming démarrage…</string>
 
-<string name="toast_stream_server_stopped">Serveur de streaming arrêté</string>
 
-<string name="toast_no_cloud_viewers">Aucun spectateur cloud connecté</string>
 
-<string name="toast_no_clients">Aucun client connecté</string>
 
-<string name="toast_device_id_copied">ID de l\'appareil copié</string>
 
-<string name="toast_endpoint_copied">Copié : %s</string>
 
-<string name="toast_battery_set_threshold">Seuil d\'avertissement batterie défini à %s</string>
 
-<string name="toast_battery_set_capacity">Capacité batterie définie à %s</string>
 
-<string name="toast_orientation_set">Orientation déjà définie à %s</string>
 
-    <string name="toast_quality_set">Qualité déjà définie à %s</string>
 
     <!-- Remote Recording Mode -->
     <string name="remote_recording_mode">Mode d\'enregistrement</string>
@@ -4078,8 +3688,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="battery_estimate_per_hour">\u2022 Consommation par heure : ~%.1f%%</string>
     <string name="battery_estimate_at_100">\u2022 À 100%% batterie : ~%.1f heures</string>
 
-    <!-- Home screen camera info -->
-    <string name="home_orientation_auto">Automatique</string>
     <string name="home_orientation_auto_value">Automatique (%1$s)</string>
     <string name="home_orientation_portrait_inverted">Portrait (inversé)</string>
     <string name="home_orientation_landscape">Paysage</string>
@@ -4189,7 +3797,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="annotation_delete_all_btn">Tout supprimer</string>
     <string name="annotation_all_deleted">Tous les projets supprimés</string>
     <string name="annotation_layer_locked">Le calque est verrouillé</string>
-    <string name="annotation_welcome_back">Bon retour !</string>
     <string name="annotation_my_projects">Mes projets</string>
     <string name="annotation_pick_color">Choisir une couleur</string>
     <string name="annotation_shape_added">📐 Forme ajoutée !</string>
@@ -4227,68 +3834,35 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="desc_video_thumbnail">Miniature vidéo</string>
     <string name="desc_zoom_ratio">Ratio de zoom</string>
 
-    <!-- Notification channel names -->
-    <string name="channel_torch_service">Service de lampe torche</string>
-    <string name="channel_security_alarm">Alarme de sécurité</string>
-    <string name="channel_remote_streaming">Streaming à distance</string>
-    <string name="channel_annotation_service">Service d\'annotation</string>
-    <string name="channel_fadcam_file_ops">Opérations de fichiers FadCam</string>
 
-    <!-- ScreenRecordingService -->
     <string name="screen_rec_failed">Échec de l\'enregistrement : %s</string>
     <string name="screen_rec_permission_required">Permission d\'enregistrement d\'écran requise</string>
-    <string name="screen_rec_file_error">Erreur lors de la création du fichier d\'enregistrement d\'écran</string>
     <string name="screen_rec_dir_error">Erreur lors de la création du répertoire d\'enregistrement d\'écran</string>
-    <string name="screen_rec_output_error">Erreur lors de la configuration de la sortie d\'enregistrement d\'écran</string>
-    <string name="screen_rec_start_error">Échec du démarrage de l\'enregistrement d\'écran</string>
-    <string name="screen_rec_codec_error">Erreur MediaCodec lors de l\'enregistrement d\'écran</string>
 
-    <!-- RecordsAdapter -->
-    <string name="records_share_error">Impossible de partager ce fichier</string>
-    <string name="records_open_error">Impossible d\'ouvrir ce fichier</string>
-    <string name="records_trash_error">Impossible de déplacer le fichier vers la corbeille</string>
-    <string name="records_saf_warning">Vous avez sélectionné un répertoire SAF personnalisé — les gestionnaires de fichiers externes peuvent ne pas voir les enregistrements. Pour les rendre visibles, revenez au mode de stockage \'Interne\'.</string>
 
-    <!-- RecordsFragment -->
     <string name="records_processing">Traitement en cours...</string>
-    <string name="records_processing_complete">Traitement terminé</string>
-    <string name="records_processing_failed">Échec du traitement</string>
-    <string name="records_delete_error">Échec de la suppression de l\'enregistrement</string>
-    <string name="records_export_success">Exporté avec succès</string>
     <string name="records_export_failed">Échec de l\'exportation</string>
-    <string name="records_no_files">Aucun enregistrement trouvé</string>
-    <string name="records_confirm_delete">Supprimer cet enregistrement ?</string>
 
-    <!-- TrashFragment -->
     <string name="trash_cannot_open">Impossible d\'ouvrir le fichier</string>
     <string name="trash_file_not_found">Fichier introuvable dans la corbeille</string>
-    <string name="trash_restored">Fichier restauré depuis la corbeille</string>
-    <string name="trash_deleted">Fichier définitivement supprimé</string>
-    <string name="trash_empty">La corbeille est vide</string>
 
-    <!-- MainActivity -->
     <string name="press_back_again_exit">Appuyez à nouveau sur retour pour quitter</string>
 
-    <!-- NetworkHealthBottomSheet -->
     <string name="network_testing">Test en cours...</string>
     <string name="network_test_now">Tester maintenant</string>
     <string name="network_not_tested">Non testé</string>
     <string name="network_unknown">Inconnu</string>
 
-    <!-- ClientDataBottomSheet -->
     <string name="client_cloud_viewers">Spectateurs cloud</string>
     <string name="client_active_clients">Clients actifs</string>
     <string name="client_no_clients">Aucun client connecté</string>
 
-    <!-- ScanInfoBottomSheet -->
     <string name="scan_info_title">Infos de scan</string>
     <string name="scan_copied_clipboard">Copié dans le presse-papier</string>
     <string name="scan_copy_metadata">Copier les métadonnées de scan dans le presse-papier</string>
     <string name="scan_value_copied">Valeur copiée</string>
 
-    <!-- UpdateAvailableBottomSheet -->
 
-    <!-- ClientEventLogsBottomSheet -->
     <string name="events_title">Événements pour %s</string>
     <string name="events_no_events">Aucun événement enregistré</string>
 
@@ -4298,13 +3872,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="screen_rec_cannot_write_custom">Impossible d\'écrire dans le répertoire personnalisé</string>
     <string name="screen_rec_failed_create_custom">Échec de création du fichier dans l\'emplacement personnalisé</string>
 
-    <!-- RecordsAdapter -->
     <string name="records_error_video_info">Erreur lors de l\'affichage des informations vidéo.</string>
     <string name="records_cannot_open_editor">Impossible d\'ouvrir l\'éditeur</string>
     <string name="records_cannot_share">Impossible de partager la vidéo : %s</string>
     <string name="records_cannot_open_video">Impossible d\'ouvrir la vidéo : %s</string>
 
-    <!-- RecordsFragment -->
     <string name="records_export_label">Exporter</string>
     <string name="records_export_custom_label">Exportation personnalisée</string>
     <string name="records_merge_label">Fusionner</string>
@@ -4313,7 +3885,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="records_no_videos_delete">Aucune vidéo à supprimer.</string>
     <string name="records_no_videos_trash">Aucune vidéo à déplacer vers la corbeille.</string>
 
-    <!-- TrashFragment -->
     <string name="trash_cannot_access_dir">Impossible d\'accéder au répertoire de la corbeille.</string>
     <string name="trash_error_opening">Erreur lors de l\'ouverture du fichier.</string>
 
@@ -4322,7 +3893,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="generic_delete_failed">Échec de la suppression</string>
     <string name="generic_save_failed">Échec de la sauvegarde</string>
 
-    <!-- Forensics -->
     <string name="forensics_export_failed">Échec de l\'exportation</string>
 
     <!-- RecordingService error toasts -->
@@ -4376,7 +3946,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
 
     <string name="fadcam_full_title">FadCam utilisateur avancé</string>
     <string name="fadcam_full_subtitle">Contrôle à distance, enregistrement sur mouvement, expertise et plus. Essayez la version complète.</string>
-    <string name="github_get_on">Disponible sur</string>
     <string name="app_usage_since_install">Tu utilises FadCam depuis %1$s</string>
     <string name="app_usage_since_install_title">Vous utilisez FadCam depuis</string>
 
@@ -4385,20 +3954,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="app_usage_installed_on">Installé le</string>
     <string name="app_usage_updated_on">Mis à jour le</string>
     <string name="pro_dossier_header">FADSEC LAB // DOSSIER INTERNE</string>
-    <string name="pro_dossier_eyes_only">CONFIDENTIEL</string>
-    <string name="pro_dossier_subject">OBJET // PROTOCOLE DE MISE À NIVEAU</string>
-    <string name="pro_dossier_file_no">N° DE DOSSIER</string>
-    <string name="pro_dossier_clearance">AUTORISATION</string>
-    <string name="pro_dossier_clearance_value">PUBLIC / GRATUIT</string>
-    <string name="pro_dossier_status">STATUT</string>
-    <string name="pro_dossier_status_value">EN ATTENTE DE CONFIRMATION</string>
-    <string name="pro_dossier_ref">RÉF. : FADSEC/PR-07</string>
-    <string name="pro_dossier_drag">GLISSE POUR INSPECTER // AVANT</string>
-    <string name="pro_dossier_after_header">FADSEC LAB // RAPPORT POST-ACTION</string>
-    <string name="pro_dossier_after_stamp">DÉBRIEF</string>
-    <string name="pro_dossier_after_subject">OBJET // CONTACT HEBDOMADAIRE</string>
-    <string name="pro_dossier_after_status_value">CONFIRMATION REQUISE</string>
-    <string name="pro_dossier_after_ref">RÉF. : FADSEC/PR-07-AAR</string>
     <string name="pro_dossier_got_it">Compris</string>
     <string name="pro_reminder_intro_title">Avant que Pro ne devienne dramatique</string>
     <string name="pro_reminder_intro_subtitle">Tu utilises FadCam depuis %1$s. Voici ce que Pro propose.</string>
@@ -4428,7 +3983,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_reminder_back_toast_2">Rebondissement : Retour n\'est pas la sortie.</string>
     <string name="pro_reminder_back_toast_3">Presque échappé. Appuie juste sur Continuer.</string>
     <string name="pro_reminder_after_title">Passe à Pro, et j\'arrêterai enfin de te déranger. Pour toujours.</string>
-    <string name="pro_reminder_after_got_it">Compris</string>
     <string name="pro_reminder_notification_channel_name">Rappels Pro</string>
     <string name="pro_reminder_notification_channel_description">Rappels hebdomadaires sur FadCam Pro. Non affichés dans Pro.</string>
     <plurals name="pro_reminder_after_body">
@@ -4488,13 +4042,12 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_screen_owned_title">%1$s est actif</string>
     <string name="pro_screen_price_detail">3 applis Pro privées · Mises à jour à vie</string>
     <string name="pro_screen_price_terms">Achat unique</string>
-    <string name="pro_screen_privacy_body">Nous pensons que la confidentialité doit être pour tout le monde. C\'est pourquoi FadCam n\'a ni publicité, ni traqueurs, ni collecte de données. Nous ne collectons même pas automatiquement les rapports de plantage.\n\nNous sommes 100 % open source, tu peux donc voir comment l\'appli fonctionne. Les fonctions essentielles de confidentialité ne seront jamais verrouillées derrière un paiement.</string>
+    <string name="pro_screen_privacy_body">Nous pensons que la confidentialité doit être pour tout le monde. C\'est pourquoi FadCam n\'a ni publicité, ni traqueurs, ni collecte de données. Nous ne collectons même pas automatiquement les rapports de plantage.\n\nNous sommes 100%% open source, tu peux donc voir comment l\'appli fonctionne. Les fonctions essentielles de confidentialité ne seront jamais verrouillées derrière un paiement.</string>
     <string name="pro_screen_privacy_title">Confidentialité aujourd\'hui. Demain. Pour toujours.</string>
     <string name="pro_screen_purchase">Débloquer le Pro Bundle</string>
     <string name="pro_screen_purchase_caption">Ouvre la boutique FadSec Lab</string>
     <string name="pro_screen_scroll_hint">Fais défiler pour en voir plus</string>
     <string name="pro_screen_scroll_top">Remonter en haut</string>
-    <string name="pro_screen_soon">Bientôt</string>
     <string name="pro_screen_soon_legend">Les niveaux Pro+ et Lab arrivent bientôt.</string>
     <string name="pro_screen_updates">Mises à jour anticipées</string>
     <string name="pro_screen_updates_desc">Reçois les nouvelles versions environ 60 jours avant tout le monde.</string>
@@ -4531,7 +4084,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="pro_showcase_power_menu_cancel">Annuler</string>
     <string name="pro_showcase_recents_hint">Touchez pour rouvrir</string>
     <string name="pro_showcase_recents_empty">Aucune appli récente</string>
-    <string name="pro_showcase_fullscreen_hint">Faites glisser pour tourner · Touchez une appli</string>
     <string name="pro_showcase_weather_line">Ensoleillé · 24°</string>
     <string name="pro_showcase_notif_now">maintenant</string>
     <string name="pro_showcase_swipe_unlock">Balayez vers le haut pour déverrouiller</string>
@@ -4619,24 +4171,11 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="faditor_select_segment_first">Aucun clip sous la tête de lecture</string>
 
     <!-- AppLock fingerprint guidance (overrides library defaults) -->
-    <string name="applock__description_create_fingerprint">Utilisez une empreinte enregistrée dans Android pour protéger cette application.</string>
-    <string name="applock__description_unlock_fingerprint">Touchez le capteur d’empreintes</string>
-    <string name="applock__create_chooser_option_fingerprint">Empreinte digitale</string>
-    <string name="applock__fingerprint_error_not_enrolled">L’empreinte n’est pas encore activée dans FadCam. Ouvrez le verrouillage des onglets et configurez-la.</string>
-    <string name="applock__fingerprint_error_unrecognized">Votre empreinte n’a pas été reconnue.</string>
-    <string name="applock__fingerprint_error_unknown">La connexion par empreinte n’a pas pu aboutir. Réessayez ou configurez-la dans les paramètres Android.</string>
-    <string name="applock__fingerprint_error_none">Aucune empreinte n’est encore configurée dans Android. Ajoutez-en une dans les paramètres Android, puis réessayez.</string>
-    <string name="applock__fingerprint_error_hardware">L’empreinte n’est pas disponible pour le moment. Configurez une empreinte dans les paramètres Android, puis réessayez.</string>
-    <string name="applock__action_settings">Ouvrir les paramètres Android</string>
     <string name="watermark_preview_funny">Sérieusement ? :( \n    ＞﹏＜</string>
     <string name="review_dialog_title">Écrire un avis</string>
     <string name="report_dialog_title">Signaler un bug / Demander une fonction</string>
     <string name="button_setting_report">Signaler un bug / Demander une fonction</string>
     <string name="report_subtitle">Ouvre le suivi des problèmes</string>
-    <string name="review_dialog_body">Cela ouvre un formulaire Google dans le navigateur, où tu peux partager ton avis sur FadCam.</string>
-    <string name="report_dialog_body">Cela ouvre le suivi des problèmes GitHub dans le navigateur. Il faut un compte GitHub pour y publier.</string>
-    <string name="dialog_continue">Continuer</string>
-    <string name="dialog_cancel">Annuler</string>
     <string name="support_on_patreon">Soutenez-nous sur Patreon</string>
     <string name="patreon_content_desc">Soutenez-nous sur Patreon</string>
     <string name="patreon_description">La description sera définie dans le code.</string>
@@ -4690,9 +4229,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="assets_section_about">D\'où ils viennent</string>
     <string name="assets_row_meta">%1$s · %2$s · %3$s</string>
     <string name="assets_ready">Installé</string>
-    <string name="assets_pulse_opencv">Mouvement</string>
-    <string name="assets_pulse_ffmpeg">Vidéo</string>
-    <string name="assets_pulse_bundled">dans l\'app</string>
     <string name="assets_in_apk">Inclus dans l\'app</string>
     <string name="assets_download">Télécharger</string>
     <string name="assets_repair">Télécharger à nouveau</string>
@@ -4703,13 +4239,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="assets_remove">Retirer</string>
     <string name="assets_total">Utilise %1$s Mo de stockage</string>
     <string name="assets_total_none">N\'utilise aucun stockage</string>
-    <string name="assets_about_body">Ce sont des programmes open source indépendants, publiés sur github.com/fadsec-lab/fadcam-assets. Ils ne sont téléchargés que lorsque vous touchez Télécharger, jamais en arrière-plan. Chaque fichier est vérifié à l\'aide d\'une empreinte SHA-256 intégrée à cette version de l\'app, si bien qu\'un fichier endommagé ou modifié est refusé. La recette de compilation et les liens vers le code source y sont également publiés.</string>
-    <string name="assets_about_open">Voir la page de téléchargement</string>
-    <string name="assets_about_offline">Hors ligne ou connexion limitée ? Téléchargez le fichier ailleurs, puis utilisez « Installer depuis un fichier » sur la ligne correspondante.</string>
     <string name="assets_toast_started">Téléchargement de %1$s</string>
     <string name="assets_toast_offline">Pas de connexion internet. Connectez-vous et réessayez, ou installez le fichier depuis le stockage.</string>
-    <string name="assets_toast_in_progress">Ce téléchargement est déjà en cours</string>
-    <string name="assets_toast_failed">Impossible de télécharger %1$s : %2$s</string>
     <string name="assets_import_installed">%1$s installé et vérifié</string>
     <string name="assets_import_no_match">Ce fichier ne fait pas partie de ceux attendus par cette version. Vérifiez que vous avez le bon fichier pour votre téléphone.</string>
     <string name="assets_import_wrong_abi">Ce fichier est destiné aux téléphones %1$s. Ce téléphone est %2$s, il ne peut donc pas l\'exécuter.</string>
@@ -4719,10 +4250,8 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="assets_import_wrong_asset">C\'est le paquet %1$s. Vous ajoutez %2$s : ouvrez %1$s dans la liste et utilisez Installer depuis un fichier à cet endroit.</string>
     <string name="assets_import_incomplete">Ce n\'est qu\'une partie de %2$s. Il faut aussi %1$s. Sélectionnez tous ses fichiers en même temps.</string>
     <string name="assets_import_too_many">Trop de fichiers sélectionnés. Choisissez uniquement les fichiers de ce composant.</string>
-    <string name="assets_import_pick_all">Sélectionnez tous les fichiers de ce composant</string>
     <string name="assets_remove_title">Retirer %1$s ?</string>
     <string name="assets_remove_body">Ces fonctions de FadCam cesseront de fonctionner jusqu\'à ce que vous l\'ajoutiez à nouveau : %1$s.\n\nVos enregistrements existants ne sont pas affectés.</string>
-    <string name="assets_banner_title">%1$s est nécessaire pour cela</string>
     <string name="assets_banner_meta">Téléchargement de %1$s Mo · %2$s · nécessite une connexion internet</string>
     <string name="assets_banner_manage">Gérer</string>
     <string name="assets_banner_dismiss">Masquer pour le moment</string>
@@ -4730,7 +4259,6 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="assets_banner_failed">Échec du téléchargement de %1$s</string>
     <string name="assets_banner_failed_reason">Échec du téléchargement de %1$s : %2$s</string>
     <string name="assets_banner_failed_detail">%1$s Mo. Vérifiez votre connexion et touchez Télécharger à nouveau, ou installez le fichier depuis le stockage.</string>
-    <string name="assets_banner_in_progress">Téléchargement…</string>
     <string name="assets_dismiss_title">Masquer l\'avis %1$s ?</string>
     <string name="assets_dismiss_confirm">Masquer jusqu\'à la prochaine mise à jour</string>
     <string name="assets_dismiss_body">Vous pouvez toujours ajouter %1$s depuis Options > Gestionnaire de téléchargements.</string>
@@ -4759,26 +4287,16 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="asset_download_summary_many">Téléchargement de %1$d composants</string>
     <string name="asset_download_summary_body">Ouvrez FadCam pour gérer ces téléchargements</string>
     <string name="settings_section_downloads">Gestionnaire de téléchargements</string>
-    <string name="assets_row_meta_installed">%1$s · %2$s sur l\'appareil · %3$s</string>
-    <string name="assets_row_meta_bundled">%1$s · inclus dans l\'app · %3$s</string>
-    <string name="assets_used_by">Utilisé par : %1$s</string>
     <string name="assets_subtitle">Moteurs et modèles que vous pouvez ajouter ou retirer</string>
     <string name="assets_intro">Certaines fonctions de FadCam restent désactivées tant que vous n\'ajoutez pas un composant ici. Rien ne se télécharge avant que vous touchiez Télécharger. Tout est open source, publié sur [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) avec sa recette de compilation.</string>
     <string name="assets_source_row_title">Sources et licences</string>
     <string name="assets_source_row_subtitle">s\'ouvre sur GitHub</string>
-    <string name="assets_offline_row_title">Installer sans internet</string>
-    <string name="assets_offline_row_subtitle">Téléchargez le fichier ailleurs, puis ajoutez-le au composant</string>
     <string name="assets_resume_hint">Reprend là où il s\'est arrêté. Rien n\'est téléchargé deux fois.</string>
     <string name="assets_cancel_hint">Arrête le téléchargement et abandonne ce qui a été récupéré.</string>
     <string name="assets_import_hint">Vous avez déjà le fichier ? Choisissez-le ici. Pas besoin d\'internet. Si ce composant se présente en plusieurs fichiers, sélectionnez-les tous en même temps.</string>
     <string name="assets_detail_used_by">Nécessaire pour %1$s</string>
     <string name="assets_detail_meta">%1$s · %2$s · %3$s</string>
-    <string name="assets_detail_features">Fonctions de FadCam qui en ont besoin</string>
-    <string name="assets_detail_credit">Open source, publié ouvertement avec sa recette de compilation.</string>
-    <string name="assets_missing_warning">Les fonctions non listées dans un composant continuent de fonctionner sans lui. L\'enregistrement d\'écran (FadRec) utilise l\'encodeur de l\'appareil, pas ces fichiers.</string>
     <string name="assets_feature_needs_download_ffmpeg">L\'éditeur Faditor a besoin du téléchargement ffmpeg-kit. Ajoutez-le depuis Options > Gestionnaire de téléchargements.</string>
-    <string name="assets_feature_needs_download_motion">Le Laboratoire de mouvement a besoin d\'un téléchargement avant de pouvoir détecter le mouvement. Ajoutez-le depuis Options > Gestionnaire de téléchargements.</string>
-    <string name="assets_feature_needs_download_objects">La détection d\'objets a besoin du téléchargement du modèle RF-DETR. Ajoutez-le depuis Options > Gestionnaire de téléchargements.</string>
     <string name="assets_detail_installed_size">%1$s Mo sur cet appareil</string>
     <string name="assets_download_hint">%1$s Mo. Nécessite une connexion internet.</string>
     <string name="assets_remove_hint">Libère %1$s Mo.</string>
@@ -4811,58 +4329,14 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="open_source_licenses_no_text">Ces conditions ne sont pas redistribuables et aucune copie en ligne n\'est enregistrée.</string>
     <string name="open_source_licenses_footer">FadCam est lui-même sous licence GPL-3.0. Les mentions ci-dessus couvrent le code tiers sur lequel il repose.</string>
     <string name="records_hide_details_title">Masquer les détails</string>
-    <string name="records_hide_details_desc">Miniatures uniquement</string>
-    <string name="fadcam_pro_eyebrow_compare">Ce que Pro ajoute</string>
-    <string name="fadcam_pro_eyebrow_offer">Offre</string>
-    <string name="fadcam_pro_eyebrow_benefits">Inclus</string>
-    <string name="fadcam_pro_owned_title">Vous êtes sur %1$s</string>
     <string name="fadcam_pro_owned_subtitle">Cette application est déjà débloquée. Voici ce qui est actif — et ce que les autres niveaux ajoutent.</string>
-    <string name="fadcam_pro_owned_active">Actif</string>
-    <string name="fadcam_pro_owned_cta">Actif sur cet appareil</string>
     <string name="fadcam_pro_owned_note">Merci de soutenir le projet. Une question ou un problème ? Contactez-nous sur Discord à tout moment.</string>
-    <string name="fadcam_pro_other_tiers">Autres niveaux</string>
-    <string name="fadcam_pro_offer_badge">Gratuit pendant la bêta</string>
-    <string name="fadcam_pro_offer_price">Accès à vie · 49 $ une seule fois</string>
     <string name="fadcam_pro_offer_after_beta">Un seul paiement, toutes les mises à jour futures incluses.</string>
-    <string name="fadcam_pro_feature_everything_desc">Toutes les fonctions de l\'application gratuite, inchangées.</string>
-    <string name="fadcam_pro_feature_notification_icon_desc">Remplacez la notification d\'enregistrement par une icône neutre.</string>
-    <string name="fadcam_pro_feature_user_icon_desc">Importez votre propre icône de lanceur.</string>
-    <string name="fadcam_pro_feature_app_name_desc">Renommez l\'application et son libellé comme vous le souhaitez.</string>
-    <string name="fadcam_pro_feature_faddrive_desc">Sauvegardez vos enregistrements vers le stockage cloud de votre choix.</string>
-    <string name="fadcam_pro_feature_disguise">Application déguisée</string>
-    <string name="fadcam_pro_feature_disguise_desc">Utilisez FadCam derrière une calculatrice, des notes ou une application météo.</string>
-    <string name="fadcam_pro_feature_updates">Accès anticipé aux nouvelles versions</string>
-    <string name="fadcam_pro_feature_updates_desc">Recevez les versions avant leur publication.</string>
-    <string name="fadcam_pro_feature_support">Assistance directe du développeur</string>
-    <string name="fadcam_pro_feature_support_desc">Posez vos questions ou signalez des problèmes sur Discord.</string>
-    <string name="fadcam_pro_feature_no_ads">Sans publicité, sans pistage</string>
-    <string name="fadcam_pro_feature_no_ads_desc">Vrai dans tous les niveaux, y compris la version gratuite.</string>
-    <string name="fadcam_pro_chip_updates">Mises à jour à vie</string>
-    <string name="fadcam_pro_chip_support">Assistance Discord</string>
-    <string name="fadcam_pro_chip_discreet">Discret par conception</string>
-    <string name="fadcam_pro_price_pill">paiement unique</string>
     <string name="fadcam_pro_price_note">Les trois applications · mises à jour à vie</string>
-    <string name="fadcam_pro_feature_notes">Application Notes</string>
     <string name="fadcam_pro_feature_notes_desc">FadCam derrière une application de notes simple.</string>
-    <string name="fadcam_pro_feature_calc">Application Calculatrice</string>
     <string name="fadcam_pro_feature_calc_desc">FadCam derrière une calculatrice fonctionnelle.</string>
-    <string name="fadcam_pro_feature_weather">Application Météo</string>
     <string name="fadcam_pro_feature_weather_desc">FadCam derrière une application météo.</string>
-    <string name="fadcam_pro_discord_button">Assistance Discord</string>
-    <string name="fadcam_pro_claim_title">Le n°1 des enregistreurs vidéo en arrière-plan</string>
-    <string name="fadcam_pro_claim_body">Bâti sur un pipeline Hybrid MP4 résistant aux pannes : tuez l\'application, videz la batterie, l\'enregistrement reste intact.</string>
-    <string name="fadcam_pro_tile_hybrid_body">Jamais corrompu</string>
-    <string name="fadcam_pro_tile_background">Arrière-plan</string>
-    <string name="fadcam_pro_tile_background_body">Enregistre écran verrouillé</string>
-    <string name="fadcam_pro_tile_open_body">Code public</string>
-    <string name="fadcam_pro_privacy_title">Confidentiel par conception</string>
-    <string name="fadcam_pro_privacy_body">Aucune publicité, aucun traqueur, aucun compte. Vos enregistrements restent sur votre téléphone — et le pipeline Hybrid MP4 résistant aux pannes garantit leur intégrité.</string>
-    <string name="fadcam_pro_privacy_offline">Fonctionne entièrement hors ligne</string>
-    <string name="fadcam_pro_privacy_no_ads">Sans publicité, sans pistage, sans analyse</string>
-    <string name="fadcam_pro_privacy_open">Open source — chaque ligne est publique</string>
-    <string name="fadcam_pro_entry_point_soon">Bientôt : Notes, Calculatrice et Météo auront leurs propres points d\'entrée discrets, afin que l\'application caméra…</string>
     <string name="faditor_error_read_video">Impossible de lire cette vidéo</string>
-    <string name="faditor_delete_last_segments">Impossible de supprimer l\'unique segment</string>
     <string name="faditor_export_settings_title">Réglages d\'exportation</string>
     <string name="faditor_export_resolution">Résolution</string>
     <string name="faditor_export_quality">Qualité</string>
@@ -4881,51 +4355,12 @@ Recommandé : 192000 bps, 48000 Hz pour la plupart des utilisateurs.</string>
     <string name="duration_unit_hours">h</string>
     <string name="duration_unit_minutes">min</string>
     <string name="duration_unit_seconds">s</string>
-    <string name="quick_countdown_label">Compte à rebours</string>
-    <string name="quick_countdown_desc">Démarrer l\'enregistrement après un compte à rebours</string>
-    <string name="language_change_later_note">Vous pourrez la modifier plus tard dans les Paramètres.</string>
-    <string name="open_settings">Ouvrir les paramètres</string>
-    <string name="onboarding_human_checkbox1">J\'utiliserai FadCam légalement et je respecterai la vie privée des autres. Si j\'en fais un mauvais usage, j\'en assume la responsabilité.</string>
-    <string name="onboarding_human_checkbox2">Je suis ici pour une caméra privée et sans publicité. (Non facultatif)</string>
-    <string name="onboarding_human_checkbox3">J\'accepte la politique de confidentialité</string>
-    <string name="onboarding_dossier_meta">OPEN SOURCE · SANS PUB · SANS PISTAGE</string>
-    <string name="onboarding_feature_bodycam_title">Bodycam et dashcam</string>
-    <string name="onboarding_feature_bodycam_desc">Portez-le pour votre sécurité personnelle et un enregistrement mains libres.</string>
-    <string name="onboarding_select_language">Choisissez la langue de l\'application souhaitée.</string>
-    <string name="onboarding_or">OU</string>
-    <string name="onboarding_and">ET</string>
-    <string name="onboarding_intro_line1">un enregistreur multimédia—</string>
-    <string name="onboarding_intro_line2">vidéo en arrière-plan, écran et diffusion en direct,</string>
-    <string name="onboarding_intro_line3">contrôle de caméra à distance,</string>
-    <string name="onboarding_intro_line4">open-source. sans pub. à vous.</string>
     <string name="follow_on_x_sub">Actualités et mises à jour de FadSec Lab</string>
     <string name="whats_new_discord">Rejoignez notre communauté Discord</string>
-    <string name="torchtimer_label">Minuteur d\'extinction auto</string>
-    <string name="torchtimer_desc">La lampe s\'éteint automatiquement après la durée définie</string>
-    <string name="torchtimer_off">Désactivé</string>
-    <string name="torchtimer_picker_helper">Le minuteur démarre uniquement lorsque la lampe est active</string>
-    <string name="torchtimer_cancel">Annuler le minuteur</string>
-    <string name="torchtimer_30s">30 secondes</string>
-    <string name="torchtimer_1h">1 heure</string>
-    <string name="torchtimer_custom_title">Définir un minuteur personnalisé</string>
-    <string name="torchtimer_custom_unit_helper">Choisir l\'unité de temps</string>
-    <string name="torchtimer_custom_hint">Saisir la durée</string>
-    <string name="torchtimer_custom_minutes_example">Exemple : 5 pour 5 minutes</string>
-    <string name="torchtimer_custom_hours_example">Exemple : 2 pour 2 heures</string>
-    <string name="torchtimer_custom_apply">Appliquer</string>
-    <string name="torchtimer_custom_error_positive">La durée doit être supérieure à 0</string>
-    <string name="torchtimer_custom_error_invalid">Nombre invalide</string>
     <string name="maximum_recording_duration_1_minute">1 minute</string>
     <string name="maximum_recording_duration_2_minutes">2 minutes</string>
     <string name="maximum_recording_duration_3_minutes">3 minutes</string>
     <string name="maximum_recording_duration_4_minutes">4 minutes</string>
-    <string name="torchtimer_1m">1 minute</string>
-    <string name="torchtimer_2m">2 minutes</string>
-    <string name="torchtimer_5m">5 minutes</string>
-    <string name="torchtimer_10m">10 minutes</string>
-    <string name="torchtimer_15m">15 minutes</string>
-    <string name="torchtimer_30m">30 minutes</string>
-    <string name="fadcam_pro_tile_open">Open source</string>
     <string name="watermark_disabled_message">Filigrane désactivé (aucun filigrane n\'apparaîtra dans les enregistrements).</string>
     <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Microphone</string>

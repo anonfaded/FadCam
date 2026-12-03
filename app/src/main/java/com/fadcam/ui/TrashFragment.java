@@ -805,7 +805,7 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
 
             TextView progressText = dialogView.findViewById(R.id.progress_text);
             if (progressText != null) {
-                progressText.setText("Restoring " + itemCount + " item(s)...");
+                progressText.setText(getString(R.string.dialog_restoring_items, itemCount));
 
                 // Set text color based on theme
                 String currentTheme = sharedPreferencesManager.sharedPreferences

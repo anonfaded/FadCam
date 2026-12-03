@@ -392,7 +392,6 @@
     </style>
 
     <style name="Widget.FadCam.Red.PopupMenu" parent="Widget.Material3.PopupMenu">
-        <item name="android:popupBackground">@color/red_theme_surface_dark</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
@@ -516,7 +515,6 @@
     </style>
 
     <style name="Widget.FadCam.Gold.PopupMenu" parent="Widget.Material3.PopupMenu">
-        <item name="android:popupBackground">@color/gold_theme_surface_dark</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
@@ -634,7 +632,6 @@
     </style>
 
     <style name="Widget.FadCam.SilentForest.PopupMenu" parent="Widget.Material3.PopupMenu">
-        <item name="android:popupBackground">@color/silentforest_theme_surface_dark</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
@@ -752,7 +749,6 @@
     </style>
 
     <style name="Widget.FadCam.ShadowAlloy.PopupMenu" parent="Widget.Material3.PopupMenu">
-        <item name="android:popupBackground">@color/shadowalloy_theme_surface_dark</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
@@ -870,7 +866,6 @@
     </style>
 
     <style name="Widget.FadCam.PookiePink.PopupMenu" parent="Widget.Material3.PopupMenu">
-        <item name="android:popupBackground">@color/pookiepink_theme_surface_dark</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
@@ -1026,7 +1021,6 @@
     </style>
 
     <style name="Widget.FadCam.SnowVeil.PopupMenu" parent="Widget.Material3.PopupMenu">
-        <item name="android:popupBackground">@color/snowveil_theme_surface_light</item>
         <item name="android:textColor">@color/black</item>
     </style>
 

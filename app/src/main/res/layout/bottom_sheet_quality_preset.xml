@@ -72,7 +72,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1 Mbps, max 15fps\nGood for very poor connections"
+                android:text="@string/remote_quality_low_desc"
                 android:textSize="12sp"
                 android:textColor="@android:color/darker_gray"
                 android:layout_marginTop="2dp" />
@@ -133,7 +133,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2.5 Mbps, max 24fps\nBalanced quality"
+                android:text="@string/remote_quality_medium_desc"
                 android:textSize="12sp"
                 android:textColor="@android:color/darker_gray"
                 android:layout_marginTop="2dp" />
@@ -193,7 +193,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="5 Mbps, max 30fps\nHD streaming (default)"
+                android:text="@string/remote_quality_high_desc"
                 android:textSize="12sp"
                 android:textColor="@android:color/darker_gray"
                 android:layout_marginTop="2dp" />
@@ -253,7 +253,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="8 Mbps, max 30fps\nMaximum quality"
+                android:text="@string/remote_quality_ultra_desc"
                 android:textSize="12sp"
                 android:textColor="@android:color/darker_gray"
                 android:layout_marginTop="2dp" />
@@ -272,7 +272,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ℹ️ Bitrate and frame rate are capped per preset during streaming. Resolution is always set from Recording Settings. Restart recording for changes to take effect."
+        android:text="@string/remote_quality_capped_note"
         android:textSize="12sp"
         android:textColor="@android:color/darker_gray"
         android:paddingTop="8dp" />

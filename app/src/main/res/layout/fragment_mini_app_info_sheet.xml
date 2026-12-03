@@ -82,7 +82,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Key Features"
+        android:text="@string/mini_app_info_key_features"
         android:textColor="?attr/colorHeading"
         android:textStyle="bold"
         android:textSize="14sp"
@@ -125,7 +125,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Stay tuned for updates"
+                android:text="@string/mini_app_info_stay_tuned"
                 android:textColor="?attr/pickerTextPrimary"
                 android:textSize="13sp" />
 
@@ -134,7 +134,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Follow us on Discord for the latest news and feature releases."
+            android:text="@string/mini_app_info_discord"
             android:textColor="@android:color/darker_gray"
             android:textSize="12sp"
             android:layout_marginStart="36dp" />

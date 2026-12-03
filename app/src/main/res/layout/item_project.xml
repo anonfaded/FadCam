@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -28,7 +29,7 @@
         android:id="@+id/txtProjectItemDesc"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Description of the project"
+        tools:text="Description of the project"
         android:textSize="12sp"
         android:textColor="#B0B0B0"
         android:fontFamily="@font/ubuntu_regular"

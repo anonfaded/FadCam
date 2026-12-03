@@ -657,7 +657,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/home_paused_title_margin"
-                    android:text="Recording Paused"
+                    android:text="@string/home_recording_paused"
                     android:textSize="@dimen/home_text_paused_title"
                     android:textStyle="bold"
                     android:textColor="#FFFFFF"

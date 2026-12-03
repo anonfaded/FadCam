@@ -2,6 +2,7 @@ package com.fadcam.fadrec.ui;
 
 import com.fadcam.Log;
 import com.fadcam.FLog;
+import com.fadcam.R;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -878,7 +879,7 @@ public class AnnotationView extends View {
             if (event.getAction() == MotionEvent.ACTION_DOWN && getContext() != null) {
                 android.widget.Toast.makeText(
                     getContext(), 
-                    "⚠️ Canvas hidden! Show canvas or switch to a pinned layer to draw", 
+                    getContext().getString(R.string.annotation_canvas_hidden_warning), 
                     android.widget.Toast.LENGTH_SHORT
                 ).show();
             }

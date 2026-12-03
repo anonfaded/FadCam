@@ -95,7 +95,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="View Event Logs"
+                android:text="@string/remote_view_event_logs"
                 android:textSize="11sp"
                 android:textColor="@android:color/darker_gray"
                 android:layout_marginStart="6dp" />

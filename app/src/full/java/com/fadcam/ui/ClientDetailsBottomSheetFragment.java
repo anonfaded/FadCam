@@ -63,7 +63,7 @@ public class ClientDetailsBottomSheetFragment extends BottomSheetDialogFragment 
 
         if (clientIPs.isEmpty()) {
             TextView noClients = new TextView(requireContext());
-            noClients.setText("No clients connected");
+            noClients.setText(R.string.remote_no_clients);
             noClients.setTextSize(14);
             noClients.setPadding(16, 16, 16, 16);
             clientsContainer.addView(noClients);
@@ -86,7 +86,7 @@ public class ClientDetailsBottomSheetFragment extends BottomSheetDialogFragment 
         ImageView copyIpButton = row.findViewById(R.id.copy_ip_button);
         LinearLayout eventLogsButton = row.findViewById(R.id.event_logs_button);
 
-        clientLabel.setText("Client " + clientNumber);
+        clientLabel.setText(getString(R.string.client_label_number, clientNumber));
         clientIp.setText(ip);
         
         // Try to determine client type from IP (this is basic - could be enhanced)
@@ -112,10 +112,10 @@ public class ClientDetailsBottomSheetFragment extends BottomSheetDialogFragment 
             
             if (metrics != null) {
                 int totalApiCalls = metrics.getGetRequestsCount() + metrics.getPostRequestsCount();
-                apiStatsText.setText(String.format("API Calls: %d (GET: %d, POST: %d)",
+                apiStatsText.setText(getString(R.string.client_api_calls,
                     totalApiCalls, metrics.getGetRequestsCount(), metrics.getPostRequestsCount()));
             } else {
-                apiStatsText.setText("API Calls: 0 (GET: 0, POST: 0)");
+                apiStatsText.setText(R.string.client_api_calls_none);
             }
             
             apiStatsText.setTextSize(11);
@@ -130,7 +130,7 @@ public class ClientDetailsBottomSheetFragment extends BottomSheetDialogFragment 
             
             // Add helper text explaining GET vs POST
             TextView helperText = new TextView(requireContext());
-            helperText.setText("📥 GET: status queries  •  📤 POST: control commands");
+            helperText.setText(R.string.client_api_helper);
             helperText.setTextSize(10);
             helperText.setTextColor(android.graphics.Color.parseColor("#6e7681"));
             helperText.setAlpha(0.75f);
@@ -148,7 +148,7 @@ public class ClientDetailsBottomSheetFragment extends BottomSheetDialogFragment 
             ClipboardManager clipboard = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData clip = ClipData.newPlainText("Client IP", ip);
             clipboard.setPrimaryClip(clip);
-            Toast.makeText(requireContext(), "IP copied: " + ip, Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), getString(R.string.remote_ip_copied, ip), Toast.LENGTH_SHORT).show();
         });
 
         // Event logs button click listener

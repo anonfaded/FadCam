@@ -619,7 +619,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/home_land_gap_3xl"
-                        android:text="Recording Paused"
+                        android:text="@string/home_recording_paused"
                         android:textSize="@dimen/home_land_text_hero"
                         android:textStyle="bold"
                         android:textColor="#FFFFFF"

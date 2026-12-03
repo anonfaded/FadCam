@@ -2108,7 +2108,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_height="54dp"
                         android:src="@drawable/ic_appstore_badge"
                         android:scaleType="fitCenter"
-                        android:contentDescription="Download on the App Store"/>
+                        android:contentDescription="@string/desc_app_store"/>
                 </LinearLayout>
 
             </LinearLayout>
@@ -2206,7 +2206,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_height="54dp"
                         android:src="@drawable/ic_github_badge"
                         android:scaleType="fitCenter"
-                        android:contentDescription="Get it on GitHub"/>
+                        android:contentDescription="@string/desc_github_repo"/>
                 </LinearLayout>
             </LinearLayout>
         </androidx.cardview.widget.CardView>

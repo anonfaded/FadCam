@@ -17,7 +17,7 @@
         android:id="@+id/progress_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Saving to gallery..."
+        android:text="@string/dialog_saving_to_gallery"
         android:textAppearance="?attr/textAppearanceBody1"/>
 
 </LinearLayout>

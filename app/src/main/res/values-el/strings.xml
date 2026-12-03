@@ -22,7 +22,6 @@
         <item name="60">60</item>
         <item name="90">90</item>
     </integer-array>
-    <string name="mainpage_storage_indicator" formatted="false">\n                                            <![CDATA[    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Διαθέσιμος:</b></font><br>    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>%.2f GB / %.2f GB</font><br><br>    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Εκτιμ. χρόνος εγγραφής:</b></font><br>    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>FHD: %s<br>HD: %s<br>SD: %s</font><br><br>    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Χρόνος που πέρασε:</b></font><br>    <font color=\'#77DD77\' style=\'font-size:14sp;\'>%02d:%02d</font><br>    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Χρόνος που απομένει:</b></font><br>    <font color=\'#E43C3C\' style=\'font-size:14sp;\'>%s</font>    ]]>\n</string>
     <string-array name="tips_widget">
         <item>1/11 | Πατήστε παρατεταμένα την προεπισκόπηση για να την απενεργοποιήσετε.</item>
         <item>2/11 | Πατήστε παρατεταμένα το widget ώρας για να επιλέξετε την εμφάνιση ρολογιού.</item>
@@ -36,7 +35,6 @@
         <item>10/11 | Οι προτιμήσεις σας αποθηκεύονται και εφαρμόζονται απρόσκοπτα.</item>
         <item>11/11 | Χρειάζεστε βοήθεια; Εγγραφείτε στο Discord μας μέσω της ενότητας Σχετικά.</item>
     </string-array>
-    <string name="mainpage_video_info" formatted="false">\n                                            <![CDATA[    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'><b>Βίντεο: </b></font>    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%d</font><br>    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'><b>Χρήση: </b></font>    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%s</font>    ]]>\n</string>
     <string name="stats_label_videos">Αρχεία:</string>
     <string name="stats_label_used">Χρήση:</string>
     <string name="button_start">Έναρξη</string>
@@ -45,28 +43,20 @@
     <!-- FadRec Screen Recording Strings -->
     <string name="fadrec_start_screen_recording">Έναρξη Εγγραφής Οθόνης</string>
     <string name="fadrec_stop_screen_recording">Διακοπή Εγγραφής Οθόνης</string>
-    <string name="fadrec_pause_screen_recording">Παύση Εγγραφής Οθόνης</string>
-    <string name="fadrec_resume_screen_recording">Συνέχιση Εγγραφής Οθόνης</string>
     <string name="fadrec_screen_recording_started">Η εγγραφή οθόνης ξεκίνησε</string>
     <string name="fadrec_screen_recording_stopped">Η εγγραφή οθόνης σταμάτησε</string>
     <string name="fadrec_screen_recording_paused">Η εγγραφή οθόνης τέθηκε σε παύση</string>
     <string name="fadrec_screen_recording_resumed">Η εγγραφή οθόνης συνεχίστηκε</string>
-    <string name="fadrec_notification_title">Εγγραφή Οθόνης</string>
-    <string name="fadrec_notification_recording">Εγγραφή οθόνης…</string>
-    <string name="fadrec_notification_paused">Η εγγραφή τέθηκε σε παύση</string>
     <string name="floating_controls_permission_needed">Απαιτείται άδεια επικάλυψης</string>
     <string name="floating_controls_permission_title">Απαιτείται Άδεια Επικάλυψης</string>
     <string name="floating_controls_permission_message">Το πλωτό γρήγορο μενού εμφανίζεται ως επικάλυψη πάνω από άλλες εφαρμογές, παρέχοντας άμεση πρόσβαση στα χειριστήρια εγγραφής από οπουδήποτε.\n\nΓια να ενεργοποιήσετε αυτήν τη λειτουργία, πρέπει να παραχωρήσετε την άδεια «Εμφάνιση πάνω από άλλες εφαρμογές» στην επόμενη οθόνη.</string>
     <string name="floating_controls_permission_grant">Παραχώρηση Άδειας</string>
     <string name="floating_menu_title">Γρήγορο Μενού</string>
-    <string name="floating_menu_start">Έναρξη Εγγραφής</string>
     <string name="floating_menu_start_short">Έναρξη</string>
     <string name="floating_menu_resume">Συνέχιση</string>
-    <string name="floating_menu_stop">Διακοπή Εγγραφής</string>
     <string name="floating_menu_stop_short">Διακοπή</string>
     <string name="annotation_notification_hide_menu">Απόκρυψη μενού</string>
     <string name="annotation_notification_show_menu">Εμφάνιση μενού</string>
-    <string name="floating_menu_annotations">Σχολιασμοί</string>
     <string name="recording_controls">Χειριστήρια Εγγραφής</string>
     <string name="annotations">Σχολιασμοί</string>
     <string name="annotation_tools">Εργαλεία Σχολιασμών</string>
@@ -77,15 +67,11 @@
     <string name="fadrec_ready_to_record">Έτοιμο για καταγραφή οθόνης</string>
     <string name="fadrec_ready_to_record_subtitle">Πατήστε για έναρξη</string>
     <string name="fadrec_permission_denied">Άρνηση άδειας εγγραφής οθόνης</string>
-    <string name="fadrec_mode_title">FadRec • Εγγραφή Οθόνης</string>
-    <string name="fadrec_mute_audio">Σίγαση ήχου εγγραφής</string>
-    <string name="fadrec_unmute_audio">Άρση σίγασης ήχου εγγραφής</string>
     <string name="fadrec_mic_permission_needed_title">Απαιτείται Άδεια Μικροφώνου</string>
     <string name="fadrec_mic_permission_needed_message">Το FadRec δεν μπορεί να έχει πρόσβαση στο μικρόφωνό σας. Μπορείτε να κάνετε εγγραφή χωρίς ήχο - δεν θα αποθηκευτεί ήχος.</string>
     <string name="fadrec_record_muted">Εγγραφή χωρίς ήχο</string>
     <!-- FadRec audio source picker -->
     <string name="fadrec_audio_source_title">Πηγή Ήχου</string>
-    <string name="fadrec_audio_source_choose">Επιλογή πηγής ήχου</string>
 
 	<string name="fadrec_audio_source_helper">Επιλέξτε τι ήχο καταγράφουν οι εγγραφές οθόνης. Η \"Προεπιλογή (δρομολόγηση συστήματος)\" συνιστάται για μικρόφωνα USB και ενσύρματα — ή επιλέξτε μια συγκεκριμένη συσκευή για ρητή δρομολόγηση.</string>
 	<string name="fadrec_audio_source_mic_default">Μικρόφωνο (προεπιλεγμένη δρομολόγηση)</string>
@@ -104,7 +90,6 @@
 
     <string name="records_repair_banner_title">Η εγγραφή επισκευάστηκε</string>
     <string name="video_recording_started">Η εγγραφή ξεκίνησε</string>
-    <string name="video_recording_stopped">Η εγγραφή σταμάτησε</string>
     <string name="video_recording_paused">Η εγγραφή τέθηκε σε παύση</string>
     <string name="video_recording_resumed">Η εγγραφή συνεχίστηκε</string>
     <string name="current_camera">Τρέχουσα κάμερα</string>
@@ -112,10 +97,8 @@
     <string name="mainpage_camera_front">Μπροστινή Κάμερα</string>
     <string name="mainpage_camera_back">Πίσω Κάμερα</string>
     <string name="storage_available_space">Υπόλοιπος χώρος</string>
-    <string name="recording_estimated_time">Εκτιμώμενος χρόνος</string>
     <string name="recording_time_left">Χρόνος που απομένει</string>
     <string name="recording_elapsed_time">Χρόνος που πέρασε</string>
-    <string name="recording_remaining_time">Χρόνος που απομένει</string>
     <string name="home_elapsed_customize_title">Χρόνος που Πέρασε</string>
     <string name="home_elapsed_customize_helper">Προσαρμόστε την εμφάνιση του χρονοδιακόπτη, τη στοίχιση, το μέγεθος, τη γραμματοσειρά, τη σημαία έμφασης και το φόντο.</string>
     <string name="home_elapsed_display_option">Μορφή εμφάνισης</string>
@@ -167,7 +150,6 @@
     <string name="home_storage_indicator_option">Στυλ δείκτη</string>
     <string name="home_storage_indicator_option_desc">Επιλέξτε πώς οπτικοποιείται η διαθέσιμη αποθήκευση στην υποδοχή εικονιδίου</string>
     <string name="home_storage_indicator_helper">Επιλέξτε το στυλ που χρησιμοποιείται για την οπτικοποίηση της διαθέσιμης αποθήκευσης.</string>
-    <string name="home_storage_indicator_title">Δείκτης Αποθήκευσης</string>
     <string name="home_storage_indicator_ring">Δακτύλιος (Προεπιλογή)</string>
     <string name="home_storage_indicator_ring_desc">Εμφάνιση διαθέσιμου χώρου ως συμπαγούς κυκλικού δακτυλίου</string>
     <string name="home_storage_indicator_bar">Μικρή γραμμή pill</string>
@@ -204,14 +186,12 @@
     <string name="home_clock_hour_format_24">24 ωρών</string>
     <string name="home_clock_hour_format_24_desc">Εμφάνιση ώρας σε μορφή 24 ωρών χωρίς AM ή PM</string>
     <string name="home_cards_fold_toggle">Εναλλαγή καρτών Αρχικής</string>
-    <string name="mainpage_recording_to_sd">Εγγραφή σε κάρτα SD</string>
     <string name="tips_title">Συμβουλές</string>
     <string name="tips_subtitle">Χρήσιμες συμβουλές χρήσης</string>
     <string name="whats_new_title">Τι Νέο</string>
     <string name="whats_new_no_browser">Δεν βρέθηκε εφαρμογή για το άνοιγμα αυτού του συνδέσμου</string>
     <string name="whats_new_subtitle">Δείτε τις τελευταίες λειτουργίες και ενημερώσεις</string>
     <string name="home_menu">Μενού Αρχικής</string>
-    <string name="home_sidebar_title">Αρχική</string>
     <string name="home_options_title">Επιλογές Αρχικής</string>
     <string name="help_section">Βοήθεια</string>
     <string name="display_settings_title">Εμφάνιση</string>
@@ -219,13 +199,11 @@
     <string name="front">Μπροστά</string>
     <string name="video_menu_del">Διαγραφή</string>
     <string name="video_menu_save">Αποθήκευση στη Συλλογή</string>
-    <string name="video_menu_save_helper_downloads_fadcam">Το βίντεο θα αποθηκευτεί στο Downloads/FadCam</string>
     <string name="video_menu_save_copy_or_move_title">Αποθήκευση στη Συλλογή</string>
     <string name="video_menu_save_copy">Αντιγραφή στη Συλλογή</string>
     <string name="video_menu_save_copy_desc">Δημιουργία αντιγράφου στο Downloads/FadCam (το αρχικό αρχείο διατηρείται)</string>
     <string name="video_menu_save_move">Μετακίνηση στη Συλλογή</string>
     <string name="video_menu_save_move_desc">Μετακίνηση αρχείου στο Downloads/FadCam (εξοικονομεί χώρο αποθήκευσης)</string>
-    <string name="video_menu_save_longpress_helper">Πατήστε παρατεταμένα το «Αποθήκευση στη Συλλογή» για να επιλέξετε μεταξύ αντιγραφής ή μετακίνησης</string>
     <string name="watch_video_saved_toast">Αποθηκεύτηκε στο Downloads/FadCam</string>
     <string name="watch_delete_confirm_title">Μετακίνηση στον Κάδο;</string>
     <string name="watch_delete_confirm_msg">«%s» θα μετακινηθεί στον κάδο.</string>
@@ -267,11 +245,6 @@
     <string name="records_save_notification_complete_failed">Η αποθήκευση απέτυχε</string>
     <string name="records_save_notification_cancelled">Η αποθήκευση ακυρώθηκε</string>
     <string name="records_delete_error_invalid_item">Δεν ήταν δυνατή η διαγραφή ενός από τα επιλεγμένα στοιχεία.</string>
-    <string name="records_delete_error_failed_item">Δεν ήταν δυνατή η διαγραφή του %1$s.</string>
-    <string name="records_save_error_failed_item">Δεν ήταν δυνατή η αποθήκευση του %1$s.</string>
-    <string name="records_save_error_create_destination">Δεν ήταν δυνατή η δημιουργία φακέλου προορισμού.</string>
-    <string name="records_save_error_open_source">Δεν ήταν δυνατή η ανάγνωση του αρχείου προέλευσης.</string>
-    <string name="records_save_error_delete_original">Αντιγράφηκε, αλλά δεν ήταν δυνατή η αφαίρεση του αρχικού αρχείου.</string>
     <string name="records_delete_header_default_title">Διαγραφή εγγραφών</string>
     <string name="records_delete_header_action_cancel">Ακύρωση</string>
     <string name="records_delete_header_done_success">Η διαγραφή ολοκληρώθηκε</string>
@@ -302,10 +275,6 @@
     <string name="records_save_header_done_body_success_export">%1$d στοιχεί(α) εξήχθησαν.</string>
     <string name="records_save_header_done_body_partial">%1$d ολοκληρώθηκαν • %2$d απέτυχαν.</string>
     <string name="records_save_header_done_body_failed">%1$d στοιχεί(α) απέτυχαν.</string>
-    <plurals name="records_delete_header_running_title">
-        <item quantity="one">Διαγραφή %d στοιχείου</item>
-        <item quantity="other">Διαγραφή %d στοιχείων</item>
-    </plurals>
     <plurals name="records_delete_header_progress_title">
         <item quantity="one">Διαγραφή %1$d από %2$d στοιχείου</item>
         <item quantity="other">Διαγραφή %1$d από %2$d στοιχείων</item>
@@ -327,7 +296,6 @@
         <item quantity="other">Διαγραφή %d στοιχείων στο παρασκήνιο.</item>
     </plurals>
     <string name="video_menu_rename">Μετονομασία</string>
-    <string name="video_menu_copy_filename">Αντιγραφή Ονόματος Αρχείου</string>
     <!-- Video Info Strings -->
     <string name="video_info_file_name">Όνομα Αρχείου</string>
     <string name="video_info_file_size">Μέγεθος Αρχείου</string>
@@ -343,8 +311,6 @@
     <string name="video_info_copy_subtitle">Αντιγραφή πληροφοριών βίντεο</string>
     <string name="video_info_unknown">Άγνωστο</string>
     <string name="video_info_no_location">Δεν υπάρχουν δεδομένα τοποθεσίας</string>
-    <string name="video_menu_mark_viewed">Σήμανση ως Θεαμένο</string>
-    <string name="video_menu_mark_unviewed">Σήμανση ως Μη Θεαμένο</string>
     <string name="video_menu_upload_youtube">Μεταφόρτωση στο YouTube</string>
     <string name="video_menu_upload_drive">Μεταφόρτωση στο Google Drive</string>
     <string name="video_menu_open_with">Άνοιγμα με...</string>
@@ -355,12 +321,9 @@
     <string name="photo_capture_failed">Δεν ήταν δυνατή η λήψη φωτογραφίας</string>
     <string name="photo_capture_preview_unavailable">Η προεπισκόπηση δεν είναι διαθέσιμη</string>
     <string name="video_menu_upload_faddrive">Μεταφόρτωση στο FadDrive</string>
-    <string name="toast_no_youtube_app">Η εφαρμογή YouTube δεν βρέθηκε</string>
-    <string name="toast_no_drive_app">Η εφαρμογή Google Drive δεν βρέθηκε</string>
     <string name="records_title">Εγγραφές</string>
     <string name="records_filter_all">Όλα</string>
     <string name="mode_all">Όλα</string>
-    <string name="records_filter_dual">Διπλή</string>
     <string name="records_filter_stream">Ροή</string>
     <string name="records_filter_camera_all">Όλα</string>
     <string name="records_filter_camera_back">Πίσω</string>
@@ -377,9 +340,7 @@
     <string name="records_filter_helper_camera_back">Καταγράφηκε με πίσω κάμερα</string>
     <string name="records_filter_helper_camera_front">Καταγράφηκε με μπροστινή κάμερα (selfie)</string>
     <string name="records_filter_helper_camera_dual">Καταγράφηκε με λειτουργία dual κάμερας</string>
-    <string name="records_filter_helper_dual">Εγγραφές dual κάμερας</string>
     <string name="records_filter_helper_screen">Εγγραφές οθόνης (FadRec)</string>
-    <string name="records_filter_helper_faditor">Επεξεργασμένα/Εξαγόμενα βίντεο (Faditor)</string>
     <string name="records_filter_helper_faditor_all">Όλα τα αρχεία εξόδου Faditor και σχετικά αρχεία.</string>
     <string name="records_filter_helper_faditor_converted">Μετατροπή κατακερματισμένου MP4 σε τυπικό MP4 με δυνατότητα αναζήτησης για εξωτερικούς players.</string>
     <string name="records_filter_helper_faditor_merge">Συγχώνευση πολλαπλών κλιπ σε ένα βίντεο εξόδου.</string>
@@ -403,7 +364,6 @@
     <string name="records_batch_faditor_desc">Εκτέλεση αυτοματισμών στο παρασκήνιο χωρίς άνοιγμα της καρτέλας Faditor.</string>
     <string name="records_batch_delete_desc">Μετακίνηση επιλεγμένων βίντεο στον Κάδο.</string>
     <string name="records_batch_save_queued">%1$d εργασία(ες) αποθήκευσης προστέθηκαν στην ουρά.</string>
-    <string name="records_batch_faditor_first_only">Άνοιγμα πρώτου βίντεο. %1$d επιλέχθηκαν· η ουρά πολλαπλής επεξεργασίας έρχεται στη συνέχεια.</string>
     <string name="records_batch_save_copy_helper">Διατηρεί τα πρωτότυπα· αποθηκεύει αντίγραφα στο %1$s.</string>
     <string name="records_batch_save_move_helper">Μετακινεί τα επιλεγμένα βίντεο στο %1$s και αφαιρεί τα πρωτότυπα μετά την επιτυχή αποθήκευση.</string>
     <string name="records_batch_save_custom_location">Εξαγωγή σε Νέα Τοποθεσία</string>
@@ -426,7 +386,6 @@
     <string name="records_batch_summary">Η δέσμη ολοκληρώθηκε. Ολοκληρώθηκαν: %1$d • Παραλείφθηκαν: %2$d • Απέτυχαν: %3$d</string>
     <string name="records_batch_export_done_title">Η Εξαγωγή Τυπικού MP4 Ολοκληρώθηκε</string>
     <string name="records_batch_merge_done_title">Η Συγχώνευση Δέσμης Ολοκληρώθηκε</string>
-    <string name="records_hide_thumbnails_row_title">Απόκρυψη</string>
     <string name="nav_home">Αρχική</string>
     <string name="nav_records">Εγγραφές</string>
     <string name="nav_settings">Ρυθμίσεις</string>
@@ -443,7 +402,6 @@
     <string name="dual_recording_stopped">Η εγγραφή dual κάμερας σταμάτησε</string>
     <string name="dual_cameras_swapped">Οι κάμερες αντιστράφηκαν</string>
     <string name="dual_camera_error">Σφάλμα dual κάμερας: %s</string>
-    <string name="dual_camera_not_supported_toast">Η dual κάμερα δεν υποστηρίζεται σε αυτήν τη συσκευή</string>
     <string name="watch_recording_hardware_not_supported">Αυτή η συσκευή δεν διαθέτει τον απαιτούμενο εξοπλισμό κάμερας/μικροφώνου για εγγραφή βίντεο.</string>
     <string name="dual_camera_pip_settings">Ρυθμίσεις Dual Κάμερας PiP</string>
     <!-- Dual Camera Settings Fragment -->
@@ -481,7 +439,6 @@
     <string name="dual_cam_info_concurrent_label">Ταυτόχρονο API Κάμερας</string>
     <string name="dual_cam_info_concurrent_yes">Επιβεβαιώθηκε ✓</string>
     <string name="dual_cam_info_concurrent_no">Δεν επιβεβαιώθηκε</string>
-    <string name="dual_cam_info_status_label">Κατάσταση</string>
     <string name="dual_cam_info_supported_status">✓ Η συσκευή σας υποστηρίζει εγγραφή dual κάμερας.</string>
     <string name="dual_cam_info_supported_unconfirmed">⚠ Η συσκευή σας διαθέτει και τις δύο κάμερες, αλλά η ταυτόχρονη υποστήριξη δεν έχει επιβεβαιωθεί. Μπορεί να λειτουργήσει ή όχι.</string>
     <string name="dual_cam_info_unsupported_status">✗ Η συσκευή σας δεν υποστηρίζει εγγραφή dual κάμερας.</string>
@@ -506,41 +463,18 @@
     <string name="zoom_not_available_toast">Το ζουμ δεν είναι διαθέσιμο</string>
     <string name="zoom_slider_title">Αναλογία Ζουμ</string>
     <string name="zoom_slider_helper">Ρυθμίστε το επίπεδο ζουμ για εγγραφή. Για εγγραφές με εξαιρετικά ευρυγώνιο φακό, χρησιμοποιήστε την επιλογή 0.5x για εγγραφή με ευρυγώνιο οπτικό πεδίο.</string>
-    <string name="note_quailty">Επιλέξτε ποιότητα
-(Προεπιλογή: HD)</string>
     <string name="note_framerate">Επιλέξτε ρυθμό καρέ
 (Προεπιλογή: %1$d)</string>
-    <string name="note_zoom_ratio">Επιλέξτε αναλογία ζουμ
-(Προεπιλογή: %1$.1fx - χωρίς ζουμ)</string>
     <string name="setting_codec_title">Κωδικοποιητής Βίντεο</string>
     <string name="note_codec">Επιλέξτε κωδικοποιητή
 (Προεπιλογή: %1$s)
 Συμβουλή: Με H.265 (HEVC), μπορείτε να χρησιμοποιήσετε περίπου τη μισή ταχύτητα μετάδοσης του H.264 για την ίδια ποιότητα. Παράδειγμα: Για FHD, χρησιμοποιήστε 8 Mbps αντί για 16 Mbps.</string>
-    <string name="setting_watermark">Υδατογράφημα</string>
-    <string name="note_watermark">Επιλέξτε επιλογή υδατογραφήματος
-(Προεπιλογή: Χρονική σήμανση με FadCam)</string>
-    <string name="note_watermark_extra">Για γρήγορη αποθήκευση, επιλέξτε «Χωρίς Υδατογράφημα». Προσθέτετε υδατογράφημα; Αξίζει η αναμονή, λίγη υπομονή για την επεξεργασία!</string>
-    <string name="setting_location_title">Δεδομένα Τοποθεσίας</string>
-    <string name="note_location">Συμπερίληψη δεδομένων τοποθεσίας στο υδατογράφημα. 
-Απαιτεί ενεργοποιημένο GPS 
-(Προεπιλογή: Απενεργοποιημένο)</string>
-    <string name="note_location_extra">Ενεργοποιήστε το GPS για προσθήκη δεδομένων γεωγραφικού πλάτους και μήκους στο υδατογράφημα.</string>
-    <string name="setting_location_embed_title">Ενσωμάτωση Τοποθεσίας σε Βίντεο</string>
-    <string name="note_location_embed">Προσθήκη συντεταγμένων GPS στα μεταδεδομένα βίντεο (γεωσήμανση). 
-Απαιτεί ενεργοποιημένο GPS 
-(Προεπιλογή: Απενεργοποιημένο)</string>
-    <string name="note_location_embed_extra">Προσθέτει δεδομένα τοποθεσίας απευθείας στα αρχεία βίντεο, τα οποία μπορούν να χρησιμοποιηθούν από εφαρμογές συλλογής/χάρτη για να δείξουν πού τραβήχτηκαν τα βίντεο.</string>
     <string name="button_setting_review">Γράψτε μια Κριτική 🌟</string>
-    <string name="dialog_clock_title">Επιλογή Εμφάνισης Ρολογιού</string>
     <string name="dialog_clock_timeonly">Μόνο Ώρα</string>
     <string name="dialog_clock_englishtime">Αγγλική Ημερομηνία με ώρα</string>
     <string name="ui_preview_area">Περιοχή Προεπισκόπησης</string>
-    <string name="preview_area_title">Περιοχή Προεπισκόπησης</string>
-    <string name="preview_state_enable">Ενεργοποίηση</string>
-    <string name="preview_state_disable">Απενεργοποίηση</string>
     <string name="preview_enabled">Η προεπισκόπηση ενεργοποιήθηκε</string>
     <string name="preview_disabled">Η προεπισκόπηση απενεργοποιήθηκε</string>
-    <string name="ae_lock_title">Κλείδωμα AE</string>
     <string name="ae_lock_helper">Όταν είναι ενεργοποιημένο, η αυτόματη έκθεση διατηρείται στην τρέχουσα φωτεινότητα, ώστε η κάμερα να μην επαναρυθμίζει την έκθεση κατά την εγγραφή. Χρησιμοποιήστε το πλακίδιο Έκθεσης για μη αυτόματες ρυθμίσεις έκθεσης.</string>
     <string name="ae_lock_switch_label">Κλείδωμα AE</string>
     <string name="exposure_title">Αντιστάθμιση Έκθεσης (EV)</string>
@@ -583,14 +517,11 @@
         <item>Check the official GitHub repo for updates.</item>
         <item></item>
     </string-array>
-    <string name="dialog_welcome_title">Καλώς ήρθατε στο FadCam!</string>
     <string name="note_from_developer_title">Σημείωση από τον Προγραμματιστή</string>
     <string name="note_from_developer_subtitle">README, σύνδεσμοι &amp; ενημερώσεις</string>
     <string name="note_under_dev">Σημαντικό: Αυτή η εφαρμογή βρίσκεται υπό ανάπτυξη. Νέες λειτουργίες προστίθενται τακτικά.</string>
     <string name="full_changelog_info">Για το πλήρες αρχείο αλλαγών, μεταβείτε στην καρτέλα Αρχική και ανοίξτε το μενού χάμπουργκερ, στη συνέχεια επιλέξτε «Τι Νέο».</string>
-    <string name="stay_updated_title">Μείνετε Ενημερωμένοι:</string>
     <string name="button_readme_github">Αποθετήριο GitHub</string>
-    <string name="community_title">Εγγραφείτε στην Κοινότητα:</string>
     <string name="discord_title">Διακομιστής Discord</string>
     <string name="thankyou_msg">Σας ευχαριστούμε που χρησιμοποιείτε το FadCam!</string>
     <string name="settings_title">Ρυθμίσεις</string>
@@ -600,16 +531,11 @@
     <string name="toast_video_not_found">Σφάλμα: Το βίντεο δεν βρέθηκε</string>
     <string name="quick_speed_title">Γρήγορη Ταχύτητα</string>
     <string name="quick_speed_option_default">2x (Προεπιλογή)</string>
-    <string name="quick_speed_option_custom">Προσαρμοσμένο</string>
-    <string name="toast_video_saved">Το βίντεο αποθηκεύτηκε στον φάκελο FadCam στο Downloads</string>
-    <string name="toast_video_save_fail">Αποτυχία αποθήκευσης βίντεο</string>
     <string name="rename_video_title">Μετονομασία Βίντεο</string>
     <string name="rename_video_hint">Εισαγάγετε νέο όνομα</string>
     <string name="toast_rename_name_empty">Το όνομα δεν μπορεί να είναι κενό</string>
     <string name="toast_rename_failed">Αποτυχία μετονομασίας βίντεο</string>
     <string name="toast_rename_success">Το βίντεο μετονομάστηκε επιτυχώς</string>
-    <string name="toast_rename_bad_video">Μη έγκυρη θέση ή η λίστα βίντεο είναι null</string>
-    <string name="toast_rename_with_copy">Μετονομάστηκε σε %1$s (διπλότυπο όνομα)</string>
     <string name="rename_layer_title">Μετονομασία Επιπέδου</string>
     <string name="rename_layer_message">Εισαγάγετε νέο όνομα για το επίπεδο</string>
     <string name="rename_page_title">Μετονομασία Σελίδας</string>
@@ -624,8 +550,6 @@
     <string name="project_description_placeholder">Δεν προστέθηκε περιγραφή</string>
     <string name="project_list_empty_title">(Δεν υπάρχουν αποθηκευμένα έργα ακόμα)</string>
     <string name="project_list_empty_description">Δημιουργήστε ένα νέο έργο για να ξεκινήσετε</string>
-    <string name="dialog_del_title">Οριστική Διαγραφή;</string>
-    <string name="dialog_del_notice">Είστε σίγουροι ότι θέλετε να διαγράψετε αυτό το βίντεο;</string>
     <!-- Preferences Backup -->
     <string name="prefs_backup_title">Αντίγραφο Ασφαλείας Προτιμήσεων</string>
     <string name="prefs_export_label">Εξαγωγή Προτιμήσεων</string>
@@ -645,7 +569,6 @@
     <string name="prefs_preview_label">Προεπισκόπηση JSON</string>
     <string name="prefs_preview_subtitle">Άνοιγμα &amp; προβολή αρχείου προτιμήσεων</string>
     <string name="prefs_preview_none">Δεν έχει φορτωθεί ακόμα JSON</string>
-    <string name="universal_confirm">Επιβεβαίωση</string>
     <string name="universal_close">Κλείσιμο</string>
     <string name="dialog_del_confirm">Διαγραφή</string>
     <string name="dialog_multi_video_del_title">Διαγραφή επιλεγμένων βίντεο;</string>
@@ -653,8 +576,6 @@
     <string name="dialog_multi_video_del_yes">Διαγραφή</string>
     <string name="dialog_multi_video_del_no">Αφαίρεση επιλεγμένων εγγραφών</string>
     <string name="setting_language_title">Γλώσσα Εφαρμογής</string>
-    <string name="note_language">Επιλέξτε από το αναπτυσσόμενο μενού.
-(Προεπιλογή: Αγγλικά)</string>
     <string name="location_permission_title">Άδεια Τοποθεσίας</string>
     <string name="location_permission_description">Αυτή η εφαρμογή χρειάζεται άδεια τοποθεσίας για να προσθέσει δεδομένα τοποθεσίας στα βίντεο. Παρακαλούμε παραχωρήστε την άδεια.</string>
     <string name="location_permission_denied">Η άδεια τοποθεσίας απορρίφθηκε. Οι λειτουργίες τοποθεσίας θα απενεργοποιηθούν.</string>
@@ -663,15 +584,12 @@
     <string name="up_to_date_description">Χρησιμοποιείτε ήδη την τελευταία έκδοση.</string>
     <string name="up_to_date_loading">Έλεγχος για ενημερώσεις…</string>
     <string name="update_available_title">Διαθέσιμη Νέα Έκδοση</string>
-    <string name="update_available_message">Μια φρέσκια ενημέρωση είναι έτοιμη! Χρησιμοποιείτε την v%1$s, η τελευταία είναι v%2$s. Απολαύστε νέες λειτουργίες και βελτιώσεις.</string>
-    <string name="visit_fdroid">Επισκεφθείτε το F-Droid</string>
     <string name="visit_github">Επισκεφθείτε το GitHub</string>
     <!-- Settings titles and row labels (to remove hardcoded texts) -->
     <string name="settings_video_title">Εγγραφή Βίντεο</string>
     <string name="settings_audio_title">Ρυθμίσεις Ήχου</string>
     <string name="settings_watermark_title">Υδατογράφημα</string>
     <string name="settings_advanced_title">Για Προχωρημένους</string>
-    <string name="settings_haptics_stop_subtitle">Μεγαλύτερος παλμός κατά τη λήξη εγγραφής</string>
     <string name="duration_picker_preview">Προεπισκόπηση</string>
     <string name="settings_haptics_stop_helper">Μεγαλύτερος παλμός κατά τη λήξη εγγραφής. Προεπιλογή: 300 ms.</string>
     <string name="settings_haptics_start_helper">Σύντομος παλμός κατά την έναρξη εγγραφής. Προεπιλογή: 100 ms.</string>
@@ -684,7 +602,6 @@
     <string name="settings_haptics_torch_beat2">2ος παλμός (ms)</string>
     <string name="settings_haptics_torch_beat1">1ος παλμός (ms)</string>
     <string name="settings_haptics_torch_custom_title">Διάρκειες παλμού φακού</string>
-    <string name="settings_haptics_torch_subtitle">Διπλός παλμός όταν ανάβει ο φακός</string>
     <string name="settings_haptics_torch_title">Συντόμευση φακού</string>
     <string name="settings_haptics_ui_title">Κουμπιά και χειριστήρια</string>
     <string name="settings_haptics_ui_subtitle">Φακός, εναλλαγή κάμερας, παύση/συνέχιση, μακρά πατήματα και πάτημα καρτών</string>
@@ -704,7 +621,6 @@
     <string name="settings_haptics_custom_start_footer">Σύντομος παλμός κατά την έναρξη εγγραφής. Προεπιλογή: 100 ms. Πατήστε το κουμπί προεπισκόπησης για να το νιώσετε.</string>
     <string name="settings_haptics_custom_stop_footer">Μεγαλύτερος παλμός κατά τη λήξη εγγραφής. Προεπιλογή: 300 ms. Πατήστε το κουμπί προεπισκόπησης για να το νιώσετε.</string>
     <string name="settings_haptics_stop_title">Δόνηση κατά τη διακοπή εγγραφής</string>
-    <string name="settings_haptics_start_subtitle">Σύντομος παλμός κατά την έναρξη εγγραφής</string>
     <string name="settings_haptics_start_title">Δόνηση κατά την έναρξη εγγραφής</string>
     <string name="settings_haptics_title">Απτική ανάδραση</string>
     <string name="settings_haptics_subtitle">Ελέγξτε τη δόνηση και την απτική ανάδραση σε όλη την εφαρμογή.</string>
@@ -725,9 +641,7 @@
     <string name="maximum_recording_duration_30_minutes">30 λεπτά</string>
     <string name="maximum_recording_duration_1_hour">1 ώρα</string>
     <string name="maximum_recording_duration_custom">Προσαρμοσμένη διάρκεια</string>
-    <string name="maximum_recording_duration_custom_value">Προσαρμοσμένη (%1$d λεπτά)</string>
     <string name="maximum_recording_duration_custom_title">Προσαρμοσμένη διάρκεια εγγραφής</string>
-    <string name="maximum_recording_duration_custom_hint">Ώρες · Λεπτά · Δευτερόλεπτα</string>
 
     <string name="duration_picker_hours">Ώρες</string>
     <string name="duration_picker_helper_hint">Πατήστε μια τιμή για να την πληκτρολογήσετε · 0:00:00 = Χωρίς χρονοδιακόπτη</string>
@@ -746,7 +660,6 @@
     <string name="duration_picker_cancel">Ακύρωση</string>
     <string name="quick_timer_label">Χρονοδιακόπτης</string>
     <string name="quick_timer_desc">Ορισμός μέγιστης διάρκειας εγγραφής</string>
-    <string name="maximum_recording_duration_custom_description">Εισάγετε έναν ακέραιο αριθμό λεπτών από 1 έως 1440. Η προηγούμενη προσαρμοσμένη τιμή διατηρείται.</string>
     <string name="row_orientation_title">Προσανατολισμός</string>
     <string name="row_record_audio_title">Εγγραφή Ήχου</string>
     <string name="row_input_source_title">Πηγή Εισόδου</string>
@@ -763,31 +676,23 @@
     <string name="notification_video_recording_progress_description">Η εγγραφή είναι σε εξέλιξη</string>
     <string name="notification_video_recording_paused_description">Η εγγραφή είναι σε παύση</string>
     <string name="torch_options_title">Επιλογές Φακού</string>
-    <string name="torch_select_source">Επιλέξτε Πηγή Φακού:</string>
     <string name="torch_back">Πίσω Φακός</string>
     <string name="torch_front">Μπροστινός Φακός</string>
-    <string name="torch_apply">Εφαρμογή</string>
-    <string name="torch_cancel">Ακύρωση</string>
     <string name="torch_recording_note">Δεν είναι δυνατή η αλλαγή φακού κατά την εγγραφή</string>
     <string name="torch_both">Και οι δύο Φακοί</string>
     <string name="setting_debug_title">Αποσφαλμάτωση</string>
-    <string name="note_debug">Ενεργοποίηση δημιουργίας αρχείου καταγραφής αποσφαλμάτωσης 
-(Προεπιλογή: Απενεργοποιημένο)</string>
     <string name="note_debug_detailed">Όταν είναι ενεργοποιημένο, το FadCam γράφει ένα αρχείο καταγραφής αποσφαλμάτωσης HTML (FADCAM_debug.html) στον φάκελο Downloads/FadCam/. Μοιραστείτε αυτό το αρχείο όταν αναφέρετε προβλήματα. Απενεργοποιήστε το για να σταματήσετε μελλοντικές εγγραφές.
 Σημείωση: Η καταγραφή αποσφαλμάτωσης μπορεί να επιβαρύνει την απόδοση κατά την εγγραφή — κρατήστε την απενεργοποιημένη εκτός αν αντιμετωπίζετε πρόβλημα.</string>
-    <string name="note_debug_extra">Όταν είναι ενεργοποιημένο, θα δημιουργηθεί ένα αρχείο καταγραφής αποσφαλμάτωσης στον φάκελο Downloads/FadCam. Αυτό μπορεί να βοηθήσει στη διάγνωση προβλημάτων εφαρμογής.</string>
     <!-- Watermark unified strings -->
     <string name="watermark_preview_heading">Προεπισκόπηση</string>
     <string name="watermark_options_heading">Επιλογές</string>
     <string name="watermark_style_row_title">Στυλ Υδατογραφήματος</string>
-    <string name="watermark_preview_sample_fadcam">Λήψη από FadCam - %1$s</string>
     <string name="watermark_style_time_fadcam_label">Ώρα με FadCam</string>
     <string name="watermark_style_timeonly_label">Χρονική Σήμανση</string>
     <string name="watermark_style_badge_label">Μόνο Επωνυμία</string>
     <string name="watermark_style_none_label">Χωρίς Υδατογράφημα</string>
     <string name="helper_watermark_preview">Έτσι θα εμφανίζεται το υδατογράφημα πάνω αριστερά στο βίντεό σας.
 Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε για πρώτη φορά το FadCam v1.0.</string>
-    <string name="helper_location_watermark_option">Εναλλαγή προσθήκης τοποθεσίας συσκευής ως επικάλυψη. Απαιτεί άδεια τοποθεσίας.</string>
     <string name="location_format_title">Μορφή Τοποθεσίας</string>
     <string name="location_format_coordinates">Μόνο Συντεταγμένες</string>
     <string name="location_format_address">Πλήρης Διεύθυνση</string>
@@ -809,11 +714,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="torch_shortcut_short_label">Φακός</string>
     <string name="torch_shortcut_long_label">Εναλλαγή Φακού</string>
     <string name="torch_shortcut_disabled">Η εναλλαγή φακού δεν είναι διαθέσιμη αυτήν τη στιγμή</string>
-    <string name="widgets_helper_text">Καρφιτσώστε γρήγορες ενέργειες στην αρχική σας οθόνη για άμεση πρόσβαση.</string>
     <string name="widgets_pin_unsupported">Η καρφίτσωμα widget δεν υποστηρίζεται από τον εκκινητή σας.</string>
     <string name="widget_clock_title">Widget Ρολογιού</string>
     <string name="widget_label_clock">Ρολόι</string>
-    <string name="widgets_pin_fallback">Αν δεν εμφανιστεί προτροπή, πατήστε παρατεταμένα την Αρχική, ανοίξτε τα Widget και σύρετε το Widget Ρολογιού FadCam.</string>
     <!-- Widget Customization -->
     <string name="widget_customize_title">Προσαρμογή Widget Ρολογιού</string>
     <string name="widget_customize_description">Προσαρμόστε τον τρόπο εμφάνισης ώρας και ημερομηνίας στο widget ρολογιού σας</string>
@@ -827,13 +730,10 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <!-- Widget Option Descriptions -->
     <string name="widget_time_format_12h">12 ωρών (3:30 ΜΜ)</string>
     <string name="widget_time_format_24h">24 ωρών (15:30)</string>
-    <string name="widget_option_enabled">Ενεργοποιημένο</string>
     <string name="widget_option_disabled">Απενεργοποιημένο</string>
-    <string name="widget_background_transparent">Απενεργοποιημένο (Διαφανές)</string>
     <string name="widget_date_format_sample">13 Αυγ 2025</string>
     <string name="widget_branding_enabled">Ενεργοποιημένο (με Μαύρο Φόντο)</string>
     <string name="widget_branding_disabled">Απενεργοποιημένο</string>
-    <string name="widget_branding_requires_background">Απαιτεί Μαύρο Φόντο</string>
     <!-- Arabic Date Format Options -->
     <string name="arabic_date_format_title">Μορφή Αραβικής Ημερομηνίας</string>
     <string name="arabic_date_format_description">Επιλέξτε πώς θα εμφανίζεται η ισλαμική ημερομηνία</string>
@@ -850,29 +750,23 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="shortcuts_widgets_screen_title">Συντομεύσεις &amp; Widget</string>
     <string name="shortcuts_and_widgets">Widget</string>
     <string name="video_player_settings_title">Ρυθμίσεις Αναπαραγωγής Βίντεο</string>
-    <string name="video_player_settings_helper">Η Ταχύτητα Αναπαραγωγής αλλάζει την κανονική ταχύτητα αναπαραγωγής βίντεο. Η Γρήγορη Ταχύτητα είναι μια προσωρινή ενίσχυση που εφαρμόζεται μόνο όταν κρατάτε πατημένο το βίντεο. Μπορείτε να αλλάξετε αυτές τις ρυθμίσεις εδώ ή απευθείας από την οθόνη Αναπαραγωγής Βίντεο.</string>
     <string name="video_player_settings_subtitle">Αναπαραγωγή &amp; Γρήγορη Ταχύτητα</string>
     <string name="playback_speed_label">Ταχύτητα Αναπαραγωγής</string>
     <string name="playback_speed_title">Ταχύτητα Αναπαραγωγής</string>
-    <string name="playback_speed_subtitle">Αλλαγή ταχύτητας αναπαραγωγής για αυτό το βίντεο</string>
     <string name="toast_default_playback_speed_set">Η προεπιλεγμένη ταχύτητα αναπαραγωγής ορίστηκε σε %1$s</string>
     <string name="mute_playback_title">Σίγαση αναπαραγωγής</string>
-    <string name="mute_playback_subtitle">Αναπαραγωγή βίντεο χωρίς ήχο</string>
     <string name="mute_playback_helper">Όταν είναι ενεργοποιημένο, τα βίντεο θα αναπαράγονται σε σίγαση από προεπιλογή.</string>
     <string name="mute_playback_helper_picker">Όταν είναι ενεργοποιημένο, τα βίντεο θα αναπαράγονται σε σίγαση από προεπιλογή.</string>
     <string name="audio_waveform_title">Κυματομορφή Ήχου</string>
-    <string name="audio_waveform_subtitle">Εμφάνιση οπτικοποίησης ήχου στη γραμμή προόδου</string>
     <string name="waveform_helper_text">Ελέγχει αν η οπτικοποίηση κυματομορφής ήχου εμφανίζεται στη γραμμή προόδου κατά την αναπαραγωγή βίντεο.</string>
     <string name="waveform_switch_label">Ενεργοποίηση Κυματομορφής Ήχου</string>
     <string name="mute_on_toast">Η αναπαραγωγή είναι σε σίγαση</string>
     <string name="mute_off_toast">Η αναπαραγωγή δεν είναι σε σίγαση</string>
     <string name="records_hide_thumbnails_title">Απόκρυψη Μικρογραφιών</string>
-    <string name="records_hide_thumbnails_subtitle">Εμφάνιση ελάχιστης λίστας χωρίς μικρογραφίες</string>
     <string name="video_player_settings_helper_player">Μπορείτε να αλλάξετε αυτές τις επιλογές εδώ ή από την καρτέλα Ρυθμίσεις.</string>
     <string name="playback_controls_heading">Χειριστήρια αναπαραγωγής</string>
     <string name="playback_controls_helper">Ρυθμίστε την ταχύτητα αναπαραγωγής ή ορίστε μια Γρήγορη Ταχύτητα για πάτημα και κράτημα.</string>
     <string name="controls_hide_delay_title">Καθυστέρηση απόκρυψης χειριστηρίων</string>
-    <string name="controls_hide_delay_subtitle">%1$d δευτ.</string>
     <string name="controls_hide_delay_helper">Επιλέξτε πόσα δευτερόλεπτα παραμένουν ορατά τα χειριστήρια αναπαραγωγής πριν κρυφτούν αυτόματα.</string>
     <string name="sound_heading">Ήχος κατά την αναπαραγωγή</string>
     <string name="seek_amount_title">Ποσότητα Αναζήτησης</string>
@@ -893,8 +787,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <!-- Single AF option removed to simplify UX; kept Continuous and Locked options -->
     <string name="af_manual_title">Κλειδωμένη Εστίαση</string>
     <string name="af_manual_description">Η εστίαση είναι κλειδωμένη.</string>
-    <string name="tap_to_focus_help">Πατήστε οπουδήποτε στην προεπισκόπηση κάμερας για εστίαση</string>
-    <string name="tap_to_focus_instruction">Πατήστε στην προεπισκόπηση για εστίαση</string>
     <string name="af_picker_helper">Η προεπιλεγμένη επιλογή είναι η Συνεχής Αυτόματη Εστίαση.</string>
     <!-- Keep screen awake setting -->
     <string name="keep_screen_on_title">Διατήρηση οθόνης ενεργής</string>
@@ -923,14 +815,11 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="timer_custom_high_hint">Πολύ μεγάλοι χρονοδιακόπτες μπορεί να παραμείνουν ενεργοί για πολλή ώρα. Μέγιστο 24 ώρες.</string>
     <string name="timer_custom_description">Εισαγάγετε αριθμό λεπτών. Ο χρονοδιακόπτης θα σταματήσει την αναπαραγωγή μετά από τόσα λεπτά.</string>
     <string name="timer_custom_placeholder">π.χ. 5 (λεπτά)</string>
-    <string name="timer_custom_helper_static">Εισαγάγετε λεπτά (ακέραιος αριθμός).</string>
-    <string name="timer_custom_calc_format">Θα σταματήσει την αναπαραγωγή μετά από %1$s (%2$.2f ώρες)</string>
     <string name="timer_disabled_hint">Η αναπαραγωγή παρασκηνίου είναι απενεργοποιημένη.</string>
     <!-- Shortcuts customization UI -->
     <string name="shortcuts_customize_title">Προσαρμογή</string>
     <string name="shortcuts_customize_subtitle">Όνομα και εικονίδιο</string>
     <string name="shortcuts_customize_dialog_title">Μετονομασία συντόμευσης</string>
-    <string name="shortcuts_customize_dialog_save">Αποθήκευση</string>
     <string name="shortcuts_customize_action_rename">Μετονομασία</string>
     <string name="shortcuts_customize_action_change_icon">Αλλαγή εικονιδίου</string>
     <string name="shortcuts_choose_icon_title">Αλλαγή εικονιδίου συντόμευσης</string>
@@ -960,10 +849,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="records_options_title">Επιλογές Εγγραφών</string>
     <string name="setting_theme_title">Θέμα Εφαρμογής</string>
     <string name="settings_option_theme">Επιλογή Θέματος</string>
-    <string name="settings_theme_changed">Το θέμα άλλαξε. Εφαρμογή αλλαγών…</string>
-    <string name="note_theme">Επιλέξτε το προτιμώμενο θέμα εφαρμογής</string>
-    <!-- Below are the start and stop shortcut texts for the shortcuts that appears when we Íss on app icon   -->
-    <string name="start_recording">Έναρξη</string>
     <string name="shortcut_start_back">Έναρξη Πίσω</string>
     <string name="shortcut_start_front">Έναρξη Μπροστά</string>
     <string name="shortcut_start_current">Έναρξη Τρέχουσας</string>
@@ -989,18 +874,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="grid_lines_subtitle">Πλέγμα τρίτων στην προεπισκόπηση</string>
     <string name="preview_quick_actions_state_always">Πάντα ορατό (αδρανές + εγγραφή)</string>
     <string name="preview_quick_actions_state_recording_only">Ορατό μόνο κατά την εγγραφή</string>
-    <string name="warning_temp_file_detail"><![CDATA[
-<b>ΣΗΜΑΝΤΙΚΗ ΣΗΜΕΙΩΣΗ:</b><br/>
-Αυτό είναι ένα <b>μη επεξεργασμένο προσωρινό αρχείο</b>.<br/><br/>
-<b>Συνιστώμενη Ενέργεια:</b><br/>
-<b>1. Μετονομάστε</b> αυτό το αρχείο.<br/>
-<b>2. Αποθηκεύστε</b> το στη Συλλογή.<br/><br/>
-]]></string>
     <string name="recording_already_active">Υπάρχει ήδη εγγραφή σε εξέλιξη ή σε παύση.</string>
     <string name="setting_back_lens_title">Φακός Πίσω Κάμερας</string>
-    <string name="setting_back_lens_note">Χρησιμοποιήστε 0.5x ζουμ για ευρυγώνιο, 2x για τηλεφακό. Η αλλαγή γίνεται αυτόματα μέσω ζουμ.
-(Προεπιλογή: Κύρια)</string>
-    <string name="setting_back_lens_info_single">Κύριος φακός — χρησιμοποιήστε ζουμ για άλλους φακούς</string>
     <string name="setting_back_lens_info_single_v2">Εντοπίστηκε μόνο μία πίσω κάμερα. Χρησιμοποιήστε ζουμ (0.5x/2x/5x) για άλλους φακούς.</string>
     <string-array name="theme_options" translatable="false">
         <item>Midnight Dusk</item>
@@ -1018,19 +893,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="stream_storage_label">Αποθήκευση</string>
     <string name="stream_memory_label">Μνήμη</string>
     <string name="stream_data_sent_label">Δεδομένα που Στάλθηκαν</string>
-    <string name="stream_server_url_label">URL Διακομιστή</string>
     <string name="stream_server_room_label">Αίθουσα Διακομιστή</string>
-    <string name="stream_stream_quality_label">Ποιότητα Ροής</string>
     <string name="stream_notes_title">Σημειώσεις</string>
-    <string name="remote_access_title">Απομακρυσμένη Πρόσβαση/Έλεγχος</string>
     <string name="remote_toast_coming_soon">Σύντομα! In Sha Allah</string>
-    <string name="coming_soon_toast">Σύντομα! In Sha Allah</string>
-    <string name="remote_coming_soon">Ο απομακρυσμένος έλεγχος για το FadCam έρχεται σύντομα.</string>
-    <string name="remote_feature_description">Συνδέστε πελάτες FadCam χρησιμοποιώντας κωδικό QR για ασφαλή απομακρυσμένο έλεγχο τοπικού δικτύου.</string>
-    <string name="faditor_mini_coming_soon">Σύντομα — ελαφρύς επεξεργαστής</string>
-    <string name="faditor_mini_subtitle">Κόψτε και εξάγετε τα βίντεό σας με ακρίβεια</string>
-    <string name="faditor_mini_toast">Faditor Mini — σύντομα</string>
-    <string name="faditor_select_video">Επιλογή Βίντεο</string>
     <string name="faditor_close">Κλείσιμο επεξεργαστή</string>
     <string name="faditor_undo">Αναίρεση</string>
     <string name="faditor_redo">Επανάληψη</string>
@@ -1039,18 +904,16 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="faditor_cancel">Ακύρωση</string>
     <string name="faditor_exporting">Εξαγωγή…</string>
     <string name="faditor_exporting_percent">Εξαγωγή… %1$d%%</string>
-    <string name="faditor_export_success">Το βίντεο εξήχθη επιτυχώς</string>
     <string name="faditor_export_error">Η εξαγωγή απέτυχε: %1$s</string>
     <string name="faditor_export_in_progress">Υπάρχει ήδη εξαγωγή σε εξέλιξη</string>
     <string name="faditor_remuxing">Βελτιστοποίηση για προεπισκόπηση…</string>
-    <string name="faditor_remuxing_percent">Βελτιστοποίηση… %1$s δευτ. επεξεργασίας</string>
+    <string name="faditor_remuxing_percent">Βελτιστοποίηση… %1$ds δευτ. επεξεργασίας</string>
     <string name="faditor_error_no_video">Δεν επιλέχθηκε βίντεο</string>
     <string name="faditor_error_picker">Δεν ήταν δυνατό το άνοιγμα του επιλογέα αρχείων</string>
     <string name="faditor_tool_trim">Περικοπή</string>
     <string name="faditor_tool_muted">Σίγαση</string>
     <string name="faditor_tool_sound">Ήχος</string>
     <string name="faditor_speed_title">Ταχύτητα Αναπαραγωγής</string>
-    <string name="faditor_speed_reset">Επαναφορά στο 1x</string>
     <string name="faditor_volume_warning">Πάνω από 100%% μπορεί να υποβαθμίσει την ποιότητα ήχου</string>
     <string name="faditor_volume_mute">Σίγαση Ήχου</string>
     <string name="faditor_volume_unmute">Αναίρεση Σίγασης Ήχου</string>
@@ -1063,11 +926,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="faditor_canvas_applied">Ο καμβάς ορίστηκε σε %s</string>
     <string name="faditor_tool_audio">Εξαγωγή Ήχου</string>
     <string name="faditor_audio_extract_current">Εξαγωγή από βίντεο</string>
-    <string name="faditor_audio_extract_current_desc">Εξαγωγή του ηχητικού κομματιού από το τρέχον βίντεο</string>
     <string name="faditor_audio_extracting">Εξαγωγή ήχου…</string>
     <string name="faditor_audio_extracted">Ο ήχος εξήχθη και προστέθηκε στη γραμμή χρόνου</string>
     <string name="faditor_audio_extract_failed">Δεν ήταν δυνατή η εξαγωγή ήχου</string>
-    <string name="faditor_audio_added">Ο ήχος προστέθηκε στη γραμμή χρόνου</string>
     <string name="faditor_audio_no_track">Δεν βρέθηκε ηχητικό κομμάτι σε αυτό το βίντεο</string>
     <string name="faditor_tool_split">Διαχωρισμός</string>
     <string name="faditor_tool_delete">Διαγραφή</string>
@@ -1084,7 +945,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="faditor_segment_deleted">Το τμήμα διαγράφηκε</string>
     <string name="faditor_segment_duplicated">Το τμήμα αντιγράφηκε</string>
     <string name="faditor_crop_title">Λόγος Πλευρών Περικοπής</string>
-    <string name="faditor_crop_free">Ελεύθερο</string>
     <string name="faditor_crop_applied">Η περικοπή εφαρμόστηκε</string>
     <string name="faditor_crop_cancelled">Η περικοπή ακυρώθηκε</string>
     <string name="faditor_crop_reset">Η περικοπή επαναφέρθηκε</string>
@@ -1093,18 +953,13 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="faditor_close_confirm_subtitle">Αποθήκευση έργου και επιστροφή</string>
     <string name="faditor_close_confirm_helper">Το έργο σας θα αποθηκευτεί αυτόματα.</string>
     <string name="faditor_back_press_exit">Πατήστε ξανά για έξοδο από τον επεξεργαστή</string>
-    <string name="faditor_export_back_confirm">Η εξαγωγή είναι σε εξέλιξη. Επιστροφή στον επεξεργαστή;</string>
     <string name="faditor_export_done">Ολοκληρώθηκε</string>
     <string name="faditor_export_back">Πίσω</string>
     <string name="faditor_export_eta">Εκτιμώμενος χρόνος: %s</string>
     <string name="faditor_export_complete_title">Η Εξαγωγή Ολοκληρώθηκε</string>
     <string name="faditor_export_complete_summary">Το βίντεό σας έχει αποθηκευτεί στην καρτέλα Εγγραφές.</string>
-    <!-- Export confirmation bottom sheet -->
-    <string name="faditor_export_confirm_title">Εξαγωγή Βίντεο</string>
     <string name="faditor_export_confirm_action">Εξαγωγή Τώρα</string>
     <string name="faditor_export_confirm_subtitle">Η εξαγωγή θα συνεχιστεί στο παρασκήνιο</string>
-    <string name="faditor_export_confirm_helper">%1$s • %2$d κλιπ%3$s
-Η εξαγωγή εκτελείται στο παρασκήνιο.</string>
     <!-- Export notification -->
     <string name="faditor_export_notif_channel">Faditor Εξαγωγή</string>
     <string name="faditor_export_notif_channel_desc">Ειδοποιήσεις για εξαγωγές βίντεο σε εξέλιξη</string>
@@ -1118,33 +973,19 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="export_eta_seconds">Εκτ. %d δευτ.</string>
     <string name="export_eta_minutes">Εκτ. %d λεπ.</string>
     <string name="export_eta_hours">Εκτ. %d ωρ.</string>
-    <string name="export_complete">Ολοκληρώθηκε</string>
     <string name="export_error_hint">Πατήστε για απόρριψη</string>
     <string name="export_status">Κατάσταση Εξαγωγής</string>
     <!-- Export info on export screen -->
     <string name="faditor_export_info">%1$s • %2$d κλιπ%3$s • H.264 + AAC</string>
     <string name="faditor_flip_title">Αναστροφή</string>
     <string name="faditor_home_tagline">Ελαφρύς επεξεργαστής βίντεο</string>
-    <string name="faditor_new_project">Νέο Έργο</string>
     <string name="faditor_start_project">Έναρξη Νέου Έργου</string>
     <string name="faditor_recent_projects">Πρόσφατα Έργα</string>
-    <string name="faditor_capabilities_title">Τι Μπορείτε να Κάνετε</string>
-    <string name="faditor_feature_trim">Ακρίβειας Περικοπή</string>
-    <string name="faditor_feature_trim_desc">Κόψτε τα βίντεό σας στο ακριβές καρέ</string>
-    <string name="faditor_feature_export">Γρήγορη Εξαγωγή</string>
-    <string name="faditor_feature_export_desc">Εξαγωγή σε MP4 με κωδικοποίηση υλικού</string>
-    <string name="faditor_feature_preview">Ζωντανή Προεπισκόπηση</string>
-    <string name="faditor_feature_preview_desc">Άμεση αναπαραγωγή των περικομμένων κλιπ</string>
-    <string name="faditor_feature_privacy">100% Εκτός Σύνδεσης</string>
-    <string name="faditor_feature_privacy_desc">Όλη η επεξεργασία γίνεται τοπικά</string>
-    <string name="faditor_feature_convert">Έξυπνη Μετατροπή</string>
-    <string name="faditor_feature_convert_desc">Αυτόματη μετατροπή σε αναζητήσιμο MP4</string>
     <string name="faditor_select_items">Επιλογή στοιχείων</string>
     <string name="faditor_selected_count">%1$d επιλεγμένα</string>
     <string name="faditor_delete_projects_title">Διαγραφή έργων;</string>
     <string name="faditor_delete_projects_message">Διαγραφή %1$d έργων; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
     <string name="faditor_delete_confirm">Διαγραφή</string>
-    <string name="faditor_version_info">Faditor Mini · Φάση 1 · Περικοπή + Εξαγωγή</string>
     <!-- Faditor Info Bottom Sheet -->
     <string name="faditor_empty_title">Κανένα έργο ακόμα</string>
     <string name="faditor_empty_desc">Πατήστε «Έναρξη Νέου Έργου» για να ξεκινήσετε</string>
@@ -1163,33 +1004,19 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="faditor_your_recordings">Οι Εγγραφές σας</string>
     <string name="faditor_browse_device">Περιήγηση Συσκευής</string>
     <string name="faditor_no_recordings">Δεν βρέθηκαν ακόμα εγγραφές.</string>
-    <string name="faditor_video_count">%1$d βίντεο</string>
     <string name="faditor_browse_device_desc">Επιλέξτε οποιοδήποτε βίντεο από τη συσκευή σας</string>
     <string name="faditor_scanning">Σάρωση εγγραφών…</string>
     <string name="faditor_source_chooser_desc">Επιλέξτε ένα βίντεο από τη συλλογή σας ή από τις εγγραφές FadCam</string>
     <string name="faditor_recordings_helper">Βίντεο που καταγράφηκαν με το FadCam</string>
     <string name="setting_audio_title">Εγγραφή Ήχου</string>
-    <string name="note_audio">Ενεργοποίηση ή απενεργοποίηση εγγραφής ήχου για βίντεο.
-(Προεπιλογή: Ενεργοποιημένο)</string>
     <string name="button_audio_settings">Ρυθμίσεις Ήχου</string>
     <string name="dialog_audio_settings_title">Ρυθμίσεις Ήχου</string>
     <string name="dialog_audio_bitrate_label">Ρυθμός Μετάδοσης Ήχου (bps)</string>
     <string name="dialog_audio_sampling_rate_label">Ρυθμός Δειγματοληψίας (Hz)</string>
-    <string name="dialog_audio_reset">Επαναφορά στην Προεπιλογή</string>
-    <string name="dialog_audio_save">Αποθήκευση</string>
-    <string name="dialog_audio_cancel">Ακύρωση</string>
-    <string name="dialog_audio_invalid_bitrate">Μη έγκυρος ρυθμός μετάδοσης. Εισαγάγετε τιμή μεταξύ 64000 και 384000.</string>
-    <string name="dialog_audio_invalid_sampling_rate">Μη έγκυρος ρυθμός δειγματοληψίας. Εισαγάγετε 44100 ή 48000.</string>
     <string name="dialog_audio_settings_summary">Διαμορφώστε ρυθμό μετάδοσης και ρυθμό δειγματοληψίας. Προεπιλογή: 192000 bps, 48000 Hz.</string>
-    <string name="dialog_audio_info_text">• Ο ρυθμός μετάδοσης (bps) ελέγχει την ποιότητα ήχου και το μέγεθος αρχείου.
-• Ο ρυθμός δειγματοληψίας (Hz) είναι πόσες φορές το δευτερόλεπτο καταγράφεται ο ήχος.
-
-Συνιστάται: 192000 bps, 48000 Hz.</string>
     <!-- Helper subtitles for new Audio rows -->
     <string name="helper_record_audio">Εναλλαγή λήψης ήχου μικροφώνου στα βίντεο.</string>
-    <string name="helper_audio_input_source">Επιλέξτε ποιο μικρόφωνο/είσοδο θα χρησιμοποιηθεί.</string>
     <string name="helper_raw_audio">Καταγράφει τον ωμό ήχο του μικροφώνου χωρίς την αυτόματη μείωση θορύβου και την εξισορρόπηση έντασης του τηλεφώνου. Ιδανικό αν σκοπεύετε να επεξεργαστείτε μόνοι σας τον ήχο αργότερα. Ισχύει για νέες εγγραφές.</string>
-    <string name="helper_audio_advanced">Προσαρμογή ρυθμού μετάδοσης &amp; ρυθμού δειγματοληψίας.</string>
     <string name="helper_audio_bitrate_detail">Συνιστάται: 192000 bps. Εύρος 64000–384000 bps.</string>
     <string name="helper_audio_sampling_detail">Επιλέξτε 48000 Hz για βίντεο ή 44100 Hz για συμβατότητα.</string>
     <string name="helper_audio_sampling_recommended">Συνιστάται: 48000 Hz</string>
@@ -1200,11 +1027,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="helper_audio_bitrate_low_hint">Κάτω από 128k: η καθαρότητα μπορεί να μειωθεί</string>
     <string name="helper_audio_bitrate_high_hint">Πάνω από 320k: μεγαλύτερα αρχεία, μικρό κέρδος</string>
     <string name="audio_bitrate_recommended_line">Συνιστάται: 192000 bps</string>
-    <string name="helper_location_watermark">Προσθέτει ζωντανή επικάλυψη τοποθεσίας κατά την εγγραφή.</string>
     <string name="helper_location_embed">Ενσωματώνει συντεταγμένες GPS στα μεταδεδομένα βίντεο.</string>
     <string name="video_setting_location_embed_title">Ενσωμάτωση Μεταδεδομένων Τοποθεσίας</string>
     <string name="setting_video_stabilization_title">Σταθεροποίηση βίντεο</string>
-    <string name="setting_not_supported">Δεν υποστηρίζεται σε αυτή τη συσκευή</string>
     <string name="video_stabilization_footer">Σταθεροποιεί τα βίντεό σας αντισταθμίζοντας το τρέμουλο του χεριού με ηλεκτρονική (EIS) και οπτική (OIS) σταθεροποίηση. Απαιτείται ελαφρύ περικόψιμο του κάδρου.</string>
     <string name="video_stabilization_unsupported_banner">Σταθεροποίηση: δεν υποστηρίζεται στο τηλέφωνο-πατάτα σου. Φταίει το hardware, όχι εμείς.</string>
     <string name="video_stabilization_unsupported_short">Μη υποστηριζόμενο</string>
@@ -1212,7 +1037,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="video_setting_location_embed_disabled">Απενεργοποιημένο</string>
     <string name="helper_watermark_option">Επιλέξτε περιεχόμενο επικάλυψης.</string>
     <string name="setting_video_orientation_title">Προσανατολισμός Βίντεο</string>
-    <string name="setting_video_orientation_summary">Επιλέξτε τον προσανατολισμό για τα βίντεό σας.</string>
     <string name="video_orientation_auto">Αυτόματο</string>
     <string name="video_orientation_portrait">Κατακόρυφος (προεπιλογή)</string>
     <string name="video_orientation_portrait_inverted">Κατακόρυφος (Αντεστραμμένος)</string>
@@ -1221,23 +1045,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="helper_video_orientation">Ο Αντεστραμμένος εγγράφει ανάποδα και διορθώνεται όταν το τηλέφωνο είναι τοποθετημένο ανάποδα. Το Αυτόματο επιλέγει Κατακόρυφο ή Οριζόντιο ανάλογα με το πώς κρατάτε το τηλέφωνο κατά την έναρξη.</string>
     <!-- Video Bitrate Settings -->
     <string name="setting_video_bitrate_title">Ποιότητα &amp; Απόδοση Εγγραφής</string>
-    <string name="button_video_bitrate_settings">Ορισμός Ρυθμού Μετάδοσης</string>
-    <string name="bitrate_mode_default">Προεπιλογή</string>
     <string name="bitrate_mode_custom">Προσαρμοσμένο</string>
-    <string name="bitrate_custom_label">Προσαρμοσμένος Ρυθμός Μετάδοσης:</string>
-    <string name="bitrate_custom_hint">π.χ. 16.000</string>
-    <string name="bitrate_reset_button">Επαναφορά</string>
-    <string name="bitrate_helper_text">Ο ρυθμός μετάδοσης ελέγχει την ποιότητα βίντεο και το μέγεθος αρχείου.</string>
-    <string name="bitrate_info_default">Προεπιλογή: %d Mbps</string>
-    <string name="bitrate_info_custom">Προσαρμοσμένο: %d Mbps</string>
     <string name="bitrate_info_warning_low">Προειδοποίηση: Ο ρυθμός μετάδοσης είναι πολύ χαμηλός.</string>
     <string name="bitrate_info_warning_high">Προειδοποίηση: Ο ρυθμός μετάδοσης είναι πολύ υψηλός.</string>
-    <string name="bitrate_info_ok">Ο ρυθμός μετάδοσης είναι εντός συνιστώμενου εύρους.</string>
-    <string name="bitrate_invalid">Μη έγκυρος ρυθμός μετάδοσης. Εισαγάγετε τιμή μεταξύ %1$d και %2$d Mbps.</string>
-    <string name="bitrate_save_success">Ο ρυθμός μετάδοσης αποθηκεύτηκε επιτυχώς.</string>
-    <string name="bitrate_reset_success">Ο ρυθμός μετάδοσης επαναφέρθηκε στην προεπιλογή.</string>
-    <string name="bitrate_current">Τρέχων: %1$s Mbps</string>
-    <string name="bitrate_explanation">Τι είναι ο ρυθμός μετάδοσης;</string>
     <string name="bitrate_explanation_text">Ο ρυθμός μετάδοσης είναι η ποσότητα δεδομένων ανά δευτερόλεπτο βίντεο.</string>
     <!-- Added helper utility strings for numeric input bottom sheet -->
     <string name="universal_enter_number">Εισαγάγετε έναν αριθμό</string>
@@ -1246,14 +1056,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <!-- Strings for RecordsFragment - Delete Action -->
     <string name="delete_video_dialog_title">Διαγραφή Βίντεο;</string>
     <string name="delete_video_dialog_message">Είστε σίγουροι ότι θέλετε να διαγράψετε το %1$s;</string>
-    <string name="delete_video_progress">Διαγραφή %1$s…</string>
-    <string name="delete_video_success_toast">Το «%1$s» διαγράφηκε.</string>
-    <string name="delete_video_fail_toast">Αποτυχία διαγραφής «%1$s».</string>
-    <string name="delete_video_cancelled_toast">Η διαγραφή ακυρώθηκε.</string>
     <string name="delete_video_error_null_toast">Σφάλμα: Δεν είναι δυνατή η διαγραφή null στοιχείου.</string>
-    <!-- Strings for RecordsFragment - Batch Delete Action -->
-    <string name="delete_videos_success_toast">Όλα τα %1$d βίντεο διαγράφηκαν.</string>
-    <string name="delete_videos_partial_success_toast">%1$d βίντεο διαγράφηκαν. Αποτυχία %2$d.</string>
     <string name="delete_videos_log">Διαγραφή %1$d επιλεγμένων βίντεο…</string>
     <!-- Strings for TrashFragment -->
     <string name="trash_auto_deleted_toast">%1$d παλιά στοιχεία αυτοδιαγράφηκαν.</string>
@@ -1266,7 +1069,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="trash_error_deleting_items_toast">Σφάλμα διαγραφής στοιχείων.</string>
     <string name="trash_dialog_empty_all_title">Διαγραφή Όλων των Στοιχείων;</string>
     <string name="trash_button_empty_all_action">Διαγραφή Όλων</string>
-    <!-- General -->
     <string name="universal_deleted">Διαγράφηκε</string>
     <string name="universal_delete_failed">Η διαγραφή απέτυχε</string>
     <!-- Fix Start for this file (strings.xml) -->
@@ -1281,11 +1083,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
     <!-- For TrashFragment - Restore Action -->
     <string name="trash_no_items_selected_toast">Δεν επιλέχθηκαν στοιχεία.</string>
-    <string name="trash_dialog_restore_title">Επαναφορά Επιλεγμένων;</string>
-    <string name="trash_dialog_restore_message">Επαναφορά %1$d στοιχείων στο Downloads/FadCam/;</string>
     <string name="trash_restore_success_toast">%1$d στοιχεία επαναφέρθηκαν.</string>
     <string name="trash_restore_fail_toast">Σφάλμα επαναφοράς στοιχείων.</string>
-    <string name="trash_restore_cancelled_toast">Η επαναφορά ακυρώθηκε.</string>
     <string name="trash_fragment_title_text">Πρόσφατα Διαγραμμένα</string>
     <!-- Fix Start: Cloak Recents strings -->
     <string name="setting_cloak_recents_title">Αποκλεισμός Στιγμιότυπων &amp; Απόκρυψη σε Πρόσφατα</string>
@@ -1296,15 +1095,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="setting_disabled_msg">Απενεργοποιημένο</string>
     <!-- Fix End: Cloak Recents strings -->
     <string name="universal_restore">Επαναφορά</string>
-    <string name="deleted_item_thumbnail_description">Μικρογραφία διαγραμμένου στοιχείου</string>
     <string name="trash_empty_icon_description">Εικονίδιο άδειου κάδου</string>
     <string name="trash_empty_text">Ο κάδος είναι άδειος.</string>
-    <string name="essential_permissions_missing">Λείπουν βασικές άδειες.</string>
-    <string name="records_search_hint">Αναζήτηση εγγραφών…</string>
-    <string name="saf_permission_missing_dialog_instructions">Λείπει η άδεια SAF.</string>
-    <string name="saf_permission_missing_dialog_title">Απαιτείται Άδεια SAF</string>
-    <string name="saf_permission_missing_dialog_message_for_start_recording">Για αποθήκευση σε προσαρμοσμένη τοποθεσία, το FadCam χρειάζεται άδεια.</string>
-    <string name="grant_permission_button">Παραχώρηση Άδειας</string>
     <!-- Strings for Trash Auto-Delete Feature -->
     <plurals name="trash_auto_delete_info_days">
         <item quantity="one">Items are automatically deleted after %1$d day.</item>
@@ -1337,38 +1129,21 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="auto_delete_never">Ποτέ (Χειροκίνητη Διαγραφή)</string>
     <string name="auto_delete_save_setting">Αποθήκευση</string>
     <string name="trash_auto_delete_picker_helper">Επιλέξτε πότε τα στοιχεία στον Κάδο θα αυτοδιαγράφονται.</string>
-    <!-- End Strings for Trash Auto-Delete Feature -->
-    <string name="video_split_size_summary_mb">Τρέχον: %1$d MB</string>
-    <string name="video_split_size_summary_gb">Τρέχον: %1$s GB</string>
     <string name="video_splitting_title">Ενεργοποίηση Διαχωρισμού Βίντεο</string>
     <string name="video_splitting_description">Αυτόματος διαχωρισμός εγγραφών σε μικρότερα αρχεία.</string>
     <string name="setting_audio_input_source_title">Πηγή Εισόδου Ήχου</string>
     <string name="setting_audio_input_source_status_default">Μικρόφωνο Τηλεφώνου</string>
-    <string name="setting_audio_input_source_status_wired">Ενσύρματο Μικρόφωνο</string>
-    <string name="setting_audio_input_source_status_nowired">Δεν εντοπίστηκε ενσύρματο μικρόφωνο</string>
     <string name="audio_input_source_phone">Μικρόφωνο Τηλεφώνου (Προεπιλογή)</string>
-    <string name="audio_input_source_wired">Ενσύρματο Μικρόφωνο (αν συνδεδεμένο)</string>
-    <string name="audio_input_source_wired_not_available">Ενσύρματο Μικρόφωνο (δεν εντοπίστηκε)</string>
-    <string name="audio_input_source_note">Επιλέξτε ποιο μικρόφωνο θα χρησιμοποιηθεί.</string>
-    <string name="audio_input_source_wired_not_connected">Δεν εντοπίστηκε ενσύρματο μικρόφωνο.</string>
     <string name="choose">Επιλογή</string>
     <string name="audio_input_source_headphones_no_mic">Ακουστικά (χωρίς μικρόφωνο)</string>
     <!-- Fix Start: Add onboarding toggle strings -->
     <string name="setting_onboarding_title">Εμφάνιση Εισαγωγής</string>
     <string name="note_onboarding">Ενεργοποιήστε για να δείτε την εισαγωγή την επόμενη φορά.</string>
-    <!-- Fix End: Add onboarding toggle strings -->
-    <string name="choose_language">Επιλογή Γλώσσας</string>
     <string name="trash_select_all">Επιλογή Όλων</string>
-    <!-- Fix Start: Update location permission message -->
-    <string name="location_permission_granted_manual_toggle">Η άδεια παραχωρήθηκε!</string>
     <!-- Fix End: Update location permission message -->
 
-    <!-- Fix Start: Add location embedding enabled message -->
-    <string name="location_embedding_enabled">Η ενσωμάτωση τοποθεσίας ενεργοποιήθηκε</string>
     <!-- Fix End: Add location embedding enabled message -->
 
-    <!-- Fix Start: Add allow_location_access string -->
-    <string name="allow_location_access">Παραχώρηση Άδειας</string>
     <!-- Fix End: Add allow_location_access string -->
 
     <!-- Fix Start: Add location_permission_message string -->
@@ -1377,12 +1152,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
     <!-- App Lock Strings -->
     <string name="setting_applock_title">Κλείδωμα Καρτέλας</string>
-    <string name="setting_applock_desc">Προστατέψτε τις επιλεγμένες καρτέλες με PIN, κωδικό πρόσβασης ή δακτυλικό αποτύπωμα. Οι προστατευμένες καρτέλες κλειδώνουν ξανά όταν η εφαρμογή πάει στο παρασκήνιο ή κλείσει και πρέπει να ξεκλειδωθούν ξανά όταν επιστρέψετε.</string>
-    <string name="setting_applock_configure">Διαμόρφωση</string>
     <string name="applock_dialog_title">Επιλογές Κλειδώματος Καρτέλας</string>
     <string name="applock_enable">Ενεργοποίηση Κλειδώματος Καρτέλας</string>
     <string name="applock_disable">Απενεργοποίηση Κλειδώματος Καρτέλας</string>
-    <string name="applock_set_pin">Ορισμός PIN</string>
     <string name="applock_change_pin">Αλλαγή κλειδώματος</string>
     <string name="applock_remove_pin">Αφαίρεση κλειδώματος</string>
     <string name="applock_pin_created">Το PIN δημιουργήθηκε επιτυχώς</string>
@@ -1419,12 +1191,10 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <!-- Header Logo Style Strings -->
     <string name="setting_header_logo_title">Λογότυπο Κεφαλίδας</string>
     <string name="setting_header_logo_desc">Επιλέξτε στυλ λογότυπου κεφαλίδας</string>
-    <string name="setting_app_icon_desc">Αλλαγή εικονιδίου και ονόματος εκκινητή</string>
     <string name="app_icon_dialog_title">Επιλογή Εικονιδίου Εφαρμογής</string>
     <string name="app_icon_changed">Το εικονίδιο άλλαξε</string>
     <string name="app_icon_preview">Προεπισκόπηση εικονιδίου</string>
     <!-- Launcher alias label for the Black icon: use a single space to appear blank -->
-    <!-- Misc -->
     <string name="changelog_label">Τι Νέο</string>
     <!-- Fix Start: Add auto update check toggle strings -->
     <string name="setting_auto_update_check_title">Αυτόματος Έλεγχος Ενημερώσεων</string>
@@ -1440,26 +1210,14 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="settings_section_app">Εφαρμογή</string>
     <string name="settings_notifications_subtitle">Εγγραφή &amp; προεπιλογή</string>
     <string name="settings_security_title">Ασφάλεια</string>
-    <string name="settings_advanced_subtitle">Motion Lab και χειριστήρια</string>
     <string name="fadcrypt_row_subtitle">Κρυπτογραφήστε και προστατέψτε τις εγγραφές σας</string>
     <string name="digital_forensics_title">Ψηφιακή Εγκληματολογία</string>
     <string name="forensic_intelligence_title">Εγκληματολογική Νοημοσύνη</string>
     <string name="digital_forensics_row_subtitle">Χρονολόγιο αποδείξεων και έξυπνες πληροφορίες</string>
     <string name="digital_forensics_enable">Ενεργοποίηση Ψηφιακής Εγκληματολογίας</string>
-    <string name="digital_forensics_status_enabled">Ενεργοποιημένο</string>
     <string name="digital_forensics_status_enabled_short">Ενεργοποιημένο</string>
     <string name="digital_forensics_status_disabled">Απενεργοποιημένο</string>
-    <string name="digital_forensics_event_person">Συμβάντα Ατόμων</string>
-    <string name="digital_forensics_event_vehicle">Συμβάντα Οχημάτων</string>
-    <string name="digital_forensics_event_pet">Συμβάντα Κατοικιδίων</string>
-    <string name="digital_forensics_event_dangerous_object">Επικίνδυνα Αντικείμενα</string>
     <string name="digital_forensics_overlay">Εμφάνιση Επικάλυψης AI</string>
-    <string name="digital_forensics_daily_summary">Ημερήσια Περίληψη</string>
-    <string name="digital_forensics_heatmap">Θερμικός Χάρτης</string>
-    <string name="digital_forensics_discord_alerts">Ειδοποιήσεις Discord</string>
-    <string name="digital_forensics_coming_soon">Προγραμματισμένο για μελλοντική ενημέρωση.</string>
-    <string name="digital_forensics_coming_soon_short">Σύντομα</string>
-    <string name="digital_forensics_discord_coming_soon_toast">Θα προστεθεί σε μελλοντική ενημέρωση.</string>
     <string name="digital_forensics_helper">Η Ψηφιακή Εγκληματολογία έχει δύο μέρη.</string>
     <string name="digital_forensics_enable_helper">Όταν ενεργοποιημένο, το FadCam διατηρεί χρονολόγιο δραστηριότητας.</string>
     <string name="digital_forensics_evidence_enable">Ενεργοποίηση Συλλογής Αποδείξεων</string>
@@ -1473,18 +1231,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="digital_forensics_scope_objects_helper">Αποθήκευση μη-προσώπων.</string>
     <string name="digital_forensics_scope_picker_helper">Επιλέξτε τι θα διατηρείται ως απόδειξη.</string>
     <string name="digital_forensics_motion_lab_dependency">Το Motion Lab είναι απενεργοποιημένο.</string>
-    <string name="digital_forensics_person_helper">Καταγράφει συμβάντα ατόμων.</string>
-    <string name="digital_forensics_vehicle_helper">Η ετικέτα οχήματος επεκτείνεται.</string>
-    <string name="digital_forensics_pet_helper">Η ετικέτα κατοικιδίου επεκτείνεται.</string>
-    <string name="digital_forensics_dangerous_helper">Προαιρετική ετικέτα ασφαλείας.</string>
     <string name="digital_forensics_overlay_helper">Σχεδιάζει ετικέτες στη ζωντανή προεπισκόπηση.</string>
-    <string name="digital_forensics_daily_helper">Εμφανίζει ημερήσια αναφορά.</string>
-    <string name="digital_forensics_heatmap_helper">Δημιουργεί χάρτη κίνησης.</string>
-    <string name="digital_forensics_picker_enabled_desc">Ενεργοποίηση αυτής της επιλογής.</string>
-    <string name="digital_forensics_picker_disabled_desc">Απενεργοποίηση αυτής της επιλογής.</string>
     <string name="digital_forensics_picker_switch_label">Ενεργοποίηση επιλογής</string>
-    <string name="universal_enabled">Ενεργοποιημένο</string>
-    <string name="universal_disabled">Απενεργοποιημένο</string>
     <string name="forensics_events_title">Χρονολόγιο Συμβάντων</string>
     <string name="forensics_events_subtitle">Φιλτράρισμα και μετάβαση σε στιγμές.</string>
     <string name="forensics_events_empty">Δεν βρέθηκαν συμβάντα.</string>
@@ -1497,22 +1245,18 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="forensics_filter_all_subtypes">Όλοι οι τύποι</string>
     <string name="forensics_insights_title">Ενημέρωση Πληροφοριών</string>
     <string name="forensics_insights_subtitle">Ανάλυση 24 ωρών.</string>
-    <string name="forensics_heatmap_cd">Θερμικός χάρτης δραστηριότητας</string>
-    <string name="forensics_heatmap_legend">Φωτεινότερα σημεία = επαναλαμβανόμενη κίνηση.</string>
     <!-- Intelligence Briefing -->
     <string name="intel_total_detections">ΣΥΝΟΛΙΚΕΣ ΑΝΙΧΝΕΥΣΕΙΣ</string>
     <string name="intel_threat_assessment">ΑΞΙΟΛΟΓΗΣΗ ΑΠΕΙΛΗΣ</string>
     <string name="intel_detection_breakdown">ΑΝΑΛΥΣΗ ΑΝΙΧΝΕΥΣΕΩΝ</string>
     <string name="intel_activity_timeline">ΧΡΟΝΟΛΟΓΙΟ ΔΡΑΣΤΗΡΙΟΤΗΤΑΣ</string>
     <string name="intel_zone_analysis">ΑΝΑΛΥΣΗ ΖΩΝΗΣ</string>
-    <string name="intel_zone_desc">Κατανομή δραστηριότητας τομέα κάμερας</string>
     <string name="intel_key_observations">ΒΑΣΙΚΕΣ ΠΑΡΑΤΗΡΗΣΕΙΣ</string>
     <string name="intel_personnel">ΠΡΟΣΩΠΙΚΟ</string>
     <string name="intel_vehicles">ΟΧΗΜΑΤΑ</string>
     <string name="intel_animals">ΖΩΑ</string>
     <string name="intel_objects">ΑΝΤΙΚΕΙΜΕΝΑ</string>
     <string name="intel_no_data">Δεν υπάρχουν διαθέσιμα δεδομένα.</string>
-    <string name="intel_time_window">Παράθυρο παρακολούθησης 24 ωρών</string>
     <string name="intel_range_24h">24Ω</string>
     <string name="intel_range_7d">7 ΗΜΕΡΕΣ</string>
     <string name="intel_range_30d">30 ΗΜΕΡΕΣ</string>
@@ -1525,7 +1269,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="intel_zone_desc_v2">Η προβολή κάμερας χωρισμένη σε 9 ζώνες.</string>
     <string name="forensics_event_proof_frame">Καρέ απόδειξης συμβάντος</string>
     <string name="forensics_frames_hint">Σύρετε για προεπισκόπηση στιγμών</string>
-    <string name="forensics_frames_hint_fallback">Προεπισκόπηση (τα καρέ μπορεί να διαφέρουν)</string>
     <string name="forensics_media_missing">Το αρχικό αρχείο δεν είναι διαθέσιμο.</string>
     <string name="forensics_sort_newest">Νεότερα πρώτα</string>
     <string name="forensics_sort_confidence">Υψηλότερη εμπιστοσύνη</string>
@@ -1536,8 +1279,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="forensics_sort_label">Ταξινόμηση: %1$s</string>
     <string name="forensics_source_label">Πηγή: %1$s</string>
     <string name="forensics_gallery_title">Συλλογή Αποδείξεων</string>
-    <string name="forensics_gallery_selected_count">%1$d επιλεγμένα</string>
-    <string name="forensics_gallery_deleted_toast">%1$d μετακινήθηκαν στον κάδο</string>
+    <string name="forensics_gallery_deleted_toast">%1$d μετακινήθηκαν στον κάδο • %2$d αφαιρέθηκαν</string>
     <plurals name="forensics_gallery_selected_count_plural">
         <item quantity="one">%1$d selected</item>
         <item quantity="other">%1$d selected</item>
@@ -1551,16 +1293,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="forensics_grid_4">4 στήλες</string>
     <string name="forensics_grid_1">1 στήλη</string>
     <string name="forensics_grid_5">5 στήλες</string>
-    <string name="forensics_serial_strip">απόδειξη</string>
     <string name="forensics_info_title">Πληροφορίες Απόδειξης</string>
     <string name="forensics_info_body">Η Συλλογή Αποδείξεων αποθηκεύει στιγμιότυπα.</string>
-    <string name="forensics_info_helper">Οι αποδείξεις εμφανίζονται εδώ.</string>
-    <string name="forensics_info_line_1">Οι ενέργειες πηγαίου βίντεο είναι διαθέσιμες.</string>
-    <string name="forensics_info_line_2">Τα στιγμιότυπα παραμένουν ως αυτόνομες αποδείξεις.</string>
-    <string name="forensics_info_line_3">Χρησιμοποιήστε το Κέντρο Εξαγωγής.</string>
-    <string name="forensics_gallery_sort_event_type">Τύπος συμβάντος</string>
     <string name="forensics_export_title">Κέντρο Εξαγωγής</string>
-    <string name="forensics_gallery_empty">Καμία απόδειξη.</string>
     <string name="forensics_gallery_empty_title">Καθαρός Πίνακας</string>
     <string name="forensics_gallery_empty_subtitle_no_data">Οι ανιχνευμένες εικόνες θα εμφανιστούν εδώ</string>
     <string name="forensics_gallery_empty_subtitle_filtered">Καμία απόδειξη.</string>
@@ -1569,8 +1304,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="forensics_export_source_warning">Οι σύνδεσμοι βίντεο περιλαμβάνονται για ιχνηλασιμότητα.</string>
     <string name="forensics_export_done">Εξαγωγή αποδείξεων σε: %1$s</string>
     <string name="forensics_export_running">Δημιουργία εξαγωγής…</string>
-    <string name="forensics_gallery_source_missing">Το βίντεο λείπει.</string>
-    <string name="forensics_gallery_stats">Στοιχεία: %1$d • Αποθήκευση: %2$s</string>
     <string name="forensics_export_stats">Έτοιμο προς εξαγωγή: %1$d στιγμιότυπα • %2$s</string>
     <string name="forensics_export_pick_path">Επιλέξτε προορισμό εξαγωγής</string>
     <string name="forensics_export_pick_path_first">Επιλέξτε πρώτα προορισμό.</string>
@@ -1603,10 +1336,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="about_version_update_licenses">Έκδοση, ενημέρωση, άδειες</string>
     <string name="share_feedback">Κοινή χρήση σχολίων</string>
     <string name="shortcuts_pin_to_home">Καρφίτσωμα Έναρξης/Διακοπής/Φακού</string>
-    <string name="storage_location_internal">Εσωτερική Αποθήκευση (Προεπιλογή, Ιδιωτική)</string>
-    <string name="storage_location_custom">Προσαρμοσμένη Τοποθεσία (SD/Άλλο)</string>
-    <string name="storage_location_choose_folder">Επιλογή Φακέλου</string>
-    <string name="storage_location_note">Οι προσαρμοσμένες τοποθεσίες είναι προσβάσιμες από άλλες εφαρμογές.</string>
     <string name="storage_sheet_title">Τοποθεσία Αποθήκευσης</string>
     <string name="storage_option_use_internal">Χρήση Εσωτερικής Αποθήκευσης</string>
     <string name="storage_option_switch_internal">Μετάβαση σε Εσωτερική Αποθήκευση</string>
@@ -1620,16 +1349,12 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="storage_value_none">(Κανένα)</string>
     <string name="storage_value_selected_folder">Επιλεγμένος Φάκελος</string>
     <string name="storage_helper_current_custom_prefix">Τρέχων φάκελος:</string>
-    <string name="storage_icon_description">Εικονίδιο Αποθήκευσης</string>
-    <string name="location_icon_description">Εικονίδιο Τοποθεσίας</string>
-    <string name="location_embedding_icon_description">Εικονίδιο Ενσωμάτωσης Τοποθεσίας</string>
     <!-- Records Options and Empty State Strings -->
     <string name="sort_by">Ταξινόμηση κατά</string>
     <string name="records_sort_helper">Επιλέξτε σειρά εγγραφών.</string>
     <string name="records_sort_order_title">Σειρά ταξινόμησης</string>
     <string name="records_view_mode_title">Λειτουργία προβολής</string>
     <string name="view_mode_grid">Πλέγμα</string>
-    <string name="view_mode_list">Λίστα</string>
     <string name="records_grid_1">1 στήλη</string>
     <string name="records_grid_2">2 στήλες</string>
     <string name="records_grid_3">3 στήλες</string>
@@ -1647,11 +1372,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="no_recordings_yet">Δεν Υπάρχουν Ακόμα Εγγραφές</string>
     <string name="enabled">Ενεργοποιημένο</string>
     <string name="disabled">Απενεργοποιημένο</string>
-    <!-- Notification Customization Strings -->
-    <string name="setting_notification_customization_title">Προσαρμογή Ειδοποίησης</string>
-    <string name="setting_notification_customization_description">Προσαρμόστε την εμφάνιση ειδοποίησης εγγραφής</string>
-    <string name="notification_preset_title">Προεπιλογή Ειδοποίησης</string>
-    <string name="notification_preset_description">Επιλέξτε πώς εμφανίζεται η ειδοποίηση</string>
     <string name="notification_preset_default">Προεπιλογή (Εγγραφή)</string>
     <string name="notification_preset_system_update">Ενημέρωση Συστήματος</string>
     <string name="notification_preset_downloading">Λήψη</string>
@@ -1661,13 +1381,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="notification_hide_stop_button_description">Αφαίρεση κουμπιού διακοπής από την ειδοποίηση</string>
     <string name="notification_stop_button_row_title">Κουμπί Διακοπής</string>
     <string name="notification_stop_button_hidden">Κρυφό</string>
-    <string name="notification_custom_title">Προσαρμοσμένος Τίτλος</string>
-    <string name="notification_custom_text">Προσαρμοσμένο Κείμενο</string>
     <string name="notification_preview_title">Προεπισκόπηση</string>
-    <string name="notification_setup_title">Ρύθμιση Ειδοποίησης</string>
-    <string name="notification_setup_description">Προσαρμόστε την ειδοποίηση εγγραφής</string>
-    <string name="notification_setup_save">Αποθήκευση</string>
-    <string name="notification_setup_cancel">Ακύρωση</string>
     <!-- Additional Notification Customization Strings -->
     <string name="notification_channel_recording">Εγγραφή %s</string>
     <string name="notification_channel_system_updates">Ενημερώσεις Συστήματος</string>
@@ -1691,15 +1405,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="universal_paused">Σε παύση</string>
     <string name="universal_stop">Διακοπή</string>
     <string name="notification_settings_saved">Οι ρυθμίσεις ειδοποίησης αποθηκεύτηκαν</string>
-    <!-- Additional Notification Customization Strings -->
-    <!-- Adding notification appearance strings -->
-    <string name="setting_notification_appearance">Εμφάνιση Ειδοποίησης</string>
-    <string name="note_notification_appearance">Προσαρμογή ειδοποίησης εγγραφής
-(Προεπιλογή: FadCam)</string>
-    <string name="hide_stop_button">Απόκρυψη κουμπιού διακοπής</string>
-    <string name="note_hide_stop_button">Απόκρυψη κουμπιού διακοπής
-(Προεπιλογή: Απενεργοποιημένο)</string>
-    <string name="notification_preview">Προεπισκόπηση ειδοποίησης</string>
     <string name="notification_stop">ΔΙΑΚΟΠΗ</string>
     <!-- Unified notification style customization -->
     <string name="notification_style_row_title">Στυλ Ειδοποίησης</string>
@@ -1718,14 +1423,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
         <item>Backup</item>
         <item>Custom</item>
     </string-array>
-    <string name="camera_resource_cooldown">Απελευθέρωση πόρων κάμερας</string>
     <string name="camera_interrupted_title">Εγγραφή σε παύση (κάμερα σε χρήση)</string>
     <string name="camera_interrupted_description">Άλλη εφαρμογή χρησιμοποιεί την κάμερα.</string>
-    <string name="camera_reconnected_title">Η κάμερα επανασυνδέθηκε</string>
-    <string name="camera_reconnected_description">Η εγγραφή συνεχίστηκε αυτόματα</string>
-    <string name="camera_reconnection_attempts">Προσπάθεια επανασύνδεσης…</string>
     <string name="camera_reconnection_success">Κάμερα επανασυνδέθηκε</string>
-    <string name="camera_reconnection_failed">Αποτυχία επανασύνδεσης</string>
     <!-- Camera error messages -->
     <string name="camera_error_in_use">Η κάμερα χρησιμοποιείται από άλλη εφαρμογή</string>
     <string name="camera_error_max_cameras">Μέγιστος αριθμός καμερών σε χρήση</string>
@@ -1735,22 +1435,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="camera_error_unknown">Άγνωστο σφάλμα κάμερας</string>
     <string name="camera_resources_cooldown">Παρακαλώ περιμένετε πριν ξεκινήσετε νέα εγγραφή</string>
     <string name="raw_audio_unprocessed_note">Ο πλήρως ακατέργαστος ήχος δεν είναι διαθέσιμος σε αυτή τη συσκευή. Χρησιμοποιείται αντί αυτού η λειτουργία μικροφώνου αναγνώρισης φωνής (VOICE_RECOGNITION), η οποία απενεργοποιεί το μεγαλύτερο μέρος της επεξεργασίας — η διαφορά από την κανονική εγγραφή μπορεί να είναι διακριτική.</string>
-    <!-- duplicate removed: row_record_audio_title already defined above -->
-    <string name="fix_video_menu_title">Επιδιόρθωση Βίντεο</string>
-    <string name="fix_video_repairing">Επιδιόρθωση…</string>
-    <string name="fix_video_success">Το βίντεο επιδιορθώθηκε! Αποθηκεύτηκε ως: %1$s</string>
-    <string name="fix_video_fail">Η επιδιόρθωση απέτυχε.</string>
-    <string name="fix_video_invalid">Μη έγκυρο αρχείο βίντεο.</string>
-    <string name="fix_video_file_not_exist">Το αρχείο δεν υπάρχει.</string>
-    <string name="fix_video_fixed_exists">Το αρχείο FIXED_ υπάρχει ήδη.</string>
-    <string name="fix_video_internal_only">Η επιδιόρθωση υποστηρίζεται μόνο για εσωτερικά αρχεία.</string>
-    <string name="fix_video_saf_copy_fail">Αποτυχία αντιγραφής SAF βίντεο.</string>
-    <string name="fix_video_saf_write_fail">Δεν είναι δυνατή η εγγραφή.</string>
-    <string name="fix_video_saf_success">Το βίντεο επιδιορθώθηκε!</string>
-    <string name="fix_video_saf_export">Εξαγωγή ή κοινή χρήση του επιδιορθωμένου αρχείου.</string>
     <!-- Debug Log Tools -->
     <string name="debug_log_tools_title">Αρχείο Καταγραφής</string>
-    <string name="debug_log_tools_subtitle">Προεπισκόπηση, αναζήτηση, διαγραφή</string>
     <string name="debug_log_tools_helper">Εμφανίζει το αρχείο καταγραφής.</string>
     <string name="debug_log_share_title">Κοινή Χρήση Αρχείου Καταγραφής</string>
     <string name="debug_log_share_subtitle">Άνοιγμα μεριδιού συστήματος</string>
@@ -1765,7 +1451,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="debug_log_max_lines_title">Μέγιστες γραμμές καταγραφής</string>
     <string name="debug_log_max_lines_desc">Μέγιστος αριθμός γραμμών πριν την περικοπή παλαιότερων εγγραφών</string>
     <string name="debug_log_max_lines_current">Τρέχουσες %d γραμμές (προεπιλογή: 5000)</string>
-    <string name="debug_log_max_lines_message">Μέγιστος αριθμός γραμμών που διατηρούνται στο αρχείο καταγραφής πριν την περικοπή παλαιότερων εγγραφών. Εύρος: 100 – 50000.</string>
     <!-- Scroll navigation -->
     <string name="scroll_to_top">Μετάβαση στην κορυφή</string>
     <string name="scroll_to_bottom">Μετάβαση στο τέλος</string>
@@ -1779,8 +1464,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="restore_destination_original_desc">Επαναφορά στην αρχική SAF τοποθεσία</string>
     <string name="restore_confirm_title">Επιβεβαίωση Επαναφοράς</string>
     <string name="restore_confirm_message">Επαναφορά %1$d στοιχείων στο %2$s;</string>
-    <string name="restore_progress_title">Επαναφορά Αρχείων</string>
-    <string name="restore_success_message">Επιτυχής επαναφορά %1$d στοιχείων</string>
+    <string name="restore_success_message">Επιτυχής επαναφορά %1$d στοιχείων στο %2$s</string>
     <string name="restore_error_message">Αποτυχία επαναφοράς</string>
     <string name="restore_cancelled">Η επαναφορά ακυρώθηκε</string>
     <string name="restore_confirm_button">Επαναφορά</string>
@@ -1796,7 +1480,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="project_desc_hint">Για τι είναι αυτό το έργο;</string>
     <string name="untitled_project">Χωρίς Τίτλο</string>
     <string name="tap_to_add_description">Πατήστε για προσθήκη περιγραφής</string>
-    <string name="manage_projects">Διαχείριση Έργων</string>
     <string name="name_your_project">Ονομάστε το Έργο σας</string>
     <string name="project_naming_message">Δώστε ένα όνομα στο έργο σας.</string>
     <string name="fadrec_projects">Έργα FadRec</string>
@@ -1808,22 +1491,10 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <!-- FadCam Pro Strings -->
     <string name="fadcam_pro_subtitle">Λειτουργίες Premium</string>
     <string name="fadcam_pro_get_button">Απόκτηση FadCam Pro</string>
-    <string name="fadcam_pro_free">Δωρεάν</string>
-    <string name="fadcam_pro_early_bird">Δωρεάν έως 23 Δεκεμβρίου 2025!</string>
-    <string name="fadcam_pro_paid_offer">Ισόβια πρόσβαση για $15.</string>
-    <string name="fadcam_pro_benefit_early_access">Πρόωρη πρόσβαση σε νέες εκδόσεις</string>
-    <string name="fadcam_pro_benefit_lifetime_updates">Ισόβιες ενημερώσεις</string>
-    <string name="fadcam_pro_benefit_support">Άμεση υποστήριξη μέσω Discord</string>
-    <string name="fadcam_pro_coming_soon">Pro+ και Lab σύντομα.</string>
     <string name="fadcam_pro_support_message">Το FadCam θα παραμείνει πάντα δωρεάν.</string>
     <string name="fadcam_pro_separate_apk">Αυτόνομη εφαρμογή</string>
     <string name="fadcam_pro_feature_everything_icon">Τα Πάντα</string>
     <string name="fadcam_pro_feature_everything">Τα Πάντα</string>
-    <string name="fadcam_pro_feature_custom_icon">Προσαρμοσμένο Εικονίδιο</string>
-    <string name="fadcam_pro_feature_notification_icon">Διακριτικό Εικονίδιο Ειδοποίησης</string>
-    <string name="fadcam_pro_feature_user_icon">Εικονίδιο Χρήστη</string>
-    <string name="fadcam_pro_feature_app_name">Προσαρμοσμένο Όνομα</string>
-    <string name="fadcam_pro_feature_faddrive">Συγχρονισμός FadDrive στο Cloud</string>
     <string name="fadcam_pro_header_button">Απόκτησε το Pro</string>
     <!-- Codec Compatibility Strings -->
     <string name="codec_hevc_incompatible_title">Ο Κωδικοποιητής H.265 δεν Υποστηρίζεται για Ζωντανή Ροή</string>
@@ -1833,72 +1504,37 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
 Θα θέλατε να μεταβείτε σε H.264 και να ξεκινήσετε εγγραφή;</string>
     <string name="codec_switch_and_record">Μετάβαση σε H.264 &amp; Εγγραφή</string>
-    <string name="codec_switch_cancelled">Η αλλαγή κωδικοποιητή ακυρώθηκε</string>
     <string name="codec_switched_to_h264">✓ Αλλαγή σε H.264. Έναρξη εγγραφής…</string>
-    <string name="codec_go_to_settings">Μετάβαση στις Ρυθμίσεις</string>
-    <!-- Live Streaming Tab Strings -->
-    <string name="stream_title">Απομακρυσμένη</string>
     <string name="stream_server_room">Αίθουσα Διακομιστή</string>
-    <string name="stream_server_status">Κατάσταση Διακομιστή</string>
     <string name="stream_active">Ενεργό</string>
     <string name="stream_inactive">Ο διακομιστής είναι ανενεργός :(</string>
-    <string name="stream_idle">Αδρανές - Ξεκινήστε εγγραφή για ροή</string>
     <string name="stream_start_server">Διακομιστής Ροής</string>
-    <string name="stream_url_label">URL Ροής</string>
-    <string name="stream_copy_url">Αντιγραφή URL</string>
     <string name="stream_url_copied">Το URL ροής αντιγράφηκε στο πρόχειρο</string>
     <!-- Recording Mode -->
     <string name="stream_recording_mode">Λειτουργία Εγγραφής</string>
-    <string name="stream_select_mode">Επιλογή Λειτουργίας</string>
     <string name="stream_and_save">Ροή &amp; Αποθήκευση</string>
     <string name="stream_only">Μόνο Ροή</string>
     <string name="stream_only_desc">Ροή χωρίς αποθήκευση στη συσκευή</string>
     <string name="stream_and_save_desc">Ροή και αποθήκευση εγγραφής στη συσκευή</string>
-    <string name="stream_save_videos">Αποθηκεύτηκαν στη συσκευή με πρόθεμα Stream_</string>
-    <string name="stream_no_save">Τμήματα αυτοδιαγράφονται μετά τη ροή</string>
-    <!-- Server Info -->
-    <string name="stream_server_health">Υγεία Διακομιστή</string>
-    <string name="stream_uptime">Χρόνος λειτουργίας: %1$s</string>
-    <string name="stream_connections">Πελάτες: %1$d</string>
-    <string name="stream_client_ips">IP Πελατών:</string>
-    <string name="stream_no_clients">Δεν είναι συνδεδεμένοι πελάτες</string>
-    <string name="stream_fragments">Στην προσωρινή: %1$d τμήματα</string>
-    <string name="stream_battery">Μπαταρία: %1$d%%</string>
-    <string name="stream_recording_mode_label">Λειτουργία: %1$s</string>
-    <!-- Server Endpoints -->
-    <string name="stream_endpoints">Τελικά Σημεία Διακομιστή</string>
     <string name="stream_server_url">URL Διακομιστή</string>
     <string name="stream_view_all_endpoints">Προβολή Όλων των Τελικών Σημείων</string>
-    <string name="stream_endpoint_root">Ρίζα Διακομιστή (Web Player)</string>
-    <string name="stream_endpoint_hls">URL Ροής HLS</string>
-    <string name="stream_endpoint_live">Ζωντανή Ροή (M3U8)</string>
-    <string name="stream_endpoint_status">API Κατάστασης (JSON)</string>
-    <string name="stream_endpoint_init">Αρχικό Τμήμα (MP4)</string>
-    <string name="stream_endpoint_torch">Εναλλαγή Φακού (POST)</string>
-    <!-- Specs -->
     <string name="stream_specs">Προδιαγραφές Ροής</string>
     <string name="stream_quality_preset">Προεπιλογή Ποιότητας Ροής</string>
-    <string name="stream_fps_resolution">FPS: %1$d • Ανάλυση: %2$dx%3$d</string>
     <string name="stream_bitrate">Ρυθμός Μετάδοσης: %1$s</string>
-    <string name="stream_codec">Κωδικοποιητής: H.264</string>
-    <!-- Instructions -->
     <string name="stream_instructions">Οδηγίες Χρήσης</string>
     <string name="stream_instr_1">1. Ενεργοποιήστε τον διακόπτη Διακομιστή Ροής παραπάνω</string>
     <string name="stream_instr_2">2. Αντιγράψτε το URL του διακομιστή</string>
     <string name="stream_instr_3">3. Ανοίξτε τον σύνδεσμο σε οποιοδήποτε πρόγραμμα περιήγησης στο ίδιο WiFi</string>
     <string name="stream_instr_4">4. Εκεί ανοίγει ο πίνακας ελέγχου. Πατήστε το ίδιο κουμπί εκκίνησης στην Αρχική που χρησιμοποιείτε για εγγραφή — το βίντεο μεταδίδεται στον πίνακα και αναπαράγεται ζωντανά</string>
-    <string name="stream_network_info">Απαιτείται ίδιο δίκτυο WiFi για ροή</string>
     <!-- Remote Security -->
     <string name="battery_estimate_title">Εκτιμώμενος Χρόνος Ροής που Απομένει</string>
-    <string name="battery_estimate_disclaimer" formatted="false">Βάσει δοκιμής: 8 ώρες συνεχούς ροής με 61% κατανάλωση μπαταρίας σε συσκευή 5000mAh.</string>
+    <string name="battery_estimate_disclaimer" formatted="false">Βάσει πραγματικής δοκιμής: 8 ώρες συνεχούς ροής με 61%% κατανάλωση μπαταρίας σε συσκευή 5000mAh. Ενημέρωσε τη χωρητικότητα της συσκευής παρακάτω για εξατομικευμένες εκτιμήσεις.</string>
     <string name="remote_security_title">Ασφάλεια Απομακρυσμένης Πρόσβασης</string>
     <string name="remote_security_enable">Ενεργοποίηση Πιστοποίησης</string>
     <string name="remote_security_enable_desc">Απαιτείται κωδικός πρόσβασης για την απομακρυσμένη διεπαφή web</string>
     <string name="remote_security_password">Ορισμός Κωδικού Πρόσβασης</string>
     <string name="remote_security_password_desc">Αλλαγή κωδικού πρόσβασης απομακρυσμένης πρόσβασης</string>
-    <string name="remote_security_password_hint">Εισαγάγετε νέο κωδικό πρόσβασης</string>
     <string name="remote_security_auto_lock">Χρονικό Όριο Αυτόματου Κλειδώματος</string>
-    <string name="remote_security_auto_lock_desc">Αυτόματο κλείδωμα μετά από αδράνεια</string>
     <string name="remote_security_logout_all">Αποσύνδεση Όλων των Συνεδριών</string>
     <string name="remote_security_logout_all_desc">Ανάκληση όλων των ενεργών απομακρυσμένων συνεδριών</string>
     <string name="remote_security_password_required">Ο κωδικός πρόσβασης πρέπει να είναι 4-32 χαρακτήρες</string>
@@ -1928,13 +1564,11 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="cloud_account_link_failed">Αποτυχία σύνδεσης συσκευής. Παρακαλούμε δοκιμάστε ξανά.</string>
     <string name="cloud_account_unlink_confirm">Είστε σίγουροι ότι θέλετε να αποσυνδέσετε αυτήν τη συσκευή;</string>
     <string name="cloud_account_unlink_success">Η συσκευή αποσυνδέθηκε</string>
-    <string name="cloud_account_login_required">Παρακαλούμε συνδεθείτε για να συνδέσετε τη συσκευή σας</string>
     <string name="cloud_account_helper_text">Αποσυνδέστε για αποσύνδεση από τον λογαριασμό σας.</string>
     <!-- Cloud Streaming -->
     <string name="cloud_streaming_title">Ροή στο Cloud</string>
     <string name="cloud_streaming_status_off">Ροή μόνο τοπικά</string>
     <string name="cloud_streaming_status_on">Μεταφόρτωση στο FadSec Cloud</string>
-    <string name="cloud_streaming_not_linked">Συνδέστε πρώτα τη συσκευή</string>
     <!-- E2E Stream Encryption -->
     <string name="e2e_encryption_title">Κρυπτογράφηση E2E Ροής</string>
     <string name="e2e_encryption_not_configured">Δεν έχει ρυθμιστεί</string>
@@ -1950,13 +1584,11 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="streaming_mode_cloud_desc">Ροή οπουδήποτε μέσω διαδικτύου</string>
     <string name="streaming_mode_cloud_featured">ΠΡΟΒΟΛΗ</string>
     <string name="streaming_mode_link_required">Συνδέστε τη συσκευή για ενεργοποίηση</string>
-    <string name="streaming_mode_stream_url">URL Ροής</string>
     <string name="streaming_mode_helper">Επιλέξτε πώς θέλετε να κάνετε ροή της κάμεράς σας</string>
     <!-- Fullscreen Preview -->
     <string name="fullscreen_preview_enter">Προεπισκόπηση FadCam</string>
     <string name="fullscreen_preview_close">Κλείσιμο πλήρους οθόνης</string>
     <string name="fullscreen_preview_not_recording">Ξεκινήστε πρώτα εγγραφή για χρήση προεπισκόπησης πλήρους οθόνης</string>
-    <string name="fullscreen_preview_tap_hint">Πατήστε στην οθόνη για εναλλαγή χειριστηρίων</string>
     <string name="fullscreen_focus_on">Εστίαση: ON</string>
     <string name="fullscreen_focus_off">Εστίαση: OFF</string>
     <string name="fullscreen_camera_switch">Εναλλαγή κάμερας</string>
@@ -1970,9 +1602,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="front_video_mirror_disable">Απενεργοποίηση αναστροφής μπροστινού βίντεο</string>
     <string name="preview_dual_not_supported">Η προεπισκόπηση λειτουργεί μόνο σε μπροστινές/πίσω κάμερες</string>
     <string name="preview_enable_hint">Κρατήστε για ενεργοποίηση κάμερας</string>
-    <string name="preview_starting">Εκκίνηση ζωντανής προεπισκόπησης…</string>
     <string name="fadrec_preview_enable_hint">Κρατήστε για εμφάνιση προεπισκόπησης</string>
-    <string name="fadrec_preview_not_available">Η ζωντανή προεπισκόπηση οθόνης δεν είναι ακόμα διαθέσιμη στο FadRec</string>
     <string name="torch_unavailable">Ο φακός δεν είναι διαθέσιμος για αυτήν την κάμερα</string>
     <!-- Motion Lab -->
     <string name="motion_lab_title">Εργαστήριο Κίνησης</string>
@@ -1991,7 +1621,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="scheduled_recording_row_subtitle">Αυτόματη έναρξη και διακοπή εγγραφής σε καθορισμένες ώρες</string>
     <string name="profiles_title">Προφίλ</string>
     <string name="profiles_row_subtitle">Αποθήκευση και φόρτωση προεπιλογών εγγραφής άμεσα</string>
-    <string name="motion_lab_enable">Ενεργοποίηση Εγγραφής Κίνησης</string>
     <string name="motion_lab_enable_sensor">Ενεργοποίηση Αισθητήρα Κίνησης</string>
     <string name="motion_lab_status_enabled">Ενεργό (εγγραφή μόνο όταν χρειάζεται)</string>
     <string name="motion_lab_status_disabled">Απενεργοποιημένο</string>
@@ -2005,9 +1634,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="motion_lab_sensitivity_hint">Υψηλότερη αντιδρά σε μικρότερη κίνηση.</string>
     <string name="motion_lab_analysis_fps">FPS Ανάλυσης</string>
     <string name="motion_lab_analysis_helper">Πόσο συχνά το AI ελέγχει τη σκηνή κάθε δευτερόλεπτο.</string>
-    <string name="motion_lab_analysis_2_desc">Εξοικονόμηση ενέργειας, πιο αργή απόκριση.</string>
-    <string name="motion_lab_analysis_3_desc">Ισορροπημένη προεπιλογή.</string>
-    <string name="motion_lab_analysis_5_desc">Ταχύτερη απόκριση, περισσότερη CPU.</string>
     <string name="motion_lab_debounce">Αναπήδηση</string>
     <string name="motion_lab_debounce_hint">Μικρή καθυστέρηση επιβεβαίωσης πριν την έναρξη εγγραφής.</string>
     <string name="motion_lab_post_roll">Μετα-εγγραφή</string>
@@ -2046,7 +1672,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="motion_lab_footer">Προσαρμόστε τα χειριστήρια μόνο αν χρειάζεστε ειδική συμπεριφορά.</string>
     <!-- Lab sidebar – Hide Thumbnails -->
     <string name="lab_hide_thumbnails_title">Ταξινομημένη Λειτουργία</string>
-    <string name="lab_hide_thumbnails_redacted">ΑΠΟΡΡΗΤΟ</string>
     <string name="lab_section_about">Σχετικά</string>
     <!-- Home sidebar branding -->
     <string name="home_sidebar_discord_sub">Εγγραφείτε στην κοινότητα</string>
@@ -2071,20 +1696,14 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="watch_status_recording">● ΕΓΓΡΑΦΗ</string>
     <string name="watch_status_paused">⏸ ΠΑΥΣΗ</string>
     <string name="watch_audio_toggle_desc">Εναλλαγή εγγραφής ήχου</string>
-    <string name="watch_cam_flip_desc">Αναστροφή κάμερας</string>
     <string name="watch_hamburger_desc">Άνοιγμα μενού</string>
     <string name="watch_video_menu_desc">Επιλογές βίντεο</string>
     <string name="watch_storage_desc">Αποθήκευση</string>
     <string name="watch_back_desc">Πίσω</string>
-    <string name="watch_audio_label">Ήχος</string>
-    <string name="watch_cam_label">Κάμερα</string>
-    <string name="watch_cam_front">Μπροστά</string>
-    <string name="watch_cam_back">Πίσω</string>
     <string name="watch_remote_title">Απομακρυσμένη</string>
     <string name="watch_remote_stream_on">Ροή ΕΝΕΡΓΗ</string>
     <string name="watch_remote_stream_off">Πατήστε για ροή</string>
     <string name="watch_settings_title">Ρυθμίσεις</string>
-    <string name="watch_settings_camera">Κάμερα</string>
     <string name="watch_settings_audio">Ήχος</string>
     <string name="watch_settings_video">Βίντεο</string>
     <string name="watch_settings_security">Ασφάλεια</string>
@@ -2103,7 +1722,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="watch_trash_delete_all">Διαγραφή Όλων</string>
     <string name="watch_trash_delete_one">Οριστική διαγραφή</string>
     <string name="video_moved_to_trash">Το βίντεο μετακινήθηκε στον κάδο</string>
-    <string name="watch_fullscreen_hint">Η κάμερα καταγράφει</string>
     <string name="watch_fullscreen_not_recording">Δεν γίνεται εγγραφή</string>
     <!-- Screen Recording Settings (FadRec) -->
     <string name="screen_rec_settings_title">Εγγραφή Οθόνης</string>
@@ -2145,7 +1763,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="watermark_network_warning_enable">Ενεργοποίηση</string>
     <string name="watermark_audio_permission_required">Απαιτείται άδεια μικροφώνου για παρακολούθηση θορύβου</string>
     <string name="watermark_gps_disabled_warning">⚠ Το GPS είναι απενεργοποιημένο</string>
-    <string name="watermark_gps_disabled_home_toast">Οι λειτουργίες υδατογραφήματος που εξαρτώνται από τοποθεσία είναι ενεργοποιημένες αλλά το GPS είναι απενεργοποιημένο.</string>
     <string name="watermark_gps_disabled_banner_message">Οι λειτουργίες υδατογραφήματος που εξαρτώνται από τοποθεσία δεν θα εμφανίζονται μέχρι να ενεργοποιηθεί η τοποθεσία</string>
     <string name="watermark_day_title">Ημέρα</string>
     <string name="watermark_timezone_title">Ζώνη Ώρας</string>
@@ -2157,7 +1774,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="audio_device_type_external">Εξωτερικό Μικρόφωνο</string>
     <!-- Mini Apps Section -->
     <string name="mini_apps_title">Μίνι εφαρμογές</string>
-    <string name="mini_apps_subtitle">Γρήγορα βοηθήματα και εργαλεία</string>
     <string name="mini_app_coming_soon">Σύντομα</string>
     <string name="sidebar_see_all_mini_apps">Δείτε όλες τις μίνι εφαρμογές</string>
     <string name="sidebar_see_all_mini_apps_desc">Ανοίξτε την πλήρη ενότητα μίνι εφαρμογών στις Ρυθμίσεις</string>
@@ -2176,20 +1792,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <!-- Torch Tool -->
     <string name="mini_app_torch_title">Φακός</string>
     <string name="mini_app_torch_desc">Φακός LED με μοτίβα</string>
-    <string name="mini_app_torch_feature_led">Χρήση φακού LED συσκευής</string>
-    <string name="mini_app_torch_feature_screen">Φωτεινότητα οθόνης ως πηγή φωτός</string>
-    <string name="mini_app_torch_feature_patterns">Μοτίβα SOS και strobe</string>
-    <string name="mini_app_torch_led_title">Φακός LED</string>
-    <string name="mini_app_torch_led_desc">Έλεγχος του φακού LED της συσκευής σας</string>
-    <string name="mini_app_torch_screen_title">Φως Οθόνης</string>
-    <string name="mini_app_torch_screen_desc">Χρήση πλήρους φωτεινότητας οθόνης ως πηγή φωτός</string>
     <string name="mini_app_torch_patterns_title">Μοτίβα Φλας</string>
-    <string name="torch_brightness">Φωτεινότητα</string>
-    <string name="torch_color">Χρώμα</string>
-    <string name="torch_patterns">Μοτίβα</string>
     <string name="torch_pattern_steady">Σταθερό</string>
     <string name="torch_pattern_strobe">Στροβοσκοπικό</string>
-    <string name="torch_pattern_morse">Κώδικας Morse</string>
     <string name="torch_status_on">Ενεργοποιημένο</string>
     <string name="torch_status_off">Απενεργοποιημένο</string>
     <string name="torch_tap_to_enable">Πατήστε για ενεργοποίηση</string>
@@ -2226,7 +1831,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="pattern_steady_desc">Συνεχές σταθερό φως για κανονική χρήση φακού</string>
     <string name="pattern_strobe_desc">Γρήγορο αναβοσβήσιμο για σήμανση έκτακτης ανάγκης</string>
     <string name="pattern_sos_desc">Μοτίβο SOS: 3 σύντομες + 3 μεγάλες + 3 σύντομες αναλαμπές</string>
-    <string name="pattern_morse_desc">Μοτίβο κώδικα Morse για προηγμένη σήμανση</string>
     <!-- Torch Auto-off Timer -->
     <string name="torch_timer_label">Χρονοδιακόπτης Αυτόματης Απενεργοποίησης</string>
     <string name="torch_timer_desc">Ο φακός απενεργοποιείται αυτόματα μετά τον ορισμένο χρόνο</string>
@@ -2325,7 +1929,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
     <string name="remote_latency_ping">Καθυστέρηση (Ping)</string>
 
-    <string name="remote_last_tested">Τελευταία δοκιμή: %s</string>
 
     <string name="remote_connected_clients">Συνδεδεμένοι Πελάτες</string>
 
@@ -2432,11 +2035,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
 
 
-    <string name="update_pro_title">Ενημέρωση FadCam Pro</string>
 
-    <string name="update_pro_desc">Μια νέα έκδοση του FadCam Pro είναι διαθέσιμη.\n\nΓια τους δωρεάν χρήστες, η σταθερή έκδοση θα κυκλοφορήσει σε περίπου 60 ημέρες. Οι χρήστες Pro λαμβάνουν ενημερώσεις άμεσα.</string>
 
-    <string name="update_get_pro">Αποκτήστε το FadCam Pro</string>
 
     <string name="update_maybe_later">Ίσως Αργότερα</string>
 
@@ -2467,25 +2067,15 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
     <string name="fadmic_coming_soon">FadMic (Εγγραφή Μικροφώνου) σύντομα!</string>
 
-    <string name="toast_stream_server_starting">Ο διακομιστής ροής εκκινεί...</string>
 
-    <string name="toast_stream_server_stopped">Ο διακομιστής ροής σταμάτησε</string>
 
-    <string name="toast_no_cloud_viewers">Δεν υπάρχουν συνδεδεμένοι θεατές cloud</string>
 
-    <string name="toast_no_clients">Δεν υπάρχουν συνδεδεμένοι πελάτες</string>
 
-    <string name="toast_device_id_copied">Το Device ID αντιγράφηκε</string>
 
-    <string name="toast_endpoint_copied">Αντιγράφηκε: %s</string>
 
-    <string name="toast_battery_set_threshold">Το όριο προειδοποίησης μπαταρίας ορίστηκε στο %s</string>
 
-    <string name="toast_battery_set_capacity">Η χωρητικότητα μπαταρίας ορίστηκε στο %s</string>
 
-    <string name="toast_orientation_set">Ο προσανατολισμός έχει ήδη οριστεί σε %s</string>
 
-    <string name="toast_quality_set">Η ποιότητα έχει ήδη οριστεί σε %s</string>
 
     <!-- Remote Recording Mode -->
     <string name="remote_recording_mode">Λειτουργία εγγραφής</string>
@@ -2520,8 +2110,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="battery_estimate_per_hour">\u2022 Κατανάλωση ανά ώρα: ~%.1f%%</string>
     <string name="battery_estimate_at_100">\u2022 Σε 100%% μπαταρία: ~%.1f ώρες</string>
 
-    <!-- Home screen camera info -->
-    <string name="home_orientation_auto">Αυτόματο</string>
     <string name="home_orientation_auto_value">Αυτόματο (%1$s)</string>
     <string name="home_orientation_portrait_inverted">Κατακόρυφο (Αντεστραμμένο)</string>
     <string name="home_orientation_landscape">Οριζόντιο</string>
@@ -2633,7 +2221,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="annotation_delete_all_btn">Διαγραφή Όλων</string>
     <string name="annotation_all_deleted">Όλα τα έργα διαγράφηκαν</string>
     <string name="annotation_layer_locked">Το επίπεδο είναι κλειδωμένο</string>
-    <string name="annotation_welcome_back">Καλώς ήρθατε πίσω!</string>
     <string name="annotation_my_projects">Τα Έργα Μου</string>
     <string name="annotation_pick_color">Επιλέξτε Χρώμα</string>
     <string name="annotation_shape_added">📐 Το σχήμα προστέθηκε!</string>
@@ -2671,68 +2258,35 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="desc_video_thumbnail">Μικρογραφία βίντεο</string>
     <string name="desc_zoom_ratio">Λόγος ζουμ</string>
 
-    <!-- Notification channel names -->
-    <string name="channel_torch_service">Υπηρεσία Φακού</string>
-    <string name="channel_security_alarm">Συναγερμός Ασφαλείας</string>
-    <string name="channel_remote_streaming">Απομακρυσμένη Ροή</string>
-    <string name="channel_annotation_service">Υπηρεσία Σχολιασμών</string>
-    <string name="channel_fadcam_file_ops">Λειτουργίες Αρχείων FadCam</string>
 
-    <!-- ScreenRecordingService -->
     <string name="screen_rec_failed">Η εγγραφή απέτυχε: %s</string>
     <string name="screen_rec_permission_required">Απαιτείται άδεια εγγραφής οθόνης</string>
-    <string name="screen_rec_file_error">Σφάλμα δημιουργίας αρχείου εγγραφής οθόνης</string>
     <string name="screen_rec_dir_error">Σφάλμα δημιουργίας καταλόγου εγγραφής οθόνης</string>
-    <string name="screen_rec_output_error">Σφάλμα ρύθμισης εξόδου εγγραφής οθόνης</string>
-    <string name="screen_rec_start_error">Αποτυχία έναρξης εγγραφής οθόνης</string>
-    <string name="screen_rec_codec_error">Σφάλμα MediaCodec κατά την εγγραφή οθόνης</string>
 
-    <!-- RecordsAdapter -->
-    <string name="records_share_error">Δεν είναι δυνατή η κοινή χρήση αυτού του αρχείου</string>
-    <string name="records_open_error">Δεν είναι δυνατό το άνοιγμα αυτού του αρχείου</string>
-    <string name="records_trash_error">Δεν είναι δυνατή η μετακίνηση του αρχείου στον κάδο</string>
-    <string name="records_saf_warning">Επιλέξατε έναν προσαρμοσμένο κατάλογο SAF — οι εξωτερικοί διαχειριστές αρχείων μπορεί να μην βλέπουν τις εγγραφές. Για να γίνουν ορατές, αλλάξτε τη λειτουργία αποθήκευσης ξανά σε «Εσωτερική».</string>
 
-    <!-- RecordsFragment -->
     <string name="records_processing">Επεξεργασία...</string>
-    <string name="records_processing_complete">Η επεξεργασία ολοκληρώθηκε</string>
-    <string name="records_processing_failed">Η επεξεργασία απέτυχε</string>
-    <string name="records_delete_error">Αποτυχία διαγραφής εγγραφής</string>
-    <string name="records_export_success">Εξήχθη επιτυχώς</string>
     <string name="records_export_failed">Η εξαγωγή απέτυχε</string>
-    <string name="records_no_files">Δεν βρέθηκαν εγγραφές</string>
-    <string name="records_confirm_delete">Διαγραφή αυτής της εγγραφής;</string>
 
-    <!-- TrashFragment -->
     <string name="trash_cannot_open">Δεν είναι δυνατό το άνοιγμα αρχείου</string>
     <string name="trash_file_not_found">Το αρχείο δεν βρέθηκε στον κάδο</string>
-    <string name="trash_restored">Το αρχείο επαναφέρθηκε από τον κάδο</string>
-    <string name="trash_deleted">Το αρχείο διαγράφηκε οριστικά</string>
-    <string name="trash_empty">Ο κάδος είναι άδειος</string>
 
-    <!-- MainActivity -->
     <string name="press_back_again_exit">Πατήστε ξανά πίσω για έξοδο</string>
 
-    <!-- NetworkHealthBottomSheet -->
     <string name="network_testing">Δοκιμή...</string>
     <string name="network_test_now">Δοκιμή Τώρα</string>
     <string name="network_not_tested">Δεν δοκιμάστηκε</string>
     <string name="network_unknown">Άγνωστο</string>
 
-    <!-- ClientDataBottomSheet -->
     <string name="client_cloud_viewers">Θεατές Cloud</string>
     <string name="client_active_clients">Ενεργοί Πελάτες</string>
     <string name="client_no_clients">Δεν υπάρχουν συνδεδεμένοι πελάτες</string>
 
-    <!-- ScanInfoBottomSheet -->
     <string name="scan_info_title">Πληροφορίες Σάρωσης</string>
     <string name="scan_copied_clipboard">Αντιγράφηκε στο πρόχειρο</string>
     <string name="scan_copy_metadata">Αντιγραφή μεταδεδομένων σάρωσης στο πρόχειρο</string>
     <string name="scan_value_copied">Η τιμή αντιγράφηκε</string>
 
-    <!-- UpdateAvailableBottomSheet -->
 
-    <!-- ClientEventLogsBottomSheet -->
     <string name="events_title">Συμβάντα για %s</string>
     <string name="events_no_events">Δεν καταγράφηκαν συμβάντα</string>
 
@@ -2742,13 +2296,11 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="screen_rec_cannot_write_custom">Δεν είναι δυνατή η εγγραφή στον προσαρμοσμένο κατάλογο</string>
     <string name="screen_rec_failed_create_custom">Αποτυχία δημιουργίας αρχείου στην προσαρμοσμένη τοποθεσία</string>
 
-    <!-- RecordsAdapter -->
     <string name="records_error_video_info">Σφάλμα εμφάνισης πληροφοριών βίντεο.</string>
     <string name="records_cannot_open_editor">Δεν ήταν δυνατό το άνοιγμα του επεξεργαστή</string>
     <string name="records_cannot_share">Δεν ήταν δυνατή η κοινή χρήση βίντεο: %s</string>
     <string name="records_cannot_open_video">Δεν ήταν δυνατό το άνοιγμα βίντεο: %s</string>
 
-    <!-- RecordsFragment -->
     <string name="records_export_label">Εξαγωγή</string>
     <string name="records_export_custom_label">Προσαρμοσμένη Εξαγωγή</string>
     <string name="records_merge_label">Συγχώνευση</string>
@@ -2757,7 +2309,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="records_no_videos_delete">Δεν υπάρχουν βίντεο προς διαγραφή.</string>
     <string name="records_no_videos_trash">Δεν υπάρχουν βίντεο προς μετακίνηση στον κάδο.</string>
 
-    <!-- TrashFragment -->
     <string name="trash_cannot_access_dir">Δεν είναι δυνατή η πρόσβαση στον κατάλογο του κάδου.</string>
     <string name="trash_error_opening">Σφάλμα ανοίγματος αρχείου.</string>
 
@@ -2766,7 +2317,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="generic_delete_failed">Η διαγραφή απέτυχε</string>
     <string name="generic_save_failed">Η αποθήκευση απέτυχε</string>
 
-    <!-- Forensics -->
     <string name="forensics_export_failed">Η εξαγωγή απέτυχε</string>
 
     <!-- RecordingService error toasts -->
@@ -2819,7 +2369,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="trash_show_in_settings_desc">Προσθέτει μια γραμμή Απορριμμάτων στη σελίδα Ρυθμίσεων για γρήγορη πρόσβαση</string>
     <string name="fadcam_full_title">FadCam Έμπειρος Χρήστης</string>
     <string name="fadcam_full_subtitle">Τηλεχειρισμός, καταγραφή κίνησης, εγκληματολογία και άλλα. Δοκίμασε την πλήρη έκδοση.</string>
-    <string name="github_get_on">Διαθέσιμο στο</string>
     <string name="app_usage_since_install">Χρησιμοποιείς το FadCam εδώ και %1$s</string>
     <string name="app_usage_since_install_title">Χρησιμοποιείτε το FadCam για</string>
 
@@ -2828,20 +2377,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="app_usage_installed_on">Εγκαταστάθηκε στις</string>
     <string name="app_usage_updated_on">Ενημερώθηκε τελευταία στις</string>
     <string name="pro_dossier_header">FADSEC LAB // ΕΣΩΤΕΡΙΚΟΣ ΦΑΚΕΛΟΣ</string>
-    <string name="pro_dossier_eyes_only">ΑΥΣΤΗΡΑ ΕΜΠΙΣΤΕΥΤΙΚΟ</string>
-    <string name="pro_dossier_subject">ΘΕΜΑ // ΠΡΩΤΟΚΟΛΛΟ ΑΝΑΒΑΘΜΙΣΗΣ</string>
-    <string name="pro_dossier_file_no">ΑΡ. ΦΑΚΕΛΟΥ</string>
-    <string name="pro_dossier_clearance">ΕΞΟΥΣΙΟΔΟΤΗΣΗ</string>
-    <string name="pro_dossier_clearance_value">ΔΗΜΟΣΙΟ / ΔΩΡΕΑΝ</string>
-    <string name="pro_dossier_status">ΚΑΤΑΣΤΑΣΗ</string>
-    <string name="pro_dossier_status_value">ΑΝΑΜΕΝΕΙ ΕΠΙΒΕΒΑΙΩΣΗ</string>
-    <string name="pro_dossier_ref">ΑΝΑΦ.: FADSEC/PR-07</string>
-    <string name="pro_dossier_drag">ΣΥΡΕ ΓΙΑ ΕΛΕΓΧΟ // ΜΠΡΟΣΤΑ</string>
-    <string name="pro_dossier_after_header">FADSEC LAB // ΕΚΘΕΣΗ ΜΕΤΑ ΤΗ ΔΡΑΣΗ</string>
-    <string name="pro_dossier_after_stamp">ΕΝΗΜΕΡΩΣΗ</string>
-    <string name="pro_dossier_after_subject">ΘΕΜΑ // ΕΒΔΟΜΑΔΙΑΙΑ ΕΠΑΦΗ</string>
-    <string name="pro_dossier_after_status_value">ΑΠΑΙΤΕΙΤΑΙ ΕΠΙΒΕΒΑΙΩΣΗ</string>
-    <string name="pro_dossier_after_ref">ΑΝΑΦ.: FADSEC/PR-07-AAR</string>
     <string name="pro_dossier_got_it">Κατανοητό</string>
     <string name="pro_reminder_intro_title">Πριν γίνει δραματικό το Pro</string>
     <string name="pro_reminder_intro_subtitle">Χρησιμοποιείς το FadCam εδώ και %1$s. Δες τι προσφέρει το Pro.</string>
@@ -2871,7 +2406,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="pro_reminder_back_toast_2">Ανατροπή: το Πίσω δεν είναι η έξοδος.</string>
     <string name="pro_reminder_back_toast_3">Παραλίγο να ξεφύγεις. Απλώς πάτησε Συνέχεια.</string>
     <string name="pro_reminder_after_title">Πήγαινε στο Pro, και επιτέλους θα σταματήσω να σε ενοχλώ. Για πάντα.</string>
-    <string name="pro_reminder_after_got_it">Κατανοητό</string>
     <string name="pro_reminder_notification_channel_name">Υπενθυμίσεις Pro</string>
     <string name="pro_reminder_notification_channel_description">Εβδομαδιαίες υπενθυμίσεις για το FadCam Pro. Δεν εμφανίζονται στο Pro.</string>
     <plurals name="pro_reminder_after_body">
@@ -2931,13 +2465,12 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="pro_screen_owned_title">Το %1$s είναι ενεργό</string>
     <string name="pro_screen_price_detail">3 ιδιωτικές εφαρμογές Pro · Ενημερώσεις για πάντα</string>
     <string name="pro_screen_price_terms">Εφάπαξ αγορά</string>
-    <string name="pro_screen_privacy_body">Πιστεύουμε ότι η ιδιωτικότητα πρέπει να είναι για όλους. Για αυτό το FadCam δεν έχει διαφημίσεις, trackers ή συλλογή δεδομένων. Δεν συλλέγουμε ούτε αναφορές κατάρρευσης αυτόματα.\n\nΕίμαστε 100% ανοιχτού κώδικα, ώστε να βλέπεις πώς λειτουργεί η εφαρμογή. Οι βασικές δυνατότητες ιδιωτικότητας δεν θα κλειδωθούν ποτέ πίσω από πληρωμή.</string>
+    <string name="pro_screen_privacy_body">Πιστεύουμε ότι η ιδιωτικότητα πρέπει να είναι για όλους. Για αυτό το FadCam δεν έχει διαφημίσεις, trackers ή συλλογή δεδομένων. Δεν συλλέγουμε ούτε αναφορές κατάρρευσης αυτόματα.\n\nΕίμαστε 100%% ανοιχτού κώδικα, ώστε να βλέπεις πώς λειτουργεί η εφαρμογή. Οι βασικές δυνατότητες ιδιωτικότητας δεν θα κλειδωθούν ποτέ πίσω από πληρωμή.</string>
     <string name="pro_screen_privacy_title">Ιδιωτικότητα σήμερα. Αύριο. Για πάντα.</string>
     <string name="pro_screen_purchase">Ξεκλείδωσε το Pro Bundle</string>
     <string name="pro_screen_purchase_caption">Ανοίγει το κατάστημα FadSec Lab</string>
     <string name="pro_screen_scroll_hint">Κύλισε για περισσότερα</string>
     <string name="pro_screen_scroll_top">Κύλιση στην κορυφή</string>
-    <string name="pro_screen_soon">Σύντομα</string>
     <string name="pro_screen_soon_legend">Τα επίπεδα Pro+ και Lab έρχονται σύντομα.</string>
     <string name="pro_screen_updates">Πρώιμες ενημερώσεις</string>
     <string name="pro_screen_updates_desc">Λάβε τις νέες εκδόσεις περίπου 60 ημέρες πριν από όλους.</string>
@@ -2974,7 +2507,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="pro_showcase_power_menu_cancel">Άκυρο</string>
     <string name="pro_showcase_recents_hint">Πατήστε για άνοιγμα</string>
     <string name="pro_showcase_recents_empty">Καμία πρόσφατη εφαρμογή</string>
-    <string name="pro_showcase_fullscreen_hint">Σύρετε για περιστροφή · Πατήστε μια εφαρμογή</string>
     <string name="pro_showcase_weather_line">Ηλιόλουστο · 24°</string>
     <string name="pro_showcase_notif_now">τώρα</string>
     <string name="pro_showcase_swipe_unlock">Σύρετε προς τα πάνω για ξεκλείδωμα</string>
@@ -3062,25 +2594,12 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="faditor_select_segment_first">Κανένα κλιπ κάτω από τον δείκτη αναπαραγωγής</string>
 
     <!-- AppLock fingerprint guidance (overrides library defaults) -->
-    <string name="applock__description_create_fingerprint">Χρησιμοποιήστε δακτυλικό αποτύπωμα καταχωρισμένο στο Android για να ασφαλίσετε αυτήν την εφαρμογή.</string>
-    <string name="applock__description_unlock_fingerprint">Αγγίξτε τον αισθητήρα δακτυλικού αποτυπώματος</string>
-    <string name="applock__create_chooser_option_fingerprint">Δακτυλικό αποτύπωμα</string>
-    <string name="applock__fingerprint_error_not_enrolled">Το δακτυλικό αποτύπωμα δεν είναι ενεργό στο FadCam ακόμη. Ανοίξτε το Tab Lock και ρυθμίστε το.</string>
-    <string name="applock__fingerprint_error_unrecognized">Το δακτυλικό σας αποτύπωμα δεν αναγνωρίστηκε.</string>
-    <string name="applock__fingerprint_error_unknown">Η σύνδεση με δακτυλικό αποτύπωμα δεν ολοκληρώθηκε. Δοκιμάστε ξανά ή ρυθμίστε το στις ρυθμίσεις Android.</string>
-    <string name="applock__fingerprint_error_none">Δεν έχει ρυθμιστεί δακτυλικό αποτύπωμα στο Android ακόμη. Προσθέστε ένα στις ρυθμίσεις Android και δοκιμάστε ξανά.</string>
-    <string name="applock__fingerprint_error_hardware">Το δακτυλικό αποτύπωμα δεν είναι διαθέσιμο τώρα. Ρυθμίστε ένα στις ρυθμίσεις Android και δοκιμάστε ξανά.</string>
-    <string name="applock__action_settings">Άνοιγμα ρυθμίσεων Android</string>
     <string name="watermark_preview_funny">Αλήθεια; :( 
     ＞﹏＜</string>
     <string name="review_dialog_title">Γράψε κριτική</string>
     <string name="report_dialog_title">Αναφορά σφάλματος / Αίτημα λειτουργίας</string>
     <string name="button_setting_report">Αναφορά σφάλματος / Αίτημα λειτουργίας</string>
     <string name="report_subtitle">Ανοίγει τον ιχνηλάτη ζητημάτων</string>
-    <string name="review_dialog_body">Αυτό ανοίγει μια φόρμα Google στον περιηγητή, όπου μπορείς να μοιραστείς τα σχόλιά σου για το FadCam.</string>
-    <string name="report_dialog_body">Αυτό ανοίγει τον ιχνηλάτη ζητημάτων του GitHub στον περιηγητή. Χρειάζεσαι λογαριασμό GitHub για να γράψεις εκεί.</string>
-    <string name="dialog_continue">Συνέχεια</string>
-    <string name="dialog_cancel">Άκυρο</string>
     <string name="support_on_patreon">Υποστηρίξτε μας στο Patreon</string>
     <string name="patreon_content_desc">Υποστηρίξτε μας στο Patreon</string>
     <string name="patreon_description">Η περιγραφή θα οριστεί στον κώδικα.</string>
@@ -3134,9 +2653,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="assets_section_about">Από πού προέρχονται</string>
     <string name="assets_row_meta">%1$s · %2$s · %3$s</string>
     <string name="assets_ready">Εγκατεστημένο</string>
-    <string name="assets_pulse_opencv">Κίνηση</string>
-    <string name="assets_pulse_ffmpeg">Βίντεο</string>
-    <string name="assets_pulse_bundled">στην εφαρμογή</string>
     <string name="assets_in_apk">Περιλαμβάνεται στην εφαρμογή</string>
     <string name="assets_download">Λήψη</string>
     <string name="assets_repair">Λήψη ξανά</string>
@@ -3147,13 +2663,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="assets_remove">Κατάργηση</string>
     <string name="assets_total">Χρησιμοποιεί %1$s MB αποθηκευτικό χώρο</string>
     <string name="assets_total_none">Δεν χρησιμοποιεί αποθηκευτικό χώρο</string>
-    <string name="assets_about_body">Είναι ανεξάρτητα προγράμματα ανοιχτού κώδικα, δημοσιευμένα στο github.com/fadsec-lab/fadcam-assets. Κατεβαίνουν μόνο όταν πατάτε Λήψη, ποτέ στο παρασκήνιο. Κάθε αρχείο επαληθεύεται με ένα αποτύπωμα SHA-256 ενσωματωμένο σε αυτή την έκδοση της εφαρμογής, οπότε ένα κατεστραμμένο ή τροποποιημένο αρχείο απορρίπτεται. Εκεί δημοσιεύονται επίσης η συνταγή κατασκευής και οι σύνδεσμοι πηγαίου κώδικα.</string>
-    <string name="assets_about_open">Άνοιγμα της σελίδας λήψεων</string>
-    <string name="assets_about_offline">Χωρίς σύνδεση ή με περιορισμένα δεδομένα; Κατεβάστε το αρχείο αλλού και μετά χρησιμοποιήστε «Εγκατάσταση από αρχείο» στη σωστή γραμμή.</string>
     <string name="assets_toast_started">Λήψη %1$s</string>
     <string name="assets_toast_offline">Δεν υπάρχει σύνδεση στο διαδίκτυο. Συνδεθείτε και δοκιμάστε ξανά ή εγκαταστήστε το αρχείο από τον χώρο αποθήκευσης.</string>
-    <string name="assets_toast_in_progress">Αυτή η λήψη εκτελείται ήδη</string>
-    <string name="assets_toast_failed">Δεν ήταν δυνατή η λήψη του %1$s: %2$s</string>
     <string name="assets_import_installed">Το %1$s εγκαταστάθηκε και επαληθεύτηκε</string>
     <string name="assets_import_no_match">Αυτό το αρχείο δεν είναι ένα από όσα περιμένει αυτή η έκδοση. Επαληθεύστε ότι έχετε το σωστό αρχείο για το τηλέφωνό σας.</string>
     <string name="assets_import_wrong_abi">Αυτό το αρχείο είναι για τηλέφωνα %1$s. Αυτό το τηλέφωνο είναι %2$s, οπότε δεν μπορεί να το εκτελέσει.</string>
@@ -3163,10 +2674,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="assets_import_wrong_asset">Αυτό είναι το πακέτο %1$s. Προσθέτετε το %2$s — ανοίξτε το %1$s στη λίστα και χρησιμοποιήστε εκεί Εγκατάσταση από αρχείο.</string>
     <string name="assets_import_incomplete">Αυτό είναι μόνο μέρος του %2$s. Χρειάζεται και το %1$s. Επιλέξτε όλα τα αρχεία του μαζί.</string>
     <string name="assets_import_too_many">Επιλέχθηκαν πάρα πολλά αρχεία. Διαλέξτε μόνο τα αρχεία αυτού του στοιχείου.</string>
-    <string name="assets_import_pick_all">Επιλέξτε όλα τα αρχεία αυτού του στοιχείου</string>
     <string name="assets_remove_title">Κατάργηση του %1$s;</string>
     <string name="assets_remove_body">Αυτές οι λειτουργίες του FadCam θα σταματήσουν να λειτουργούν μέχρι να το προσθέσετε ξανά: %1$s.\n\nΟι εγγραφές που έχετε ήδη κάνει δεν επηρεάζονται.</string>
-    <string name="assets_banner_title">Απαιτείται %1$s για αυτό</string>
     <string name="assets_banner_meta">Λήψη %1$s MB · %2$s · απαιτεί σύνδεση στο διαδίκτυο</string>
     <string name="assets_banner_manage">Διαχείριση</string>
     <string name="assets_banner_dismiss">Απόκρυψη για τώρα</string>
@@ -3174,7 +2683,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="assets_banner_failed">Η λήψη του %1$s απέτυχε</string>
     <string name="assets_banner_failed_reason">Η λήψη του %1$s απέτυχε: %2$s</string>
     <string name="assets_banner_failed_detail">%1$s MB. Ελέγξτε τη σύνδεσή σας και πατήστε ξανά Λήψη ή εγκαταστήστε το αρχείο από τον χώρο αποθήκευσης.</string>
-    <string name="assets_banner_in_progress">Γίνεται λήψη…</string>
     <string name="assets_dismiss_title">Απόκρυψη της ειδοποίησης %1$s;</string>
     <string name="assets_dismiss_confirm">Απόκρυψη μέχρι την επόμενη ενημέρωση</string>
     <string name="assets_dismiss_body">Μπορείτε να προσθέσετε το %1$s οποιαδήποτε στιγμή από Ρυθμίσεις > Διαχείριση λήψεων.</string>
@@ -3203,26 +2711,16 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="asset_download_summary_many">Λήψη %1$d στοιχείων</string>
     <string name="asset_download_summary_body">Ανοίξτε το FadCam για να διαχειριστείτε αυτές τις λήψεις</string>
     <string name="settings_section_downloads">Διαχείριση λήψεων</string>
-    <string name="assets_row_meta_installed">%1$s · %2$s στη συσκευή · %3$s</string>
-    <string name="assets_row_meta_bundled">%1$s · περιλαμβάνεται στην εφαρμογή · %3$s</string>
-    <string name="assets_used_by">Χρησιμοποιείται από: %1$s</string>
     <string name="assets_subtitle">Μηχανές και μοντέλα που μπορείτε να προσθέσετε ή να καταργήσετε</string>
     <string name="assets_intro">Κάποιες λειτουργίες του FadCam παραμένουν ανενεργές μέχρι να προσθέσετε ένα στοιχείο εδώ. Τίποτα δεν κατεβαίνει μέχρι να πατήσετε Λήψη. Όλα είναι ανοιχτού κώδικα, δημοσιευμένα στο [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) μαζί με τη συνταγή κατασκευής τους.</string>
     <string name="assets_source_row_title">Πηγή και άδειες</string>
     <string name="assets_source_row_subtitle">ανοίγει στο GitHub</string>
-    <string name="assets_offline_row_title">Εγκατάσταση χωρίς διαδίκτυο</string>
-    <string name="assets_offline_row_subtitle">Κατεβάστε το αρχείο αλλού και προσθέστε το στο στοιχείο</string>
     <string name="assets_resume_hint">Συνεχίζει από εκεί που σταμάτησε. Τίποτα δεν κατεβαίνει δύο φορές.</string>
     <string name="assets_cancel_hint">Σταματά τη λήψη και απορρίπτει όσα έχουν ληφθεί.</string>
     <string name="assets_import_hint">Έχετε ήδη το αρχείο; Διαλέξτε το εδώ. Δεν χρειάζεται διαδίκτυο. Αν αυτό το στοιχείο αποτελείται από πολλά αρχεία, επιλέξτε τα όλα μαζί.</string>
     <string name="assets_detail_used_by">Απαιτείται για %1$s</string>
     <string name="assets_detail_meta">%1$s · %2$s · %3$s</string>
-    <string name="assets_detail_features">Λειτουργίες του FadCam που το χρειάζονται</string>
-    <string name="assets_detail_credit">Ανοιχτός κώδικας, δημοσιευμένος ανοιχτά με τη συνταγή κατασκευής του.</string>
-    <string name="assets_missing_warning">Οι λειτουργίες που δεν αναφέρονται μέσα σε ένα στοιχείο συνεχίζουν να λειτουργούν χωρίς αυτό. Η εγγραφή οθόνης (FadRec) χρησιμοποιεί τον κωδικοποιητή της συσκευής, όχι αυτά τα αρχεία.</string>
     <string name="assets_feature_needs_download_ffmpeg">Ο επεξεργαστής Faditor χρειάζεται τη λήψη ffmpeg-kit. Προσθέστε την από Ρυθμίσεις > Διαχείριση λήψεων.</string>
-    <string name="assets_feature_needs_download_motion">Το Εργαστήριο Κίνησης χρειάζεται λήψη πριν μπορέσει να ανιχνεύσει κίνηση. Προσθέστε την από Ρυθμίσεις > Διαχείριση λήψεων.</string>
-    <string name="assets_feature_needs_download_objects">Η ανίχνευση αντικειμένων χρειάζεται τη λήψη του μοντέλου RF-DETR. Προσθέστε την από Ρυθμίσεις > Διαχείριση λήψεων.</string>
     <string name="assets_detail_installed_size">%1$s MB σε αυτή τη συσκευή</string>
     <string name="assets_download_hint">%1$s MB. Απαιτεί σύνδεση στο διαδίκτυο.</string>
     <string name="assets_remove_hint">Ελευθερώνει %1$s MB.</string>
@@ -3252,21 +2750,13 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="duration_unit_hours">ω</string>
     <string name="duration_unit_minutes">λ</string>
     <string name="duration_unit_seconds">δ</string>
-    <string name="quick_countdown_label">Αντίστροφη μέτρηση</string>
-    <string name="quick_countdown_desc">Έναρξη εγγραφής μετά από αντίστροφη μέτρηση</string>
     <string name="faditor_error_read_video">Δεν ήταν δυνατή η ανάγνωση αυτού του βίντεο</string>
-    <string name="faditor_delete_last_segments">Δεν είναι δυνατή η διαγραφή του μοναδικού τμήματος</string>
     <string name="faditor_export_settings_title">Ρυθμίσεις εξαγωγής</string>
     <string name="faditor_export_resolution">Ανάλυση</string>
     <string name="faditor_export_quality">Ποιότητα</string>
     <string name="faditor_export_quality_high">Υψηλή</string>
     <string name="faditor_export_quality_medium">Μεσαία</string>
     <string name="faditor_export_quality_low">Χαμηλή</string>
-    <string name="language_change_later_note">Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
-    <string name="open_settings">Άνοιγμα Ρυθμίσεων</string>
-    <string name="onboarding_human_checkbox1">Θα χρησιμοποιώ το FadCam νόμιμα και θα σέβομαι την ιδιωτικότητα των άλλων. Αν το χρησιμοποιήσω λάθος, η ευθύνη είναι δική μου.</string>
-    <string name="onboarding_human_checkbox2">Είμαι εδώ για μια ιδιωτική κάμερα χωρίς διαφημίσεις. (Μη προαιρετικό)</string>
-    <string name="onboarding_human_checkbox3">Αποδέχομαι την Πολιτική Απορρήτου</string>
     <string name="open_source_licenses_title">Άδειες ανοιχτού κώδικα</string>
     <string name="open_source_licenses_row_title">Άδειες τρίτων</string>
     <string name="open_source_licenses_row_subtitle">Βιβλιοθήκες από τις οποίες αποτελείται αυτή η έκδοση</string>
@@ -3276,18 +2766,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="open_source_licenses_external_terms">Αυτοί οι όροι δεν μπορούν να συμπεριληφθούν και είναι διαθέσιμοι online:</string>
     <string name="open_source_licenses_no_text">Αυτοί οι όροι δεν είναι αναδιανέμισιμοι και δεν υπάρχει καταγεγραμμένο αντίγραφο online.</string>
     <string name="open_source_licenses_footer">Το ίδιο το FadCam διανέμεται με άδεια GPL-3.0. Οι παραπάνω σημειώσεις αφορούν τον κώδικα τρίτων στον οποίο βασίζεται.</string>
-    <string name="onboarding_dossier_meta">ΑΝΟΙΧΤΟΣ ΚΩΔΙΚΑΣ · ΧΩΡΙΣ ΔΙΑΦΗΜΙΣΕΙΣ · ΧΩΡΙΣ ΙΧΝΗΛΑΤΕΣ</string>
-    <string name="onboarding_feature_bodycam_title">Κάμερα σώματος &amp; κάμερα αυτοκινήτου</string>
-    <string name="onboarding_feature_bodycam_desc">Φορέστε την για προσωπική ασφάλεια και εγγραφή χωρίς χέρια.</string>
-    <string name="onboarding_select_language">Επιλέξτε την προτιμώμενη γλώσσα της εφαρμογής.</string>
-    <string name="onboarding_or">Ή</string>
-    <string name="onboarding_and">ΚΑΙ</string>
-    <string name="onboarding_intro_line1">ένας καταγραφέας πολυμέσων—</string>
-    <string name="onboarding_intro_line2">βίντεο παρασκηνίου, οθόνη &amp; ζωντανή ροή,</string>
-    <string name="onboarding_intro_line3">απομακρυσμένος έλεγχος κάμερας,</string>
-    <string name="onboarding_intro_line4">ανοιχτός κώδικας. χωρίς διαφημίσεις. δικό σας.</string>
     <string name="records_hide_details_title">Απόκρυψη λεπτομερειών</string>
-    <string name="records_hide_details_desc">Μόνο μικρογραφίες</string>
     <string name="motion_lab_analysis_resolution">Ανάλυση ανιχνευτή</string>
     <string name="motion_lab_analysis_resolution_480_hint">Ελαφρύτερο φορτίο CPU. Εντοπίζει μεγάλες, κοντινές κινήσεις· η λεπτομέρεια σε απόσταση είναι πιο χονδρή.</string>
     <string name="motion_lab_analysis_resolution_720_hint">Ισορροπημένο (προεπιλογή). Περισσότερη λεπτομέρεια σε απόσταση, παραμένοντας σε πραγματικό χρόνο.</string>
@@ -3299,77 +2778,13 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="motion_lab_ai_interval_auto">Αυτόματο</string>
     <string name="follow_on_x_sub">Νέα και ενημερώσεις από το FadSec Lab</string>
     <string name="whats_new_discord">Γίνετε μέλος της κοινότητάς μας στο Discord</string>
-    <string name="torchtimer_label">Χρονοδιακόπτης αυτόματης απενεργοποίησης</string>
-    <string name="torchtimer_desc">Ο φακός σβήνει αυτόματα μετά τον καθορισμένο χρόνο</string>
-    <string name="torchtimer_off">Απενεργοποιημένο</string>
-    <string name="torchtimer_picker_helper">Ο χρονοδιακόπτης ξεκινά μόνο όταν ο φακός είναι ενεργός</string>
-    <string name="torchtimer_cancel">Ακύρωση χρονοδιακόπτη</string>
-    <string name="torchtimer_30s">30 δευτερόλεπτα</string>
-    <string name="torchtimer_1m">1 λεπτό</string>
-    <string name="torchtimer_2m">2 λεπτά</string>
-    <string name="torchtimer_5m">5 λεπτά</string>
-    <string name="torchtimer_10m">10 λεπτά</string>
-    <string name="torchtimer_15m">15 λεπτά</string>
-    <string name="torchtimer_30m">30 λεπτά</string>
-    <string name="torchtimer_1h">1 ώρα</string>
-    <string name="torchtimer_custom_title">Ορισμός προσαρμοσμένου χρονοδιακόπτη</string>
-    <string name="torchtimer_custom_unit_helper">Επιλέξτε μονάδα χρόνου</string>
-    <string name="torchtimer_custom_hint">Εισαγάγετε διάρκεια</string>
-    <string name="torchtimer_custom_minutes_example">Παράδειγμα: 5 για 5 λεπτά</string>
-    <string name="torchtimer_custom_hours_example">Παράδειγμα: 2 για 2 ώρες</string>
-    <string name="torchtimer_custom_apply">Εφαρμογή</string>
-    <string name="torchtimer_custom_error_positive">Η διάρκεια πρέπει να είναι μεγαλύτερη από 0</string>
-    <string name="torchtimer_custom_error_invalid">Μη έγκυρος αριθμός</string>
-    <string name="fadcam_pro_eyebrow_compare">Τι προσθέτει το Pro</string>
-    <string name="fadcam_pro_eyebrow_offer">Προσφορά</string>
-    <string name="fadcam_pro_eyebrow_benefits">Περιλαμβάνονται</string>
-    <string name="fadcam_pro_owned_title">"Βρίσκεστε στο %1$s"</string>
     <string name="fadcam_pro_owned_subtitle">Αυτή η εφαρμογή είναι ήδη ξεκλειδωμένη. Δείτε τι είναι ενεργό σε αυτήν — και τι προσθέτουν τα άλλα επίπεδα.</string>
-    <string name="fadcam_pro_owned_active">Ενεργό</string>
-    <string name="fadcam_pro_owned_cta">Ενεργό σε αυτήν τη συσκευή</string>
     <string name="fadcam_pro_owned_note">Ευχαριστούμε που στηρίζετε το έργο. Έχετε ερωτήσεις ή κάποιο πρόβλημα; Επικοινωνήστε μαζί μας στο Discord οποιαδήποτε στιγμή.</string>
-    <string name="fadcam_pro_other_tiers">Άλλα επίπεδα</string>
-    <string name="fadcam_pro_offer_badge">Δωρεάν κατά τη διάρκεια της beta</string>
-    <string name="fadcam_pro_offer_price">Ισόβια πρόσβαση · $49 εφάπαξ</string>
     <string name="fadcam_pro_offer_after_beta">Μία πληρωμή, με όλες τις μελλοντικές ενημερώσεις.</string>
-    <string name="fadcam_pro_feature_everything_desc">Κάθε λειτουργία της δωρεάν εφαρμογής, αμετάβλητη.</string>
-    <string name="fadcam_pro_feature_notification_icon_desc">Αντικαταστήστε την ειδοποίηση εγγραφής με ένα ουδέτερο εικονίδιο.</string>
-    <string name="fadcam_pro_feature_user_icon_desc">Ανεβάστε το δικό σας εικονίδιο εκκίνησης.</string>
-    <string name="fadcam_pro_feature_app_name_desc">Μετονομάστε την εφαρμογή και την ετικέτα της όπως θέλετε.</string>
-    <string name="fadcam_pro_feature_faddrive_desc">Δημιουργήστε αντίγραφα ασφαλείας των εγγραφών σας σε χώρο cloud που σας ανήκει.</string>
-    <string name="fadcam_pro_feature_disguise">Μεταμφιεσμένη εφαρμογή</string>
-    <string name="fadcam_pro_feature_disguise_desc">Χρησιμοποιήστε το FadCam πίσω από μια αριθμομηχανή, σημειώσεις ή εφαρμογή καιρού.</string>
-    <string name="fadcam_pro_feature_updates">Πρόωρη πρόσβαση σε νέες εκδόσεις</string>
-    <string name="fadcam_pro_feature_updates_desc">Λάβετε τις εκδόσεις πριν γίνουν δημόσιες.</string>
-    <string name="fadcam_pro_feature_support">Άμεση υποστήριξη από τον προγραμματιστή</string>
-    <string name="fadcam_pro_feature_support_desc">Κάντε ερωτήσεις ή αναφέρετε προβλήματα στο Discord.</string>
-    <string name="fadcam_pro_feature_no_ads">Χωρίς διαφημίσεις, χωρίς ιχνηλάτες</string>
-    <string name="fadcam_pro_feature_no_ads_desc">Ισχύει σε κάθε επίπεδο, ακόμη και στο δωρεάν.</string>
-    <string name="fadcam_pro_chip_updates">Ισόβιες ενημερώσεις</string>
-    <string name="fadcam_pro_chip_support">Υποστήριξη Discord</string>
-    <string name="fadcam_pro_chip_discreet">Διακριτικότητα εκ σχεδιασμού</string>
-    <string name="fadcam_pro_price_pill">εφάπαξ</string>
     <string name="fadcam_pro_price_note">Και οι τρεις εφαρμογές · ισόβιες ενημερώσεις</string>
-    <string name="fadcam_pro_feature_notes">Εφαρμογή σημειώσεων</string>
     <string name="fadcam_pro_feature_notes_desc">Το FadCam πίσω από μια απλή εφαρμογή σημειώσεων.</string>
-    <string name="fadcam_pro_feature_calc">Εφαρμογή αριθμομηχανής</string>
     <string name="fadcam_pro_feature_calc_desc">Το FadCam πίσω από μια λειτουργική αριθμομηχανή.</string>
-    <string name="fadcam_pro_feature_weather">Εφαρμογή καιρού</string>
     <string name="fadcam_pro_feature_weather_desc">Το FadCam πίσω από μια εφαρμογή καιρού.</string>
-    <string name="fadcam_pro_discord_button">Υποστήριξη Discord</string>
-    <string name="fadcam_pro_claim_title">Ο νούμερο 1 καταγραφέας βίντεο στο παρασκήνιο</string>
-    <string name="fadcam_pro_claim_body">Βασισμένο σε μια ροή Hybrid MP4 ανθεκτική στα κρασαρίσματα: τερματίστε την εφαρμογή, αδειάστε την μπαταρία — η εγγραφή αναπαράγεται κανονικά.</string>
-    <string name="fadcam_pro_tile_hybrid_body">Δεν αλλοιώνεται ποτέ</string>
-    <string name="fadcam_pro_tile_background">Παρασκήνιο</string>
-    <string name="fadcam_pro_tile_background_body">Εγγράφει με κλειδωμένη οθόνη</string>
-    <string name="fadcam_pro_tile_open">Ανοιχτός κώδικας</string>
-    <string name="fadcam_pro_tile_open_body">Δημόσιος κώδικας</string>
-    <string name="fadcam_pro_privacy_title">Ιδιωτικότητα εκ σχεδιασμού</string>
-    <string name="fadcam_pro_privacy_body">Χωρίς διαφημίσεις, ιχνηλάτες ή λογαριασμούς. Οι εγγραφές σας μένουν στο τηλέφωνό σας — και η ροή Hybrid MP4 ανθεκτική στα κρασαρίσματα τις κρατά αναπαραγώγιμες ακόμη κι αν η εφαρμογή τερματιστεί ή αδειάσει η μπαταρία.</string>
-    <string name="fadcam_pro_privacy_offline">Λειτουργεί πλήρως εκτός σύνδεσης</string>
-    <string name="fadcam_pro_privacy_no_ads">Χωρίς διαφημίσεις, ιχνηλάτες ή αναλύσεις</string>
-    <string name="fadcam_pro_privacy_open">Ανοιχτός κώδικας — κάθε γραμμή είναι δημόσια</string>
-    <string name="fadcam_pro_entry_point_soon">Σύντομα: οι Σημειώσεις, η Αριθμομηχανή και ο Καιρός αποκτούν δικές τους διακριτικές συντομεύσεις, ώστε η κάμερα να ανοίγει απευθείας από το μεταμφιεσμένο εικονίδιο.</string>
     <string name="watermark_disabled_message" translatable="false">Το υδατογράφημα απενεργοποιήθηκε (δεν θα εμφανιστεί υδατογράφημα στις εγγραφές).</string>
     <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Μικρόφωνο</string>

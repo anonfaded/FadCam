@@ -70,7 +70,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="✨ What's New"
+                    android:text="@string/whats_new_heading"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:textColor="@android:color/white"
@@ -92,7 +92,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="New features, improvements, and bug fixes in this version."
+                android:text="@string/whats_new_intro"
                 android:textColor="#E0E0E0"
                 android:textSize="11sp"
                 android:lineSpacingExtra="0.5dp"
@@ -101,7 +101,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Re-enable in Settings → 'Show Intro' toggle"
+                android:text="@string/whats_new_reenable_hint"
                 android:textColor="#888888"
                 android:textSize="10sp"
                 android:lineSpacingExtra="0.5dp"
