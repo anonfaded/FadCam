@@ -480,10 +480,10 @@ public class VideoInfoBottomSheet extends BottomSheetDialogFragment {
         if (clipboard != null) {
             ClipData clip = ClipData.newPlainText("Video Info", videoInfo);
             clipboard.setPrimaryClip(clip);
-            Toast.makeText(getContext(), "Video info copied to clipboard", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getString(R.string.video_info_copied), Toast.LENGTH_SHORT).show();
         } else {
             FLog.e(TAG, "ClipboardManager service is null");
-            Toast.makeText(getContext(), "Could not access clipboard", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getString(R.string.clipboard_unavailable), Toast.LENGTH_SHORT).show();
         }
     }
 

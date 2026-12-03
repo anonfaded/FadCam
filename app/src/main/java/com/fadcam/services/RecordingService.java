@@ -543,7 +543,7 @@ public class RecordingService extends Service {
                         mainHandler.post(() -> {
                             try {
                                 android.widget.Toast.makeText(RecordingService.this,
-                                        "Motion detection unavailable: the OpenCV backend failed to initialize.",
+                                        getString(R.string.service_motion_unavailable),
                                         android.widget.Toast.LENGTH_LONG).show();
                             } catch (Throwable ignored) {
                             }
@@ -1843,7 +1843,7 @@ public class RecordingService extends Service {
                 if (presetBitrate <= 0 || presetFps <= 0) {
                     FLog.e(TAG, "❌ INVALID STREAM PRESET - bitrate=" + presetBitrate + ", fps=" + presetFps);
                     mainHandler.post(() -> Toast.makeText(getApplicationContext(), 
-                        "Stream preset invalid - check quality settings", Toast.LENGTH_SHORT).show());
+                        getString(R.string.service_stream_preset_invalid), Toast.LENGTH_SHORT).show());
                     return START_STICKY;
                 }
             } else {
@@ -1857,7 +1857,7 @@ public class RecordingService extends Service {
                       (currentTime - lastStartAttemptTime) + "ms ago");
                 mainHandler.post(() -> {
                     Toast.makeText(getApplicationContext(),
-                            "Please wait before starting recording again",
+                            getString(R.string.service_start_too_soon),
                             Toast.LENGTH_SHORT).show();
                 });
                 return START_STICKY;

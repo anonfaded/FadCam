@@ -173,7 +173,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Segments (also called fragments in fMP4) are small video chunks that make up your live stream. The app maintains a circular buffer of recent segments, allowing clients to start watching from any point in the buffer.\n\n• Each segment = ~1 second of video\n• Buffer holds last 15 segments (~15 seconds)\n• Clients request segments via HLS playlist\n• Old segments are replaced as new ones arrive"
+        android:text="@string/remote_segments_info"
         android:textSize="12sp"
         android:textColor="@android:color/darker_gray"
         android:lineSpacingExtra="4dp" />

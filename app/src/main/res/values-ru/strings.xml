@@ -49,16 +49,6 @@
         <item name="60">60</item>
         <item name="90">90</item>
     </integer-array>
-    <string name="mainpage_storage_indicator" formatted="false">\n                                            <![CDATA[
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Доступно:</b></font><br>
-    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>%.2f ГБ / %.2f ГБ</font><br><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Время записи (примерно):</b></font><br>
-    <font color=\'#CCCCCC\' style=\'font-size:14sp;\'>FHD: %s<br>HD: %s<br>SD: %s</font><br><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Прошло времени:</b></font><br>
-    <font color=\'#77DD77\' style=\'font-size:14sp;\'>%02d:%02d</font><br>
-    <font color=\'#FFFFFF\' style=\'font-size:16sp;\'><b>Осталось времени:</b></font><br>
-    <font color=\'#E43C3C\' style=\'font-size:14sp;\'>%s</font>
-    ]]>\n</string>
     <string-array name="tips_widget">
         <item>1/11 | Длительное нажатие на превью, чтобы отключить его.</item>
         <item>2/11 | Длительное нажатие на виджет даты для выбора отображения часов.</item>
@@ -72,12 +62,6 @@
         <item>10/11 | Ваши предпочтения сохраняются и применяются плавно.</item>
         <item>11/11 | Нужна помощь? Присоединяйтесь к нашему Discord через раздел О программе.</item>
     </string-array>
-    <string name="mainpage_video_info" formatted="false">\n                                            <![CDATA[
-    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'><b>Видео: </b></font>
-    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%d</font><br>
-    <font color=\'#FFFFFF\' style=\'font-size:12sp;\'><b>Использовано:</font>
-    <font color=\'#D3D3D3\' style=\'font-size:11sp;\'>%s</font>
-    ]]>\n</string>
     <string name="button_start">Начать</string>
     <string name="button_stop">Стоп</string>
     <string name="button_resume">Возобновить</string>
@@ -85,28 +69,20 @@
     <!-- FadRec Screen Recording Strings -->
     <string name="fadrec_start_screen_recording">Начать запись экрана</string>
     <string name="fadrec_stop_screen_recording">Остановить запись экрана</string>
-    <string name="fadrec_pause_screen_recording">Приостановить запись экрана</string>
-    <string name="fadrec_resume_screen_recording">Возобновить запись экрана</string>
     <string name="fadrec_screen_recording_started">Запись экрана начата</string>
     <string name="fadrec_screen_recording_stopped">Запись экрана остановлена</string>
     <string name="fadrec_screen_recording_paused">Запись экрана приостановлена</string>
     <string name="fadrec_screen_recording_resumed">Запись экрана возобновлена</string>
-    <string name="fadrec_notification_title">Запись экрана</string>
-    <string name="fadrec_notification_recording">Запись экрана…</string>
-    <string name="fadrec_notification_paused">Запись приостановлена</string>
     <string name="floating_controls_permission_needed">Требуется разрешение на наложение</string>
     <string name="floating_controls_permission_title">Требуется разрешение на наложение</string>
     <string name="floating_controls_permission_message">Всплывающее быстрое меню отображается поверх других приложений, обеспечивая мгновенный доступ к элементам управления записью из любого места.\n\nЧтобы включить эту функцию, необходимо предоставить разрешение «Отображать поверх других приложений» на следующем экране.</string>
     <string name="floating_controls_permission_grant">Предоставить разрешение</string>
     <string name="floating_menu_title">Быстрое меню</string>
-    <string name="floating_menu_start">Начать запись</string>
     <string name="floating_menu_start_short">Начать</string>
     <string name="floating_menu_resume">Возобновить</string>
-    <string name="floating_menu_stop">Остановить запись</string>
     <string name="floating_menu_stop_short">Стоп</string>
     <string name="annotation_notification_hide_menu">Скрыть меню</string>
     <string name="annotation_notification_show_menu">Показать меню</string>
-    <string name="floating_menu_annotations">Рисование на экране</string>
     <string name="recording_controls">Элементы управления записью</string>
     <string name="annotations">Аннотации</string>
     <string name="annotation_tools">Инструменты аннотаций</string>
@@ -117,10 +93,8 @@
     <string name="fadrec_ready_to_record">Готов к записи экрана</string>
     <string name="fadrec_ready_to_record_subtitle">Нажмите, чтобы начать</string>
     <string name="fadrec_permission_denied">Разрешение на запись экрана отказано</string>
-    <string name="fadrec_mode_title">FadRec • Запись экрана</string>
 
     <string name="video_recording_started">Запись началась</string>
-    <string name="video_recording_stopped">Запись остановлена</string>
     <string name="video_recording_paused">Запись приостановлена</string>
     <string name="video_recording_resumed">Запись возобновлена</string>
     <string name="current_camera">Текущая камера</string>
@@ -128,17 +102,13 @@
     <string name="mainpage_camera_front">Фронтальная камера</string>
     <string name="mainpage_camera_back">Задняя камера</string>
     <string name="storage_available_space">Оставшееся место</string>
-    <string name="recording_estimated_time">Примерное время</string>
     <string name="recording_elapsed_time">Прошедшее время</string>
-    <string name="recording_remaining_time">Оставшееся время</string>
-    <string name="mainpage_recording_to_sd">Запись на SD-карту</string>
     <string name="tips_title">Советы</string>
     <string name="tips_subtitle">Полезные советы по использованию</string>
     <string name="whats_new_title">Что нового</string>
     <string name="whats_new_no_browser">Не найдено приложения для открытия этой ссылки</string>
     <string name="whats_new_subtitle">Посмотрите последние функции и обновления</string>
     <string name="home_menu">Главное меню</string>
-    <string name="home_sidebar_title">Главная</string>
     <string name="home_options_title">Параметры главной</string>
     <string name="help_section">Помощь</string>
     <string name="display_settings_title">Дисплей</string>
@@ -146,13 +116,11 @@
     <string name="front">Фронтальная</string>
     <string name="video_menu_del">Удалить</string>
     <string name="video_menu_save">Сохранить в галерею</string>
-    <string name="video_menu_save_helper_downloads_fadcam">Видео будет сохранено в Downloads/FadCam</string>
     <string name="video_menu_save_copy_or_move_title">Сохранить в галерею</string>
     <string name="video_menu_save_copy">Копировать в галерею</string>
     <string name="video_menu_save_copy_desc">Создать копию в Downloads/FadCam (оригинальный файл сохранён)</string>
     <string name="video_menu_save_move">Переместить в галерею</string>
     <string name="video_menu_save_move_desc">Переместить файл в Downloads/FadCam (экономит место)</string>
-    <string name="video_menu_save_longpress_helper">Длительное нажатие "Сохранить в галерею" для выбора между копированием или перемещением</string>
 
     <!-- File Operation Completion Messages -->
     <string name="file_operation_copied_to_gallery">%1$s скопировано в галерею</string>
@@ -165,7 +133,6 @@
     <string name="background_delete_progress">Удаление %1$s в фоне…</string>
     <string name="background_restore_progress">Восстановление %1$s в фоне…</string>
     <string name="video_menu_rename">Переименовать</string>
-    <string name="video_menu_copy_filename">Копировать имя файла</string>
 
     <!-- Video Info Strings -->
     <string name="video_info_file_name">Имя файла</string>
@@ -182,17 +149,12 @@
     <string name="video_info_copy_subtitle">Копировать информацию о видео</string>
     <string name="video_info_unknown">Неизвестно</string>
     <string name="video_info_no_location">Нет данных о местоположении</string>
-    <string name="video_menu_mark_viewed">Отметить как просмотренное</string>
-    <string name="video_menu_mark_unviewed">Отметить как непросмотренное</string>
     <string name="video_menu_upload_youtube">Загрузить на YouTube</string>
     <string name="video_menu_upload_drive">Загрузить на Google Drive</string>
     <string name="video_menu_open_with">Открыть с помощью...</string>
     <string name="chooser_open_with">Открыть с помощью</string>
     <string name="video_menu_upload_faddrive">Загрузить на FadDrive</string>
-    <string name="toast_no_youtube_app">Приложение YouTube не найдено</string>
-    <string name="toast_no_drive_app">Приложение Google Drive не найдено</string>
     <string name="records_title">Записи</string>
-    <string name="records_hide_thumbnails_row_title">Скрыть</string>
     <string name="nav_home">Главная</string>
     <string name="nav_records">Записи</string>
     <string name="nav_settings">Настройки</string>
@@ -215,31 +177,15 @@
     <string name="zoom_not_available_toast">Увеличение недоступно</string>
     <string name="zoom_slider_title">Коэффициент увеличения</string>
     <string name="zoom_slider_helper">Настройте уровень увеличения для записи. Для записи с ультраширокоугольным объективом используйте опцию 0.5x для записи с ультрашироким полем зрения.</string>
-    <string name="note_quailty">Выберите качество\n(По умолчанию: HD)</string>
     <string name="note_framerate">Выберите частоту кадров\n(По умолчанию: %1$d)</string>
-    <string name="note_zoom_ratio">Выберите коэффициент увеличения\n(По умолчанию: %1$.1fx - без увеличения)</string>
     <string name="setting_codec_title">Видеокодек</string>
     <string name="note_codec">Выберите кодек\n(По умолчанию: %1$s)\nСовет: С H.265 (HEVC) вы можете использовать примерно половину битрейта H.264 при том же качестве. Пример: Для FHD используйте 8 Мбит/с вместо 16 Мбит/с.</string>
-    <string name="setting_watermark">Водяной знак</string>
-    <string name="note_watermark">Выберите вариант водяного знака\n(По умолчанию: Временная метка с FadCam)</string>
-    <string name="note_watermark_extra">Для быстрого сохранения выберите \'Без водяного знака\'. Добавляете водяной знак? Стоит подождать, всего чуть дольше для обработки!</string>
-    <string name="setting_location_title">Данные о местоположении</string>
-    <string name="note_location">Включить данные о местоположении в водяной знак. \nТребуется включённый GPS \n(По умолчанию: Отключено)</string>
-    <string name="note_location_extra">Включите GPS телефона для добавления данных о широте и долготе в водяной знак.</string>
-    <string name="setting_location_embed_title">Встроить местоположение в видео</string>
-    <string name="note_location_embed">Добавить GPS-координаты в метаданные видео (геотеги). \nТребуется включённый GPS \n(По умолчанию: Отключено)</string>
-    <string name="note_location_embed_extra">Добавляет данные о местоположении непосредственно в видеофайлы, которые могут использоваться приложениями галереи/карт для показа места съёмки видео.</string>
     <string name="button_setting_review">Написать отзыв 🌟</string>
-    <string name="dialog_clock_title">Выберите отображение часов</string>
     <string name="dialog_clock_timeonly">Только время</string>
     <string name="dialog_clock_englishtime">Английская дата со временем</string>
     <string name="ui_preview_area">Область превью</string>
-    <string name="preview_area_title">Область превью</string>
-    <string name="preview_state_enable">Включить</string>
-    <string name="preview_state_disable">Отключить</string>
     <string name="preview_enabled">Превью включено</string>
     <string name="preview_disabled">Превью отключено</string>
-    <string name="ae_lock_title">Блокировка AE</string>
     <string name="ae_lock_helper">При включении автоэкспозиция фиксируется на текущей яркости, поэтому камера не будет перенастраивать экспозицию во время записи. Используйте плитку Экспозиция для ручной настройки экспозиции.</string>
     <string name="ae_lock_switch_label">Заблокировать AE</string>
     <string name="exposure_title">Компенсация экспозиции (EV)</string>
@@ -283,14 +229,11 @@
         <item>Проверьте официальный репозиторий GitHub на наличие обновлений.</item>
         <item></item>
     </string-array>
-    <string name="dialog_welcome_title">Добро пожаловать в FadCam!</string>
     <string name="note_from_developer_title">Заметка от разработчика</string>
     <string name="note_from_developer_subtitle">README, ссылки и обновления</string>
     <string name="note_under_dev">Важно: Это приложение находится в разработке. Новые функции добавляются регулярно.</string>
     <string name="full_changelog_info">Для полного списка изменений перейдите на вкладку Главная и откройте гамбургер-меню, затем выберите "Что нового".</string>
-    <string name="stay_updated_title">Следите за обновлениями:</string>
     <string name="button_readme_github">Репозиторий GitHub</string>
-    <string name="community_title">Присоединяйтесь к нашему сообществу:</string>
     <string name="discord_title">Сервер Discord</string>
     <string name="thankyou_msg">Спасибо за использование FadCam!</string>
     <string name="settings_title">Настройки</string>
@@ -300,16 +243,11 @@
     <string name="toast_video_not_found">Ошибка: Видео не найдено</string>
     <string name="quick_speed_title">Быстрая скорость</string>
     <string name="quick_speed_option_default">2x (По умолчанию)</string>
-    <string name="quick_speed_option_custom">Пользовательская</string>
-    <string name="toast_video_saved">Видео сохранено в папку FadCam в Загрузках</string>
-    <string name="toast_video_save_fail">Не удалось сохранить видео</string>
     <string name="rename_video_title">Переименовать видео</string>
     <string name="rename_video_hint">Введите новое имя</string>
     <string name="toast_rename_name_empty">Имя не может быть пустым</string>
     <string name="toast_rename_failed">Не удалось переименовать видео</string>
     <string name="toast_rename_success">Видео успешно переименовано</string>
-    <string name="toast_rename_bad_video">Неверная позиция или список видео равен null</string>
-    <string name="toast_rename_with_copy">Переименовано в %1$s (дубликат имени)</string>
     <string name="rename_layer_title">Переименовать слой</string>
     <string name="rename_layer_message">Введите новое имя для слоя</string>
     <string name="rename_page_title">Переименовать страницу</string>
@@ -324,8 +262,6 @@
     <string name="project_description_placeholder">Описание не добавлено</string>
     <string name="project_list_empty_title">(Пока нет сохранённых проектов)</string>
     <string name="project_list_empty_description">Создайте новый проект, чтобы начать</string>
-    <string name="dialog_del_title">Удалить навсегда?</string>
-    <string name="dialog_del_notice">Вы уверены, что хотите удалить это видео?</string>
     <!-- Preferences Backup -->
     <string name="prefs_backup_title">Резервное копирование настроек</string>
     <string name="prefs_export_label">Экспорт настроек</string>
@@ -345,7 +281,6 @@
     <string name="prefs_preview_label">Предпросмотр JSON</string>
     <string name="prefs_preview_subtitle">Открыть и просмотреть файл настроек</string>
     <string name="prefs_preview_none">JSON ещё не загружен</string>
-    <string name="universal_confirm">Подтвердить</string>
     <string name="universal_close">Закрыть</string>
     <string name="dialog_del_confirm">Удалить</string>
     <string name="dialog_multi_video_del_title">Удалить выбранные видео?</string>
@@ -353,7 +288,6 @@
     <string name="dialog_multi_video_del_yes">Удалить</string>
     <string name="dialog_multi_video_del_no">Убрать выбранные записи</string>
     <string name="setting_language_title">Язык приложения</string>
-    <string name="note_language">Выберите из выпадающего списка.\n(По умолчанию: Английский)</string>
     <string name="location_permission_title">Разрешение на местоположение</string>
     <string name="location_permission_description">Этому приложению нужно разрешение на местоположение для добавления данных о местоположении к видео. Пожалуйста, предоставьте разрешение.</string>
     <string name="location_permission_denied">Разрешение на местоположение отклонено. Функции местоположения будут отключены.</string>
@@ -361,15 +295,12 @@
     <string name="up_to_date_description">У вас уже установлена последняя версия.</string>
     <string name="up_to_date_loading">Проверка обновлений…</string>
     <string name="update_available_title">Доступна новая версия</string>
-    <string name="update_available_message">Свежайшее обновление готово! У вас v%1$s, последняя v%2$s. Наслаждайтесь новыми функциями и улучшениями.</string>
-    <string name="visit_fdroid">Посетить F-Droid</string>
     <string name="visit_github">Посетить GitHub</string>
     <!-- Settings titles and row labels (to remove hardcoded texts) -->
     <string name="settings_video_title">Запись видео</string>
     <string name="settings_audio_title">Аудио настройки</string>
     <string name="settings_watermark_title">Водяной знак</string>
     <string name="settings_advanced_title">Расширенные</string>
-    <string name="settings_haptics_stop_subtitle">Более длинный импульс при завершении записи</string>
     <string name="duration_picker_preview">Просмотр</string>
     <string name="settings_haptics_stop_helper">Более длинный импульс при остановке записи. По умолчанию: 300 мс.</string>
     <string name="settings_haptics_start_helper">Короткий импульс при старте записи. По умолчанию: 100 мс.</string>
@@ -382,7 +313,6 @@
     <string name="settings_haptics_torch_beat2">2-й импульс (мс)</string>
     <string name="settings_haptics_torch_beat1">1-й импульс (мс)</string>
     <string name="settings_haptics_torch_custom_title">Длины импульса фонарика</string>
-    <string name="settings_haptics_torch_subtitle">Двойной импульс при включении фонарика</string>
     <string name="settings_haptics_torch_title">Быстрая команда фонарика</string>
     <string name="settings_haptics_ui_title">Кнопки и элементы управления</string>
     <string name="settings_haptics_ui_subtitle">Фонарик, переключение камеры, пауза/продолжение, долгие нажатия и касания карточек</string>
@@ -402,7 +332,6 @@
     <string name="settings_haptics_custom_start_footer">Короткий импульс при старте записи. По умолчанию 100 мс. Нажмите кнопку предпросмотра, чтобы почувствовать.</string>
     <string name="settings_haptics_custom_stop_footer">Более длинный импульс при остановке записи. По умолчанию 300 мс. Нажмите кнопку предпросмотра, чтобы почувствовать.</string>
     <string name="settings_haptics_stop_title">Вибрация при остановке записи</string>
-    <string name="settings_haptics_start_subtitle">Короткий импульс при начале записи</string>
     <string name="settings_haptics_start_title">Вибрация при начале записи</string>
     <string name="settings_haptics_title">Тактильная обратная связь</string>
     <string name="settings_haptics_subtitle">Управляйте вибрацией и тактильной обратной связью во всём приложении.</string>
@@ -423,9 +352,7 @@
     <string name="maximum_recording_duration_30_minutes">30 минут</string>
     <string name="maximum_recording_duration_1_hour">1 час</string>
     <string name="maximum_recording_duration_custom">Своя длительность</string>
-    <string name="maximum_recording_duration_custom_value">Своя (%1$d мин)</string>
     <string name="maximum_recording_duration_custom_title">Своя длительность записи</string>
-    <string name="maximum_recording_duration_custom_hint">Часы · Минуты · Секунды</string>
 
     <string name="duration_picker_hours">Часы</string>
     <string name="duration_picker_helper_hint">Нажмите на значение, чтобы ввести его · 0:00:00 = Без таймера</string>
@@ -444,7 +371,6 @@
     <string name="duration_picker_cancel">Отмена</string>
     <string name="quick_timer_label">Таймер</string>
     <string name="quick_timer_desc">Задать максимальную длительность записи</string>
-    <string name="maximum_recording_duration_custom_description">Введите целое число минут от 1 до 1440. Предыдущее значение сохраняется.</string>
     <string name="row_orientation_title">Ориентация</string>
     <string name="row_record_audio_title">Записывать аудио</string>
     <string name="row_input_source_title">Источник входа</string>
@@ -461,28 +387,21 @@
     <string name="notification_video_recording_progress_description">Запись в процессе</string>
     <string name="notification_video_recording_paused_description">Запись приостановлена</string>
     <string name="torch_options_title">Параметры фонарика</string>
-    <string name="torch_select_source">Выберите источник фонарика:</string>
     <string name="torch_back">Задний фонарик</string>
     <string name="torch_front">Фронтальный фонарик</string>
-    <string name="torch_apply">Применить</string>
-    <string name="torch_cancel">Отмена</string>
     <string name="torch_recording_note">Невозможно изменить фонарик во время записи</string>
     <string name="torch_both">Оба фонарика</string>
     <string name="setting_debug_title">Отладочное логирование</string>
-    <string name="note_debug">Включить генерацию файла отладочного журнала \n(По умолчанию: Отключено)</string>
     <string name="note_debug_detailed">При включении FadCam записывает файл отладочного журнала HTML (FADCAM_debug.html) в общедоступную папку Downloads/FadCam/. Поделитесь этим файлом при сообщении о проблемах. Выключите, чтобы остановить будущие записи.\nПримечание: Отладочное логирование может добавить накладные расходы на производительность во время записи — держите выключенным, если не устраняете неисправности.</string>
-    <string name="note_debug_extra">При включении файл отладочного журнала будет создан в папке Downloads/FadCam. Это может помочь диагностировать проблемы с приложением.</string>
     <!-- Watermark unified strings -->
     <string name="watermark_preview_heading">Предпросмотр</string>
     <string name="watermark_options_heading">Параметры</string>
     <string name="watermark_style_row_title">Стиль водяного знака</string>
-    <string name="watermark_preview_sample_fadcam">Записано FadCam - %1$s</string>
     <string name="watermark_style_time_fadcam_label">Время с FadCam</string>
     <string name="watermark_style_timeonly_label">Временная метка</string>
     <string name="watermark_style_badge_label">Только метка бренда</string>
     <string name="watermark_style_none_label">Без водяного знака</string>
     <string name="helper_watermark_preview">Так водяной знак будет отображаться в верхнем левом углу вашего записанного видео.\nЗабавный факт: 10/Июл/2024 04:47 PM - когда FadCam v1.0 впервые вышел.</string>
-    <string name="helper_location_watermark_option">Переключить добавление местоположения вашего устройства как наложения. Требуется разрешение на местоположение.</string>
     <string name="location_watermark_sheet_title">Наложение местоположения</string>
     <string name="location_watermark_switch_label">Наложение местоположения</string>
     <string name="helper_location_overlay_short">Добавляет приблизительные координаты под водяным знаком.</string>
@@ -496,11 +415,9 @@
     <string name="torch_shortcut_short_label">Фонарик</string>
     <string name="torch_shortcut_long_label">Переключить фонарик</string>
     <string name="torch_shortcut_disabled">Переключение фонарика сейчас недоступно</string>
-    <string name="widgets_helper_text">Закрепите быстрые действия на главном экране для мгновенного доступа.</string>
     <string name="widgets_pin_unsupported">Закрепление виджетов не поддерживается вашим лаунчером.</string>
     <string name="widget_clock_title">Виджет часов</string>
     <string name="widget_label_clock">Часы</string>
-    <string name="widgets_pin_fallback">Если запрос не появляется, длительно нажмите главный экран, откройте Виджеты и перетащите виджет часов FadCam.</string>
 
     <!-- Widget Customization -->
     <string name="widget_customize_title">Настроить виджет часов</string>
@@ -516,13 +433,10 @@
     <!-- Widget Option Descriptions -->
     <string name="widget_time_format_12h">12-часовой (3:30 PM)</string>
     <string name="widget_time_format_24h">24-часовой (15:30)</string>
-    <string name="widget_option_enabled">Включено</string>
     <string name="widget_option_disabled">Отключено</string>
-    <string name="widget_background_transparent">Отключено (Прозрачный)</string>
     <string name="widget_date_format_sample">13 авг, 2025</string>
     <string name="widget_branding_enabled">Включено (с чёрным фоном)</string>
     <string name="widget_branding_disabled">Отключено</string>
-    <string name="widget_branding_requires_background">Требует чёрный фон</string>
 
     <!-- Arabic Date Format Options -->
     <string name="arabic_date_format_title">Формат арабской даты</string>
@@ -541,29 +455,23 @@
     <string name="shortcuts_widgets_screen_title">Ярлыки &amp; виджеты</string>
     <string name="shortcuts_and_widgets">Виджеты</string>
     <string name="video_player_settings_title">Настройки видеопроигрывателя</string>
-    <string name="video_player_settings_helper">Скорость воспроизведения изменяет обычную скорость воспроизведения видео. Быстрая скорость — это временное повышение, применяемое только при нажатии и удержании видео. Вы можете изменить эти параметры здесь или непосредственно с экрана видеопроигрывателя.</string>
     <string name="video_player_settings_subtitle">Воспроизведение &amp; быстрая скорость</string>
     <string name="playback_speed_label">Скорость воспроизведения</string>
     <string name="playback_speed_title">Скорость воспроизведения</string>
-    <string name="playback_speed_subtitle">Изменить скорость воспроизведения этого видео</string>
     <string name="toast_default_playback_speed_set">Скорость воспроизведения по умолчанию установлена на %1$s</string>
     <string name="mute_playback_title">Отключить звук воспроизведения</string>
-    <string name="mute_playback_subtitle">Воспроизводить видео без звука</string>
     <string name="mute_playback_helper">При включении видео будут воспроизводиться без звука по умолчанию. Вы можете переключить это здесь или на экране видеопроигрывателя.</string>
     <string name="mute_playback_helper_picker">При включении видео будут воспроизводиться без звука по умолчанию.</string>
     <string name="audio_waveform_title">Аудио-волновая форма</string>
-    <string name="audio_waveform_subtitle">Показывать аудио-визуализацию на полосе прогресса</string>
     <string name="waveform_helper_text">Управляет отображением визуализации аудио-волновой формы на полосе прогресса во время воспроизведения видео.</string>
     <string name="waveform_switch_label">Включить аудио-волновую форму</string>
     <string name="mute_on_toast">Воспроизведение отключено</string>
     <string name="mute_off_toast">Воспроизведение включено</string>
     <string name="records_hide_thumbnails_title">Скрыть миниатюры</string>
-    <string name="records_hide_thumbnails_subtitle">Показывать минимальный список без миниатюр</string>
     <string name="video_player_settings_helper_player">Вы можете изменить эти параметры здесь или на вкладке Настройки.</string>
     <string name="playback_controls_heading">Элементы управления воспроизведением</string>
     <string name="playback_controls_helper">Настройте скорость воспроизведения или установите Быструю скорость для нажатия и удержания. Вы можете изменить эти настройки здесь или на экране Видеоплеера.</string>
     <string name="controls_hide_delay_title">Задержка скрытия элементов управления</string>
-    <string name="controls_hide_delay_subtitle">%1$d с</string>
     <string name="controls_hide_delay_helper">Выберите, сколько секунд элементы управления плеером остаются видимыми перед автоматическим скрытием. Установите Отключено, чтобы держать элементы управления видимыми.</string>
     <string name="sound_heading">Аудио во время воспроизведения</string>
     <string name="seek_amount_title">Величина перемотки</string>
@@ -585,8 +493,6 @@
     <!-- Single AF option removed to simplify UX; kept Continuous and Locked options -->
     <string name="af_manual_title">Заблокированный фокус</string>
     <string name="af_manual_description">Фокус заблокирован. Нажмите на превью для ручного фокуса.</string>
-    <string name="tap_to_focus_help">Нажмите в любом месте превью камеры для фокуса</string>
-    <string name="tap_to_focus_instruction">Нажмите на превью для фокуса</string>
     <string name="af_picker_helper">По умолчанию выбран Непрерывный автофокус.</string>
     <!-- Keep screen awake setting -->
     <string name="keep_screen_on_title">Держать экран включённым</string>
@@ -615,14 +521,11 @@
     <string name="timer_custom_high_hint">Очень длинные таймеры могут оставаться активными долго. Макс 24 часа.</string>
     <string name="timer_custom_description">Введите количество минут. Примеры: 5 = 5 минут (300 секунд). Таймер остановит воспроизведение через столько минут.</string>
     <string name="timer_custom_placeholder">например 5 (минут)</string>
-    <string name="timer_custom_helper_static">Введите минуты (целое число). Используйте калькулятор ниже, чтобы увидеть часы/минуты.</string>
-    <string name="timer_custom_calc_format">Остановит воспроизведение через %1$s (%2$.2f часов)</string>
     <string name="timer_disabled_hint">Фоновое воспроизведение отключено — включите "Воспроизводить в фоне", чтобы использовать таймер.</string>
     <!-- Shortcuts customization UI -->
     <string name="shortcuts_customize_title">Настроить</string>
     <string name="shortcuts_customize_subtitle">Имя и значок</string>
     <string name="shortcuts_customize_dialog_title">Переименовать ярлык</string>
-    <string name="shortcuts_customize_dialog_save">Сохранить</string>
     <string name="shortcuts_customize_action_rename">Переименовать</string>
     <string name="shortcuts_customize_action_change_icon">Изменить значок</string>
     <string name="shortcuts_choose_icon_title">Изменить значок ярлыка</string>
@@ -646,27 +549,9 @@
     <string name="records_options_title">Параметры записей</string>
     <string name="setting_theme_title">Тема приложения</string>
     <string name="settings_option_theme">Выбрать тему</string>
-    <string name="settings_theme_changed">Тема изменена. Применение изменений...</string>
-    <string name="note_theme">Выберите предпочитаемую тему приложения</string>
-    <!-- Below are the start and stop shortcut texts for the shortcuts that appears when we long press on app icon   -->
-    <string name="start_recording">Начать</string>
     <string name="stop_recording">Остановить</string>
-    <string name="warning_temp_file_detail">
-        <![CDATA[
-        <b>ВАЖНОЕ ЗАМЕЧАНИЕ:</b><br/>
-        Это <b>необработанный временный файл</b>. Обработка видео (например, добавление водяного знака) могла завершиться неудачно или быть прервана.<br/><br/>
-        <b>Рекомендуемое действие:</b><br/>
-        <b>1. Переименуйте</b> этот файл сейчас (используя меню).<br/>
-        <b>2. Сохраните</b> его в галерею (используя меню).<br/><br/>
-        Это защитит вашу запись. После подтверждения правильного сохранения в приложении галереи, вы можете безопасно <b>удалить этот временный файл</b> из этого списка записей, если хотите.<br/><br/>
-        Продолжение записи без сохранения может привести к потере этого файла, если кэш приложения будет очищен неожиданно.
-        ]]>
-    </string>
     <string name="recording_already_active">Запись уже выполняется или приостановлена.</string>
     <string name="setting_back_lens_title">Объектив задней камеры</string>
-    <string name="setting_back_lens_note">Используйте зум 0.5x для широкого угла, 2x для телефото. Переключение автоматическое через зум.
-(По умолчанию: Основная)</string>
-    <string name="setting_back_lens_info_single">Основной объектив — используйте зум для других</string>
     <string name="setting_back_lens_info_single_v2">Обнаружена только одна задняя камера. Используйте зум (0.5x/2x/5x) для доступа к другим объективам.</string>
     <string name="stream_view_all_endpoints_desc">Просмотреть все конечные точки API (GET/POST)</string>
     <string name="stream_uptime_label">Время работы</string>
@@ -675,39 +560,19 @@
     <string name="stream_storage_label">Хранилище</string>
     <string name="stream_memory_label">Память</string>
     <string name="stream_data_sent_label">Отправлено данных</string>
-    <string name="stream_server_url_label">URL сервера</string>
     <string name="stream_server_room_label">Серверная комната</string>
-    <string name="stream_stream_quality_label">Качество потока</string>
     <string name="stream_notes_title">Примечания</string>
 
-    <string name="remote_access_title">Удалённый доступ/управление</string>
     <string name="remote_toast_coming_soon">Скоро! Инша Аллах</string>
-    <string name="coming_soon_toast">Скоро! Инша Аллах</string>
-    <string name="remote_coming_soon">Удалённое управление для FadCam скоро появится.</string>
-    <string name="remote_feature_description">Свяжите клиенты FadCam с помощью QR-кода для безопасного удалённого управления в локальной сети: запуск/остановка записи, превью, зум, переключение камеры и многое другое — всё с end-to-end шифрованием.</string>
-    <string name="faditor_mini_coming_soon">Скоро — лёгкий редактор</string>
-    <string name="faditor_mini_toast">Faditor Mini — скоро</string>
     <string name="setting_audio_title">Запись аудио</string>
-    <string name="note_audio">Включить или отключить запись аудио для видео.\n(По умолчанию: Включено)</string>
     <string name="button_audio_settings">Настройки аудио</string>
     <string name="dialog_audio_settings_title">Настройки аудио</string>
     <string name="dialog_audio_bitrate_label">Битрейт аудио (бит/с)</string>
     <string name="dialog_audio_sampling_rate_label">Частота дискретизации (Гц)</string>
-    <string name="dialog_audio_reset">Сбросить по умолчанию</string>
-    <string name="dialog_audio_save">Сохранить</string>
-    <string name="dialog_audio_cancel">Отмена</string>
-    <string name="dialog_audio_invalid_bitrate">Неверный битрейт. Введите значение от 64000 до 384000.</string>
-    <string name="dialog_audio_invalid_sampling_rate">Неверная частота дискретизации. Введите 44100 или 48000.</string>
     <string name="dialog_audio_settings_summary">Настройте битрейт аудио и частоту дискретизации для лучшего качества. По умолчанию: 192000 бит/с, 48000 Гц, Стерео.</string>
-    <string name="dialog_audio_info_text">• Битрейт (бит/с) управляет качеством аудио и размером файла. Более высокие значения означают лучшее качество, но большие файлы. 192000 — хороший стандарт для большинства случаев.
-• Частота дискретизации (Гц) — это сколько раз в секунду захватывается аудио. 48000 Гц — стандарт для видео, 44100 Гц — распространён для аудио.
-
-Рекомендуется: 192000 бит/с, 48000 Гц для большинства пользователей.</string>
     <!-- Helper subtitles for new Audio rows -->
     <string name="helper_record_audio">Переключить захват микрофонного аудио в видео.</string>
-    <string name="helper_audio_input_source">Выберите, какой подключённый микрофон/вход использовать.</string>
     <string name="helper_raw_audio">Записывает сырой звук микрофона без автоматического подавления шума и балансировки громкости телефона. Отлично подходит, если вы планируете редактировать звук самостоятельно. Применяется к новым записям.</string>
-    <string name="helper_audio_advanced">Настроить битрейт и частоту дискретизации для баланса качества/размера.</string>
     <string name="helper_audio_bitrate_detail">Рекомендуется: 192000 бит/с для высококачественного стерео. Более низкие значения уменьшают размер файла, но могут снизить ясность. Диапазон 64000–384000 бит/с.</string>
     <string name="helper_audio_sampling_detail">Выберите 48000 Гц для видео (рекомендуется) или 44100 Гц для общей совместимости аудио.</string>
     <string name="helper_audio_sampling_recommended">Рекомендуется: 48000 Гц</string>
@@ -718,11 +583,9 @@
     <string name="helper_audio_bitrate_low_hint">Ниже 128k: ясность может снизиться</string>
     <string name="helper_audio_bitrate_high_hint">Выше 320k: большие файлы, незначительное улучшение</string>
     <string name="audio_bitrate_recommended_line">Рекомендуется: 192000 бит/с</string>
-    <string name="helper_location_watermark">Добавляет наложение текста с местоположением в реальном времени во время записи.</string>
     <string name="helper_location_embed">Встраивает GPS-координаты в метаданные видео (геотег).</string>
     <string name="video_setting_location_embed_title">Встроить метаданные местоположения</string>
     <string name="setting_video_stabilization_title">Стабилизация видео</string>
-    <string name="setting_not_supported">Не поддерживается на этом устройстве</string>
     <string name="video_stabilization_footer">Делает видео стабильным, компенсируя дрожание рук электронной (EIS) и оптической (OIS) стабилизацией. Для этого кадр слегка обрезается.</string>
     <string name="video_stabilization_unsupported_banner">Стабилизация: не поддерживается на твоём картофельном телефоне. Виновато железо, а не мы.</string>
     <string name="video_stabilization_unsupported_short">Не поддерживается</string>
@@ -730,7 +593,6 @@
     <string name="video_setting_location_embed_disabled">Отключено</string>
     <string name="helper_watermark_option">Выберите содержимое наложения: временная метка + бренд, только временная метка или ничего.</string>
     <string name="setting_video_orientation_title">Ориентация видео</string>
-    <string name="setting_video_orientation_summary">Выберите ориентацию для ваших видео. Портрет лучше подходит для соцсетей; ландшафт — для YouTube, презентаций и т. д.</string>
     <string name="video_orientation_auto">Авто</string>
     <string name="video_orientation_portrait">Портрет (по умолчанию)</string>
     <string name="video_orientation_portrait_inverted">Портрет (перевёрнутый)</string>
@@ -739,23 +601,9 @@
     <string name="helper_video_orientation">Перевёрнутый записывает вверх ногами и сам исправляется, когда телефон закреплён перевёрнутым. Авто выбирает портрет или ландшафт по положению телефона в начале записи.</string>
     <!-- Video Bitrate Settings -->
     <string name="setting_video_bitrate_title">Качество и производительность записи</string>
-    <string name="button_video_bitrate_settings">Установить битрейт</string>
-    <string name="bitrate_mode_default">По умолчанию</string>
     <string name="bitrate_mode_custom">Пользовательский</string>
-    <string name="bitrate_custom_label">Пользовательский битрейт:</string>
-    <string name="bitrate_custom_hint">например 16,000</string>
-    <string name="bitrate_reset_button">Сбросить</string>
-    <string name="bitrate_helper_text">Битрейт управляет качеством видео и размером файла. Выше = лучшее качество, но большие файлы. Слишком высокий или низкий может вызвать ошибки записи или плохое качество. Рекомендуемый диапазон зависит от вашего устройства и выбранного разрешения. Значение по умолчанию выше основано на ваших текущих настройках.</string>
-    <string name="bitrate_info_default">По умолчанию: %d Мбит/с</string>
-    <string name="bitrate_info_custom">Пользовательский: %d Мбит/с</string>
     <string name="bitrate_info_warning_low">Предупреждение: Битрейт очень низкий. Качество видео может быть плохим.</string>
     <string name="bitrate_info_warning_high">Предупреждение: Битрейт очень высокий. Запись может завершиться неудачно или перегреть устройство.</string>
-    <string name="bitrate_info_ok">Битрейт в рекомендуемом диапазоне.</string>
-    <string name="bitrate_invalid">Неверный битрейт. Пожалуйста, введите значение от %1$d до %2$d Мбит/с.</string>
-    <string name="bitrate_save_success">Битрейт успешно сохранён.</string>
-    <string name="bitrate_reset_success">Битрейт сброшен по умолчанию.</string>
-    <string name="bitrate_current">Текущий: %1$s Мбит/с</string>
-    <string name="bitrate_explanation">Что такое битрейт?</string>
     <string name="bitrate_explanation_text">Битрейт — это количество данных, используемых за секунду видео. Более высокий битрейт означает лучшее качество, но большие файлы. Слишком высокий или низкий может вызвать проблемы. Значения по умолчанию основаны на профессиональных стандартах камер.</string>
     <!-- Added helper utility strings for numeric input bottom sheet -->
     <string name="universal_enter_number">Введите число</string>
@@ -765,15 +613,8 @@
     <!-- Strings for RecordsFragment - Delete Action -->
     <string name="delete_video_dialog_title">Удалить видео?</string>
     <string name="delete_video_dialog_message">Вы уверены, что хотите удалить %1$s?</string>
-    <string name="delete_video_progress">Удаление %1$s...</string>
-    <string name="delete_video_success_toast">\'%1$s\' удалено.</string>
-    <string name="delete_video_fail_toast">Не удалось удалить \'%1$s\'.</string>
-    <string name="delete_video_cancelled_toast">Удаление отменено.</string>
     <string name="delete_video_error_null_toast">Ошибка: Невозможно удалить нулевой элемент.</string>
 
-    <!-- Strings for RecordsFragment - Batch Delete Action -->
-    <string name="delete_videos_success_toast">Все %1$d видео удалены.</string>
-    <string name="delete_videos_partial_success_toast">%1$d видео удалено. Не удалось удалить %2$d.</string>
     <string name="delete_videos_log">Удаление %1$d выбранных видео…</string>
 
     <!-- Strings for TrashFragment -->
@@ -788,7 +629,6 @@
     <string name="trash_dialog_empty_all_title">Удалить все элементы?</string>
     <string name="trash_button_empty_all_action">Удалить все</string>
 
-    <!-- General -->
     <string name="universal_deleted">Удалено</string>
     <string name="universal_delete_failed">Удаление не удалось</string>
     <!-- Fix Start for this file (strings.xml) -->
@@ -804,11 +644,8 @@
 
     <!-- For TrashFragment - Restore Action -->
     <string name="trash_no_items_selected_toast">Элементы не выбраны.</string>
-    <string name="trash_dialog_restore_title">Восстановить выбранные?</string>
-    <string name="trash_dialog_restore_message">Восстановить %1$d элементов в общедоступную папку Downloads/FadCam/?</string>
     <string name="trash_restore_success_toast">%1$d элементов восстановлено.</string>
     <string name="trash_restore_fail_toast">Ошибка восстановления элементов. Некоторые файлы могут не быть восстановлены или галерея не обновлена. Проверьте разрешения приложения на хранение.</string>
-    <string name="trash_restore_cancelled_toast">Восстановление отменено.</string>
     <string name="trash_fragment_title_text">Недавно удалённые</string>
 
     <!-- Fix Start: Cloak Recents strings -->
@@ -819,15 +656,8 @@
     <string name="setting_disabled_msg">Отключено</string>
     <!-- Fix End: Cloak Recents strings -->
     <string name="universal_restore">Восстановить</string>
-    <string name="deleted_item_thumbnail_description">Миниатюра удалённого элемента</string>
     <string name="trash_empty_icon_description">Иконка пустой корзины</string>
     <string name="trash_empty_text">Корзина пуста.</string>
-    <string name="essential_permissions_missing">Отсутствуют необходимые разрешения. Пожалуйста, предоставьте их для продолжения.</string>
-    <string name="records_search_hint">Поиск записей…</string>
-    <string name="saf_permission_missing_dialog_instructions">Отсутствует разрешение SAF. Пожалуйста, предоставьте доступ к выбранной папке.</string>
-    <string name="saf_permission_missing_dialog_title">Требуется разрешение SAF</string>
-    <string name="saf_permission_missing_dialog_message_for_start_recording">Для сохранения записей в пользовательское расположение FadCam нуждается в доступе к выбранной папке. Пожалуйста, предоставьте доступ при запросе.</string>
-    <string name="grant_permission_button">Предоставить разрешение</string>
 
     <!-- Strings for Trash Auto-Delete Feature -->
     <plurals name="trash_auto_delete_info_days">
@@ -864,20 +694,12 @@
     <string name="trash_auto_delete_picker_helper">Выберите, когда элементы в Корзине должны быть автоматически удалены.</string>
     <!-- End Strings for Trash Auto-Delete Feature -->
 
-    <string name="video_split_size_summary_mb">Текущий: %1$d МБ</string>
-    <string name="video_split_size_summary_gb">Текущий: %1$s ГБ</string>
     <string name="video_splitting_title">Включить разделение видео</string>
     <string name="video_splitting_description">Автоматически разделять записи на меньшие файлы (Отключено по умолчанию). Рекомендуется: 2 ГБ для баланса. Доступны предустановки до 4 ГБ и пользовательские размеры. Это помогает управлять большими записями и избегает ограничений размера файлов устройства.</string>
 
     <string name="setting_audio_input_source_title">Источник аудиовхода</string>
     <string name="setting_audio_input_source_status_default">Микрофон телефона</string>
-    <string name="setting_audio_input_source_status_wired">Проводной микрофон</string>
-    <string name="setting_audio_input_source_status_nowired">Проводной микрофон не обнаружен</string>
     <string name="audio_input_source_phone">Микрофон телефона (По умолчанию)</string>
-    <string name="audio_input_source_wired">Проводной микрофон (если подключён)</string>
-    <string name="audio_input_source_wired_not_available">Проводной микрофон (не обнаружен)</string>
-    <string name="audio_input_source_note">Выберите, какой микрофон использовать для аудиозаписи. Если проводной микрофон не подключён, автоматически будет использоваться микрофон телефона.</string>
-    <string name="audio_input_source_wired_not_connected">Проводной микрофон не обнаружен. Используется микрофон телефона.</string>
     <string name="choose">Выбрать</string>
     <string name="audio_input_source_headphones_no_mic">Наушники обнаружены (без микрофона)</string>
 
@@ -886,22 +708,15 @@
     <string name="note_onboarding">Включите, чтобы увидеть введение в приложение и руководство по разрешениям при следующем открытии FadCam.</string>
     <!-- Fix End: Add onboarding toggle strings -->
 
-    <string name="choose_language">Выбрать язык</string>
 
 
 
     <string name="trash_select_all">Выбрать все</string>
 
-    <!-- Fix Start: Update location permission message -->
-    <string name="location_permission_granted_manual_toggle">Разрешение предоставлено! Теперь вы можете включить функции местоположения в настройках.</string>
     <!-- Fix End: Update location permission message -->
 
-    <!-- Fix Start: Add location embedding enabled message -->
-    <string name="location_embedding_enabled">Встраивание местоположения включено</string>
     <!-- Fix End: Add location embedding enabled message -->
 
-    <!-- Fix Start: Add allow_location_access string -->
-    <string name="allow_location_access">Предоставить разрешение</string>
     <!-- Fix End: Add allow_location_access string -->
 
     <!-- Fix Start: Add location_permission_message string -->
@@ -910,12 +725,9 @@
 
     <!-- App Lock Strings -->
     <string name="setting_applock_title">Блокировка вкладки</string>
-    <string name="setting_applock_desc">Защитите выбранные вкладки с помощью PIN-кода, пароля или отпечатка пальца. Защищённые вкладки снова блокируются, когда приложение уходит в фон или закрывается, и требуют разблокировки при возвращении.</string>
-    <string name="setting_applock_configure">Настроить</string>
     <string name="applock_dialog_title">Параметры блокировки вкладки</string>
     <string name="applock_enable">Включить блокировку вкладки</string>
     <string name="applock_disable">Отключить блокировку вкладки</string>
-    <string name="applock_set_pin">Установить PIN</string>
     <string name="applock_change_pin">Изменить блокировку</string>
     <string name="applock_remove_pin">Удалить блокировку</string>
     <string name="applock_pin_created">PIN успешно создан</string>
@@ -953,13 +765,11 @@
 
     <!-- App Icon Strings -->
     <string name="setting_app_icon_title">Иконка приложения</string>
-    <string name="setting_app_icon_desc">Изменить иконку запуска приложения и имя</string>
     <string name="app_icon_dialog_title">Выбрать иконку приложения</string>
     <string name="app_icon_changed">Иконка приложения изменена</string>
     <string name="app_icon_preview">Превью иконки приложения</string>
     <!-- Launcher alias label for the Black icon: use a single space to appear blank -->
 
-    <!-- Misc -->
     <string name="changelog_label">Что нового</string>
 
     <!-- Fix Start: Add auto update check toggle strings -->
@@ -983,10 +793,6 @@
     <string name="about_version_update_licenses">Версия, обновление, лицензии</string>
     <string name="share_feedback">Поделиться отзывом</string>
     <string name="shortcuts_pin_to_home">Закрепить Старт/Стоп/Фонарик на Главном экране</string>
-    <string name="storage_location_internal">Внутреннее хранилище приложения (По умолчанию, Приватное)</string>
-    <string name="storage_location_custom">Пользовательское расположение (SD-карта/Другое, Видно в Галерее)</string>
-    <string name="storage_location_choose_folder">Выбрать папку</string>
-    <string name="storage_location_note">Примечание: Использование пользовательских расположений делает видео доступными для других приложений (например, Галереи). Внутреннее хранилище сохраняет их приватными для FadCam.</string>
     <string name="storage_sheet_title">Расположение хранения</string>
     <string name="storage_option_use_internal">Использовать внутреннее хранилище</string>
     <string name="storage_option_switch_internal">Переключиться на внутреннее хранилище</string>
@@ -1000,9 +806,6 @@
     <string name="storage_value_none">(Нет)</string>
     <string name="storage_value_selected_folder">Выбранная папка</string>
     <string name="storage_helper_current_custom_prefix">Текущая пользовательская папка:</string>
-    <string name="storage_icon_description">Иконка хранения</string>
-    <string name="location_icon_description">Иконка местоположения</string>
-    <string name="location_embedding_icon_description">Иконка встраивания местоположения</string>
 
 
 
@@ -1012,7 +815,6 @@
     <string name="records_sort_order_title">Порядок сортировки</string>
     <string name="records_view_mode_title">Режим просмотра</string>
     <string name="view_mode_grid">Сетка</string>
-    <string name="view_mode_list">Список</string>
     <string name="delete_all_videos_subtitle_short">Удалить все записи</string>
     <string name="sort_latest_first">Сначала последние</string>
     <string name="sort_oldest_first">Сначала старые</string>
@@ -1023,11 +825,6 @@
     <string name="enabled">Включено</string>
     <string name="disabled">Отключено</string>
 
-    <!-- Notification Customization Strings -->
-    <string name="setting_notification_customization_title">Настройка уведомлений</string>
-    <string name="setting_notification_customization_description">Настройте внешний вид уведомления о записи</string>
-    <string name="notification_preset_title">Предустановка уведомления</string>
-    <string name="notification_preset_description">Выберите, как появляется уведомление</string>
     <string name="notification_preset_default">По умолчанию (Запись)</string>
     <string name="notification_preset_system_update">Системное обновление</string>
     <string name="notification_preset_downloading">Загрузка</string>
@@ -1037,13 +834,7 @@
     <string name="notification_hide_stop_button_description">Удалить кнопку остановки из уведомления</string>
     <string name="notification_stop_button_row_title">Кнопка остановки</string>
     <string name="notification_stop_button_hidden">Скрыта</string>
-    <string name="notification_custom_title">Пользовательский заголовок</string>
-    <string name="notification_custom_text">Пользовательский текст</string>
     <string name="notification_preview_title">Предпросмотр</string>
-    <string name="notification_setup_title">Настройка уведомлений</string>
-    <string name="notification_setup_description">Настройте, как отображается уведомление о записи</string>
-    <string name="notification_setup_save">Сохранить</string>
-    <string name="notification_setup_cancel">Отмена</string>
 
     <!-- Additional Notification Customization Strings -->
     <string name="notification_channel_recording">Запись %s</string>
@@ -1070,13 +861,6 @@
     <string name="universal_stop">Стоп</string>
     <string name="notification_settings_saved">Настройки уведомлений сохранены</string>
 
-    <!-- Additional Notification Customization Strings -->
-    <!-- Adding notification appearance strings -->
-    <string name="setting_notification_appearance">Внешний вид уведомлений</string>
-    <string name="note_notification_appearance">Настройте внешний вид уведомления о записи\n(По умолчанию: FadCam)</string>
-    <string name="hide_stop_button">Скрыть кнопку стоп</string>
-    <string name="note_hide_stop_button">Скрыть кнопку стоп в уведомлении\n(По умолчанию: Отключено)</string>
-    <string name="notification_preview">Предпросмотр уведомления</string>
     <string name="notification_stop">СТОП</string>
     <!-- Unified notification style customization -->
     <string name="notification_style_row_title">Стиль уведомления</string>
@@ -1097,14 +881,9 @@
         <item>Пользовательское</item>
     </string-array>
 
-    <string name="camera_resource_cooldown">Ресурсы камеры освобождаются</string>
     <string name="camera_interrupted_title">Запись приостановлена (камера используется)</string>
     <string name="camera_interrupted_description">Другое приложение использует камеру. Запись возобновится автоматически, когда камера станет доступна.</string>
-    <string name="camera_reconnected_title">Камера переподключена</string>
-    <string name="camera_reconnected_description">Запись возобновлена автоматически</string>
-    <string name="camera_reconnection_attempts">Попытка переподключения к камере...</string>
     <string name="camera_reconnection_success">Камера переподключена, возобновление записи</string>
-    <string name="camera_reconnection_failed">Не удалось переподключиться к камере, продолжение с чёрными кадрами</string>
 
     <!-- Camera error messages -->
     <string name="camera_error_in_use">Камера используется другим приложением</string>
@@ -1117,22 +896,9 @@
     <string name="raw_audio_unprocessed_note">Полностью сырой звук недоступен на этом устройстве. Вместо этого используется режим микрофона для распознавания речи (VOICE_RECOGNITION), отключающий большую часть обработки — разница с обычной записью может быть едва заметной.</string>
     <!-- duplicate removed: row_record_audio_title already defined above -->
 
-    <string name="fix_video_menu_title">Исправить видео (Восстановить воспроизведение)</string>
-    <string name="fix_video_repairing">Восстановление… Это может занять несколько секунд.</string>
-    <string name="fix_video_success">Видео восстановлено! Сохранено как: %1$s</string>
-    <string name="fix_video_fail">Восстановление не удалось. Смотрите логи для деталей.</string>
-    <string name="fix_video_invalid">Недействительный файл видео.</string>
-    <string name="fix_video_file_not_exist">Файл не существует.</string>
-    <string name="fix_video_fixed_exists">Файл FIXED_ уже существует.</string>
-    <string name="fix_video_internal_only">Восстановление поддерживается только для внутренних или доступных файлов.</string>
-    <string name="fix_video_saf_copy_fail">Не удалось скопировать SAF видео для восстановления.</string>
-    <string name="fix_video_saf_write_fail">Невозможно записать восстановленный файл в папку SAF. Сохранено в хранилище приложения.</string>
-    <string name="fix_video_saf_success">Видео восстановлено! Сохранено как: %1$s.</string>
-    <string name="fix_video_saf_export">Экспортируйте или поделитесь восстановленным файлом из хранилища приложения, если нужно.</string>
 
     <!-- Debug Log Tools -->
     <string name="debug_log_tools_title">Журнал отладки</string>
-    <string name="debug_log_tools_subtitle">Предпросмотр, поиск, поделиться или удалить FADCAM_debug.html</string>
     <string name="debug_log_tools_helper">Показывает файл журнала отладки (FADCAM_debug.html). Включение логирования отладки может добавить накладные расходы на производительность—не включайте его, если вы не сталкиваетесь с ошибкой и не нуждаетесь в поделиться логом. Используйте поле поиска для фильтрации.</string>
     <string name="debug_log_share_title">Поделиться журналом отладки</string>
     <string name="debug_log_share_subtitle">Открыть системный лист поделиться</string>
@@ -1147,7 +913,6 @@
     <string name="debug_log_max_lines_title">Макс. строк лога</string>
     <string name="debug_log_max_lines_desc">Максимум строк перед обрезкой старых записей</string>
     <string name="debug_log_max_lines_current">Сейчас %d строк (по умолч.: 5000)</string>
-    <string name="debug_log_max_lines_message">Максимальное количество строк в файле журнала отладки перед обрезкой старых записей. Диапазон: 100 – 50000.</string>
 
     <!-- Scroll navigation -->
     <string name="scroll_to_top">Прокрутить вверх</string>
@@ -1163,7 +928,6 @@
     <string name="restore_destination_original_desc">Восстановить в исходное SAF место</string>
     <string name="restore_confirm_title">Подтвердить восстановление</string>
     <string name="restore_confirm_message">Восстановить %1$d элемент(ов) в %2$s?</string>
-    <string name="restore_progress_title">Восстановление файлов</string>
     <string name="restore_success_message">Успешно восстановлено %1$d элемент(ов) в %2$s</string>
     <string name="restore_error_message">Не удалось восстановить некоторые элементы</string>
     <string name="restore_cancelled">Восстановление отменено</string>
@@ -1182,7 +946,6 @@
     <string name="project_desc_hint">Что это за проект?</string>
     <string name="untitled_project">Безымянный проект</string>
     <string name="tap_to_add_description">Нажмите, чтобы добавить описание</string>
-    <string name="manage_projects">Управление проектами</string>
     <string name="name_your_project">Назовите свой проект</string>
     <string name="project_naming_message">Дайте своему проекту запоминающееся имя и описание, чтобы организовать свои записи</string>
     <string name="fadrec_projects">Проекты FadRec</string>
@@ -1195,22 +958,10 @@
     <!-- FadCam Pro Strings -->
     <string name="fadcam_pro_subtitle">Премиум-функции для полной дискретности</string>
     <string name="fadcam_pro_get_button">Получить FadCam Pro</string>
-    <string name="fadcam_pro_free">Бесплатно</string>
-    <string name="fadcam_pro_early_bird">🎉 Бесплатно до 23 декабря 2025! После этого получите пожизненный доступ всего за $15.</string>
-    <string name="fadcam_pro_paid_offer">После 23 декабря 2025, получите Пожизненный Доступ за $15 — однократная оплата, навсегда обновления.</string>
-    <string name="fadcam_pro_benefit_early_access">Ранний доступ: Получите последнюю версию перед публичным выпуском</string>
-    <string name="fadcam_pro_benefit_lifetime_updates">Пожизненные обновления: Всегда получайте новые функции, улучшения и исправления ошибок</string>
-    <string name="fadcam_pro_benefit_support">Мгновенная поддержка: Прямая помощь через тикеты в Discord</string>
-    <string name="fadcam_pro_coming_soon">Pro+ и Lab функции скоро с загрузкой пользовательских иконок, пользовательскими именами приложений и FadDrive облачным синком.</string>
     <string name="fadcam_pro_support_message">FadCam will always remain free, with no ads and no tracking. I handle the entire project on my own, and it takes ongoing time and work. Upgrading to Pro (currently free) helps support development, and in return I’m able to offer additional value through the Pro features on top of the full free version. Thank you for supporting the project :)</string>
     <string name="fadcam_pro_separate_apk">Отдельное приложение • Работает рядом с FadCam</string>
     <string name="fadcam_pro_feature_everything_icon">Всё</string>
     <string name="fadcam_pro_feature_everything">Всё</string>
-    <string name="fadcam_pro_feature_custom_icon">Пользовательская иконка приложения</string>
-    <string name="fadcam_pro_feature_notification_icon">Дискретная иконка уведомления</string>
-    <string name="fadcam_pro_feature_user_icon">Пользовательская загруженная иконка</string>
-    <string name="fadcam_pro_feature_app_name">Пользовательское имя приложения</string>
-    <string name="fadcam_pro_feature_faddrive">Облачный синк FadDrive</string>
     <string name="fadcam_pro_header_button">Получить Pro</string>
 
 
@@ -1218,67 +969,34 @@
     <string name="codec_hevc_incompatible_title">Кодек H.265 не поддерживается для живого стриминга</string>
     <string name="codec_hevc_incompatible_message">📡 Живой стрим через HLS требует кодек H.264.\n\nH.265 не совместим с плеерами браузера.\n\nХотите ли вы переключиться на H.264 и начать запись?</string>
     <string name="codec_switch_and_record">Переключиться на H.264 и записать</string>
-    <string name="codec_switch_cancelled">Переключение кодека отменено</string>
     <string name="codec_switched_to_h264">✓ Кодек переключён на H.264. Начинаю запись...</string>
-    <string name="codec_go_to_settings">Перейти в настройки</string>
     
-    <!-- Live Streaming Tab Strings -->
-    <string name="stream_title">Удалённый</string>
     <string name="stream_server_room">Серверная комната</string>
-    <string name="stream_server_status">Статус сервера</string>
     <string name="stream_active">Активен</string>
     <string name="stream_inactive">Сервер неактивен :(</string>
-    <string name="stream_idle">Бездействие - Начните запись для стрима</string>
     <string name="stream_start_server">Запустить сервер</string>
-    <string name="stream_url_label">URL стрима</string>
-    <string name="stream_copy_url">Копировать URL</string>
     <string name="stream_url_copied">URL стрима скопирован в буфер обмена</string>
     
     <!-- Recording Mode -->
     <string name="stream_recording_mode">Режим записи</string>
-    <string name="stream_select_mode">Выбрать режим</string>
     <string name="stream_and_save">Стриминг и сохранение</string>
     <string name="stream_only">Только стрим</string>
     <string name="stream_only_desc">Трансляция без сохранения в хранилище</string>
     <string name="stream_and_save_desc">Трансляция и сохранение записи в хранилище</string>
-    <string name="stream_save_videos">Сохранено в хранилище устройства с префиксом Stream_</string>
-    <string name="stream_no_save">Сегменты автоматически удаляются после стриминга</string>
     
-    <!-- Server Info -->
-    <string name="stream_server_health">Здоровье сервера</string>
-    <string name="stream_uptime">Время работы: %1$s</string>
-    <string name="stream_connections">Клиенты: %1$d</string>
-    <string name="stream_client_ips">IP клиентов:</string>
-    <string name="stream_no_clients">Клиенты не подключены</string>
-    <string name="stream_fragments">Буферизовано: %1$d сегментов</string>
-    <string name="stream_battery">Батарея: %1$d%%</string>
-    <string name="stream_recording_mode_label">Режим: %1$s</string>
     
-    <!-- Server Endpoints -->
-    <string name="stream_endpoints">Конечные точки сервера</string>
     <string name="stream_server_url">URL сервера</string>
     <string name="stream_view_all_endpoints">Просмотреть все конечные точки</string>
-    <string name="stream_endpoint_root">Корень сервера (Веб-плеер)</string>
-    <string name="stream_endpoint_hls">URL HLS-стрима</string>
-    <string name="stream_endpoint_live">Живой стрим (M3U8)</string>
-    <string name="stream_endpoint_status">API статуса (JSON)</string>
-    <string name="stream_endpoint_init">Инициализирующий сегмент (MP4)</string>
-    <string name="stream_endpoint_torch">Переключение фонарика (POST)</string>
     
-    <!-- Specs -->
     <string name="stream_specs">Спецификации стрима</string>
     <string name="stream_quality_preset">Предустановка качества стрима</string>
-    <string name="stream_fps_resolution">FPS: %1$d • Разрешение: %2$dx%3$d</string>
     <string name="stream_bitrate">Битрейт: %1$s</string>
-    <string name="stream_codec">Кодек: H.264</string>
     
-    <!-- Instructions -->
     <string name="stream_instructions">Как использовать</string>
     <string name="stream_instr_1">1. Включите переключатель «Сервер трансляции» выше</string>
     <string name="stream_instr_2">2. Скопируйте URL сервера</string>
     <string name="stream_instr_3">3. Откройте эту ссылку в любом браузере в той же сети WiFi</string>
     <string name="stream_instr_4">4. Там откроется панель управления. Нажмите на главном экране ту же кнопку запуска, что и для записи — видео транслируется на панель и воспроизводится в реальном времени</string>
-    <string name="stream_network_info">Требуется та же WiFi-сеть для стриминга</string>
     
     <!-- Remote Security -->
     <string name="remote_security_title">Удалённая безопасность</string>
@@ -1286,9 +1004,7 @@
     <string name="remote_security_enable_desc">Требовать пароль для доступа к удалённому веб-интерфейсу</string>
     <string name="remote_security_password">Установить пароль</string>
     <string name="remote_security_password_desc">Изменить пароль удалённого доступа</string>
-    <string name="remote_security_password_hint">Введите новый пароль</string>
     <string name="remote_security_auto_lock">Таймаут авто-блокировки</string>
-    <string name="remote_security_auto_lock_desc">Автоматически блокировать после бездействия</string>
     <string name="remote_security_logout_all">Выйти из всех сессий</string>
     <string name="remote_security_logout_all_desc">Отозвать все активные удалённые сессии</string>
     <string name="remote_security_password_required">Пароль должен быть 4-32 символа</string>
@@ -1312,9 +1028,7 @@
 
     <string name="stats_label_used">Использовано:</string>
 
-    <string name="fadrec_mute_audio">Отключить звук записи</string>
 
-    <string name="fadrec_unmute_audio">Включить звук записи</string>
 
     <string name="fadrec_mic_permission_needed_title">Требуется разрешение на микрофон</string>
 
@@ -1324,7 +1038,6 @@
 
     <string name="fadrec_audio_source_title">Источник аудио</string>
 
-    <string name="fadrec_audio_source_choose">Выберите источник аудио</string>
 
 	<string name="fadrec_audio_source_helper">Выберите, какой звук будут захватывать записи экрана. «По умолчанию (маршрутизация системы)» рекомендуется для USB- и проводных микрофонов — или выберите конкретное устройство для явной маршрутизации.</string>
 	<string name="fadrec_audio_source_mic_default">Микрофон (маршрутизация по умолчанию)</string>
@@ -1454,7 +1167,6 @@
 
     <string name="home_storage_indicator_helper">Выберите стиль для визуализации доступного хранилища.</string>
 
-    <string name="home_storage_indicator_title">Индикатор хранилища</string>
 
     <string name="home_storage_indicator_ring">Кольцо (По умолчанию)</string>
 
@@ -1592,15 +1304,10 @@
 
     <string name="records_delete_error_invalid_item">Не удалось удалить один из выбранных элементов.</string>
 
-    <string name="records_delete_error_failed_item">Не удалось удалить %1$s.</string>
 
-    <string name="records_save_error_failed_item">Не удалось сохранить %1$s.</string>
 
-    <string name="records_save_error_create_destination">Не удалось создать папку назначения.</string>
 
-    <string name="records_save_error_open_source">Не удалось прочитать исходный файл.</string>
 
-    <string name="records_save_error_delete_original">Скопировано, но не удалось удалить исходный файл.</string>
 
     <string name="records_delete_header_default_title">Удаление записей</string>
 
@@ -1663,11 +1370,6 @@
 
     <string name="records_save_header_done_body_failed">%1$d элемент(ов) с ошибкой.</string>
 
-    <plurals name="records_delete_header_running_title">
-        <item quantity="one">Удаление %d элемента</item>
-        <item quantity="few">Удаление %d элементов</item>
-        <item quantity="many">Удаление %d элементов</item>
-    </plurals>
 
     <plurals name="records_delete_header_progress_title">
         <item quantity="one">Удаление %1$d из %2$d элемента</item>
@@ -1716,7 +1418,6 @@
     <string name="mode_all">Все</string>
 
 
-    <string name="records_filter_dual">Двойная</string>
 
 
 
@@ -1755,11 +1456,9 @@
 
     <string name="records_filter_helper_camera_dual">Снято в режиме двойной камеры</string>
 
-    <string name="records_filter_helper_dual">Записи двойной камеры</string>
 
     <string name="records_filter_helper_screen">Записи экрана (FadRec)</string>
 
-    <string name="records_filter_helper_faditor">Отредактированные/экспортированные видео (Faditor)</string>
 
     <string name="records_filter_helper_faditor_all">Все выходные файлы Faditor и связанные файлы.</string>
 
@@ -1807,7 +1506,6 @@
 
     <string name="records_batch_save_queued">%1$d задача(ч) сохранения добавлена(ы) в очередь.</string>
 
-    <string name="records_batch_faditor_first_only">Открыто первое видео. Выбрано %1$d; очередь мульти-редактирования скоро.</string>
 
     <string name="records_batch_save_copy_helper">Сохраняет оригиналы; сохраняет копии в %1$s.</string>
 
@@ -1866,7 +1564,6 @@
 
     <string name="dual_camera_error">Ошибка двойной камеры: %s</string>
 
-    <string name="dual_camera_not_supported_toast">Двойная камера не поддерживается на этом устройстве</string>
 
     <string name="watch_recording_hardware_not_supported">Это устройство не имеет необходимого оборудования камеры/микрофона для записи видео.</string>
 
@@ -1936,7 +1633,6 @@
 
     <string name="dual_cam_info_concurrent_no">Не подтверждено</string>
 
-    <string name="dual_cam_info_status_label">Статус</string>
 
     <string name="dual_cam_info_supported_status">✓ Ваше устройство поддерживает запись с двойной камеры.</string>
 
@@ -2036,9 +1732,7 @@
         <item>Snow Veil</item>
     </string-array>
 
-    <string name="faditor_mini_subtitle">Обрезка и экспорт видео с точностью</string>
 
-    <string name="faditor_select_video">Выбрать видео</string>
 
 
     <string name="faditor_close">Закрыть редактор</string>
@@ -2057,7 +1751,6 @@
 
     <string name="faditor_exporting_percent">Экспорт… %1$d%%</string>
 
-    <string name="faditor_export_success">Видео успешно экспортировано</string>
 
     <string name="faditor_export_error">Ошибка экспорта: %1$s</string>
 
@@ -2080,7 +1773,6 @@
 
     <string name="faditor_speed_title">Скорость воспроизведения</string>
 
-    <string name="faditor_speed_reset">Сбросить на 1x</string>
 
 
     <string name="faditor_volume_warning">Выше 100%% может ухудшить качество аудио</string>
@@ -2108,7 +1800,6 @@
 
     <string name="faditor_audio_extract_current">Извлечь из видео</string>
 
-    <string name="faditor_audio_extract_current_desc">Извлечь аудиодорожку из текущего видео</string>
 
     <string name="faditor_audio_extracting">Извлечение аудио…</string>
 
@@ -2116,7 +1807,6 @@
 
     <string name="faditor_audio_extract_failed">Не удалось извлечь аудио</string>
 
-    <string name="faditor_audio_added">Аудио добавлено на таймлайн</string>
 
     <string name="faditor_audio_no_track">Аудиодорожка не найдена в этом видео</string>
 
@@ -2150,7 +1840,6 @@
 
     <string name="faditor_crop_title">Соотношение сторон кадрирования</string>
 
-    <string name="faditor_crop_free">Свободное</string>
 
     <string name="faditor_crop_applied">Кадрирование применено</string>
 
@@ -2168,7 +1857,6 @@
 
     <string name="faditor_back_press_exit">Нажмите ещё раз для выхода из редактора</string>
 
-    <string name="faditor_export_back_confirm">Экспорт выполняется. Вернуться в редактор?</string>
 
     <string name="faditor_export_done">Готово</string>
 
@@ -2180,13 +1868,11 @@
 
     <string name="faditor_export_complete_summary">Ваше видео сохранено во вкладке Записи.</string>
 
-    <string name="faditor_export_confirm_title">Экспорт видео</string>
 
     <string name="faditor_export_confirm_action">Экспортировать</string>
 
     <string name="faditor_export_confirm_subtitle">Экспорт продолжится в фоне</string>
 
-    <string name="faditor_export_confirm_helper">%1$s • %2$d клип(ов)%3$s\nЭкспорт выполняется как фоновая служба — вы можете закрыть приложение, и он продолжит экспорт.</string>
 
     <string name="faditor_export_notif_channel">Экспорт Faditor</string>
 
@@ -2210,7 +1896,6 @@
 
     <string name="export_eta_hours">ETA %d ч</string>
 
-    <string name="export_complete">Завершено</string>
 
 
     <string name="export_error_hint">Нажмите для закрытия</string>
@@ -2223,33 +1908,21 @@
 
     <string name="faditor_home_tagline">Лёгкий видеоредактор</string>
 
-    <string name="faditor_new_project">Новый проект</string>
 
     <string name="faditor_start_project">Начать новый проект</string>
 
     <string name="faditor_recent_projects">Недавние проекты</string>
 
-    <string name="faditor_capabilities_title">Что вы можете делать</string>
 
-    <string name="faditor_feature_trim">Точная обрезка</string>
 
-    <string name="faditor_feature_trim_desc">Обрежьте видео до точного кадра</string>
 
-    <string name="faditor_feature_export">Быстрый экспорт</string>
 
-    <string name="faditor_feature_export_desc">Экспорт в MP4 с аппаратным кодированием</string>
 
-    <string name="faditor_feature_preview">Живой предпросмотр</string>
 
-    <string name="faditor_feature_preview_desc">Мгновенное воспроизведение обрезанных клипов</string>
 
-    <string name="faditor_feature_privacy">100% Оффлайн</string>
 
-    <string name="faditor_feature_privacy_desc">Всё редактирование происходит локально — без загрузок, без облака</string>
 
-    <string name="faditor_feature_convert">Умная конвертация</string>
 
-    <string name="faditor_feature_convert_desc">Авто-конвертация записей с защитой от сбоев в MP4 с поиском для плавного воспроизведения везде</string>
 
     <string name="faditor_select_items">Выбрать элементы</string>
 
@@ -2261,7 +1934,6 @@
 
     <string name="faditor_delete_confirm">Удалить</string>
 
-    <string name="faditor_version_info">Faditor Mini · Фаза 1 · Обрезка + Экспорт</string>
 
     <string name="faditor_empty_title">Проектов пока нет</string>
 
@@ -2297,7 +1969,6 @@
 
     <string name="faditor_no_recordings">Записей пока не найдено. Начните запись с FadCam, чтобы увидеть ваши видео здесь.</string>
 
-    <string name="faditor_video_count">%1$d видео</string>
 
 
 
@@ -2327,7 +1998,6 @@
 
 
 
-    <string name="settings_advanced_subtitle">Лаборатория движения и расширенные настройки</string>
     <string name="fadcrypt_row_subtitle">Шифруйте и защищайте свои записи</string>
 
     <string name="digital_forensics_title">Цифровая форензика</string>
@@ -2338,33 +2008,22 @@
 
     <string name="digital_forensics_enable">Включить цифровую форензику</string>
 
-    <string name="digital_forensics_status_enabled">Включено (сбор метаданных форензика-событий)</string>
 
     <string name="digital_forensics_status_enabled_short">Включено</string>
 
     <string name="digital_forensics_status_disabled">Отключено</string>
 
-    <string name="digital_forensics_event_person">События: люди</string>
 
-    <string name="digital_forensics_event_vehicle">События: транспорт</string>
 
-    <string name="digital_forensics_event_pet">События: питомцы</string>
 
-    <string name="digital_forensics_event_dangerous_object">Метки опасных объектов</string>
 
     <string name="digital_forensics_overlay">Показать ИИ-наложение в живом предпросмотре</string>
 
-    <string name="digital_forensics_daily_summary">Ежедневная сводка</string>
 
-    <string name="digital_forensics_heatmap">Тепловая карта</string>
 
-    <string name="digital_forensics_discord_alerts">Оповещения Discord</string>
 
-    <string name="digital_forensics_coming_soon">Запланировано для будущего обновления.</string>
 
-    <string name="digital_forensics_coming_soon_short">Скоро</string>
 
-    <string name="digital_forensics_discord_coming_soon_toast">Оповещения Discord будут добавлены в будущем обновлении.</string>
 
     <string name="digital_forensics_helper">Цифровая форензика состоит из двух частей: наложение живого предпросмотра и сохранённые улики. Если вам нужны только визуальные ИИ-метки в реальном времени, оставьте сбор улик выключенным. Если нужна форензика-история, включите сбор улик и выберите, что хранить.</string>
 
@@ -2392,29 +2051,19 @@
 
     <string name="digital_forensics_motion_lab_dependency">Лаборатория движения сейчас отключена. Запись форензики зависит от анализа Лаборатории движения. Сначала включите Лабораторию движения для захвата форензика-событий.</string>
 
-    <string name="digital_forensics_person_helper">Записывает события при обнаружении человека в сессиях движения. Лучший вариант для мониторинга комнат и журналов точек входа.</string>
 
-    <string name="digital_forensics_vehicle_helper">Метка транспорта требует отдельной модели и всё ещё расширяется. Можете оставить выключенным до появления поддержки модели.</string>
 
-    <string name="digital_forensics_pet_helper">Метка питомцев требует отдельной модели и всё ещё расширяется. Включайте только для тестирования ранней поддержки.</string>
 
-    <string name="digital_forensics_dangerous_helper">Расширенная маркировка безопасности опциональна и строга. Оставьте выключенным, если вам не нужны высокочувствительные метки безопасности.</string>
 
     <string name="digital_forensics_overlay_helper">При наличии рисует простые метки в живом предпросмотре, чтобы вы видели, что ИИ замечает в реальном времени. Отключите для чистого предпросмотра.</string>
 
-    <string name="digital_forensics_daily_helper">Показывает простой ежедневный отчёт: всего событий и типы событий, чтобы быстро просмотреть активность без открытия каждого видео.</string>
 
-    <string name="digital_forensics_heatmap_helper">Строит карту перемещений из обнаруженных позиций. Яркие зоны означают повторяющуюся активность в этой области вида камеры.</string>
 
-    <string name="digital_forensics_picker_enabled_desc">Включить эту опцию.</string>
 
-    <string name="digital_forensics_picker_disabled_desc">Отключить эту опцию.</string>
 
     <string name="digital_forensics_picker_switch_label">Включить эту опцию</string>
 
-    <string name="universal_enabled">Включено</string>
 
-    <string name="universal_disabled">Отключено</string>
 
     <string name="forensics_events_title">Хронология событий</string>
 
@@ -2440,9 +2089,7 @@
 
     <string name="forensics_insights_subtitle">24-часовой анализ угроз и ситуационный отчёт.</string>
 
-    <string name="forensics_heatmap_cd">Тепловая карта активности</string>
 
-    <string name="forensics_heatmap_legend">Яркие точки означают повторяющееся движение. Тусклые точки — меньше активности.</string>
 
     <string name="intel_total_detections">ВСЕГО ОБНАРУЖЕНИЙ</string>
 
@@ -2454,7 +2101,6 @@
 
     <string name="intel_zone_analysis">АНАЛИЗ ЗОН</string>
 
-    <string name="intel_zone_desc">Распределение активности по секторам кадра камеры</string>
 
     <string name="intel_key_observations">КЛЮЧЕВЫЕ НАБЛЮДЕНИЯ</string>
 
@@ -2468,7 +2114,6 @@
 
     <string name="intel_no_data">Данные аналитики отсутствуют.\nМониторинг активов активен.</string>
 
-    <string name="intel_time_window">24-часовое окно мониторинга</string>
 
     <string name="intel_range_24h">24 Ч</string>
 
@@ -2487,7 +2132,6 @@
     <string name="battery_estimate_title">Расчётное время трансляции</string>
     <string name="battery_estimate_disclaimer" formatted="false">Основано на реальном тесте: 8 часов непрерывной трансляции с разрядом батареи 61% на устройстве 5000 мАч. Обновите ёмкость устройства ниже для персонализированных оценок.</string>
 
-    <!-- Buttons -->
     <string name="button_close">Закрыть</string>
     <string name="button_copy">Копировать</string>
     <string name="button_gallery">Обзор галереи</string>
@@ -2506,12 +2150,10 @@
     <string name="cloud_account_link_failed">Не удалось привязать устройство. Попробуйте ещё раз.</string>
     <string name="cloud_account_link_success">Устройство успешно привязано!</string>
     <string name="cloud_account_linked">Устройство привязано</string>
-    <string name="cloud_account_login_required">Пожалуйста, войдите, чтобы привязать устройство</string>
     <string name="cloud_account_not_linked">Не привязано</string>
     <string name="cloud_account_unlink">Отвязать устройство</string>
     <string name="cloud_account_unlink_confirm">Вы уверены, что хотите отвязать это устройство?</string>
     <string name="cloud_account_unlink_success">Устройство отвязано</string>
-    <string name="cloud_streaming_not_linked">Сначала привяжите устройство</string>
     <string name="cloud_streaming_status_off">Только локальная трансляция</string>
     <string name="cloud_streaming_status_on">Загрузка в FadSec Cloud</string>
     <string name="cloud_streaming_title">Облачная трансляция</string>
@@ -2531,7 +2173,6 @@
 
     <!-- FadRec Preview -->
     <string name="fadrec_preview_enable_hint">Удерживайте для показа предпросмотра</string>
-    <string name="fadrec_preview_not_available">Живой предпросмотр экрана ещё не подключён к FadRec</string>
 
     <!-- Forensics Appearance -->
     <string name="forensics_clip_black">Чёрная скрепка</string>
@@ -2556,21 +2197,15 @@
     <string name="forensics_export_subtitle">Создаёт пакет JSON метаданных + снимков из сохранённых форензика-улик.</string>
     <string name="forensics_export_title">Центр экспорта</string>
     <string name="forensics_frames_hint">Листайте кадры для предпросмотра моментов</string>
-    <string name="forensics_frames_hint_fallback">Резервный предпросмотр (точные ключевые кадры могут отличаться)</string>
     <string name="forensics_gallery_deleted_toast">%1$d перемещено в корзину • %2$d удалено</string>
-    <string name="forensics_gallery_empty">Нет снимков улик для текущих фильтров.</string>
     <string name="forensics_gallery_empty_subtitle_filtered">Нет улик, соответствующих этому фильтру</string>
     <string name="forensics_gallery_empty_subtitle_no_data">ИИ-обнаруженные кадры из ваших записей появятся здесь</string>
     <string name="forensics_gallery_empty_title">Доска улик пуста</string>
-    <string name="forensics_gallery_selected_count">%1$d выбрано</string>
     <plurals name="forensics_gallery_selected_count_plural">
         <item quantity="one">%1$d выбрано</item>
         <item quantity="few">%1$d выбрано</item>
         <item quantity="many">%1$d выбрано</item>
     </plurals>
-    <string name="forensics_gallery_sort_event_type">Тип события</string>
-    <string name="forensics_gallery_source_missing">Видео отсутствует: доступны только снимки-улики.</string>
-    <string name="forensics_gallery_stats">Элементов: %1$d • Хранилище снимков: %2$s</string>
     <string name="forensics_gallery_title">Галерея улик</string>
     <string name="forensics_grid_1">1 колонка</string>
     <string name="forensics_grid_2">2 колонки</string>
@@ -2580,10 +2215,6 @@
     <string name="forensics_grid_helper">Выберите количество колонок в галерее.</string>
     <string name="forensics_grid_option">Сетка</string>
     <string name="forensics_info_body">Галерея улик хранит снимки, сделанные во время активных сессий записи.\n\nСнимки являются самостоятельными файлами улик и остаются просматриваемыми, даже если исходное видео перемещено или удалено.\n\nДля элементов, связанных с видео, используйте детали улик в просмотрщике фото, чтобы перейти к исходному видео, когда доступно.</string>
-    <string name="forensics_info_helper">Улики появляются здесь сразу после захвата снимков во время записи.</string>
-    <string name="forensics_info_line_1">Действия с исходным видео доступны только пока существует ссылка на оригинал.</string>
-    <string name="forensics_info_line_2">Если видео изменено или удалено, снимки остаются доступными как самостоятельные улики.</string>
-    <string name="forensics_info_line_3">Используйте Центр экспорта для упаковки снимков и метаданных в архив.</string>
     <string name="forensics_info_title">Информация об уликах</string>
     <string name="forensics_media_all">Все источники</string>
     <string name="forensics_media_available">Видео доступно</string>
@@ -2592,7 +2223,6 @@
     <string name="forensics_not_available">Недоступно</string>
     <string name="forensics_open_source_video">Открыть исходное видео</string>
     <string name="forensics_section_appearance">Внешний вид</string>
-    <string name="forensics_serial_strip">улики</string>
     <string name="forensics_snapshot_only">Только снимок</string>
     <string name="forensics_sort_confidence">Наивысшая уверенность</string>
     <string name="forensics_sort_evidence_rich">Богатые уликами</string>
@@ -2624,7 +2254,6 @@
     <string name="fullscreen_preview_close">Закрыть полноэкранный режим</string>
     <string name="fullscreen_preview_enter">Превью FadCam</string>
     <string name="fullscreen_preview_not_recording">Сначала начните запись для использования полноэкранного предпросмотра</string>
-    <string name="fullscreen_preview_tap_hint">Нажмите на экран для переключения элементов управления</string>
     <string name="fullscreen_torch">Фонарик</string>
 
     <!-- Home Sidebar -->
@@ -2637,14 +2266,11 @@
     <string name="intel_tap_bar_hint">Нажмите на столбец для почасовой разбивки</string>
     <string name="intel_zone_desc_v2">Ваш вид камеры разделён на 9 зон. Ярче = больше активности обнаружено в этой области.</string>
 
-    <!-- Lab -->
     <string name="lab_hide_thumbnails_title">Режим секретности</string>
-    <string name="lab_hide_thumbnails_redacted">ЗАРЕДАКТИРОВАНО</string>
     <string name="lab_section_about">О программе</string>
 
     <!-- Mini Apps -->
     <string name="mini_apps_title">Мини-приложения</string>
-    <string name="mini_apps_subtitle">Быстрые утилиты и инструменты</string>
     <string name="mini_app_coming_soon">Скоро</string>
     <string name="sidebar_see_all_mini_apps">Показать все мини-приложения</string>
     <string name="sidebar_see_all_mini_apps_desc">Открыть полный раздел мини-приложений в настройках</string>
@@ -2662,13 +2288,6 @@
     <string name="mini_app_coming_soon_desc">Эта функция будет доступна в будущем</string>
     <string name="mini_app_torch_title">Фонарик</string>
     <string name="mini_app_torch_desc">Светодиодный фонарик с режимами</string>
-    <string name="mini_app_torch_feature_led">Использует светодиодный фонарик устройства</string>
-    <string name="mini_app_torch_feature_screen">Яркость экрана как источник света</string>
-    <string name="mini_app_torch_feature_patterns">Режимы SOS и стробоскоп</string>
-    <string name="mini_app_torch_led_title">LED-фонарик</string>
-    <string name="mini_app_torch_led_desc">Управление светодиодным фонариком устройства</string>
-    <string name="mini_app_torch_screen_title">Экранный свет</string>
-    <string name="mini_app_torch_screen_desc">Использование полной яркости экрана как источника света</string>
     <string name="mini_app_torch_patterns_title">Режимы вспышки</string>
     <string name="mini_app_compass_title">Компас</string>
     <string name="mini_app_compass_desc">Цифровой компас с отображением азимута и навигацией</string>
@@ -2719,7 +2338,6 @@
     <string name="scheduled_recording_row_subtitle">Автоматический запуск и остановка записи в заданное время</string>
     <string name="profiles_title">Профили</string>
     <string name="profiles_row_subtitle">Мгновенное сохранение и загрузка настроек записи</string>
-    <string name="motion_lab_enable">Включить запись по движению</string>
     <string name="motion_lab_enable_sensor">Включить датчик движения</string>
     <string name="motion_lab_status_enabled">Активно (запись только при необходимости)</string>
     <string name="motion_lab_status_disabled">Отключено</string>
@@ -2733,9 +2351,6 @@
     <string name="motion_lab_sensitivity_hint">Думайте об этом как о «слуховой» ручке движения. Выше — реагирует на меньшее движение (например, рука у края). Ниже — игнорирует крошечные движения. Держите 80 по умолчанию для большинства комнат.</string>
     <string name="motion_lab_analysis_fps">FPS анализа</string>
     <string name="motion_lab_analysis_helper">Как часто ИИ проверяет сцену каждую секунду. Больше проверок — быстрее реакция, но также больше расход батареи и нагрев телефона. Для EfficientDet многоклассового обнаружения держите около 6 FPS для повседневного использования (5–8 — надёжная зона).</string>
-    <string name="motion_lab_analysis_2_desc">Энергосбережение, медленный отклик.</string>
-    <string name="motion_lab_analysis_3_desc">Сбалансированный по умолчанию.</string>
-    <string name="motion_lab_analysis_5_desc">Быстрый отклик, больше CPU.</string>
     <string name="motion_lab_debounce">Антидребезг</string>
     <string name="motion_lab_debounce_hint">Короткая задержка подтверждения перед началом записи. Думайте об этом как о крошечном ожидании для подтверждения реальности движения. Меньше — быстрее старт, больше — избегает ложных запусков. Держите около 220 мс для большинства комнат.</string>
     <string name="motion_lab_post_roll">Пост-запись</string>
@@ -2766,18 +2381,13 @@
     <string name="motion_lab_info_body">Это функция автоматической записи по движению FadCam.\n\nКак это работает простыми словами:\n- Ваша камера остаётся активной и анализирует кадры на устройстве в реальном времени.\n- Встроенная модель машинного обучения и логика движения ищут движение.\n- Когда обнаружено допустимое движение, запись начинается/возобновляется.\n- Запись продолжается, пока движение активно.\n- После остановки движения пост-запись продолжает запись на выбранные дополнительные секунды.\n- Затем запись приостанавливается и ждёт следующего события движения.\n\nКогда запись приостановлена, приложение всё ещё анализирует кадры в памяти, но не записывает новые видеоданные до повторного обнаружения движения.\n\nКак использовать (большинство пользователей):\n- Оставьте все опции по умолчанию.\n- Включите Датчик движения на этом экране.\n- Перейдите на вкладку Главная и начните запись как обычно.\n- Автоматическая запись по движению будет работать автоматически.\n\nПростой тест с расстояния:\n- Включите Автофонарик на этом экране.\n- Начните запись с вкладки Главная.\n- Разместите телефон наклонённым на столе или полке лицом в комнату.\n- Выйдите из комнаты, затем войдите и пройдите.\n- Включение фонарика поможет мгновенно заметить издалека, что запись началась.\n- Запись продолжится на выбранную длительность пост-записи после остановки движения.\n\nСовет: Эта функция работает непрерывно, поэтому очень высокие продвинутые значения могут увеличить нагрев и снизить ресурс устройства со временем. Для длительных сессий держите настройки по умолчанию, если нет особой причины.</string>
     <string name="motion_lab_footer">Настройте элементы управления выше, только если вам нужно особое поведение. Для большинства конфигураций настройки по умолчанию — самый безопасный и надёжный выбор.</string>
 
-    <!-- Onboarding -->
 
-    <!-- Patterns -->
     <string name="pattern_steady_desc">Постоянный ровный свет для обычного использования фонарика</string>
     <string name="pattern_strobe_desc">Быстрое включение-выключение для аварийной сигнализации</string>
     <string name="pattern_sos_desc">SOS: 3 коротких + 3 длинных + 3 коротких вспышки</string>
-    <string name="pattern_morse_desc">Шаблон азбуки Морзе для расширенной сигнализации</string>
 
-    <!-- Preview -->
     <string name="preview_dual_not_supported">Предпросмотр работает только с фронтальной/задней камерами</string>
     <string name="preview_enable_hint">Удерживайте для включения камеры</string>
-    <string name="preview_starting">Запуск живого предпросмотра…</string>
 
     <!-- Privacy Black Mode -->
     <string name="privacy_black_mode_title">Чёрный экран конфиденциальности</string>
@@ -2793,7 +2403,6 @@
     <string name="privacy_black_min_one_method">Как минимум один способ выхода должен оставаться включённым.</string>
     <string name="privacy_black_enable_needed_hint">Сначала включите Чёрный экран конфиденциальности в настройках безопасности</string>
 
-    <!-- QR -->
     <string name="qr_result_scanned_label">Отсканировано</string>
     <string name="qr_info_banner_text">Отсканированные коды автоматически сохраняются во вкладку Записи</string>
 
@@ -2830,16 +2439,10 @@
     <string name="streaming_mode_cloud_desc">Трансляция куда угодно через интернет</string>
     <string name="streaming_mode_cloud_featured">РЕКОМЕНДУЕТСЯ</string>
     <string name="streaming_mode_link_required">Привяжите устройство для включения</string>
-    <string name="streaming_mode_stream_url">URL трансляции</string>
     <string name="streaming_mode_helper">Выберите, как транслировать вашу камеру</string>
 
-    <!-- Torch -->
-    <string name="torch_brightness">Яркость</string>
-    <string name="torch_color">Цвет</string>
-    <string name="torch_patterns">Режимы</string>
     <string name="torch_pattern_steady">Постоянный</string>
     <string name="torch_pattern_strobe">Стробоскоп</string>
-    <string name="torch_pattern_morse">Азбука Морзе</string>
     <string name="torch_status_on">ВКЛ</string>
     <string name="torch_status_off">Выкл</string>
     <string name="torch_tap_to_enable">Нажмите для включения</string>
@@ -2882,30 +2485,22 @@
     <string name="qr_scanner_failed_process">Не удалось обработать изображение</string>
     <string name="torch_unavailable">Фонарик недоступен для этой камеры</string>
 
-    <!-- Trash -->
     <string name="trash_item_thumbnail_desc">Миниатюра удалённого элемента</string>
 
-    <!-- Video -->
     <string name="video_moved_to_trash">Видео перемещено в корзину</string>
 
     <!-- Watch (Wear OS) -->
     <string name="watch_status_recording">● ЗАПИСЬ</string>
     <string name="watch_status_paused">⏸ ПАУЗА</string>
     <string name="watch_audio_toggle_desc">Переключить запись аудио</string>
-    <string name="watch_cam_flip_desc">Переключить камеру</string>
     <string name="watch_hamburger_desc">Открыть меню</string>
     <string name="watch_video_menu_desc">Параметры видео</string>
     <string name="watch_storage_desc">Хранилище</string>
     <string name="watch_back_desc">Назад</string>
-    <string name="watch_audio_label">Аудио</string>
-    <string name="watch_cam_label">Камера</string>
-    <string name="watch_cam_front">Фронтальная</string>
-    <string name="watch_cam_back">Задняя</string>
     <string name="watch_remote_title">Удалённый</string>
     <string name="watch_remote_stream_on">Трансляция ВКЛ</string>
     <string name="watch_remote_stream_off">Нажмите для трансляции</string>
     <string name="watch_settings_title">Настройки</string>
-    <string name="watch_settings_camera">Камера</string>
     <string name="watch_settings_audio">Аудио</string>
     <string name="watch_settings_video">Видео</string>
     <string name="watch_settings_security">Безопасность</string>
@@ -2923,7 +2518,6 @@
     <string name="watch_trash_empty">Ничего не удалено</string>
     <string name="watch_trash_delete_all">Удалить все</string>
     <string name="watch_trash_delete_one">Удалить навсегда</string>
-    <string name="watch_fullscreen_hint">Камера записывает</string>
     <string name="watch_fullscreen_not_recording">Не записывает</string>
 
     <!-- Watermark Extensions -->
@@ -2950,7 +2544,6 @@
     <string name="watermark_network_warning_enable">Включить</string>
     <string name="watermark_audio_permission_required">Требуется разрешение на микрофон для мониторинга шума</string>
     <string name="watermark_gps_disabled_warning">⚠ GPS выключен — включите геолокацию устройства для работы этой функции</string>
-    <string name="watermark_gps_disabled_home_toast">Функции водяного знака с местоположением включены, но GPS выключен. Включите геолокацию устройства для их работы.</string>
     <string name="watermark_gps_disabled_banner_message">Функции водяного знака, зависящие от местоположения, не будут отображаться, пока не включена геолокация устройства</string>
     <string name="watermark_day_title">День</string>
     <string name="watermark_timezone_title">Часовой пояс</string>
@@ -2982,7 +2575,6 @@
     <string name="remote_upload">Загрузить</string>
     <string name="remote_signal_strength">Сила сигнала</string>
     <string name="remote_latency_ping">Задержка (Ping)</string>
-    <string name="remote_last_tested">Последняя проверка: %s</string>
     <string name="remote_connected_clients">Подключённые клиенты</string>
     <string name="remote_client_data_usage">Использование данных клиентами</string>
     <string name="remote_total_served">Всего обслужено</string>
@@ -3033,9 +2625,6 @@
     <string name="sidebar_update_available">Доступно обновление</string>
     <string name="sidebar_stable_release">Стабильный релиз</string>
     <string name="sidebar_beta_release">Бета-релиз</string>
-    <string name="update_pro_title">Обновление FadCam Pro</string>
-    <string name="update_pro_desc">Доступна новая версия FadCam Pro.\n\nДля бесплатных пользователей стабильный релиз появится примерно через 60 дней. Пользователи Pro получают обновления сразу.</string>
-    <string name="update_get_pro">Получить FadCam Pro</string>
     <string name="update_maybe_later">Может быть позже</string>
     <string name="update_beta_title">Доступно бета-обновление</string>
     <string name="update_beta_desc">Бета-версия FadCam — это отдельное приложение, которое можно установить вместе со стабильной версией. Она не повлияет на ваше стабильное приложение или его данные.\n\nУстановите бета-версию, чтобы тестировать новые функции до их выхода в стабильном релизе.</string>
@@ -3052,16 +2641,6 @@
     <string name="screen_recording_tap_to_view">Нажмите, чтобы просмотреть запись</string>
     <string name="notification_action_stop">Стоп</string>
     <string name="fadmic_coming_soon">FadMic (Запись с микрофона) скоро!</string>
-    <string name="toast_stream_server_starting">Запуск сервера трансляции...</string>
-    <string name="toast_stream_server_stopped">Сервер трансляции остановлен</string>
-    <string name="toast_no_cloud_viewers">Нет подключённых облачных зрителей</string>
-    <string name="toast_no_clients">Нет подключённых клиентов</string>
-    <string name="toast_device_id_copied">ID устройства скопирован</string>
-    <string name="toast_endpoint_copied">Скопировано: %s</string>
-    <string name="toast_battery_set_threshold">Порог предупреждения о батарее установлен на %s</string>
-    <string name="toast_battery_set_capacity">Ёмкость батареи установлена на %s</string>
-    <string name="toast_orientation_set">Ориентация уже установлена на %s</string>
-    <string name="toast_quality_set">Качество уже установлено на %s</string>
 
     <!-- Remote Recording Mode -->
     <string name="remote_recording_mode">Режим записи</string>
@@ -3096,8 +2675,6 @@
     <string name="battery_estimate_per_hour">\u2022 Потребление в час: ~%.1f%%</string>
     <string name="battery_estimate_at_100">\u2022 При 100%% батареи: ~%.1f ч</string>
 
-    <!-- Home screen camera info -->
-    <string name="home_orientation_auto">Авто</string>
     <string name="home_orientation_auto_value">Авто (%1$s)</string>
     <string name="home_orientation_portrait_inverted">Портрет (перевёрнутый)</string>
     <string name="home_orientation_landscape">Ландшафт</string>
@@ -3209,7 +2786,6 @@
     <string name="annotation_delete_all_btn">Удалить все</string>
     <string name="annotation_all_deleted">Все проекты удалены</string>
     <string name="annotation_layer_locked">Слой заблокирован</string>
-    <string name="annotation_welcome_back">С возвращением!</string>
     <string name="annotation_my_projects">Мои проекты</string>
     <string name="annotation_pick_color">Выберите цвет</string>
     <string name="annotation_shape_added">📐 Фигура добавлена!</string>
@@ -3247,68 +2823,35 @@
     <string name="desc_video_thumbnail">Миниатюра видео</string>
     <string name="desc_zoom_ratio">Коэффициент зума</string>
 
-    <!-- Notification channel names -->
-    <string name="channel_torch_service">Служба фонарика</string>
-    <string name="channel_security_alarm">Охранная сигнализация</string>
-    <string name="channel_remote_streaming">Удалённая трансляция</string>
-    <string name="channel_annotation_service">Служба аннотаций</string>
-    <string name="channel_fadcam_file_ops">Файловые операции FadCam</string>
 
-    <!-- ScreenRecordingService -->
     <string name="screen_rec_failed">Запись не удалась: %s</string>
     <string name="screen_rec_permission_required">Требуется разрешение на запись экрана</string>
-    <string name="screen_rec_file_error">Ошибка создания файла записи экрана</string>
     <string name="screen_rec_dir_error">Ошибка создания каталога записи экрана</string>
-    <string name="screen_rec_output_error">Ошибка настройки вывода записи экрана</string>
-    <string name="screen_rec_start_error">Не удалось начать запись экрана</string>
-    <string name="screen_rec_codec_error">Ошибка MediaCodec во время записи экрана</string>
 
-    <!-- RecordsAdapter -->
-    <string name="records_share_error">Не удалось поделиться этим файлом</string>
-    <string name="records_open_error">Не удалось открыть этот файл</string>
-    <string name="records_trash_error">Не удалось переместить файл в корзину</string>
-    <string name="records_saf_warning">Вы выбрали пользовательский каталог SAF — внешние файловые менеджеры могут не видеть записи. Чтобы сделать их видимыми, переключите режим хранения обратно на \'Внутренний\'.</string>
 
-    <!-- RecordsFragment -->
     <string name="records_processing">Обработка...</string>
-    <string name="records_processing_complete">Обработка завершена</string>
-    <string name="records_processing_failed">Обработка не удалась</string>
-    <string name="records_delete_error">Не удалось удалить запись</string>
-    <string name="records_export_success">Экспортировано успешно</string>
     <string name="records_export_failed">Экспорт не удался</string>
-    <string name="records_no_files">Записей не найдено</string>
-    <string name="records_confirm_delete">Удалить эту запись?</string>
 
-    <!-- TrashFragment -->
     <string name="trash_cannot_open">Не удалось открыть файл</string>
     <string name="trash_file_not_found">Файл не найден в корзине</string>
-    <string name="trash_restored">Файл восстановлен из корзины</string>
-    <string name="trash_deleted">Файл окончательно удалён</string>
-    <string name="trash_empty">Корзина пуста</string>
 
-    <!-- MainActivity -->
     <string name="press_back_again_exit">Нажмите ещё раз для выхода</string>
 
-    <!-- NetworkHealthBottomSheet -->
     <string name="network_testing">Тестирование...</string>
     <string name="network_test_now">Тестировать сейчас</string>
     <string name="network_not_tested">Не тестировано</string>
     <string name="network_unknown">Неизвестно</string>
 
-    <!-- ClientDataBottomSheet -->
     <string name="client_cloud_viewers">Облачные зрители</string>
     <string name="client_active_clients">Активные клиенты</string>
     <string name="client_no_clients">Клиенты не подключены</string>
 
-    <!-- ScanInfoBottomSheet -->
     <string name="scan_info_title">Информация сканирования</string>
     <string name="scan_copied_clipboard">Скопировано в буфер обмена</string>
     <string name="scan_copy_metadata">Копировать метаданные сканирования в буфер обмена</string>
     <string name="scan_value_copied">Значение скопировано</string>
 
-    <!-- UpdateAvailableBottomSheet -->
 
-    <!-- ClientEventLogsBottomSheet -->
     <string name="events_title">События для %s</string>
     <string name="events_no_events">Событий не записано</string>
 
@@ -3318,13 +2861,11 @@
     <string name="screen_rec_cannot_write_custom">Не удалось записать в пользовательский каталог</string>
     <string name="screen_rec_failed_create_custom">Не удалось создать файл в пользовательском расположении</string>
 
-    <!-- RecordsAdapter -->
     <string name="records_error_video_info">Ошибка отображения информации о видео.</string>
     <string name="records_cannot_open_editor">Не удалось открыть редактор</string>
     <string name="records_cannot_share">Не удалось поделиться видео: %s</string>
     <string name="records_cannot_open_video">Не удалось открыть видео: %s</string>
 
-    <!-- RecordsFragment -->
     <string name="records_export_label">Экспорт</string>
     <string name="records_export_custom_label">Пользовательский экспорт</string>
     <string name="records_merge_label">Объединить</string>
@@ -3333,7 +2874,6 @@
     <string name="records_no_videos_delete">Нет видео для удаления.</string>
     <string name="records_no_videos_trash">Нет видео для перемещения в корзину.</string>
 
-    <!-- TrashFragment -->
     <string name="trash_cannot_access_dir">Не удалось получить доступ к каталогу корзины.</string>
     <string name="trash_error_opening">Ошибка открытия файла.</string>
 
@@ -3342,7 +2882,6 @@
     <string name="generic_delete_failed">Удаление не удалось</string>
     <string name="generic_save_failed">Сохранение не удалось</string>
 
-    <!-- Forensics -->
     <string name="forensics_export_failed">Экспорт не удался</string>
 
     <!-- RecordingService error toasts -->
@@ -3395,7 +2934,6 @@
     <string name="trash_show_in_settings_desc">Добавляет строку Корзины на страницу Настроек для быстрого доступа</string>
     <string name="fadcam_full_title">FadCam для требовательных</string>
     <string name="fadcam_full_subtitle">Удалённое управление, запись по движению, криминалистика и другое. Попробуйте полную версию.</string>
-    <string name="github_get_on">Скачать в</string>
     <string name="app_usage_since_install">Вы пользуетесь FadCam уже %1$s</string>
     <string name="app_usage_since_install_title">Вы пользуетесь FadCam уже</string>
 
@@ -3404,20 +2942,6 @@
     <string name="app_usage_installed_on">Установлено</string>
     <string name="app_usage_updated_on">Обновлено</string>
     <string name="pro_dossier_header">FADSEC LAB // ВНУТРЕННЕЕ ДЕЛО</string>
-    <string name="pro_dossier_eyes_only">ТОЛЬКО ДЛЯ СВОИХ</string>
-    <string name="pro_dossier_subject">ТЕМА // ПРОТОКОЛ ОБНОВЛЕНИЯ</string>
-    <string name="pro_dossier_file_no">НОМЕР ДЕЛА</string>
-    <string name="pro_dossier_clearance">ДОПУСК</string>
-    <string name="pro_dossier_clearance_value">ПУБЛИЧНЫЙ / БЕСПЛАТНЫЙ</string>
-    <string name="pro_dossier_status">СТАТУС</string>
-    <string name="pro_dossier_status_value">ОЖИДАЕТ ПОДТВЕРЖДЕНИЯ</string>
-    <string name="pro_dossier_ref">ССЫЛКА: FADSEC/PR-07</string>
-    <string name="pro_dossier_drag">ПОТЯНИ ДЛЯ ОСМОТРА // СПЕРЕДИ</string>
-    <string name="pro_dossier_after_header">FADSEC LAB // ОТЧЁТ ПОСЛЕ ДЕЙСТВИЯ</string>
-    <string name="pro_dossier_after_stamp">РАЗБОР</string>
-    <string name="pro_dossier_after_subject">ТЕМА // ЕЖЕНЕДЕЛЬНЫЙ КОНТАКТ</string>
-    <string name="pro_dossier_after_status_value">ТРЕБУЕТСЯ ПОДТВЕРЖДЕНИЕ</string>
-    <string name="pro_dossier_after_ref">ССЫЛКА: FADSEC/PR-07-AAR</string>
     <string name="pro_dossier_got_it">Понятно</string>
     <string name="pro_reminder_intro_title">Пока Pro не начал драму</string>
     <string name="pro_reminder_intro_subtitle">Вы пользуетесь FadCam %1$s. Вот что предлагает Pro.</string>
@@ -3447,7 +2971,6 @@
     <string name="pro_reminder_back_toast_2">Сюжетный поворот: «Назад» — не выход.</string>
     <string name="pro_reminder_back_toast_3">Почти сбежали. Просто нажмите «Продолжить».</string>
     <string name="pro_reminder_after_title">Перейдите на Pro, и я наконец перестану вас беспокоить. Навсегда.</string>
-    <string name="pro_reminder_after_got_it">Понятно</string>
     <string name="pro_reminder_notification_channel_name">Напоминания Pro</string>
     <string name="pro_reminder_notification_channel_description">Еженедельные напоминания о FadCam Pro. В версии Pro не показываются.</string>
     <plurals name="pro_reminder_after_body">
@@ -3509,13 +3032,12 @@
     <string name="pro_screen_owned_title">%1$s активно</string>
     <string name="pro_screen_price_detail">3 приватных Pro-приложения · Обновления навсегда</string>
     <string name="pro_screen_price_terms">Разовая покупка</string>
-    <string name="pro_screen_privacy_body">Мы считаем, что приватность должна быть для всех. Поэтому в FadCam нет рекламы, трекеров и сбора данных. Мы даже не собираем отчёты о сбоях автоматически.\n\nМы на 100% открытый код, так что вы можете видеть, как работает приложение. Важные функции приватности никогда не будут заблокированы за оплатой.</string>
+    <string name="pro_screen_privacy_body">Мы считаем, что приватность должна быть для всех. Поэтому в FadCam нет рекламы, трекеров и сбора данных. Мы даже не собираем отчёты о сбоях автоматически.\n\nМы на 100%% открытый код, так что вы можете видеть, как работает приложение. Важные функции приватности никогда не будут заблокированы за оплатой.</string>
     <string name="pro_screen_privacy_title">Приватность сегодня. Завтра. Навсегда.</string>
     <string name="pro_screen_purchase">Открыть Pro Bundle</string>
     <string name="pro_screen_purchase_caption">Открывает магазин FadSec Lab</string>
     <string name="pro_screen_scroll_hint">Прокрутите дальше</string>
     <string name="pro_screen_scroll_top">Наверх</string>
-    <string name="pro_screen_soon">Скоро</string>
     <string name="pro_screen_soon_legend">Тарифы Pro+ и Lab скоро появятся.</string>
     <string name="pro_screen_updates">Ранние обновления</string>
     <string name="pro_screen_updates_desc">Получайте новые версии примерно на 60 дней раньше всех.</string>
@@ -3552,7 +3074,6 @@
     <string name="pro_showcase_power_menu_cancel">Отмена</string>
     <string name="pro_showcase_recents_hint">Нажмите, чтобы открыть</string>
     <string name="pro_showcase_recents_empty">Нет недавних приложений</string>
-    <string name="pro_showcase_fullscreen_hint">Проведите, чтобы повернуть · Нажмите на приложение</string>
     <string name="pro_showcase_weather_line">Солнечно · 24°</string>
     <string name="pro_showcase_notif_now">сейчас</string>
     <string name="pro_showcase_swipe_unlock">Смахните вверх, чтобы разблокировать</string>
@@ -3640,24 +3161,11 @@
     <string name="faditor_select_segment_first">Под курсором воспроизведения нет клипа</string>
 
     <!-- AppLock fingerprint guidance (overrides library defaults) -->
-    <string name="applock__description_create_fingerprint">Используйте отпечаток, зарегистрированный в Android, для защиты приложения.</string>
-    <string name="applock__description_unlock_fingerprint">Прикоснитесь к сканеру отпечатков</string>
-    <string name="applock__create_chooser_option_fingerprint">Отпечаток пальца</string>
-    <string name="applock__fingerprint_error_not_enrolled">Отпечаток ещё не включён в FadCam. Откройте блокировку вкладок и настройте его.</string>
-    <string name="applock__fingerprint_error_unrecognized">Ваш отпечаток не распознан.</string>
-    <string name="applock__fingerprint_error_unknown">Не удалось завершить вход по отпечатку. Повторите попытку или настройте его в настройках Android.</string>
-    <string name="applock__fingerprint_error_none">В Android ещё не настроен отпечаток. Добавьте его в настройках Android и повторите попытку.</string>
-    <string name="applock__fingerprint_error_hardware">Отпечаток сейчас недоступен. Настройте отпечаток в настройках Android и повторите попытку.</string>
-    <string name="applock__action_settings">Открыть настройки Android</string>
     <string name="watermark_preview_funny">По-настоящему? :( \n    ＞﹏＜</string>
     <string name="review_dialog_title">Написать отзыв</string>
     <string name="report_dialog_title">Сообщить об ошибке / Предложить функцию</string>
     <string name="button_setting_report">Сообщить об ошибке / Предложить функцию</string>
     <string name="report_subtitle">Открывает трекер задач</string>
-    <string name="review_dialog_body">Откроется форма Google в браузере, где можно поделиться мнением о FadCam.</string>
-    <string name="report_dialog_body">Откроется трекер задач GitHub в браузере. Для публикации нужен аккаунт GitHub.</string>
-    <string name="dialog_continue">Продолжить</string>
-    <string name="dialog_cancel">Отмена</string>
     <string name="support_on_patreon">Поддержите нас на Patreon</string>
     <string name="patreon_content_desc">Поддержите нас на Patreon</string>
     <string name="patreon_description">Описание будет установлено в коде.</string>
@@ -3711,9 +3219,6 @@
     <string name="assets_section_about">Откуда они берутся</string>
     <string name="assets_row_meta">%1$s · %2$s · %3$s</string>
     <string name="assets_ready">Установлено</string>
-    <string name="assets_pulse_opencv">Движение</string>
-    <string name="assets_pulse_ffmpeg">Видео</string>
-    <string name="assets_pulse_bundled">в приложении</string>
     <string name="assets_in_apk">Входит в приложение</string>
     <string name="assets_download">Скачать</string>
     <string name="assets_repair">Скачать снова</string>
@@ -3724,13 +3229,8 @@
     <string name="assets_remove">Удалить</string>
     <string name="assets_total">Занято %1$s МБ памяти</string>
     <string name="assets_total_none">Память не используется</string>
-    <string name="assets_about_body">Это отдельные программы с открытым исходным кодом, опубликованные на github.com/fadsec-lab/fadcam-assets. Они загружаются только по нажатию «Скачать» и никогда в фоне. Каждый файл сверяется с отпечатком SHA-256, встроенным в эту версию приложения, поэтому повреждённый или изменённый файл отклоняется. Там же опубликованы рецепт сборки и ссылки на исходный код.</string>
-    <string name="assets_about_open">Открыть страницу загрузки</string>
-    <string name="assets_about_offline">Нет сети или трафик ограничен? Скачайте файл в другом месте, затем используйте «Установить из файла» в нужной строке.</string>
     <string name="assets_toast_started">Загрузка %1$s</string>
     <string name="assets_toast_offline">Нет подключения к интернету. Подключитесь и повторите попытку или установите файл из памяти устройства.</string>
-    <string name="assets_toast_in_progress">Эта загрузка уже идёт</string>
-    <string name="assets_toast_failed">Не удалось скачать %1$s: %2$s</string>
     <string name="assets_import_installed">%1$s установлен и проверен</string>
     <string name="assets_import_no_match">Этот файл не входит в набор, ожидаемый этой версией. Убедитесь, что файл подходит для вашего телефона.</string>
     <string name="assets_import_wrong_abi">Этот файл предназначен для телефонов %1$s. Этот телефон — %2$s, поэтому запустить файл не получится.</string>
@@ -3740,10 +3240,8 @@
     <string name="assets_import_wrong_asset">Это пакет %1$s. Вы добавляете %2$s — откройте %1$s в списке и используйте там «Установить из файла».</string>
     <string name="assets_import_incomplete">Это только часть %2$s. Также требуется %1$s. Выберите все его файлы сразу.</string>
     <string name="assets_import_too_many">Выбрано слишком много файлов. Выберите только файлы этого компонента.</string>
-    <string name="assets_import_pick_all">Выберите все файлы этого компонента</string>
     <string name="assets_remove_title">Удалить %1$s?</string>
     <string name="assets_remove_body">Эти функции FadCam перестанут работать, пока вы не добавите компонент снова: %1$s.\n\nУже сделанные записи не затрагиваются.</string>
-    <string name="assets_banner_title">Для этого требуется %1$s</string>
     <string name="assets_banner_meta">Загрузка %1$s МБ · %2$s · требуется подключение к интернету</string>
     <string name="assets_banner_manage">Управление</string>
     <string name="assets_banner_dismiss">Скрыть пока</string>
@@ -3751,7 +3249,6 @@
     <string name="assets_banner_failed">Не удалось загрузить %1$s</string>
     <string name="assets_banner_failed_reason">Не удалось загрузить %1$s: %2$s</string>
     <string name="assets_banner_failed_detail">%1$s МБ. Проверьте подключение и нажмите «Скачать» ещё раз либо установите файл из памяти устройства.</string>
-    <string name="assets_banner_in_progress">Загрузка…</string>
     <string name="assets_dismiss_title">Скрыть уведомление о %1$s?</string>
     <string name="assets_dismiss_confirm">Скрыть до следующего обновления</string>
     <string name="assets_dismiss_body">Вы всегда можете добавить %1$s в разделе «Настройки» > «Диспетчер загрузок».</string>
@@ -3780,26 +3277,16 @@
     <string name="asset_download_summary_many">Загрузка компонентов: %1$d</string>
     <string name="asset_download_summary_body">Откройте FadCam, чтобы управлять этими загрузками</string>
     <string name="settings_section_downloads">Диспетчер загрузок</string>
-    <string name="assets_row_meta_installed">%1$s · %2$s на устройстве · %3$s</string>
-    <string name="assets_row_meta_bundled">%1$s · входит в приложение · %3$s</string>
-    <string name="assets_used_by">Используется: %1$s</string>
     <string name="assets_subtitle">Движки и модели, которые можно добавить или удалить</string>
     <string name="assets_intro">Некоторые функции FadCam остаются выключенными, пока вы не добавите компонент здесь. Ничего не загружается, пока вы не нажмёте «Скачать». Всё это открытый код, опубликованный на [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) вместе с рецептом сборки.</string>
     <string name="assets_source_row_title">Источник и лицензии</string>
     <string name="assets_source_row_subtitle">открывается на GitHub</string>
-    <string name="assets_offline_row_title">Установка без интернета</string>
-    <string name="assets_offline_row_subtitle">Скачайте файл в другом месте и добавьте его в компонент</string>
     <string name="assets_resume_hint">Продолжает с места остановки. Ничего не скачивается дважды.</string>
     <string name="assets_cancel_hint">Останавливает загрузку и отбрасывает уже полученное.</string>
     <string name="assets_import_hint">Файл уже есть? Выберите его здесь. Интернет не нужен. Если компонент состоит из нескольких файлов, выберите их все сразу.</string>
     <string name="assets_detail_used_by">Требуется для %1$s</string>
     <string name="assets_detail_meta">%1$s · %2$s · %3$s</string>
-    <string name="assets_detail_features">Функции FadCam, которым это нужно</string>
-    <string name="assets_detail_credit">Открытый код, опубликован вместе с рецептом сборки.</string>
-    <string name="assets_missing_warning">Функции, не перечисленные внутри компонента, работают и без него. Запись экрана (FadRec) использует кодировщик устройства, а не эти файлы.</string>
     <string name="assets_feature_needs_download_ffmpeg">Редактору Faditor нужна загрузка ffmpeg-kit. Добавьте её в разделе «Настройки» > «Диспетчер загрузок».</string>
-    <string name="assets_feature_needs_download_motion">Лаборатории движения нужна загрузка, чтобы обнаруживать движение. Добавьте её в разделе «Настройки» > «Диспетчер загрузок».</string>
-    <string name="assets_feature_needs_download_objects">Для обнаружения объектов нужна загрузка модели RF-DETR. Добавьте её в разделе «Настройки» > «Диспетчер загрузок».</string>
     <string name="assets_detail_installed_size">%1$s МБ на этом устройстве</string>
     <string name="assets_download_hint">%1$s МБ. Требуется подключение к интернету.</string>
     <string name="assets_remove_hint">Освобождает %1$s МБ.</string>
@@ -3833,11 +3320,8 @@
     <string name="duration_unit_minutes">м</string>
     <string name="duration_unit_seconds">с</string>
 
-    <string name="quick_countdown_label">Отсчёт</string>
-    <string name="quick_countdown_desc">Начать запись после отсчёта</string>
 
     <string name="faditor_error_read_video">Не удалось прочитать это видео</string>
-    <string name="faditor_delete_last_segments">Нельзя удалить единственный сегмент</string>
     <string name="faditor_export_settings_title">Настройки экспорта</string>
     <string name="faditor_export_resolution">Разрешение</string>
     <string name="faditor_export_quality">Качество</string>
@@ -3845,12 +3329,7 @@
     <string name="faditor_export_quality_medium">Среднее</string>
     <string name="faditor_export_quality_low">Низкое</string>
 
-    <string name="language_change_later_note">Вы сможете изменить это позже в настройках.</string>
-    <string name="open_settings">Открыть настройки</string>
 
-    <string name="onboarding_human_checkbox1">Я буду использовать FadCam законно и уважать приватность других людей. Если я злоупотреблю приложением, ответственность на мне.</string>
-    <string name="onboarding_human_checkbox2">Мне нужна приватная камера без рекламы. (Обязательно)</string>
-    <string name="onboarding_human_checkbox3">Я принимаю Политику конфиденциальности</string>
 
     <string name="open_source_licenses_title">Лицензии открытого кода</string>
     <string name="open_source_licenses_row_title">Сторонние лицензии</string>
@@ -3862,19 +3341,8 @@
     <string name="open_source_licenses_no_text">Эти условия нельзя распространять, и онлайн-копия не указана.</string>
     <string name="open_source_licenses_footer">Сам FadCam распространяется по лицензии GPL-3.0. Уведомления выше относятся к стороннему коду, на котором он построен.</string>
 
-    <string name="onboarding_dossier_meta">ОТКРЫТЫЙ КОД · БЕЗ РЕКЛАМЫ · БЕЗ ОТСЛЕЖИВАНИЯ</string>
-    <string name="onboarding_feature_bodycam_title">Нательная камера и регистратор</string>
-    <string name="onboarding_feature_bodycam_desc">Носите для личной безопасности и записи без рук.</string>
-    <string name="onboarding_select_language">Выберите предпочитаемый язык приложения.</string>
-    <string name="onboarding_or">ИЛИ</string>
-    <string name="onboarding_and">И</string>
-    <string name="onboarding_intro_line1">мультимедийный рекордер —</string>
-    <string name="onboarding_intro_line2">фоновая запись, экран и трансляция,</string>
-    <string name="onboarding_intro_line3">удалённое управление камерой,</string>
-    <string name="onboarding_intro_line4">открытый код. без рекламы. ваш.</string>
 
     <string name="records_hide_details_title">Скрыть подробности</string>
-    <string name="records_hide_details_desc">Только миниатюры</string>
 
     <string name="motion_lab_analysis_resolution">Разрешение анализатора</string>
     <string name="motion_lab_analysis_resolution_480_hint">Минимальная нагрузка на ЦП. Ловит крупное движение рядом; дальние детали грубее.</string>
@@ -3890,78 +3358,14 @@
     <string name="follow_on_x_sub">Новости и обновления от FadSec Lab</string>
     <string name="whats_new_discord">Присоединяйтесь к нашему Discord</string>
 
-    <string name="torchtimer_label">Таймер автоотключения</string>
-    <string name="torchtimer_desc">Вспышка отключается автоматически через заданное время</string>
-    <string name="torchtimer_off">Выкл</string>
-    <string name="torchtimer_picker_helper">Таймер запускается только при активной вспышке</string>
-    <string name="torchtimer_cancel">Отменить таймер</string>
-    <string name="torchtimer_30s">30 секунд</string>
-    <string name="torchtimer_1m">1 минута</string>
-    <string name="torchtimer_2m">2 минуты</string>
-    <string name="torchtimer_5m">5 минут</string>
-    <string name="torchtimer_10m">10 минут</string>
-    <string name="torchtimer_15m">15 минут</string>
-    <string name="torchtimer_30m">30 минут</string>
-    <string name="torchtimer_1h">1 час</string>
-    <string name="torchtimer_custom_title">Свой таймер</string>
-    <string name="torchtimer_custom_unit_helper">Выберите единицу времени</string>
-    <string name="torchtimer_custom_hint">Введите длительность</string>
-    <string name="torchtimer_custom_minutes_example">Пример: 5 для 5 минут</string>
-    <string name="torchtimer_custom_hours_example">Пример: 2 для 2 часов</string>
-    <string name="torchtimer_custom_apply">Применить</string>
-    <string name="torchtimer_custom_error_positive">Длительность должна быть больше 0</string>
-    <string name="torchtimer_custom_error_invalid">Неверное число</string>
 
-    <string name="fadcam_pro_eyebrow_compare">Что даёт Pro</string>
-    <string name="fadcam_pro_eyebrow_offer">Предложение</string>
-    <string name="fadcam_pro_eyebrow_benefits">Включено</string>
-    <string name="fadcam_pro_owned_title">У вас %1$s</string>
     <string name="fadcam_pro_owned_subtitle">Это приложение уже разблокировано. Вот что в нём активно — и что добавляют другие уровни.</string>
-    <string name="fadcam_pro_owned_active">Активно</string>
-    <string name="fadcam_pro_owned_cta">Активно на этом устройстве</string>
     <string name="fadcam_pro_owned_note">Спасибо за поддержку проекта. Есть вопросы или проблемы? Пишите в Discord в любое время.</string>
-    <string name="fadcam_pro_other_tiers">Другие уровни</string>
-    <string name="fadcam_pro_offer_badge">Бесплатно в бета-версии</string>
-    <string name="fadcam_pro_offer_price">Пожизненный доступ · $49 один раз</string>
     <string name="fadcam_pro_offer_after_beta">Один платёж — все будущие обновления включены.</string>
-    <string name="fadcam_pro_feature_everything_desc">Все функции бесплатного приложения без изменений.</string>
-    <string name="fadcam_pro_feature_notification_icon_desc">Заменить значок уведомления о записи на нейтральный.</string>
-    <string name="fadcam_pro_feature_user_icon_desc">Загрузите собственный значок приложения.</string>
-    <string name="fadcam_pro_feature_app_name_desc">Переименуйте приложение и его название как угодно.</string>
-    <string name="fadcam_pro_feature_faddrive_desc">Резервируйте записи в собственное облачное хранилище.</string>
-    <string name="fadcam_pro_feature_disguise">Замаскированное приложение</string>
-    <string name="fadcam_pro_feature_disguise_desc">FadCam под видом калькулятора, заметок или погоды.</string>
-    <string name="fadcam_pro_feature_updates">Ранний доступ к новым сборкам</string>
-    <string name="fadcam_pro_feature_updates_desc">Получайте релизы до публичного выхода.</string>
-    <string name="fadcam_pro_feature_support">Прямая поддержка разработчика</string>
-    <string name="fadcam_pro_feature_support_desc">Задавайте вопросы и сообщайте о проблемах в Discord.</string>
-    <string name="fadcam_pro_feature_no_ads">Без рекламы и отслеживания</string>
-    <string name="fadcam_pro_feature_no_ads_desc">Так во всех уровнях, включая бесплатный.</string>
-    <string name="fadcam_pro_chip_updates">Обновления навсегда</string>
-    <string name="fadcam_pro_chip_support">Поддержка в Discord</string>
-    <string name="fadcam_pro_chip_discreet">Дискретность по умолчанию</string>
-    <string name="fadcam_pro_price_pill">разово</string>
     <string name="fadcam_pro_price_note">Все три приложения · обновления навсегда</string>
-    <string name="fadcam_pro_feature_notes">Приложение заметок</string>
     <string name="fadcam_pro_feature_notes_desc">FadCam под видом обычных заметок.</string>
-    <string name="fadcam_pro_feature_calc">Приложение калькулятора</string>
     <string name="fadcam_pro_feature_calc_desc">FadCam под видом работающего калькулятора.</string>
-    <string name="fadcam_pro_feature_weather">Приложение погоды</string>
     <string name="fadcam_pro_feature_weather_desc">FadCam под видом приложения погоды.</string>
-    <string name="fadcam_pro_discord_button">Поддержка в Discord</string>
-    <string name="fadcam_pro_claim_title">Видеорекордер №1 для фоновой записи</string>
-    <string name="fadcam_pro_claim_body">Построено на устойчивом к сбоям конвейере Hybrid MP4: убейте приложение, разрядите батарею — запись всё равно воспроизведётся.</string>
-    <string name="fadcam_pro_tile_hybrid_body">Не повреждается</string>
-    <string name="fadcam_pro_tile_background">Фон</string>
-    <string name="fadcam_pro_tile_background_body">Пишет при блокировке</string>
-    <string name="fadcam_pro_tile_open">Открытый код</string>
-    <string name="fadcam_pro_tile_open_body">Код открыт</string>
-    <string name="fadcam_pro_privacy_title">Приватность по умолчанию</string>
-    <string name="fadcam_pro_privacy_body">Ни рекламы, ни трекеров, ни аккаунтов. Записи остаются на вашем телефоне — а устойчивый к сбоям конвейер Hybrid MP4 сохраняет их воспроизводимыми, даже если приложение убито или батарея села.</string>
-    <string name="fadcam_pro_privacy_offline">Полностью работает офлайн</string>
-    <string name="fadcam_pro_privacy_no_ads">Без рекламы, отслеживания и аналитики</string>
-    <string name="fadcam_pro_privacy_open">Открытый код — каждая строка публична</string>
-    <string name="fadcam_pro_entry_point_soon">Скоро: у Заметок, Калькулятора и Погоды появятся собственные скрытые точки входа, чтобы камера открывалась прямо из маскировки.</string>
     <string name="watermark_disabled_message" translatable="false">Водяной знак отключён (водяной знак не будет появляться в записях).</string>
     <string name="helper_app_icon_option" translatable="false">Выберите альтернативный значок запуска.</string>
     <string name="setting_microphone">Микрофон</string>

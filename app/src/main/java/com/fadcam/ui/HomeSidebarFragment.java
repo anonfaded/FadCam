@@ -472,7 +472,7 @@ public class HomeSidebarFragment extends DialogFragment {
                     if (cm != null) {
                         cm.setPrimaryClip(android.content.ClipData.newPlainText("FadCam app info", infoText));
                     }
-                    android.widget.Toast.makeText(requireContext(), "Copied", android.widget.Toast.LENGTH_SHORT).show();
+                    android.widget.Toast.makeText(requireContext(), getString(R.string.copied_to_clipboard), android.widget.Toast.LENGTH_SHORT).show();
                 } catch (Exception e) {
                     FLog.w("HomeSidebar", "Copy failed", e);
                 }

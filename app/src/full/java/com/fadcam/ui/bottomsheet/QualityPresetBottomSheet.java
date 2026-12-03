@@ -101,7 +101,7 @@ public class QualityPresetBottomSheet extends BottomSheetDialogFragment {
         
         // Check if preset changed
         if (selectedPreset == currentPreset) {
-            Toast.makeText(getContext(), "Quality already set to " + selectedPreset.getDisplayName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getString(R.string.remote_quality_already_set, selectedPreset.getDisplayName()), Toast.LENGTH_SHORT).show();
             dismiss();
             return;
         }
@@ -118,11 +118,11 @@ public class QualityPresetBottomSheet extends BottomSheetDialogFragment {
         // Only show "restart recording" if recording is active
         if (manager.isRecording()) {
             Toast.makeText(getContext(), 
-                "Quality updated to " + selectedPreset.getDisplayName() + ". Restart recording to apply.", 
+                getString(R.string.remote_quality_updated_restart, selectedPreset.getDisplayName()), 
                 Toast.LENGTH_LONG).show();
         } else {
             Toast.makeText(getContext(), 
-                "Quality updated to " + selectedPreset.getDisplayName() + ".", 
+                getString(R.string.remote_quality_updated, selectedPreset.getDisplayName()), 
                 Toast.LENGTH_SHORT).show();
         }
         

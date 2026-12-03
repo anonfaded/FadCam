@@ -106,8 +106,8 @@ public class MiniAppInfoBottomSheetFragment extends BottomSheetDialogFragment {
                 break;
 
             default:
-                if (titleTv != null) titleTv.setText("Mini App");
-                if (descTv != null) descTv.setText("Learn more about this upcoming feature");
+                if (titleTv != null) titleTv.setText(R.string.mini_app_default_title);
+                if (descTv != null) descTv.setText(R.string.mini_app_learn_more_upcoming);
         }
     }
 

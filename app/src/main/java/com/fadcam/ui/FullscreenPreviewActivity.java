@@ -1217,7 +1217,7 @@ public class FullscreenPreviewActivity extends AppCompatActivity {
         startService(switchIntent);
 
         Toast.makeText(this,
-                "Switching to " + (targetType == CameraType.FRONT ? "front" : "rear") + " camera...",
+                getString(R.string.home_switching_to_camera, getString(targetType == CameraType.FRONT ? R.string.camera_front : R.string.camera_rear)),
                 Toast.LENGTH_SHORT).show();
         updateMirrorButtonVisibilityAndState();
         rootLayout.postDelayed(this::updateMirrorButtonVisibilityAndState, 700);

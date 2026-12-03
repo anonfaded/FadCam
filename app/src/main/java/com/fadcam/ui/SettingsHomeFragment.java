@@ -833,12 +833,11 @@ public class SettingsHomeFragment extends BaseFragment {
 
     /**
      * FadCam is not distributed on Google Play, so there is no store listing to rate. The
-     * review row opens the project's Google Form instead, behind a confirmation so the
-     * browser jump is expected.
+     * review row opens the project's Google Form inside the app, in {@link WebViewActivity},
+     * so the user never leaves FadCam unless they choose to via the overflow menu.
      */
     private void launchReview() {
-        confirmExternalLink(R.string.review_dialog_title, R.string.review_dialog_body,
-                "https://forms.gle/DvUoc1v9kB2bkFiS6");
+        openInAppBrowser(getString(R.string.review_dialog_title), "https://forms.gle/DvUoc1v9kB2bkFiS6");
     }
 
     /**
@@ -849,32 +848,23 @@ public class SettingsHomeFragment extends BaseFragment {
         String url = com.fadcam.BuildConfig.LITE_EDITION
                 ? "https://github.com/anonfaded/FadCam-Lite/issues"
                 : "https://github.com/anonfaded/FadCam/issues";
-        confirmExternalLink(R.string.report_dialog_title, R.string.report_dialog_body, url);
+        openInAppBrowser(getString(R.string.report_dialog_title), url);
     }
 
     /**
-     * Explains where a link goes before leaving the app. Both destinations are outside the
-     * app (a Google Form, and GitHub), so a one-tap jump into the browser is jarring.
-     *
-     * <p>Uses the shared confirmation bottom sheet rather than an AlertDialog so it matches
-     * the theming of every other confirmation in the app (Records uses the same sheet for
-     * delete). Not destructive: leaving the app is not a data loss, so the action row keeps
-     * the normal styling instead of the red delete tint.
+     * Opens a FadCam-owned link inside the app. These pages are part of the product
+     * (feedback form, issue tracker), so an in-app browser is less jarring than handing
+     * the user off to whichever browser is installed. {@link WebViewActivity} exposes an
+     * overflow action for the user who does want the real browser.
      */
-    private void confirmExternalLink(int titleRes, int bodyRes, String url) {
-        InputActionBottomSheetFragment sheet = InputActionBottomSheetFragment.newConfirm(
-                getString(titleRes),
-                getString(R.string.dialog_continue),
-                "",
-                R.drawable.ic_open_in_new,
-                getString(bodyRes),
-                false);
-        sheet.setCallbacks(new InputActionBottomSheetFragment.Callbacks() {
-            @Override public void onImportConfirmed(org.json.JSONObject json) { /* not used */ }
-            @Override public void onResetConfirmed() { openUrl(url); }
-        });
-        sheet.show(getParentFragmentManager(), "external_link_confirm_sheet");
+    private void openInAppBrowser(String title, String url) {
+        android.content.Intent intent =
+                new android.content.Intent(requireContext(), WebViewActivity.class);
+        intent.putExtra(WebViewActivity.EXTRA_URL, url);
+        intent.putExtra(WebViewActivity.EXTRA_TITLE, title);
+        startActivity(intent);
     }
+
 
     /** Open the README dialog. */
     private void openReadmeDialog() {

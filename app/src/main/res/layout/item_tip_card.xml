@@ -57,7 +57,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:text="Long press preview to disable it."
+            android:text="@string/tip_long_press_preview"
             android:textColor="?attr/pickerTextPrimary"
             android:textSize="16sp"
             android:gravity="center"

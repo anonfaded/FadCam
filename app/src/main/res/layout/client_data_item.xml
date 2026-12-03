@@ -57,7 +57,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Data Served"
+                android:text="@string/remote_data_served"
                 android:textSize="11sp"
                 android:textColor="@android:color/darker_gray" />
 

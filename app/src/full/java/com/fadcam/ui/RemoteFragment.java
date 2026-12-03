@@ -117,14 +117,6 @@ public class RemoteFragment extends BaseFragment {
     private TextView e2eEncryptionStatus;
     
     // Usage Reporting Status Card
-    private LinearLayout usageReportingWarningCard;
-    private TextView usageWarningTitle;
-    private com.fadcam.ui.utils.AnimatedTextView usageWarningMessage;
-    private com.fadcam.ui.utils.AnimatedTextView usageWarningBytes;
-    private com.fadcam.ui.utils.AnimatedTextView usageWarningFailures;
-    private TextView usageTestLink;
-    private ImageView usageWarningIcon;
-    private String lastUsageReportingError = null;
     
     // Streaming Mode Selector UI
     private LinearLayout streamingModeRow;
@@ -290,24 +282,7 @@ public class RemoteFragment extends BaseFragment {
         }
         
         // Initialize Usage Reporting Warning Card
-        usageReportingWarningCard = view.findViewById(R.id.usage_reporting_warning_card);
-        usageWarningTitle = view.findViewById(R.id.usage_warning_title);
-        usageWarningMessage = view.findViewById(R.id.usage_warning_message);
-        usageWarningIcon = view.findViewById(R.id.usage_warning_icon);
-        usageWarningBytes = view.findViewById(R.id.usage_warning_bytes);
-        usageWarningFailures = view.findViewById(R.id.usage_warning_failures);
-        usageTestLink = view.findViewById(R.id.usage_warning_test_link);
         
-        // Set up retry button (replaces test link) - hidden by default, shown only on error
-        if (usageTestLink != null) {
-            usageTestLink.setText("Retry");
-            usageTestLink.setVisibility(View.GONE);  // Hidden until error occurs
-            usageTestLink.setOnClickListener(v -> {
-                FLog.d(TAG, "User tapped Retry for usage reporting");
-                // Note: retryUsageReporting() has been removed; usage reporting moved to relay server
-                Toast.makeText(requireContext(), "Retrying usage reporting...", Toast.LENGTH_SHORT).show();
-            });
-        }
         
         // Initialize Streaming Mode Selector
         streamingModeRow = view.findViewById(R.id.streaming_mode_row);
@@ -575,7 +550,7 @@ public class RemoteFragment extends BaseFragment {
         requireContext().bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
         
         streamStartTime = System.currentTimeMillis();
-        Toast.makeText(requireContext(), "Stream server starting...", Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), getString(R.string.remote_stream_starting), Toast.LENGTH_SHORT).show();
     }
     
     private void stopStreaming() {
@@ -599,7 +574,7 @@ public class RemoteFragment extends BaseFragment {
         RemoteStreamManager.getInstance().setStreamingEnabled(false);
         
         streamStartTime = 0;
-        Toast.makeText(requireContext(), "Stream server stopped", Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), getString(R.string.remote_stream_stopped), Toast.LENGTH_SHORT).show();
         updateUI();
     }
     
@@ -904,7 +879,7 @@ public class RemoteFragment extends BaseFragment {
                     requireContext());
             
             if (cloudViewers == 0) {
-                Toast.makeText(requireContext(), "No cloud viewers connected", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.remote_no_cloud_viewers), Toast.LENGTH_SHORT).show();
             } else {
                 // Show a simple info toast for cloud mode (privacy-preserving)
                 String message = String.format(java.util.Locale.US, 
@@ -921,7 +896,7 @@ public class RemoteFragment extends BaseFragment {
         List<String> clientIPs = manager.getConnectedClientIPs();
         
         if (clientIPs.isEmpty()) {
-            Toast.makeText(requireContext(), "No clients connected", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), getString(R.string.remote_no_clients), Toast.LENGTH_SHORT).show();
             return;
         }
         
@@ -1184,14 +1159,14 @@ public class RemoteFragment extends BaseFragment {
             public void onInputConfirmed(String password) {
                 if (password == null || password.trim().isEmpty()) {
                     Toast.makeText(requireContext(),
-                            "Password cannot be empty", Toast.LENGTH_SHORT).show();
+                            getString(R.string.remote_password_required), Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 String userUuid = cloudAuthManager.getUserId();
                 if (userUuid == null || userUuid.isEmpty()) {
                     Toast.makeText(requireContext(),
-                            "Link your FadSec ID account first", Toast.LENGTH_SHORT).show();
+                            getString(R.string.remote_link_account_first), Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -1206,7 +1181,7 @@ public class RemoteFragment extends BaseFragment {
                             if (getActivity() != null) {
                                 getActivity().runOnUiThread(() ->
                                         Toast.makeText(requireContext(),
-                                                "Set up E2E encryption in the FadCam dashboard first, then re-link this device",
+                                                getString(R.string.remote_e2e_setup_in_dashboard),
                                                 Toast.LENGTH_LONG).show());
                             }
                             return;
@@ -1219,7 +1194,7 @@ public class RemoteFragment extends BaseFragment {
                             getActivity().runOnUiThread(() -> {
                                 updateE2EStatusLabel();
                                 Toast.makeText(requireContext(),
-                                        "E2E encryption configured", Toast.LENGTH_SHORT).show();
+                                        getString(R.string.remote_e2e_configured), Toast.LENGTH_SHORT).show();
                             });
                         }
                     } catch (SecurityException e) {
@@ -1228,7 +1203,7 @@ public class RemoteFragment extends BaseFragment {
                         if (getActivity() != null) {
                             getActivity().runOnUiThread(() ->
                                     Toast.makeText(requireContext(),
-                                            "Incorrect password — please try again",
+                                            getString(R.string.remote_e2e_wrong_password),
                                             Toast.LENGTH_LONG).show());
                         }
                     } catch (Exception e) {
@@ -1236,7 +1211,7 @@ public class RemoteFragment extends BaseFragment {
                         if (getActivity() != null) {
                             getActivity().runOnUiThread(() ->
                                     Toast.makeText(requireContext(),
-                                            "Setup failed: " + e.getMessage(),
+                                            getString(R.string.remote_e2e_setup_failed, e.getMessage()),
                                             Toast.LENGTH_LONG).show());
                         }
                     }
@@ -1290,7 +1265,7 @@ public class RemoteFragment extends BaseFragment {
                     int timeoutMinutes = parseTimeoutMinutes(selectedId);
                     authManager.setAutoLockTimeout(timeoutMinutes);
                     
-                    Toast.makeText(requireContext(), "Auto-lock timeout set to: " + displayText, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), getString(R.string.remote_autolock_set, displayText), Toast.LENGTH_SHORT).show();
                 }
             }
         );
@@ -1520,7 +1495,7 @@ public class RemoteFragment extends BaseFragment {
                 showUnlinkConfirmation();
             } else if ("copy_id".equals(selectedId)) {
                 copyToClipboard(cloudAuthManager.getDeviceId());
-                Toast.makeText(requireContext(), "Device ID copied", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.remote_device_id_copied), Toast.LENGTH_SHORT).show();
             }
         });
         
@@ -1841,98 +1816,7 @@ public class RemoteFragment extends BaseFragment {
         }
     }
     
-    /**
-     * Update usage reporting card with real-time status.
-     * Card always visible for cockpit-style monitoring.
-     * Shows bytes reported, failure count, and status with color coding.
-     */
-    private void updateUsageReportingCard(String message, String statusIcon, long bytesReported, int failureCount) {
-        if (usageReportingWarningCard == null) {
-            return;
-        }
-        
-        // Store state for comparison
-        String stateKey = message + "|" + statusIcon + "|" + bytesReported + "|" + failureCount;
-        if (stateKey.equals(lastUsageReportingError)) {
-            return;  // No change, skip update
-        }
-        lastUsageReportingError = stateKey;
-        
-        // Always show card for monitoring (not just errors)
-        usageReportingWarningCard.setVisibility(View.VISIBLE);
-        
-        // Update status message with animated text transition
-        if (usageWarningMessage != null) {
-            usageWarningMessage.animateSlot(message, 400);
-        }
-        
-        // Update metrics
-        if (usageWarningBytes != null) {
-            usageWarningBytes.animateSlot(formatBytes(bytesReported), 400);
-        }
-        if (usageWarningFailures != null) {
-            String failureDisplay = failureCount == 0 ? "No errors" : failureCount + "/50 errors";
-            usageWarningFailures.animateSlot(failureDisplay, 400);
-        }
-        
-        // Show retry button only on error
-        if (usageTestLink != null) {
-            usageTestLink.setVisibility("error".equals(statusIcon) ? View.VISIBLE : View.GONE);
-        }
-        
-        // Update title and colors based on status
-        if (usageWarningTitle != null) {
-            if ("success".equals(statusIcon)) {
-                usageWarningTitle.setText("Cloud Usage (Active)");
-                usageWarningTitle.setTextColor(0xFF2E7D32);  // Green
-            } else if ("error".equals(statusIcon)) {
-                usageWarningTitle.setText("Cloud Usage (Error)");
-                usageWarningTitle.setTextColor(0xFFCC0000);  // Red
-            } else if ("retry".equals(statusIcon)) {
-                usageWarningTitle.setText("Cloud Usage (Retrying)");
-                usageWarningTitle.setTextColor(0xFFFF6F00);  // Orange
-            } else {
-                usageWarningTitle.setText("Cloud Usage");
-                usageWarningTitle.setTextColor(0xFFFFAA44);  // Amber
-            }
-        }
-        
-        // Update icon colors based on status type
-        if ("error".equals(statusIcon)) {
-            if (usageWarningIcon != null) setImageTintColor(usageWarningIcon, 0xFFCC0000); // Red
-        } else if ("retry".equals(statusIcon)) {
-            if (usageWarningIcon != null) setImageTintColor(usageWarningIcon, 0xFFFF6F00); // Deep Orange
-        } else if ("success".equals(statusIcon)) {
-            if (usageWarningIcon != null) setImageTintColor(usageWarningIcon, 0xFF2E7D32); // Green
-        } else {
-            if (usageWarningIcon != null) setImageTintColor(usageWarningIcon, 0xFFFFAA44); // Amber
-        }
-    }
     
-    /**
-     * Format bytes to human-readable format (B, KB, MB, GB)
-     */
-    private String formatBytes(long bytes) {
-        if (bytes < 1024) {
-            return bytes + " B";
-        } else if (bytes < 1024 * 1024) {
-            return DisplayLocale.digits(String.format(DisplayLocale.get(requireContext()), "%.2f KB", bytes / 1024.0), requireContext());
-        } else if (bytes < 1024 * 1024 * 1024) {
-            return DisplayLocale.digits(String.format(DisplayLocale.get(requireContext()), "%.2f MB", bytes / (1024.0 * 1024.0)), requireContext());
-        } else {
-            return DisplayLocale.digits(String.format(DisplayLocale.get(requireContext()), "%.2f GB", bytes / (1024.0 * 1024.0 * 1024.0)), requireContext());
-        }
-    }
     
-    /**
-     * Set image tint color with broad Android API compatibility
-     */
-    private void setImageTintColor(ImageView imageView, int color) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            imageView.setImageTintList(android.content.res.ColorStateList.valueOf(color));
-        } else {
-            imageView.setColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN);
-        }
-    }
 }
 

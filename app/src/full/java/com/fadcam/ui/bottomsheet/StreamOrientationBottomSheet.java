@@ -98,7 +98,7 @@ public class StreamOrientationBottomSheet extends BottomSheetDialogFragment {
         
         // Check if orientation changed
         if (selectedOrientation == currentOrientation) {
-            Toast.makeText(getContext(), "Orientation already set to " + selectedOrientation.getDisplayName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getString(R.string.remote_orientation_already_set, selectedOrientation.getDisplayName()), Toast.LENGTH_SHORT).show();
             dismiss();
             return;
         }
@@ -113,7 +113,7 @@ public class StreamOrientationBottomSheet extends BottomSheetDialogFragment {
         manager.setStreamOrientation(selectedOrientation, requireContext());
         
         Toast.makeText(getContext(), 
-            "Stream orientation updated to " + selectedOrientation.getDisplayName() + ".", 
+            getString(R.string.remote_orientation_updated, selectedOrientation.getDisplayName()), 
             Toast.LENGTH_SHORT).show();
         
         dismiss();

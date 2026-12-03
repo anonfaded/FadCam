@@ -323,7 +323,7 @@ public class FadRecHomeFragment extends HomeFragment {
                         // Show toast to user
                         if (isAdded()) {
                             android.widget.Toast.makeText(getContext(), 
-                                "Overlay permission required for floating controls", 
+                                getString(R.string.fadrec_overlay_permission_required), 
                                 android.widget.Toast.LENGTH_SHORT).show();
                         }
                     }
@@ -1087,7 +1087,7 @@ public class FadRecHomeFragment extends HomeFragment {
         
         if (!mediaProjectionHelper.isAvailable()) {
             Toast.makeText(requireContext(), 
-                "Screen recording not available on this device", 
+                getString(R.string.fadrec_screen_recording_unavailable), 
                 Toast.LENGTH_SHORT).show();
             return;
         }
@@ -1126,13 +1126,13 @@ public class FadRecHomeFragment extends HomeFragment {
                 screenCapturePermissionLauncher.launch(permissionIntent);
             } else {
                 Toast.makeText(requireContext(), 
-                    "Failed to create screen capture intent", 
+                    getString(R.string.fadrec_screen_capture_intent_failed), 
                     Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             FLog.e(TAG, "Error requesting screen recording permission", e);
             Toast.makeText(requireContext(), 
-                "Error starting screen recording", 
+                getString(R.string.fadrec_screen_recording_start_failed), 
                 Toast.LENGTH_SHORT).show();
         }
     }
@@ -1352,7 +1352,7 @@ public class FadRecHomeFragment extends HomeFragment {
                             pendingPreviewOnlyPermission = false;
                             pendingPreviewOpenUntilSurfaceReady = false;
                             updateUIForRecordingState();
-                            Toast.makeText(context, "Screen recording permission denied", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, getString(R.string.fadrec_screen_recording_permission_denied), Toast.LENGTH_SHORT).show();
                             break;
                             
                         case Constants.ACTION_PAUSE_SCREEN_RECORDING:
@@ -1555,7 +1555,7 @@ public class FadRecHomeFragment extends HomeFragment {
 
         // Content description reflects the CURRENT selection (not a static hint).
         if (isRecordingActive) {
-            buttonFadRecMute.setContentDescription("Toggle mute (during recording)");
+            buttonFadRecMute.setContentDescription(getString(R.string.fadrec_toggle_mute_desc));
         } else if (Constants.AUDIO_SOURCE_NONE.equals(audioSource)) {
             buttonFadRecMute.setContentDescription(getString(R.string.fadrec_audio_source_none));
         } else if (Constants.AUDIO_SOURCE_INTERNAL.equals(audioSource)) {

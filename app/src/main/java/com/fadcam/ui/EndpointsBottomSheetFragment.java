@@ -96,7 +96,7 @@ public class EndpointsBottomSheetFragment extends BottomSheetDialogFragment {
         copyButton.setOnClickListener(v -> {
             if (!fullUrl.contains("not active")) {
                 copyToClipboard(fullUrl);
-                Toast.makeText(requireContext(), "Copied: " + endpoint, Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.copied_endpoint, endpoint), Toast.LENGTH_SHORT).show();
             }
         });
 

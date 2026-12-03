@@ -316,7 +316,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
             );
             Toast.makeText(
                 this,
-                "Error: Video URI not found",
+                getString(R.string.player_error_no_uri),
                 Toast.LENGTH_LONG
             ).show();
             finish();
@@ -1571,7 +1571,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
             FLog.e(TAG, "Error initializing player for URI: " + videoUri, e);
             Toast.makeText(
                 this,
-                "Error playing video",
+                getString(R.string.player_error_playing),
                 Toast.LENGTH_SHORT
             ).show();
             finish(); // Close activity if player fails to initialize

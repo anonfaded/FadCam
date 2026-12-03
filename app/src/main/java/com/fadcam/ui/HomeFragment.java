@@ -2570,7 +2570,7 @@ public class HomeFragment extends BaseFragment {
             new com.google.android.material.dialog.MaterialAlertDialogBuilder(
                 requireContext()
             )
-            .setTitle("Recording Failed")
+            .setTitle(getString(R.string.home_recording_failed_title))
             .setMessage(fullErrorMessage)
             .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
             .setNeutralButton("Copy Error", (dialog, which) -> {
@@ -2586,7 +2586,7 @@ public class HomeFragment extends BaseFragment {
                 clipboard.setPrimaryClip(clip);
                 android.widget.Toast.makeText(
                     getContext(),
-                    "Error copied to clipboard",
+                    getString(R.string.home_error_copied),
                     android.widget.Toast.LENGTH_SHORT
                 ).show();
             })
@@ -9120,7 +9120,7 @@ public class HomeFragment extends BaseFragment {
             }
             setHintVisibilityAnimated(true);
             if (isVisible() && !isHidden()) {
-                Toast.makeText(requireContext(), "Preview could not start. Try long-press again.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.home_preview_failed), Toast.LENGTH_SHORT).show();
             }
         };
         previewOnlyStartHandler.postDelayed(
@@ -9534,7 +9534,7 @@ public class HomeFragment extends BaseFragment {
             FLog.e(TAG, "Error sending STOP intent: ", e);
             Toast.makeText(
                 getContext(),
-                "Error stop svc",
+                getString(R.string.home_error_stop_service),
                 Toast.LENGTH_SHORT
             ).show();
             resetUIButtonsToIdleState();
@@ -9585,7 +9585,7 @@ public class HomeFragment extends BaseFragment {
                 getActivity().startService(switchIntent);
             } else {
                 FLog.e(TAG, "Activity context is null, cannot send camera switch intent");
-                Toast.makeText(getContext(), "Error: Cannot access activity context", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), getString(R.string.home_error_no_activity_context), Toast.LENGTH_SHORT).show();
                 isCameraSwitchInProgress = false;
                 return;
             }
@@ -9593,7 +9593,7 @@ public class HomeFragment extends BaseFragment {
             // Show feedback - keep button ENABLED so user can see it's responsive
             vibrateTouch();
             Toast.makeText(getContext(),
-                    "Switching to " + (targetType == CameraType.FRONT ? "front" : "rear") + " camera...",
+                    getString(R.string.home_switching_to_camera, getString(targetType == CameraType.FRONT ? R.string.camera_front : R.string.camera_rear)),
                     Toast.LENGTH_SHORT).show();
             FLog.d(TAG, "Camera switch intent sent, button stays enabled for responsiveness");
         } else {
@@ -10307,7 +10307,7 @@ public class HomeFragment extends BaseFragment {
             }
 
             if (currentId == null) {
-                Toast.makeText(requireContext(), "No torch available", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.home_no_torch), Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -10336,7 +10336,7 @@ public class HomeFragment extends BaseFragment {
                 editor.apply();
 
                 FLog.d(TAG, "Saved torch settings - Both: " + "both".equals(sel) + ", Source: " + sel + ", CameraId: " + torchIdToSave);
-                Toast.makeText(requireContext(), "Torch: " + sel, Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.home_torch_set, sel), Toast.LENGTH_SHORT).show();
             });
 
             com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
@@ -10518,7 +10518,7 @@ public class HomeFragment extends BaseFragment {
                         );
                         Toast.makeText(
                             getContext(),
-                            "Error opening trash (container not found).",
+                            getString(R.string.home_error_trash_container),
                             Toast.LENGTH_SHORT
                         ).show();
                         return true; // Consume click but don't proceed
@@ -10534,7 +10534,7 @@ public class HomeFragment extends BaseFragment {
                     FLog.e(TAG, "Manual navigation to TrashFragment failed.", e);
                     Toast.makeText(
                         getContext(),
-                        "Error opening trash.",
+                        getString(R.string.home_error_trash),
                         Toast.LENGTH_SHORT
                     ).show();
                 }
