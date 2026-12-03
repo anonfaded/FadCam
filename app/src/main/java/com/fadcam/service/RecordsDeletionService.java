@@ -177,7 +177,7 @@ public class RecordsDeletionService extends Service {
         if (customTreeUri != null) {
             intent.putExtra(EXTRA_CUSTOM_TREE_URI, customTreeUri);
         }
-        ContextCompat.startForegroundService(context, intent);
+        context.startForegroundService(intent);
     }
 
     public static void acknowledgeCompletion(

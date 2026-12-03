@@ -26,7 +26,7 @@ public class TorchToggleReceiver extends BroadcastReceiver {
             // Use a foreground service start to prevent app from opening
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 FLog.d(TAG, "Starting foreground service for torch toggle");
-                context.startForegroundService(torchIntent);
+                androidx.core.content.ContextCompat.startForegroundService(context, torchIntent);
             } else {
                 FLog.d(TAG, "Starting service for torch toggle");
                 context.startService(torchIntent);

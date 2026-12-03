@@ -215,7 +215,7 @@ public class FileOperationService extends Service implements FileOperationManage
         intent.putExtra(EXTRA_SOURCE_URI, sourceUri.toString());
         intent.putExtra(EXTRA_FILE_NAME, fileName);
         intent.putExtra(EXTRA_DISPLAY_NAME, displayName);
-        context.startForegroundService(intent);
+        androidx.core.content.ContextCompat.startForegroundService(context, intent);
     }
     
     public static void startMoveToGallery(Context context, Uri sourceUri, String fileName, String displayName) {
@@ -224,7 +224,7 @@ public class FileOperationService extends Service implements FileOperationManage
         intent.putExtra(EXTRA_SOURCE_URI, sourceUri.toString());
         intent.putExtra(EXTRA_FILE_NAME, fileName);
         intent.putExtra(EXTRA_DISPLAY_NAME, displayName);
-        context.startForegroundService(intent);
+        androidx.core.content.ContextCompat.startForegroundService(context, intent);
     }
     
     public static void startDeleteFile(Context context, Uri sourceUri, String fileName, String displayName) {
@@ -233,7 +233,7 @@ public class FileOperationService extends Service implements FileOperationManage
         intent.putExtra(EXTRA_SOURCE_URI, sourceUri.toString());
         intent.putExtra(EXTRA_FILE_NAME, fileName);
         intent.putExtra(EXTRA_DISPLAY_NAME, displayName);
-        context.startForegroundService(intent);
+        androidx.core.content.ContextCompat.startForegroundService(context, intent);
     }
     
     public static void startRestoreFile(Context context, Uri sourceUri, String fileName, String displayName) {
@@ -242,6 +242,6 @@ public class FileOperationService extends Service implements FileOperationManage
         intent.putExtra(EXTRA_SOURCE_URI, sourceUri.toString());
         intent.putExtra(EXTRA_FILE_NAME, fileName);
         intent.putExtra(EXTRA_DISPLAY_NAME, displayName);
-        context.startForegroundService(intent);
+        androidx.core.content.ContextCompat.startForegroundService(context, intent);
     }
 }

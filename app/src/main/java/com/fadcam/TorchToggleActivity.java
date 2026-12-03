@@ -40,7 +40,7 @@ public class TorchToggleActivity extends Activity {
 
             // Start the appropriate service
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                startForegroundService(intent);
+                androidx.core.content.ContextCompat.startForegroundService(this, intent);
             } else {
                 startService(intent);
             }

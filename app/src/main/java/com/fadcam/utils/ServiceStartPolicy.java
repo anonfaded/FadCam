@@ -23,7 +23,7 @@ public final class ServiceStartPolicy {
         final boolean foreground = isForegroundStartAction(action);
         FLog.d(TAG, "dispatch action=" + action + ", mode=" + (foreground ? "foreground" : "service"));
         if (foreground && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            context.startForegroundService(intent);
+            androidx.core.content.ContextCompat.startForegroundService(context, intent);
         } else {
             context.startService(intent);
         }

@@ -143,7 +143,7 @@ public class AssetDownloadService extends Service {
         Intent intent = new Intent(context, AssetDownloadService.class);
         intent.setAction(action);
         intent.putExtra(EXTRA_ASSET, asset.id);
-        context.startForegroundService(intent);
+        androidx.core.content.ContextCompat.startForegroundService(context, intent);
     }
 
     @Override

@@ -67,7 +67,7 @@ public class RecordingStartActivity extends Activity {
                 Intent startDualIntent = new Intent(this, DualCameraRecordingService.class);
                 startDualIntent.setAction(Constants.INTENT_ACTION_START_DUAL_RECORDING);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    ContextCompat.startForegroundService(this, startDualIntent);
+                    startForegroundService(startDualIntent);
                 } else {
                     startService(startDualIntent);
                 }
@@ -76,7 +76,7 @@ public class RecordingStartActivity extends Activity {
                 Intent startIntent = new Intent(this, RecordingService.class);
                 startIntent.setAction(Constants.INTENT_ACTION_START_RECORDING);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    ContextCompat.startForegroundService(this, startIntent);
+                    startForegroundService(startIntent);
                 } else {
                     startService(startIntent);
                 }

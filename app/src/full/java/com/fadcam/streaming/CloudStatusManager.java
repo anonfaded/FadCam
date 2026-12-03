@@ -717,7 +717,7 @@ public class CloudStatusManager {
                         context, com.fadcam.services.TorchService.class);
                 intent.setAction(com.fadcam.Constants.INTENT_ACTION_TOGGLE_TORCH);
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                    context.startForegroundService(intent);
+                    androidx.core.content.ContextCompat.startForegroundService(context, intent);
                 } else {
                     context.startService(intent);
                 }
@@ -785,7 +785,7 @@ public class CloudStatusManager {
                 alarmIntent.putExtra("sound", soundFile);
                 alarmIntent.putExtra("duration_ms", durationMs);
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                    context.startForegroundService(alarmIntent);
+                    androidx.core.content.ContextCompat.startForegroundService(context, alarmIntent);
                 } else {
                     context.startService(alarmIntent);
                 }

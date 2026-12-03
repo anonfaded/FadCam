@@ -342,7 +342,7 @@ public class FloatingControlsService extends Service {
     private void startAnnotations() {
         Intent intent = new Intent(this, AnnotationService.class);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent);
+            androidx.core.content.ContextCompat.startForegroundService(this, intent);
         } else {
             startService(intent);
         }

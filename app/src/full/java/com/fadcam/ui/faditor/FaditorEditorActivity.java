@@ -2984,7 +2984,7 @@ public class FaditorEditorActivity extends AppCompatActivity {
                 exportServiceConnection, BIND_AUTO_CREATE);
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            startForegroundService(serviceIntent);
+            androidx.core.content.ContextCompat.startForegroundService(this, serviceIntent);
         } else {
             startService(serviceIntent);
         }
