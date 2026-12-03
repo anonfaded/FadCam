@@ -663,20 +663,28 @@
     <plurals name="trash_auto_delete_info_days">
         <item quantity="one">Элементы автоматически удаляются через %1$d день.</item>
         <item quantity="other">Элементы автоматически удаляются через %1$d дней.</item>
+        <item quantity="few">Элементы автоматически удаляются через %1$d дня.</item>
+        <item quantity="many">Элементы автоматически удаляются через %1$d дней.</item>
     </plurals>
     <plurals name="trash_auto_delete_info_hours">
         <item quantity="one">Элементы автоматически удаляются через %1$d час.</item>
         <item quantity="other">Элементы автоматически удаляются через %1$d часов.</item>
+        <item quantity="few">Элементы автоматически удаляются через %1$d часа.</item>
+        <item quantity="many">Элементы автоматически удаляются через %1$d часов.</item>
     </plurals>
     <string name="trash_auto_delete_info_manual">Элементы в корзине никогда не удаляются, удаляйте
     видео вручную.</string>
     <plurals name="trash_item_remaining_days">
         <item quantity="one">Остался %1$d день</item>
         <item quantity="other">Осталось %1$d дней</item>
+        <item quantity="few">Осталось %1$d дня</item>
+        <item quantity="many">Осталось %1$d дней</item>
     </plurals>
     <plurals name="trash_item_remaining_hours">
         <item quantity="one">Остался %1$d час</item>
         <item quantity="other">Осталось %1$d часов</item>
+        <item quantity="few">Осталось %1$d часа</item>
+        <item quantity="many">Осталось %1$d часов</item>
     </plurals>
     <string name="trash_item_remaining_soon">Удалится очень скоро</string>
     <string name="trash_menu_auto_delete_settings">Настройки авто-удаления</string>
@@ -1396,7 +1404,7 @@
     </plurals>
 
     <plurals name="records_delete_queued_toast">
-        <item quantity="one">Удаление 1 элемента в фоне.</item>
+        <item quantity="one">Удаление %d элемента в фоне.</item>
         <item quantity="few">Удаление %d элементов в фоне.</item>
         <item quantity="many">Удаление %d элементов в фоне.</item>
     </plurals>
@@ -3180,28 +3188,40 @@
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">только что</string>
     <plurals name="time_ago_minutes">
-        <item quantity="one">1 мин назад</item>
+        <item quantity="one">%d мин назад</item>
         <item quantity="other">%d мин назад</item>
+        <item quantity="few">%d мин назад</item>
+        <item quantity="many">%d мин назад</item>
     </plurals>
     <plurals name="time_ago_hours">
-        <item quantity="one">1 ч назад</item>
+        <item quantity="one">%d ч назад</item>
         <item quantity="other">%d ч назад</item>
+        <item quantity="few">%d ч назад</item>
+        <item quantity="many">%d ч назад</item>
     </plurals>
     <plurals name="time_ago_days">
-        <item quantity="one">1 день назад</item>
+        <item quantity="one">%d день назад</item>
         <item quantity="other">%d дн. назад</item>
+        <item quantity="few">%d дн назад</item>
+        <item quantity="many">%d дн назад</item>
     </plurals>
     <plurals name="time_ago_weeks">
-        <item quantity="one">1 нед. назад</item>
+        <item quantity="one">%d нед. назад</item>
         <item quantity="other">%d нед. назад</item>
+        <item quantity="few">%d нед назад</item>
+        <item quantity="many">%d нед назад</item>
     </plurals>
     <plurals name="time_ago_months">
-        <item quantity="one">1 мес. назад</item>
+        <item quantity="one">%d мес. назад</item>
         <item quantity="other">%d мес. назад</item>
+        <item quantity="few">%d мес назад</item>
+        <item quantity="many">%d мес назад</item>
     </plurals>
     <plurals name="time_ago_years">
-        <item quantity="one">1 год назад</item>
+        <item quantity="one">%d год назад</item>
         <item quantity="other">%d г. назад</item>
+        <item quantity="few">%d г назад</item>
+        <item quantity="many">%d лет назад</item>
     </plurals>
     <string name="lite_promo_header">Младший брат FadCam</string>
     <string name="lite_promo_subtitle">Уменьшенный FadCam для повседневной записи. Бесплатно, без рекламы.</string>

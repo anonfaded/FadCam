@@ -1399,7 +1399,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         // New: Upload to FadDrive (coming soon) — badge only, no helper line
         if (!isImage) {
             items.add(OptionItem.withLigatureBadge("action_upload_faddrive",
-                    ctx.getString(R.string.video_menu_upload_faddrive, "Upload to FadDrive"), "cloud",
+                    ctx.getString(R.string.video_menu_upload_faddrive), "cloud",
                     ctx.getString(R.string.remote_coming_soon_badge),
                     R.drawable.badge_background_coming_soon, true, null));
         }

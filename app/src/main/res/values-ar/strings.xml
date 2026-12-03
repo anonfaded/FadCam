@@ -855,6 +855,7 @@
         <item quantity="few">جارٍ حذف %1$d من %2$d عناصر</item>
         <item quantity="many">جارٍ حذف %1$d من %2$d عنصرًا</item>
         <item quantity="other">جارٍ حذف %1$d من %2$d عنصر</item>
+        <item quantity="zero">حذف 0 عنصر</item>
     </plurals>
 
     <plurals name="records_save_copy_header_progress_title">
@@ -863,6 +864,7 @@
         <item quantity="few">جارٍ حفظ %1$d من %2$d عناصر</item>
         <item quantity="many">جارٍ حفظ %1$d من %2$d عنصرًا</item>
         <item quantity="other">جارٍ حفظ %1$d من %2$d عنصر</item>
+        <item quantity="zero">نسخ 0 عنصر</item>
     </plurals>
 
     <plurals name="records_save_move_header_progress_title">
@@ -871,6 +873,7 @@
         <item quantity="few">جارٍ نقل %1$d من %2$d عناصر</item>
         <item quantity="many">جارٍ نقل %1$d من %2$d عنصرًا</item>
         <item quantity="other">جارٍ نقل %1$d من %2$d عنصر</item>
+        <item quantity="zero">نقل 0 عنصر</item>
     </plurals>
 
     <plurals name="records_save_export_header_progress_title">
@@ -879,6 +882,7 @@
         <item quantity="few">جارٍ تصدير %1$d من %2$d عناصر</item>
         <item quantity="many">جارٍ تصدير %1$d من %2$d عنصرًا</item>
         <item quantity="other">جارٍ تصدير %1$d من %2$d عنصر</item>
+        <item quantity="zero">تصدير 0 عنصر</item>
     </plurals>
 
     <plurals name="records_delete_queued_toast">
@@ -887,6 +891,7 @@
         <item quantity="few">جارٍ حذف %d عناصر في الخلفية.</item>
         <item quantity="many">جارٍ حذف %d عنصرًا في الخلفية.</item>
         <item quantity="other">جارٍ حذف %d عنصر في الخلفية.</item>
+        <item quantity="zero">سيتم حذف 0 عنصر في الخلفية.</item>
     </plurals>
 
 
@@ -2395,6 +2400,7 @@
         <item quantity="few">تم تحديد %1$d</item>
         <item quantity="many">تم تحديد %1$d</item>
         <item quantity="other">تم تحديد %1$d</item>
+        <item quantity="zero">تم تحديد 0</item>
     </plurals>
 
     <string name="forensics_delete_selected_title">حذف %1$d عنصر أدلة محدد؟</string>
@@ -4241,26 +4247,50 @@
     <plurals name="time_ago_minutes">
         <item quantity="one">منذ دقيقة واحدة</item>
         <item quantity="other">منذ %d دقائق</item>
+        <item quantity="zero">منذ 0 دقيقة</item>
+        <item quantity="two">منذ دقيقتين</item>
+        <item quantity="few">منذ %d دقائق</item>
+        <item quantity="many">منذ %d دقيقة</item>
     </plurals>
     <plurals name="time_ago_hours">
         <item quantity="one">منذ ساعة واحدة</item>
         <item quantity="other">منذ %d ساعات</item>
+        <item quantity="zero">منذ 0 ساعة</item>
+        <item quantity="two">منذ ساعتين</item>
+        <item quantity="few">منذ %d ساعات</item>
+        <item quantity="many">منذ %d ساعة</item>
     </plurals>
     <plurals name="time_ago_days">
         <item quantity="one">منذ يوم واحد</item>
         <item quantity="other">منذ %d أيام</item>
+        <item quantity="zero">منذ 0 يوم</item>
+        <item quantity="two">منذ يومين</item>
+        <item quantity="few">منذ %d أيام</item>
+        <item quantity="many">منذ %d يومًا</item>
     </plurals>
     <plurals name="time_ago_weeks">
         <item quantity="one">منذ أسبوع واحد</item>
         <item quantity="other">منذ %d أسابيع</item>
+        <item quantity="zero">منذ 0 أسبوع</item>
+        <item quantity="two">منذ أسبوعين</item>
+        <item quantity="few">منذ %d أسابيع</item>
+        <item quantity="many">منذ %d أسبوعًا</item>
     </plurals>
     <plurals name="time_ago_months">
         <item quantity="one">منذ شهر واحد</item>
         <item quantity="other">منذ %d أشهر</item>
+        <item quantity="zero">منذ 0 شهر</item>
+        <item quantity="two">منذ شهرين</item>
+        <item quantity="few">منذ %d أشهر</item>
+        <item quantity="many">منذ %d شهرًا</item>
     </plurals>
     <plurals name="time_ago_years">
         <item quantity="one">منذ سنة واحدة</item>
         <item quantity="other">منذ %d سنوات</item>
+        <item quantity="zero">منذ 0 سنة</item>
+        <item quantity="two">منذ سنتين</item>
+        <item quantity="few">منذ %d سنوات</item>
+        <item quantity="many">منذ %d سنة</item>
     </plurals>
     <string name="lite_promo_header">الأخ الصغير لـ FadCam</string>
     <string name="lite_promo_subtitle">نسخة أصغر من FadCam للتسجيل اليومي. مجانية، بلا إعلانات.</string>

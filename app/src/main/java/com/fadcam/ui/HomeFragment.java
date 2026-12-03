@@ -9738,12 +9738,6 @@ public class HomeFragment extends BaseFragment {
     @Override
     public void onDestroyView() {
         teardownHomeTorchCallback();
-        // Clean up bubble rotation animation (legacy - ivBubbleBackground now null)
-        if (ivBubbleBackground != null) {
-            ivBubbleBackground.clearAnimation();
-            bubbleRotationAnimation = null;
-        }
-
         // Clean up preview avatar animators
         stopBubbleRotation(); // calls stopHomeBlinkLoop + breathing + floating
         stopHeaderBlinkLoop(); // clean up header logo blink loop
@@ -10913,8 +10907,6 @@ public class HomeFragment extends BaseFragment {
         torchStatusLabel = view.findViewById(R.id.torch_status_label);
         mirrorStatusLabel = view.findViewById(R.id.mirror_status_label);
         updateMirrorButtonVisibilityAndState(false); // instant on cold start
-        // Initialize rotating bubble background (now replaced by avatar — will be null)
-        ivBubbleBackground = view.findViewById(R.id.ivBubbleBackground);
 
         // Bind preview avatar views (replace bubble + CCTV icon)
         ivPreviewAvatar = view.findViewById(R.id.iv_preview_avatar);

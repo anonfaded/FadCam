@@ -4986,7 +4986,8 @@ public class RecordingService extends Service {
                                     + reason);
                             if (recordingState == RecordingState.STARTING)
                                 recordingState = RecordingState.NONE;
-                            Toast.makeText(this, getString(R.string.toast_camera_unavailable, reason),
+                            Toast.makeText(this, getString(R.string.toast_camera_unavailable,
+                                            cameraErrorLabel(reason)),
                                     Toast.LENGTH_LONG).show();
                             stopSelf();
                             return;
@@ -4995,7 +4996,8 @@ public class RecordingService extends Service {
                         FLog.e(TAG, "Unrecoverable CameraAccessException (Reason: " + reason + "). Not retrying.", e);
                         if (recordingState == RecordingState.STARTING)
                             recordingState = RecordingState.NONE;
-                        Toast.makeText(this, getString(R.string.toast_camera_access_error, reason), Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getString(R.string.toast_camera_access_error,
+                                cameraErrorLabel(reason)), Toast.LENGTH_LONG).show();
                         stopSelf();
                         return;
                     }
@@ -8786,6 +8788,26 @@ public class RecordingService extends Service {
             reconnectHandler.removeCallbacks(reconnectRunnable);
         }
         // log removed
+    }
+
+    /**
+     * Turns a {@link android.hardware.camera2.CameraAccessException} reason code into something
+     * a user can act on. The toast previously interpolated the raw int, so it read
+     * "Reason: 2" instead of naming the problem.
+     */
+    private String cameraErrorLabel(int reason) {
+        switch (reason) {
+            case android.hardware.camera2.CameraAccessException.CAMERA_DISABLED:
+                return getString(R.string.camera_error_disabled);
+            case android.hardware.camera2.CameraAccessException.CAMERA_IN_USE:
+                return getString(R.string.camera_error_in_use);
+            case android.hardware.camera2.CameraAccessException.MAX_CAMERAS_IN_USE:
+                return getString(R.string.camera_error_max_cameras);
+            case android.hardware.camera2.CameraAccessException.CAMERA_ERROR:
+                return getString(R.string.camera_error_device);
+            default:
+                return getString(R.string.camera_error_unknown);
+        }
     }
 
     // Add this field to the class

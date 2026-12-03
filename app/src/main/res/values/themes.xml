@@ -131,7 +131,6 @@
     <style name="Theme.FadCam.Amoled" parent="Theme.Material3.Dark.NoActionBar">
         <!-- Completely black background everywhere - using explicit black colors -->
         <item name="android:colorBackground">@color/black</item>
-        <item name="colorSurface">@color/amoled_card</item>
         <item name="backgroundColor">@color/black</item>
         <item name="android:windowBackground">@color/black</item>
 
@@ -226,7 +225,6 @@
         <item name="pickerSliderActive">@color/amoled_picker_slider_active</item>
         <item name="pickerSliderInactive">@color/amoled_picker_slider_inactive</item>
         <item name="toolbarStyle">@style/Widget.FadCam.Toolbar</item>
-        <item name="bottomNavigationStyle">@style/Widget.FadCam.BottomNavigationView</item>
     </style>
 
     <style name="Theme.FadCam.AmoledCardView" parent="Widget.MaterialComponents.CardView">

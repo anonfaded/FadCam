@@ -858,7 +858,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     </plurals>
 
 <plurals name="records_delete_queued_toast">
-        <item quantity="one">Deleting 1 item in background.</item>
+        <item quantity="one">Suppression de %d élément en arrière-plan.</item>
         <item quantity="other">Deleting %d items in background.</item>
     </plurals>
 
@@ -4190,27 +4190,27 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">à l\'instant</string>
     <plurals name="time_ago_minutes">
-        <item quantity="one">il y a 1 min</item>
+        <item quantity="one">il y a %d min</item>
         <item quantity="other">il y a %d min</item>
     </plurals>
     <plurals name="time_ago_hours">
-        <item quantity="one">il y a 1 h</item>
+        <item quantity="one">il y a %d h</item>
         <item quantity="other">il y a %d h</item>
     </plurals>
     <plurals name="time_ago_days">
-        <item quantity="one">il y a 1 jour</item>
+        <item quantity="one">il y a %d jour</item>
         <item quantity="other">il y a %d jours</item>
     </plurals>
     <plurals name="time_ago_weeks">
-        <item quantity="one">il y a 1 sem.</item>
+        <item quantity="one">il y a %d sem.</item>
         <item quantity="other">il y a %d sem.</item>
     </plurals>
     <plurals name="time_ago_months">
-        <item quantity="one">il y a 1 mois</item>
+        <item quantity="one">il y a %d mois</item>
         <item quantity="other">il y a %d mois</item>
     </plurals>
     <plurals name="time_ago_years">
-        <item quantity="one">il y a 1 an</item>
+        <item quantity="one">il y a %d an</item>
         <item quantity="other">il y a %d ans</item>
     </plurals>
     <string name="lite_promo_header">Le petit frère de FadCam</string>

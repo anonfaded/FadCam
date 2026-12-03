@@ -3108,7 +3108,7 @@
     <string name="assets_pending_progress" translatable="false">%1$d%%</string>
     <string name="assets_subtitle">Engines and models you can add or remove</string>
     <string name="assets_size_download" translatable="false">%1$s MB</string>
-    <string name="assets_size_both" translatable="false">%1$s MB</string>
+    <string name="assets_size_both" translatable="false">%1$s MB (%2$s MB on device)</string>
     <string name="assets_intro">Some FadCam features stay off until you add a component here. Nothing downloads until you tap Download. All of it is open source, published at [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets) with its build recipe.</string>
     <string name="assets_source_row_title">Source and licences</string>
     <string name="assets_source_row_subtitle">opens on GitHub</string>
