@@ -1406,7 +1406,7 @@ public class FadRecHomeFragment extends HomeFragment {
             
             // Use LocalBroadcastManager for guaranteed delivery on Android 12+
             // This bypasses the background app broadcast restrictions
-            androidx.core.content.ContextCompat.registerReceiver(requireContext(), screenRecordingStateReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+            androidx.core.content.ContextCompat.registerReceiver(requireContext(), screenRecordingStateReceiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
             
             isScreenRecordingReceiverRegistered = true;
         } catch (IllegalArgumentException e) {

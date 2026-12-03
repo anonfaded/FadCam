@@ -152,12 +152,10 @@ public class RemoteStreamService extends Service {
         // Disable streaming in RemoteStreamManager (clears buffer automatically)
         RemoteStreamManager.getInstance().setStreamingEnabled(false);
         
-        // Cancel notification when service stops
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            stopForeground(android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST);
-        } else {
-            com.fadcam.Utils.stopForegroundCompat(this, true);
-        }
+        // Cancel notification when service stops. Use the shared helper: the int overload of
+        // stopForeground takes a service TYPE, not a stop flag, so passing one there (as this
+        // previously did) was meaningless on every API level.
+        com.fadcam.Utils.stopForegroundCompat(this, true);
         
         super.onDestroy();
     }

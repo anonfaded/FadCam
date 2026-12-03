@@ -2554,7 +2554,12 @@ public class FaditorEditorActivity extends AppCompatActivity {
                     bufferInfo.offset = 0;
                     bufferInfo.size = sampleSize;
                     bufferInfo.presentationTimeUs = extractor.getSampleTime();
-                    bufferInfo.flags = extractor.getSampleFlags();
+                    // MediaExtractor's sample flags and MediaCodec's buffer flags are different
+                    // enums. Only the sync/key-frame bit is shared, and the muxer expects
+                    // buffer flags, so translate instead of assigning across the two.
+                    bufferInfo.flags = (extractor.getSampleFlags()
+                            & android.media.MediaExtractor.SAMPLE_FLAG_SYNC) != 0
+                            ? android.media.MediaCodec.BUFFER_FLAG_KEY_FRAME : 0;
                     muxer.writeSampleData(muxerTrackIndex, buffer, bufferInfo);
                     extractor.advance();
                 }

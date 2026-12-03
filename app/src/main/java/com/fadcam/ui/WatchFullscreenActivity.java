@@ -137,7 +137,7 @@ public class WatchFullscreenActivity extends AppCompatActivity {
         filter.addAction(Constants.BROADCAST_ON_RECORDING_RESUMED);
         filter.addAction(Constants.BROADCAST_ON_RECORDING_PAUSED);
         filter.addAction(Constants.BROADCAST_ON_RECORDING_STOPPED);
-        androidx.core.content.ContextCompat.registerReceiver(this, stateReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+        androidx.core.content.ContextCompat.registerReceiver(this, stateReceiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
 
         // Start timer loop
         handler.post(timerRunnable);

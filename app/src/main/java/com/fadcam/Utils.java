@@ -127,9 +127,10 @@ public class Utils {
                     ? android.app.Service.STOP_FOREGROUND_REMOVE
                     : android.app.Service.STOP_FOREGROUND_DETACH;
             service.stopForeground(flags);
-        } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            service.stopForeground(android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST);
         } else {
+            // The flag-based overload only exists from API 30. Below that, the int overload
+            // takes a foreground-service *type*, not a stop flag, so passing one (as this
+            // previously did) is meaningless. Use the boolean form on every older version.
             service.stopForeground(removeNotification);
         }
     }

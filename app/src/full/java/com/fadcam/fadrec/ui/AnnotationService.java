@@ -3164,7 +3164,7 @@ public class AnnotationService extends Service {
 
         IntentFilter filter = new IntentFilter(com.fadcam.Constants.BROADCAST_ON_SCREEN_RECORDING_STATE_CALLBACK);
         // Use LocalBroadcastManager for guaranteed delivery on Android 12+
-        androidx.core.content.ContextCompat.registerReceiver(this, recordingStateReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+        androidx.core.content.ContextCompat.registerReceiver(this, recordingStateReceiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
         FLog.d(TAG, "[BROADCAST] Recording state receiver registered via LocalBroadcastManager");
     }
 
@@ -3379,7 +3379,7 @@ public class AnnotationService extends Service {
         };
         
         IntentFilter filter = new IntentFilter(BaseTransparentEditorActivity.ACTION_EDITOR_RESULT);
-        androidx.core.content.ContextCompat.registerReceiver(this, textEditorResultReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+        androidx.core.content.ContextCompat.registerReceiver(this, textEditorResultReceiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
         FLog.d(TAG, "Text editor result receiver registered");
         
         // Register editor lifecycle receivers (start/finish)
@@ -3423,7 +3423,7 @@ public class AnnotationService extends Service {
         IntentFilter lifecycleFilter = new IntentFilter();
         lifecycleFilter.addAction(BaseTransparentEditorActivity.ACTION_EDITOR_STARTED);
         lifecycleFilter.addAction(BaseTransparentEditorActivity.ACTION_EDITOR_FINISHED);
-        androidx.core.content.ContextCompat.registerReceiver(this, editorLifecycleReceiver, lifecycleFilter, android.content.Context.RECEIVER_NOT_EXPORTED);
+        androidx.core.content.ContextCompat.registerReceiver(this, editorLifecycleReceiver, lifecycleFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
         FLog.d(TAG, "Editor lifecycle receiver registered");
     }
     

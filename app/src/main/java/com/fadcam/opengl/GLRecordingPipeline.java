@@ -3281,7 +3281,7 @@ public class GLRecordingPipeline {
             try {
                 // Restore original audio mode and speakerphone state
                 if (originalAudioMode != -1) {
-                    audioManager.setMode(originalAudioMode);
+                    setAudioModeCompat(audioManager, originalAudioMode);
                     FLog.i(TAG, "AudioManager mode restored to: " + originalAudioMode);
                 }
                 setSpeakerphoneOnCompat(audioManager, originalSpeakerphoneOn);
@@ -3942,9 +3942,18 @@ public class GLRecordingPipeline {
      * setSpeakerphoneOn is deprecated in API 31 in favor of setCommunicationDevice.
      * This keeps the legacy behavior with a modern path where available.
      */
+    /**
+     * Applies an AudioManager mode that was previously read from getMode(). Lint cannot
+     * narrow the -1 sentinel through a field, so the constant check is expressed here.
+     */
+    @android.annotation.SuppressLint("WrongConstant")
+    private void setAudioModeCompat(android.media.AudioManager am, int mode) {
+        if (am == null || mode == -1) return;
+        am.setMode(mode);
+    }
+
     @SuppressWarnings("deprecation")
-    private void setSpeakerphoneOnCompat(android.media.AudioManager am, boolean on) {
-        if (am == null) return;
+    private void setSpeakerphoneOnCompat(android.media.AudioManager am, boolean on) {        if (am == null) return;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             try {
                 java.util.List<android.media.AudioDeviceInfo> devices = am.getAvailableCommunicationDevices();

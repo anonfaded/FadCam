@@ -3590,12 +3590,12 @@ public class HomeFragment extends BaseFragment {
             IntentFilter zoomFilter = new IntentFilter(Constants.BROADCAST_ON_ZOOM_CHANGED);
             IntentFilter exposureFilter = new IntentFilter(Constants.BROADCAST_ON_EXPOSURE_CHANGED);
 
-            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnCameraSwitchStarted, startFilter, android.content.Context.RECEIVER_NOT_EXPORTED);
-            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnCameraSwitchComplete, completeFilter, android.content.Context.RECEIVER_NOT_EXPORTED);
-            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnCameraSwitchFailed, failedFilter, android.content.Context.RECEIVER_NOT_EXPORTED);
-            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnMirrorChanged, mirrorFilter, android.content.Context.RECEIVER_NOT_EXPORTED);
-            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnZoomChanged, zoomFilter, android.content.Context.RECEIVER_NOT_EXPORTED);
-            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnExposureChanged, exposureFilter, android.content.Context.RECEIVER_NOT_EXPORTED);
+            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnCameraSwitchStarted, startFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnCameraSwitchComplete, completeFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnCameraSwitchFailed, failedFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnMirrorChanged, mirrorFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnZoomChanged, zoomFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+            androidx.core.content.ContextCompat.registerReceiver(context, broadcastOnExposureChanged, exposureFilter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
             FLog.d(TAG, "Camera switch + control receivers registered successfully");
         } catch (Exception e) {
             FLog.e(TAG, "Error registering camera switch receivers", e);

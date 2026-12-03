@@ -212,7 +212,7 @@ public class WatchCameraFragment extends Fragment {
         filter.addAction(Constants.BROADCAST_ON_RECORDING_STOPPED);
         filter.addAction(Constants.BROADCAST_ON_RECORDING_PAUSED);
         filter.addAction(Constants.BROADCAST_ON_RECORDING_RESUMED);
-        androidx.core.content.ContextCompat.registerReceiver(requireContext(), recordingReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+        androidx.core.content.ContextCompat.registerReceiver(requireContext(), recordingReceiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
 
         // Sync recording state in case we resumed while service is active
         queryRecordingState();

@@ -131,7 +131,7 @@ public class FaditorMiniFragment extends BaseFragment {
                 filter.addAction(com.fadcam.ui.faditor.export.ExportService.ACTION_EXPORT_COMPLETED);
                 filter.addAction(com.fadcam.ui.faditor.export.ExportService.ACTION_EXPORT_ERROR);
                 filter.addAction(com.fadcam.ui.faditor.export.ExportService.ACTION_EXPORT_CANCELLED);
-                androidx.core.content.ContextCompat.registerReceiver(requireContext(), exportProgressReceiver, filter, android.content.Context.RECEIVER_NOT_EXPORTED);
+                androidx.core.content.ContextCompat.registerReceiver(requireContext(), exportProgressReceiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
                 isExportReceiverRegistered = true;
                 FLog.d("FaditorMiniFragment", "✅ Export receiver registered in onCreate");
             } catch (Exception e) {

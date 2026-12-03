@@ -290,7 +290,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             receiverRegisteredContext = context.getApplicationContext();
             androidx.core.content.ContextCompat.registerReceiver(context, this.playbackPositionReceiver,
                     new android.content.IntentFilter("com.fadcam.ACTION_PLAYBACK_POSITION_UPDATED"),
-                    android.content.Context.RECEIVER_NOT_EXPORTED);
+                    androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
         } catch (Exception ignored) {
         }
         FLog.i(TAG, "init safe_media_probe=" + safeMediaProbeMode
