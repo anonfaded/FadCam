@@ -63,6 +63,11 @@ public class FadRecScreenshotAccessibilityService extends AccessibilityService {
         }
     }
 
+    // Lint cannot see that the Android 14 requirement is met below: the 3-argument
+    // registerReceiver() with an explicit RECEIVER_NOT_EXPORTED flag is used on
+    // TIRAMISU+, and the 2-argument form is only reached on older versions where
+    // the flag is not required.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     private void ensureReceiverRegistered() {
         if (receiverRegistered) {
             return;

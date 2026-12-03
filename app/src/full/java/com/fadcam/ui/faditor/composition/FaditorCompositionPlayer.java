@@ -5,6 +5,7 @@ import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import android.annotation.SuppressLint;
 import androidx.media3.common.Player;
 import androidx.media3.common.VideoSize;
 import androidx.media3.transformer.Composition;
@@ -19,6 +20,10 @@ import com.fadcam.FLog;
  * milliseconds directly. Keeping the player and its output surface behind this class
  * isolates the experimental player API to one file.</p>
  */
+// Media3 marks CompositionPlayer @RestrictTo(LIBRARY); using it is the point of this
+// class, and the opt-in is already expressed by depending on media3-transformer. Keeping
+// the suppression here bounds the exposure to this single file.
+@SuppressLint("RestrictedApi")
 public final class FaditorCompositionPlayer {
 
     private static final String TAG = "FaditorCompositionPlayer";

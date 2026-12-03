@@ -8592,6 +8592,15 @@ public class RecordingService extends Service {
      * @param cameraId The ID of the camera to reconnect to
      */
     private void tryReconnectCamera(String cameraId) {
+        // Reconnecting happens on a background handler long after the initial permission
+        // grant, so the permission can have been revoked in the meantime. Without this,
+        // openCamera() throws SecurityException instead of being skipped.
+        if (androidx.core.content.ContextCompat.checkSelfPermission(this,
+                android.Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            FLog.w(TAG, "Camera permission no longer granted; skipping reconnect");
+            pendingCameraReconnect = false;
+            return;
+        }
         try {
             FLog.d(TAG, "Attempting to reconnect camera: " + cameraId);
             cameraManager.openCamera(cameraId, cameraStateCallback, backgroundHandler);

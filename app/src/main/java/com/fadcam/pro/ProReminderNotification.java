@@ -27,6 +27,9 @@ public final class ProReminderNotification {
     private ProReminderNotification() {
     }
 
+    // notify() is guarded by canPost(): it checks POST_NOTIFICATIONS on TIRAMISU+ and the
+    // channel/app notification state. Lint analyses notify() in isolation and cannot see it.
+    @android.annotation.SuppressLint("MissingPermission")
     public static boolean post(Context context) {
         try {
             ensureChannel(context);

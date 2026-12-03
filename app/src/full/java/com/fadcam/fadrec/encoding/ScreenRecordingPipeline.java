@@ -724,6 +724,10 @@ public class ScreenRecordingPipeline {
      * Initialize audio recording and encoding
      */
     @SuppressWarnings("deprecation") // legacy BT SCO audio path
+    // AudioRecord is only constructed when ScreenRecordingService has already confirmed
+    // RECORD_AUDIO is granted (it forces muted recording otherwise), so this path is
+    // never reached without the permission. Lint cannot follow that across classes.
+    @android.annotation.SuppressLint("MissingPermission")
     private void initializeAudioEncoder() throws IOException {
         try {
             // Audio format configuration
@@ -843,6 +847,10 @@ public class ScreenRecordingPipeline {
      * routing.
      */
     @Nullable
+    // AudioRecord is only constructed when ScreenRecordingService has already confirmed
+    // RECORD_AUDIO is granted (it forces muted recording otherwise), so this path is
+    // never reached without the permission. Lint cannot follow that across classes.
+    @android.annotation.SuppressLint("MissingPermission")
     private android.media.AudioRecord buildAudioRecord(int sampleRate, int channelConfig,
             int audioFormat, int bufferSize, @Nullable android.media.AudioDeviceInfo device) {
         try {
