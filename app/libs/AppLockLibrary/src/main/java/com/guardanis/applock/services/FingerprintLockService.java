@@ -14,10 +14,7 @@ import com.guardanis.applock.utils.CipherGenerator;
 import javax.crypto.Cipher;
 
 import androidx.core.content.ContextCompat;
-import androidx.core.hardware.fingerprint.FingerprintManagerCompat;
-import androidx.core.os.CancellationSignal;
 
-@SuppressWarnings("deprecation") // vendored AppLock: FingerprintManagerCompat/CancellationSignal/USE_FINGERPRINT are the correct APIs for minSdk 24; BiometricPrompt is API 28+
 public class FingerprintLockService extends LockService {
 
     private static final String TAG = "FingerprintLockService";
@@ -25,14 +22,15 @@ public class FingerprintLockService extends LockService {
     public interface AuthenticationDelegate {
         public void onResolutionRequired(int errorCode);
         public void onAuthenticationHelp(int code, CharSequence message);
-        public void onAuthenticating(CancellationSignal cancellationSignal);
-        public void onAuthenticationSuccess(FingerprintManagerCompat.AuthenticationResult result);
+        /** @deprecated the prompt owns its lifecycle; no signal is exposed to callers. */
+        @Deprecated
+        void onAuthenticating();
+        public void onAuthenticationSuccess();
         public void onAuthenticationFailed(String message);
     }
 
     private static final String PREF_ENROLLMENT_ALLOWED = "pin__fingerprint_enrollment_allowed";
 
-    protected CancellationSignal fingerprintCancellationSignal;
 
     @Override
     public boolean isEnrollmentEligible(Context context) {
@@ -71,8 +69,7 @@ public class FingerprintLockService extends LockService {
      * @return the resolvable error code or -1 if there are no issues requiring a resolution
      */
     protected int getRequiredResolutionErrorCode(Context context, boolean localEnrollmentRequired) {
-        FingerprintManagerCompat manager = FingerprintManagerCompat.from(context);
-        Log.d(TAG, "Checking fingerprint requirements. SDK: " + Build.VERSION.SDK_INT);
+        Log.d(TAG, "Checking biometric requirements. SDK: " + Build.VERSION.SDK_INT);
         if (Build.VERSION.SDK_INT <  Build.VERSION_CODES.M) {
             Log.d(TAG, "SDK version too low for fingerprint");
             return AppLock.ERROR_CODE_SDK_VERSION_MINIMUM;
@@ -81,12 +78,15 @@ public class FingerprintLockService extends LockService {
             Log.d(TAG, "Not locally enrolled");
             return AppLock.ERROR_CODE_FINGERPRINTS_NOT_LOCALLY_ENROLLED;
         }
-        // Check enrollment before hardware. Some OEMs report isHardwareDetected()
-        // as false while the sensor simply has no enrolled fingerprint; showing
-        // "missing hardware" in that state is misleading. no enrolled prints is
-        // the actionable case: send the user to Android's enrollment screen.
-        if (!manager.hasEnrolledFingerprints()) {
-            Log.d(TAG, "No fingerprints enrolled in system");
+        // Check enrollment before hardware. Some OEMs report no hardware while the sensor
+        // simply has nothing enrolled; showing "missing hardware" there is misleading, and
+        // no-enrolled is the actionable case (send the user to Android's enrollment screen).
+        androidx.biometric.BiometricManager biometricManager =
+                androidx.biometric.BiometricManager.from(context);
+        int canAuth = biometricManager.canAuthenticate(
+                androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK);
+        if (canAuth == androidx.biometric.BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED) {
+            Log.d(TAG, "No biometrics enrolled in system");
             return AppLock.ERROR_CODE_FINGERPRINTS_EMPTY;
         }
         if (!isHardwarePresent(context)) {
@@ -104,53 +104,80 @@ public class FingerprintLockService extends LockService {
     }
 
     protected void attemptFingerprintManagerAuthentication(final Context context, final AuthenticationDelegate delegate) {
-        this.fingerprintCancellationSignal = new CancellationSignal();
-        Log.d(TAG, "Starting fingerprint authentication");
-        FingerprintManagerCompat.AuthenticationCallback callback = new FingerprintManagerCompat.AuthenticationCallback() {
+        Log.d(TAG, "Starting biometric authentication");
+
+        if (!(context instanceof androidx.fragment.app.FragmentActivity)) {
+            // BiometricPrompt needs a host activity to own the prompt lifecycle. Every caller
+            // in this app passes one (MainActivity and the lock dialogs are AppCompat based).
+            Log.e(TAG, "Context is not a FragmentActivity; cannot show the biometric prompt");
+            delegate.onResolutionRequired(AppLock.ERROR_CODE_FINGERPRINTS_MISSING_HARDWARE);
+            return;
+        }
+
+        androidx.biometric.BiometricPrompt.AuthenticationCallback callback =
+                new androidx.biometric.BiometricPrompt.AuthenticationCallback() {
             @Override
             public void onAuthenticationError(int errMsgId, CharSequence errString) {
-                super.onAuthenticationError(errMsgId, errString);
                 Log.d(TAG, "onAuthenticationError: " + errMsgId + ", " + errString);
-                delegate.onResolutionRequired(R.string.applock__fingerprint_error_unknown);
+                // User cancellation is not a hardware problem; surface it as a resolution
+                // requirement so the PIN fallback is offered instead of a hard failure.
+                if (errMsgId == androidx.biometric.BiometricPrompt.ERROR_USER_CANCELED
+                        || errMsgId == androidx.biometric.BiometricPrompt.ERROR_NEGATIVE_BUTTON
+                        || errMsgId == androidx.biometric.BiometricPrompt.ERROR_CANCELED) {
+                    delegate.onAuthenticationFailed(
+                            String.valueOf(errString));
+                } else {
+                    delegate.onResolutionRequired(R.string.applock__fingerprint_error_unknown);
+                }
             }
+
             @Override
-            public void onAuthenticationHelp(int helpMsgId, CharSequence helpString) {
-                super.onAuthenticationHelp(helpMsgId, helpString);
-                Log.d(TAG, "onAuthenticationHelp: " + helpMsgId + ", " + helpString);
-                delegate.onAuthenticationHelp(helpMsgId, helpString);
-            }
-            @Override
-            public void onAuthenticationSucceeded(FingerprintManagerCompat.AuthenticationResult result) {
-                super.onAuthenticationSucceeded(result);
+            public void onAuthenticationSucceeded(
+                    androidx.biometric.BiometricPrompt.AuthenticationResult result) {
                 Log.d(TAG, "onAuthenticationSucceeded");
                 notifyEnrolled(context);
-                delegate.onAuthenticationSuccess(result);
+                delegate.onAuthenticationSuccess();
             }
+
             @Override
             public void onAuthenticationFailed() {
-                super.onAuthenticationFailed();
                 Log.d(TAG, "onAuthenticationFailed");
-                delegate.onAuthenticationFailed(context.getString(R.string.applock__fingerprint_error_unrecognized));
+                delegate.onAuthenticationFailed(
+                        context.getString(R.string.applock__fingerprint_error_unrecognized));
             }
         };
-        delegate.onAuthenticating(fingerprintCancellationSignal);
+
+        androidx.fragment.app.FragmentActivity activity =
+                (androidx.fragment.app.FragmentActivity) context;
+        androidx.biometric.BiometricPrompt prompt =
+                new androidx.biometric.BiometricPrompt(activity,
+                        androidx.core.content.ContextCompat.getMainExecutor(activity), callback);
+
+        androidx.biometric.BiometricPrompt.PromptInfo promptInfo =
+                new androidx.biometric.BiometricPrompt.PromptInfo.Builder()
+                        .setTitle(context.getString(R.string.applock__settings_title))
+                        .setNegativeButtonText(
+                                context.getString(R.string.applock__settings_cancel))
+                        .setAllowedAuthenticators(
+                                androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK)
+                        .build();
+
         try {
             Cipher cipher = generateAuthCipher(context, false, 0);
-            Log.d(TAG, "Cipher generated for fingerprint auth");
-            FingerprintManagerCompat.CryptoObject cryptoObject = new FingerprintManagerCompat.CryptoObject(cipher);
-            FingerprintManagerCompat manager = FingerprintManagerCompat.from(context);
-            manager.authenticate(cryptoObject, 0, fingerprintCancellationSignal, callback, null);
-            Log.d(TAG, "manager.authenticate() called");
-        }
-        catch (Exception e) {
-            Log.e(TAG, "Exception during fingerprint authentication", e);
+            Log.d(TAG, "Cipher generated for biometric auth");
+            prompt.authenticate(promptInfo,
+                    new androidx.biometric.BiometricPrompt.CryptoObject(cipher));
+            Log.d(TAG, "prompt.authenticate() called");
+        } catch (Exception e) {
+            Log.e(TAG, "Exception during biometric authentication", e);
             delegate.onResolutionRequired(AppLock.ERROR_CODE_FINGERPRINTS_MISSING_HARDWARE);
         }
     }
 
     public boolean isHardwarePresent(Context context) {
-        return FingerprintManagerCompat.from(context)
-                .isHardwareDetected();
+        return androidx.biometric.BiometricManager.from(context)
+                .canAuthenticate(androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK)
+                != androidx.biometric.BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE;
     }
 
     @Override
@@ -188,9 +215,7 @@ public class FingerprintLockService extends LockService {
 
     @Override
     public void cancelPendingAuthentications(Context context) {
-        if (fingerprintCancellationSignal != null) {
-            this.fingerprintCancellationSignal.cancel();
-            this.fingerprintCancellationSignal = null;
-        }
+        // BiometricPrompt owns its own cancellation: it dismisses when the host activity is
+        // destroyed, and callers can re-authenticate safely. Nothing to cancel here.
     }
 }

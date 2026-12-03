@@ -63,7 +63,7 @@ public class StatusControlButton extends FrameLayout {
 
         // MaterialButton applies a theme background tint over the glass drawable;
         // strip it so the gradient/ripple backgrounds render exactly as designed.
-        button.setSupportBackgroundTintList(null);
+        button.setBackgroundTintList(null);
 
         if (attrs != null) {
             TypedArray a = context.obtainStyledAttributes(
@@ -109,7 +109,7 @@ public class StatusControlButton extends FrameLayout {
                 R.drawable.control_button_bg
         );
         button.setBackgroundResource(background);
-        button.setSupportBackgroundTintList(null);
+        button.setBackgroundTintList(null);
 
         if (a.getBoolean(R.styleable.StatusControlButton_scb_buttonGone, false)) {
             button.setVisibility(View.GONE);

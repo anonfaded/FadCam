@@ -10812,7 +10812,7 @@ public class HomeFragment extends BaseFragment {
                 (com.google.android.material.button.MaterialButton) view.findViewById(R.id.buttonMirrorSwitch)
             };
             for (com.google.android.material.button.MaterialButton b : glassButtons) {
-                if (b != null) b.setSupportBackgroundTintList(null);
+                if (b != null) b.setBackgroundTintList(null);
             }
         } catch (Exception e) {
             FLog.w(TAG, "Failed to strip MaterialButton tints: " + e.getMessage());

@@ -3,6 +3,7 @@ agp = "8.13.2"
 appintroVersion = "6.3.1"
 camerax = "1.6.2"
 zxing = "4.3.0"
+biometric = "1.2.0-alpha05"
 coreKtx = "1.18.0"
 coreSplashscreen = "1.2.0"
 documentfile = "1.1.0"
@@ -44,6 +45,7 @@ camerax-extensions = { module = "androidx.camera:camera-extensions", version.ref
 camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
 zxing-android-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxing" }
 compiler = { module = "com.github.bumptech.glide:compiler", version.ref = "glide" }
+androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }

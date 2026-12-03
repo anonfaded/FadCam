@@ -15,10 +15,7 @@ import com.guardanis.applock.services.PINLockService;
 import java.util.HashMap;
 import java.util.concurrent.TimeUnit;
 
-import androidx.core.hardware.fingerprint.FingerprintManagerCompat;
-import androidx.core.os.CancellationSignal;
 
-@SuppressWarnings("deprecation") // vendored AppLock: FingerprintManagerCompat/CancellationSignal/USE_FINGERPRINT are the correct APIs for minSdk 24; BiometricPrompt is API 28+
 public class AppLock {
 
     public interface UnlockDelegate {
@@ -112,12 +109,12 @@ public class AppLock {
             }
 
             @Override
-            public void onAuthenticating(CancellationSignal cancellationSignal) {
+            public void onAuthenticating() {
                 // Handled internally
             }
 
             @Override
-            public void onAuthenticationSuccess(FingerprintManagerCompat.AuthenticationResult result) {
+            public void onAuthenticationSuccess() {
                 onUnlockSuccessful(eventListener);
             }
 

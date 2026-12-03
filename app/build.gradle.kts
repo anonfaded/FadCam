@@ -586,6 +586,7 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.gridlayout)
     implementation(libs.core.ktx)
+    implementation(libs.androidx.biometric)
     // Media3 ExoPlayer for playback (replacing deprecated exoplayer2)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)

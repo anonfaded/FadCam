@@ -17,10 +17,7 @@ import com.guardanis.applock.services.PINLockService;
 import java.lang.ref.WeakReference;
 
 import androidx.core.content.ContextCompat;
-import androidx.core.hardware.fingerprint.FingerprintManagerCompat;
-import androidx.core.os.CancellationSignal;
 
-@SuppressWarnings("deprecation") // vendored AppLock: FingerprintManagerCompat/CancellationSignal/USE_FINGERPRINT are the correct APIs for minSdk 24; BiometricPrompt is API 28+
 public class LockCreationViewController extends AppLockViewController
         implements PINInputController.InputEventListener, PasswordInputController.InputEventListener, FingerprintLockService.AuthenticationDelegate {
 
@@ -340,12 +337,12 @@ public class LockCreationViewController extends AppLockViewController
     }
 
     @Override
-    public void onAuthenticating(CancellationSignal cancellationSignal) {
+    public void onAuthenticating() {
         // Handled internally
     }
 
     @Override
-    public void onAuthenticationSuccess(FingerprintManagerCompat.AuthenticationResult result) {
+    public void onAuthenticationSuccess() {
         Activity activity = this.activity.get();
         
         if (activity != null) {
