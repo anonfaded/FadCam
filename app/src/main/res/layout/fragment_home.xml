@@ -24,7 +24,7 @@
                 android:layout_gravity="center_vertical|start"
                 android:padding="2dp"
                 android:src="@drawable/ic_home_hamburger"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:contentDescription="@string/home_menu"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
@@ -161,7 +161,7 @@
 
                         </LinearLayout>
 
-                        <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="@string/desc_open_settings" />
+                        <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="@string/desc_open_settings" />
 
                     </LinearLayout>
 
@@ -184,7 +184,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_row_padding_h" android:paddingTop="@dimen/home_row_padding_v" android:paddingEnd="@dimen/home_row_padding_h" android:paddingBottom="@dimen/home_row_padding_v" android:clipChildren="false" android:clipToPadding="false">
 
                         <FrameLayout android:layout_width="@dimen/home_row_icon_container_w" android:layout_height="@dimen/home_row_icon_container_h" android:layout_marginEnd="@dimen/home_row_icon_margin_end" android:clipChildren="false" android:clipToPadding="false">
-                            <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center" android:padding="4dp" android:src="@drawable/hourglass_top_24px" android:tint="#F44336" android:contentDescription="@string/desc_time_left_icon" android:scaleType="centerInside" />
+                            <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center" android:padding="4dp" android:src="@drawable/hourglass_top_24px" app:tint="#F44336" android:contentDescription="@string/desc_time_left_icon" android:scaleType="centerInside" />
                         </FrameLayout>
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false">
@@ -195,7 +195,7 @@
 
                         </LinearLayout>
 
-                        <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="@string/desc_open_settings" />
+                        <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="@string/desc_open_settings" />
 
                     </LinearLayout>
 
@@ -235,7 +235,7 @@
 
                         </LinearLayout>
 
-                        <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="@string/desc_open_settings" />
+                        <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="@string/desc_open_settings" />
 
                     </LinearLayout>
 
@@ -310,7 +310,7 @@
                         android:contentDescription="@null"
                         android:scaleType="fitCenter"
                         android:src="@drawable/play_button_rounded"
-                        android:tint="#90A4AE" />
+                        app:tint="#90A4AE" />
 
                     <TextView
                         android:id="@+id/tvElapsedSubtitle"
@@ -411,7 +411,7 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_gravity="center" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="@string/desc_open_video_stats" />
+                    <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_gravity="center" android:layout_marginStart="2dp" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="@string/desc_open_video_stats" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -457,7 +457,7 @@
             android:layout_height="@dimen/home_fold_icon"
             android:layout_gravity="center"
             android:src="@drawable/ic_expand_more"
-            android:tint="#555555" />
+            app:tint="#555555" />
     </FrameLayout>
 
 
@@ -487,7 +487,7 @@
             android:layout_height="20dp"
             android:layout_marginEnd="10dp"
             android:src="@drawable/ic_error"
-            android:tint="#EF5350" />
+            app:tint="#EF5350" />
 
         <TextView
             android:id="@+id/text_gps_banner_message"
@@ -505,7 +505,7 @@
             android:padding="4dp"
             android:layout_marginStart="4dp"
             android:src="@drawable/ic_cross"
-            android:tint="#EF9A9A"
+            app:tint="#EF9A9A"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
@@ -774,7 +774,7 @@
                         android:layout_height="@dimen/home_quick_icon_size"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
                         android:src="@drawable/hourglass_top_24px"
-                        android:tint="@android:color/white"
+                        app:tint="@android:color/white"
                         android:scaleType="centerInside"
                         android:padding="@dimen/home_quick_icon_padding"
                         android:contentDescription="@string/quick_timer_desc" />
@@ -869,7 +869,7 @@
                         android:layout_height="@dimen/home_quick_icon_size"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
                         android:src="@drawable/fullscreen_rounded"
-                        android:tint="@android:color/white"
+                        app:tint="@android:color/white"
                         android:scaleType="centerInside"
                         android:padding="@dimen/home_quick_icon_padding"
                         android:contentDescription="@string/watch_fullscreen_desc" />
@@ -907,7 +907,7 @@
                         android:layout_height="@dimen/home_quick_icon_size"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
                         android:src="@drawable/camera_rounded"
-                        android:tint="@android:color/white"
+                        app:tint="@android:color/white"
                         android:scaleType="centerInside"
                         android:padding="@dimen/home_quick_icon_padding"
                         android:contentDescription="@string/watch_fadshot_desc" />

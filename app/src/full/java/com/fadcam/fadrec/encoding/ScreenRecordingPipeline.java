@@ -548,7 +548,11 @@ public class ScreenRecordingPipeline {
                     continue;
                 }
                 for (String type : info.getSupportedTypes()) {
-                    if (VideoCodec.AVC.getMimeType().equalsIgnoreCase(type) && info.isSoftwareOnly()) {
+                    // isSoftwareOnly is API 29; below that there is no way to tell, so any
+                    // AVC encoder is accepted rather than excluding every candidate.
+                    boolean softwareOnly = android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q
+                            || info.isSoftwareOnly();
+                    if (VideoCodec.AVC.getMimeType().equalsIgnoreCase(type) && softwareOnly) {
                         return info.getName();
                     }
                 }

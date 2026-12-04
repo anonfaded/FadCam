@@ -49,7 +49,7 @@
             android:padding="6dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/button_close"
-            android:tint="@android:color/white"
+            app:tint="@android:color/white"
             android:background="@drawable/settings_home_row_bg"
             android:clickable="true"
             android:focusable="true" />
@@ -200,7 +200,7 @@
                 android:padding="14dp"
                 android:src="@drawable/ic_flashlight_off"
                 android:contentDescription="@string/button_torch"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:background="@drawable/qr_torch_bottom_bg"
                 android:clickable="true"
                 android:focusable="true" />

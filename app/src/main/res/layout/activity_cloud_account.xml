@@ -28,7 +28,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/back"
-            android:tint="@android:color/white"
+            app:tint="@android:color/white"
             android:clickable="true"
             android:focusable="true" />
         
@@ -37,7 +37,7 @@
             android:layout_height="24dp"
             android:layout_marginStart="12dp"
             android:src="@drawable/ic_cloud_account"
-            android:tint="#FF4444"
+            app:tint="#FF4444"
             android:contentDescription="@string/cloud_account_title" />
         
         <TextView

@@ -960,7 +960,12 @@ public class MaterialNumberPickerBottomSheetFragment extends BottomSheetDialogFr
             md.invoke(picker, divider);
         } catch (Exception ignored) {
             try {
-                picker.setSelectionDividerHeight(2);
+                // setSelectionDividerHeight is API 29; it is the fallback for when the
+                // reflection above (pre-29 setSelectionDivider) is unavailable, so the
+                // version check has to live here rather than around the outer try.
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                    picker.setSelectionDividerHeight(2);
+                }
             } catch (Exception ignored2) {
             }
         }

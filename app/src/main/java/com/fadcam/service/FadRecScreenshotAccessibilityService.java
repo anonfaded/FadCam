@@ -136,6 +136,11 @@ public class FadRecScreenshotAccessibilityService extends AccessibilityService {
         showToast(triggered ? R.string.screenshot_capture_system_saved : R.string.screenshot_capture_failed);
     }
 
+    /**
+     * Only reachable from the {@code Build.VERSION_CODES.R} branch of {@link #captureNow()};
+     * ScreenshotResult and wrapHardwareBuffer do not exist below API 29/30.
+     */
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.R)
     private void saveScreenshotResult(@NonNull ScreenshotResult screenshotResult) {
         Bitmap hardwareBitmap = null;
         Bitmap copyBitmap = null;

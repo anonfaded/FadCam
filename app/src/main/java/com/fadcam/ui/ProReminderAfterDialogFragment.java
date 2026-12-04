@@ -46,12 +46,17 @@ public class ProReminderAfterDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        return new Dialog(requireContext(), getTheme()) {
-            @Override
-            public void onBackPressed() {
-                // Deliberately inert; the dossier is acknowledged with the button.
+        Dialog dialog = new Dialog(requireContext(), getTheme());
+        // Dialog#onBackPressed is not called for back gestures from API 33; a dispatcher
+        // callback is the supported way to keep this prompt inert.
+        dialog.setCancelable(false);
+        dialog.setOnKeyListener((d, keyCode, event) -> {
+            if (keyCode == android.view.KeyEvent.KEYCODE_BACK) {
+                return true; // swallow the legacy key path too
             }
-        };
+            return false;
+        });
+        return dialog;
     }
 
     @Nullable

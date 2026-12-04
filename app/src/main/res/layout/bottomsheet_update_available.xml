@@ -38,7 +38,7 @@
             android:contentDescription="@string/desc_close"
             android:elevation="20dp"
             android:layout_gravity="center"
-            android:tint="#FFFFFF" />
+            app:tint="#FFFFFF" />
     </FrameLayout>
 
     <ScrollView

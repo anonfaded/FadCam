@@ -44,7 +44,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
-            android:tint="?attr/pickerTextSecondary"
+            app:tint="?attr/pickerTextSecondary"
             android:contentDescription="@string/close"/>
 
         <TextView

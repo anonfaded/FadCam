@@ -142,7 +142,8 @@ public class FrameRateHelper {
         Range<Integer> fpsRange = new Range<>(targetFrameRate, targetFrameRate);
         builder.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fpsRange);
         try {
-            if (DeviceHelper.isSamsung()) {
+            if (DeviceHelper.isSamsung()
+                    && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
                 appliedVendorSettings = applySamsungFrameRate(builder, targetFrameRate);
             }
         } catch (Exception e) {
@@ -151,6 +152,12 @@ public class FrameRateHelper {
         return appliedVendorSettings;
     }
 
+    /**
+     * Vendor capture keys are constructed with {@code new CaptureRequest.Key<>(...)} which is
+     * API 29+. Below that they cannot be expressed at all, and the vendor control does not
+     * exist on those builds either, so skip instead of throwing NoSuchMethodError.
+     */
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.Q)
     private static boolean applySamsungFrameRate(CaptureRequest.Builder builder, int targetFrameRate) {
         try {
             CaptureRequest.Key<Integer> samsungMaxFpsKey =

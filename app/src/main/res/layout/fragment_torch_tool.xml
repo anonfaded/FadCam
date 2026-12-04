@@ -29,7 +29,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/button_close"
-            android:tint="@android:color/white"
+            app:tint="@android:color/white"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true" />
@@ -238,7 +238,7 @@
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"
+                        app:tint="@android:color/darker_gray"
                         android:contentDescription="@null" />
 
                 </LinearLayout>
@@ -318,7 +318,7 @@
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"
+                        app:tint="@android:color/darker_gray"
                         android:contentDescription="@null" />
 
                 </LinearLayout>
@@ -396,7 +396,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:contentDescription="@null" />
 
             </LinearLayout>
@@ -472,7 +472,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:contentDescription="@null" />
 
             </LinearLayout>

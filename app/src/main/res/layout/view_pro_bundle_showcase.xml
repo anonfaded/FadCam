@@ -158,7 +158,7 @@
                         <ImageView
                             style="@style/ProShowcaseFeatureIcon"
                             android:src="@drawable/ic_pro_feature_disguise"
-                            android:tint="@color/dossier_muted" />
+                            app:tint="@color/dossier_muted" />
 
                         <TextView
                             android:id="@+id/entryLabel"

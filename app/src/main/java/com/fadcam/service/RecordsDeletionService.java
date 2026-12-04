@@ -177,7 +177,7 @@ public class RecordsDeletionService extends Service {
         if (customTreeUri != null) {
             intent.putExtra(EXTRA_CUSTOM_TREE_URI, customTreeUri);
         }
-        context.startForegroundService(intent);
+        androidx.core.content.ContextCompat.startForegroundService(context, intent);
     }
 
     public static void acknowledgeCompletion(
@@ -266,7 +266,7 @@ public class RecordsDeletionService extends Service {
                     return;
                 }
                 if (snapshot.isFinished()) {
-                    startForeground(FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot));
+                    androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot), 0);
                     notificationManager.showCompletion(snapshot);
                     notificationManager.cancelProgress();
                     processing.set(false);
@@ -276,7 +276,7 @@ public class RecordsDeletionService extends Service {
 
                 snapshot.state = RecordsDeletionSessionSnapshot.State.RUNNING;
                 snapshot.lastUpdatedAtMs = System.currentTimeMillis();
-                startForeground(FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot));
+                androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot), 0);
                 sessionStore.write(snapshot);
                 publishSnapshot(snapshot, false, false, false);
 

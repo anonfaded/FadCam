@@ -83,6 +83,9 @@ public class LayerManagementBottomSheet extends BottomSheetDialogFragment {
         
         @Override
         public void onBindViewHolder(@NonNull LayerViewHolder holder, int position) {
+            // The toggles are rebound on every bind, but their listeners must resolve the
+            // adapter position at click time: the position captured here goes stale as soon as
+            // the list changes, which would toggle the wrong layer.
             AnnotationLayer layer = page.getLayers().get(position);
             boolean isActive = page.getActiveLayerIndex() == position;
             
@@ -97,7 +100,10 @@ public class LayerManagementBottomSheet extends BottomSheetDialogFragment {
             holder.switchVisible.setChecked(layer.isVisible());
             holder.switchVisible.setOnCheckedChangeListener((btn, checked) -> {
                 if (listener != null) {
-                    listener.onLayerVisibilityChanged(position, checked);
+                    int pos = holder.getBindingAdapterPosition();
+                    if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
+                        listener.onLayerVisibilityChanged(pos, checked);
+                    }
                 }
             });
             
@@ -105,7 +111,10 @@ public class LayerManagementBottomSheet extends BottomSheetDialogFragment {
             holder.switchLocked.setChecked(layer.isLocked());
             holder.switchLocked.setOnCheckedChangeListener((btn, checked) -> {
                 if (listener != null) {
-                    listener.onLayerLockChanged(position, checked);
+                    int pos = holder.getBindingAdapterPosition();
+                    if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
+                        listener.onLayerLockChanged(pos, checked);
+                    }
                 }
             });
             
@@ -113,7 +122,10 @@ public class LayerManagementBottomSheet extends BottomSheetDialogFragment {
             holder.switchPinned.setChecked(layer.isPinned());
             holder.switchPinned.setOnCheckedChangeListener((btn, checked) -> {
                 if (listener != null) {
-                    listener.onLayerPinnedChanged(position, checked);
+                    int pos = holder.getBindingAdapterPosition();
+                    if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
+                        listener.onLayerPinnedChanged(pos, checked);
+                    }
                 }
             });
             
@@ -128,7 +140,10 @@ public class LayerManagementBottomSheet extends BottomSheetDialogFragment {
                     }
                     holder.txtOpacity.setText(progress + "%");
                     if (fromUser && listener != null) {
-                        listener.onLayerOpacityChanged(position, progress / 100f);
+                        int pos = holder.getBindingAdapterPosition();
+                        if (pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION) {
+                            listener.onLayerOpacityChanged(pos, progress / 100f);
+                        }
                     }
                 }
                 
@@ -142,8 +157,13 @@ public class LayerManagementBottomSheet extends BottomSheetDialogFragment {
             // Delete button (can't delete last layer)
             holder.btnDelete.setVisibility(page.getLayers().size() > 1 ? View.VISIBLE : View.GONE);
             holder.btnDelete.setOnClickListener(v -> {
-                if (listener != null && page.getLayers().size() > 1) {
-                    listener.onLayerDeleted(position);
+                // Resolve at click time: the position bound earlier is stale once the list
+                // has changed, which would delete a different layer than the one tapped.
+                int pos = holder.getBindingAdapterPosition();
+                if (listener != null
+                        && pos != androidx.recyclerview.widget.RecyclerView.NO_POSITION
+                        && page.getLayers().size() > 1) {
+                    listener.onLayerDeleted(pos);
                     adapter.notifyDataSetChanged();
                 }
             });

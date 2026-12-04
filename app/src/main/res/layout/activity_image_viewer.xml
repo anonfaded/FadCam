@@ -38,7 +38,7 @@
             android:contentDescription="@string/back"
             android:padding="12dp"
             android:src="@drawable/ic_close"
-            android:tint="@android:color/white" />
+            app:tint="@android:color/white" />
 
         <TextView
             android:id="@+id/imageViewerTitle"
@@ -62,7 +62,7 @@
             android:contentDescription="@string/video_menu_info"
             android:padding="10dp"
             android:src="@drawable/ic_info"
-            android:tint="@android:color/white" />
+            app:tint="@android:color/white" />
     </LinearLayout>
 
     <LinearLayout

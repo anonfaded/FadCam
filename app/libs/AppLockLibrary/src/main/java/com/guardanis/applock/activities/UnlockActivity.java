@@ -42,16 +42,19 @@ public class UnlockActivity extends AppCompatActivity implements UnlockViewContr
         finish();
     }
 
-    @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if(keyCode == KeyEvent.KEYCODE_BACK) {
-            if (event.getRepeatCount() == 0)
-                handleBackPressed();
-
-            return true;
-        }
-
-        return super.onKeyDown(keyCode, event);
+    /**
+     * Back must be intercepted here rather than in onBackPressed(): from API 33 that callback
+     * is not invoked for gestures, so a locked screen could be dismissed with a swipe. The
+     * dispatcher handles both the gesture and the legacy key path.
+     */
+    private void registerBackHandler() {
+        getOnBackPressedDispatcher().addCallback(this,
+                new androidx.activity.OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+                        handleBackPressed();
+                    }
+                });
     }
 
     protected void handleBackPressed() {

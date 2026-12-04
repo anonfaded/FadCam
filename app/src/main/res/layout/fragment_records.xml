@@ -38,7 +38,7 @@
                 android:padding="2dp"
                 android:src="@drawable/ic_close"
                 android:contentDescription="@string/universal_close"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:visibility="gone" />
 
@@ -70,7 +70,7 @@
                         android:layout_width="12dp"
                         android:layout_height="12dp"
                         android:src="@drawable/ic_stat_playback"
-                        android:tint="#CCFFFFFF" />
+                        app:tint="#CCFFFFFF" />
 
                     <com.fadcam.ui.utils.AnimatedTextView
                         android:id="@+id/text_records_stat_videos"
@@ -87,7 +87,7 @@
                         android:layout_height="12dp"
                         android:layout_marginStart="10dp"
                         android:src="@drawable/ic_photo"
-                        android:tint="#CCFFFFFF" />
+                        app:tint="#CCFFFFFF" />
 
                     <com.fadcam.ui.utils.AnimatedTextView
                         android:id="@+id/text_records_stat_photos"
@@ -104,7 +104,7 @@
                         android:layout_height="12dp"
                         android:layout_marginStart="10dp"
                         android:src="@drawable/database_24px"
-                        android:tint="#CCFFFFFF" />
+                        app:tint="#CCFFFFFF" />
 
                     <com.fadcam.ui.utils.AnimatedTextView
                         android:id="@+id/text_records_stat_size"
@@ -125,7 +125,7 @@
                 android:padding="2dp"
                 android:src="@drawable/ic_two_line_hamburger"
                 android:contentDescription="@string/more_options"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:background="?attr/selectableItemBackgroundBorderless" />
 
             <FrameLayout
@@ -145,7 +145,7 @@
                     android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    android:tint="@android:color/white"
+                    app:tint="@android:color/white"
                     android:contentDescription="@string/trash_select_all" />
             </FrameLayout>
         </LinearLayout>
@@ -172,7 +172,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_delete_white"
-                    android:tint="@android:color/white" />
+                    app:tint="@android:color/white" />
 
                 <com.fadcam.ui.utils.AnimatedTextView
                     android:id="@+id/records_header_delete_title"
@@ -283,7 +283,7 @@
                 android:layout_height="20dp"
                 android:layout_marginEnd="10dp"
                 android:src="@drawable/ic_error"
-                android:tint="#EF5350" />
+                app:tint="#EF5350" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -323,7 +323,7 @@
                 android:padding="4dp"
                 android:layout_marginStart="4dp"
                 android:src="@drawable/ic_cross"
-                android:tint="#EF9A9A"
+                app:tint="#EF9A9A"
                 android:contentDescription="@string/records_repair_banner_dismiss"
                 android:background="?attr/selectableItemBackgroundBorderless" />
         </LinearLayout>

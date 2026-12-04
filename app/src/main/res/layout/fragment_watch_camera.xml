@@ -45,7 +45,7 @@
         android:layout_width="14dp"
         android:layout_height="14dp"
         android:src="@drawable/ic_home_hamburger"
-        android:tint="@android:color/white"
+        app:tint="@android:color/white"
         android:clickable="true"
         android:focusable="true"
         android:background="?attr/selectableItemBackgroundBorderless"
@@ -74,7 +74,7 @@
             android:layout_width="10dp"
             android:layout_height="10dp"
             android:src="@drawable/database_24px"
-            android:tint="#2196F3"
+            app:tint="#2196F3"
             android:scaleType="fitCenter"
             android:contentDescription="@string/watch_storage_desc" />
 
@@ -182,7 +182,7 @@
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:src="@drawable/ic_pause"
-                android:tint="#444444"
+                app:tint="#444444"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:focusable="true"

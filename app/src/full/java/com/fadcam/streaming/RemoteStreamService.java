@@ -93,7 +93,7 @@ public class RemoteStreamService extends Service {
         }
         
         // Start foreground with notification
-        startForeground(NOTIFICATION_ID, buildNotification("Ready. Start recording to begin streaming.", "http://..."));
+        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification("Ready. Start recording to begin streaming.", "http://..."), 0);
         
         // Check streaming mode (0 = local, 1 = cloud)
         int streamingMode = getSharedPreferences("FadCamCloudPrefs", MODE_PRIVATE).getInt("streaming_mode", 0);

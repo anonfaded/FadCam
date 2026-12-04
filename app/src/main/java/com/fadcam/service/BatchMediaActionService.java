@@ -65,13 +65,10 @@ public class BatchMediaActionService extends Service {
                 ? getString(R.string.records_batch_faditor_export_standard)
                 : getString(R.string.records_batch_faditor_merge);
 
-        startForeground(
-                FOREGROUND_ID,
-                notificationManager.createForegroundNotification(
+        androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.createForegroundNotification(
                         title,
                         getString(R.string.records_batch_starting)
-                )
-        );
+                ), 0);
 
         executor.submit(() -> runTask(task, startId));
         return START_NOT_STICKY;

@@ -30,7 +30,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/watch_back_desc"
-            android:tint="@android:color/white"/>
+            app:tint="@android:color/white"/>
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -60,7 +60,7 @@
                     android:layout_width="12dp"
                     android:layout_height="12dp"
                     android:src="@drawable/ic_stat_playback"
-                    android:tint="#CCFFFFFF" />
+                    app:tint="#CCFFFFFF" />
 
                 <TextView
                     android:id="@+id/text_trash_stat_videos"
@@ -77,7 +77,7 @@
                     android:layout_height="12dp"
                     android:layout_marginStart="10dp"
                     android:src="@drawable/ic_photo"
-                    android:tint="#CCFFFFFF" />
+                    app:tint="#CCFFFFFF" />
 
                 <TextView
                     android:id="@+id/text_trash_stat_evidence"
@@ -94,7 +94,7 @@
                     android:layout_height="12dp"
                     android:layout_marginStart="10dp"
                     android:src="@drawable/database_24px"
-                    android:tint="#CCFFFFFF" />
+                    app:tint="#CCFFFFFF" />
 
                 <TextView
                     android:id="@+id/text_trash_stat_size"
@@ -118,7 +118,7 @@
                 android:padding="2dp"
                 android:src="@drawable/ic_settings"
                 android:contentDescription="@string/trash_menu_auto_delete_settings"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:background="?attr/selectableItemBackgroundBorderless"/>
             <FrameLayout
                 android:id="@+id/action_select_all_container"

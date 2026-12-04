@@ -330,7 +330,7 @@
         <item name="colorOnSurface">@color/pro_text</item>
         <item name="colorControlHighlight">#28E8C77B</item>
         <item name="android:statusBarColor">#01000000</item>
-        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:navigationBarColor">@color/pro_background</item>

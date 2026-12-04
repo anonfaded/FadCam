@@ -181,7 +181,7 @@
                         android:layout_height="24dp"
                         android:contentDescription="@string/onboarding_cred_open"
                         android:src="@drawable/ic_open_source"
-                        android:tint="@color/pro_gold" />
+                        app:tint="@color/pro_gold" />
 
                     <TextView
                         style="@style/ProDossierValue"
@@ -207,7 +207,7 @@
                         android:layout_height="24dp"
                         android:contentDescription="@string/onboarding_cred_ads"
                         android:src="@drawable/ic_no_ads"
-                        android:tint="@color/pro_gold" />
+                        app:tint="@color/pro_gold" />
 
                     <TextView
                         style="@style/ProDossierValue"
@@ -233,7 +233,7 @@
                         android:layout_height="24dp"
                         android:contentDescription="@string/onboarding_cred_track"
                         android:src="@drawable/ic_no_trackers"
-                        android:tint="@color/pro_gold" />
+                        app:tint="@color/pro_gold" />
 
                     <TextView
                         style="@style/ProDossierValue"

@@ -1821,9 +1821,9 @@ public class DualCameraRecordingService extends Service {
             if (needsLocation && (fine || coarse)) {
                 fgType |= ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
             }
-            startForeground(NOTIFICATION_ID, notification, fgType);
+            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, fgType);
         } else {
-            startForeground(NOTIFICATION_ID, notification);
+            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, 0);
         }
     }
 

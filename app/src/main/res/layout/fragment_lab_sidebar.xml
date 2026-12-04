@@ -34,7 +34,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:src="@drawable/ic_close"
-                android:tint="?attr/pickerTextSecondary" />
+                app:tint="?attr/pickerTextSecondary" />
 
             <TextView
                 android:layout_width="0dp"
@@ -76,7 +76,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_info"
-                android:tint="@android:color/darker_gray" />
+                app:tint="@android:color/darker_gray" />
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -89,7 +89,7 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/ic_arrow_right"
-                android:tint="@android:color/darker_gray" />
+                app:tint="@android:color/darker_gray" />
         </LinearLayout>
 
         <TextView
@@ -116,7 +116,7 @@
                     android:layout_height="24dp"
                     android:layout_marginEnd="12dp"
                     android:src="@drawable/ic_share"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -129,7 +129,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
             </LinearLayout>
 
             <com.google.android.material.divider.MaterialDivider
@@ -147,7 +147,7 @@
                     android:layout_height="24dp"
                     android:layout_marginEnd="12dp"
                     android:src="@drawable/ic_grid"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -171,7 +171,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
             </LinearLayout>
 
         </LinearLayout>
@@ -201,7 +201,7 @@
                     android:layout_height="24dp"
                     android:layout_marginEnd="12dp"
                     android:src="@drawable/ic_visibility_off"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -256,7 +256,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
             </LinearLayout>
 
             <com.google.android.material.divider.MaterialDivider
@@ -286,7 +286,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

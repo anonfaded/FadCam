@@ -28,7 +28,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/universal_back"
-            android:tint="@android:color/white"/>
+            app:tint="@android:color/white"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -215,7 +215,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"/>
+                        app:tint="@android:color/darker_gray"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -256,7 +256,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"/>
+                        app:tint="@android:color/darker_gray"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -297,7 +297,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"/>
+                        app:tint="@android:color/darker_gray"/>
                 </LinearLayout>
 
             </LinearLayout>
@@ -371,7 +371,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"/>
+                        app:tint="@android:color/darker_gray"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -412,7 +412,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"/>
+                        app:tint="@android:color/darker_gray"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -453,7 +453,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"/>
+                        app:tint="@android:color/darker_gray"/>
                 </LinearLayout>
 
             </LinearLayout>

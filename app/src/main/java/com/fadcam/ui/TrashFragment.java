@@ -274,12 +274,12 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
     if (selectAllContainer != null) selectAllContainer.setVisibility(View.GONE);
     if (selectAllBg != null) selectAllBg.setVisibility(View.INVISIBLE);
     if (selectAllCheck != null) selectAllCheck.setVisibility(View.INVISIBLE);
-        if (chipAll != null) {
-            chipAll.setOnClickListener(v -> {
-                activeFilter = TrashFilter.ALL;
-                applyTrashFilter();
-            });
-        }
+    if (chipAll != null) {
+        chipAll.setOnClickListener(v -> {
+            activeFilter = TrashFilter.ALL;
+            applyTrashFilter();
+        });
+    }
         if (chipVideos != null) {
             chipVideos.setOnClickListener(v -> {
                 activeFilter = TrashFilter.VIDEOS;

@@ -231,7 +231,7 @@ public class ExportService extends Service {
         exportStartTimeMs = System.currentTimeMillis();
 
         // Show initial foreground notification
-        startForeground(NOTIFICATION_ID, buildProgressNotification(0, true));
+        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, buildProgressNotification(0, true), 0);
 
         // Create ExportManager and run
         SharedPreferencesManager prefsManager = SharedPreferencesManager.getInstance(this);

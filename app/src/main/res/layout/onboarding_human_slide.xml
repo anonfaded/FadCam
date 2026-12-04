@@ -136,7 +136,7 @@
                         android:contentDescription="@null"
                         android:importantForAccessibility="no"
                         android:src="@drawable/placeholder_checkbox_outline"
-                        android:tint="@color/dossier_ink" />
+                        app:tint="@color/dossier_ink" />
 
                     <TextView
                         android:id="@+id/checkbox_label_1"
@@ -182,7 +182,7 @@
                         android:contentDescription="@null"
                         android:importantForAccessibility="no"
                         android:src="@drawable/placeholder_checkbox_outline"
-                        android:tint="@color/dossier_ink" />
+                        app:tint="@color/dossier_ink" />
 
                     <TextView
                         android:id="@+id/checkbox_label_2"

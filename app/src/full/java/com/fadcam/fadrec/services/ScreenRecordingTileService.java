@@ -136,7 +136,11 @@ public class ScreenRecordingTileService extends TileService {
 
     // Launch activity to bypass Android 14+ background FGS microphone/projection launch
     // restrictions; mirrors RecordingTileService's approach.
-    @SuppressWarnings("deprecation") // startActivityAndCollapse(Intent) is the only path below API 34
+    // startActivityAndCollapse(Intent) is the only overload available below API 34; the
+    // PendingIntent form is used from UPSIDE_DOWN_CAKE onward, so the deprecated call can
+    // never run on a platform that has the replacement.
+    @SuppressWarnings("deprecation")
+    @android.annotation.SuppressLint("StartActivityAndCollapseDeprecated")
     private void launchActivitySafely(final Intent intent) {
         Runnable launchRunnable = new Runnable() {
             @Override

@@ -4,7 +4,7 @@
     overlay fragment while the current tab is locked, so no content is drawn or
     read by accessibility services before the credential is verified.
 -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/tab_lock_screen_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -27,7 +27,7 @@
             android:layout_height="72dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_lock"
-            android:tint="#FFFFFFFF" />
+            app:tint="#FFFFFFFF" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -78,6 +78,6 @@
         android:contentDescription="@string/universal_close"
         android:padding="12dp"
         android:src="@drawable/ic_close"
-        android:tint="#FFFFFFFF" />
+        app:tint="#FFFFFFFF" />
 
 </FrameLayout>

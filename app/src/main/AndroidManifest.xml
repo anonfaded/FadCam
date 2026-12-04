@@ -20,11 +20,12 @@
 
     <!-- Audio permissions -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
 
-    <!-- Optional hardware features -->
-    <uses-feature android:name="android.hardware.sensor.high_sampling_rate" android:required="false" />
-    <uses-feature android:name="android.hardware.type.watch" android:required="false" />
+    <!-- Optional hardware features. android:required is only honoured on hardware.type.*;
+         for the watch type it is exactly what makes the same APK installable on a phone. -->
+    <!-- Declared without android:required: that attribute is invalid on hardware.type.*;
+         listing it at all is what keeps the APK installable on Wear. -->
+    <uses-feature android:name="android.hardware.type.watch" />
     <!-- Android TV support -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -83,14 +84,38 @@
 
 
 
-    <application android:name=".FadCamApplication" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="${appLabel}" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Base.Theme.FadCam" android:requestLegacyExternalStorage="true" android:networkSecurityConfig="@xml/network_security_config" android:enableOnBackInvokedCallback="true" android:largeHeap="true" tools:targetApi="q">
+    <!-- FadCam ships one APK for phones, tablets, Android TV and Wear: leanback/watch are
+         declared optional so the same build installs everywhere. The banner is what the TV
+         launcher shows (TV has no adaptive icon), and requestsLeanbackGames/fromLauncher are
+         left to the alias below. -->
+    <application
+        android:banner="@drawable/tv_banner"
+        android:name=".FadCamApplication" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="${appLabel}" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Base.Theme.FadCam" android:requestLegacyExternalStorage="true" android:networkSecurityConfig="@xml/network_security_config" android:enableOnBackInvokedCallback="true" android:largeHeap="true" tools:targetApi="q">
 
         <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+
+        <!-- This APK runs without a paired Wear companion app. -->
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
 
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.provider" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
         <activity android:name=".MainActivity" android:launchMode="singleTop" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode" android:exported="false" android:theme="@style/Theme.FadCam.Splash" />
+
+        <!-- Android TV launcher entry. Needs a CATEGORY_LEANBACK_LAUNCHER intent filter for the
+             app to appear on the TV home screen at all; the banner above supplies its tile. -->
+        <activity-alias
+            android:name=".MainActivity.TvIcon"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:banner="@drawable/tv_banner"
+            android:label="${appLabel}"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- Default launcher entry. All custom icon aliases below point at MainActivity. -->
         <activity-alias android:name=".MainActivity.DefaultIcon" android:enabled="true" android:exported="true" android:label="${appLabel}" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:targetActivity=".MainActivity">

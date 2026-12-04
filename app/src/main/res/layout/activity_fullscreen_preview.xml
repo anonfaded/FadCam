@@ -240,7 +240,7 @@
             android:padding="12dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_close"
-            android:tint="@android:color/white" />
+            app:tint="@android:color/white" />
 
         <TextView
             android:id="@+id/tvFullscreenTitle"

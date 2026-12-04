@@ -24,7 +24,7 @@
                 android:layout_gravity="center_vertical|start"
                 android:padding="@dimen/home_land_gap_xs"
                 android:src="@drawable/ic_home_hamburger"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:contentDescription="@string/home_menu"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
@@ -100,7 +100,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Hidden layoutCards for compatibility -->
-    <LinearLayout android:id="@+id/layoutCards" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/header_bar" app:layout_constraintBottom_toBottomOf="parent" />
+    <LinearLayout android:id="@+id/layoutCards" android:layout_width="0dp" android:layout_height="0dp" android:orientation="vertical" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/header_bar" app:layout_constraintBottom_toBottomOf="parent" />
 
     <!-- Left Panel: Stats and Info (Half Screen) -->
     <LinearLayout android:id="@+id/leftPanel" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="@dimen/home_land_panel_margin" android:layout_marginTop="@dimen/home_land_panel_margin_top" android:layout_marginEnd="0dp" android:layout_marginBottom="0dp" android:orientation="vertical" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/cardRailToggleLandscape" app:layout_constraintHorizontal_weight="1.35" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/header_bar">
@@ -160,7 +160,7 @@
                                     <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvCameraSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="4K • 60fps" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_caption" />
                                 </LinearLayout>
 
-                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="Open settings" />
+                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open settings" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
@@ -192,7 +192,7 @@
                             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_land_gap_xs" android:paddingTop="@dimen/home_land_stroke" android:paddingEnd="@dimen/home_land_gap_xs" android:paddingBottom="@dimen/home_land_stroke">
 
                                 <FrameLayout android:layout_width="@dimen/home_land_touch_l" android:layout_height="@dimen/home_land_touch_m" android:layout_marginEnd="@dimen/home_land_gap_l">
-                                    <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_land_touch_m" android:layout_height="@dimen/home_land_touch_m" android:layout_gravity="center" android:padding="@dimen/home_land_gap" android:src="@drawable/hourglass_top_24px" android:tint="#F44336" android:contentDescription="Time left icon" android:scaleType="centerInside" />
+                                    <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_land_touch_m" android:layout_height="@dimen/home_land_touch_m" android:layout_gravity="center" android:padding="@dimen/home_land_gap" android:src="@drawable/hourglass_top_24px" app:tint="#F44336" android:contentDescription="Time left icon" android:scaleType="centerInside" />
                                 </FrameLayout>
 
                                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
@@ -202,7 +202,7 @@
                                     <TextView android:id="@+id/tvEstimateSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recording_time_left" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_caption" />
                                 </LinearLayout>
 
-                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="Open settings" />
+                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open settings" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
@@ -246,7 +246,7 @@
                                     <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvSpaceSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/storage_available_space" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_caption" />
                                 </LinearLayout>
 
-                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="Open settings" />
+                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open settings" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
@@ -315,7 +315,7 @@
                                 android:contentDescription="@null"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/play_button_rounded"
-                                android:tint="#90A4AE" />
+                                app:tint="#90A4AE" />
 
                             <TextView
                                 android:id="@+id/tvElapsedSubtitle"
@@ -413,7 +413,7 @@
                                 </LinearLayout>
                             </LinearLayout>
 
-                            <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_gravity="center" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" android:tint="#555555" android:contentDescription="Open video stats" />
+                            <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_gravity="center" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open video stats" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -468,7 +468,7 @@
             android:layout_gravity="center"
             android:rotation="180"
             android:src="@drawable/ic_double_chevron"
-            android:tint="#555555" />
+            app:tint="#555555" />
     </FrameLayout>
 
     <!-- Right Panel: Camera Preview and Controls (Half Screen) -->
@@ -663,7 +663,7 @@
                         android:layout_height="@dimen/home_land_touch_xl"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
                         android:src="@drawable/hourglass_top_24px"
-                        android:tint="@android:color/white"
+                        app:tint="@android:color/white"
                         android:scaleType="centerInside"
                         android:padding="@dimen/home_land_gap_l"
                         android:contentDescription="@string/quick_timer_desc" />
@@ -758,7 +758,7 @@
                         android:layout_height="@dimen/home_land_touch_xl"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
                         android:src="@drawable/fullscreen_rounded"
-                        android:tint="@android:color/white"
+                        app:tint="@android:color/white"
                         android:scaleType="centerInside"
                         android:padding="@dimen/home_land_gap_l"
                         android:contentDescription="@string/watch_fullscreen_desc" />
@@ -796,7 +796,7 @@
                         android:layout_height="@dimen/home_land_touch_xl"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
                         android:src="@drawable/camera_rounded"
-                        android:tint="@android:color/white"
+                        app:tint="@android:color/white"
                         android:scaleType="centerInside"
                         android:padding="@dimen/home_land_gap_l"
                         android:contentDescription="@string/watch_fadshot_desc" />

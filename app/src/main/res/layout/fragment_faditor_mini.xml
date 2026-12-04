@@ -49,7 +49,7 @@
                 android:contentDescription="@string/video_menu_info"
                 android:padding="2dp"
                 android:src="@drawable/ic_info"
-                android:tint="@android:color/white" />
+                app:tint="@android:color/white" />
         </LinearLayout>
 
         <!-- Host for the missing-engine notice. Sits inside the header, directly under the
@@ -86,7 +86,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_check_circle"
-                    android:tint="@android:color/white"
+                    app:tint="@android:color/white"
                     android:contentDescription="@string/export_status" />
 
                 <com.fadcam.ui.utils.AnimatedTextView

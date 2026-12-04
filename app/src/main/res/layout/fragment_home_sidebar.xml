@@ -35,7 +35,7 @@
                 android:layout_marginEnd="0dp"
                 android:src="@drawable/ic_close"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:tint="?attr/pickerTextSecondary"
+                app:tint="?attr/pickerTextSecondary"
                 android:clickable="true" android:focusable="true"/>
 
             <TextView
@@ -93,7 +93,7 @@
                     android:paddingHorizontal="6dp" android:paddingVertical="2dp"/>
                 <ImageView android:layout_width="14dp" android:layout_height="14dp"
                     android:layout_marginStart="6dp" android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
         </LinearLayout>
         </LinearLayout>
@@ -177,7 +177,7 @@
                     <ImageView android:layout_width="14dp" android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="#FFFFFF" android:alpha="0.5"/>
+                        app:tint="#FFFFFF" android:alpha="0.5"/>
                 </LinearLayout>
             </FrameLayout>
 
@@ -235,7 +235,7 @@
                     <ImageView android:layout_width="14dp" android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="#FFFFFF" android:alpha="0.5"/>
+                        app:tint="#FFFFFF" android:alpha="0.5"/>
                 </LinearLayout>
             </FrameLayout>
 
@@ -267,7 +267,7 @@
 
                     <ImageView android:layout_width="24dp" android:layout_height="24dp"
                         android:layout_marginEnd="10dp"
-                        android:src="@drawable/ic_crown" android:tint="#FFFFFF"
+                        android:src="@drawable/ic_crown" app:tint="#FFFFFF"
                         android:scaleType="centerInside"/>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
@@ -293,7 +293,7 @@
                     <ImageView android:layout_width="14dp" android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="#FFFFFF" android:alpha="0.5"/>
+                        app:tint="#FFFFFF" android:alpha="0.5"/>
         </LinearLayout>
             </FrameLayout>
         </LinearLayout>
@@ -530,7 +530,7 @@
                 android:layout_height="20dp"
                 android:padding="2dp"
                 android:src="@drawable/ic_info"
-                android:tint="?attr/colorHeading"
+                app:tint="?attr/colorHeading"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:focusable="true"
@@ -619,7 +619,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
 
             </LinearLayout>
 
@@ -685,7 +685,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
 
             <!-- Divider between mini apps -->
@@ -777,7 +777,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
 
             </LinearLayout>
 
@@ -870,7 +870,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
 
             </LinearLayout>
 
@@ -963,7 +963,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
 
             </LinearLayout>
 
@@ -1018,7 +1018,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_6" style="@style/SettingsDivider" />
 
@@ -1071,7 +1071,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_7" style="@style/SettingsDivider" />
 
@@ -1124,7 +1124,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_8" style="@style/SettingsDivider" />
 
@@ -1177,7 +1177,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_9" style="@style/SettingsDivider" />
 
@@ -1230,7 +1230,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_10" style="@style/SettingsDivider" />
 
@@ -1283,7 +1283,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"/>
+                    app:tint="@android:color/darker_gray"/>
             </LinearLayout>
 
             <View android:id="@+id/divider_mini_app_see_all" style="@style/SettingsDivider" />
@@ -1339,7 +1339,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
 
             </LinearLayout>
 
@@ -1428,7 +1428,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
 
             </LinearLayout>
 
@@ -1495,7 +1495,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray" />
+                    app:tint="@android:color/darker_gray" />
 
             </LinearLayout>
 

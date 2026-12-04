@@ -86,7 +86,7 @@
         android:layout_height="15dp"
         android:layout_marginStart="5dp"
         android:src="@drawable/ic_check"
-        android:tint="@color/green"
+        app:tint="@color/green"
         android:visibility="gone"
         android:importantForAccessibility="no" />
 
@@ -95,6 +95,6 @@
         android:layout_height="14dp"
         android:layout_marginStart="8dp"
         android:src="@drawable/ic_arrow_right"
-        android:tint="@android:color/darker_gray"
+        app:tint="@android:color/darker_gray"
         android:importantForAccessibility="no" />
 </LinearLayout>

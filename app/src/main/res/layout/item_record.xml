@@ -293,7 +293,7 @@
                         android:layout_width="12dp"
                         android:layout_height="12dp"
                         android:src="@drawable/ic_calendar"
-                        android:tint="?android:attr/textColorSecondary" />
+                        app:tint="?android:attr/textColorSecondary" />
 
                     <TextView
                         android:id="@+id/text_view_time_ago"
@@ -353,7 +353,7 @@
                             android:layout_width="12dp"
                             android:layout_height="12dp"
                             android:src="@drawable/ic_stat_playback"
-                            android:tint="?android:attr/textColorSecondary" />
+                            app:tint="?android:attr/textColorSecondary" />
 
                         <TextView
                             android:id="@+id/text_view_file_time"
@@ -379,7 +379,7 @@
                             android:layout_width="12dp"
                             android:layout_height="12dp"
                             android:src="@drawable/database_24px"
-                            android:tint="?android:attr/textColorSecondary" />
+                            app:tint="?android:attr/textColorSecondary" />
 
                         <TextView
                             android:id="@+id/text_view_file_size"

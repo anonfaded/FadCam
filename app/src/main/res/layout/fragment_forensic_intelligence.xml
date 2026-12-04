@@ -37,7 +37,7 @@
             android:contentDescription="@string/universal_close"
             android:padding="2dp"
             android:src="@drawable/ic_close"
-            android:tint="@android:color/white"
+            app:tint="@android:color/white"
             android:visibility="gone" />
 
         <LinearLayout
@@ -67,7 +67,7 @@
                     android:layout_width="12dp"
                     android:layout_height="12dp"
                     android:src="@drawable/ic_photo"
-                    android:tint="#CCFFFFFF" />
+                    app:tint="#CCFFFFFF" />
 
                 <TextView
                     android:id="@+id/text_lab_stat_count"
@@ -83,7 +83,7 @@
                     android:layout_height="12dp"
                     android:layout_marginStart="10dp"
                     android:src="@drawable/database_24px"
-                    android:tint="#CCFFFFFF" />
+                    app:tint="#CCFFFFFF" />
 
                 <TextView
                     android:id="@+id/text_lab_stat_size"
@@ -109,7 +109,7 @@
                 android:contentDescription="@string/records_options_title"
                 android:padding="2dp"
                 android:src="@drawable/ic_two_line_hamburger"
-                android:tint="@android:color/white" />
+                app:tint="@android:color/white" />
 
             <FrameLayout
                 android:id="@+id/button_lab_select_all_container"
@@ -131,7 +131,7 @@
                     android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    android:tint="?attr/homeRailAccent"
+                    app:tint="?attr/homeRailAccent"
                     android:visibility="invisible" />
             </FrameLayout>
         </FrameLayout>

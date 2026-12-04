@@ -96,7 +96,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_cloud_account"
-                    android:tint="#FF4444"
+                    app:tint="#FF4444"
                     android:contentDescription="@null" />
                 
                 <!-- Unlinked indicator dot (top-right of icon) -->
@@ -332,7 +332,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:layout_gravity="center_vertical" />
             </LinearLayout>
 
@@ -402,7 +402,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_lock"
-                    android:tint="?attr/colorHeading"
+                    app:tint="?attr/colorHeading"
                     android:contentDescription="@string/e2e_encryption_title"
                     android:layout_marginEnd="16dp"
                     android:layout_gravity="center_vertical" />
@@ -435,7 +435,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:layout_gravity="center_vertical"
                     android:layout_marginEnd="12dp" />
             </LinearLayout>
@@ -507,7 +507,7 @@
                             android:layout_width="14dp"
                             android:layout_height="14dp"
                             android:src="@drawable/ic_arrow_right"
-                            android:tint="@android:color/darker_gray"
+                            app:tint="@android:color/darker_gray"
                             android:layout_gravity="center_vertical" />
                     </LinearLayout>
 
@@ -563,7 +563,7 @@
                             android:layout_width="14dp"
                             android:layout_height="14dp"
                             android:src="@drawable/ic_arrow_right"
-                            android:tint="@android:color/darker_gray"
+                            app:tint="@android:color/darker_gray"
                             android:layout_gravity="center_vertical" />
                     </LinearLayout>
                 </LinearLayout>
@@ -638,7 +638,7 @@
                                 android:layout_width="14dp"
                                 android:layout_height="14dp"
                                 android:src="@drawable/ic_arrow_right"
-                                android:tint="@android:color/darker_gray" />
+                                app:tint="@android:color/darker_gray" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -693,7 +693,7 @@
                             android:layout_width="14dp"
                             android:layout_height="14dp"
                             android:src="@drawable/ic_arrow_right"
-                            android:tint="@android:color/darker_gray"
+                            app:tint="@android:color/darker_gray"
                             android:layout_gravity="center_vertical" />
                     </LinearLayout>
                 </LinearLayout>
@@ -769,7 +769,7 @@
                             android:layout_width="14dp"
                             android:layout_height="14dp"
                             android:src="@drawable/ic_arrow_right"
-                            android:tint="@android:color/darker_gray"
+                            app:tint="@android:color/darker_gray"
                             android:layout_gravity="center_vertical" />
                     </LinearLayout>
 
@@ -934,7 +934,7 @@
                             android:layout_width="14dp"
                             android:layout_height="14dp"
                             android:src="@drawable/ic_arrow_right"
-                            android:tint="@android:color/darker_gray"
+                            app:tint="@android:color/darker_gray"
                             android:layout_gravity="center_vertical" />
                     </LinearLayout>
                 </LinearLayout>
@@ -994,7 +994,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:layout_marginEnd="12dp" />
             </LinearLayout>
 
@@ -1055,7 +1055,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_copy"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:layout_marginEnd="12dp"
                     android:padding="2dp" />
             </LinearLayout>
@@ -1113,7 +1113,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:layout_marginEnd="12dp" />
             </LinearLayout>
 
@@ -1182,7 +1182,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    android:tint="@android:color/darker_gray"
+                    app:tint="@android:color/darker_gray"
                     android:layout_marginEnd="12dp" />
             </LinearLayout>
 
@@ -1322,7 +1322,7 @@
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"
+                        app:tint="@android:color/darker_gray"
                         android:layout_marginEnd="12dp" />
                 </LinearLayout>
 
@@ -1382,7 +1382,7 @@
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"
+                        app:tint="@android:color/darker_gray"
                         android:layout_marginEnd="12dp" />
                 </LinearLayout>
 
@@ -1441,7 +1441,7 @@
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        android:tint="@android:color/darker_gray"
+                        app:tint="@android:color/darker_gray"
                         android:layout_marginEnd="12dp" />
                 </LinearLayout>
 

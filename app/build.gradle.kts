@@ -566,6 +566,11 @@ android {
     lint {
         checkReleaseBuilds = false
         disable += "MissingTranslation"
+        // The AppLock password field is a phone affordance. This app is not a WearOS app,
+        // but it declares android.hardware.type.watch as optional (see the manifest) so the
+        // same APK can be sideloaded there, which makes lint treat every text input as a
+        // Wear password prompt. Not applicable.
+        disable += "WearPasswordInput"
     }
 }
 

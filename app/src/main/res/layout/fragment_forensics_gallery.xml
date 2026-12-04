@@ -28,7 +28,7 @@
             android:contentDescription="@string/back"
             android:padding="2dp"
             android:src="@drawable/ic_close"
-            android:tint="@android:color/white" />
+            app:tint="@android:color/white" />
 
         <TextView
             android:layout_width="0dp"
@@ -138,7 +138,7 @@
                 android:contentDescription="@string/sort_by"
                 android:padding="4dp"
                 android:src="@drawable/ic_sort"
-                android:tint="?attr/colorHeading" />
+                app:tint="?attr/colorHeading" />
 
             <ImageView
                 android:id="@+id/button_gallery_grid"
@@ -149,7 +149,7 @@
                 android:contentDescription="@string/forensics_grid_option"
                 android:padding="4dp"
                 android:src="@drawable/ic_grid"
-                android:tint="?attr/colorHeading" />
+                app:tint="?attr/colorHeading" />
         </LinearLayout>
 
         <LinearLayout
@@ -166,7 +166,7 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/ic_photo"
-                android:tint="@android:color/darker_gray" />
+                app:tint="@android:color/darker_gray" />
 
             <TextView
                 android:id="@+id/text_gallery_stat_count"
@@ -182,7 +182,7 @@
                 android:layout_height="14dp"
                 android:layout_marginStart="12dp"
                 android:src="@drawable/database_24px"
-                android:tint="@android:color/darker_gray" />
+                app:tint="@android:color/darker_gray" />
 
             <TextView
                 android:id="@+id/text_gallery_stat_size"

@@ -187,7 +187,7 @@ public class AssetDownloadService extends Service {
         // used to return without it, which is what crashed the app when cancelling a download
         // from the Records notice.
         try {
-            startForeground(FOREGROUND_ID, buildSummaryNotification());
+            androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, buildSummaryNotification(), 0);
         } catch (RuntimeException e) {
             // A denied notification permission must not take the app down; the work still runs.
             FLog.w(TAG, "startForeground failed: " + e.getMessage());
@@ -318,7 +318,7 @@ public class AssetDownloadService extends Service {
                 return;
             }
         }
-        stopForeground(STOP_FOREGROUND_REMOVE);
+        com.fadcam.Utils.stopForegroundCompat(this, true);
         stopSelf();
     }
 

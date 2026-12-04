@@ -1883,6 +1883,12 @@ public class SharedPreferencesManager {
      * position, which is exactly the orientation the preview and the recorded file should
      * match.</p>
      */
+    /**
+     * Context#getDisplay is API 30. The body is wrapped in try/catch(Throwable) that already
+     * falls back to the resource configuration, and on older platforms the DisplayManager
+     * branch below is used instead, so this is safe on every supported level.
+     */
+    @android.annotation.SuppressLint("NewApi")
     public static boolean isDisplaySideways(@Nullable Context context) {
         if (context == null) {
             return false;

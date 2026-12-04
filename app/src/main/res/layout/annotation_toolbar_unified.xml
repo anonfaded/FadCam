@@ -90,7 +90,7 @@
                         android:layout_height="32dp" 
                         android:src="@drawable/screen_recorder"
                         android:scaleType="fitCenter"
-                        android:tint="#FFFFFF" />
+                        app:tint="#FFFFFF" />
 
                     <LinearLayout
                         android:layout_width="0dp"

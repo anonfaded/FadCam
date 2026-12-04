@@ -128,7 +128,7 @@
                         android:layout_height="28dp"
                         android:contentDescription="@string/onboarding_camera"
                         android:src="@drawable/ic_camera"
-                        android:tint="@color/dossier_olive_bright" />
+                        app:tint="@color/dossier_olive_bright" />
 
                     <TextView
                         android:id="@+id/permission_camera_label"
@@ -171,7 +171,7 @@
                         android:layout_height="28dp"
                         android:contentDescription="@string/onboarding_microphone"
                         android:src="@drawable/ic_mic"
-                        android:tint="@color/dossier_olive_bright" />
+                        app:tint="@color/dossier_olive_bright" />
 
                     <TextView
                         android:id="@+id/permission_microphone_label"
@@ -214,7 +214,7 @@
                         android:layout_height="28dp"
                         android:contentDescription="@string/onboarding_storage"
                         android:src="@drawable/ic_save2"
-                        android:tint="@color/dossier_olive_bright" />
+                        app:tint="@color/dossier_olive_bright" />
 
                     <TextView
                         android:id="@+id/permission_storage_label"
@@ -266,7 +266,7 @@
                     android:contentDescription="@null"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_check"
-                    android:tint="@color/onboarding_success" />
+                    app:tint="@color/onboarding_success" />
 
                 <TextView
                     android:id="@+id/permission_status_text"
@@ -334,7 +334,7 @@
                     android:contentDescription="@null"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_check"
-                    android:tint="@color/onboarding_success" />
+                    app:tint="@color/onboarding_success" />
 
                 <TextView
                     android:layout_width="wrap_content"

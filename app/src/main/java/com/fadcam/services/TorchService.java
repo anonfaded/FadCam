@@ -286,11 +286,8 @@ public class TorchService extends Service {
     private void startForegroundNow() {
         boolean currentState = isTorchOn.get();
         Notification notification = buildTorchNotification(currentState);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA);
-        } else {
-            startForeground(NOTIFICATION_ID, notification);
-        }
+        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID,
+                notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA);
         FLog.d(TAG, "startForeground() called immediately in onStartCommand, torchState=" + currentState);
     }
 
@@ -362,11 +359,8 @@ public class TorchService extends Service {
         if (isTorchOn) {
             // Update the already-started foreground notification to reflect "torch on" state
             Notification notification = buildTorchNotification(true);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA);
-            } else {
-                startForeground(NOTIFICATION_ID, notification);
-            }
+            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID,
+                notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA);
         } else {
             // Torch is off — update notification to reflect "off" state, then stop foreground
             notificationManager.notify(NOTIFICATION_ID, buildTorchNotification(false));

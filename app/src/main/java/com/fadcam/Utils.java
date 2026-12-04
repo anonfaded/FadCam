@@ -119,20 +119,17 @@ public class Utils {
      * deprecated in API 29 in favor of the int flags overload; this keeps one
      * call site for all API levels.
      */
-    @SuppressWarnings("deprecation")
+    /**
+     * Thin wrapper over {@link androidx.core.app.ServiceCompat#stopForeground}, which applies
+     * the right overload on every API level. Kept as a named helper because the boolean
+     * "remove the notification?" intent reads better at the call sites than the flag constant.
+     */
     public static void stopForegroundCompat(android.app.Service service, boolean removeNotification) {
         if (service == null) return;
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-            int flags = removeNotification
-                    ? android.app.Service.STOP_FOREGROUND_REMOVE
-                    : android.app.Service.STOP_FOREGROUND_DETACH;
-            service.stopForeground(flags);
-        } else {
-            // The flag-based overload only exists from API 30. Below that, the int overload
-            // takes a foreground-service *type*, not a stop flag, so passing one (as this
-            // previously did) is meaningless. Use the boolean form on every older version.
-            service.stopForeground(removeNotification);
-        }
+        androidx.core.app.ServiceCompat.stopForeground(service,
+                removeNotification
+                        ? androidx.core.app.ServiceCompat.STOP_FOREGROUND_REMOVE
+                        : androidx.core.app.ServiceCompat.STOP_FOREGROUND_DETACH);
     }
 
     /**

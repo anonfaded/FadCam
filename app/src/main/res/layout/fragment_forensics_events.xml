@@ -27,7 +27,7 @@
             android:contentDescription="@string/back"
             android:padding="2dp"
             android:src="@drawable/ic_close"
-            android:tint="@android:color/white" />
+            app:tint="@android:color/white" />
 
         <TextView
             android:layout_width="0dp"
@@ -145,7 +145,7 @@
                 android:contentDescription="@string/sort_by"
                 android:padding="4dp"
                 android:src="@drawable/ic_sort"
-                android:tint="?attr/colorHeading" />
+                app:tint="?attr/colorHeading" />
         </LinearLayout>
 
         <LinearLayout

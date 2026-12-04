@@ -546,7 +546,7 @@ public class RemoteFragment extends BaseFragment {
         RemoteStreamManager.getInstance().setStreamingMode(mode);
         
         Intent intent = new Intent(requireContext(), RemoteStreamService.class);
-        requireContext().startForegroundService(intent);
+        androidx.core.content.ContextCompat.startForegroundService(requireContext(), intent);
         requireContext().bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
         
         streamStartTime = System.currentTimeMillis();

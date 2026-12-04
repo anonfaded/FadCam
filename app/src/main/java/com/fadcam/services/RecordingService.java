@@ -2066,10 +2066,10 @@ public class RecordingService extends Service {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         // Explicit subset: never claim the optional location type for a torch
                         // notification, so it works without location permission.
-                        startForeground(NOTIFICATION_ID, minimalBuilder.build(),
+                        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, minimalBuilder.build(),
                                 ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA);
                     } else {
-                        startForeground(NOTIFICATION_ID, minimalBuilder.build());
+                        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, minimalBuilder.build(), 0);
                     }
                     // Stop the service immediately after torch toggle since we're not recording
                     new Handler(Looper.getMainLooper()).postDelayed(this::stopSelf, 100);
@@ -6381,7 +6381,7 @@ public class RecordingService extends Service {
                         return;
                     }
 
-                    startForeground(NOTIFICATION_ID, minimalBuilder.build(), foregroundServiceType);
+                    androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, minimalBuilder.build(), foregroundServiceType);
                     FLog.d(TAG, "Started foreground without notification permission (Tiramisu+).");
                 } catch (Exception e) {
                     FLog.e(TAG, "Error starting foreground on Tiramisu+ without permission", e);
@@ -6424,9 +6424,9 @@ public class RecordingService extends Service {
                 return;
             }
 
-            startForeground(NOTIFICATION_ID, immediateBuilder.build(), foregroundServiceType);
+            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, immediateBuilder.build(), foregroundServiceType);
         } else {
-            startForeground(NOTIFICATION_ID, immediateBuilder.build());
+            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, immediateBuilder.build(), 0);
         }
         // STEP 2: Build the full notification with custom icon off the camera
         // handler. Posting this to backgroundHandler queued it behind camera

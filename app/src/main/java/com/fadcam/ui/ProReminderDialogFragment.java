@@ -66,13 +66,18 @@ public class ProReminderDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        return new Dialog(requireContext(), getTheme()) {
-            @Override
-            public void onBackPressed() {
-                // Predictive back and the legacy key path both land here. Do not cancel.
+        Dialog dialog = new Dialog(requireContext(), getTheme());
+        // Dialog#onBackPressed no longer receives back gestures from API 33. Block the key
+        // path and let DialogFragment's own dispatch keep the prompt on screen.
+        dialog.setCancelable(false);
+        dialog.setOnKeyListener((d, keyCode, event) -> {
+            if (keyCode == android.view.KeyEvent.KEYCODE_BACK) {
                 showBackToast();
+                return true; // consume: do not cancel
             }
-        };
+            return false;
+        });
+        return dialog;
     }
 
     @Nullable

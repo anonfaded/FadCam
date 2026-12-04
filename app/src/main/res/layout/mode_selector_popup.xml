@@ -130,7 +130,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/screen_recorder"
-                    android:tint="#A0A0A0"
+                    app:tint="#A0A0A0"
                     android:scaleType="centerInside"
                     android:layout_marginEnd="12dp"/>
                 <TextView

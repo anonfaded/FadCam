@@ -137,7 +137,7 @@
                         android:layout_width="12dp"
                         android:layout_height="12dp"
                         android:src="@drawable/ic_calendar"
-                        android:tint="?android:attr/textColorSecondary" />
+                        app:tint="?android:attr/textColorSecondary" />
 
                     <TextView
                         android:id="@+id/tv_trash_item_date_trashed"
@@ -164,7 +164,7 @@
                         android:layout_width="12dp"
                         android:layout_height="12dp"
                         android:src="@drawable/ic_delete"
-                        android:tint="?android:attr/textColorSecondary" />
+                        app:tint="?android:attr/textColorSecondary" />
 
                     <TextView
                         android:id="@+id/tv_trash_item_remaining_time"
@@ -192,7 +192,7 @@
                         android:layout_width="12dp"
                         android:layout_height="12dp"
                         android:src="@drawable/database_24px"
-                        android:tint="?android:attr/textColorSecondary" />
+                        app:tint="?android:attr/textColorSecondary" />
 
                     <TextView
                         android:id="@+id/tv_trash_item_file_size"

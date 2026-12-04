@@ -418,7 +418,7 @@ public class PlaybackService extends Service {
         try {
             if (!isForeground) {
                 // First time showing notification, start as foreground
-                startForeground(NOTIFICATION_ID, notification);
+                androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, 0);
                 isForeground = true;
             } else {
                 // Just update the existing notification without sound/visual indicators

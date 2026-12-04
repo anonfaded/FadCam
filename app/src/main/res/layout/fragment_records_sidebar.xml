@@ -37,7 +37,7 @@
             android:layout_marginEnd="12dp"
             android:src="@drawable/ic_close"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:tint="?attr/pickerTextSecondary"
+            app:tint="?attr/pickerTextSecondary"
             android:clickable="true"
             android:focusable="true" />
 
@@ -88,7 +88,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_sort"
-                android:tint="@android:color/darker_gray"/>
+                app:tint="@android:color/darker_gray"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -117,7 +117,7 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/ic_arrow_right"
-                android:tint="@android:color/darker_gray"/>
+                app:tint="@android:color/darker_gray"/>
         </LinearLayout>
 
         <!-- Divider between rows in card -->
@@ -138,7 +138,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_grid"
-                android:tint="@android:color/darker_gray"/>
+                app:tint="@android:color/darker_gray"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -167,7 +167,7 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/ic_arrow_right"
-                android:tint="@android:color/darker_gray"/>
+                app:tint="@android:color/darker_gray"/>
         </LinearLayout>
     </LinearLayout>
 
@@ -209,7 +209,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_video_placeholder"
-                android:tint="@android:color/darker_gray"/>
+                app:tint="@android:color/darker_gray"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -256,7 +256,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_grid"
-                android:tint="@android:color/darker_gray"/>
+                app:tint="@android:color/darker_gray"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -318,7 +318,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_delete_all"
-                android:tint="@color/danger_red"/>
+                app:tint="@color/danger_red"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -345,7 +345,7 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/exo_ic_chevron_right"
-                android:tint="@color/danger_red"/>
+                app:tint="@color/danger_red"/>
         </LinearLayout>
     </LinearLayout>
 

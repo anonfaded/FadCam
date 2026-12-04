@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <color name="pro_background">#101112</color>
     <color name="pro_surface">#1B1C1E</color>
     <color name="pro_border">#343536</color>
@@ -83,7 +83,7 @@
         <item name="android:orientation">horizontal</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:minHeight">48dp</item>
-        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:paddingHorizontal" tools:targetApi="o">4dp</item>
         <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>

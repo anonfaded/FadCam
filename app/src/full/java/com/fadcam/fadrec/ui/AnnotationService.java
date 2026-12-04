@@ -719,7 +719,7 @@ public class AnnotationService extends Service {
         // This must be done before any heavy operations to avoid ForegroundServiceDidNotStartInTimeException
         // The foregroundServiceType is declared in AndroidManifest.xml as "specialUse"
         Notification notification = createNotification();
-        startForeground(NOTIFICATION_ID, notification);
+        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, 0);
         FLog.d(TAG, "Foreground notification started");
 
         windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);

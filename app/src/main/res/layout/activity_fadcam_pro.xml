@@ -167,13 +167,13 @@
                     <LinearLayout android:id="@+id/btnEmail" style="@style/ProCommunityAction"
                         android:layout_marginStart="14dp">
                         <ImageView style="@style/ProCommunityActionMark" android:src="@drawable/ic_email"
-                            android:tint="@color/pro_gold" />
+                            app:tint="@color/pro_gold" />
                         <TextView style="@style/ProCommunityActionLabel" android:text="@string/pro_screen_link_email" />
                     </LinearLayout>
                     <LinearLayout android:id="@+id/btnX" style="@style/ProCommunityAction"
                         android:layout_marginStart="14dp">
                         <ImageView style="@style/ProCommunityActionMark" android:src="@drawable/ic_x"
-                            android:tint="@color/pro_gold" />
+                            app:tint="@color/pro_gold" />
                         <TextView style="@style/ProCommunityActionLabel" android:text="@string/pro_screen_link_x" />
                     </LinearLayout>
                 </LinearLayout>
@@ -347,7 +347,7 @@
 
                 <ImageView android:layout_width="14dp" android:layout_height="14dp"
                     android:src="@drawable/ic_pro_feature_apps"
-                    android:tint="@color/dossier_olive_bright"
+                    app:tint="@color/dossier_olive_bright"
                     android:importantForAccessibility="no" />
 
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
@@ -363,7 +363,7 @@
 
                 <ImageView android:layout_width="14dp" android:layout_height="14dp"
                     android:src="@drawable/ic_pro_feature_updates"
-                    android:tint="@color/dossier_olive_bright"
+                    app:tint="@color/dossier_olive_bright"
                     android:importantForAccessibility="no" />
 
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
@@ -379,7 +379,7 @@
 
                 <ImageView android:layout_width="14dp" android:layout_height="14dp"
                     android:src="@drawable/ic_pro_feature_disguise"
-                    android:tint="@color/dossier_muted"
+                    app:tint="@color/dossier_muted"
                     android:importantForAccessibility="no" />
 
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"

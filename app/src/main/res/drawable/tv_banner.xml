@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android TV launcher banner (320x180dp).
+
+  Leanback requires an androidx-compatible banner on <application>; without it the TV
+  launcher shows an empty tile. Built from the existing FadCam wordmark on the brand
+  background rather than shipping a separate raster, so it follows the app's identity
+  and stays crisp at any density.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/red_theme_background_dark" />
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/menu_icon_unknown"
+        android:gravity="center"
+        android:width="200dp"
+        android:height="90dp" />
+</layer-list>

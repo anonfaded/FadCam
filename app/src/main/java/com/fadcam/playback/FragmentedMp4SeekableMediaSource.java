@@ -58,11 +58,14 @@ public class FragmentedMp4SeekableMediaSource implements MediaSource.Factory {
         this.dataSourceFactory = new DefaultDataSource.Factory(this.context);
         
         // Configure extractors for fragmented MP4 with workarounds
+        // These are two different flag namespaces: Mp4Extractor's value 1 is
+        // FLAG_WORKAROUND_IGNORE_EDIT_LISTS, not the sync-frame workaround, so passing a
+        // FragmentedMp4Extractor constant to setMp4ExtractorFlags silently enabled the
+        // wrong behaviour. The sync-frame workaround belongs to the fragmented extractor.
         this.extractorsFactory = new DefaultExtractorsFactory()
-                .setMp4ExtractorFlags(FragmentedMp4Extractor.FLAG_WORKAROUND_EVERY_VIDEO_FRAME_IS_SYNC_FRAME)
                 .setFragmentedMp4ExtractorFlags(
-                        FragmentedMp4Extractor.FLAG_WORKAROUND_EVERY_VIDEO_FRAME_IS_SYNC_FRAME |
-                        FragmentedMp4Extractor.FLAG_ENABLE_EMSG_TRACK);
+                        FragmentedMp4Extractor.FLAG_WORKAROUND_EVERY_VIDEO_FRAME_IS_SYNC_FRAME
+                                | FragmentedMp4Extractor.FLAG_ENABLE_EMSG_TRACK);
         
         this.progressiveFactory = new ProgressiveMediaSource.Factory(dataSourceFactory, extractorsFactory);
     }

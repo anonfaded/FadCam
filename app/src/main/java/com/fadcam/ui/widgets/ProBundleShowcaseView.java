@@ -50,6 +50,10 @@ import java.util.Locale;
  * behaviour. Vertical page scrolling is never blocked — the horizontal drag is only claimed
  * once it clearly exceeds vertical movement.
  */
+// Lint prefers AppCompatCustomView for programmatic EditTexts so they inherit the AppCompat
+// tint/theme. This one is an invisible input used only to capture keystrokes for the Notes
+// preview; it has no background, tint or styling to inherit, so FrameLayout is correct.
+@android.annotation.SuppressLint("AppCompatCustomView")
 public class ProBundleShowcaseView extends FrameLayout {
     private static final float PHONE_ASPECT = 2.05f;
     private static final float MIN_ROTATION = -210f;
