@@ -68,7 +68,7 @@ public class BatchMediaActionService extends Service {
         androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.createForegroundNotification(
                         title,
                         getString(R.string.records_batch_starting)
-                ), 0);
+                ), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
 
         executor.submit(() -> runTask(task, startId));
         return START_NOT_STICKY;

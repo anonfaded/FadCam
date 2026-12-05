@@ -187,7 +187,7 @@ public class AssetDownloadService extends Service {
         // used to return without it, which is what crashed the app when cancelling a download
         // from the Records notice.
         try {
-            androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, buildSummaryNotification(), 0);
+            androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, buildSummaryNotification(), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
         } catch (RuntimeException e) {
             // A denied notification permission must not take the app down; the work still runs.
             FLog.w(TAG, "startForeground failed: " + e.getMessage());

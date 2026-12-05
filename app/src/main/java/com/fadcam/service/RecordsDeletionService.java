@@ -266,7 +266,7 @@ public class RecordsDeletionService extends Service {
                     return;
                 }
                 if (snapshot.isFinished()) {
-                    androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot), 0);
+                    androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
                     notificationManager.showCompletion(snapshot);
                     notificationManager.cancelProgress();
                     processing.set(false);
@@ -276,7 +276,7 @@ public class RecordsDeletionService extends Service {
 
                 snapshot.state = RecordsDeletionSessionSnapshot.State.RUNNING;
                 snapshot.lastUpdatedAtMs = System.currentTimeMillis();
-                androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot), 0);
+                androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.buildForegroundNotification(snapshot), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
                 sessionStore.write(snapshot);
                 publishSnapshot(snapshot, false, false, false);
 

@@ -1808,23 +1808,20 @@ public class DualCameraRecordingService extends Service {
     private void startForegroundNotification() {
         createNotificationChannel();
         Notification notification = buildDualCameraNotification().build();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            int fgType = ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
-                    | ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
-            // Optional location type — only when GPS is needed and granted.
-            boolean needsLocation = prefs != null
-                    && com.fadcam.services.LocationFeedGate.needsLocationData(prefs);
-            boolean fine = ActivityCompat.checkSelfPermission(this,
-                    Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-            boolean coarse = ActivityCompat.checkSelfPermission(this,
-                    Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-            if (needsLocation && (fine || coarse)) {
-                fgType |= ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
-            }
-            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, fgType);
-        } else {
-            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, 0);
+        int fgType = ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                | ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        // Optional location type — only when GPS is needed and granted.
+        boolean needsLocation = prefs != null
+                && com.fadcam.services.LocationFeedGate.needsLocationData(prefs);
+        boolean fine = ActivityCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        boolean coarse = ActivityCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        if (needsLocation && (fine || coarse)) {
+            fgType |= ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
         }
+        // ServiceCompat applies the type only from Q; type 0 (NONE) is prohibited from API 34.
+        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, fgType);
     }
 
     private void updatePausedNotification() {

@@ -99,7 +99,7 @@ public class BackgroundPlaybackService extends Service {
                 .setPriority(NotificationCompat.PRIORITY_LOW);
 
         try {
-            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, nb.build(), 0);
+            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, nb.build(), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
             isForeground = true;
         } catch (Exception e) {
             FLog.e(TAG, "Failed to start foreground", e);

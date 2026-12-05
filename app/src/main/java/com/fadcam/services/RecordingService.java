@@ -2063,14 +2063,12 @@ public class RecordingService extends Service {
                             .setContentTitle(getString(R.string.app_name))
                             .setContentText("Torch toggled")
                             .setSmallIcon(R.drawable.ic_notification_icon);
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        // Explicit subset: never claim the optional location type for a torch
-                        // notification, so it works without location permission.
-                        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, minimalBuilder.build(),
-                                ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA);
-                    } else {
-                        androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, minimalBuilder.build(), 0);
-                    }
+                    // Explicit subset: never claim the optional location type for a torch
+                    // notification, so it works without location permission. ServiceCompat
+                    // applies the type only from Q onward, so no version check is needed --
+                    // and type 0 (NONE) is prohibited from API 34.
+                    androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID,
+                            minimalBuilder.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA);
                     // Stop the service immediately after torch toggle since we're not recording
                     new Handler(Looper.getMainLooper()).postDelayed(this::stopSelf, 100);
                 } catch (Exception e) {
@@ -6401,8 +6399,11 @@ public class RecordingService extends Service {
                 .setContentTitle(getString(R.string.notification_video_recording))
                 .setContentText("Initializing...");
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // Check CAMERA and RECORD_AUDIO permissions before declaring service types (Android 14+ requirement)
+        {
+            // Check CAMERA and RECORD_AUDIO permissions before declaring service types (Android 14+
+            // requirement). ServiceCompat drops the type below Q on its own, so there is no
+            // version split here -- and type 0 (NONE) is prohibited from API 34, which is why
+            // the fallback below reuses the CAMERA type rather than passing 0.
             int foregroundServiceType = 0;
             if (ActivityCompat.checkSelfPermission(this,
                     Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
@@ -6425,8 +6426,6 @@ public class RecordingService extends Service {
             }
 
             androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, immediateBuilder.build(), foregroundServiceType);
-        } else {
-            androidx.core.app.ServiceCompat.startForeground(this, NOTIFICATION_ID, immediateBuilder.build(), 0);
         }
         // STEP 2: Build the full notification with custom icon off the camera
         // handler. Posting this to backgroundHandler queued it behind camera

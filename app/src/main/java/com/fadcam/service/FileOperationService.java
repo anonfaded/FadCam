@@ -137,7 +137,7 @@ public class FileOperationService extends Service implements FileOperationManage
         FLog.d(TAG, "Task started: " + task);
         
         // Start foreground service with notification
-        androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.createForegroundNotification(task).build(), 0);
+        androidx.core.app.ServiceCompat.startForeground(this, FOREGROUND_ID, notificationManager.createForegroundNotification(task).build(), android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
         
         if (callback != null) {
             callback.onOperationStarted(task);
