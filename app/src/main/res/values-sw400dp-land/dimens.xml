@@ -22,7 +22,7 @@
     <dimen name="home_quick_slot_w">44dp</dimen>
     <dimen name="home_quick_btn_w">40dp</dimen>
     <dimen name="home_quick_icon_size">32dp</dimen>
-    <dimen name="home_quick_icon_padding">5dp</dimen>
+    <dimen name="home_quick_icon_padding">2dp</dimen>
     <dimen name="home_quick_label_size">8sp</dimen>
     <dimen name="home_quick_value_size">7sp</dimen>
     <dimen name="home_quick_mute_icon">18sp</dimen>

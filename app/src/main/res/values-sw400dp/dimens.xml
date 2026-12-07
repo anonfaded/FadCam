@@ -31,7 +31,7 @@
     <dimen name="home_tile_label_size">6.5sp</dimen>
     <dimen name="home_quick_btn_w">44dp</dimen>
     <dimen name="home_quick_icon_size">36dp</dimen>
-    <dimen name="home_quick_icon_padding">6dp</dimen>
+    <dimen name="home_quick_icon_padding">3dp</dimen>
     <dimen name="home_quick_row_padding_h">16dp</dimen>
     <dimen name="home_zoom_map_w">42dp</dimen>
     <dimen name="home_zoom_map_h">56dp</dimen>
@@ -61,8 +61,8 @@
     <dimen name="home_control_icon_torch">24dp</dimen>
     <dimen name="home_control_icon_start">14dp</dimen>
     <dimen name="home_control_icon_pause">16dp</dimen>
-    <dimen name="home_control_icon_cam">24dp</dimen>
-    <dimen name="home_control_icon_mirror">22dp</dimen>
+    <dimen name="home_control_icon_cam">34dp</dimen>
+    <dimen name="home_control_icon_mirror">34dp</dimen>
     <dimen name="home_control_icon_mute">20sp</dimen>
     <dimen name="home_control_status_size">6.5sp</dimen>
     <dimen name="home_control_status_margin_b">6dp</dimen>
@@ -107,6 +107,7 @@
     <dimen name="home_elapsed_state_icon">10dp</dimen>
     <dimen name="home_dock_height">64dp</dimen>
     <dimen name="home_dock_icon">22dp</dimen>
+    <dimen name="home_dock_icon_art">29dp</dimen>
     <dimen name="home_dock_label_size">10sp</dimen>
     <dimen name="home_dock_padding">8dp</dimen>
     <dimen name="home_dock_side_inset">48dp</dimen>
@@ -117,6 +118,7 @@
     <!-- Landscape left navigation rail -->
     <dimen name="home_rail_dock_width">40dp</dimen>
     <dimen name="home_rail_dock_icon">20dp</dimen>
+    <dimen name="home_rail_dock_icon_art">28dp</dimen>
     <dimen name="home_rail_dock_item_height">40dp</dimen>
     <dimen name="home_rail_dock_content_inset">8dp</dimen>
     <dimen name="home_rail_dock_item_padding">1dp</dimen>

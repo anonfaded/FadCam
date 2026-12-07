@@ -573,17 +573,28 @@ public class RecordsFragment extends BaseFragment implements
     }
 
     /**
-     * Apply deleted items to UI based on operation kind.
-     * Only removes items if operation is DELETE or SAVE_MOVE_TO_GALLERY.
-     * For SAVE_COPY_TO_GALLERY, does not remove items from UI (they still exist on device).
+     * True only for operations that actually remove the file from its source location.
+     *
+     * <p>Copy-to-gallery and export-to-custom-tree leave the original in place, so their
+     * completed URIs describe work that finished, not rows that should disappear.
      */
-    private void applyDeletedItemsToUi(@NonNull List<Uri> deletedUris, @NonNull String operationKindStr) {
-        // Only remove items from UI if it's a destructive operation
-        if (operationKindStr.equals(RecordsDeletionSessionSnapshot.OperationKind.DELETE.name()) ||
-            operationKindStr.equals(RecordsDeletionSessionSnapshot.OperationKind.SAVE_MOVE_TO_GALLERY.name())) {
+    private static boolean removesSourceFile(@Nullable String operationKindStr) {
+        return RecordsDeletionSessionSnapshot.OperationKind.DELETE.name().equals(operationKindStr)
+                || RecordsDeletionSessionSnapshot.OperationKind.SAVE_MOVE_TO_GALLERY.name().equals(operationKindStr);
+    }
+
+    /**
+     * Apply completed items to the UI based on operation kind.
+     *
+     * <p>Must be used for every replay of a session's completed URIs. A copy reports the
+     * same completed URIs as a move and a delete, so pruning the list without checking the
+     * kind made a successful copy look like the file had been moved out of FadCam.
+     */
+    private void applyDeletedItemsToUi(@NonNull List<Uri> deletedUris, @Nullable String operationKindStr) {
+        if (removesSourceFile(operationKindStr)) {
             applyDeletedItemsToUi(deletedUris);
         } else {
-            // For SAVE_COPY_TO_GALLERY, just update UI visibility without removing items
+            // Copy and export keep the original; nothing leaves the list.
             updateUiVisibility();
         }
     }
@@ -595,7 +606,11 @@ public class RecordsFragment extends BaseFragment implements
         RecordsDeletionSessionSnapshot snapshot = deletionSessionStore.read();
         deletionSnapshot = snapshot;
         if (snapshot != null && !snapshot.completedUriStrings.isEmpty()) {
-            applyDeletedItemsToUi(parseUriList(snapshot.completedUriStrings));
+            // Replays a persisted session — on fragment attach, receiver registration and
+            // trash callbacks. It must stay kind-aware like the live broadcast path,
+            // otherwise every resume re-prunes rows a copy never removed.
+            applyDeletedItemsToUi(parseUriList(snapshot.completedUriStrings),
+                    snapshot.operationKind.name());
         }
         renderDeletionSnapshot(snapshot, immediate);
     }

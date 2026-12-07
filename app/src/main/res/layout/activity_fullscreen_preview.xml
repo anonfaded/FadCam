@@ -428,6 +428,50 @@
                     android:textSize="10sp" />
             </LinearLayout>
 
+            <!-- Stop: ends the recording. Sits beside pause so the two record controls
+                 are adjacent; hidden until a recording is actually running. -->
+            <LinearLayout
+                android:id="@+id/wrapperFullscreenStop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFullscreenStop"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/stop_recording"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    app:backgroundTint="#5A0D1015"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/stop_rounded"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@android:color/white"
+                    app:rippleColor="#33FFFFFF"
+                    app:strokeColor="#66E43C3C"
+                    app:strokeWidth="1dp" />
+
+                <TextView
+                    android:id="@+id/labelFullscreenStop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/stop_recording"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

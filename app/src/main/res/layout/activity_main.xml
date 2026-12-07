@@ -135,7 +135,7 @@
                     android:id="@+id/lite_dock_icon_records"
                     android:layout_width="@dimen/home_dock_icon"
                     android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_records_selector"
+                    android:src="@drawable/ic_tab_records"
                     android:contentDescription="@string/nav_records" />
             </LinearLayout>
 
@@ -152,7 +152,7 @@
                     android:id="@+id/lite_dock_icon_home"
                     android:layout_width="@dimen/home_dock_icon"
                     android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/pilot_steering_white"
+                    android:src="@drawable/ic_tab_home_pilot"
                     android:contentDescription="@string/nav_home" />
                 <TextView
                     android:id="@+id/lite_dock_label_home"
@@ -180,7 +180,7 @@
                     android:id="@+id/lite_dock_icon_settings"
                     android:layout_width="@dimen/home_dock_icon"
                     android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_nav_settings"
+                    android:src="@drawable/ic_tab_settings"
                     android:contentDescription="@string/nav_settings" />
             </LinearLayout>        </LinearLayout>
 
@@ -216,7 +216,7 @@
                     android:id="@+id/lite_dock_land_icon_records"
                     android:layout_width="@dimen/home_dock_icon"
                     android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_records_selector"
+                    android:src="@drawable/ic_tab_records"
                     android:contentDescription="@string/nav_records" />
             </LinearLayout>
 
@@ -233,7 +233,7 @@
                     android:id="@+id/lite_dock_land_icon_home"
                     android:layout_width="@dimen/home_dock_icon"
                     android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/pilot_steering_white"
+                    android:src="@drawable/ic_tab_home_pilot"
                     android:contentDescription="@string/nav_home" />
             </LinearLayout>
 
@@ -252,7 +252,7 @@
                     android:id="@+id/lite_dock_land_icon_settings"
                     android:layout_width="@dimen/home_dock_icon"
                     android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_nav_settings"
+                    android:src="@drawable/ic_tab_settings"
                     android:contentDescription="@string/nav_settings" />
             </LinearLayout>
         </LinearLayout>

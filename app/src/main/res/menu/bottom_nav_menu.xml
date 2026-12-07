@@ -2,26 +2,26 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/navigation_home"
-        android:icon="@drawable/pilot_steering_white"
+        android:icon="@drawable/ic_tab_home_pilot"
         android:title="@string/nav_home" />
     <item
         android:id="@+id/navigation_records"
-        android:icon="@drawable/ic_records_selector"
+        android:icon="@drawable/ic_tab_records"
         android:title="@string/nav_records" />
     <item
         android:id="@+id/navigation_remote"
-        android:icon="@drawable/unknown_icon0"
+        android:icon="@drawable/ic_tab_remote"
         android:title="@string/nav_remote" />
     <item
         android:id="@+id/navigation_faditor_mini"
-        android:icon="@drawable/movie_edit_24px"
+        android:icon="@drawable/ic_tab_faditor"
         android:title="@string/nav_faditor_mini" />
     <item
         android:id="@+id/navigation_settings"
-        android:icon="@drawable/ic_nav_settings"
+        android:icon="@drawable/ic_tab_settings"
         android:title="@string/nav_settings" />
     <item
         android:id="@+id/navigation_lab"
-        android:icon="@drawable/biotech_24px"
+        android:icon="@drawable/ic_tab_lab"
         android:title="@string/nav_lab" />
 </menu>

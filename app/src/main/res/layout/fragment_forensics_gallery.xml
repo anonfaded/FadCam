@@ -236,16 +236,15 @@
                         android:layout_height="96dp"
                         android:background="@drawable/forensics_empty_icon_bg" />
 
-                    <TextView
+                    <ImageView
                         android:id="@+id/icon_gallery_empty_anim"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
                         android:layout_gravity="center"
-                        android:fontFamily="@font/materialicons"
-                        android:gravity="center"
-                        android:text="find_in_page"
-                        android:textColor="#C49A7C"
-                        android:textSize="52sp" />
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_tab_lab"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no" />
                 </FrameLayout>
 
                 <TextView

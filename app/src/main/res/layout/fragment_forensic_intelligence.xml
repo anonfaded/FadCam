@@ -44,7 +44,25 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:baselineAligned="false">
+
+            <!-- Tab mark: the same artwork the dock uses. -->
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_tab_lab"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
             <TextView
                 android:id="@+id/text_lab_title"
@@ -93,6 +111,7 @@
                     android:textColor="#CCFFFFFF"
                     android:textSize="11sp"
                     android:textStyle="bold" />
+            </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 

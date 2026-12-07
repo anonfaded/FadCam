@@ -46,75 +46,96 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:baselineAligned="false">
 
-                <com.fadcam.ui.utils.AnimatedTextView
-                    android:id="@+id/title_text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="start|center_vertical"
-                    android:text="@string/records_title"
-                    android:textColor="@android:color/white"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                <!-- Tab mark: the same artwork the dock uses, so the header reads as
+                     the Records tab rather than a bare title. -->
+                <ImageView
+                    android:id="@+id/header_icon"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_tab_records"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no" />
 
                 <LinearLayout
-                    android:id="@+id/records_header_stats_row"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:src="@drawable/ic_stat_playback"
-                        app:tint="#CCFFFFFF" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
                     <com.fadcam.ui.utils.AnimatedTextView
-                        android:id="@+id/text_records_stat_videos"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/title_text"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
-                        android:textColor="#CCFFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        tools:text="82" />
+                        android:gravity="start|center_vertical"
+                        android:text="@string/records_title"
+                        android:textColor="@android:color/white"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
 
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:layout_marginStart="10dp"
-                        android:src="@drawable/ic_photo"
-                        app:tint="#CCFFFFFF" />
-
-                    <com.fadcam.ui.utils.AnimatedTextView
-                        android:id="@+id/text_records_stat_photos"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:id="@+id/records_header_stats_row"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
-                        android:textColor="#CCFFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        tools:text="20" />
+                        android:layout_marginTop="2dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                    <ImageView
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:layout_marginStart="10dp"
-                        android:src="@drawable/database_24px"
-                        app:tint="#CCFFFFFF" />
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:src="@drawable/ic_stat_playback"
+                            app:tint="#CCFFFFFF" />
 
-                    <com.fadcam.ui.utils.AnimatedTextView
-                        android:id="@+id/text_records_stat_size"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
-                        android:textColor="#CCFFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        tools:text="1.8 GB" />
+                        <com.fadcam.ui.utils.AnimatedTextView
+                            android:id="@+id/text_records_stat_videos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            tools:text="82" />
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="10dp"
+                            android:src="@drawable/ic_photo"
+                            app:tint="#CCFFFFFF" />
+
+                        <com.fadcam.ui.utils.AnimatedTextView
+                            android:id="@+id/text_records_stat_photos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            tools:text="20" />
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="10dp"
+                            android:src="@drawable/database_24px"
+                            app:tint="#CCFFFFFF" />
+
+                        <com.fadcam.ui.utils.AnimatedTextView
+                            android:id="@+id/text_records_stat_size"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            tools:text="1.8 GB" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 

@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Quick-action plate (default / fullscreen).
+     Deliberately the same construction as control_button_bg, the plate used by the
+     torch / camera-switch row directly below. Those buttons already sit correctly on
+     the black preview, so sharing the recipe is what makes the two rows read as one
+     control family instead of two different paint jobs:
+
+        #8A000000  ->  #26FFFFFF   (black base, white sheen)
+        1dp #66FFFFFF              (edge)
+
+     The only change here is the corner radius, which is tighter on these smaller
+     buttons. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <corners android:radius="10dp" />
@@ -6,5 +17,5 @@
         android:angle="90"
         android:startColor="#8A000000"
         android:endColor="#26FFFFFF" />
-    <stroke android:width="1dp" android:color="#4DFFFFFF" />
+    <stroke android:width="1dp" android:color="#66FFFFFF" />
 </shape>

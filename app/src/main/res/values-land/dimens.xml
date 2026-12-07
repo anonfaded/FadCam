@@ -75,7 +75,9 @@
     <!-- Main camera controls (torch / start / pause / mirror) -->
     <dimen name="home_land_control_size">36dp</dimen>
     <dimen name="home_land_control_icon">18dp</dimen>
+    <dimen name="home_land_control_icon_cam">27dp</dimen>
     <dimen name="home_land_control_icon_s">16dp</dimen>
+    <dimen name="home_land_control_icon_mirror">27dp</dimen>
     <dimen name="home_land_control_start_w">76dp</dimen>
     <dimen name="home_land_control_start_h">40dp</dimen>
     <dimen name="home_land_control_icon_start">14dp</dimen>

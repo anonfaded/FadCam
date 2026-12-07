@@ -1150,6 +1150,8 @@
     <string name="faditor_flip_title">Flip</string>
     <string name="faditor_home_tagline">Lightweight video editor</string>
     <string name="faditor_start_project">Start New Project</string>
+    <string name="faditor_choose_video">Choose a video</string>
+    <string name="faditor_action_subtitle">Quickly extract important moments from your FadCam recordings or make simple everyday video edits.</string>
     <string name="faditor_recent_projects">Recent Projects</string>
     <string name="faditor_select_items">Select items</string>
     <string name="faditor_selected_count">%1$d selected</string>
@@ -1159,7 +1161,7 @@
 
     <!-- Faditor Info Bottom Sheet -->
     <string name="faditor_empty_title">No projects yet</string>
-    <string name="faditor_empty_desc">Tap \"Start New Project\" to pick a video and begin editing</string>
+    <string name="faditor_empty_desc">Tap \"Choose a video\" to pick a video and begin editing</string>
     <string name="faditor_info_title">About Faditor Mini</string>
     <string name="faditor_info_subtitle">Everything you need to know about the built-in editor</string>
     <string name="faditor_info_how_title">How it works</string>

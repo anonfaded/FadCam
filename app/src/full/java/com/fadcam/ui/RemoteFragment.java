@@ -1631,25 +1631,29 @@ public class RemoteFragment extends BaseFragment {
         // FadSec Cloud option
         if (canUseCloud) {
             // Cloud is available
-            items.add(OptionItem.withLigatureBadge(
+            items.add(new OptionItem(
                 "mode_cloud",
                 getString(R.string.streaming_mode_cloud),
-                "cloud", // Material icon ligature
+                getString(R.string.streaming_mode_cloud_desc),
+                null, // no colour swatch
+                R.drawable.ic_tab_remote, // full-colour FadSec mark, not a glyph
+                null, null, null, null,        // no trailing icon, switch or ligature
                 getString(R.string.streaming_mode_cloud_featured),
                 R.drawable.featured_badge_bg,
-                false, // not disabled
-                getString(R.string.streaming_mode_cloud_desc)
+                false // not disabled
             ));
         } else {
             // Cloud not available - show as disabled with link prompt
-            items.add(OptionItem.withLigatureBadge(
+            items.add(new OptionItem(
                 "mode_cloud",
                 getString(R.string.streaming_mode_cloud),
-                "cloud",
+                getString(R.string.streaming_mode_link_required),
+                null, // no colour swatch
+                R.drawable.ic_tab_remote, // full-colour FadSec mark, not a glyph
+                null, null, null, null,        // no trailing icon, switch or ligature
                 getString(R.string.streaming_mode_cloud_featured),
                 R.drawable.featured_badge_bg,
-                true, // disabled
-                getString(R.string.streaming_mode_link_required)
+                true // disabled
             ));
         }
         

@@ -249,7 +249,7 @@ public class HomeFragment extends BaseFragment {
 
     private TextView tvCameraTitle;
     private TextView tvCameraSubtitle;
-    private TextView ivCameraIcon;
+    private ImageView ivCameraIcon;
     protected TextView tvEstimateTitle;
     protected TextView tvEstimateSubtitle;
     private ImageView ivEstimateIcon;
@@ -338,7 +338,7 @@ public class HomeFragment extends BaseFragment {
     private View btnQuickMuteAudio;
     private View btnQuickTimer;
     private TextView tvQuickTimerValue;
-    private TextView ivQuickMuteIcon;
+    private ImageView ivQuickMuteIcon;
     private TextView tvQuickMuteLabel;
     private boolean quickAudioMuted = false;
 
@@ -5609,12 +5609,21 @@ public class HomeFragment extends BaseFragment {
         buttonMirrorSwitch.setContentDescription(
             getString(enabled ? R.string.front_video_mirror_disable : R.string.front_video_mirror_enable)
         );
-        buttonMirrorSwitch.setBackgroundResource(enabled ? R.drawable.control_button_bg_red : R.drawable.control_button_bg);;
-        buttonMirrorSwitch.setIconTint(ColorStateList.valueOf(Color.WHITE));
+        // Mirror ON uses an outlined plate rather than a solid red fill: the gold
+        // artwork sits directly on this button and a saturated fill muddied it. Red
+        // still marks the active state, via the edge.
+        buttonMirrorSwitch.setBackgroundResource(enabled
+                ? R.drawable.control_button_bg_outline_red
+                : R.drawable.control_button_bg);
+        // ic_mirror is full-colour artwork, not a monochrome glyph. Tinting it white
+        // (the old value) flattened it to a silhouette; clearing the tint list lets the
+        // PNG keep its gold and charcoal. Must be cleared here, not only in XML, because
+        // this method runs on every state change and would re-apply the tint.
+        buttonMirrorSwitch.setIconTint(null);
 
         // ON/OFF status label (tiny, bottom-right — avatar-toggle style).
-        // White "ON" contrasts with the red fill when flipped; light gray "OFF"
-        // sits quietly on the neutral glass.
+        // White "ON" reads cleanly against the dark glass now that the active state is
+        // carried by the red edge instead of a red fill. "OFF" stays the quiet neutral grey.
         if (mirrorStatusLabel != null) {
             String label = enabled ? "ON" : "OFF";
             int color = enabled ? 0xFFFFFFFF : 0xFFB0BEC5;
@@ -7145,23 +7154,17 @@ public class HomeFragment extends BaseFragment {
                             com.fadcam.CameraType camType =
                                 sharedPreferencesManager.getCameraSelection();
                             if (ivCameraIcon != null) {
-                                String newIconText;
-                                if (camType == com.fadcam.CameraType.FRONT) {
-                                    newIconText = "camera_front";
-                                } else if (camType.isDual()) {
-                                    newIconText = "switch_video";
-                                } else {
-                                    newIconText = "camera_alt";
-                                }
-                                String oldIconText = ivCameraIcon.getText() != null
-                                        ? ivCameraIcon.getText().toString() : "";
-                                if (!oldIconText.equals(newIconText)) {
-                                    if (animateCameraRow && ivCameraIcon instanceof com.fadcam.ui.utils.AnimatedTextView) {
-                                        ((com.fadcam.ui.utils.AnimatedTextView) ivCameraIcon)
-                                                .animateCrossfade(newIconText, 300);
-                                    } else {
-                                        ivCameraIcon.setText(newIconText);
-                                    }
+                                // Front and back each have their own mark; a dual-camera
+                                // session shows the back one, since that is the primary
+                                // lens. The drawable is swapped, never tinted, because the
+                                // artwork is full colour.
+                                int newIconRes = camType == com.fadcam.CameraType.FRONT
+                                        ? R.drawable.ic_camera_front
+                                        : R.drawable.ic_camera_back;
+                                if (ivCameraIcon.getTag(R.id.ivCameraIcon) == null
+                                        || (int) ivCameraIcon.getTag(R.id.ivCameraIcon) != newIconRes) {
+                                    ivCameraIcon.setImageResource(newIconRes);
+                                    ivCameraIcon.setTag(R.id.ivCameraIcon, newIconRes);
                                 }
                             }
                         } catch (Exception ignored) {}
@@ -10694,6 +10697,16 @@ public class HomeFragment extends BaseFragment {
         tvCameraTitle = view.findViewById(R.id.tvCameraTitle);
         tvCameraSubtitle = view.findViewById(R.id.tvCameraSubtitle);
         ivCameraIcon = view.findViewById(R.id.ivCameraIcon);
+        // Seed the mark before the first camera-state callback, so the row never shows
+        // the XML default for a frame after the user has already chosen a lens.
+        if (ivCameraIcon != null) {
+            int iconRes = com.fadcam.CameraType.FRONT.equals(
+                    SharedPreferencesManager.getInstance(requireContext()).getCameraSelection())
+                    ? R.drawable.ic_camera_front
+                    : R.drawable.ic_camera_back;
+            ivCameraIcon.setImageResource(iconRes);
+            ivCameraIcon.setTag(R.id.ivCameraIcon, iconRes);
+        }
         tvEstimateTitle = view.findViewById(R.id.tvEstimateTitle);
         tvEstimateSubtitle = view.findViewById(R.id.tvEstimateSubtitle);
         ivEstimateIcon = view.findViewById(R.id.ivEstimateIcon);
@@ -11657,8 +11670,9 @@ public class HomeFragment extends BaseFragment {
     private void updateQuickMuteUi() {
         if (btnQuickMuteAudio == null) return;
         if (ivQuickMuteIcon != null) {
-            ivQuickMuteIcon.setText(quickAudioMuted ? "mic_off" : "mic");
-            ivQuickMuteIcon.setTextColor(quickAudioMuted ? 0xFFE43C3C : 0xFF4CAF50);
+            ivQuickMuteIcon.setImageResource(quickAudioMuted
+                    ? R.drawable.ic_mic_off
+                    : R.drawable.ic_mic_on);
             ivQuickMuteIcon.setBackgroundResource(quickAudioMuted
                     ? R.drawable.fullscreen_icon_bg_gradient_red
                     : R.drawable.fullscreen_icon_bg_gradient_green);
@@ -14548,8 +14562,11 @@ public class HomeFragment extends BaseFragment {
         if (tvEstimateTitle != null) {
             tvEstimateTitle.setTextColor(accentColor);
         }
+        // The time-left icon is full-colour artwork now, so it must not be tinted with
+        // the user's accent colour: a colour filter would flatten the whole image to
+        // one shade. The accent still colours the countdown text above it.
         if (ivEstimateIcon != null) {
-            ivEstimateIcon.setColorFilter(accentColor);
+            ivEstimateIcon.setColorFilter(null);
         }
     }
 

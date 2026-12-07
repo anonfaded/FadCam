@@ -74,9 +74,9 @@
                 android:textStyle="bold"
                 android:fontFamily="@font/ubuntu_regular"
                 android:gravity="center_vertical"
-                android:drawableStart="@drawable/ic_crown"
-                android:drawablePadding="0dp"
-                android:drawableTint="#1A1A1A"
+                android:drawableStart="@drawable/ic_pro_crown_small"
+                android:drawablePadding="@dimen/home_pro_crown_gap"
+                android:drawableTint="@null"
                 android:focusable="true"
                 android:clickable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
@@ -150,7 +150,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_row_padding_h" android:paddingTop="@dimen/home_row_padding_v" android:paddingEnd="@dimen/home_row_padding_h" android:paddingBottom="@dimen/home_row_padding_v" android:clipChildren="false" android:clipToPadding="false">
 
                         <FrameLayout android:layout_width="@dimen/home_row_icon_container_w" android:layout_height="@dimen/home_row_icon_container_h" android:layout_marginEnd="@dimen/home_row_icon_margin_end" android:clipChildren="false" android:clipToPadding="false">
-                            <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/ivCameraIcon" android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center" android:fontFamily="@font/materialicons" android:text="camera_alt" android:textColor="?attr/homeRailTextPrimary" android:textSize="@dimen/home_text_row_icon" android:gravity="center" />
+                            <ImageView android:id="@+id/ivCameraIcon" android:layout_width="@dimen/home_row_icon_art" android:layout_height="@dimen/home_row_icon_art" android:layout_gravity="center" android:src="@drawable/ic_camera_back" android:contentDescription="@null" android:importantForAccessibility="no" android:scaleType="fitCenter" />
                         </FrameLayout>
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false">
@@ -184,7 +184,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_row_padding_h" android:paddingTop="@dimen/home_row_padding_v" android:paddingEnd="@dimen/home_row_padding_h" android:paddingBottom="@dimen/home_row_padding_v" android:clipChildren="false" android:clipToPadding="false">
 
                         <FrameLayout android:layout_width="@dimen/home_row_icon_container_w" android:layout_height="@dimen/home_row_icon_container_h" android:layout_marginEnd="@dimen/home_row_icon_margin_end" android:clipChildren="false" android:clipToPadding="false">
-                            <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center" android:padding="4dp" android:src="@drawable/hourglass_top_24px" app:tint="#F44336" android:contentDescription="@string/desc_time_left_icon" android:scaleType="centerInside" />
+                            <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_row_icon_art" android:layout_height="@dimen/home_row_icon_art" android:layout_gravity="center" android:src="@drawable/ic_home_timer" android:contentDescription="@string/desc_time_left_icon" android:scaleType="fitCenter" />
                         </FrameLayout>
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false">
@@ -378,7 +378,7 @@
 
                 <LinearLayout android:id="@+id/layoutClockInner" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="@dimen/home_card_padding_small" android:clipChildren="false" android:clipToPadding="false">
 
-                    <TextView android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center_vertical" android:layout_marginEnd="@dimen/home_card_padding_small" android:fontFamily="@font/materialicons" android:text="access_time" android:textColor="?attr/homeRailTextPrimary" android:textSize="@dimen/home_text_row_icon" android:gravity="center" />
+                    <ImageView android:layout_width="@dimen/home_row_icon_art" android:layout_height="@dimen/home_row_icon_art" android:layout_gravity="center_vertical" android:layout_marginEnd="@dimen/home_card_padding_small" android:src="@drawable/ic_home_clock" android:contentDescription="@null" android:importantForAccessibility="no" android:scaleType="fitCenter" />
 
                     <LinearLayout android:id="@+id/layoutClockContent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="@dimen/home_card_padding_small" android:clipChildren="false" android:clipToPadding="false">
 
@@ -398,7 +398,7 @@
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="@dimen/home_card_padding_small" android:clipChildren="false" android:clipToPadding="false">
 
-                    <TextView android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center" android:layout_marginEnd="@dimen/home_card_padding_small" android:fontFamily="@font/materialicons" android:text="folder" android:textColor="?attr/sectionHeaderColor" android:textSize="@dimen/home_text_row_icon" android:gravity="center" />
+                    <ImageView android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center" android:layout_marginEnd="@dimen/home_card_padding_small" android:src="@drawable/ic_tab_records" android:contentDescription="@null" android:scaleType="fitCenter" />
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="@dimen/home_card_padding_small" android:clipChildren="false" android:clipToPadding="false">
                         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:clipChildren="false" android:clipToPadding="false">
@@ -773,9 +773,8 @@
                         android:layout_width="@dimen/home_quick_icon_size"
                         android:layout_height="@dimen/home_quick_icon_size"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
-                        android:src="@drawable/hourglass_top_24px"
-                        app:tint="@android:color/white"
-                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_home_timer"
+                        android:scaleType="fitCenter"
                         android:padding="@dimen/home_quick_icon_padding"
                         android:contentDescription="@string/quick_timer_desc" />
 
@@ -823,16 +822,14 @@
                     android:visibility="gone"
                     android:background="?attr/selectableItemBackgroundBorderless" android:clipChildren="false" android:clipToPadding="false">
 
-                    <TextView
+                    <ImageView
                         android:id="@+id/ivQuickMuteIcon"
                         android:layout_width="@dimen/home_quick_icon_size"
                         android:layout_height="@dimen/home_quick_icon_size"
-                        android:background="@drawable/fullscreen_icon_bg_gradient"
-                        android:fontFamily="@font/materialicons"
-                        android:gravity="center"
-                        android:text="mic"
-                        android:textSize="@dimen/home_quick_mute_icon"
-                        android:textColor="@android:color/white"
+                        android:background="@drawable/fullscreen_icon_bg_gradient_green"
+                        android:src="@drawable/ic_mic_on"
+                        android:scaleType="fitCenter"
+                        android:padding="@dimen/home_quick_icon_padding"
                         android:contentDescription="@string/quick_mute_label" />
 
                     <TextView
@@ -868,9 +865,8 @@
                         android:layout_width="@dimen/home_quick_icon_size"
                         android:layout_height="@dimen/home_quick_icon_size"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
-                        android:src="@drawable/fullscreen_rounded"
-                        app:tint="@android:color/white"
-                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_fullscreen"
+                        android:scaleType="fitCenter"
                         android:padding="@dimen/home_quick_icon_padding"
                         android:contentDescription="@string/watch_fullscreen_desc" />
 
@@ -906,9 +902,8 @@
                         android:layout_width="@dimen/home_quick_icon_size"
                         android:layout_height="@dimen/home_quick_icon_size"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
-                        android:src="@drawable/camera_rounded"
-                        app:tint="@android:color/white"
-                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_fadshot"
+                        android:scaleType="fitCenter"
                         android:padding="@dimen/home_quick_icon_padding"
                         android:contentDescription="@string/watch_fadshot_desc" />
 
@@ -962,16 +957,16 @@
             android:maxLines="1"
             android:ellipsize="end"
             app:icon="@drawable/play_button_rounded"
+            app:iconTint="@color/white"
             app:iconSize="@dimen/home_control_icon_start"
             android:enabled="false"
             android:background="@drawable/control_button_bg_green"
-            app:iconTint="@color/white"
             android:textColor="@color/white"
             android:text="@string/button_start"
             android:nextFocusUp="@+id/cardElapsedHero"
             android:nextFocusDown="@+id/buttonPauseResume" />
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/buttonPauseResume" android:layout_width="@dimen/home_control_btn_size" android:layout_height="@dimen/home_control_btn_size" android:layout_marginStart="@dimen/home_control_gap" app:icon="@drawable/pause_rounded" app:iconSize="@dimen/home_control_icon_pause" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg_orange" app:iconTint="@color/white" app:cornerRadius="@dimen/home_control_corner"
+        <com.google.android.material.button.MaterialButton android:id="@+id/buttonPauseResume" android:layout_width="@dimen/home_control_btn_size" android:layout_height="@dimen/home_control_btn_size" android:layout_marginStart="@dimen/home_control_gap" app:icon="@drawable/pause_rounded" app:iconTint="@color/white" app:iconSize="@dimen/home_control_icon_pause" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg_orange" app:cornerRadius="@dimen/home_control_corner"
             android:nextFocusUp="@+id/cardElapsedHero"
             android:nextFocusDown="@+id/buttonCamSwitch" />
 
@@ -993,7 +988,7 @@
             app:scb_statusTextColor="@android:color/white" />
 
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/buttonCamSwitch" android:layout_width="@dimen/home_control_btn_size" android:layout_height="@dimen/home_control_btn_size" android:layout_marginStart="@dimen/home_control_gap" app:icon="@drawable/cam_switch" app:iconTint="@color/white" app:iconSize="@dimen/home_control_icon_cam" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg" app:cornerRadius="@dimen/home_control_corner"
+        <com.google.android.material.button.MaterialButton android:id="@+id/buttonCamSwitch" android:layout_width="@dimen/home_control_btn_size" android:layout_height="@dimen/home_control_btn_size" android:layout_marginStart="@dimen/home_control_gap" app:icon="@drawable/ic_camera_switch" app:iconTint="@null" app:iconSize="@dimen/home_control_icon_cam" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg" app:cornerRadius="@dimen/home_control_corner"
             android:nextFocusUp="@+id/cardElapsedHero"
             android:nextFocusDown="@+id/buttonMirrorSwitch" />
 
@@ -1007,9 +1002,9 @@
             app:scb_background="@drawable/control_button_bg"
             app:scb_buttonGone="true"
             app:scb_buttonId="@+id/buttonMirrorSwitch"
-            app:scb_icon="@drawable/ic_mirror_video"
+            app:scb_icon="@drawable/ic_mirror"
             app:scb_iconSize="@dimen/home_control_icon_mirror"
-            app:scb_iconTint="@android:color/white"
+            app:scb_iconTint="@null"
             app:scb_nextFocusDown="@+id/buttonMirrorSwitch"
             app:scb_nextFocusUp="@+id/cardElapsedHero"
             app:scb_statusId="@+id/mirror_status_label"

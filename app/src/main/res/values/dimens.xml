@@ -48,7 +48,7 @@
     <dimen name="home_tile_label_size">6sp</dimen>
     <dimen name="home_quick_btn_w">36dp</dimen>
     <dimen name="home_quick_icon_size">28dp</dimen>
-    <dimen name="home_quick_icon_padding">4dp</dimen>
+    <dimen name="home_quick_icon_padding">2dp</dimen>
     <dimen name="home_quick_row_padding_h">8dp</dimen>
     <dimen name="home_zoom_map_w">30dp</dimen>
     <dimen name="home_zoom_map_h">40dp</dimen>
@@ -81,8 +81,8 @@
     <dimen name="home_control_icon_torch">18dp</dimen>
     <dimen name="home_control_icon_start">11dp</dimen>
     <dimen name="home_control_icon_pause">12dp</dimen>
-    <dimen name="home_control_icon_cam">18dp</dimen>
-    <dimen name="home_control_icon_mirror">16dp</dimen>
+    <dimen name="home_control_icon_cam">28dp</dimen>
+    <dimen name="home_control_icon_mirror">28dp</dimen>
     <dimen name="home_control_icon_mute">18sp</dimen>
     <dimen name="home_control_status_size">5sp</dimen>
     <dimen name="home_control_status_margin_b">4dp</dimen>
@@ -96,6 +96,10 @@
     <dimen name="home_zzz_size_3">13sp</dimen>
     <dimen name="home_pro_btn_h">22dp</dimen>
     <dimen name="home_pro_btn_padding_h">6dp</dimen>
+    <dimen name="home_pro_crown_gap">4dp</dimen>
+    <!-- The clock and timer marks are illustrations inside small rail cards, so they
+         need a slightly smaller box than the other row icons to stay optically even. -->
+    <dimen name="home_row_icon_art">22dp</dimen>
     <dimen name="home_pro_btn_text">9sp</dimen>
     <dimen name="home_header_hamburger_margin_end">8dp</dimen>
     <dimen name="home_header_hamburger_icon">22dp</dimen>
@@ -126,7 +130,11 @@
     <dimen name="home_quick_slot_bar_h">10dp</dimen>
     <dimen name="home_elapsed_state_icon">8dp</dimen>
     <dimen name="home_dock_height">56dp</dimen>
+    <!-- Monochrome vector icons keep their natural optical size. The full-colour
+         Faditorx marks are illustrations, so at the same dp they read much smaller;
+         give them their own, larger box. -->
     <dimen name="home_dock_icon">20dp</dimen>
+    <dimen name="home_dock_icon_art">27dp</dimen>
     <dimen name="home_dock_label_size">9sp</dimen>
     <dimen name="home_dock_padding">4dp</dimen>
     <!-- Lite landscape dock: the portrait pill rotated 90 degrees, so the numbers
@@ -147,6 +155,7 @@
     <!-- Landscape left navigation rail -->
     <dimen name="home_rail_dock_width">40dp</dimen>
     <dimen name="home_rail_dock_icon">20dp</dimen>
+    <dimen name="home_rail_dock_icon_art">26dp</dimen>
     <dimen name="home_rail_dock_item_height">40dp</dimen>
     <dimen name="home_rail_dock_content_inset">8dp</dimen>
     <dimen name="home_rail_dock_item_padding">1dp</dimen>
@@ -211,7 +220,9 @@
     <dimen name="home_land_zoom_map_h">56dp</dimen>
     <dimen name="home_land_control_size">36dp</dimen>
     <dimen name="home_land_control_icon">18dp</dimen>
+    <dimen name="home_land_control_icon_cam">27dp</dimen>
     <dimen name="home_land_control_icon_s">16dp</dimen>
+    <dimen name="home_land_control_icon_mirror">27dp</dimen>
     <dimen name="home_land_control_start_w">76dp</dimen>
     <dimen name="home_land_control_start_h">40dp</dimen>
     <dimen name="home_land_control_icon_start">14dp</dimen>

@@ -22,6 +22,16 @@
 app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
+        <!-- Tab mark: the same artwork the dock uses. -->
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_tab_settings"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no" />
+
         <TextView
             android:id="@+id/header_settings_title"
             android:layout_width="wrap_content"

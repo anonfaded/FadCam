@@ -166,6 +166,8 @@ public class FullscreenPreviewActivity extends AppCompatActivity {
     private boolean controlsVisible = true;
     private boolean isTorchOn = false;
     private boolean isRecordingPaused = false;
+    private com.google.android.material.button.MaterialButton btnFullscreenStop;
+    private android.view.View wrapperFullscreenStop;
     private boolean isRecordingActive = false;
     private boolean isPreviewOnlyActive = false;
     private boolean isPreviewAttachedInRecording = true;
@@ -466,6 +468,11 @@ public class FullscreenPreviewActivity extends AppCompatActivity {
         btnFullscreenCamSwitch = findViewById(R.id.btnFullscreenCamSwitch);
         btnFullscreenMirror = findViewById(R.id.btnFullscreenMirror);
         btnFullscreenPauseResume = findViewById(R.id.btnFullscreenPauseResume);
+        btnFullscreenStop = findViewById(R.id.btnFullscreenStop);
+        wrapperFullscreenStop = findViewById(R.id.wrapperFullscreenStop);
+        if (btnFullscreenStop != null) {
+            btnFullscreenStop.setOnClickListener(v -> stopRecordingFromFullscreen());
+        }
         btnFullscreenCaptureShot = findViewById(R.id.btnFullscreenCaptureShot);
         btnTapFocusToggle = findViewById(R.id.btnTapFocusToggle);
         containerFullscreenMirror = findViewById(R.id.containerFullscreenMirror);
@@ -1156,6 +1163,13 @@ public class FullscreenPreviewActivity extends AppCompatActivity {
     }
 
     private void updatePauseResumeButton() {
+        // The Stop control only makes sense while something is actually recording; in
+        // preview-only it would duplicate the preview toggle.
+        if (wrapperFullscreenStop != null) {
+            wrapperFullscreenStop.setVisibility(
+                    (isRecordingActive || isRecordingPaused) ? android.view.View.VISIBLE
+                            : android.view.View.GONE);
+        }
         if (btnFullscreenPauseResume == null) return;
         int iconRes;
         int labelRes;
@@ -1177,6 +1191,42 @@ public class FullscreenPreviewActivity extends AppCompatActivity {
             labelPauseResume.setText(labelRes);
             labelPauseResume.setTextColor(!isRecordingActive ? 0xFF8DE28D : (isRecordingPaused ? 0xFFFFC107 : 0xB3FFFFFF));
         }
+    }
+
+    /**
+     * Stops the recording that this fullscreen surface is showing.
+     *
+     * The fullscreen surface can be attached in three states, and each has its own
+     * service: a normal camera recording, a dual-camera recording, or a preview-only
+     * session that was never recording. Route to the one that is actually running so
+     * the button can never put the app in a state it was not already in.
+     */
+    private void stopRecordingFromFullscreen() {
+        if (btnFullscreenStop != null) {
+            btnFullscreenStop.setEnabled(false);
+            btnFullscreenStop.postDelayed(() -> {
+                if (btnFullscreenStop != null) btnFullscreenStop.setEnabled(true);
+            }, 1500);
+        }
+
+        if (isDualRecordingRunning()) {
+            Intent intent = new Intent(this, DualCameraRecordingService.class);
+            intent.setAction(Constants.INTENT_ACTION_STOP_DUAL_RECORDING);
+            startService(intent);
+            return;
+        }
+
+        Intent stopIntent = new Intent(this, RecordingService.class);
+        if (isRecordingActive || isRecordingPaused) {
+            stopIntent.setAction(Constants.INTENT_ACTION_STOP_RECORDING);
+        } else if (isPreviewOnlyActive) {
+            // Nothing is being recorded; closing the surface is the honest action.
+            prefs.setPreviewEnabled(false);
+            stopIntent.setAction(Constants.INTENT_ACTION_STOP_PREVIEW_ONLY);
+        } else {
+            return;
+        }
+        ServiceStartPolicy.startRecordingAction(this, stopIntent);
     }
 
     private void switchCamera() {

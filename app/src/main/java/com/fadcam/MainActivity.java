@@ -1014,7 +1014,10 @@ public class MainActivity extends AppCompatActivity {
                                         boolean selected) {
         android.widget.ImageView icon = dock.findViewById(iconId);
         android.widget.TextView label = dock.findViewById(labelId);
-        if (icon != null) {
+        if (icon != null && iconId != R.id.lite_dock_icon_records
+                && iconId != R.id.lite_dock_land_icon_records) {
+            // The Records item shows the full-colour Faditorx mark, so it must not be
+            // recoloured like the monochrome vector icons around it.
             icon.setColorFilter(selected ? 0xFFFFFFFF : 0x66FFFFFF,
                     android.graphics.PorterDuff.Mode.SRC_IN);
         }
@@ -2370,11 +2373,14 @@ public class MainActivity extends AppCompatActivity {
         android.view.Menu menu = nav.getMenu();
         menu.clear();
         menu.add(android.view.Menu.NONE, R.id.navigation_records, 0,
-                R.string.nav_records).setIcon(R.drawable.ic_records_selector);
+                R.string.nav_records).setIcon(R.drawable.ic_tab_records);
         menu.add(android.view.Menu.NONE, R.id.navigation_home, 1,
-                R.string.nav_home).setIcon(R.drawable.pilot_steering_white);
+                R.string.nav_home).setIcon(R.drawable.ic_tab_home_pilot);
         menu.add(android.view.Menu.NONE, R.id.navigation_settings, 2,
-                R.string.nav_settings).setIcon(R.drawable.ic_nav_settings);
+                R.string.nav_settings).setIcon(R.drawable.ic_tab_settings);
+        // Rebuilding the menu recreates its item views, which re-applies the tint.
+        // The presenter applies the change asynchronously, so wait for the layout pass.
+        nav.post(() -> { untintFullColourNavItems(nav); enlargeArtNavIcons(nav); });
     }
 
     /**
@@ -2686,9 +2692,63 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Material paints every navigation icon with the view-level itemIconTint. The
+     * Records, Remote and Faditor Mini entries are full-colour artwork instead, so drop
+     * the tint on those item views only. NavigationBarItemView keeps the ColorStateList
+     * in a field and re-applies it whenever the menu is rebuilt, so clearing the field
+     * (not just the drawable) is what makes it stick.
+     */
+    private void untintFullColourNavItems(NavigationBarView nav) {
+        untintNavItem(nav, R.id.navigation_records);
+        untintNavItem(nav, R.id.navigation_faditor_mini);
+        untintNavItem(nav, R.id.navigation_remote);
+        untintNavItem(nav, R.id.navigation_lab);
+        untintNavItem(nav, R.id.navigation_settings);
+        untintNavItem(nav, R.id.navigation_home);
+    }
+
+    /**
+     * The four full-colour Faditorx marks are illustrations, not glyphs: at the menu's
+     * normal icon size they read noticeably smaller than the monochrome vectors beside
+     * them. Give each of those item views a larger icon box so the dock looks even.
+     */
+    private void enlargeArtNavIcons(NavigationBarView nav) {
+        if (nav == null) return;
+        boolean rail = nav instanceof com.google.android.material.navigationrail.NavigationRailView;
+        int size = getResources().getDimensionPixelSize(rail
+                ? R.dimen.home_rail_dock_icon_art
+                : R.dimen.home_dock_icon_art);
+        for (int id : new int[]{R.id.navigation_records, R.id.navigation_faditor_mini,
+                R.id.navigation_remote, R.id.navigation_lab, R.id.navigation_settings,
+                R.id.navigation_home}) {
+            if (nav.findViewById(id) instanceof com.google.android.material.navigation.NavigationBarItemView) {
+                ((com.google.android.material.navigation.NavigationBarItemView) nav.findViewById(id))
+                        .setIconSize(size);
+            }
+        }
+    }
+
+    private void untintNavItem(NavigationBarView nav, int itemId) {
+        if (nav == null) return;
+        android.view.View item = nav.findViewById(itemId);
+        if (item instanceof com.google.android.material.navigation.NavigationBarItemView) {
+            ((com.google.android.material.navigation.NavigationBarItemView) item)
+                    .setIconTintList(null);
+        }
+    }
+
     /** Shared look for the bottom pill and the rail; only the corner radius differs. */
     private void styleNavView(NavigationBarView nav, boolean rail) {
         if (nav == null) return;
+        // The full-colour items must keep their own colours instead of the monochrome
+        // itemIconTint the rest of the menu uses. Material applies the tint while it
+        // builds each item view, so wait until the nav has finished laying out.
+        nav.post(() -> { untintFullColourNavItems(nav); enlargeArtNavIcons(nav); });
+        nav.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            untintFullColourNavItems(nav);
+            enlargeArtNavIcons(nav);
+        });
         // Material must not add its own insets: the parent nav_container owns them.
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> insets);
         nav.setPadding(0, 0, 0, 0);
@@ -2993,16 +3053,22 @@ public class MainActivity extends AppCompatActivity {
             String choice = sharedPreferencesManager.getHomeIcon();
             int res;
             if (Constants.HOME_ICON_JET.equals(choice)) {
-                res = R.drawable.fighter_jet_top_view;
+                res = R.drawable.ic_tab_home_jet;
             } else if (Constants.HOME_ICON_PILOT.equals(choice)) {
-                res = R.drawable.pilot_steering_white;
+                res = R.drawable.ic_tab_home_pilot;
             } else {
-                res = R.drawable.ic_house;
+                res = R.drawable.ic_tab_home_house;
             }
             android.view.MenuItem home = bottomNavigationView.getMenu().findItem(R.id.navigation_home);
             if (home != null) home.setIcon(res);
+            // setIcon() rebuilds the item view, which resets tint and icon size.
+            untintFullColourNavItems(bottomNavigationView);
+            enlargeArtNavIcons(bottomNavigationView);
             android.widget.ImageView dockHomeIcon = findViewById(R.id.lite_dock_icon_home);
             if (dockHomeIcon != null) dockHomeIcon.setImageResource(res);
+            android.widget.ImageView dockLandHomeIcon =
+                    findViewById(R.id.lite_dock_land_icon_home);
+            if (dockLandHomeIcon != null) dockLandHomeIcon.setImageResource(res);
         } catch (Exception e) {
             FLog.w("MainActivity", "applyHomeNavIcon failed: " + e.getMessage());
         }
@@ -3072,13 +3138,13 @@ public class MainActivity extends AppCompatActivity {
         // Pilot is the default — list it first.
         items.add(new com.fadcam.ui.picker.OptionItem(Constants.HOME_ICON_PILOT,
                 getString(R.string.home_icon_pilot),
-                R.drawable.pilot_steering_white));
+                R.drawable.ic_tab_home_pilot));
         items.add(new com.fadcam.ui.picker.OptionItem(Constants.HOME_ICON_JET,
                 getString(R.string.home_icon_jet),
-                R.drawable.fighter_jet_top_view));
+                R.drawable.ic_tab_home_jet));
         items.add(new com.fadcam.ui.picker.OptionItem(Constants.HOME_ICON_DEFAULT,
                 getString(R.string.home_icon_home),
-                R.drawable.ic_house));
+                R.drawable.ic_tab_home_house));
         String current = Constants.HOME_ICON_DEFAULT;
         try {
             if (sharedPreferencesManager == null) {

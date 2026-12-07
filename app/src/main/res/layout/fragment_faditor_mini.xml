@@ -29,6 +29,16 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
+            <!-- Tab mark: the editor artwork the dock uses. -->
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_tab_faditor"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no" />
+
             <TextView
                 android:id="@+id/title_text"
                 android:layout_width="0dp"
@@ -195,7 +205,10 @@
             android:orientation="vertical"
             android:paddingBottom="24dp">
 
-            <!-- ─── Hero card (modern, compact) ────────────────── -->
+            <!-- ─── Action card ─────────────────
+                 Deliberately not another "Faditor Mini / Lightweight video editor" panel:
+                 the header above already says that, and the dock says it again. This is
+                 only the affordance — one line of copy, one action. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -203,72 +216,45 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
                 android:layout_marginTop="20dp"
-                android:padding="18dp"
-                android:background="@drawable/settings_group_card_bg">
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:background="@drawable/bg_faditor_action_card">
 
-                <!-- Top row: icon + text -->
-                <LinearLayout
+                <!-- The headline is the editor's tagline, not the tab name: the header
+                     directly above already says "Faditor Mini", and repeating it here was
+                     the duplicate this card was meant to remove. -->
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:text="@string/faditor_home_tagline"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/pro_text"
+                    android:letterSpacing="0.01" />
 
-                    <!-- Accent icon container -->
-                    <FrameLayout
-                        android:layout_width="48dp"
-                        android:layout_height="48dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/faditor_action_subtitle"
+                    android:textSize="12sp"
+                    android:textColor="@color/pro_text_secondary"
+                    android:lineSpacingExtra="1dp" />
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
-                            android:fontFamily="@font/materialicons"
-                            android:text="movie_edit"
-                            android:textColor="@color/pro_gold"
-                            android:textSize="28sp" />
-                    </FrameLayout>
-
-                    <!-- Title + tagline -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="14dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/faditor_mini_title"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            android:textColor="@android:color/white" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/faditor_home_tagline"
-                            android:textSize="12sp"
-                            android:textColor="@color/pro_text_secondary"
-                            android:layout_marginTop="2dp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Start Project button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_select_video"
                     style="@style/Widget.Material3.Button"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/faditor_start_project"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/faditor_choose_video"
                     android:textSize="14sp"
                     android:textColor="@color/pro_background"
                     android:textAllCaps="false"
-                    app:backgroundTint="@color/pro_gold"
                     app:cornerRadius="12dp"
-                    app:iconGravity="textStart"
-                    app:iconPadding="8dp" />
+                    app:backgroundTint="@color/pro_gold" />
             </LinearLayout>
 
             <!-- ─── Empty state (no projects) ───────────────────── -->
