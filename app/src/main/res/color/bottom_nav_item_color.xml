@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Selected label: pure white -->
+    <item android:color="#FFFFFFFF" android:state_enabled="true" android:state_checked="true"/>
+    <!-- Unselected label: muted monochrome -->
+    <item android:color="#FF808080" android:state_enabled="true"/>
+    <!-- Disabled label -->
+    <item android:color="#4D808080" android:state_enabled="false"/>
+</selector>

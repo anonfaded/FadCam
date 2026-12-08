@@ -635,28 +635,17 @@ public class WatermarkSettingsFragment extends Fragment {
         String formatted = com.fadcam.watermark.WatermarkTimestamp.format(
                 sampleTime, settings.isDayEnabled());
 
-        String text;
-        switch (option) {
-            case "timestamp_fadcam":
-                text = (camera ? "Captured by [FADCAM_ICON]" : "Recorded by [ICON]")
-                        + " - " + formatted;
-                break;
-            case "badge_fadcam":
-                text = camera ? "Captured by [FADCAM_ICON]" : "Recorded by [ICON]";
-                break;
-            case "timestamp":
-                text = formatted;
-                break;
-            default:
-                text = camera ? "Captured by FadCam" : "Recorded by FadRec";
-                break;
-        }
-
-        // Append timezone after timestamp
-        if (settings.isTimezoneEnabled()) {
-            java.util.TimeZone tz = java.util.TimeZone.getDefault();
-            text += " " + buildTimezoneLabel(tz, settings.getTimezoneFormat());
-        }
+        // Wording comes from the same helper the real pipelines use, so the preview cannot
+        // drift from what gets recorded. This preview renders into a TextView, so it passes
+        // its own [ICON] markers rather than the renderer's <ICON> tokens.
+        String brandMarker = camera ? "[FADCAM_ICON]" : "[ICON]";
+        String text = com.fadcam.watermark.WatermarkText.baseLine(
+                option,
+                !camera,
+                brandMarker,
+                formatted,
+                com.fadcam.watermark.WatermarkText.timezoneSuffix(
+                        settings.isTimezoneEnabled(), settings.getTimezoneFormat()));
 
         // Append location lines if enabled
         if (settings.isLocationEnabled()) {
@@ -777,24 +766,6 @@ public class WatermarkSettingsFragment extends Fragment {
         valueLocationInterval.setText(String.format("%.1f seconds", seconds));
     }
 
-    private String buildTimezoneLabel(java.util.TimeZone tz, String format) {
-        int offsetMs = tz.getOffset(System.currentTimeMillis());
-        int totalMinutes = offsetMs / 60000;
-        int hours = totalMinutes / 60;
-        int minutes = Math.abs(totalMinutes % 60);
-        String sign = offsetMs >= 0 ? "+" : "";
-        String gmt;
-        if (minutes == 0) {
-            gmt = "GMT" + sign + hours;
-        } else {
-            gmt = "GMT" + sign + hours + ":" + String.format(java.util.Locale.US, "%02d", minutes);
-        }
-        if ("gmt_name".equals(format)) {
-            return gmt + " (" + tz.getID() + ")";
-        }
-        return gmt;
-    }
-
     private void updateTimezoneFormatRowState() {
         View view = getView();
         if (view == null) return;
@@ -875,8 +846,9 @@ public class WatermarkSettingsFragment extends Fragment {
         AvatarToggleView switchTimezone = view.findViewById(R.id.switch_timezone);
         if (valueTimezone != null) {
             if (activeSettings.isTimezoneEnabled()) {
-                java.util.TimeZone tz = java.util.TimeZone.getDefault();
-                String tzLabel = buildTimezoneLabel(tz, activeSettings.getTimezoneFormat());
+                String tzLabel = com.fadcam.watermark.WatermarkText.timezoneLabel(
+                        java.util.TimeZone.getDefault(), System.currentTimeMillis(),
+                        "gmt_name".equals(activeSettings.getTimezoneFormat()));
                 valueTimezone.setText(getString(R.string.watermark_timezone_on_gmt) + " — " + tzLabel);
                 valueTimezone.setTextColor(greenColor);
             } else {

@@ -38,7 +38,7 @@ public class GLWatermarkRenderer {
     private static final String TAG = "GLWatermarkRenderer";
     /**
      * Drawable-name key for the FadCam wordmark inside a watermark line. Not a resource name:
-     * {@link #getIconBitmap} maps it through BrandAssets so Lite and Full each get their own art.
+     * resolved through BrandAssets so Lite and Full each get their own art.
      */
     private static final String FADCAM_ICON_TOKEN = "fadcam_brand";
     private static final int WATERMARK_BITMAP_WIDTH = 2400;
@@ -318,7 +318,17 @@ public class GLWatermarkRenderer {
     /** Hard ceiling of the watermark texture; lines wider than this must wrap, not clip. */
     private static final int WATERMARK_MAX_BITMAP_WIDTH = 2048;
     private static final int WATERMARK_MAX_BITMAP_HEIGHT = 1024;
+    /**
+     * Fraction of the recording width the watermark may occupy on screen.
+     *
+     * <p>Shared by the wrap stage and the display stage on purpose. If they disagree, text
+     * can be laid out wider than it is ever allowed to appear, and the quad scaler then
+     * shrinks the whole watermark — font size included — instead of wrapping the line.
+     */
+    private static final float WATERMARK_DISPLAY_WIDTH_FRACTION = 0.72f;
     private int watermarkLineCount = 1; // Fixed small height for dashcam style
+    /** Shared layout engine — also used by the still pipeline. */
+    private com.fadcam.watermark.WatermarkLayout watermarkLayout;
     private int lastWatermarkVpW = -1;
 
     private int lastWatermarkVpH = -1;
@@ -1300,97 +1310,30 @@ public class GLWatermarkRenderer {
             empty.recycle();
             return;
         }
-        // CRITICAL FIX: Use encoder width (actual recording resolution), NOT videoWidth
-        // When recording portrait (1440x2560), encoder provides 1440 as width, but videoWidth is 2560 (landscape)
-        // Using Math.max() picked 2560, causing text to scale for wrong resolution
-        // Solution: Use encoderWidth if available (1440), fallback to videoWidth only if encoder not yet set
+        // Layout is shared with the still pipeline so video and photo watermarks can never
+        // drift apart. WatermarkLayout owns font size, wrapping and icon handling.
         int refWidth = Math.max(1, encoderWidth > 0 ? encoderWidth : videoWidth);
-        // Scale watermark text absolutely (not as percentage of viewport) based on resolution
-        // Formula: 0.020 * refWidth gives: 480p→9.6px (→16min), 1440p→28.8px, 4K→76.8px (→48max)
-        // This ensures text GROWS visibly at higher resolutions (not same % of screen)
-        // Range [16px, 48px] - more aggressive than before to show actual resolution differences
-        float rawCalc = refWidth * 0.020f;
-        float dynamicTextSize = Math.max(16f, Math.min(48f, rawCalc));
-        watermarkPaint.setTextSize(dynamicTextSize);
-        watermarkPaint.setAntiAlias(true);
-        watermarkPaint.setARGB(255, 255, 255, 255);
-        watermarkPaint.setShadowLayer(2.5f, 0f, 1.5f, Color.BLACK);
-        watermarkPaint.setFakeBoldText(true);
-        watermarkPaint.setLetterSpacing(0.0f);
-        // Set Ubuntu font for watermark text — cached to avoid asset I/O every update
-        if (cachedUbuntuTypeface == null) {
-            try {
-                cachedUbuntuTypeface = ResourcesCompat.getFont(context, R.font.ubuntu_regular);
-            } catch (Exception e) {
-                FLog.w(TAG, "Ubuntu font not found, using default bold");
-                cachedUbuntuTypeface = android.graphics.Typeface.create(
-                        android.graphics.Typeface.DEFAULT_BOLD, android.graphics.Typeface.BOLD);
-            }
+        if (watermarkLayout == null) {
+            watermarkLayout = new com.fadcam.watermark.WatermarkLayout(context);
         }
-        watermarkPaint.setTypeface(cachedUbuntuTypeface);
-        int padding = Math.max(14, Math.round(refWidth * 0.012f));
-        Paint.FontMetrics fm = watermarkPaint.getFontMetrics();
-        float lineHeight = (fm.descent - fm.ascent) + Math.max(4f, dynamicTextSize * 0.12f);
-        
-        // Icon height scaled to 2.7× text size: balanced visibility and alignment.
-        // Ensures icons are visible while maintaining proper line spacing.
-        float iconLineH = dynamicTextSize * 2.7f;
-        
-        // Wrap instead of clip: a long address (or any long line) used to be cut off at the
-        // texture edge because the bitmap width is capped. Lines wider than the cap are now flowed
-        // onto as many lines as needed, at word boundaries, and the texture grows in height.
-        float maxContentWidth = Math.max(64f, WATERMARK_MAX_BITMAP_WIDTH - (padding * 2f));
-        java.util.List<String> layoutLines = wrapWatermarkLines(text, maxContentWidth, iconLineH);
-        int lineCount = layoutLines.size();
-        watermarkLineCount = lineCount;
-        String[] lines = layoutLines.toArray(new String[0]);
-
-        // Compute per-line heights: lines with icons need extra vertical
-        // space (iconLineH ≈ 2.7× text height) while plain text lines use
-        // the smaller lineHeight.  Using a single uniform height creates
-        // empty gaps on non-icon lines.
-        float[] lineHeights = new float[lines.length];
-        float totalTextHeight = 0f;
-        for (int i = 0; i < lines.length; i++) {
-            String l = lines[i];
-            boolean hasIcon = l != null && (l.contains("<ICON>") || l.contains("<FADCAM_ICON>"));
-            lineHeights[i] = hasIcon ? Math.max(lineHeight, iconLineH) : lineHeight;
-            totalTextHeight += lineHeights[i];
+        Bitmap laid = watermarkLayout.render(text, refWidth);
+        if (laid == null) {
+            dynamicBitmapWidth = 0;
+            dynamicBitmapHeight = 0;
+            return;
         }
-
-        float maxLineWidth = 0f;
-        for (String line : lines) {
-            maxLineWidth = Math.max(maxLineWidth, measureWatermarkLineWidth(line, iconLineH, padding));
-        }
-        // Add top padding for vertical centering of watermark within its layout space
-        float topPadding = Math.max(6f, padding * 0.5f);
-        dynamicBitmapWidth = Math.max(256, Math.min(WATERMARK_MAX_BITMAP_WIDTH,
-                Math.round(maxLineWidth + (padding * 2f))));
-        dynamicBitmapHeight = Math.max(64, Math.min(WATERMARK_MAX_BITMAP_HEIGHT,
-                Math.round(totalTextHeight + topPadding + padding)));
+        watermarkLineCount = watermarkLayout.getLineCount();
+        dynamicBitmapWidth = laid.getWidth();
+        dynamicBitmapHeight = laid.getHeight();
         if (watermarkBitmap == null || watermarkBitmap.getWidth() != dynamicBitmapWidth
                 || watermarkBitmap.getHeight() != dynamicBitmapHeight) {
-            watermarkBitmap = Bitmap.createBitmap(dynamicBitmapWidth, dynamicBitmapHeight, Bitmap.Config.ARGB_8888);
+            watermarkBitmap = Bitmap.createBitmap(dynamicBitmapWidth, dynamicBitmapHeight,
+                    Bitmap.Config.ARGB_8888);
         }
         Canvas canvas = new Canvas(watermarkBitmap);
         canvas.drawColor(Color.TRANSPARENT, android.graphics.PorterDuff.Mode.CLEAR);
+        canvas.drawBitmap(laid, 0f, 0f, null);
 
-        // Start text at topPadding + adjusted position for baseline alignment
-        float textY = topPadding + padding - fm.ascent;
-        for (int i = 0; i < lines.length; i++) {
-            String line = lines[i];
-            if (line == null || line.isEmpty()) {
-                textY += lineHeights[i];
-                continue;
-            }
-
-            if (line.contains("<ICON>") || line.contains("<FADCAM_ICON>")) {
-                drawLineWithIcons(canvas, line, textY, padding, fm, iconLineH, watermarkPaint);
-            } else {
-                canvas.drawText(line, padding, textY, watermarkPaint);
-            }
-            textY += lineHeights[i];
-        }
         // Flip the bitmap vertically before uploading to OpenGL.
         // Reuse cached flippedWatermarkBitmap if dimensions match to avoid repeated allocations.
         if (flippedWatermarkBitmap == null
@@ -1417,189 +1360,6 @@ public class GLWatermarkRenderer {
         updateWatermarkRectForViewport(fallbackVpW, fallbackVpH);
     }
 
-    /**
-     * Returns a cached Bitmap for the given drawable name, loading from resources on first use.
-     * Returns null if the drawable cannot be found. Bitmaps are released in {@link #release()}.
-     */
-    private android.graphics.Bitmap getIconBitmap(String drawableName) {
-        if (!iconBitmapCache.containsKey(drawableName)) {
-            try {
-                int resId = context.getResources().getIdentifier(
-                        drawableName, "drawable", context.getPackageName());
-                if (resId == 0 && FADCAM_ICON_TOKEN.equals(drawableName)) {
-                    // The FadCam wordmark is resolved by resource id, not by name: Lite ships
-                    // its own artwork and must not be stamped with the Full logo.
-                    resId = com.fadcam.utils.BrandAssets.logo();
-                }
-                android.graphics.Bitmap bmp = (resId != 0)
-                        ? android.graphics.BitmapFactory.decodeResource(context.getResources(), resId)
-                        : null;
-                iconBitmapCache.put(drawableName, bmp);
-            } catch (Exception e) {
-                FLog.w(TAG, "Failed to load icon bitmap: " + drawableName, e);
-                iconBitmapCache.put(drawableName, null);
-            }
-        }
-        return iconBitmapCache.get(drawableName);
-    }
-
-    /**
-     * Measures the rendered width of a drawable icon scaled to the given height.
-     * Returns 0 if the drawable cannot be loaded.
-     */
-    private float measureIconWidth(String drawableName, float targetH) {
-        android.graphics.Bitmap bmp = getIconBitmap(drawableName);
-        if (bmp != null) {
-            return targetH * ((float) bmp.getWidth() / (float) bmp.getHeight());
-        }
-        return 0f;
-    }
-
-    /** Width of one laid-out line, accounting for inline icon placeholders. */
-    private float measureWatermarkLineWidth(String line, float iconLineH, int padding) {
-        if (line == null || line.isEmpty()) {
-            return 0f;
-        }
-        float width = watermarkPaint.measureText(
-                line.replace("<ICON>", "").replace("<FADCAM_ICON>", ""));
-        if (line.contains("<ICON>")) {
-            width += measureIconWidth("fadrec", iconLineH) + (padding * 0.25f);
-        }
-        if (line.contains("<FADCAM_ICON>")) {
-            width += measureIconWidth(FADCAM_ICON_TOKEN, iconLineH) + (padding * 0.25f);
-        }
-        return width;
-    }
-
-    /**
-     * Flows the watermark text into lines that fit {@code maxContentWidth}, breaking at word
-     * boundaries. Explicit newlines are honoured; tokens ({@code <ICON>}, {@code <FADCAM_ICON>})
-     * are never split. A single word wider than the limit is hard-wrapped by glyph so nothing is
-     * ever clipped.
-     */
-    private java.util.List<String> wrapWatermarkLines(String text, float maxContentWidth,
-                                                      float iconLineH) {
-        java.util.List<String> out = new java.util.ArrayList<>();
-        if (text == null || text.isEmpty()) {
-            return out;
-        }
-        for (String rawLine : text.split("\n")) {
-            String line = rawLine == null ? "" : rawLine.trim();
-            if (line.isEmpty()) {
-                out.add("");
-                continue;
-            }
-            if (measureWatermarkLineWidth(line, iconLineH, 0) <= maxContentWidth) {
-                out.add(line);
-                continue;
-            }
-            StringBuilder current = new StringBuilder();
-            for (String word : line.split(" ")) {
-                if (word.isEmpty()) {
-                    continue;
-                }
-                String candidate = current.length() == 0 ? word : current + " " + word;
-                if (measureWatermarkLineWidth(candidate, iconLineH, 0) <= maxContentWidth) {
-                    current.setLength(0);
-                    current.append(candidate);
-                    continue;
-                }
-                if (current.length() > 0) {
-                    out.add(current.toString());
-                    current.setLength(0);
-                }
-                // The word alone may still be too wide (long unbroken token) — split by glyphs
-                // so the bitmap never clips it.
-                String remainder = word;
-                while (measureWatermarkLineWidth(remainder, iconLineH, 0) > maxContentWidth) {
-                    int fit = watermarkPaint.breakText(remainder, true, maxContentWidth, null);
-                    if (fit <= 0 || fit >= remainder.length()) {
-                        break;
-                    }
-                    out.add(remainder.substring(0, fit));
-                    remainder = remainder.substring(fit);
-                }
-                current.append(remainder);
-            }
-            if (current.length() > 0) {
-                out.add(current.toString());
-            }
-        }
-        return out;
-    }
-
-    /**
-     * Draws a watermark line that may contain {@code <ICON>} (FadRec icon) and/or
-     * {@code <FADCAM_ICON>} (FadCam icon) placeholders inline with the text.
-     * Icons are scaled to the font bounding-box height so they align flush with glyphs.
-     */
-    private void drawLineWithIcons(Canvas canvas, String line, float textY, int padding,
-                                   Paint.FontMetrics fm, float iconH, Paint paint) {
-        // Tokenise the line: split on the two placeholder tokens, keeping which token was found
-        java.util.List<String> tokens = new java.util.ArrayList<>();
-        java.util.List<Boolean> tokenIsFadrec = new java.util.ArrayList<>();  // true=<ICON>, false=<FADCAM_ICON>
-        String remaining = line;
-        while (!remaining.isEmpty()) {
-            int idx1 = remaining.indexOf("<ICON>");
-            int idx2 = remaining.indexOf("<FADCAM_ICON>");
-            // Pick whichever placeholder comes first
-            boolean hasIcon = idx1 >= 0;
-            boolean hasFadcam = idx2 >= 0;
-            if (!hasIcon && !hasFadcam) {
-                tokens.add(remaining);
-                tokenIsFadrec.add(null); // plain text segment
-                break;
-            }
-            int first = hasIcon && hasFadcam ? Math.min(idx1, idx2)
-                    : (hasIcon ? idx1 : idx2);
-            boolean firstIsFadrec = hasIcon && (!hasFadcam || idx1 <= idx2);
-            // Text before the placeholder
-            if (first > 0) {
-                tokens.add(remaining.substring(0, first));
-                tokenIsFadrec.add(null);
-            }
-            // The icon token itself
-            String token = firstIsFadrec ? "<ICON>" : "<FADCAM_ICON>";
-            tokens.add(token);
-            tokenIsFadrec.add(firstIsFadrec);
-            remaining = remaining.substring(first + token.length());
-        }
-
-        // Centre the icon vertically to align with the text baseline (not top-aligned).
-        // Calculate text vertical center and position icon around that point.
-        float textHeight = fm.descent - fm.ascent;
-        float textVertCenter = textY + fm.ascent + (textHeight / 2f);
-        // Position icon so its vertical center aligns with text's vertical center
-        float iconTop = textVertCenter - (iconH / 2f);
-        float currentX = padding;
-        for (int i = 0; i < tokens.size(); i++) {
-            String tok = tokens.get(i);
-            Boolean isFadrec = tokenIsFadrec.get(i);
-            if (isFadrec == null) {
-                // Plain text segment
-                if (!tok.isEmpty()) {
-                    canvas.drawText(tok, currentX, textY, paint);
-                    currentX += paint.measureText(tok);
-                }
-            } else {
-                // Icon segment
-                String drawableName = isFadrec ? "fadrec" : FADCAM_ICON_TOKEN;
-                android.graphics.Bitmap iconBmp = getIconBitmap(drawableName);
-                if (iconBmp != null) {
-                    float iconW = iconH * ((float) iconBmp.getWidth() / (float) iconBmp.getHeight());
-                    android.graphics.Rect src = new android.graphics.Rect(0, 0, iconBmp.getWidth(), iconBmp.getHeight());
-                    android.graphics.Rect dst = new android.graphics.Rect(
-                            Math.round(currentX), Math.round(iconTop),
-                            Math.round(currentX + iconW), Math.round(iconTop + iconH));
-                    canvas.drawBitmap(iconBmp, src, dst, null);
-                    currentX += iconW + (padding * 0.25f);
-                } else {
-                    FLog.w(TAG, "⚠️ Icon not available: " + drawableName);
-                }
-            }
-        }
-    }
-
     private void updateWatermarkRectForViewport(int viewportWidth, int viewportHeight) {
         if (dynamicBitmapWidth <= 0 || dynamicBitmapHeight <= 0) {
             return;
@@ -1609,16 +1369,13 @@ public class GLWatermarkRenderer {
 
         // CRITICAL FIX: Same as updateWatermarkTexture() — use encoder width, not Math.max
         int refWidth = Math.max(1, encoderWidth > 0 ? encoderWidth : videoWidth);
-        // Take the shape from the viewport actually being drawn into, not from the saved
-        // preference. The setting describes the intended recording shape, so a Landscape
-        // setting applied a portrait width budget while the frame was wide.
-        boolean isPortrait = vpH >= vpW;
 
         float bitmapAspect = (float) dynamicBitmapWidth / (float) dynamicBitmapHeight;
         float intrinsicFraction = Math.max(0.35f, Math.min(0.90f, dynamicBitmapWidth / (float) refWidth));
-        float targetFractionOfWidth = isPortrait
-                ? Math.min(0.82f, intrinsicFraction)
-                : Math.min(0.72f, intrinsicFraction);
+        // One shared fraction for both orientations. The wrap stage uses this same constant as
+        // its width budget, which is what keeps text at 1:1 scale: a wider portrait fraction
+        // than landscape would let a line wrap to a width that still shrinks in landscape.
+        float targetFractionOfWidth = Math.min(WATERMARK_DISPLAY_WIDTH_FRACTION, intrinsicFraction);
         float ndcWidth = targetFractionOfWidth * 2.0f;
         // One NDC unit spans W/2 pixels horizontally and H/2 vertically, so the viewport aspect
         // has to be folded in or the text stretches.

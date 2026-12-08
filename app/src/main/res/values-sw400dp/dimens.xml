@@ -105,24 +105,24 @@
     <dimen name="home_quick_slot_bar_w">26dp</dimen>
     <dimen name="home_quick_slot_bar_h">12dp</dimen>
     <dimen name="home_elapsed_state_icon">10dp</dimen>
-    <dimen name="home_dock_height">64dp</dimen>
+    <dimen name="home_dock_height">56dp</dimen>
     <dimen name="home_dock_icon">22dp</dimen>
     <dimen name="home_dock_icon_art">29dp</dimen>
-    <dimen name="home_dock_label_size">10sp</dimen>
-    <dimen name="home_dock_padding">8dp</dimen>
+    <dimen name="home_dock_label_size">11sp</dimen>
+    <dimen name="home_dock_padding">0dp</dimen>
     <dimen name="home_dock_side_inset">48dp</dimen>
     <dimen name="home_dock_gap">16dp</dimen>
     <dimen name="home_dock_side_width">82dp</dimen>
     <dimen name="home_dock_side_width_wide">98dp</dimen>
     <dimen name="home_dock_side_height">56dp</dimen>
     <!-- Landscape left navigation rail -->
-    <dimen name="home_rail_dock_width">40dp</dimen>
-    <dimen name="home_rail_dock_icon">20dp</dimen>
+    <dimen name="home_rail_dock_width">48dp</dimen>
+    <dimen name="home_rail_dock_icon">22dp</dimen>
     <dimen name="home_rail_dock_icon_art">28dp</dimen>
-    <dimen name="home_rail_dock_item_height">40dp</dimen>
+    <dimen name="home_rail_dock_item_height">48dp</dimen>
     <dimen name="home_rail_dock_content_inset">8dp</dimen>
     <dimen name="home_rail_dock_item_padding">1dp</dimen>
-    <dimen name="home_rail_dock_margin">4dp</dimen>
+    <dimen name="home_rail_dock_margin">0dp</dimen>
 
     <!-- Pro screen: full bucket (>=400dp smallest width), the large-phone reference layout. -->
     <dimen name="pro_page_padding_h">20dp</dimen>

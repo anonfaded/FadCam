@@ -754,11 +754,20 @@ public class DualCameraRecordingService extends Service {
                 return;
             }
             backgroundHandler.post(() -> {
+                // Dual-mode photos are the same artefact as a normal FadShot, so they must be
+                // watermarked too. The old `false` here meant every dual-camera still silently
+                // skipped the watermark that the single-camera path applies.
+                // Reuse the live sensor/location lines the recording watermark is already
+                // tracking, so the still matches the video captured in the same session.
+                String extraWatermark = watermarkManager != null
+                        ? watermarkManager.getWatermarkText()
+                        : null;
                 Uri savedUri = PhotoStorageHelper.saveJpegBitmap(
                         getApplicationContext(),
                         bitmap,
-                        false,
-                        PhotoStorageHelper.ShotSource.BACK);
+                        true,
+                        PhotoStorageHelper.ShotSource.BACK,
+                        extraWatermark);
                 bitmap.recycle();
                 if (savedUri != null) {
                     Intent recordingCompleteIntent = new Intent(Constants.ACTION_RECORDING_COMPLETE);

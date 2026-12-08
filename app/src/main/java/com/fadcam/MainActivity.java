@@ -46,6 +46,15 @@ import java.util.Locale;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.content.res.ColorStateList;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewOutlineProvider;
+import android.view.animation.DecelerateInterpolator;
+import androidx.core.graphics.ColorUtils;
+import com.google.android.material.navigation.NavigationBarItemView;
 import androidx.core.splashscreen.SplashScreen; // SplashScreen API
 import androidx.core.splashscreen.SplashScreenViewProvider;
 import android.view.WindowManager;
@@ -66,7 +75,17 @@ public class MainActivity extends AppCompatActivity {
     private NavigationBarView.OnItemSelectedListener navItemSelectedListener;
     /** nav_container's own padding before window insets are added on top. */
     private int navBasePaddingStart, navBasePaddingTop, navBasePaddingEnd, navBasePaddingBottom;
-    private int originalBottomNavColor = 0; // Store original bottom nav color
+
+    /** Monochrome navigation palette; never follows the app accent or theme. */
+    private static final int NAV_ACTIVE_COLOR = 0xFFFFFFFF;
+    private static final int NAV_INACTIVE_COLOR = 0xFF808080;
+    private static final long NAV_COLOR_ANIM_MS = 180L;
+    /** Last color painted per item, so rapid tab switches animate from what is on screen. */
+    private final java.util.Map<NavigationBarView, android.util.SparseIntArray> navColorState =
+            new java.util.WeakHashMap<>();
+    private final java.util.Map<NavigationBarView, ValueAnimator> navColorAnimators =
+            new java.util.WeakHashMap<>();
+    private int appliedHomeNavIconRes = 0;
 
     private boolean doubleBackToExitPressedOnce = false;
     private boolean skipNextBackHandling = false; // New flag to skip toast on next back press
@@ -186,18 +205,21 @@ public class MainActivity extends AppCompatActivity {
         FLog.d("Chrome", "setBottomNavColor(0x" + Integer.toHexString(color)
                 + ") tab=" + currentFragmentPosition
                 + " caller=" + new Throwable().getStackTrace()[1].getMethodName());
-        int resolved = color;
-        if (color == 0) {
-            // Restore original color
-            resolved = originalBottomNavColor;
-        }
-        if (bottomNavigationView != null && (color != 0 || resolved != 0)) {
+        // The navigation foundation is always pure black, independent of the theme
+        // and of the tab-specific chrome. Callers keep their existing contracts;
+        // only the resolved surface colour is pinned here.
+        int resolved = android.graphics.Color.BLACK;
+        if (bottomNavigationView != null) {
             bottomNavigationView.setBackgroundColor(resolved);
         }
         // The landscape rail is the same dock, so it must follow the same colour.
         View rail = findViewById(R.id.rail_navigation);
-        if (rail != null && (color != 0 || resolved != 0)) {
+        if (rail != null) {
             rail.setBackgroundColor(resolved);
+        }
+        View navContainer = findViewById(R.id.nav_container);
+        if (navContainer != null) {
+            navContainer.setBackgroundColor(resolved);
         }
     }
 
@@ -290,29 +312,21 @@ public class MainActivity extends AppCompatActivity {
     public void setNavigationBarColor(int color) {
         if (getWindow() != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
             // Keep navigation bar transparent in edge-to-edge mode.
-                    }
-        
-        // Update root layout background color to affect the navigation/gesture area background.
-        // This area is visible because of the fragment_container and nav_container paddings.
-        View root = findViewById(R.id.main_root_layout);
-        if (root != null) {
-            if (color == 0) {
-                // Restore original theme background color
-                int bgColor = resolveThemeColor(this, android.R.attr.colorBackground);
-                root.setBackgroundColor(bgColor);
-                
-                // Restore theme-based icon tint
-                String currentTheme = SharedPreferencesManager.getInstance(this).sharedPreferences
-                        .getString(Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-                setNavigationBarIconsLight("Snow Veil".equals(currentTheme));
-            } else {
-                // Set custom color
-                root.setBackgroundColor(color);
-                
-                // For dark backgrounds (like black), ensure icons are light (white)
-                setNavigationBarIconsLight(false);
+            getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                getWindow().setNavigationBarContrastEnforced(false);
             }
         }
+
+        // The foundation behind the navigation items is always black. The root is
+        // what shows through the content's inverted bottom corners, so it must not
+        // follow a themed chrome colour.
+        View root = findViewById(R.id.main_root_layout);
+        if (root != null) {
+            root.setBackgroundColor(android.graphics.Color.BLACK);
+        }
+        // Light gesture indicator / buttons against the black foundation.
+        setNavigationBarIconsLight(false);
     }
 
     /**
@@ -339,8 +353,9 @@ public class MainActivity extends AppCompatActivity {
                     badge.clearText();
                     badge.setHorizontalPadding(0);
                     badge.setVerticalPadding(0);
-                    badge.setBackgroundColor(androidx.core.content.ContextCompat.getColor(
-                            this, R.color.pro_gold)); // Champagne gold new-feature dot
+                    // The navigation is strictly monochrome; the badge keeps its
+                    // meaning without introducing an accent-coloured dot.
+                    badge.setBackgroundColor(android.graphics.Color.WHITE);
                     FLog.d("MainActivity", "Badge shown for settings");
                 } catch (Exception e) {
                     FLog.e("MainActivity", "Error creating settings badge", e);
@@ -623,18 +638,6 @@ public class MainActivity extends AppCompatActivity {
             FLog.w("Cloak", "Failed to init cloak overlay", e);
         }
 
-        // Save the original bottom nav background color for restoration later
-        try {
-            android.util.TypedValue typedValue = new android.util.TypedValue();
-            int colorBottomNavAttr = getResources().getIdentifier("colorBottomNav", "attr", getPackageName());
-            if (colorBottomNavAttr != 0 && getTheme().resolveAttribute(colorBottomNavAttr, typedValue, true)) {
-                originalBottomNavColor = getResources().getColor(typedValue.resourceId, getTheme());
-                FLog.d("MainActivity", "Saved bottom nav color from colorBottomNav: " + Integer.toHexString(originalBottomNavColor));
-            }
-        } catch (Exception e) {
-            FLog.e("MainActivity", "Error getting bottom nav color from colorBottomNav", e);
-        }
-
         // Initialize badge visibility
         updateFeatureBadgeVisibility();
 
@@ -710,8 +713,6 @@ public class MainActivity extends AppCompatActivity {
             
             if (itemId == R.id.navigation_home) {
                 targetPosition = 0;
-                // Keep the user's chosen icon applied (selection re-renders the item).
-        applyHomeNavIcon();
             } else if (itemId == R.id.navigation_records) {
                 targetPosition = 1;
             } else if (itemId == R.id.navigation_remote) {
@@ -729,6 +730,7 @@ public class MainActivity extends AppCompatActivity {
                 switchFragment(targetPosition, true);
             }
             updateLiteDockSelection();
+            applyNavItemColors(bottomNavigationView, true);
             return true;
         };
         // Both docks share the same menu ids; bind both so a rotation does not
@@ -2155,7 +2157,6 @@ public class MainActivity extends AppCompatActivity {
 
             // Set status bar icons to dark for light theme
             setStatusBarIconsLight(true);
-            setNavigationBarIconsLight(true);
         } else if ("Midnight Dusk".equals(themeName)) {
             // Always use the custom always-dark theme for Midnight Dusk
             setTheme(R.style.Theme_FadCam_MidnightDusk);
@@ -2378,9 +2379,13 @@ public class MainActivity extends AppCompatActivity {
                 R.string.nav_home).setIcon(R.drawable.ic_tab_home_pilot);
         menu.add(android.view.Menu.NONE, R.id.navigation_settings, 2,
                 R.string.nav_settings).setIcon(R.drawable.ic_tab_settings);
-        // Rebuilding the menu recreates its item views, which re-applies the tint.
-        // The presenter applies the change asynchronously, so wait for the layout pass.
-        nav.post(() -> { untintFullColourNavItems(nav); enlargeArtNavIcons(nav); });
+        // Rebuilding the menu recreates its item views, so restore the artwork's
+        // own colours/optical size and the monochrome label palette once attached.
+        nav.post(() -> {
+            navColorState.remove(nav);
+            styleArtNavIcons(nav);
+            applyNavItemColors(nav, false);
+        });
     }
 
     /**
@@ -2390,63 +2395,26 @@ public class MainActivity extends AppCompatActivity {
      * what made the vertical dock linger after returning to portrait.
      */
     private void applyLiteDockMode() {
-        if (bottomNavigationView == null) {
-            return;
-        }
-        final boolean landscape = isLandscapeLayout();
-
+        // Both editions now use the same Material destinations. Hide the legacy
+        // custom Lite dock so there is exactly one navigation surface, rendered
+        // centrally by applyResponsiveNavLayout().
         android.view.View dockPortrait = findViewById(R.id.lite_dock);
-        android.view.View dockLand = findViewById(R.id.lite_dock_land);
-
-        // The real nav stays in the tree as the invisible engine that owns selection.
-        android.view.ViewGroup.LayoutParams navLp =
-                bottomNavigationView.getLayoutParams();
-        if (navLp != null && navLp.height != 0) {
-            navLp.height = 0;
-            bottomNavigationView.setLayoutParams(navLp);
-        }
-        bottomNavigationView.setVisibility(android.view.View.INVISIBLE);
-
-        if (dockLand != null) {
-            dockLand.setVisibility(landscape
-                    ? android.view.View.VISIBLE : android.view.View.GONE);
-        }
         if (dockPortrait != null) {
-            dockPortrait.setVisibility(landscape
-                    ? android.view.View.GONE : android.view.View.VISIBLE);
+            dockPortrait.setVisibility(android.view.View.GONE);
+            dockPortrait.setBackground(null);
         }
-
-        if (landscape) {
-            if (railNavigationView != null) {
-                railNavigationView.setVisibility(android.view.View.GONE);
+        android.view.View dockLand = findViewById(R.id.lite_dock_land);
+        if (dockLand != null) {
+            dockLand.setVisibility(android.view.View.GONE);
+            dockLand.setBackground(null);
+        }
+        if (bottomNavigationView != null && bottomNavigationView != railNavigationView) {
+            android.view.ViewGroup.LayoutParams lp = bottomNavigationView.getLayoutParams();
+            if (lp != null && lp.height == 0) {
+                lp.height = getResources().getDimensionPixelSize(R.dimen.home_dock_height);
+                bottomNavigationView.setLayoutParams(lp);
             }
-            if (dockLand != null) {
-                styleLiteLandscapeDock(dockLand);
-                bindLiteDockItem(dockLand, R.id.lite_dock_land_item_records, R.id.navigation_records);
-                bindLiteDockItem(dockLand, R.id.lite_dock_land_item_home, R.id.navigation_home);
-                bindLiteDockItem(dockLand, R.id.lite_dock_land_item_settings, R.id.navigation_settings);
-                android.view.View home = dockLand.findViewById(R.id.lite_dock_land_item_home);
-                if (home != null) {
-                    home.setOnLongClickListener(v -> {
-                        showHomeIconPicker();
-                        return true;
-                    });
-                }
-                dockLand.post(this::updateLiteDockSelection);
-            }
-        } else if (dockPortrait != null) {
-            styleLitePortraitDock(dockPortrait);
-            bindLiteDockItem(dockPortrait, R.id.lite_dock_item_records, R.id.navigation_records);
-            bindLiteDockItem(dockPortrait, R.id.lite_dock_item_home, R.id.navigation_home);
-            bindLiteDockItem(dockPortrait, R.id.lite_dock_item_settings, R.id.navigation_settings);
-            android.view.View home = dockPortrait.findViewById(R.id.lite_dock_item_home);
-            if (home != null) {
-                home.setOnLongClickListener(v -> {
-                    showHomeIconPicker();
-                    return true;
-                });
-            }
-            dockPortrait.post(this::updateLiteDockSelection);
+            bottomNavigationView.setVisibility(android.view.View.VISIBLE);
         }
     }
 
@@ -2549,9 +2517,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Portrait: floating bottom pill, full-width content above it.
-     * Landscape: the same items as a vertical rail on the leading edge, so the
-     * short landscape height goes to the camera UI instead of the dock.
+     * Portrait: flat full-width navigation foundation below the clipped content
+     * surface. Landscape: the same items as a leading-edge rail, so the short
+     * landscape height goes to the camera UI instead of a bottom bar.
      */
     private void applyResponsiveNavLayout() {
         View rootView = findViewById(R.id.main_root_layout);
@@ -2578,60 +2546,44 @@ public class MainActivity extends AppCompatActivity {
         final int top = androidx.constraintlayout.widget.ConstraintSet.TOP;
         final int bottomEdge = androidx.constraintlayout.widget.ConstraintSet.BOTTOM;
 
-        if (landscape && rail instanceof NavigationBarView) {
-            int margin = getResources().getDimensionPixelSize(R.dimen.home_rail_dock_margin);
+        if (landscape) {
+            // Landscape keeps its leading-edge rail. The rail is flush with the
+            // black foundation instead of floating in a rounded pill.
             int railWidth = getResources().getDimensionPixelSize(R.dimen.home_rail_dock_width);
-            boolean liteDockLand = com.fadcam.BuildConfig.LITE_EDITION
-                    && findViewById(R.id.lite_dock_land) != null;
             if (bottom != null) bottom.setVisibility(View.GONE);
-            if (liteDockLand) {
-                // Lite supplies its own styled vertical dock; the Material rail would
-                // only duplicate it (and did: both were visible at once).
-                rail.setVisibility(View.GONE);
-                railWidth = getResources().getDimensionPixelSize(R.dimen.home_land_dock_width);
-            } else {
-                rail.setVisibility(View.VISIBLE);
-            }
-            bottomNavigationView = (NavigationBarView) rail;
+            if (rail != null) rail.setVisibility(View.VISIBLE);
+            bottomNavigationView = rail instanceof NavigationBarView
+                    ? (NavigationBarView) rail : bottomNavigationView;
 
-            set.constrainWidth(R.id.nav_container, railWidth + margin * 2);
-            if (liteDockLand) {
-                // Centre the short dock instead of stretching its container to the top
-                // and bottom edges: that stretch is what left the dead band below.
-                set.constrainHeight(R.id.nav_container,
-                        androidx.constraintlayout.widget.ConstraintSet.WRAP_CONTENT);
-                set.clear(R.id.nav_container, top);
-                set.clear(R.id.nav_container, bottomEdge);
-                set.connect(R.id.nav_container, top, parent, top, 0);
-                set.connect(R.id.nav_container, bottomEdge, parent, bottomEdge, 0);
-                set.setVerticalBias(R.id.nav_container, 0.5f);
-            } else {
-                // Wrap the rail's items: a full-height rail looked like a second screen edge.
-                set.constrainHeight(R.id.nav_container,
-                        androidx.constraintlayout.widget.ConstraintSet.WRAP_CONTENT);
-                set.connect(R.id.nav_container, top, parent, top, 0);
-                set.connect(R.id.nav_container, bottomEdge, parent, bottomEdge, 0);
-            }
+            set.constrainWidth(R.id.nav_container, railWidth);
+            set.constrainHeight(R.id.nav_container,
+                    androidx.constraintlayout.widget.ConstraintSet.WRAP_CONTENT);
+            set.connect(R.id.nav_container, top, parent, top, 0);
+            set.connect(R.id.nav_container, bottomEdge, parent, bottomEdge, 0);
             set.connect(R.id.nav_container, start, parent, start, 0);
             set.clear(R.id.nav_container, end);
-            // match_parent on a ConstraintLayout child ignores constraints; make the
-            // container a 0dp span so it really starts after the rail.
+            set.setVerticalBias(R.id.nav_container, 0.5f);
+
             set.constrainWidth(R.id.fragment_container,
                     androidx.constraintlayout.widget.ConstraintSet.MATCH_CONSTRAINT);
-            set.connect(R.id.fragment_container, end, parent, end, 0);
+            set.connect(R.id.fragment_container, top, parent, top, 0);
+            set.connect(R.id.fragment_container, bottomEdge, parent, bottomEdge, 0);
             set.connect(R.id.fragment_container, start, R.id.nav_container, end, 0);
+            set.connect(R.id.fragment_container, end, parent, end, 0);
 
-            navBasePaddingStart = margin;
-            navBasePaddingTop = margin;
-            navBasePaddingEnd = margin;
-            navBasePaddingBottom = margin;
+            navBasePaddingStart = 0;
+            navBasePaddingTop = 0;
+            navBasePaddingEnd = 0;
+            navBasePaddingBottom = 0;
+            applyContentSurface(true);
         } else {
+            // Portrait: the content occupies everything above the navigation
+            // foundation; its bottom corners expose the black root underneath.
             if (rail != null) rail.setVisibility(View.GONE);
             if (bottom != null) bottom.setVisibility(View.VISIBLE);
             bottomNavigationView = bottom instanceof NavigationBarView
                     ? (NavigationBarView) bottom : bottomNavigationView;
 
-            int dockPad = getResources().getDimensionPixelSize(R.dimen.home_dock_padding);
             set.constrainWidth(R.id.nav_container,
                     androidx.constraintlayout.widget.ConstraintSet.MATCH_CONSTRAINT);
             set.constrainHeight(R.id.nav_container,
@@ -2640,30 +2592,31 @@ public class MainActivity extends AppCompatActivity {
             set.connect(R.id.nav_container, start, parent, start, 0);
             set.connect(R.id.nav_container, end, parent, end, 0);
             set.clear(R.id.nav_container, top);
+
             set.constrainWidth(R.id.fragment_container,
                     androidx.constraintlayout.widget.ConstraintSet.MATCH_CONSTRAINT);
+            set.connect(R.id.fragment_container, top, parent, top, 0);
+            set.connect(R.id.fragment_container, bottomEdge, R.id.nav_container, top, 0);
             set.connect(R.id.fragment_container, start, parent, start, 0);
             set.connect(R.id.fragment_container, end, parent, end, 0);
 
-            navBasePaddingStart = dockPad;
+            navBasePaddingStart = 0;
             navBasePaddingTop = 0;
-            navBasePaddingEnd = dockPad;
-            navBasePaddingBottom = dockPad;
+            navBasePaddingEnd = 0;
+            navBasePaddingBottom = 0;
+            applyContentSurface(false);
         }
         set.applyTo(root);
         navContainer.setPadding(navBasePaddingStart, navBasePaddingTop,
                 navBasePaddingEnd, navBasePaddingBottom);
-
-        View focusScrim = findViewById(R.id.dock_focus_gradient_scrim);
-        if (focusScrim != null) {
-            focusScrim.setVisibility(landscape ? View.GONE : View.VISIBLE);
-        }
+        navContainer.setBackgroundColor(android.graphics.Color.BLACK);
 
         styleNavView(bottomNavigationView, landscape);
         applyHomeNavIcon();
         if (landscape && rail instanceof NavigationBarView) {
             sizeRailToMenu((NavigationBarView) rail);
         }
+        applyNavItemColors(bottomNavigationView, false);
         androidx.core.view.ViewCompat.requestApplyInsets(rootView);
     }
 
@@ -2692,66 +2645,26 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Material paints every navigation icon with the view-level itemIconTint. The
-     * Records, Remote and Faditor Mini entries are full-colour artwork instead, so drop
-     * the tint on those item views only. NavigationBarItemView keeps the ColorStateList
-     * in a field and re-applies it whenever the menu is rebuilt, so clearing the field
-     * (not just the drawable) is what makes it stick.
-     */
-    private void untintFullColourNavItems(NavigationBarView nav) {
-        untintNavItem(nav, R.id.navigation_records);
-        untintNavItem(nav, R.id.navigation_faditor_mini);
-        untintNavItem(nav, R.id.navigation_remote);
-        untintNavItem(nav, R.id.navigation_lab);
-        untintNavItem(nav, R.id.navigation_settings);
-        untintNavItem(nav, R.id.navigation_home);
-    }
-
-    /**
-     * The four full-colour Faditorx marks are illustrations, not glyphs: at the menu's
-     * normal icon size they read noticeably smaller than the monochrome vectors beside
-     * them. Give each of those item views a larger icon box so the dock looks even.
-     */
-    private void enlargeArtNavIcons(NavigationBarView nav) {
-        if (nav == null) return;
-        boolean rail = nav instanceof com.google.android.material.navigationrail.NavigationRailView;
-        int size = getResources().getDimensionPixelSize(rail
-                ? R.dimen.home_rail_dock_icon_art
-                : R.dimen.home_dock_icon_art);
-        for (int id : new int[]{R.id.navigation_records, R.id.navigation_faditor_mini,
-                R.id.navigation_remote, R.id.navigation_lab, R.id.navigation_settings,
-                R.id.navigation_home}) {
-            if (nav.findViewById(id) instanceof com.google.android.material.navigation.NavigationBarItemView) {
-                ((com.google.android.material.navigation.NavigationBarItemView) nav.findViewById(id))
-                        .setIconSize(size);
-            }
-        }
-    }
-
-    private void untintNavItem(NavigationBarView nav, int itemId) {
-        if (nav == null) return;
-        android.view.View item = nav.findViewById(itemId);
-        if (item instanceof com.google.android.material.navigation.NavigationBarItemView) {
-            ((com.google.android.material.navigation.NavigationBarItemView) item)
-                    .setIconTintList(null);
-        }
-    }
-
-    /** Shared look for the bottom pill and the rail; only the corner radius differs. */
+    /** Shared look for the flat bottom bar and the landscape rail. */
     private void styleNavView(NavigationBarView nav, boolean rail) {
         if (nav == null) return;
-        // The full-colour items must keep their own colours instead of the monochrome
-        // itemIconTint the rest of the menu uses. Material applies the tint while it
-        // builds each item view, so wait until the nav has finished laying out.
-        nav.post(() -> { untintFullColourNavItems(nav); enlargeArtNavIcons(nav); });
-        nav.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            untintFullColourNavItems(nav);
-            enlargeArtNavIcons(nav);
-        });
+        // Flat foundation: no pill, no outline clip, no elevation, no divider.
+        nav.setBackgroundColor(android.graphics.Color.BLACK);
+        nav.setElevation(0f);
+        nav.setClipToOutline(false);
+        nav.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
         // Material must not add its own insets: the parent nav_container owns them.
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> insets);
         nav.setPadding(0, 0, 0, 0);
+        // Keep the user's full-colour artwork; labels carry the white/grey state.
+        nav.setItemIconTintList(null);
+        nav.setItemTextColor(androidx.core.content.ContextCompat.getColorStateList(
+                this, R.color.bottom_nav_item_color));
+        nav.setItemRippleColor(androidx.core.content.ContextCompat.getColorStateList(
+                this, R.color.bottom_nav_ripple));
+        nav.setItemIconSize(getResources().getDimensionPixelSize(rail
+                ? R.dimen.home_rail_dock_icon_art
+                : R.dimen.home_dock_icon_art));
         nav.setLabelVisibilityMode(rail
                 ? NavigationBarView.LABEL_VISIBILITY_UNLABELED
                 : NavigationBarView.LABEL_VISIBILITY_SELECTED);
@@ -2761,20 +2674,12 @@ public class MainActivity extends AppCompatActivity {
             nav.setItemActiveIndicatorColor(
                     android.content.res.ColorStateList.valueOf(android.graphics.Color.TRANSPARENT));
         } catch (Exception ignored) { }
-
-        // Rounded pill: half the rail width leaves the ends fully round.
-        final float cornerPx = rail
-                ? getResources().getDimension(R.dimen.home_rail_dock_width) / 2f
-                : android.util.TypedValue.applyDimension(
-                        android.util.TypedValue.COMPLEX_UNIT_DIP, 24,
-                        getResources().getDisplayMetrics());
-        nav.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override
-            public void getOutline(android.view.View view, android.graphics.Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), cornerPx);
-            }
+        nav.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> styleArtNavIcons(nav));
+        nav.post(() -> {
+            navColorState.remove(nav);
+            styleArtNavIcons(nav);
+            applyNavItemColors(nav, false);
         });
-        nav.setClipToOutline(true);
     }
 
     /** Mirrors the current tab into the newly visible nav without firing navigation. */
@@ -2800,6 +2705,146 @@ public class MainActivity extends AppCompatActivity {
         } finally {
             suppressReselectScroll = wasSuppressed;
         }
+        applyNavItemColors(nav, false);
+    }
+
+    // ========== Monochrome navigation chrome ==========
+
+    /** Rounds only the bottom of the shared content host in portrait. */
+    private void applyContentSurface(boolean landscape) {
+        View fragmentContainer = findViewById(R.id.fragment_container);
+        if (fragmentContainer == null) return;
+        fragmentContainer.setBackgroundColor(resolveThemeColor(this, android.R.attr.colorBackground));
+        if (landscape) {
+            fragmentContainer.setClipToOutline(false);
+            fragmentContainer.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+            return;
+        }
+        final float radius = getResources().getDimension(R.dimen.home_content_corner);
+        fragmentContainer.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                if (view.getWidth() <= 0 || view.getHeight() <= 0) return;
+                Path path = new Path();
+                RectF bounds = new RectF(0f, 0f, view.getWidth(), view.getHeight());
+                path.addRoundRect(bounds,
+                        new float[]{0f, 0f, 0f, 0f, radius, radius, radius, radius},
+                        Path.Direction.CW);
+                outline.setPath(path);
+            }
+        });
+        fragmentContainer.setClipToOutline(true);
+    }
+
+    /**
+     * Paints every destination label in the monochrome palette. Selection changes
+     * animate between the two label tones over 180ms; the illustration icons keep
+     * their artwork and everything stays put.
+     */
+    private void styleArtNavIcons(NavigationBarView nav) {
+        if (nav == null) return;
+        boolean rail = nav instanceof com.google.android.material.navigationrail.NavigationRailView;
+        int size = getResources().getDimensionPixelSize(rail
+                ? R.dimen.home_rail_dock_icon_art
+                : R.dimen.home_dock_icon_art);
+        for (int i = 0; i < nav.getMenu().size(); i++) {
+            int id = nav.getMenu().getItem(i).getItemId();
+            View itemView = nav.findViewById(id);
+            if (itemView instanceof NavigationBarItemView) {
+                NavigationBarItemView item = (NavigationBarItemView) itemView;
+                // Full-colour artwork keeps its own palette; only the label and the
+                // artwork's opacity carry the active/inactive state.
+                item.setIconTintList(null);
+                item.setIconSize(size);
+            }
+        }
+    }
+
+    private void applyNavItemColors(NavigationBarView nav, boolean animate) {
+        if (nav == null || nav.getMenu().size() == 0) return;
+        int firstId = nav.getMenu().getItem(0).getItemId();
+        if (!(nav.findViewById(firstId) instanceof NavigationBarItemView)) {
+            // Material builds the item views after the first layout pass. Retry once
+            // (never recursively) so a GONE dock cannot spin a post loop.
+            nav.post(() -> {
+                if (nav.findViewById(firstId) instanceof NavigationBarItemView) {
+                    applyNavItemColors(nav, animate);
+                }
+            });
+            return;
+        }
+
+        android.util.SparseIntArray state = navColorState.get(nav);
+        if (state == null) {
+            state = new android.util.SparseIntArray();
+            navColorState.put(nav, state);
+        }
+        final android.util.SparseIntArray navState = state;
+
+        int count = nav.getMenu().size();
+        NavigationBarItemView[] items = new NavigationBarItemView[count];
+        int[] from = new int[count];
+        int[] to = new int[count];
+        boolean changed = false;
+
+        for (int i = 0; i < count; i++) {
+            android.view.MenuItem menuItem = nav.getMenu().getItem(i);
+            View itemView = nav.findViewById(menuItem.getItemId());
+            if (!(itemView instanceof NavigationBarItemView)) continue;
+            NavigationBarItemView item = (NavigationBarItemView) itemView;
+            items[i] = item;
+            int target = menuItem.isChecked() ? NAV_ACTIVE_COLOR : NAV_INACTIVE_COLOR;
+            int start = state.get(menuItem.getItemId(), target);
+            from[i] = start;
+            to[i] = target;
+            // The destinations keep their full-colour artwork; only the label
+            // changes tone between the selected and unselected states.
+            item.setIconTintList(null);
+            if (start != target) changed = true;
+        }
+
+        ValueAnimator running = navColorAnimators.remove(nav);
+        if (running != null) running.cancel();
+
+        if (!animate || !changed) {
+            for (int i = 0; i < count; i++) {
+                if (items[i] == null) continue;
+                setNavItemColor(items[i], to[i]);
+                navState.put(nav.getMenu().getItem(i).getItemId(), to[i]);
+            }
+            return;
+        }
+
+        final ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
+        animator.setDuration(NAV_COLOR_ANIM_MS);
+        animator.setInterpolator(new DecelerateInterpolator());
+        animator.addUpdateListener(animation -> {
+            float fraction = (float) animation.getAnimatedValue();
+            for (int i = 0; i < count; i++) {
+                if (items[i] == null) continue;
+                int color = ColorUtils.blendARGB(from[i], to[i], fraction);
+                setNavItemColor(items[i], color);
+                navState.put(nav.getMenu().getItem(i).getItemId(), color);
+            }
+        });
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                for (int i = 0; i < count; i++) {
+                    if (items[i] == null) continue;
+                    setNavItemColor(items[i], to[i]);
+                    navState.put(nav.getMenu().getItem(i).getItemId(), to[i]);
+                }
+                navColorAnimators.remove(nav);
+            }
+        });
+        navColorAnimators.put(nav, animator);
+        animator.start();
+    }
+
+    private void setNavItemColor(NavigationBarItemView item, int color) {
+        item.setIconTintList(null);
+        item.setTextColor(ColorStateList.valueOf(color));
     }
 
     /**
@@ -2856,16 +2901,16 @@ public class MainActivity extends AppCompatActivity {
 
         // Handle window insets properly
         View rootView = findViewById(android.R.id.content);
+        View mainRoot = findViewById(R.id.main_root_layout);
         View navContainer = findViewById(R.id.nav_container);
         View statusBarScrim = findViewById(R.id.status_bar_scrim);
-        View dockGradientScrim = findViewById(R.id.dock_focus_gradient_scrim);
+        if (mainRoot != null) {
+            mainRoot.setBackgroundColor(android.graphics.Color.BLACK);
+        }
         navBasePaddingStart = navContainer != null ? navContainer.getPaddingStart() : 0;
         navBasePaddingTop = navContainer != null ? navContainer.getPaddingTop() : 0;
         navBasePaddingEnd = navContainer != null ? navContainer.getPaddingEnd() : 0;
         navBasePaddingBottom = navContainer != null ? navContainer.getPaddingBottom() : 0;
-        // Base gradient height in pixels (180dp), extended by systemBars.bottom so it always
-        // peeks above the nav pill on API 35+ edge-to-edge devices.
-        final int dockGradientBaseHeightPx = Math.round(180 * getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
             androidx.core.graphics.Insets systemBars = insets
                     .getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars());
@@ -2918,21 +2963,12 @@ public class MainActivity extends AppCompatActivity {
             View fragmentContainer = findViewById(R.id.fragment_container);
             View overlayContainer = findViewById(R.id.overlay_fragment_container);
             if (fragmentContainer != null) {
-                // fragment_container spans the full screen (behind the dock).
-                // The top band is owned by the screen itself (header or scroll container),
-                // so the container only carries horizontal and bottom padding.
-                // clipToPadding=false allows visual overflow behind/below the dock.
-                // On TV/Wear: no status bar, no dock → all padding = 0.
+                // The content surface owns the top band itself. In portrait it ends
+                // above the black navigation foundation, which consumes the bottom
+                // window inset; landscape keeps the content full-height beside the rail.
                 ((ViewGroup) fragmentContainer).setClipToPadding(false);
                 ((ViewGroup) fragmentContainer).setClipChildren(false);
-                // Fragment spans full screen (floating dock UX):
-                // paddingBottom = only the system gesture bar so the last interactive
-                // element is never hidden behind the gesture area.
-                // Dock clearance is handled per-fragment via layout_marginBottom=72dp.
-                int contentBottomPadding = isFormFactorTV ? 0 : safeBottom;
-                // The top band belongs to the screen itself (header or scroll container), so
-                // the container only carries the horizontal and bottom insets. In landscape
-                // the rail already owns the start inset and the container starts after it.
+                int contentBottomPadding = (isFormFactorTV || !landscapeNow) ? 0 : safeBottom;
                 boolean railLayout = landscapeNow;
                 fragmentContainer.setPadding(
                         railLayout ? 0 : safeLeft, 0,
@@ -2967,8 +3003,7 @@ public class MainActivity extends AppCompatActivity {
 
             if (navContainer != null) {
                 // In landscape the rail lives on the leading edge, so the cutout is carried
-                // as a margin (padding would squeeze the 40dp rail). Portrait takes it as
-                // normal padding.
+                // as a margin. Portrait lets the black foundation run edge to edge.
                 ViewGroup.LayoutParams navLp = navContainer.getLayoutParams();
                 if (navLp instanceof ViewGroup.MarginLayoutParams) {
                     ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) navLp;
@@ -2980,23 +3015,14 @@ public class MainActivity extends AppCompatActivity {
                         navContainer.setLayoutParams(mlp);
                     }
                 }
+                // Portrait: the black background extends behind the system gesture /
+                // three-button area. Landscape: the rail is centred and the content
+                // owns the bottom inset.
                 navContainer.setPadding(
-                        navBasePaddingStart + (landscapeNow ? 0 : safeLeft),
+                        navBasePaddingStart,
                         navBasePaddingTop,
-                        navBasePaddingEnd + (landscapeNow ? 0 : safeRight),
-                        navBasePaddingBottom + safeBottom);
-            }
-
-            // Extend gradient scrim height by systemBars.bottom so it always peeks above
-            // the nav pill even on API 35+ where the window extends behind the nav bar.
-            if (dockGradientScrim != null
-                    && dockGradientScrim.getVisibility() != View.GONE) {
-                ViewGroup.LayoutParams lp = dockGradientScrim.getLayoutParams();
-                int requiredHeight = dockGradientBaseHeightPx + safeBottom;
-                if (lp != null && lp.height != requiredHeight) {
-                    lp.height = requiredHeight;
-                    dockGradientScrim.setLayoutParams(lp);
-                }
+                        navBasePaddingEnd,
+                        navBasePaddingBottom + (landscapeNow ? 0 : safeBottom));
             }
 
             return insets;
@@ -3045,7 +3071,6 @@ public class MainActivity extends AppCompatActivity {
      * Applies the user's chosen home nav icon (default house / fighter jet / pilot).
      */
     private void applyHomeNavIcon() {
-        if (bottomNavigationView == null) return;
         try {
             if (sharedPreferencesManager == null) {
                 sharedPreferencesManager = SharedPreferencesManager.getInstance(this);
@@ -3059,16 +3084,17 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 res = R.drawable.ic_tab_home_house;
             }
-            android.view.MenuItem home = bottomNavigationView.getMenu().findItem(R.id.navigation_home);
-            if (home != null) home.setIcon(res);
-            // setIcon() rebuilds the item view, which resets tint and icon size.
-            untintFullColourNavItems(bottomNavigationView);
-            enlargeArtNavIcons(bottomNavigationView);
-            android.widget.ImageView dockHomeIcon = findViewById(R.id.lite_dock_icon_home);
-            if (dockHomeIcon != null) dockHomeIcon.setImageResource(res);
-            android.widget.ImageView dockLandHomeIcon =
-                    findViewById(R.id.lite_dock_land_icon_home);
-            if (dockLandHomeIcon != null) dockLandHomeIcon.setImageResource(res);
+            if (res != appliedHomeNavIconRes) {
+                for (NavigationBarView nav : new NavigationBarView[]{bottomNavigationView, railNavigationView}) {
+                    if (nav == null) continue;
+                    android.view.MenuItem home = nav.getMenu().findItem(R.id.navigation_home);
+                    if (home != null) home.setIcon(res);
+                    nav.post(() -> styleArtNavIcons(nav));
+                }
+                appliedHomeNavIconRes = res;
+            }
+            styleArtNavIcons(bottomNavigationView);
+            styleArtNavIcons(railNavigationView);
         } catch (Exception e) {
             FLog.w("MainActivity", "applyHomeNavIcon failed: " + e.getMessage());
         }

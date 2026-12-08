@@ -3226,28 +3226,6 @@ public class SharedPreferencesManager {
     }
 
     /**
-     * Checks if watermark is enabled for screen recordings.
-     * @return true if watermark is enabled
-     */
-    public boolean isScreenRecordingWatermarkEnabled() {
-        return safeGetBoolean(
-            Constants.PREF_SCREEN_RECORDING_WATERMARK_ENABLED,
-            false // Default to disabled
-        );
-    }
-
-    /**
-     * Sets the watermark enabled state for screen recordings.
-     * @param enabled true to enable watermark
-     */
-    public void setScreenRecordingWatermarkEnabled(boolean enabled) {
-        sharedPreferences
-            .edit()
-            .putBoolean(Constants.PREF_SCREEN_RECORDING_WATERMARK_ENABLED, enabled)
-            .apply();
-    }
-
-    /**
      * Checks if screen recording is currently in progress.
      * @return true if screen recording is in progress
      */

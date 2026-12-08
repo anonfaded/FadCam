@@ -400,8 +400,6 @@ public abstract class Constants {
         "pref_screen_recording_audio_source"; // mic/none
     public static final String PREF_SCREEN_RECORDING_MUTED =
         "pref_screen_recording_muted"; // boolean
-    public static final String PREF_SCREEN_RECORDING_WATERMARK_ENABLED =
-        "pref_screen_recording_watermark_enabled"; // boolean
     public static final String PREF_IS_SCREEN_RECORDING_IN_PROGRESS =
         "pref_is_screen_recording_in_progress"; // boolean
     public static final String PREF_SCREEN_RECORDING_STATE =

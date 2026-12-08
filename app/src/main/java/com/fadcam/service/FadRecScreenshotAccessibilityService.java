@@ -160,10 +160,22 @@ public class FadRecScreenshotAccessibilityService extends AccessibilityService {
                 showToast(R.string.screenshot_capture_failed);
                 return;
             }
+            // FadRec has its own watermark preference set (WatermarkPrefs.forScreenRecording),
+            // independent of camera recording. A screen capture is a FadRec artefact, so it
+            // must follow that set — not the camera one, and not be permanently unwatermarked.
+            // PhotoStorageHelper resolves the same pref set again when building the text, so
+            // the two stay in step; this flag only decides whether to attempt it.
+            boolean watermarkFromScreenPrefs =
+                    !"no_watermark".equals(
+                            com.fadcam.watermark.WatermarkPrefs
+                                    .forScreenRecording(
+                                            com.fadcam.SharedPreferencesManager.getInstance(
+                                                    getApplicationContext()))
+                                    .getWatermarkOption());
             Uri savedUri = PhotoStorageHelper.saveJpegBitmap(
                     getApplicationContext(),
                     copyBitmap,
-                    false,
+                    watermarkFromScreenPrefs,
                     PhotoStorageHelper.ShotSource.FADREC);
             if (savedUri != null) {
                 FLog.i(TAG, "Screenshot saved successfully. uri=" + savedUri);

@@ -6050,22 +6050,30 @@ public class RecordingService extends Service {
         return cachedLocationWatermarkText;
     }
 
+    /**
+     * Builds the live-sensor block for a photo watermark.
+     *
+     * <p>Mirrors {@code WatermarkManager.getWatermarkText()}: the location block already
+     * prefixes each line with "\n", and the sensor block does too, so the two are joined by
+     * simple concatenation. The previous version called {@code .trim()} on each part, which
+     * stripped the leading newline and forced a rebuilt separator — and that is what put an
+     * extra blank line under "Captured by …" that the video watermark never has.
+     */
     private String buildPhotoWatermarkExtras() {
         StringBuilder sb = new StringBuilder();
 
-        // Location data (same format as video watermark)
+        // Location block (already newline-prefixed, exactly as the video pipeline consumes it).
         if (sharedPreferencesManager != null && sharedPreferencesManager.isLocalisationEnabled()) {
             String loc = getLocationData();
             if (loc != null && !loc.isEmpty()) {
-                sb.append(loc.trim());
+                sb.append(loc);
             }
         }
 
-        // Extended sensor data (same format as video watermark)
+        // Extended sensor lines (also newline-prefixed).
         String sensors = getExtendedSensorData();
         if (sensors != null && !sensors.isEmpty()) {
-            if (sb.length() > 0) sb.append("\n");
-            sb.append(sensors.trim());
+            sb.append(sensors);
         }
 
         return sb.toString();

@@ -12,7 +12,7 @@
         android:id="@+id/screen_scroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingBottom="76dp"
+        android:paddingBottom="24dp"
         android:clipToPadding="false"
         android:scrollbars="none"
         android:focusable="false"

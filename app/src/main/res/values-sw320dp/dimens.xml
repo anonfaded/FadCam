@@ -31,7 +31,7 @@
     <dimen name="onboarding_dock_dot_margin">3dp</dimen>
     <dimen name="onboarding_dock_bottom_margin">12dp</dimen>
     <dimen name="onboarding_dock_padding">6dp</dimen>
-    <dimen name="home_dock_label_size">8sp</dimen>
+    <dimen name="home_dock_label_size">11sp</dimen>
     <dimen name="onboarding_scroll_hint_text_size">8sp</dimen>
     <dimen name="onboarding_bottom_fade_height">108dp</dimen>
     <dimen name="onboarding_scroll_hint_gap">8dp</dimen>

@@ -1054,6 +1054,24 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         return isImage ? R.drawable.ic_photo_placeholder : R.drawable.ic_video_placeholder;
     }
 
+    /**
+     * Shows the media-type placeholder in the thumbnail slot at its designed size.
+     *
+     * <p>The placeholder must ALWAYS be shown with {@link ImageView.ScaleType#CENTER_INSIDE}.
+     * The ImageView defaults to {@code centerCrop} and Glide's {@code .centerCrop()} leaves it
+     * that way, both of which scale a 24dp icon up until it fills (and overflows) the whole
+     * thumbnail box. That produced the giant film-strip icon on rows whose thumbnail had not
+     * been generated yet — the "just finished recording" case — while the hide-thumbnails
+     * setting looked correct only because it happened to set CENTER_INSIDE itself.
+     *
+     * <p>Every placeholder path goes through here so the two states stay identical.
+     */
+    private void showThumbnailPlaceholder(@NonNull RecordViewHolder holder, boolean isImage) {
+        if (holder.imageViewThumbnail == null) return;
+        holder.imageViewThumbnail.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        holder.imageViewThumbnail.setImageResource(placeholderFor(isImage));
+    }
+
     private void setThumbnail(RecordViewHolder holder, Uri videoUri, boolean isImage) {
         if (holder.imageViewThumbnail == null || context == null)
             return;
@@ -1062,8 +1080,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if (sharedPreferencesManager != null && sharedPreferencesManager.isHideThumbnailsEnabled()) {
                 // Hide the thumbnail view and show a media-type placeholder: photos get a
                 // picture icon, videos a film-strip icon, so a mixed list stays readable.
-                holder.imageViewThumbnail.setImageResource(placeholderFor(isImage));
-                holder.imageViewThumbnail.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+                showThumbnailPlaceholder(holder, isImage);
                 return;
             }
         } catch (Exception ignored) {
@@ -1071,7 +1088,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         // Skip Glide loading for skeleton URIs
         if ("skeleton".equals(videoUri.getScheme())) {
-            holder.imageViewThumbnail.setImageResource(placeholderFor(isImage));
+            showThumbnailPlaceholder(holder, isImage);
             return;
         }
 
@@ -1105,6 +1122,14 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             thumbnailSize = isScrolling ? 100 : THUMBNAIL_SIZE;
         }
 
+        // Rows are recycled, so the ImageView may still carry CENTER_CROP from a previous
+        // binding. Show the placeholder on the VIEW before Glide starts, and give Glide no
+        // placeholder/error drawable at all: Glide paints those through the request's
+        // transform, so a 24dp icon is scaled up to the crop size instead of staying small.
+        // Letting the view's own CENTER_INSIDE govern is what keeps this identical to the
+        // hide-thumbnails state.
+        showThumbnailPlaceholder(holder, isImage);
+
         // Create optimized request options with different strategies based on scrolling
         RequestOptions options = new RequestOptions()
                 // The source is a local file, so caching the original bytes is
@@ -1113,9 +1138,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
                 .skipMemoryCache(false)
                 .centerCrop()
-                .override(thumbnailSize, thumbnailSize)
-                .placeholder(placeholderFor(isImage))
-                .error(placeholderFor(isImage));
+                .override(thumbnailSize, thumbnailSize);
 
         if (isScrolling) {
             // During scrolling, use low-quality thumbnails for speed
@@ -1157,8 +1180,16 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     @Override
                     public void onLoadCleared(
                             @androidx.annotation.Nullable android.graphics.drawable.Drawable placeholder) {
-                        // Set placeholder if load is cleared
-                        holder.imageViewThumbnail.setImageResource(placeholderFor(isImage));
+                        // Set placeholder if load is cleared — must go through the helper so the
+                        // scale type drops back from CENTER_CROP, otherwise the icon is blown up.
+                        showThumbnailPlaceholder(holder, isImage);
+                    }
+
+                    @Override
+                    public void onLoadFailed(@androidx.annotation.Nullable android.graphics.drawable.Drawable errorDrawable) {
+                        // No .error() drawable was given, so Glide would leave whatever was
+                        // there. Show the same small placeholder as every other empty state.
+                        showThumbnailPlaceholder(holder, isImage);
                     }
                 });
     }
@@ -3471,9 +3502,8 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         holder.textViewFileTime.setAlpha(0.25f);
 
         // Step 3: Set placeholder for thumbnail — small centered icon like "hide thumbnails" mode
-        holder.imageViewThumbnail.setImageResource(R.drawable.ic_video_placeholder);
+        showThumbnailPlaceholder(holder, false);
         holder.imageViewThumbnail.setAlpha(0.5f); // Visible placeholder
-        holder.imageViewThumbnail.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
 
         // Step 4: Hide interactive elements during skeleton state
         if (holder.textViewStatusBadge != null) {

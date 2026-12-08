@@ -188,25 +188,18 @@ public class WatermarkManager implements WatermarkInfoProvider {
         String customText = settings.getCustomText();
         String customTextLine = (customText != null && !customText.isEmpty()) ? "\n" + customText : "";
 
-        String baseText;
-        switch (watermarkOption) {
-            case "timestamp_fadcam":
-                baseText = (mode == Mode.SCREEN_RECORDING ? "Recorded by <ICON>" : "Captured by <FADCAM_ICON>")
-                        + " - " + getCurrentTimestamp() + getTimezoneSuffix();
-                break;
-            case "badge_fadcam":
-                // The preview promises location below the badge too; keep the recording in sync.
-                baseText = mode == Mode.SCREEN_RECORDING
-                        ? "Recorded by <ICON>" : "Captured by <FADCAM_ICON>";
-                break;
-            case "timestamp":
-                baseText = getCurrentTimestamp() + getTimezoneSuffix();
-                break;
-            default:
-                baseText = (mode == Mode.SCREEN_RECORDING ? "Recorded by FadRec" : "Captured by FadCam")
-                        + " - " + getCurrentTimestamp() + getTimezoneSuffix();
-                break;
-        }
+        // Wording lives in WatermarkText so the settings preview and every still pipeline
+        // produce identical text. Tokens here are the renderer's <ICON>/<FADCAM_ICON> forms.
+        boolean screenRecording = mode == Mode.SCREEN_RECORDING;
+        String brandToken = screenRecording
+                ? com.fadcam.watermark.WatermarkLayout.TOKEN_ICON
+                : com.fadcam.watermark.WatermarkLayout.TOKEN_BRAND;
+        String baseText = com.fadcam.watermark.WatermarkText.baseLine(
+                watermarkOption,
+                screenRecording,
+                brandToken,
+                getCurrentTimestamp(),
+                getTimezoneSuffix());
 
         // Same order as the settings preview: location, custom text, UTM, extended sensors.
         String finalText = baseText + locationText + customTextLine + utmText
@@ -279,23 +272,8 @@ public class WatermarkManager implements WatermarkInfoProvider {
     }
 
     private String getTimezoneSuffix() {
-        if (!settings.isTimezoneEnabled()) return "";
-        java.util.TimeZone tz = java.util.TimeZone.getDefault();
-        int offsetMs = tz.getOffset(System.currentTimeMillis());
-        int totalMinutes = offsetMs / 60000;
-        int hours = totalMinutes / 60;
-        int minutes = Math.abs(totalMinutes % 60);
-        String sign = offsetMs >= 0 ? "+" : "";
-        String gmt;
-        if (minutes == 0) {
-            gmt = "GMT" + sign + hours;
-        } else {
-            gmt = "GMT" + sign + hours + ":" + String.format(Locale.US, "%02d", minutes);
-        }
-        if ("gmt_name".equals(settings.getTimezoneFormat())) {
-            gmt += " (" + tz.getID() + ")";
-        }
-        return " " + gmt;
+        return com.fadcam.watermark.WatermarkText.timezoneSuffix(
+                settings.isTimezoneEnabled(), settings.getTimezoneFormat());
     }
 
     // ── Location data ─────────────────────────────────────────────────

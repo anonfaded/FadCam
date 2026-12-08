@@ -41,11 +41,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.Color;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.TextUtils;
 
 /**
  * Real-time forensics event writer: multi-event, snapshot-first, no stop-only dependency.
@@ -72,7 +68,6 @@ public class DigitalForensicsEventRecorder implements com.fadcam.service.Forensi
     private final Map<String, ActiveEvent> activeEvents = new HashMap<>();
     private volatile boolean snapshotRootLogged;
     @Nullable
-    private Typeface snapshotTypeface;
     private long snapshotPersistCount;
     private long filteredByScopeCount;
     private long filteredByCategoryCount;
@@ -681,84 +676,54 @@ public class DigitalForensicsEventRecorder implements com.fadcam.service.Forensi
         }
     }
 
+    /**
+     * Stamps the evidence snapshot with the same watermark the rest of FadCam uses.
+     *
+     * <p>This previously had a private painter — its own font sizing, its own single-line
+     * string, no inline icon and no wrapping — so lab snapshots looked nothing like camera
+     * recordings, FadShots or FadRec captures. It now renders through the shared
+     * {@link com.fadcam.watermark.WatermarkLayout}, which is the single source of truth for
+     * font size, wrapping and inline icon treatment across every surface.
+     */
     private void drawSnapshotWatermark(@NonNull Bitmap bitmap, long timelineMs, long captureEpochMs) {
         try {
+            com.fadcam.watermark.WatermarkLayout layout =
+                    new com.fadcam.watermark.WatermarkLayout(appContext);
+            // Same reference dimension the still pipeline uses, so the stamp is the same size
+            // relative to the image as a FadShot's.
+            int refWidth = Math.min(bitmap.getWidth(), bitmap.getHeight());
+            Bitmap stamp = layout.render(formatWatermark(captureEpochMs, timelineMs), refWidth);
+            if (stamp == null) {
+                return;
+            }
+            // The stamp bitmap already carries its own padding, so it is drawn flush.
             Canvas canvas = new Canvas(bitmap);
-            String stamp = formatWatermark(captureEpochMs, timelineMs).replace('\r', ' ').replace('\n', ' ');
-            float maxTextSize = Math.max(8f, Math.min(13f, bitmap.getWidth() * 0.026f));
-            float minTextSize = Math.max(7f, maxTextSize * 0.75f);
-            TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-            paint.setColor(Color.WHITE);
-            paint.setTextSize(maxTextSize);
-            paint.setShadowLayer(1.4f, 0f, 0.6f, Color.BLACK);
-            paint.setFakeBoldText(false);
-            if (snapshotTypeface == null) {
-                try {
-                    snapshotTypeface = androidx.core.content.res.ResourcesCompat.getFont(
-                            appContext, com.fadcam.R.font.ubuntu_regular);
-                } catch (Exception ignored) {
-                    snapshotTypeface = Typeface.create(Typeface.DEFAULT_BOLD, Typeface.BOLD);
-                }
-            }
-            paint.setTypeface(snapshotTypeface);
-
-            int padding = Math.max(1, Math.round(Math.min(bitmap.getWidth(), bitmap.getHeight()) * 0.0035f));
-            int maxWidth = Math.max(20, bitmap.getWidth() - (padding * 2));
-            CharSequence line1 = stamp;
-            CharSequence line2 = null;
-
-            while (paint.measureText(line1, 0, line1.length()) > maxWidth && paint.getTextSize() > minTextSize) {
-                paint.setTextSize(Math.max(minTextSize, paint.getTextSize() - 1f));
-            }
-
-            if (paint.measureText(line1, 0, line1.length()) > maxWidth) {
-                int splitAt = findSplitIndex(line1, maxWidth, paint);
-                if (splitAt > 0 && splitAt < line1.length()) {
-                    CharSequence first = line1.subSequence(0, splitAt).toString().trim();
-                    CharSequence second = line1.subSequence(splitAt, line1.length()).toString().trim();
-                    line1 = TextUtils.ellipsize(first, paint, maxWidth, TextUtils.TruncateAt.END);
-                    line2 = TextUtils.ellipsize(second, paint, maxWidth, TextUtils.TruncateAt.END);
-                } else {
-                    line1 = TextUtils.ellipsize(line1, paint, maxWidth, TextUtils.TruncateAt.END);
-                }
-            }
-            // Keep forensic snapshots compact by default (single-line first).
-            line2 = null;
-
-            Paint.FontMetrics fm = paint.getFontMetrics();
-            float lineHeight = (fm.descent - fm.ascent) + 3f;
-            float yTop = padding - fm.ascent;
-            float yBottomBase = bitmap.getHeight() - padding - (line2 == null ? 0f : lineHeight);
-            float y = (yTop + ((line2 == null ? yTop : (yTop + lineHeight)) > yBottomBase ? yBottomBase : yTop));
-
-            canvas.drawText(line1, 0, line1.length(), padding, y, paint);
-            if (line2 != null) {
-                canvas.drawText(line2, 0, line2.length(), padding, y + lineHeight, paint);
-            }
+            canvas.drawBitmap(stamp, 0f, 0f, null);
+            layout.release();
         } catch (Throwable ignored) {
         }
     }
 
-    private int findSplitIndex(@NonNull CharSequence value, int maxWidth, @NonNull TextPaint paint) {
-        int best = -1;
-        for (int i = 8; i < value.length() - 8; i++) {
-            if (value.charAt(i) == ' ') {
-                if (paint.measureText(value, 0, i) <= maxWidth) {
-                    best = i;
-                } else {
-                    break;
-                }
-            }
-        }
-        return best;
-    }
-
+    /**
+     * Builds the snapshot watermark text with the same shape as the camera pipeline:
+     * "Captured by <brand mark> - <timestamp><timezone>", honouring the user's watermark
+     * settings rather than a hardcoded string.
+     */
     @NonNull
     private String formatWatermark(long captureEpochMs, long timelineMs) {
         java.util.Date captured = new java.util.Date(Math.max(0L, captureEpochMs));
         String date = com.fadcam.watermark.WatermarkTimestamp.format(
                 captured, prefs.isWatermarkDayEnabled());
-        return "Captured by FadCam - " + date;
+
+        com.fadcam.watermark.WatermarkPrefs wmPrefs =
+                com.fadcam.watermark.WatermarkPrefs.forCamera(prefs);
+        return com.fadcam.watermark.WatermarkText.baseLine(
+                wmPrefs.getWatermarkOption(),
+                false,
+                com.fadcam.watermark.WatermarkLayout.TOKEN_BRAND,
+                date,
+                com.fadcam.watermark.WatermarkText.timezoneSuffix(
+                        wmPrefs.isTimezoneEnabled(), wmPrefs.getTimezoneFormat()));
     }
 
     private long computeDHash64(@NonNull Bitmap source) {

@@ -882,7 +882,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingTop="8dp"
-            android:paddingBottom="76dp"
+            android:paddingBottom="24dp"
             android:scrollbars="none"
             android:visibility="gone"/> <!-- Initially hidden -->
 
@@ -896,7 +896,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="76dp"
+        android:layout_marginBottom="24dp"
         android:visibility="gone"
         android:contentDescription="@string/records_batch_actions_title"
         android:text="@string/records_batch_fab_label"
@@ -915,7 +915,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="76dp"
+        android:layout_marginBottom="24dp"
         android:visibility="gone"
         app:useCompatPadding="true"
         app:backgroundTint="@color/gray_button_filled"
