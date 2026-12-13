@@ -62,7 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|start"
-                android:layout_margin="4dp"
+                android:layout_margin="8dp"
                 android:background="@drawable/serial_number_bg"
                 android:paddingHorizontal="@dimen/records_serial_pad_h"
                 android:paddingVertical="@dimen/records_serial_pad_v"
@@ -76,7 +76,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|end"
-                android:layout_margin="4dp"
+                android:layout_margin="8dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -90,7 +90,7 @@
                     android:paddingVertical="@dimen/records_badge_pad_v"
                     android:maxLines="1"
                     android:text="@string/badge_new"
-                    android:textColor="@color/pro_background"
+                    android:textColor="@android:color/white"
                     android:textSize="@dimen/records_badge_text"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -139,7 +139,7 @@
                     android:layout_height="@dimen/records_check_icon"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    app:tint="?attr/homeRailAccent"
+                    app:tint="@android:color/white"
                     android:scaleX="0"
                     android:scaleY="0"
                     android:alpha="0.0" />
@@ -266,7 +266,7 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="3dp"
                 android:layout_marginBottom="4dp"
-                android:background="#33FFFFFF" />
+                android:background="?attr/fadDivider" />
 
             <!-- Metadata. Full and medium keep the original two-line block: the time-ago spans
                  on the left while the duration and the file size keep their own rows on the

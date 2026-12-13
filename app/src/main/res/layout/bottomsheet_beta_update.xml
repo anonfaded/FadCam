@@ -12,39 +12,39 @@
          android:layout_gravity="center"
          android:fontFamily="@font/materialicons"
          android:text="science"
-         android:textColor="#BA68C8"
+         android:textColor="?attr/fadStatusInformation"
          android:textSize="28sp"
          android:gravity="center"
          android:layout_marginBottom="12dp"/>
 
     <TextView
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/update_beta_title" android:textColor="@android:color/white"
+        android:text="@string/update_beta_title" android:textColor="?attr/fadForegroundPrimary"
         android:textSize="18sp" android:textStyle="bold" android:gravity="center"
         android:layout_marginBottom="6dp"/>
 
      <TextView
          android:id="@+id/tv_beta_sheet_version"
          android:layout_width="match_parent" android:layout_height="wrap_content"
-         android:text="v4.0.0  >>  v4.0.0-beta9" android:textColor="#BA68C8"
+         android:text="v4.0.0  >>  v4.0.0-beta9" android:textColor="?attr/fadStatusInformation"
          android:textSize="14sp" android:textStyle="bold" android:gravity="center"
          android:layout_marginBottom="14dp"/>
 
     <TextView
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/update_beta_desc"
-        android:textColor="#D0D0D0" android:textSize="13sp" android:gravity="center"
+        android:textColor="?attr/fadForegroundSecondary" android:textSize="13sp" android:gravity="center"
         android:lineSpacingExtra="3dp" android:layout_marginBottom="20dp"/>
 
      <Button
          android:id="@+id/btn_beta_get" android:layout_width="match_parent"
-         android:layout_height="48dp" android:text="@string/update_get_beta" android:textColor="@android:color/white"
+         android:layout_height="48dp" android:text="@string/update_get_beta" android:textColor="?attr/fadForegroundPrimary"
          android:backgroundTint="#4527A0" android:layout_marginBottom="8dp"/>
 
     <Button
         android:id="@+id/btn_beta_dismiss" style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="match_parent" android:layout_height="40dp"
-        android:text="@string/update_maybe_later" android:textColor="#999"/>
+        android:text="@string/update_maybe_later" android:textColor="?attr/fadForegroundTertiary"/>
 
     <!-- Same F-Droid hint as the stable sheet: Lite ships as beta, so this is the
          sheet its users actually see. -->
@@ -54,7 +54,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:text="@string/update_fdroid_note"
-        android:textColor="#9E9E9E"
+        android:textColor="?attr/fadForegroundTertiary"
         android:textSize="12sp"
         android:gravity="center"
         android:lineSpacingExtra="2dp" />

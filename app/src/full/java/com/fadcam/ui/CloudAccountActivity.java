@@ -49,16 +49,29 @@ public class CloudAccountActivity extends AppCompatActivity {
     
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // The Cloud Account page is an ordinary app surface for theming purposes; its
+        // dark server-room hero remains a scoped child visual.
+        com.fadcam.theme.FadCamThemeRegistry.apply(this);
         super.onCreate(savedInstanceState);
-        
+
         // Enable edge-to-edge display (extends behind status bar and navigation bar)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         
-        // Set status bar and navigation bar to black to match header
-        com.fadcam.util.SystemBarUtil.setStatusBarColor(getWindow(), 0xFF000000);
+        // Status chrome follows the theme; the bottom navigation foundation stays black.
+        int statusBackground = com.fadcam.theme.FadCamThemeRegistry.color(
+                this, com.fadcam.R.attr.fadBackground);
+        boolean lightTheme = com.fadcam.theme.FadCamThemeRegistry.current(this).isLightTheme();
+        com.fadcam.util.SystemBarUtil.setStatusBarColor(getWindow(), statusBackground);
+        com.fadcam.util.SystemBarUtil.setStatusBarIconsLight(getWindow(), lightTheme);
         com.fadcam.util.SystemBarUtil.setNavigationBarColor(getWindow(), 0xFF000000);
+        com.fadcam.util.SystemBarUtil.setNavigationBarIconsLight(getWindow(), false);
         
         setContentView(R.layout.activity_cloud_account);
+        View cloudRoot = findViewById(android.R.id.content);
+        View cloudHeader = findViewById(R.id.cloud_header_bar);
+        if (cloudRoot != null && cloudHeader != null) {
+            com.fadcam.ui.utils.HeaderContentMask.install(cloudRoot, cloudHeader);
+        }
         
         cloudAuthManager = CloudAuthManager.getInstance(this);
         

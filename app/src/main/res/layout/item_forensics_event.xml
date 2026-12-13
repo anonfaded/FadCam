@@ -4,6 +4,7 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
     android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="10dp">

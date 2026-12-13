@@ -91,6 +91,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
 
 
     private ImageButton infoButton;
+    private ImageButton moreButton;
     private ImageButton settingsButton; // For playback speed
     private TextView quickSpeedOverlay;
     private SharedPreferencesManager spm;
@@ -226,22 +227,8 @@ public class VideoPlayerActivity extends AppCompatActivity {
     @Override
     @SuppressWarnings("deprecation") // FLAG_TRANSLUCENT_STATUS deprecated; still needed for this legacy window
     protected void onCreate(Bundle savedInstanceState) {
-        // Initialize SharedPreferencesManager for theme
-        SharedPreferencesManager sharedPreferencesManager =
-            SharedPreferencesManager.getInstance(this);
-        String savedTheme =
-            sharedPreferencesManager.sharedPreferences.getString(
-                Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME
-            );
-
-        if ("Crimson Bloom".equals(savedTheme)) {
-            setTheme(R.style.Theme_FadCam_Red);
-        } else if ("Faded Night".equals(savedTheme)) {
-            setTheme(R.style.Theme_FadCam_Amoled);
-        } else {
-            setTheme(R.style.Base_Theme_FadCam);
-        }
+        // Central registry: every supported theme must reach the player, not just two.
+        com.fadcam.theme.FadCamThemeRegistry.apply(this);
 
         super.onCreate(savedInstanceState);
         // Sheets opened from the player are separate windows and would otherwise bring the
@@ -255,6 +242,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
         playerView = findViewById(com.fadcam.R.id.player_view);
         backButton = findViewById(com.fadcam.R.id.back_button);
         infoButton = findViewById(com.fadcam.R.id.info_button);
+        moreButton = findViewById(com.fadcam.R.id.more_button);
         resetZoomButton = findViewById(com.fadcam.R.id.reset_zoom_button);
         applyTopControlsInsets();
         // Wire Material time slider if present in control layout
@@ -264,7 +252,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
     // Top buttons (back and info) should be visible by default and hide together with controls
     try { 
         backButton.setVisibility(View.VISIBLE); 
-        infoButton.setVisibility(View.VISIBLE); 
+        setInfoActionsVisibility(View.VISIBLE); 
     } catch (Exception ignored) {}
         // Init audio manager for volume gestures
         try {
@@ -288,7 +276,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
             FLog.i(TAG, "Received video URI: " + videoUri.toString());
             spm = SharedPreferencesManager.getInstance(this);
             // Read default playback speed from prefs (if set) and adjust currentSpeedIndex
-            float defSpd = sharedPreferencesManager.sharedPreferences.getFloat(
+            float defSpd = spm.sharedPreferences.getFloat(
                 "pref_default_playback_speed",
                 speedValues[currentSpeedIndex]
             );
@@ -423,7 +411,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
                                     try {
                                         playerView.hideController();
                                         backButton.setVisibility(View.GONE);
-                                        infoButton.setVisibility(View.GONE);
+                                        setInfoActionsVisibility(View.GONE);
                                     } catch (Exception ignored) {}
                                 };
                                 controlsHideHandler.postDelayed(controlsHideRunnable, t * 1000L);
@@ -1729,6 +1717,31 @@ public class VideoPlayerActivity extends AppCompatActivity {
         if (infoButton != null) {
             infoButton.setOnClickListener(v -> showVideoInfoSheet());
         }
+        if (moreButton != null) {
+            moreButton.setOnClickListener(this::showPlayerActions);
+        }
+    }
+
+    /** Keeps the Info and overflow buttons in the same visibility state. */
+    private void setInfoActionsVisibility(int visibility) {
+        if (infoButton != null) infoButton.setVisibility(visibility);
+        if (moreButton != null) moreButton.setVisibility(visibility);
+    }
+
+    private void showPlayerActions(android.view.View anchor) {
+        Uri uri = currentVideoUri != null ? currentVideoUri : getIntent().getData();
+        if (uri == null) {
+            Toast.makeText(this, R.string.toast_video_not_found, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        VideoItem item = buildVideoItemForInfo(uri);
+        RecordsAdapter.showVideoActionsSheet(this, item, (actionId, actionItem) ->
+                RecordsAdapter.handleViewerFileAction(
+                        this,
+                        actionItem,
+                        actionId,
+                        () -> finish(),
+                        this::showVideoInfoSheet));
     }
 
     /**
@@ -1865,10 +1878,10 @@ public class VideoPlayerActivity extends AppCompatActivity {
                                 playerView.setControllerShowTimeoutMs(0);
                                 playerView.showController();
                                 if (backButton != null) backButton.setVisibility(View.VISIBLE);
-                                if (infoButton != null) infoButton.setVisibility(View.VISIBLE);
+                                if (infoButton != null) setInfoActionsVisibility(View.VISIBLE);
                             } else {
                                 if (backButton != null) backButton.setVisibility(visibility == View.VISIBLE ? View.VISIBLE : View.GONE);
-                                if (infoButton != null) infoButton.setVisibility(visibility == View.VISIBLE ? View.VISIBLE : View.GONE);
+                                if (infoButton != null) setInfoActionsVisibility(visibility == View.VISIBLE ? View.VISIBLE : View.GONE);
                             }
                         } catch (Exception ignored) {}
                     }
@@ -3295,7 +3308,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
                     playerView.hideController();
                     try { 
                         backButton.setVisibility(View.GONE);
-                        infoButton.setVisibility(View.GONE);
+                        setInfoActionsVisibility(View.GONE);
                     } catch (Exception ignored) {}
                     // Cancel any auto-hide runnable
                     if (controlsHideRunnable != null) controlsHideHandler.removeCallbacks(controlsHideRunnable);
@@ -3303,7 +3316,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
                     playerView.showController();
                     try { 
                         backButton.setVisibility(View.VISIBLE);
-                        infoButton.setVisibility(View.VISIBLE);
+                        setInfoActionsVisibility(View.VISIBLE);
                     } catch (Exception ignored) {}
                     // Schedule hide according to prefs
                     int t = SharedPreferencesManager.getInstance(this).getPlayerControlsTimeoutSeconds();
@@ -3319,7 +3332,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
                             try { 
                                 playerView.hideController();
                                 backButton.setVisibility(View.GONE);
-                                infoButton.setVisibility(View.GONE);
+                                setInfoActionsVisibility(View.GONE);
                             } catch (Exception ignored) {}
                         };
                         controlsHideHandler.postDelayed(controlsHideRunnable, t * 1000L);
@@ -3890,7 +3903,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
                             playerView.setControllerShowTimeoutMs(0);
                             playerView.showController();
                             if (backButton != null) backButton.setVisibility(View.VISIBLE);
-                            if (infoButton != null) infoButton.setVisibility(View.VISIBLE);
+                            if (infoButton != null) setInfoActionsVisibility(View.VISIBLE);
                         }
                     } catch (Exception e) {
                         FLog.e("VideoPlayerActivity", "Error in scrub controller enforcement", e);

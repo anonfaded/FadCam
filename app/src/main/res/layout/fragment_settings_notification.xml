@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- Fixed Header -->
     <LinearLayout
@@ -16,8 +16,8 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
-                android:elevation="8dp"
+        android:background="@drawable/header_bar_solid_bg"
+                android:elevation="0dp"
 app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -28,7 +28,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/watch_back_desc"
-            app:tint="@android:color/white"/>
+            app:tint="?attr/fadForegroundPrimary"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -36,7 +36,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginStart="12dp"
-            android:textColor="@android:color/white"/>
+            android:textColor="?attr/fadForegroundPrimary"/>
     </LinearLayout>
 
     <ScrollView
@@ -74,31 +74,29 @@ app:layout_constraintTop_toTopOf="parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/settings_group_card_bg"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:paddingTop="12dp"
-                android:paddingBottom="16dp">
+            android:clipToOutline="true">
                 <LinearLayout
                     android:id="@+id/notification_preview_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:background="@drawable/settings_group_card_bg"
-                    android:padding="12dp"
-                    android:alpha="0.95">
+                    android:paddingStart="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
                     <TextView
                         android:id="@+id/preview_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="-"
                         android:textStyle="bold"
-                        android:textColor="@android:color/white"/>
+                        android:textColor="?attr/fadForegroundPrimary"/>
                     <TextView
                         android:id="@+id/preview_text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="-"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:layout_marginTop="2dp"/>
                     <TextView
                         android:id="@+id/preview_stop_button"
@@ -109,17 +107,13 @@ app:layout_constraintTop_toTopOf="parent"
                         android:textColor="@android:color/holo_red_light"
                         android:layout_marginTop="8dp"/>
                 </LinearLayout>
+
+                <com.fadcam.ui.SettingsFooterView
+                    android:id="@+id/preview_helper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/notification_preview_helper"/>
             </LinearLayout>
-            <TextView
-                android:id="@+id/preview_helper"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/notification_preview_helper"
-                android:textColor="@android:color/darker_gray"
-                android:textSize="12sp"
-                android:layout_marginTop="8dp"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"/>
 
             <View
                 android:layout_width="match_parent"
@@ -144,6 +138,7 @@ app:layout_constraintTop_toTopOf="parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
 
 >
 
@@ -155,7 +150,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_info"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -169,14 +164,14 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="-"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="13sp"/>
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
 
                 <View style="@style/SettingsDivider" />
@@ -190,7 +185,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_notifications"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -204,14 +199,14 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="-"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="13sp"/>
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

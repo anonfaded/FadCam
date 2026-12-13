@@ -223,9 +223,9 @@ public class VideoInfoBottomSheet extends BottomSheetDialogFragment {
             View div = new View(getContext());
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
-            dlp.setMargins(dp(14), 0, dp(12), 0);
+            dlp.setMargins(0, 0, 0, 0);
             div.setLayoutParams(dlp);
-            div.setBackgroundColor(0xff404040);
+            div.setBackgroundColor(com.fadcam.ui.utils.ThemeDivider.color(getContext()));
             container.addView(div);
         }
 

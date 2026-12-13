@@ -397,6 +397,7 @@ public class RecordsFragment extends BaseFragment implements
     private ImageView menuButton;
     private ImageView closeButton;
     private View selectAllContainer;
+    private android.widget.ImageView selectAllBg;
     private android.widget.ImageView selectAllCheck;
     private CharSequence originalToolbarTitle;
     private com.fadcam.ui.utils.AnimatedChip chipFilterAll;
@@ -1830,6 +1831,7 @@ public class RecordsFragment extends BaseFragment implements
         menuButton = view.findViewById(R.id.action_more_options);
         closeButton = view.findViewById(R.id.action_close);
         selectAllContainer = view.findViewById(R.id.action_select_all_container);
+        selectAllBg = view.findViewById(R.id.action_select_all_bg);
         selectAllCheck = view.findViewById(R.id.action_select_all_check);
         deletionDock = view.findViewById(R.id.records_header_delete_dock);
         deletionDockIcon = view.findViewById(R.id.records_header_delete_icon);
@@ -1890,90 +1892,8 @@ public class RecordsFragment extends BaseFragment implements
         if (selectAllContainer != null) {
             selectAllContainer.setVisibility(View.GONE);
         }
-        if (selectAllContainer != null && selectAllCheck != null) {
-            selectAllContainer.setOnClickListener(v -> {
-                if (!isInSelectionMode)
-                    return; // ignore when not selecting
-                boolean willSelectAll = selectedUris.size() != videoItems.size() || videoItems.isEmpty();
-                if (willSelectAll) {
-                    selectedUris.clear();
-                    for (VideoItem item : videoItems) {
-                        if (item != null && item.uri != null)
-                            selectedUris.add(item.uri);
-                    }
-                } else {
-                    selectedUris.clear();
-                }
-                if (recordsAdapter != null)
-                    recordsAdapter.setSelectionModeActive(true, selectedUris);
-                // animate the header check like picker does
-                boolean allSelected = !videoItems.isEmpty() && selectedUris.size() == videoItems.size();
-                // Use unified bounce+fade animation for header check
-                if (allSelected) {
-                    selectAllContainer.setVisibility(View.VISIBLE);
-                    selectAllCheck.setVisibility(View.VISIBLE);
-                    try {
-                        android.graphics.drawable.Drawable d = selectAllCheck.getDrawable();
-                        if (d instanceof androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat) {
-                            androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat avd = (androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat) d;
-                            avd.stop();
-                            avd.start();
-                        } else if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP
-                                && d instanceof android.graphics.drawable.AnimatedVectorDrawable) {
-                            android.graphics.drawable.AnimatedVectorDrawable av = (android.graphics.drawable.AnimatedVectorDrawable) d;
-                            av.stop();
-                            av.start();
-                        } else {
-                            // fallback to a quick fade in
-                            selectAllCheck.setAlpha(0f);
-                            selectAllCheck.setScaleX(0f);
-                            selectAllCheck.setScaleY(0f);
-                            android.animation.ObjectAnimator sx = android.animation.ObjectAnimator
-                                    .ofFloat(selectAllCheck, View.SCALE_X, 0f, 1f);
-                            android.animation.ObjectAnimator sy = android.animation.ObjectAnimator
-                                    .ofFloat(selectAllCheck, View.SCALE_Y, 0f, 1f);
-                            android.animation.ObjectAnimator a = android.animation.ObjectAnimator
-                                    .ofFloat(selectAllCheck, View.ALPHA, 0f, 1f);
-                            sx.setDuration(200);
-                            sy.setDuration(200);
-                            a.setDuration(160);
-                            android.animation.AnimatorSet set = new android.animation.AnimatorSet();
-                            set.playTogether(sx, sy, a);
-                            set.start();
-                        }
-                    } catch (Exception e) {
-                        /* ignore and fallback */ }
-                } else {
-                    // uncheck: fade/erase fallback; if AVD present, just fade out
-                    try {
-                        android.graphics.drawable.Drawable d = selectAllCheck.getDrawable();
-                        if (d instanceof androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat) {
-                            // can't reliably reverse; fade out the view
-                            android.animation.ObjectAnimator a = android.animation.ObjectAnimator
-                                    .ofFloat(selectAllCheck, View.ALPHA, selectAllCheck.getAlpha(), 0f);
-                            a.setDuration(180);
-                            a.setInterpolator(new android.view.animation.AccelerateInterpolator());
-                            a.start();
-                        } else {
-                            android.animation.ObjectAnimator a = android.animation.ObjectAnimator
-                                    .ofFloat(selectAllCheck, View.ALPHA, selectAllCheck.getAlpha(), 0f);
-                            android.animation.ObjectAnimator sx = android.animation.ObjectAnimator
-                                    .ofFloat(selectAllCheck, View.SCALE_X, selectAllCheck.getScaleX(), 0f);
-                            android.animation.ObjectAnimator sy = android.animation.ObjectAnimator
-                                    .ofFloat(selectAllCheck, View.SCALE_Y, selectAllCheck.getScaleY(), 0f);
-                            a.setDuration(180);
-                            sx.setDuration(180);
-                            sy.setDuration(180);
-                            android.animation.AnimatorSet set = new android.animation.AnimatorSet();
-                            set.playTogether(a, sx, sy);
-                            set.start();
-                        }
-                    } catch (Exception e) {
-                        /* ignore */ }
-                    selectAllContainer.setVisibility(View.VISIBLE);
-                }
-                updateUiForSelectionMode();
-            });
+        if (selectAllContainer != null) {
+            selectAllContainer.setOnClickListener(v -> toggleSelectAllVisibleItems());
         }
         setupFilterUi();
         setupSelectionActionsUi();
@@ -2271,14 +2191,6 @@ public class RecordsFragment extends BaseFragment implements
         }
         syncDeletionUiFromStore(true);
 
-        if (recordsAdapter != null && sharedPreferencesManager != null) {
-            String currentTheme = sharedPreferencesManager.sharedPreferences
-                    .getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-            boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-            recordsAdapter.setSnowVeilTheme(isSnowVeilTheme);
-            FLog.d(TAG, "onResume: Updated Snow Veil theme flag on adapter: " + isSnowVeilTheme);
-        }
-
         // -----------
 
         // -------------- CRITICAL FIX: Only load when fragment is actually visible to
@@ -2427,24 +2339,17 @@ public class RecordsFragment extends BaseFragment implements
             progressDialog.dismiss(); // Dismiss any previous dialog
         }
 
-        // Check for Snow Veil theme
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-        int dialogTheme = isSnowVeilTheme ? R.style.ThemeOverlay_FadCam_SnowVeil_Dialog
-                : R.style.ThemeOverlay_FadCam_Dialog;
-
         // Create and show the progress dialog
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(getContext(), dialogTheme);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(
+                getContext(), R.style.ThemeOverlay_FadCam_Dialog);
         LayoutInflater inflater = LayoutInflater.from(getContext());
         View dialogView = inflater.inflate(R.layout.dialog_progress, null);
 
         TextView progressText = dialogView.findViewById(R.id.progress_text);
         if (progressText != null) {
             progressText.setText(getString(R.string.dialog_saving_file, fileName)); // Indicate which file
-            // Set text color based on theme
-            progressText.setTextColor(ContextCompat.getColor(requireContext(),
-                    isSnowVeilTheme ? android.R.color.black : android.R.color.white));
+            progressText.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundPrimary));
         }
 
         builder.setView(dialogView);
@@ -2508,10 +2413,6 @@ public class RecordsFragment extends BaseFragment implements
                 this // RecordActionListener
         );
 
-        // Set any theme preferences the adapter needs
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(
-                com.fadcam.Constants.PREF_APP_THEME, com.fadcam.Constants.DEFAULT_APP_THEME);
-        recordsAdapter.setSnowVeilTheme("Snow Veil".equals(currentTheme));
         recordsAdapter.setGridSpan(currentGridSpan);
         recordsAdapter.setHideMetadata(sharedPreferencesManager.isRecordsHideMetadataEnabled());
 
@@ -2558,6 +2459,7 @@ public class RecordsFragment extends BaseFragment implements
             if (selectedUris.isEmpty()) {
                 exitSelectionMode();
             } else {
+                vibrate();
                 updateUiForSelectionMode();
                 recordsAdapter.setSelectionModeActive(true, selectedUris);
             }
@@ -3360,7 +3262,6 @@ public class RecordsFragment extends BaseFragment implements
         }
         // Whether entering or already in, toggle the long-pressed item
         toggleSelection(videoItem.uri);
-        vibrate(); // Haptic feedback
     }
 
     // --- Selection Management ---
@@ -3392,6 +3293,13 @@ public class RecordsFragment extends BaseFragment implements
             selectedUris.remove(uri);
         } else {
             selectedUris.add(uri);
+        }
+        vibrate();
+        if (selectedUris.isEmpty()) {
+            // Deselecting the final item returns the whole surface to normal mode instead
+            // of leaving an empty selection header and dimmed cards behind.
+            exitSelectionMode();
+            return;
         }
         if (recordsAdapter != null) {
             recordsAdapter.setSelectionModeActive(true, selectedUris);
@@ -3482,9 +3390,6 @@ public class RecordsFragment extends BaseFragment implements
             if (menuButton != null) {
                 menuButton.setVisibility(View.GONE);
             }
-            if (selectAllContainer != null) {
-                selectAllContainer.setVisibility(View.GONE);
-            }
         } else {
             CharSequence normalTitle = originalToolbarTitle != null ? originalToolbarTitle : getString(R.string.records_title);
             if (titleText instanceof com.fadcam.ui.utils.AnimatedTextView) {
@@ -3494,7 +3399,8 @@ public class RecordsFragment extends BaseFragment implements
             }
             hideBatchFabAnimated();
             if (filterChecklistButton != null) {
-                filterChecklistButton.setTextColor(0xFF666666);
+                filterChecklistButton.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                        requireContext(), R.attr.fadForegroundSecondary));
             }
             // FAB removed
             // Restore more-options icon and hide close button
@@ -3507,14 +3413,38 @@ public class RecordsFragment extends BaseFragment implements
             if (closeButton != null) {
                 closeButton.setVisibility(View.GONE);
             }
-            if (selectAllContainer != null) {
-                selectAllContainer.setVisibility(View.GONE);
-            }
         }
+        refreshSelectAllControl();
         updateSelectionActionRow();
         // Refresh the options menu (to show/hide "More Options")
         if (getActivity() != null) {
             getActivity().invalidateOptionsMenu();
+        }
+    }
+
+    /**
+     * Header select-all behaves like a checkbox: an empty outline while only some items are
+     * selected, and the accent fill with a white tick once every visible item is selected.
+     */
+    private void refreshSelectAllControl() {
+        if (selectAllContainer == null) return;
+        boolean inSelection = isInSelectionMode && !videoItems.isEmpty();
+        selectAllContainer.setVisibility(inSelection ? View.VISIBLE : View.GONE);
+        if (!inSelection) return;
+        boolean allSelected = selectedUris.size() == videoItems.size();
+        selectAllContainer.setContentDescription(getString(allSelected
+                ? R.string.records_batch_deselect_all
+                : R.string.records_batch_select_all));
+        if (selectAllBg != null) {
+            selectAllBg.setBackgroundResource(allSelected
+                    ? R.drawable.picker_check_background
+                    : R.drawable.picker_check_outline_background);
+        }
+        if (selectAllCheck != null) {
+            selectAllCheck.setVisibility(allSelected ? View.VISIBLE : View.INVISIBLE);
+            selectAllCheck.setAlpha(allSelected ? 1f : 0f);
+            selectAllCheck.setScaleX(allSelected ? 1f : 0f);
+            selectAllCheck.setScaleY(allSelected ? 1f : 0f);
         }
     }
 
@@ -4072,10 +4002,11 @@ public class RecordsFragment extends BaseFragment implements
 
     private void styleFilterChip(@Nullable Chip chip) {
         if (chip == null || getContext() == null) return;
-        int checkedBg = resolveThemeColor(R.attr.colorButton);
-        int uncheckedBg = androidx.core.graphics.ColorUtils.setAlphaComponent(checkedBg, 77);
-        int checkedText = isDarkColor(checkedBg) ? Color.WHITE : Color.BLACK;
-        int uncheckedText = Color.WHITE;
+        int checkedBg = resolveThemeColor(R.attr.fadAccent);
+        int checkedText = android.graphics.Color.WHITE;
+        int uncheckedBg = resolveThemeColor(R.attr.fadSurfaceElevated);
+        int uncheckedText = resolveThemeColor(R.attr.fadForegroundSecondary);
+        int border = resolveThemeColor(R.attr.fadBorder);
         int[][] states = new int[][]{
                 new int[]{android.R.attr.state_checked},
                 new int[]{}
@@ -4083,8 +4014,9 @@ public class RecordsFragment extends BaseFragment implements
         chip.setChipBackgroundColor(new ColorStateList(states, new int[]{checkedBg, uncheckedBg}));
         chip.setTextColor(new ColorStateList(states, new int[]{checkedText, uncheckedText}));
         chip.setChipIconTint(new ColorStateList(states, new int[]{checkedText, uncheckedText}));
-        chip.setChipStrokeWidth(0f);
-        chip.setEnsureMinTouchTargetSize(false);
+        chip.setChipStrokeColor(ColorStateList.valueOf(border));
+        chip.setChipStrokeWidth(dpToPx(1));
+        chip.setEnsureMinTouchTargetSize(true);
     }
 
     private boolean isDarkColor(int color) {
@@ -4196,13 +4128,10 @@ public class RecordsFragment extends BaseFragment implements
     /** Builds a SpannableString with pill badge for any chip label + count. */
     private SpannableString makeChipLabel(String label, int count) {
         SpannableString ss = new SpannableString(label + "  " + count);
-        int accent = resolveThemeColor(R.attr.colorButton);
-        int shade = android.graphics.Color.rgb(
-                android.graphics.Color.red(accent) + (255 - android.graphics.Color.red(accent)) / 8,
-                android.graphics.Color.green(accent) + (255 - android.graphics.Color.green(accent)) / 8,
-                android.graphics.Color.blue(accent) + (255 - android.graphics.Color.blue(accent)) / 8);
+        int accent = resolveThemeColor(R.attr.fadAccent);
+        int badgeText = android.graphics.Color.WHITE;
         float density = getResources().getDisplayMetrics().density;
-        ss.setSpan(new com.fadcam.ui.utils.PillBadgeSpan(shade, 0xFFFFFFFF, density),
+        ss.setSpan(new com.fadcam.ui.utils.PillBadgeSpan(accent, badgeText, density),
                 label.length() + 2, ss.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         return ss;
     }
@@ -4602,6 +4531,11 @@ public class RecordsFragment extends BaseFragment implements
                     selectedUris.add(item.uri);
                 }
             }
+        }
+        vibrate();
+        if (selectedUris.isEmpty()) {
+            exitSelectionMode();
+            return;
         }
         if (recordsAdapter != null) {
             recordsAdapter.setSelectionModeActive(true, selectedUris);

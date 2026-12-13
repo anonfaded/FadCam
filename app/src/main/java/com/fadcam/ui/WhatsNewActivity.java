@@ -75,6 +75,13 @@ public class WhatsNewActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_whats_new);
 
+        View whatsNewRoot = findViewById(R.id.whatsNewRoot);
+        View whatsNewHeader = findViewById(R.id.whatsNewHeader);
+        if (whatsNewRoot != null && whatsNewHeader != null) {
+            com.fadcam.ui.utils.HeaderContentMask.install(
+                    whatsNewRoot, whatsNewHeader, getColor(R.color.dark_card_background));
+        }
+
         // Initialize views
         changelogWebView = findViewById(R.id.changelogWebView);
         btnClose = findViewById(R.id.btnCloseWhatsNew);
@@ -265,8 +272,8 @@ public class WhatsNewActivity extends AppCompatActivity {
                         String htmlContent = "<html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1, user-scalable=no'><style>" +
                             "body { color: #B8B7B2; background: transparent; font-family: sans-serif; margin: 0; padding: 0 12px; font-size: 12px; line-height: 1.4; } " +
                             "a { color: #E8C77B; -webkit-tap-highlight-color: transparent; } " +
-                            ".social-btn { display: block; text-align: center; border-radius: 12px; padding: 12px; " +
-                            "font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 8px; " +
+                            ".social-btn { display: block; text-align: center; border-radius: 24px; padding: 14px; " +
+                            "font-size: 14px; font-weight: 600; text-decoration: none; margin: 0 16px 10px 16px; " +
                             "-webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; } " +
                             ".social-x { background: #000000; border: 1px solid #2F3336; color: #FFFFFF; } " +
                             ".social-x:active { background: #17181A; } " +

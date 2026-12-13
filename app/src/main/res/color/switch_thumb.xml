@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Disabled state -->
-    <item android:state_enabled="false" android:color="#BDBDBD"/>
-    <!-- Checked/on state (use theme toggle color) -->
-    <item android:state_checked="true" android:color="?attr/colorToggle"/>
-    <!-- Default/off state -->
-    <item android:color="#BDBDBD"/>
+    <item android:color="?attr/fadForegroundDisabled" android:state_enabled="false"/>
+    <item android:color="?attr/fadOnAccent" android:state_checked="true"/>
+    <item android:color="?attr/fadForegroundSecondary"/>
 </selector>

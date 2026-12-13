@@ -91,94 +91,115 @@ public class SharedPreferencesManager {
     // -----
 
     private static final String PREF_KEY_CLOCK_CARD_COLOR = "clock_card_color";
+    private static final String PREF_KEY_CLOCK_COLOR_MODE = "clock_card_color_mode";
 
-    // This will be set dynamically based on theme
-    public static String DEFAULT_CLOCK_CARD_COLOR = "#673AB7"; // Initial value: Purple
+    public static final String CLOCK_COLOR_MODE_THEME = "theme";
+    public static final String CLOCK_COLOR_MODE_CUSTOM = "custom";
+
+    // Retained for compatibility with old data. New theme-derived defaults are resolved from
+    // semantic attributes instead of a stored saturation palette.
+    public static String DEFAULT_CLOCK_CARD_COLOR = "#1E2024";
 
     /**
-     * Gets the currently set clock card color.
-     * For AMOLED theme, special handling ensures the clock card always uses Dark
-     * Grey.
+     * Returns the explicit clock-colour mode. Legacy data that contains a colour but no mode is
+     * treated as a custom choice: provenance is ambiguous, and preserving the visible choice is
+     * safer than silently replacing it.
+     */
+    public String getClockColorMode() {
+        String mode = sharedPreferences.getString(PREF_KEY_CLOCK_COLOR_MODE, null);
+        if (CLOCK_COLOR_MODE_THEME.equals(mode) || CLOCK_COLOR_MODE_CUSTOM.equals(mode)) {
+            return mode;
+        }
+        return sharedPreferences.contains(PREF_KEY_CLOCK_CARD_COLOR)
+                ? CLOCK_COLOR_MODE_CUSTOM
+                : CLOCK_COLOR_MODE_THEME;
+    }
+
+    public boolean isClockColorFollowTheme() {
+        return CLOCK_COLOR_MODE_THEME.equals(getClockColorMode());
+    }
+
+    public void setClockColorMode(String mode) {
+        if (!CLOCK_COLOR_MODE_THEME.equals(mode) && !CLOCK_COLOR_MODE_CUSTOM.equals(mode)) {
+            mode = CLOCK_COLOR_MODE_THEME;
+        }
+        sharedPreferences.edit().putString(PREF_KEY_CLOCK_COLOR_MODE, mode).apply();
+    }
+
+    /**
+     * Returns the colour Home should paint. In Follow Theme mode this is the current theme's
+     * clock background, resolved through the centralized registry; in Custom mode it is the
+     * user's stored colour.
      */
     public String getClockCardColor() {
-        String currentTheme = sharedPreferences.getString(
-            com.fadcam.Constants.PREF_APP_THEME,
-            Constants.DEFAULT_APP_THEME
-        );
-
-        // Special case for AMOLED theme - always return Dark Grey
-        if (
-            currentTheme != null &&
-            (currentTheme.equalsIgnoreCase("AMOLED") ||
-                currentTheme.equalsIgnoreCase("Amoled") ||
-                currentTheme.equalsIgnoreCase("Faded Night"))
-        ) {
-            return "#424242"; // Dark Grey for AMOLED
-        } else if (currentTheme.equals("Crimson Bloom")) {
-            return "#F44336"; // Red for Red theme
-        } else if (currentTheme.equals("Premium Gold")) {
-            return "#FFD700"; // Gold for Premium Gold theme
-        } else if (currentTheme.equals("Silent Forest")) {
-            return "#26A69A"; // Green for Silent Forest theme
-        } else if (currentTheme.equals("Shadow Alloy")) {
-            return "#A5A9AB"; // Silver for Shadow Alloy theme
-        } else if (currentTheme.equals("Pookie Pink")) {
-            return "#F06292"; // Pink for Pookie Pink theme
-        } else if (currentTheme.equals("Snow Veil")) {
-            return "#E0E0E0"; // Light Grey for Snow Veil theme
+        if (!isClockColorFollowTheme()) {
+            return sharedPreferences.getString(
+                    PREF_KEY_CLOCK_CARD_COLOR,
+                    DEFAULT_CLOCK_CARD_COLOR
+            );
         }
+        return colorToHex(resolveClockThemeColor(
+                com.fadcam.R.attr.fadClockBackground,
+                android.graphics.Color.parseColor(DEFAULT_CLOCK_CARD_COLOR)
+        ));
+    }
 
-        // For other themes or default
-        return sharedPreferences.getString(
-            PREF_KEY_CLOCK_CARD_COLOR,
-            DEFAULT_CLOCK_CARD_COLOR
-        );
+    /** Stores a user-selected colour and marks the override as explicit. */
+    public void setClockCardColor(String colorHex) {
+        if (colorHex == null) return;
+        try {
+            android.graphics.Color.parseColor(colorHex);
+        } catch (IllegalArgumentException e) {
+            FLog.w("SharedPrefs", "Ignoring invalid clock colour: " + colorHex);
+            return;
+        }
+        sharedPreferences
+                .edit()
+                .putString(PREF_KEY_CLOCK_CARD_COLOR, colorHex)
+                .putString(PREF_KEY_CLOCK_COLOR_MODE, CLOCK_COLOR_MODE_CUSTOM)
+                .apply();
+    }
+
+    public void followThemeForClockColor() {
+        sharedPreferences.edit()
+                .putString(PREF_KEY_CLOCK_COLOR_MODE, CLOCK_COLOR_MODE_THEME)
+                .apply();
+    }
+
+    /** Resolves a semantic attribute from the current theme; no component-level fallbacks. */
+    public int resolveClockThemeColor(int attr, int fallback) {
+        try {
+            com.fadcam.theme.FadCamTheme theme =
+                    com.fadcam.theme.FadCamThemeRegistry.current(context);
+            android.content.Context themed = new androidx.appcompat.view.ContextThemeWrapper(
+                    context, theme.styleRes());
+            android.util.TypedValue value = new android.util.TypedValue();
+            if (themed.getTheme().resolveAttribute(attr, value, true)) {
+                return value.data;
+            }
+        } catch (Exception e) {
+            FLog.w("SharedPrefs", "Unable to resolve clock theme role", e);
+        }
+        return fallback;
+    }
+
+    private static String colorToHex(int color) {
+        return String.format(Locale.US, "#%06X", color & 0xFFFFFF);
     }
 
     /**
-     * Updates the default clock card color based on the current theme.
-     * This should be called whenever the theme changes or on app startup.
+     * Compatibility entry point. It no longer writes a theme-derived colour over the user's
+     * preference; it only persists an unambiguous mode when legacy data has none.
      */
     public void updateDefaultClockColorForTheme() {
-        String currentTheme = sharedPreferences.getString(
-            com.fadcam.Constants.PREF_APP_THEME,
-            Constants.DEFAULT_APP_THEME
-        );
-
-        // Only update if the theme changes and the color wasn't manually set by the
-        // user
-        if (currentTheme != null) {
-            if (
-                currentTheme.equalsIgnoreCase("AMOLED") ||
-                currentTheme.equalsIgnoreCase("Amoled") ||
-                currentTheme.equalsIgnoreCase("Faded Night")
-            ) {
-                setClockCardColor("#424242"); // Dark Grey for AMOLED
-            } else if (currentTheme.equals("Crimson Bloom")) {
-                setClockCardColor("#F44336"); // Red for Red theme
-            } else if (currentTheme.equals("Premium Gold")) {
-                setClockCardColor("#FFD700"); // Gold for Gold theme
-            } else if (currentTheme.equals("Silent Forest")) {
-                setClockCardColor("#26A69A"); // Green for Silent Forest theme
-            } else if (currentTheme.equals("Shadow Alloy")) {
-                setClockCardColor("#A5A9AB"); // Silver for Shadow Alloy theme
-            } else if (currentTheme.equals("Pookie Pink")) {
-                setClockCardColor("#F06292"); // Pink for Pookie Pink theme
-            } else if (currentTheme.equals("Snow Veil")) {
-                setClockCardColor("#E0E0E0"); // Light Grey for Snow Veil theme
-            } else {
-                setClockCardColor(DEFAULT_CLOCK_CARD_COLOR); // Default purple for other themes
-            }
+        if (!sharedPreferences.contains(PREF_KEY_CLOCK_COLOR_MODE)) {
+            setClockColorMode(
+                    sharedPreferences.contains(PREF_KEY_CLOCK_CARD_COLOR)
+                            ? CLOCK_COLOR_MODE_CUSTOM
+                            : CLOCK_COLOR_MODE_THEME
+            );
         }
     }
-
-    public void setClockCardColor(String colorHex) {
-        sharedPreferences
-            .edit()
-            .putString(PREF_KEY_CLOCK_CARD_COLOR, colorHex)
-            .apply();
-    }
-
 
     // ----- Battery Warning Threshold Methods -----
     /**

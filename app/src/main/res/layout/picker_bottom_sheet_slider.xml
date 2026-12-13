@@ -42,16 +42,6 @@
             android:textAlignment="viewStart" />
 
     </LinearLayout>
-
-    <View
-        android:id="@+id/picker_title_divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#404040"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="12dp"/>
-
     <!-- Scroll container to match other pickers -->
     <ScrollView
         android:id="@+id/picker_scroll"
@@ -74,6 +64,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:paddingStart="0dp"
                 android:paddingEnd="0dp">
 
@@ -92,6 +83,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_marginEnd="12dp"
                     android:layout_marginTop="10dp"
+                    android:layout_marginBottom="14dp"
                     android:visibility="gone">
 
                     <TextView
@@ -102,14 +94,14 @@
                         android:gravity="center"
                         android:text="block"
                         android:textSize="18sp"
-                        android:textColor="#FFC107" />
+                        android:textColor="?attr/fadStatusWarning" />
 
                     <TextView
                         android:id="@+id/picker_banner_text"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textColor="#E8A33D"
+                        android:textColor="?attr/fadStatusWarning"
                         android:textSize="13sp"
                         android:lineSpacingExtra="2dp"
                         android:textAlignment="viewStart" />
@@ -130,7 +122,8 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:background="@drawable/settings_home_row_bg"
+                        android:background="@android:color/transparent"
+                        android:foreground="?attr/selectableItemBackground"
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"
                         android:paddingTop="8dp"
@@ -158,9 +151,7 @@
                         android:id="@+id/picker_switch_divider"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginEnd="12dp"
-                        android:background="#404040"
+                        android:background="?attr/fadDivider"
                         android:visibility="gone" />
 
                     <!-- Slider card placed as a single group inside the card container -->
@@ -169,12 +160,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:background="@drawable/settings_group_card_bg"
+                        android:background="@android:color/transparent"
                         android:paddingTop="8dp"
                         android:paddingBottom="8dp"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="12dp"
                         android:tag="slider_row">
 
                         <com.fadcam.ui.custom.ThumbOnlySlider
@@ -336,24 +324,18 @@
 
                 </LinearLayout>
 
+                <!-- Helper is the card's footer, so it shares the bottom rounding -->
+                <com.fadcam.ui.SettingsFooterView
+                    android:id="@+id/picker_helper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:footerVariant="bottomSheet"
+                    android:visibility="gone"/>
+
             </LinearLayout>
 
         </LinearLayout>
 
     </ScrollView>
-
-    <!-- Helper anchored below the scrollable options so it remains above system nav bars -->
-    <TextView
-        android:id="@+id/picker_helper"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="10dp"
-        android:paddingStart="14dp"
-        android:paddingEnd="12dp"
-        android:textColor="@android:color/darker_gray"
-        android:textSize="13sp"
-        android:visibility="gone"
-        android:textAlignment="viewStart"/>
 
 </LinearLayout>

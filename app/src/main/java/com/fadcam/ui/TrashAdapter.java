@@ -53,7 +53,6 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
     private final OnTrashItemInteractionListener interactionListener;
     private final OnTrashItemLongClickListener longClickListener; // Optional
     private final SharedPreferencesManager sharedPreferencesManager;
-    private boolean isSnowVeilTheme = false;
     private OnMonthActionListener monthActionListener;
 
     public interface OnTrashItemInteractionListener {
@@ -76,10 +75,7 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         this.interactionListener = interactionListener;
         this.longClickListener = longClickListener;
         
-        // Get current theme for theming
         sharedPreferencesManager = SharedPreferencesManager.getInstance(context);
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        this.isSnowVeilTheme = "Snow Veil".equals(currentTheme);
         buildEntries();
     }
 
@@ -112,13 +108,6 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         TrashViewHolder holder = (TrashViewHolder) vh;
         TrashItem item = ((TrashItemEntry) entry).item;
         holder.bind(item);
-        // Apply Snow Veil theme if needed (apply after normal binding)
-        if (isSnowVeilTheme && holder.itemView instanceof androidx.cardview.widget.CardView) {
-            ((androidx.cardview.widget.CardView) holder.itemView).setCardBackgroundColor(android.graphics.Color.WHITE);
-            if (holder.tvOriginalName != null) holder.tvOriginalName.setTextColor(android.graphics.Color.BLACK);
-            if (holder.tvDateTrashed != null) holder.tvDateTrashed.setTextColor(android.graphics.Color.BLACK);
-            if (holder.tvFileSize != null) holder.tvFileSize.setTextColor(android.graphics.Color.BLACK);
-        }
     }
 
     // Payload-aware binding so we can play an animation only when selection toggles occur.
@@ -274,7 +263,7 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                 int autoDeleteMinutes = sharedPreferencesManager.getTrashAutoDeleteMinutes();
                 if (autoDeleteMinutes == SharedPreferencesManager.TRASH_AUTO_DELETE_NEVER) {
                     tvRemainingTime.setText(context.getString(R.string.trash_auto_delete_info_manual));
-                    tvRemainingTime.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.gray_text_very_light));
+                    tvRemainingTime.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(context, R.attr.fadForegroundSecondary));
                 } else {
                     long timeSinceTrashedMillis = System.currentTimeMillis() - item.getDateTrashed();
                     long autoDeleteTotalMillis = TimeUnit.MINUTES.toMillis(autoDeleteMinutes);
@@ -282,7 +271,7 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
                     if (remainingMillis <= 0) {
                         tvRemainingTime.setText(context.getString(R.string.trash_item_remaining_soon));
-                        tvRemainingTime.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.colorError));
+                        tvRemainingTime.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(context, R.attr.fadStatusError));
                     } else {
                         long remainingDays = TimeUnit.MILLISECONDS.toDays(remainingMillis);
                         if (remainingDays > 0) {
@@ -297,13 +286,13 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                         }
                         
                         if (remainingDays == 0 && TimeUnit.MILLISECONDS.toHours(remainingMillis) < 1) {
-                            tvRemainingTime.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.colorError));
+                            tvRemainingTime.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(context, R.attr.fadStatusError));
                         } else if (remainingDays == 0 && TimeUnit.MILLISECONDS.toHours(remainingMillis) < 12) {
-                            tvRemainingTime.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.colorWarning));
+                            tvRemainingTime.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(context, R.attr.fadStatusWarning));
                         } else if (remainingDays < 3) {
-                            tvRemainingTime.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.colorWarning));
+                            tvRemainingTime.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(context, R.attr.fadStatusWarning));
                         } else {
-                            tvRemainingTime.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.gray_text_light));
+                            tvRemainingTime.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(context, R.attr.fadForegroundSecondary));
                         }
                     }
                 }
@@ -524,6 +513,9 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                 break;
             }
         }
+        holder.selectBg.setBackgroundResource(allInMonthSelected
+                ? R.drawable.picker_check_background
+                : R.drawable.picker_check_outline_background);
         holder.selectBg.setVisibility(inSelectionMode ? View.VISIBLE : View.INVISIBLE);
         holder.selectCheck.setVisibility(inSelectionMode && allInMonthSelected ? View.VISIBLE : View.INVISIBLE);
         holder.selectContainer.setOnClickListener(inSelectionMode ? v -> {

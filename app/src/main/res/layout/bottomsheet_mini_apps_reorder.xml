@@ -43,10 +43,8 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="12dp"
         android:layout_marginBottom="16dp"
-        android:background="#404040" />
+        android:background="?attr/fadDivider" />
 
     <!-- Count stepper card -->
     <LinearLayout
@@ -55,6 +53,7 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:paddingTop="10dp"
@@ -78,7 +77,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/mini_apps_show_count_desc"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="11sp"
                 android:maxLines="1"
                 android:ellipsize="end" />
@@ -128,11 +127,9 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="12dp"
         android:layout_marginTop="16dp"
         android:layout_marginBottom="12dp"
-        android:background="#404040" />
+        android:background="?attr/fadDivider" />
 
     <!-- Reorder list -->
     <ScrollView
@@ -140,26 +137,28 @@
         android:layout_height="wrap_content"
         android:maxHeight="420dp">
 
+        <!-- List + footer share one card so the footer carries the bottom rounding -->
         <LinearLayout
-            android:id="@+id/reorder_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/settings_group_card_bg" />
+            android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
+
+            <LinearLayout
+                android:id="@+id/reorder_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <com.fadcam.ui.SettingsFooterView
+                android:id="@+id/picker_footer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:footerVariant="bottomSheet"
+                android:text="@string/mini_apps_reorder_footer" />
+        </LinearLayout>
 
     </ScrollView>
-
-    <!-- Footer -->
-    <TextView
-        android:id="@+id/picker_footer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="start"
-        android:textSize="11sp"
-        android:textColor="?attr/homeRailTextSecondary"
-        android:paddingTop="2dp"
-        android:paddingBottom="4dp"
-        android:layout_marginTop="12dp"
-        android:text="@string/mini_apps_reorder_footer" />
 
 </LinearLayout>

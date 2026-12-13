@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- Fixed Header -->
     <LinearLayout
@@ -16,8 +16,8 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
-                android:elevation="8dp"
+        android:background="@drawable/header_bar_solid_bg"
+                android:elevation="0dp"
 app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -27,7 +27,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:layout_height="24dp"
             android:padding="2dp"
             android:src="@drawable/ic_close"
-            app:tint="@android:color/white"/>
+            app:tint="?attr/fadForegroundPrimary"/>
         <TextView
             android:id="@+id/header_video"
             android:layout_width="wrap_content"
@@ -35,7 +35,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:text="@string/settings_video_title"
             android:textStyle="bold"
             android:textSize="20sp"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/fadForegroundPrimary"
             android:layout_marginStart="12dp"/>
     </LinearLayout>
 
@@ -64,6 +64,7 @@ app:layout_constraintTop_toTopOf="parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
 
 >
 
@@ -81,7 +82,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:gravity="center"
                     android:text="graphic_eq"
                     android:textSize="18sp"
-                    android:textColor="@android:color/darker_gray" />
+                    android:textColor="?attr/fadForegroundSecondary" />
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -95,13 +96,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -114,7 +115,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_vid_cam"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -128,13 +129,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <!-- Helper moved into dialog; reintroduce divider -->
             <View style="@style/SettingsDivider" />
@@ -151,7 +152,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:gravity="center"
                     android:text="picture_in_picture"
                     android:textSize="20sp"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:fontFamily="@font/materialicons" />
                 <LinearLayout
                     android:layout_width="0dp"
@@ -169,14 +170,14 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/dual_cam_settings_row_subtitle"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"/>
                 </LinearLayout>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View
                 android:id="@+id/divider_dual_camera_settings"
@@ -192,7 +193,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_lens"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -206,13 +207,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View
                 android:id="@+id/divider_lens"
@@ -227,7 +228,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_grid"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -241,13 +242,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -260,7 +261,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_fps"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -274,13 +275,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -293,7 +294,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_avc"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -307,13 +308,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -326,7 +327,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_bitrate"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -340,13 +341,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <!-- Divider removed -->
 
@@ -361,7 +362,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_zoom"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -375,13 +376,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -394,7 +395,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/hourglass_top_24px"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -408,13 +409,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/maximum_recording_duration_no_limit"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -427,7 +428,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_split_file"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -441,13 +442,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/setting_disabled_msg"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -460,7 +461,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_screen_rotation"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -474,13 +475,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View style="@style/SettingsDivider" />
 
@@ -493,7 +494,7 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_height="24dp"
                     android:layout_marginEnd="16dp"
                     android:src="@drawable/ic_navigation"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -507,13 +508,13 @@ app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="13sp"/>
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <!-- End group_card_video container -->
             </LinearLayout>

@@ -187,15 +187,21 @@ public class SettingsHomeFragment extends BaseFragment {
         View popupView = LayoutInflater.from(requireContext())
                 .inflate(R.layout.mode_selector_popup, null);
 
+        // A popup with a wrap-content root measured under UNSPECIFIED expands to the
+        // screen width because the inner rows use match_parent. Pin the compact width
+        // explicitly so the menu stays a small anchored panel.
+        int popupWidth = getResources().getDimensionPixelSize(
+                R.dimen.settings_mode_popup_width);
+
         PopupWindow popup = new PopupWindow(
                 popupView,
-                LayoutParams.WRAP_CONTENT,
+                popupWidth,
                 LayoutParams.WRAP_CONTENT,
                 true
         );
         popup.setBackgroundDrawable(new ColorDrawable(0x00000000));
         popup.setOutsideTouchable(true);
-        popup.setElevation(12f);
+        popup.setElevation(4f);
 
         // Set check states
         updatePopupChecks(popupView, currentMode);
@@ -228,10 +234,15 @@ public class SettingsHomeFragment extends BaseFragment {
         });
         }
 
-        // Position popup below the anchor button
+        // Position popup below the anchor button, centred on its compact width.
         int[] anchorPos = new int[2];
         anchor.getLocationOnScreen(anchorPos);
-        int x = anchorPos[0] + anchor.getWidth() / 2 - 100; // center the 200dp popup
+        popupView.measure(
+                android.view.View.MeasureSpec.makeMeasureSpec(
+                        popupWidth, android.view.View.MeasureSpec.EXACTLY),
+                android.view.View.MeasureSpec.makeMeasureSpec(
+                        0, android.view.View.MeasureSpec.UNSPECIFIED));
+        int x = anchorPos[0] + anchor.getWidth() / 2 - popupWidth / 2;
         int y = anchorPos[1] + anchor.getHeight() + 4;
 
         popup.showAtLocation(anchor, android.view.Gravity.TOP | android.view.Gravity.START, x, y);
@@ -278,10 +289,10 @@ public class SettingsHomeFragment extends BaseFragment {
         if (checkFadRec != null)
             checkFadRec.setText(mode == SettingsMode.FADREC ? "check_circle" : "radio_button_unchecked");
 
-        android.util.TypedValue accentValue = new android.util.TypedValue();
-        requireContext().getTheme().resolveAttribute(R.attr.homeRailAccent, accentValue, true);
-        int accent = accentValue.data;
-        int grey = 0xFF666666;
+        int accent = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadAccentForeground);
+        int grey = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundTertiary);
         if (checkAll != null) checkAll.setTextColor(mode == SettingsMode.ALL ? accent : grey);
         if (checkFadCam != null) checkFadCam.setTextColor(mode == SettingsMode.FADCAM ? accent : grey);
         if (checkFadRec != null) checkFadRec.setTextColor(mode == SettingsMode.FADREC ? accent : grey);
@@ -837,7 +848,11 @@ public class SettingsHomeFragment extends BaseFragment {
      * so the user never leaves FadCam unless they choose to via the overflow menu.
      */
     private void launchReview() {
-        openInAppBrowser(getString(R.string.review_dialog_title), "https://forms.gle/DvUoc1v9kB2bkFiS6");
+        ConfirmLinkBottomSheet.newInstance(
+                getString(R.string.review_dialog_title),
+                getString(R.string.review_confirm_message),
+                "https://forms.gle/DvUoc1v9kB2bkFiS6")
+                .show(getChildFragmentManager(), "confirm_review");
     }
 
     /**
@@ -848,7 +863,11 @@ public class SettingsHomeFragment extends BaseFragment {
         String url = com.fadcam.BuildConfig.LITE_EDITION
                 ? "https://github.com/anonfaded/FadCam-Lite/issues"
                 : "https://github.com/anonfaded/FadCam/issues";
-        openInAppBrowser(getString(R.string.report_dialog_title), url);
+        ConfirmLinkBottomSheet.newInstance(
+                getString(R.string.report_dialog_title),
+                getString(R.string.report_confirm_message),
+                url)
+                .show(getChildFragmentManager(), "confirm_report");
     }
 
     /**

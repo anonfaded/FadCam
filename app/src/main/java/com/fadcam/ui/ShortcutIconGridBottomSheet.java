@@ -125,7 +125,6 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
         Constants.APP_ICON_BLACK
         };
 
-        boolean isSnowVeilTheme = "Snow Veil".equals(spm.sharedPreferences.getString(Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME));
         String currentIcon = ""; // no selection
 
         AppIconAdapter adapter = new AppIconAdapter(
@@ -134,7 +133,6 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
                 iconResources,
                 iconKeys,
                 currentIcon,
-                isSnowVeilTheme,
                 (iconKey, position) -> {
                     if (listener != null) listener.onShortcutIconSelected(iconResources[position]);
                     dismiss();

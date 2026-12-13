@@ -46,10 +46,10 @@
                 android:textStyle="bold" android:textSize="17sp"/>
         </LinearLayout>
 
-        <com.google.android.material.divider.MaterialDivider
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:layout_marginStart="0dp"
-            android:layout_marginEnd="0dp" app:dividerColor="#262626"/>
+        <View
+            android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+        android:background="?attr/fadDivider" />
 
         <!-- Profiles placeholder -->
         <LinearLayout
@@ -57,6 +57,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
             android:layout_marginTop="4dp"
             android:clickable="true"
             android:focusable="true">
@@ -87,13 +88,13 @@
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="@string/mini_app_coming_soon"
-                    android:textColor="@android:color/white" android:textSize="9sp"
+                    android:textColor="?attr/fadForegroundPrimary" android:textSize="9sp"
                     android:textStyle="bold" android:textAllCaps="true"
                     android:background="@drawable/bg_coming_soon_badge"
                     android:paddingHorizontal="6dp" android:paddingVertical="2dp"/>
                 <ImageView android:layout_width="14dp" android:layout_height="14dp"
                     android:layout_marginStart="6dp" android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
         </LinearLayout>
         </LinearLayout>
@@ -106,6 +107,7 @@
             android:orientation="vertical"
             android:visibility="gone"
             android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
             android:padding="12dp"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="4dp">
@@ -151,7 +153,7 @@
 
                     <TextView android:layout_width="24dp" android:layout_height="24dp"
                         android:layout_marginEnd="10dp" android:fontFamily="@font/materialicons"
-                        android:text="verified" android:textColor="#FFFFFF" android:textSize="18sp"
+                        android:text="verified" android:textColor="?attr/fadForegroundPrimary" android:textSize="18sp"
                         android:gravity="center"/>
 
 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
@@ -160,7 +162,7 @@
                             android:orientation="horizontal" android:gravity="center_vertical">
                             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="@string/sidebar_stable_release" android:textColor="#FFFFFF"
+                                android:text="@string/sidebar_stable_release" android:textColor="?attr/fadForegroundPrimary"
                                 android:textStyle="bold" android:textSize="12sp"/>
                             <TextView android:layout_width="wrap_content" android:layout_height="16dp"
                                 android:layout_marginStart="6dp" android:paddingHorizontal="6dp"
@@ -171,13 +173,13 @@
                         </LinearLayout>
                           <TextView android:id="@+id/tv_stable_version" android:layout_width="wrap_content"
                              android:layout_height="wrap_content" android:text="v--  >>  v--"
-                             android:textColor="#66BB6A" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                             android:textColor="?attr/fadStatusSuccess" android:textSize="11sp" android:layout_marginTop="2dp"/>
                     </LinearLayout>
 
                     <ImageView android:layout_width="14dp" android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#FFFFFF" android:alpha="0.5"/>
+                        app:tint="?attr/fadForegroundPrimary" android:alpha="0.5"/>
                 </LinearLayout>
             </FrameLayout>
 
@@ -209,7 +211,7 @@
 
                     <TextView android:layout_width="24dp" android:layout_height="24dp"
                         android:layout_marginEnd="10dp" android:fontFamily="@font/materialicons"
-                        android:text="science" android:textColor="#FFFFFF" android:textSize="18sp"
+                        android:text="science" android:textColor="?attr/fadForegroundPrimary" android:textSize="18sp"
                         android:gravity="center"/>
 
 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
@@ -218,7 +220,7 @@
                             android:orientation="horizontal" android:gravity="center_vertical">
                             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="@string/sidebar_beta_release" android:textColor="#FFFFFF"
+                                android:text="@string/sidebar_beta_release" android:textColor="?attr/fadForegroundPrimary"
                                 android:textStyle="bold" android:textSize="12sp"/>
                             <TextView android:layout_width="wrap_content" android:layout_height="16dp"
                                 android:layout_marginStart="6dp" android:paddingHorizontal="6dp"
@@ -229,13 +231,13 @@
                         </LinearLayout>
                           <TextView android:id="@+id/tv_beta_version" android:layout_width="wrap_content"
                              android:layout_height="wrap_content" android:text="v--  >>  v--"
-                             android:textColor="#BA68C8" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                             android:textColor="?attr/fadStatusInformation" android:textSize="11sp" android:layout_marginTop="2dp"/>
                     </LinearLayout>
 
                     <ImageView android:layout_width="14dp" android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#FFFFFF" android:alpha="0.5"/>
+                        app:tint="?attr/fadForegroundPrimary" android:alpha="0.5"/>
                 </LinearLayout>
             </FrameLayout>
 
@@ -267,7 +269,7 @@
 
                     <ImageView android:layout_width="24dp" android:layout_height="24dp"
                         android:layout_marginEnd="10dp"
-                        android:src="@drawable/ic_crown" app:tint="#FFFFFF"
+                        android:src="@drawable/ic_crown" app:tint="?attr/fadForegroundPrimary"
                         android:scaleType="centerInside"/>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
@@ -276,7 +278,7 @@
                             android:orientation="horizontal" android:gravity="center_vertical">
                             <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="@string/sidebar_fadcam_pro" android:textColor="#FFFFFF"
+                                android:text="@string/sidebar_fadcam_pro" android:textColor="?attr/fadForegroundPrimary"
                                 android:textStyle="bold" android:textSize="12sp"/>
                              <TextView android:layout_width="wrap_content" android:layout_height="16dp"
                                 android:layout_marginStart="6dp" android:paddingHorizontal="6dp"
@@ -287,13 +289,13 @@
                         </LinearLayout>
                           <TextView android:id="@+id/tv_pro_version" android:layout_width="wrap_content"
                             android:layout_height="wrap_content" android:text="v--  >>  v--"
-                            android:textColor="#FFFFFF" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                            android:textColor="?attr/fadForegroundPrimary" android:textSize="11sp" android:layout_marginTop="2dp"/>
                     </LinearLayout>
 
                     <ImageView android:layout_width="14dp" android:layout_height="14dp"
                         android:layout_marginStart="12dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="#FFFFFF" android:alpha="0.5"/>
+                        app:tint="?attr/fadForegroundPrimary" android:alpha="0.5"/>
         </LinearLayout>
             </FrameLayout>
         </LinearLayout>
@@ -317,7 +319,8 @@
             android:orientation="vertical"
 
 
-            android:background="@drawable/settings_group_card_bg">
+            android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
             <!-- Preview toggle row -->
             <LinearLayout
@@ -363,7 +366,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/preview_disabled"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart" />
                 </LinearLayout>
@@ -378,12 +381,11 @@
 
             </LinearLayout>
 
-            <com.google.android.material.divider.MaterialDivider
+            <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                app:dividerColor="#262626"/>
+                android:layout_marginEnd="0dp"/>
 
             <LinearLayout
                 android:id="@+id/row_preview_quick_actions_toggle"
@@ -426,7 +428,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/preview_quick_actions_sub"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart" />
                 </LinearLayout>
@@ -440,12 +442,11 @@
 
             </LinearLayout>
 
-            <com.google.android.material.divider.MaterialDivider
+            <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                app:dividerColor="#262626"/>
+                android:layout_marginEnd="0dp"/>
 
             <!-- Grid lines (rule of thirds) row -->
             <LinearLayout
@@ -489,7 +490,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/grid_lines_subtitle"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart" />
                 </LinearLayout>
@@ -560,7 +561,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/settings_group_card_bg">
+            android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
             <!-- Torch Mini App -->
             <LinearLayout
@@ -604,7 +606,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_torch_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart"
                         android:maxLines="2"
@@ -619,18 +621,17 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
             </LinearLayout>
 
             <!-- Divider between mini apps -->
-<com.google.android.material.divider.MaterialDivider
+<View
                 android:id="@+id/divider_mini_app_1"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                app:dividerColor="#262626"/>
+                android:layout_marginEnd="0dp"/>
 
             <!-- QR Scanner Mini App (READY) -->
             <LinearLayout
@@ -672,7 +673,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_qr_scanner_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart"
                         android:maxLines="2"
@@ -685,17 +686,16 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
 
             <!-- Divider between mini apps -->
-<com.google.android.material.divider.MaterialDivider
+<View
                 android:id="@+id/divider_mini_app_2"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                app:dividerColor="#262626"/>
+                android:layout_marginEnd="0dp"/>
 
             <!-- Compass Mini App - Coming Soon -->
             <LinearLayout
@@ -749,7 +749,7 @@
                             android:layout_height="16dp"
                             android:paddingHorizontal="6dp"
                             android:text="@string/mini_app_coming_soon"
-                            android:textColor="@android:color/white"
+                            android:textColor="?attr/fadForegroundPrimary"
                             android:textSize="8sp"
                             android:textStyle="bold"
                             android:gravity="center"
@@ -762,7 +762,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_compass_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart"
                         android:maxLines="2"
@@ -777,18 +777,17 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
             </LinearLayout>
 
             <!-- Divider between mini apps -->
-<com.google.android.material.divider.MaterialDivider
+<View
                 android:id="@+id/divider_mini_app_3"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                app:dividerColor="#262626"/>
+                android:layout_marginEnd="0dp"/>
 
             <!-- Sound Meter Mini App - Coming Soon -->
             <LinearLayout
@@ -842,7 +841,7 @@
                             android:layout_height="16dp"
                             android:paddingHorizontal="6dp"
                             android:text="@string/mini_app_coming_soon"
-                            android:textColor="@android:color/white"
+                            android:textColor="?attr/fadForegroundPrimary"
                             android:textSize="8sp"
                             android:textStyle="bold"
                             android:gravity="center"
@@ -855,7 +854,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_sound_meter_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart"
                         android:maxLines="2"
@@ -870,18 +869,17 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
             </LinearLayout>
 
             <!-- Divider between mini apps -->
-<com.google.android.material.divider.MaterialDivider
+<View
                 android:id="@+id/divider_mini_app_4"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                app:dividerColor="#262626"/>
+                android:layout_marginEnd="0dp"/>
 
             <!-- Sensor Dashboard Mini App - Coming Soon -->
             <LinearLayout
@@ -935,7 +933,7 @@
                             android:layout_height="16dp"
                             android:paddingHorizontal="6dp"
                             android:text="@string/mini_app_coming_soon"
-                            android:textColor="@android:color/white"
+                            android:textColor="?attr/fadForegroundPrimary"
                             android:textSize="8sp"
                             android:textStyle="bold"
                             android:gravity="center"
@@ -948,7 +946,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_sensor_dashboard_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart"
                         android:maxLines="2"
@@ -963,7 +961,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
             </LinearLayout>
 
@@ -998,7 +996,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_speedometer_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"/>
                 </LinearLayout>
                 <TextView
@@ -1011,14 +1009,14 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="@string/mini_app_coming_soon"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="9sp"
                     android:textStyle="bold" />
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_6" style="@style/SettingsDivider" />
 
@@ -1051,7 +1049,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_clinometer_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"/>
                 </LinearLayout>
                 <TextView
@@ -1064,14 +1062,14 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="@string/mini_app_coming_soon"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="9sp"
                     android:textStyle="bold" />
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_7" style="@style/SettingsDivider" />
 
@@ -1104,7 +1102,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_pedometer_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"/>
                 </LinearLayout>
                 <TextView
@@ -1117,14 +1115,14 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="@string/mini_app_coming_soon"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="9sp"
                     android:textStyle="bold" />
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_8" style="@style/SettingsDivider" />
 
@@ -1157,7 +1155,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_metal_detector_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"/>
                 </LinearLayout>
                 <TextView
@@ -1170,14 +1168,14 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="@string/mini_app_coming_soon"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="9sp"
                     android:textStyle="bold" />
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_9" style="@style/SettingsDivider" />
 
@@ -1210,7 +1208,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_parking_marker_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"/>
                 </LinearLayout>
                 <TextView
@@ -1223,14 +1221,14 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="@string/mini_app_coming_soon"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="9sp"
                     android:textStyle="bold" />
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
             <View android:id="@+id/divider_mini_app_10" style="@style/SettingsDivider" />
 
@@ -1263,7 +1261,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/mini_app_qr_generator_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"/>
                 </LinearLayout>
                 <TextView
@@ -1276,14 +1274,14 @@
                     android:paddingTop="2dp"
                     android:paddingBottom="2dp"
                     android:text="@string/mini_app_coming_soon"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="9sp"
                     android:textStyle="bold" />
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"/>
+                    app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
 
             <View android:id="@+id/divider_mini_app_see_all" style="@style/SettingsDivider" />
@@ -1327,7 +1325,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/sidebar_see_all_mini_apps_desc"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart" />
 
@@ -1339,7 +1337,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
             </LinearLayout>
 
@@ -1364,7 +1362,8 @@
             android:orientation="vertical"
 
 
-            android:background="@drawable/settings_group_card_bg">
+            android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
             <!-- What's New row -->
             <LinearLayout
@@ -1415,7 +1414,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/whats_new_subtitle"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart" />
 
@@ -1428,17 +1427,16 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
             </LinearLayout>
 
             <!-- Divider between rows -->
-            <com.google.android.material.divider.MaterialDivider
+            <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                app:dividerColor="#262626"/>
+                android:layout_marginEnd="0dp"/>
 
             <!-- Tips row -->
             <LinearLayout
@@ -1482,7 +1480,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/tips_subtitle"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp"
                         android:textAlignment="viewStart" />
 
@@ -1495,7 +1493,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
             </LinearLayout>
 
@@ -1522,7 +1520,7 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="4dp"
-                android:background="#334E4E4E" />
+                android:background="?attr/fadDivider" />
 
             <!-- App age: the earlier centred block, in the display rows' own card, with their
                  row ripple. Tapping swaps the age for the exact install moment. -->
@@ -1532,7 +1530,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/sidebar_usage_card_margin_top"
                 android:orientation="vertical"
-                android:background="@drawable/settings_group_card_bg">
+                android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
                 <LinearLayout
                     android:id="@+id/row_app_usage"
@@ -1627,7 +1626,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="start"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp" />
 
                     <TextView
@@ -1635,7 +1634,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="start"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="11sp" />
 
                     <TextView

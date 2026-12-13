@@ -29,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#FF6B6B"
+        android:background="?attr/fadStatusWarningSurface"
         android:padding="14dp"
         android:layout_marginBottom="12dp"
         android:layout_marginStart="-20dp"
@@ -44,7 +44,7 @@
             android:text="@string/remote_battery_low_warning"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/fadStatusWarning"
             android:gravity="center" />
     </LinearLayout>
 
@@ -54,6 +54,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -83,6 +84,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -110,7 +112,7 @@
             android:layout_height="wrap_content"
             android:text="@string/battery_unable_to_calculate"
             android:textSize="12sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="4dp" />
     </LinearLayout>
 
@@ -121,6 +123,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -147,7 +150,7 @@
             android:layout_height="wrap_content"
             android:text="@string/battery_estimate_disclaimer"
             android:textSize="10sp"
-            android:textColor="#8b949e"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="8dp"
             android:lineSpacingMultiplier="1.1" />
     </LinearLayout>
@@ -159,6 +162,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -188,6 +192,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -212,10 +217,10 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
                 android:hint="@string/remote_enter_percentage_hint"
-                app:hintTextColor="#8b949e"
-                app:boxStrokeColor="#30363d"
+                app:hintTextColor="?attr/fadForegroundTertiary"
+                app:boxStrokeColor="?attr/fadBorder"
                 app:boxStrokeErrorColor="#da3633"
-                app:cursorColor="#58a6ff"
+                app:cursorColor="?attr/fadAccent"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -224,8 +229,8 @@
                     android:layout_height="wrap_content"
                     android:inputType="number"
                     android:text="20"
-                    android:textColor="#e6edf3"
-                    android:textColorHint="#8b949e"
+                    android:textColor="?attr/fadForegroundPrimary"
+                    android:textColorHint="?attr/fadForegroundTertiary"
                     android:minEms="3" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -235,9 +240,10 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_set"
                 android:textSize="12sp"
-                android:textColor="#000000"
-                android:backgroundTint="#58a6ff"
-                style="@style/Widget.MaterialComponents.Button" />
+                android:textColor="?attr/fadOnAccent"
+                android:backgroundTint="?attr/fadAccent"
+                style="@style/Widget.MaterialComponents.Button"
+                app:cornerRadius="@dimen/fad_corner_radius" />
         </LinearLayout>
 
         <TextView
@@ -246,7 +252,7 @@
             android:layout_height="wrap_content"
             android:text="Current threshold: 20%"
             android:textSize="11sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="8dp" />
 
         <TextView
@@ -254,7 +260,7 @@
             android:layout_height="wrap_content"
             android:text="@string/battery_threshold_desc"
             android:textSize="10sp"
-            android:textColor="#8b949e"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="8dp"
             android:lineSpacingMultiplier="1.1" />
     </LinearLayout>
@@ -266,6 +272,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -290,10 +297,10 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
                 android:hint="@string/remote_enter_mah_hint"
-                app:hintTextColor="#8b949e"
-                app:boxStrokeColor="#30363d"
+                app:hintTextColor="?attr/fadForegroundTertiary"
+                app:boxStrokeColor="?attr/fadBorder"
                 app:boxStrokeErrorColor="#da3633"
-                app:cursorColor="#58a6ff"
+                app:cursorColor="?attr/fadAccent"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -302,8 +309,8 @@
                     android:layout_height="wrap_content"
                     android:inputType="number"
                     android:text="5000"
-                    android:textColor="#e6edf3"
-                    android:textColorHint="#8b949e"
+                    android:textColor="?attr/fadForegroundPrimary"
+                    android:textColorHint="?attr/fadForegroundTertiary"
                     android:minEms="4" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -313,9 +320,10 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_save"
                 android:textSize="12sp"
-                android:textColor="#000000"
-                android:backgroundTint="#58a6ff"
-                style="@style/Widget.MaterialComponents.Button" />
+                android:textColor="?attr/fadOnAccent"
+                android:backgroundTint="?attr/fadAccent"
+                style="@style/Widget.MaterialComponents.Button"
+                app:cornerRadius="@dimen/fad_corner_radius" />
         </LinearLayout>
 
         <TextView
@@ -324,7 +332,7 @@
             android:layout_height="wrap_content"
             android:text="Current capacity: 5000 mAh"
             android:textSize="11sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="8dp" />
 
         <TextView
@@ -332,7 +340,7 @@
             android:layout_height="wrap_content"
             android:text="@string/battery_capacity_desc"
             android:textSize="10sp"
-            android:textColor="#8b949e"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="8dp"
             android:lineSpacingMultiplier="1.1" />
 
@@ -346,7 +354,7 @@
             android:paddingBottom="12dp"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
-            android:background="#1a1b1e"
+            android:background="@drawable/bg_recessed_card"
             android:gravity="center_vertical">
 
             <TextView
@@ -355,7 +363,7 @@
                 android:text="@string/remote_estimates_for_device"
                 android:textSize="11sp"
                 android:textStyle="bold"
-                android:textColor="#b0bec5"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:layout_marginBottom="6dp" />
 
             <TextView
@@ -364,7 +372,7 @@
                 android:layout_height="wrap_content"
                 tools:text="• Per-hour consumption: ~7.6%"
                 android:textSize="10sp"
-                android:textColor="#e6edf3"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:layout_marginBottom="4dp" />
 
             <TextView
@@ -373,7 +381,7 @@
                 android:layout_height="wrap_content"
                 tools:text="• At 100% battery: ~13.1 hours"
                 android:textSize="10sp"
-                android:textColor="#e6edf3" />
+                android:textColor="?attr/fadForegroundPrimary" />
         </LinearLayout>
     </LinearLayout>
 

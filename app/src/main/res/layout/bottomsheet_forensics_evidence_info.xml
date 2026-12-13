@@ -40,16 +40,6 @@
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
-
-    <View
-        android:id="@+id/picker_title_divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="12dp"
-        android:background="#404040" />
-
     <ScrollView
         android:id="@+id/picker_scroll"
         android:layout_width="match_parent"
@@ -70,6 +60,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:orientation="vertical"
 
 >
@@ -83,17 +74,14 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="12dp"
-                    android:layout_marginBottom="4dp"
-                    android:background="#404040" />
+                    android:background="?attr/fadDivider" />
 
                 <LinearLayout
                     android:id="@+id/open_video_action_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/settings_home_row_bg"
+                    android:background="@android:color/transparent"
+                    android:foreground="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
@@ -141,17 +129,14 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="12dp"
-                    android:layout_marginBottom="4dp"
-                    android:background="#404040" />
+                    android:background="?attr/fadDivider" />
 
                 <LinearLayout
                     android:id="@+id/copy_action_row"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/settings_home_row_bg"
+                    android:background="@android:color/transparent"
+                    android:foreground="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"

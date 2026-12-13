@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- Fixed Header: back + title + master switch -->
     <LinearLayout
@@ -16,8 +16,8 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
-        android:elevation="8dp"
+        android:background="@drawable/header_bar_solid_bg"
+        android:elevation="0dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -28,7 +28,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/watch_back_desc"
-            app:tint="@android:color/white"/>
+            app:tint="?attr/fadForegroundPrimary"/>
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -37,7 +37,7 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginStart="12dp"
-            android:textColor="@android:color/white"
+            android:textColor="?attr/fadForegroundPrimary"
             android:textAlignment="viewStart"/>
         <com.fadcam.ui.AvatarToggleView
             android:id="@+id/toggle_haptics_master"
@@ -86,14 +86,14 @@
                     android:gravity="center"
                     android:text="vibration_off"
                     android:textSize="18sp"
-                    android:textColor="#FFC107" />
+                    android:textColor="?attr/fadStatusWarning" />
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/settings_haptics_no_vibrator"
-                    android:textColor="#E8A33D"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="13sp"
                     android:lineSpacingExtra="2dp"
                     android:textAlignment="viewStart" />
@@ -115,7 +115,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/settings_group_card_bg">
+                android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
                 <!-- Start vibration: tap to choose strength -->
                 <LinearLayout
@@ -128,7 +129,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_play_arrow_24"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -146,7 +147,7 @@
                             android:id="@+id/start_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:textAlignment="viewStart"/>
                     </LinearLayout>
@@ -156,7 +157,7 @@
                         android:layout_height="32dp"
                         android:padding="6dp"
                         android:src="@drawable/ic_play_arrow_24"
-                        app:tint="@android:color/darker_gray"
+                        app:tint="?attr/fadForegroundSecondary"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/settings_haptics_start_title"
                         android:clickable="true"
@@ -166,7 +167,7 @@
                         android:layout_height="14dp"
                         android:layout_marginStart="4dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
 
                 <View style="@style/SettingsDivider" />
@@ -182,7 +183,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_stop"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -200,7 +201,7 @@
                             android:id="@+id/stop_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:textAlignment="viewStart"/>
                     </LinearLayout>
@@ -210,7 +211,7 @@
                         android:layout_height="32dp"
                         android:padding="6dp"
                         android:src="@drawable/ic_play_arrow_24"
-                        app:tint="@android:color/darker_gray"
+                        app:tint="?attr/fadForegroundSecondary"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/settings_haptics_stop_title"
                         android:clickable="true"
@@ -220,7 +221,7 @@
                         android:layout_height="14dp"
                         android:layout_marginStart="4dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
             </LinearLayout>
 
@@ -241,7 +242,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="0dp"
                 android:orientation="vertical"
-                android:background="@drawable/settings_group_card_bg">
+                android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 <LinearLayout
                     android:id="@+id/row_haptics_torch"
                     style="@style/SettingsGroupRow"
@@ -254,7 +256,7 @@
                         android:fontFamily="@font/materialicons"
                         android:gravity="center"
                         android:text="flashlight_on"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="22sp"/>
                     <LinearLayout
                         android:layout_width="0dp"
@@ -273,7 +275,7 @@
                             android:id="@+id/torch_value"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:textAlignment="viewStart"/>
                     </LinearLayout>
@@ -283,7 +285,7 @@
                         android:layout_height="32dp"
                         android:padding="6dp"
                         android:src="@drawable/ic_play_arrow_24"
-                        app:tint="@android:color/darker_gray"
+                        app:tint="?attr/fadForegroundSecondary"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/settings_haptics_torch_title"
                         android:clickable="true"
@@ -293,7 +295,7 @@
                         android:layout_height="14dp"
                         android:layout_marginStart="4dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -309,7 +311,7 @@
                         android:fontFamily="@font/materialicons"
                         android:gravity="center"
                         android:text="vibration"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="22sp"/>
                     <LinearLayout
                         android:layout_width="0dp"
@@ -328,7 +330,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/settings_haptics_ui_subtitle"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:textAlignment="viewStart"/>
                     </LinearLayout>
@@ -352,7 +354,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_schedule"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -370,7 +372,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/settings_haptics_picker_subtitle"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:textAlignment="viewStart"/>
                     </LinearLayout>
@@ -387,7 +389,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:orientation="vertical"
-                android:background="@drawable/settings_group_card_bg">
+                android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
                 <LinearLayout
                     android:id="@+id/row_haptics_reset"
@@ -399,7 +402,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/undo_24px"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -413,22 +416,16 @@
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
-            </LinearLayout>
 
-            <!-- Footer: explains defaults, no guessing -->
-            <TextView
-                android:id="@+id/haptics_footer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:paddingStart="4dp"
-                android:paddingEnd="4dp"
-                android:text="@string/settings_haptics_footer"
-                android:textColor="@android:color/darker_gray"
-                android:textSize="11sp"
-                android:textAlignment="viewStart"/>
+                <!-- Footer: part of the card, explains defaults without guessing -->
+                <com.fadcam.ui.SettingsFooterView
+                    android:id="@+id/haptics_footer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_haptics_footer"/>
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

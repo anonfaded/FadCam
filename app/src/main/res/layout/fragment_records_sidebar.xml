@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/sidesheet_wrapper_bg_dynamic"
-    android:clipToOutline="true"
     android:fillViewport="true"
     android:scrollbars="vertical">
 
@@ -53,13 +52,11 @@
     </LinearLayout>
 
     <!-- Divider below header -->
-    <com.google.android.material.divider.MaterialDivider
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="1dp"
         android:layout_marginTop="8dp"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="12dp"
-        app:dividerColor="#262626"/>
+        android:background="?attr/fadDivider" />
 
     <!-- Group: Sorting -->
     <TextView
@@ -77,6 +74,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:orientation="vertical">
 
         <LinearLayout
@@ -88,7 +86,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_sort"
-                app:tint="@android:color/darker_gray"/>
+                app:tint="?attr/fadForegroundSecondary"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -107,7 +105,7 @@
                     android:id="@+id/row_sort_subtitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="12sp"
                     android:text="@string/sort_latest_first"
                     android:textAlignment="viewStart"/>
@@ -117,16 +115,14 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/ic_arrow_right"
-                app:tint="@android:color/darker_gray"/>
+                app:tint="?attr/fadForegroundSecondary"/>
         </LinearLayout>
 
         <!-- Divider between rows in card -->
-        <com.google.android.material.divider.MaterialDivider
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_marginEnd="12dp"
-            app:dividerColor="#262626"/>
+            android:layout_height="1dp"
+        android:background="?attr/fadDivider" />
 
         <!-- View Mode Row (moved from FAB) -->
         <LinearLayout
@@ -138,7 +134,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_grid"
-                app:tint="@android:color/darker_gray"/>
+                app:tint="?attr/fadForegroundSecondary"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -157,7 +153,7 @@
                     android:id="@+id/row_view_mode_subtitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="12sp"
                     android:text="@string/view_mode_grid"
                     android:textAlignment="viewStart"/>
@@ -167,19 +163,15 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/ic_arrow_right"
-                app:tint="@android:color/darker_gray"/>
+                app:tint="?attr/fadForegroundSecondary"/>
         </LinearLayout>
+
+        <com.fadcam.ui.SettingsFooterView
+            android:id="@+id/sort_group_helper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/records_sort_helper"/>
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/sort_group_helper"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="12dp"
-        android:textColor="@android:color/darker_gray"
-        android:text="@string/records_sort_helper"/>
 
     <!-- Hide Thumbnails Group Card -->
     <TextView
@@ -197,8 +189,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/settings_group_card_bg"
-        android:orientation="vertical"
-        android:paddingVertical="4dp">
+            android:clipToOutline="true"
+        android:orientation="vertical">
 
         <LinearLayout
             android:id="@+id/row_hide_thumbnails"
@@ -209,7 +201,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_video_placeholder"
-                app:tint="@android:color/darker_gray"/>
+                app:tint="?attr/fadForegroundSecondary"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -227,7 +219,7 @@
                     android:id="@+id/row_hide_thumbnails_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="12sp"
                     android:text="@string/universal_close"/>
             </LinearLayout>
@@ -243,9 +235,7 @@
             android:id="@+id/row_hide_details_divider"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginStart="48dp"
-            android:layout_marginEnd="16dp"
-            android:background="#33FFFFFF" />
+            android:background="?attr/fadDivider" />
 
         <LinearLayout
             android:id="@+id/row_hide_details"
@@ -256,7 +246,7 @@
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_grid"
-                app:tint="@android:color/darker_gray"/>
+                app:tint="?attr/fadForegroundSecondary"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -274,7 +264,7 @@
                     android:id="@+id/row_hide_details_state"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="12sp"
                     android:text="@string/disabled"/>
             </LinearLayout>
@@ -302,6 +292,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:orientation="vertical">
 
         <LinearLayout

@@ -6,7 +6,7 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:minHeight="52dp"
-    android:background="@drawable/reorder_row_bg"
+    android:background="@drawable/asset_action_row_bg"
     android:paddingStart="4dp"
     android:paddingEnd="8dp"
     android:paddingTop="6dp"
@@ -31,7 +31,7 @@
         android:layout_width="22dp"
         android:layout_height="wrap_content"
         android:text="1"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:textSize="13sp"
         android:textStyle="bold"
         android:gravity="center" />
@@ -70,7 +70,7 @@
         android:paddingTop="2dp"
         android:paddingBottom="2dp"
         android:text="@string/mini_app_coming_soon"
-        android:textColor="#FFFFFF"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textSize="9sp"
         android:textStyle="bold"
         android:visibility="gone" />
@@ -86,7 +86,7 @@
         android:paddingTop="2dp"
         android:paddingBottom="2dp"
         android:text="@string/mini_apps_hidden"
-        android:textColor="#FFFFFF"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textSize="9sp"
         android:textStyle="bold"
         android:visibility="gone" />

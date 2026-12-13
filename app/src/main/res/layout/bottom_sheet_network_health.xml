@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_status"
                 android:textSize="12sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/network_status_text"
@@ -47,7 +47,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:layout_marginTop="4dp"
-                android:textColor="#4CAF50" />
+                android:textColor="?attr/fadStatusSuccess" />
         </LinearLayout>
 
         <TextView
@@ -95,7 +95,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_download"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/download_speed_text"
@@ -122,7 +122,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_upload"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/upload_speed_text"
@@ -155,7 +155,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_signal_strength"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/signal_strength_text"
@@ -176,10 +176,10 @@
             android:layout_gravity="center_vertical"
             android:gravity="bottom"
             android:padding="4dp">
-            <View android:id="@+id/bar1" android:layout_width="3dp" android:layout_height="4dp" android:background="#444444" android:layout_marginEnd="2dp"/>
-            <View android:id="@+id/bar2" android:layout_width="3dp" android:layout_height="7dp" android:background="#444444" android:layout_marginEnd="2dp"/>
-            <View android:id="@+id/bar3" android:layout_width="3dp" android:layout_height="10dp" android:background="#444444" android:layout_marginEnd="2dp"/>
-            <View android:id="@+id/bar4" android:layout_width="3dp" android:layout_height="13dp" android:background="#444444" />
+            <View android:id="@+id/bar1" android:layout_width="3dp" android:layout_height="4dp" android:background="?attr/fadForegroundDisabled" android:layout_marginEnd="2dp"/>
+            <View android:id="@+id/bar2" android:layout_width="3dp" android:layout_height="7dp" android:background="?attr/fadForegroundDisabled" android:layout_marginEnd="2dp"/>
+            <View android:id="@+id/bar3" android:layout_width="3dp" android:layout_height="10dp" android:background="?attr/fadForegroundDisabled" android:layout_marginEnd="2dp"/>
+            <View android:id="@+id/bar4" android:layout_width="3dp" android:layout_height="13dp" android:background="?attr/fadForegroundDisabled" />
         </LinearLayout>
     </LinearLayout>
 
@@ -203,7 +203,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_latency_ping"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/latency_text"
@@ -222,7 +222,7 @@
             android:layout_height="wrap_content"
             android:text="Last tested: Never"
             android:textSize="11sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_gravity="center_vertical" />
     </LinearLayout>
 
@@ -232,7 +232,7 @@
         android:layout_height="wrap_content"
         android:text="@string/remote_speed_test_disclaimer"
         android:textSize="12sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:lineSpacingExtra="4dp" />
 
 </LinearLayout>

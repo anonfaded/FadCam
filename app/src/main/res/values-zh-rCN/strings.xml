@@ -1007,7 +1007,7 @@
 
 
 <!-- digital_forensics_preview_subtitle -->
-<string name="digital_forensics_preview_subtitle">模拟叠加层预览，帮助用户理解标签、置信度和证据框架。</string>
+<string name="digital_forensics_preview_subtitle">Digital Forensics 基于 Motion Lab。Motion Lab 会观察相机画面中的运动，Digital Forensics 则加入设备端 AI，用来识别人物和物体。预览会显示检测到什么以及置信度。开启 Motion Lab 和证据收集后，每个事件都会连同证据快照保存在 Lab 标签页的证据库中，即使原始视频之后被移动或删除也不会丢失。</string>
 
 <!-- digital_forensics_preview_title -->
 <string name="digital_forensics_preview_title">实时检测预览</string>
@@ -4542,4 +4542,6 @@
     <string name="home_elapsed_font_ubuntu">Ubuntu（默认）</string>
     <string name="watermark_disabled_message">水印已关闭（录制中将不会出现水印）。</string>
     <string name="helper_app_icon_option">标题是每个应用图标的名称；徽章是它下方的简短标签。</string>
+    <string name="motion_lab_preview_title">实时运动预览</string>
+    <string name="motion_lab_preview_description">Motion Lab 会实时观察相机，并分析每一帧是否有运动。预览画面本身不会被保存，也不会写入视频文件。当检测到足够的运动时，FadCam 可以自动开始录制，并在运动停止时暂停。如果该触发条件未生效，则不会保存任何内容。</string>
 </resources>

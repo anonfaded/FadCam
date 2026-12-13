@@ -439,7 +439,7 @@ Would you like to switch to H.264 and start recording?</string>
     <string name="digital_forensics_overlay">Pa Live Preview ke AI Overlay Zaher Ka</string>
     <string name="digital_forensics_overlay_helper">Kala che mojood wi, da live preview ke saada labels draw kai che ta wuwiny che AI real time ke sa noticing kai. Clean preview dapara band ka.</string>
     <string name="digital_forensics_picker_switch_label">Faal Ka da option</string>
-    <string name="digital_forensics_preview_subtitle">Simulated overlay preview che users labels, confidence, aw evidence framing pohe shi.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics pa Motion Lab bando awsa. Motion Lab camera da harkat da para nazara kawi aw Digital Forensics pa device bando AI ziyat kawi che khalak aw shai wa-pehani. Preview khpala chy paida shi aw da detection yaqeen wa-malumi. Kala Motion Lab aw evidence collection active wa, har event da proof snapshot sara pa Lab tab ke da Evidence Gallery ke save kigi, haga che asli video wroosta ya delete shi ham, ya store pa khar na kigi.</string>
     <string name="digital_forensics_preview_title">Da Live Detection Preview</string>
     <string name="digital_forensics_row_subtitle">Da evidence timeline, identity relink aw smart insights</string>
     <string name="digital_forensics_scope_both">Khalak aw Shayana</string>
@@ -2763,4 +2763,6 @@ Da tase da hamisha paara.</string>
     <string name="duration_unit_hours">saa</string>
     <string name="duration_unit_minutes">dq</string>
     <string name="duration_unit_seconds">sn</string>
+    <string name="motion_lab_preview_title">Live Harkat Preview</string>
+    <string name="motion_lab_preview_description">Motion Lab camera live nazara kawi aw har frame da harkat da para analysis kawi. Preview khpala save na kigi aw na pa video file ke likal kigi. Kala peya harkat wa-pohegi, FadCam khpal aap recording startolai shi aw kala harkat band shi, pause kawolai shi. Ta che agh trigger active na shi, hich sa store na kigi.</string>
 </resources>

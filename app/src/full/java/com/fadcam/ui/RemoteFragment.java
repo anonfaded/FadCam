@@ -5,12 +5,14 @@ import com.fadcam.utils.DisplayLocale;
 import com.fadcam.Log;
 import com.fadcam.FLog;
 import android.animation.ObjectAnimator;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -47,7 +49,6 @@ import com.fadcam.streaming.model.StreamQuality;
 import com.fadcam.streaming.util.NetworkMonitor;
 import com.fadcam.security.StreamKeyManager;
 import com.fadcam.ui.bottomsheet.BatteryInfoBottomSheet;
-import com.fadcam.ui.bottomsheet.QualityPresetBottomSheet;
 import com.fadcam.ui.bottomsheet.UptimeInfoBottomSheet;
 import com.fadcam.ui.picker.OptionItem;
 import com.fadcam.ui.picker.PickerBottomSheetFragment;
@@ -349,6 +350,23 @@ public class RemoteFragment extends BaseFragment {
                 Toast.makeText(requireContext(), R.string.stream_url_copied, Toast.LENGTH_SHORT).show();
             }
         });
+
+        // Open URL in the device browser
+        ImageView openRootButton = view.findViewById(R.id.open_root_button);
+        if (openRootButton != null) {
+            openRootButton.setOnClickListener(v -> {
+                String rootUrl = rootUrlText.getText().toString();
+                if (rootUrl.contains("---")) {
+                    return;
+                }
+                try {
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(rootUrl));
+                    requireContext().startActivity(browserIntent);
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(requireContext(), R.string.webview_no_browser, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
         
         // Update initial mode display
         updateModeDisplay();
@@ -418,12 +436,12 @@ public class RemoteFragment extends BaseFragment {
         }
     }
     
-    /** Apply black status/nav/bottom bar colors for Remote tab. */
+    /** Keep the black navigation foundation; the top scrim follows the selected theme. */
     private void applyRemoteBarColors() {
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
             mainActivity.setBottomNavColor(0xFF000000);
-            mainActivity.setStatusBarColor(0xFF000000);
+            mainActivity.setStatusBarColor(0);
             mainActivity.setNavigationBarColor(0xFF000000);
         }
     }
@@ -798,11 +816,17 @@ public class RemoteFragment extends BaseFragment {
     private void updateRemoteWifiBars(int level) {
         if (wifiBar1 == null) return;
         
-        int activeColor = 0xFF4CAF50; // Green
-        if (level < 2) activeColor = 0xFFFF5252; // Red
-        else if (level < 3) activeColor = 0xFFFFA726; // Orange
-
-        int inactiveColor = 0xFF444444;
+        int activeColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusSuccess);
+        if (level < 2) {
+            activeColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadStatusError);
+        } else if (level < 3) {
+            activeColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadStatusWarning);
+        }
+        int inactiveColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundDisabled);
 
         wifiBar1.setBackgroundColor(level >= 1 ? activeColor : inactiveColor);
         wifiBar2.setBackgroundColor(level >= 2 ? activeColor : inactiveColor);
@@ -951,15 +975,60 @@ public class RemoteFragment extends BaseFragment {
         RemoteStreamManager manager = RemoteStreamManager.getInstance();
         StreamQuality quality = manager.getStreamQuality();
         StreamQuality.Preset currentPreset = quality.getCurrentPreset();
-        
-        QualityPresetBottomSheet sheet = QualityPresetBottomSheet.newInstance(currentPreset);
-        sheet.setOnQualitySelectedListener(preset -> {
-            // Quality will be updated in RemoteStreamManager by the bottom sheet
-            // Update UI to reflect new quality immediately
-            updateRequirementsDisplay();
-            updateUI(); // Refresh all UI elements
-        });
-        sheet.show(getParentFragmentManager(), "quality_preset_sheet");
+
+        ArrayList<OptionItem> options = new ArrayList<>();
+        for (StreamQuality.Preset preset : StreamQuality.Preset.values()) {
+            options.add(new OptionItem(
+                    preset.name(),
+                    preset.getDisplayName(),
+                    preset.getDescription()
+            ));
+        }
+
+        PickerBottomSheetFragment picker = PickerBottomSheetFragment.newInstance(
+                getString(R.string.stream_quality_preset),
+                options,
+                currentPreset.name(),
+                "quality_preset_result"
+        );
+
+        getParentFragmentManager().setFragmentResultListener(
+                "quality_preset_result",
+                getViewLifecycleOwner(),
+                (requestKey, result) -> {
+                    String selectedId = result.getString(PickerBottomSheetFragment.BUNDLE_SELECTED_ID);
+                    if (selectedId == null) {
+                        return;
+                    }
+                    StreamQuality.Preset selectedPreset;
+                    try {
+                        selectedPreset = StreamQuality.Preset.valueOf(selectedId);
+                    } catch (IllegalArgumentException e) {
+                        return;
+                    }
+                    if (selectedPreset == currentPreset) {
+                        Toast.makeText(requireContext(),
+                                getString(R.string.remote_quality_already_set, selectedPreset.getDisplayName()),
+                                Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    manager.setStreamQuality(selectedPreset, requireContext());
+                    if (manager.isRecording()) {
+                        Toast.makeText(requireContext(),
+                                getString(R.string.remote_quality_updated_restart, selectedPreset.getDisplayName()),
+                                Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(requireContext(),
+                                getString(R.string.remote_quality_updated, selectedPreset.getDisplayName()),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                    updateRequirementsDisplay();
+                    updateUI();
+                }
+        );
+
+        picker.show(getParentFragmentManager(), "quality_preset_picker");
     }
     
     private void showBatteryInfo() {
@@ -1053,6 +1122,11 @@ public class RemoteFragment extends BaseFragment {
         remoteAuthPasswordRow.setVisibility(visibility);
         remoteAuthAutoLockRow.setVisibility(visibility);
         remoteAuthLogoutAllRow.setVisibility(visibility);
+        if (getView() != null) {
+            getView().findViewById(R.id.remote_auth_divider_password).setVisibility(visibility);
+            getView().findViewById(R.id.remote_auth_divider_autolock).setVisibility(visibility);
+            getView().findViewById(R.id.remote_auth_divider_logout).setVisibility(visibility);
+        }
     }
     
     /**
@@ -1748,7 +1822,8 @@ public class RemoteFragment extends BaseFragment {
         
         if (currentMode == MODE_CLOUD) {
             streamingModeValue.setText(R.string.streaming_mode_cloud);
-            streamingModeValue.setTextColor(0xFF4CAF50); // Green for cloud
+            streamingModeValue.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadStatusSuccess));
             
             // Hide Remote Security section when using FadSec Cloud (no local auth needed)
             if (remoteSecurityHeading != null) {
@@ -1759,7 +1834,8 @@ public class RemoteFragment extends BaseFragment {
             }
         } else {
             streamingModeValue.setText(R.string.streaming_mode_local);
-            streamingModeValue.setTextColor(0xFF888888); // Gray for local
+            streamingModeValue.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundSecondary));
             
             // Show Remote Security section when using Local Network
             if (remoteSecurityHeading != null) {
@@ -1813,10 +1889,12 @@ public class RemoteFragment extends BaseFragment {
         
         if (enabled) {
             cloudStreamingStatus.setText(R.string.cloud_streaming_status_on);
-            cloudStreamingStatus.setTextColor(0xFF4CAF50); // Green
+            cloudStreamingStatus.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadStatusSuccess));
         } else {
             cloudStreamingStatus.setText(R.string.cloud_streaming_status_off);
-            cloudStreamingStatus.setTextColor(0xFF888888); // Gray
+            cloudStreamingStatus.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundSecondary));
         }
     }
     

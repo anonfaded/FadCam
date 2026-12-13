@@ -9,7 +9,8 @@
         android:id="@+id/icon_root_frame"
         android:layout_width="68dp"
         android:layout_height="68dp"
-        android:background="@drawable/settings_group_card_bg"
+        android:background="@drawable/icon_preview_circle_bg"
+            android:clipToOutline="true"
         android:foreground="@drawable/shortcut_cell_feedback"
         android:clipToPadding="false"
         android:padding="6dp">
@@ -36,14 +37,14 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_check"
-                app:tint="?attr/homeRailAccent"/>
+                app:tint="@android:color/white"/>
         </FrameLayout>
     </FrameLayout>
     <TextView
         android:id="@+id/icon_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@android:color/white"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textSize="12sp"
         android:layout_marginTop="4dp"
         android:maxLines="1"

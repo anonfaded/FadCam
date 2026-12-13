@@ -259,7 +259,7 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
 
         View left = new View(requireContext());
         left.setLayoutParams(new LinearLayout.LayoutParams(0, hair, 1f));
-        left.setBackgroundColor(0xFF262626);
+        left.setBackgroundColor(com.fadcam.ui.utils.ThemeDivider.color(requireContext()));
         row.addView(left);
 
         TextView label = new TextView(requireContext());
@@ -278,7 +278,7 @@ public class AssetDetailSheet extends BottomSheetDialogFragment {
 
         View right = new View(requireContext());
         right.setLayoutParams(new LinearLayout.LayoutParams(0, hair, 1f));
-        right.setBackgroundColor(0xFF262626);
+        right.setBackgroundColor(com.fadcam.ui.utils.ThemeDivider.color(requireContext()));
         row.addView(right);
 
         parent.addView(row);

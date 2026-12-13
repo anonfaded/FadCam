@@ -41,7 +41,7 @@ public class NotificationSettingsFragment extends Fragment {
     previewText = view.findViewById(R.id.preview_text);
     previewStopButton = view.findViewById(R.id.preview_stop_button);
         View back = view.findViewById(R.id.back_button);
-        if(back!=null){ back.setOnClickListener(v -> OverlayNavUtil.dismiss(requireActivity())); }
+        if(back!=null){ back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v)); }
     View row = view.findViewById(R.id.row_notification_preset);
     if(row!=null){ row.setOnClickListener(v -> showPresetPicker()); }
     View hideRow = view.findViewById(R.id.row_hide_stop_button);

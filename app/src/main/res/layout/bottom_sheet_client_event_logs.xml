@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:text="@string/remote_client_events"
         android:textSize="12sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:layout_marginBottom="16dp" />
 
     <ScrollView

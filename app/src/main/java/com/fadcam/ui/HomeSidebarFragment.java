@@ -936,8 +936,10 @@ public class HomeSidebarFragment extends DialogFragment {
         int curEnd = ("v" + cur).length();
         
         // Determine colors based on card type
-        int currentColor = 0xFFFF5252; // Default red for current version
-        int newColor = 0xFF66BB6A;     // Default green for new version
+        int currentColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusError);
+        int newColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusSuccess);
         
         if (cardId == R.id.card_update_pro) {
             currentColor = 0xFFFFFFFF;  // White for Pro current version

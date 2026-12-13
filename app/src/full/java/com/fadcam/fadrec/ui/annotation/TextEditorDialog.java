@@ -216,7 +216,8 @@ public class TextEditorDialog extends Dialog {
     private void updateStyleButton(TextView button, boolean active) {
         if (active) {
             button.setBackgroundResource(R.drawable.annotation_layer_selected);
-            button.setTextColor(androidx.core.content.ContextCompat.getColor(getContext(), R.color.colorPrimary));
+            button.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    getContext(), com.fadcam.R.attr.fadAccentForeground));
         } else {
             button.setBackgroundResource(R.drawable.settings_home_row_bg);
             button.setTextColor(androidx.core.content.ContextCompat.getColor(getContext(), android.R.color.white));

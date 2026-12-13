@@ -290,10 +290,9 @@ public class MainActivity extends AppCompatActivity {
                 int colorTopBar = resolveThemeColor(this, R.attr.colorTopBar);
                 statusBarScrim.setBackgroundColor(colorTopBar);
                 
-                // Restore theme-based icon tint (Snow Veil is light theme, others are dark)
-                String currentTheme = SharedPreferencesManager.getInstance(this).sharedPreferences
-                        .getString(Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-                setStatusBarIconsLight("Snow Veil".equals(currentTheme));
+                // Restore the explicit theme's system-bar foreground policy.
+                setStatusBarIconsLight(
+                        com.fadcam.theme.FadCamThemeRegistry.current(this).isLightTheme());
             } else {
                 // Set custom color (e.g., black for Remote tab)
                 statusBarScrim.setBackgroundColor(color);
@@ -1876,6 +1875,9 @@ public class MainActivity extends AppCompatActivity {
         if (header != null) {
             // A header paints the band with its own colour; its content sits below the inset.
             com.fadcam.ui.utils.HeaderInset.applyBand(header, topBandPx);
+            // Round the top of the content beneath the solid header, using the reference
+            // construction (header colour fills the corner wedges around the content curve).
+            com.fadcam.ui.utils.HeaderContentMask.install(root, header);
             return;
         }
         View scroll = root.findViewById(R.id.screen_scroll);
@@ -2097,147 +2099,31 @@ public class MainActivity extends AppCompatActivity {
         return typedValue.data;
     }
 
-    private void initTheme() {
-        // Apply the saved theme if one exists
-        sharedPreferencesManager = SharedPreferencesManager.getInstance(this);
-        String savedTheme = sharedPreferencesManager.sharedPreferences.getString(Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME);
-        applyTheme(savedTheme);
-    }
-
-    private void applyTheme(String themeName) {
-        // Use DEFAULT_APP_THEME as fallback if themeName is null
-        if (themeName == null) {
-            themeName = Constants.DEFAULT_APP_THEME;
-        }
-
-        // Apply the appropriate theme based on name
-        if ("Faded Night".equals(themeName) ||
-                "AMOLED".equals(themeName) ||
-                "Amoled".equals(themeName) ||
-                "amoled".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_Amoled);
-
-            // Standardize theme name to "Faded Night"
-            if (!"Faded Night".equals(themeName)) {
-                sharedPreferencesManager.sharedPreferences.edit()
-                        .putString(Constants.PREF_APP_THEME, "Faded Night")
-                        .apply();
-            }
-
-                        setNavigationBarColor(getResources().getColor(R.color.amoled_background, getTheme()));
-        } else if ("Crimson Bloom".equals(themeName)) {
-            // Red theme
-            setTheme(R.style.Theme_FadCam_Red);
-                        setNavigationBarColor(getResources().getColor(R.color.red_theme_background_dark, getTheme()));
-        } else if ("Premium Gold".equals(themeName)) {
-            // Gold theme
-            setTheme(R.style.Theme_FadCam_Gold);
-                        setNavigationBarColor(getResources().getColor(R.color.gold_theme_background_dark, getTheme()));
-        } else if ("Silent Forest".equals(themeName)) {
-            // Silent Forest theme
-            setTheme(R.style.Theme_FadCam_SilentForest);
-                        setNavigationBarColor(
-                    getResources().getColor(R.color.silentforest_theme_background_dark, getTheme()));
-        } else if ("Shadow Alloy".equals(themeName)) {
-            // Shadow Alloy theme
-            setTheme(R.style.Theme_FadCam_ShadowAlloy);
-                        setNavigationBarColor(
-                    getResources().getColor(R.color.shadowalloy_theme_background_dark, getTheme()));
-        } else if ("Pookie Pink".equals(themeName)) {
-            // Pookie Pink theme
-            setTheme(R.style.Theme_FadCam_PookiePink);
-            setNavigationBarColor(
-                    getResources().getColor(R.color.pookiepink_theme_background_dark, getTheme()));
-        } else if ("Snow Veil".equals(themeName)) {
-            // Snow Veil theme
-            setTheme(R.style.Theme_FadCam_SnowVeil);
-            setNavigationBarColor(
-                    getResources().getColor(R.color.snowveil_theme_background_light, getTheme()));
-
-            // Set status bar icons to dark for light theme
-            setStatusBarIconsLight(true);
-        } else if ("Midnight Dusk".equals(themeName)) {
-            // Always use the custom always-dark theme for Midnight Dusk
-            setTheme(R.style.Theme_FadCam_MidnightDusk);
-            setNavigationBarColor(getResources().getColor(R.color.gray, getTheme()));
-        } else {
-            // If we get an unknown theme name, use the system default
-            // This should be the Crimson Bloom theme as defined in
-            // Constants.DEFAULT_APP_THEME
-            if ("Crimson Bloom".equals(Constants.DEFAULT_APP_THEME)) {
-                setTheme(R.style.Theme_FadCam_Red);
-                                setNavigationBarColor(getResources().getColor(R.color.red_theme_background_dark, getTheme()));
-            } else {
-                // Fallback to base theme
-                setTheme(R.style.Base_Theme_FadCam);
-                                setNavigationBarColor(getResources().getColor(R.color.gray, getTheme()));
-            }
-        }
-    }
-
     /**
-     * Apply the selected theme from preferences before any views are created
-     * This ensures the theme is consistently applied across the entire app
+     * Applies the selected theme before the activity view tree is created. All theme
+     * lookup, alias recovery and persistence normalisation lives in
+     * {@link com.fadcam.theme.FadCamThemeRegistry}.
      */
     private void applyTheme() {
-        // Guard: Skip theme application for watch devices
-        // Watch uses dedicated WatchMainActivity with Wear OS-optimized themes
         if (isWatchDevice()) {
             FLog.w("MainActivity", "applyTheme() called on watch device - skipping phone theme application");
             return;
         }
-
-        // Get shared preferences and current theme
-        SharedPreferencesManager sharedPreferencesManager = SharedPreferencesManager.getInstance(this);
-        String themeName = sharedPreferencesManager.sharedPreferences.getString(Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME);
-
-        // Ensure we have a valid theme name, default to Crimson Bloom if null or empty
-        if (themeName == null || themeName.isEmpty()) {
-            themeName = Constants.DEFAULT_APP_THEME;
-            sharedPreferencesManager.sharedPreferences.edit()
-                    .putString(Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME)
-                    .apply();
-        }
-
-        // Apply appropriate theme based on name
-        if ("Crimson Bloom".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_Red);
-        } else if ("Faded Night".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_Amoled);
-        } else if ("Midnight Dusk".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_MidnightDusk); // Always use the custom always-dark theme
-        } else if ("Premium Gold".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_Gold);
-        } else if ("Silent Forest".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_SilentForest);
-        } else if ("Shadow Alloy".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_ShadowAlloy);
-        } else if ("Pookie Pink".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_PookiePink);
-        } else if ("Snow Veil".equals(themeName)) {
-            setTheme(R.style.Theme_FadCam_SnowVeil);
-        } else {
-            // Default to Crimson Bloom for any unknown values
-            setTheme(R.style.Theme_FadCam_Red);
-            // Save the corrected theme value
-            sharedPreferencesManager.sharedPreferences.edit()
-                    .putString(Constants.PREF_APP_THEME, "Crimson Bloom")
-                    .apply();
-        }
-
-        // Update default clock color based on theme
-        sharedPreferencesManager.updateDefaultClockColorForTheme();
+        com.fadcam.theme.FadCamThemeRegistry.apply(this);
+        SharedPreferencesManager.getInstance(this).updateDefaultClockColorForTheme();
     }
 
     /**
-     * Public wrapper so settings fragments can request a theme change.
-     * Persists preference already written by caller and recreates activity to apply
-     * resources.
+     * Public wrapper so settings fragments can request a theme change. The value may be a
+     * current display name, canonical id or legacy alias; the registry persists the canonical
+     * historical display-name value before the activity is recreated.
      */
     public void applyThemeFromSettings(String themeName) {
-        applyTheme(themeName);
+        com.fadcam.theme.FadCamTheme theme =
+                com.fadcam.theme.FadCamTheme.resolve(themeName);
+        SharedPreferencesManager.getInstance(this).sharedPreferences.edit()
+                .putString(Constants.PREF_APP_THEME, theme.displayName())
+                .apply();
         recreate();
     }
 
@@ -2341,9 +2227,10 @@ public class MainActivity extends AppCompatActivity {
     private void restoreBarColorsForCurrentTab() {
         FLog.d("Chrome", "restoreBarColorsForCurrentTab: tab=" + currentFragmentPosition);
         if (currentFragmentPosition == 2) {
-            // Remote tab uses black bars
+            // Remote keeps the product's black navigation foundation, but its top scrim
+            // follows the theme so Snow Veil does not get a black strip.
             setBottomNavColor(0xFF000000);
-            setStatusBarColor(0xFF000000);
+            setStatusBarColor(0);
             setNavigationBarColor(0xFF000000);
         } else if (currentFragmentPosition == 3) {
             // Faditor uses the same surface as its header so the dock and the top bar
@@ -2665,9 +2552,8 @@ public class MainActivity extends AppCompatActivity {
         nav.setItemIconSize(getResources().getDimensionPixelSize(rail
                 ? R.dimen.home_rail_dock_icon_art
                 : R.dimen.home_dock_icon_art));
-        nav.setLabelVisibilityMode(rail
-                ? NavigationBarView.LABEL_VISIBILITY_UNLABELED
-                : NavigationBarView.LABEL_VISIBILITY_SELECTED);
+        // Selected-only labels are the FadCam navigation rule in both orientations.
+        nav.setLabelVisibilityMode(NavigationBarView.LABEL_VISIBILITY_SELECTED);
         nav.setItemActiveIndicatorEnabled(false);
         nav.setItemGravity(NavigationBarView.ITEM_GRAVITY_CENTER);
         try {
@@ -2714,26 +2600,17 @@ public class MainActivity extends AppCompatActivity {
     private void applyContentSurface(boolean landscape) {
         View fragmentContainer = findViewById(R.id.fragment_container);
         if (fragmentContainer == null) return;
-        fragmentContainer.setBackgroundColor(resolveThemeColor(this, android.R.attr.colorBackground));
-        if (landscape) {
-            fragmentContainer.setClipToOutline(false);
-            fragmentContainer.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+        fragmentContainer.setBackgroundColor(resolveThemeColor(this, R.attr.fadBackground));
+        if (!(fragmentContainer instanceof com.fadcam.ui.widgets.BottomRoundedFrameLayout)) {
             return;
         }
-        final float radius = getResources().getDimension(R.dimen.home_content_corner);
-        fragmentContainer.setOutlineProvider(new ViewOutlineProvider() {
-            @Override
-            public void getOutline(View view, Outline outline) {
-                if (view.getWidth() <= 0 || view.getHeight() <= 0) return;
-                Path path = new Path();
-                RectF bounds = new RectF(0f, 0f, view.getWidth(), view.getHeight());
-                path.addRoundRect(bounds,
-                        new float[]{0f, 0f, 0f, 0f, radius, radius, radius, radius},
-                        Path.Direction.CW);
-                outline.setPath(path);
-            }
-        });
-        fragmentContainer.setClipToOutline(true);
+        com.fadcam.ui.widgets.BottomRoundedFrameLayout host =
+                (com.fadcam.ui.widgets.BottomRoundedFrameLayout) fragmentContainer;
+        if (landscape) {
+            host.setBottomCornerRadius(0f);
+            return;
+        }
+        host.setBottomCornerRadius(getResources().getDimension(R.dimen.home_content_corner));
     }
 
     /**

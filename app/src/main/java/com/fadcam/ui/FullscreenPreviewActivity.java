@@ -435,24 +435,7 @@ public class FullscreenPreviewActivity extends AppCompatActivity {
     // ─────────────────────────────────────────────────────────────────────────
 
     private void applyRuntimeTheme() {
-        SharedPreferencesManager spm = SharedPreferencesManager.getInstance(this);
-        String theme = spm.sharedPreferences.getString(
-                Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        if (theme == null) theme = Constants.DEFAULT_APP_THEME;
-
-        int styleRes;
-        switch (theme) {
-            case "Faded Night":   styleRes = R.style.Theme_FadCam_Amoled;       break;
-            case "Midnight Dusk": styleRes = R.style.Theme_FadCam_MidnightDusk; break;
-            case "Premium Gold":  styleRes = R.style.Theme_FadCam_Gold;         break;
-            case "Silent Forest": styleRes = R.style.Theme_FadCam_SilentForest; break;
-            case "Shadow Alloy":  styleRes = R.style.Theme_FadCam_ShadowAlloy;  break;
-            case "Pookie Pink":   styleRes = R.style.Theme_FadCam_PookiePink;   break;
-            case "Snow Veil":     styleRes = R.style.Theme_FadCam_SnowVeil;     break;
-            case "Crimson Bloom":
-            default:              styleRes = R.style.Theme_FadCam_Red;          break;
-        }
-        setTheme(styleRes);
+        com.fadcam.theme.FadCamThemeRegistry.apply(this);
     }
 
     // ─────────────────────────────────────────────────────────────────────────

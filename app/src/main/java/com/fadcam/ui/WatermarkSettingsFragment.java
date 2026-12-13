@@ -110,7 +110,7 @@ public class WatermarkSettingsFragment extends Fragment {
         }
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.dismiss(requireActivity()));
+            back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v));
         }
         View info = view.findViewById(R.id.info_button);
         if (info != null) {
@@ -141,7 +141,8 @@ public class WatermarkSettingsFragment extends Fragment {
                 if (activeSettings.isDayEnabled()) {
                     // Matches the timezone value pattern: live value in green when on.
                     valueDay.setText(DAY_LABEL_FORMAT.format(new java.util.Date()));
-                    valueDay.setTextColor(0xFF16A34A);
+                    valueDay.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                            requireContext(), R.attr.fadStatusSuccess));
                 } else {
                     // Off state mirrors the other rows ("Off" in gray) instead of
                     // the value disappearing entirely.

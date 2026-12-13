@@ -733,7 +733,8 @@ public class FaditorMiniFragment extends BaseFragment {
                 ? summary.name : extractDisplayName(summary.videoUri);
         TextView name = new TextView(requireContext());
         name.setText(displayName);
-        name.setTextColor(0xFFFFFFFF);
+        name.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary));
         name.setTextSize(14);
         name.setTypeface(null, Typeface.BOLD);
         name.setMaxLines(1);
@@ -754,7 +755,8 @@ public class FaditorMiniFragment extends BaseFragment {
         TextView dateIcon = new TextView(requireContext());
         dateIcon.setTypeface(iconFont);
         dateIcon.setText("event");
-        dateIcon.setTextColor(0xFF777777);
+        dateIcon.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary));
         dateIcon.setTextSize(14);
         dateIcon.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams dateIconLp = new LinearLayout.LayoutParams(
@@ -766,7 +768,8 @@ public class FaditorMiniFragment extends BaseFragment {
         // Date text
         TextView date = new TextView(requireContext());
         date.setText(dateFormat.format(new Date(summary.lastModified)));
-        date.setTextColor(0xFF999999);
+        date.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary));
         date.setTextSize(12);
         date.setTypeface(null, Typeface.BOLD);
         date.setMaxLines(1);
@@ -787,7 +790,9 @@ public class FaditorMiniFragment extends BaseFragment {
         // Cache icon (drawable matching Records tab)
         ImageView cacheIcon = new ImageView(requireContext());
         cacheIcon.setImageResource(R.drawable.database_24px);
-        cacheIcon.setColorFilter(0xFF666666, android.graphics.PorterDuff.Mode.SRC_IN);
+        cacheIcon.setColorFilter(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary),
+                android.graphics.PorterDuff.Mode.SRC_IN);
         LinearLayout.LayoutParams cacheIconLp = new LinearLayout.LayoutParams(
                 (int) (12 * dp), (int) (12 * dp));
         cacheIconLp.setMarginEnd((int) (4 * dp));
@@ -798,7 +803,8 @@ public class FaditorMiniFragment extends BaseFragment {
         TextView cacheSize = new TextView(requireContext());
         String cacheSizeText = getCacheSizeText(summary);
         cacheSize.setText(cacheSizeText);
-        cacheSize.setTextColor(0xFF666666);
+        cacheSize.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary));
         cacheSize.setTextSize(12);
         cacheSize.setTypeface(null, Typeface.BOLD);
         cacheSize.setMaxLines(1);
@@ -829,7 +835,8 @@ public class FaditorMiniFragment extends BaseFragment {
             arrow.setTypeface(iconFont);
             // "Open in editor" must read as opening, not as a second edit/rename control.
             arrow.setText("open_in_new");
-            arrow.setTextColor(0xFF444444);
+            arrow.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundSecondary));
             arrow.setTextSize(18);
             arrow.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams arrowLp = new LinearLayout.LayoutParams(

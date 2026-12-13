@@ -7,15 +7,15 @@
 -->
 <resources>
     <dimen name="home_tile_height">36dp</dimen>
-    <dimen name="home_tile_icon_size">18sp</dimen>
+    <dimen name="home_tile_icon_size">12sp</dimen>
+    <dimen name="home_tile_label_margin_bottom">2dp</dimen>
     <dimen name="home_tile_label_size">6.5sp</dimen>
     <dimen name="home_tile_icon_pad_bottom">13dp</dimen>
 
-    <dimen name="home_tile_padding">4dp</dimen>
+    <dimen name="home_tile_padding">3dp</dimen>
     <dimen name="home_tile_gap">3dp</dimen>
-    <dimen name="home_tile_label_margin_bottom">4dp</dimen>
-    <dimen name="home_tile_label_margin_end">5dp</dimen>
-    <dimen name="home_tile_status_text">9sp</dimen>
+    <dimen name="home_tile_label_margin_end">6dp</dimen>
+    <dimen name="home_tile_status_text">7sp</dimen>
     <dimen name="home_switcher_height">24dp</dimen>
     <dimen name="home_switcher_text">10sp</dimen>
 

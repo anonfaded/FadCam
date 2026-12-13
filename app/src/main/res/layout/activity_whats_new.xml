@@ -84,6 +84,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
             android:layout_marginHorizontal="12dp"
             android:layout_marginVertical="3dp"
             android:paddingHorizontal="8dp"
@@ -201,8 +202,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="12dp"
-            android:paddingTop="6dp"
+            android:paddingHorizontal="14dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp"
             android:gravity="center">
 
             <!-- Got It Button: squircle corners, taller -->
@@ -214,7 +216,7 @@
                 android:textSize="15sp"
                 android:textColor="@color/pro_background"
                 android:backgroundTint="@color/pro_gold"
-                app:cornerRadius="14dp"
+                app:cornerRadius="@dimen/fad_corner_radius"
                 android:enabled="false"
                 android:alpha="0.5" />
         </LinearLayout>

@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- Fixed Header Bar -->
     <LinearLayout
@@ -17,7 +17,7 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
+        android:background="@drawable/header_bar_solid_bg"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -29,7 +29,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/button_close"
-            app:tint="@android:color/white"
+            app:tint="?attr/fadForegroundPrimary"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true" />
@@ -46,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="start|center_vertical"
                 android:text="@string/mini_app_torch_title"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -112,7 +112,7 @@
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.05"
-                android:textColor="#80FFFFFF" />
+                android:textColor="?attr/fadAccentForeground" />
 
             <!-- Pattern section header -->
             <LinearLayout
@@ -141,7 +141,7 @@
                     android:text="info"
                     android:textSize="18sp"
                     android:gravity="center"
-                    android:textColor="?attr/colorOnSurface"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:alpha="0.45"
                     android:clickable="true"
                     android:focusable="true"
@@ -169,7 +169,8 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
-                android:background="@drawable/settings_group_card_bg">
+                android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
                 <!-- Screen Light row -->
                 <LinearLayout
@@ -218,7 +219,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/torch_screen_light_desc"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:alpha="0.6" />
 
@@ -231,14 +232,14 @@
                         android:text="@string/torch_status_off"
                         android:textSize="12sp"
                         android:textStyle="bold"
-                        android:textColor="#66FFFFFF"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:layout_marginEnd="8dp" />
 
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"
+                        app:tint="?attr/fadForegroundSecondary"
                         android:contentDescription="@null" />
 
                 </LinearLayout>
@@ -247,9 +248,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginEnd="12dp"
-                    android:background="#FF262626" />
+                    android:background="?attr/fadDivider" />
 
                 <!-- Auto-off timer row -->
                 <LinearLayout
@@ -298,7 +297,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="@string/torch_timer_desc"
-                            android:textColor="?attr/colorOnSurface"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:alpha="0.6" />
 
@@ -311,14 +310,14 @@
                         android:text="@string/torch_timer_off"
                         android:textSize="12sp"
                         android:textStyle="bold"
-                        android:textColor="#66FFFFFF"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:layout_marginEnd="8dp" />
 
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"
+                        app:tint="?attr/fadForegroundSecondary"
                         android:contentDescription="@null" />
 
                 </LinearLayout>
@@ -376,7 +375,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="@string/torch_screen_light_desc"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"
                         android:alpha="0.6" />
 
@@ -389,14 +388,14 @@
                     android:text="@string/torch_status_off"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    android:textColor="#66FFFFFF"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:layout_marginEnd="8dp" />
 
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"
+                    app:tint="?attr/fadForegroundSecondary"
                     android:contentDescription="@null" />
 
             </LinearLayout>
@@ -452,7 +451,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="@string/torch_timer_desc"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="12sp"
                         android:alpha="0.6" />
 
@@ -465,14 +464,14 @@
                     android:text="@string/torch_timer_off"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    android:textColor="#66FFFFFF"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:layout_marginEnd="8dp" />
 
                 <ImageView
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@android:color/darker_gray"
+                    app:tint="?attr/fadForegroundSecondary"
                     android:contentDescription="@null" />
 
             </LinearLayout>

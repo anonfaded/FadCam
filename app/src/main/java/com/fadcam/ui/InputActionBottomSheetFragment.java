@@ -266,7 +266,8 @@ public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
             input.setHint(hint);
         input.setBackgroundResource(R.drawable.prefs_input_bg);
         input.setPadding(dp(12), dp(10), dp(12), dp(10));
-        input.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), android.R.color.white));
+        input.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary));
         input.setHintTextColor(0xFF777777);
         applyThemedInputAccent(input);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -307,8 +308,6 @@ public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
             });
             refresh.run();
         }
-
-        parent.addView(makeDivider());
 
         // Allow callers to override the action row's title/subtitle/icon via arguments
         Bundle args = getArguments();
@@ -393,8 +392,6 @@ public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
         // Prevent the sheet from being dismissed by a fling while the preview
         // is scrollable — otherwise scrolling the list closes the dialog.
         lockSheetDragWhileScrolling(scroll);
-
-        parent.addView(makeDivider());
 
         final JSONObject finalJson = json;
         parent.addView(actionRow(R.drawable.ic_content_copy, getString(R.string.prefs_import_label),
@@ -507,7 +504,8 @@ public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
         // uppercase phrase (case sensitive requirement).
         input.setBackgroundResource(R.drawable.prefs_input_bg);
         input.setPadding(dp(12), dp(10), dp(12), dp(10));
-        input.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), android.R.color.white));
+        input.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary));
         input.setHintTextColor(0xFF777777);
         applyThemedInputAccent(input);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -516,8 +514,6 @@ public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
         lp.leftMargin = dp(16);
         lp.rightMargin = dp(16);
         parent.addView(input, lp);
-        parent.addView(makeDivider());
-
         // Allow callers to override the action row's title/subtitle/icon via arguments
         Bundle args = getArguments();
         String actionTitle = args != null ? args.getString(ARG_ACTION_TITLE) : null;
@@ -539,15 +535,6 @@ public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
                         .show();
             }
         }));
-    }
-
-    private View makeDivider() {
-        View d = new View(requireContext());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
-        lp.setMargins(0, dp(8), 0, dp(8));
-        d.setLayoutParams(lp);
-        d.setBackgroundColor(0x33FFFFFF);
-        return d;
     }
 
     private LinearLayout actionRow(int iconRes, String title, String subtitle, View.OnClickListener click) {

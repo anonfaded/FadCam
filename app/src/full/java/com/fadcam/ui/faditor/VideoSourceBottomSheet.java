@@ -159,7 +159,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
 
         // ── Divider ─────────────────────────────────────────────
         View divider = new View(requireContext());
-        divider.setBackgroundColor(0xFF2A2A2A);
+        divider.setBackgroundColor(com.fadcam.ui.utils.ThemeDivider.color(requireContext()));
         LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, (int) (1 * dp));
         divLp.setMargins((int) (20 * dp), (int) (8 * dp),

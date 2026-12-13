@@ -68,7 +68,7 @@
                     android:layout_height="22dp"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    app:tint="?attr/homeRailAccent"
+                    app:tint="@android:color/white"
                     android:scaleX="0"
                     android:scaleY="0"
                     android:alpha="0.0" />
@@ -108,7 +108,7 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="3dp"
                 android:layout_marginBottom="4dp"
-                android:background="#33FFFFFF" />
+                android:background="?attr/fadDivider" />
 
             <!-- Metadata grid: date trashed + remaining time on rows -->
             <GridLayout

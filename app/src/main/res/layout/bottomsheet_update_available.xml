@@ -38,7 +38,7 @@
             android:contentDescription="@string/desc_close"
             android:elevation="20dp"
             android:layout_gravity="center"
-            app:tint="#FFFFFF" />
+            app:tint="?attr/fadForegroundSecondary" />
     </FrameLayout>
 
     <ScrollView
@@ -80,6 +80,7 @@
                 android:orientation="vertical"
                 android:padding="16dp"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:layout_marginTop="16dp"
                 android:layout_marginLeft="16dp"
                 android:layout_marginRight="16dp"
@@ -93,7 +94,7 @@
                     android:text="@string/update_sarcastic_heading"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:gravity="center"
                     android:layout_marginBottom="8dp"
                     android:fontFamily="sans-serif-medium" />
@@ -108,7 +109,7 @@
                     android:textAlignment="viewStart"
                     android:layout_marginBottom="12dp"
                     android:lineSpacingExtra="2dp"
-                    android:textColor="#FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:lineSpacingMultiplier="1.2"
                     android:autoLink="web"
                     android:linksClickable="true" />
@@ -127,7 +128,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="v1.0.0"
-                        android:textColor="?attr/homeRailTextSecondary"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textStyle="bold"
                         android:textSize="16sp"
                         android:fontFamily="monospace" />
@@ -137,7 +138,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/update_version_arrow"
-                        android:textColor="#FFFFFF"
+                        android:textColor="?attr/fadForegroundPrimary"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:includeFontPadding="true"
@@ -208,7 +209,7 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginEnd="24dp"
                 android:text="@string/update_fdroid_note"
-                android:textColor="#9E9E9E"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="12sp"
                 android:gravity="center"
                 android:lineSpacingExtra="2dp" />

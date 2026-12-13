@@ -62,6 +62,19 @@ public final class OverlayNavUtil {
         }).start();
     }
 
+    /** Light haptic for an in-header back button. */
+    public static void backFeedback(View source) {
+        if (source != null) {
+            source.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+        }
+    }
+
+    /** Dismiss the overlay after a back-button haptic. */
+    public static void dismissWithBackFeedback(FragmentActivity activity, View source) {
+        backFeedback(source);
+        dismiss(activity);
+    }
+
     /** Navigate one level back inside overlay stack; dismiss only if no parent overlay exists. */
     public static void popLevel(FragmentActivity activity) {
         if (activity == null) return;

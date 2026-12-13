@@ -161,7 +161,8 @@ public class PatreonSupportBottomSheet extends BottomSheetDialogFragment {
                 }
             }
             tvPatreonDescription.setText(spannable);
-            tvPatreonDescription.setTextColor(Color.WHITE);
+            tvPatreonDescription.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary));
             tvPatreonDescription.setMovementMethod(LinkMovementMethod.getInstance());
             tvPatreonDescription.setGravity(android.view.Gravity.START);
         }
@@ -213,7 +214,8 @@ public class PatreonSupportBottomSheet extends BottomSheetDialogFragment {
                 }, fadSecLabStart, fadSecLabEnd, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             tvPatreonFooterFull.setText(spannable);
-            tvPatreonFooterFull.setTextColor(Color.WHITE);
+            tvPatreonFooterFull.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary));
             tvPatreonFooterFull.setMovementMethod(LinkMovementMethod.getInstance());
         }
 

@@ -103,48 +103,41 @@
 
     <style name="CustomBottomSheetDialogTheme" parent="Theme.MaterialComponents.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/CustomBottomSheetStyle</item>
-        <!-- The dialog theme is a full theme, so it does not automatically inherit the app's
-             Material palette. Without these, controls inside sheets fall back to the default
-             Material purple. -->
-        <item name="colorPrimary">?attr/colorButton</item>
-        <item name="colorPrimaryVariant">?attr/colorButton</item>
-        <item name="colorSecondary">?attr/colorHeading</item>
-        <item name="colorSecondaryVariant">?attr/colorHeading</item>
-        <item name="colorAccent">?attr/colorHeading</item>
-        <item name="android:colorAccent">?attr/colorHeading</item>
-        <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorOnSecondary">@android:color/white</item>
-        <item name="colorSurface">?attr/colorDialog</item>
-        <item name="colorOnSurface">@android:color/white</item>
-        <!-- Container / variant / outline / error roles. Sheets are their own windows, so
-             without these the M3 components inside them resolve the Light baseline and
-             paint lavender containers and near-white panels over the dark sheet. -->
-        <item name="colorPrimaryContainer">?attr/colorDialog</item>
-        <item name="colorOnPrimaryContainer">@android:color/white</item>
-        <item name="colorSecondaryContainer">?attr/colorDialog</item>
-        <item name="colorOnSecondaryContainer">@android:color/white</item>
-        <item name="colorTertiary">?attr/colorHeading</item>
-        <item name="colorOnTertiary">@android:color/white</item>
-        <item name="colorSurfaceVariant">?attr/colorDialog</item>
-        <item name="colorOnSurfaceVariant">@android:color/white</item>
-        <item name="colorSurfaceContainer">?attr/colorDialog</item>
-        <item name="colorSurfaceContainerHigh">?attr/colorDialog</item>
-        <item name="colorSurfaceContainerHighest">?attr/colorDialog</item>
-        <item name="colorOutline">#33FFFFFF</item>
-        <item name="colorOutlineVariant">#22FFFFFF</item>
-        <item name="colorError">@color/amoled_error</item>
-        <item name="colorOnError">@android:color/white</item>
-        <item name="colorErrorContainer">#8C1D18</item>
-        <item name="colorOnErrorContainer">#FFDAD6</item>
-        <item name="android:textColorPrimary">@android:color/white</item>
-        <item name="android:textColorSecondary">@android:color/darker_gray</item>
-        <item name="colorControlActivated">?attr/colorHeading</item>
-        <item name="colorControlNormal">@android:color/darker_gray</item>
-        <!-- The sheet is its own window; Material only goes edge-to-edge in it when this is
-             enabled and the navigation bar colour is translucent. An opaque colour here made
-             every sheet stop above the hidden navigation bar. -->
+        <item name="colorPrimary">?attr/fadAccent</item>
+        <item name="colorPrimaryVariant">?attr/fadAccent</item>
+        <item name="colorSecondary">?attr/fadAccentForeground</item>
+        <item name="colorSecondaryVariant">?attr/fadAccentForeground</item>
+        <item name="colorAccent">?attr/fadAccent</item>
+        <item name="android:colorAccent">?attr/fadAccent</item>
+        <item name="colorOnPrimary">?attr/fadOnAccent</item>
+        <item name="colorOnSecondary">?attr/fadOnAccent</item>
+        <item name="colorSurface">?attr/fadSheet</item>
+        <item name="colorOnSurface">?attr/fadForegroundPrimary</item>
+        <item name="colorPrimaryContainer">?attr/fadSurfaceSelected</item>
+        <item name="colorOnPrimaryContainer">?attr/fadForegroundPrimary</item>
+        <item name="colorSecondaryContainer">?attr/fadSurfaceElevated</item>
+        <item name="colorOnSecondaryContainer">?attr/fadForegroundPrimary</item>
+        <item name="colorTertiary">?attr/fadAccentForeground</item>
+        <item name="colorOnTertiary">?attr/fadBackground</item>
+        <item name="colorSurfaceVariant">?attr/fadSurfaceRecessed</item>
+        <item name="colorOnSurfaceVariant">?attr/fadForegroundSecondary</item>
+        <item name="colorSurfaceContainerLowest">?attr/fadBackground</item>
+        <item name="colorSurfaceContainerLow">?attr/fadSurface</item>
+        <item name="colorSurfaceContainer">?attr/fadSheet</item>
+        <item name="colorSurfaceContainerHigh">?attr/fadSheet</item>
+        <item name="colorSurfaceContainerHighest">?attr/fadSurfaceElevated</item>
+        <item name="colorOutline">?attr/fadOutline</item>
+        <item name="colorOutlineVariant">?attr/fadBorder</item>
+        <item name="colorError">?attr/fadStatusError</item>
+        <item name="colorOnError">?attr/fadBackground</item>
+        <item name="colorErrorContainer">?attr/fadStatusErrorSurface</item>
+        <item name="colorOnErrorContainer">?attr/fadForegroundPrimary</item>
+        <item name="android:textColorPrimary">?attr/fadForegroundPrimary</item>
+        <item name="android:textColorSecondary">?attr/fadForegroundSecondary</item>
+        <item name="colorControlActivated">?attr/fadAccent</item>
+        <item name="colorControlNormal">?attr/fadForegroundSecondary</item>
         <item name="enableEdgeToEdge">true</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/fad_nav_foundation</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
@@ -155,33 +148,37 @@
 
     <style name="CustomSideSheetDialogTheme" parent="ThemeOverlay.Material3.SideSheetDialog">
         <item name="sideSheetModalStyle">@style/CustomSideSheetStyle</item>
-        <item name="colorPrimary">?attr/colorButton</item>
-        <item name="colorSecondary">?attr/colorHeading</item>
-        <item name="colorAccent">?attr/colorHeading</item>
-        <item name="android:colorAccent">?attr/colorHeading</item>
-        <item name="colorOnPrimary">@android:color/white</item>
-        <item name="colorOnSecondary">@android:color/white</item>
-        <!-- Same gap as the bottom sheet: the side sheet is its own window, so the
-             container / variant / outline / error roles must be pinned here too. -->
-        <item name="colorPrimaryContainer">?attr/colorDialog</item>
-        <item name="colorOnPrimaryContainer">@android:color/white</item>
-        <item name="colorSecondaryContainer">?attr/colorDialog</item>
-        <item name="colorOnSecondaryContainer">@android:color/white</item>
-        <item name="colorTertiary">?attr/colorHeading</item>
-        <item name="colorOnTertiary">@android:color/white</item>
-        <item name="colorSurfaceVariant">?attr/colorDialog</item>
-        <item name="colorOnSurfaceVariant">@android:color/white</item>
-        <item name="colorSurfaceContainer">?attr/colorDialog</item>
-        <item name="colorSurfaceContainerHigh">?attr/colorDialog</item>
-        <item name="colorSurfaceContainerHighest">?attr/colorDialog</item>
-        <item name="colorOutline">#33FFFFFF</item>
-        <item name="colorOutlineVariant">#22FFFFFF</item>
-        <item name="colorError">@color/amoled_error</item>
-        <item name="colorOnError">@android:color/white</item>
-        <item name="colorErrorContainer">#8C1D18</item>
-        <item name="colorOnErrorContainer">#FFDAD6</item>
+        <item name="colorPrimary">?attr/fadAccent</item>
+        <item name="colorOnPrimary">?attr/fadOnAccent</item>
+        <item name="colorSecondary">?attr/fadAccentForeground</item>
+        <item name="colorOnSecondary">?attr/fadOnAccent</item>
+        <item name="colorAccent">?attr/fadAccent</item>
+        <item name="android:colorAccent">?attr/fadAccent</item>
+        <item name="colorSurface">?attr/fadSheet</item>
+        <item name="colorOnSurface">?attr/fadForegroundPrimary</item>
+        <item name="colorPrimaryContainer">?attr/fadSurfaceSelected</item>
+        <item name="colorOnPrimaryContainer">?attr/fadForegroundPrimary</item>
+        <item name="colorSecondaryContainer">?attr/fadSurfaceElevated</item>
+        <item name="colorOnSecondaryContainer">?attr/fadForegroundPrimary</item>
+        <item name="colorTertiary">?attr/fadAccentForeground</item>
+        <item name="colorOnTertiary">?attr/fadBackground</item>
+        <item name="colorSurfaceVariant">?attr/fadSurfaceRecessed</item>
+        <item name="colorOnSurfaceVariant">?attr/fadForegroundSecondary</item>
+        <item name="colorSurfaceContainerLowest">?attr/fadBackground</item>
+        <item name="colorSurfaceContainerLow">?attr/fadSurface</item>
+        <item name="colorSurfaceContainer">?attr/fadSheet</item>
+        <item name="colorSurfaceContainerHigh">?attr/fadSheet</item>
+        <item name="colorSurfaceContainerHighest">?attr/fadSurfaceElevated</item>
+        <item name="colorOutline">?attr/fadOutline</item>
+        <item name="colorOutlineVariant">?attr/fadBorder</item>
+        <item name="colorError">?attr/fadStatusError</item>
+        <item name="colorOnError">?attr/fadBackground</item>
+        <item name="colorErrorContainer">?attr/fadStatusErrorSurface</item>
+        <item name="colorOnErrorContainer">?attr/fadForegroundPrimary</item>
+        <item name="android:textColorPrimary">?attr/fadForegroundPrimary</item>
+        <item name="android:textColorSecondary">?attr/fadForegroundSecondary</item>
         <item name="enableEdgeToEdge">true</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/fad_nav_foundation</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
@@ -200,26 +197,26 @@
     </style>
 
     <style name="Widget.FadCam.RecordsFilterChip" parent="Widget.Material3.Chip.Filter">
-        <item name="chipMinHeight">28dp</item>
-        <item name="android:minHeight">28dp</item>
+        <item name="chipMinHeight">24dp</item>
+        <item name="android:minHeight">24dp</item>
         <item name="ensureMinTouchTargetSize">false</item>
         <item name="android:textSize">11sp</item>
         <item name="checkedIconVisible">false</item>
-        <item name="chipStrokeWidth">0dp</item>
-        <item name="chipStrokeColor">@android:color/transparent</item>
-        <item name="chipCornerRadius">8dp</item>
-        <item name="chipStartPadding">6dp</item>
-        <item name="chipEndPadding">6dp</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipStrokeColor">?attr/fadBorder</item>
+        <item name="chipCornerRadius">24dp</item>
+        <item name="chipStartPadding">4dp</item>
+        <item name="chipEndPadding">4dp</item>
         <item name="textStartPadding">4dp</item>
         <item name="textEndPadding">4dp</item>
         <item name="iconStartPadding">2dp</item>
-        <item name="iconEndPadding">2dp</item>
-        <item name="android:paddingStart">12dp</item>
-        <item name="android:paddingEnd">12dp</item>
+        <item name="iconEndPadding">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
         <item name="chipBackgroundColor">@color/chip_floating_bg_color</item>
         <item name="chipSurfaceColor">@android:color/transparent</item>
         <item name="android:elevation">0dp</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">@color/records_filter_text_color</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
@@ -252,13 +249,13 @@
 
     <!-- Fix Start: Add missing Material text appearance styles for compatibility -->
     <style name="textAppearanceSubtitle1" parent="TextAppearance.Material3.BodyLarge">
-        <item name="android:textColor">?attr/colorHeading</item>
+        <item name="android:textColor">?attr/fadForegroundPrimary</item>
     </style>
     <style name="textAppearanceCaption" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
     <style name="textAppearanceSubtitle2" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textColor">?attr/colorHeading</item>
+        <item name="android:textColor">?attr/fadForegroundPrimary</item>
     </style>
     <!-- Fix End: Add missing Material text appearance styles for compatibility -->
 
@@ -275,17 +272,33 @@
         <item name="android:layout_marginTop">0dp</item>
         <item name="android:layout_marginBottom">0dp</item>
         <item name="android:background">@drawable/settings_home_row_bg</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:minHeight">56dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
     <style name="SettingsDivider" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
-        <item name="android:background">#262626</item>
+        <item name="android:background">?attr/fadDivider</item>
         <!-- Match SettingsGroupRow horizontal insets (14dp start / 12dp end) -->
-        <item name="android:layout_marginStart">14dp</item>
-        <item name="android:layout_marginEnd">12dp</item>
+
+    </style>
+
+    <!-- Standalone card row: one row per card, same radius/border/ripple language
+         as SettingsGroupRow but carrying its own rounded outline. -->
+    <style name="SettingsStandaloneRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:background">@drawable/settings_standalone_row_bg</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
     </style>
 
     <!-- TextAppearances for AppWidget (Ubuntu font) -->
@@ -407,7 +420,7 @@
     <!-- Theme-aware text button (cancel / reset) for the picker. Uses the
          secondary text color instead of the framework default (purple). -->
     <style name="PickerCancelButton" parent="Widget.Material3.Button.TextButton">
-        <item name="android:textColor">?attr/homeRailTextSecondary</item>
+        <item name="android:textColor">?attr/fadForegroundSecondary</item>
     </style>
 
 

@@ -63,6 +63,16 @@
             android:padding="10dp"
             android:src="@drawable/ic_info"
             app:tint="@android:color/white" />
+
+        <ImageView
+            android:id="@+id/imageViewerActions"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_video_options"
+            android:padding="10dp"
+            android:src="@drawable/ic_more_vert"
+            app:tint="@android:color/white" />
     </LinearLayout>
 
     <LinearLayout

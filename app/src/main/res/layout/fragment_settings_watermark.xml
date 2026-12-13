@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- Fixed Header -->
     <LinearLayout
@@ -16,8 +16,8 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
-        android:elevation="8dp"
+        android:background="@drawable/header_bar_solid_bg"
+        android:elevation="0dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -28,7 +28,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/watch_back_desc"
-            app:tint="@android:color/white"/>
+            app:tint="?attr/fadForegroundPrimary"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -36,7 +36,7 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginStart="12dp"
-            android:textColor="@android:color/white"/>
+            android:textColor="?attr/fadForegroundPrimary"/>
 
         <View
             android:layout_width="0dp"
@@ -50,7 +50,7 @@
             android:contentDescription="@string/watermark_info_cd"
             android:padding="2dp"
             android:src="@drawable/ic_info"
-            app:tint="@android:color/white"
+            app:tint="?attr/fadForegroundPrimary"
             android:background="?attr/selectableItemBackgroundBorderless" />
     </LinearLayout>
 
@@ -150,7 +150,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
                 android:text="@string/helper_watermark_preview"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="12sp"/>
 
             <!-- Options Heading -->
@@ -172,6 +172,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
 
 >
 
@@ -184,7 +185,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_settings"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -203,14 +204,14 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="-"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -223,7 +224,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -242,14 +243,14 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="-"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -262,7 +263,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -281,14 +282,14 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/setting_coordinates_only"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -301,7 +302,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_settings"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -320,14 +321,14 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/settings_location_update_interval_5s"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -344,7 +345,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_draw_edit"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -363,7 +364,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="-"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"
                             android:maxLines="1"
                             android:ellipsize="end"/>
@@ -372,11 +373,9 @@
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     </LinearLayout>
                 </FrameLayout>
-                <View style="@style/SettingsDivider" />
-
                 <View style="@style/SettingsDivider" />
 
                 <!-- Timezone Toggle Row -->
@@ -388,7 +387,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_settings"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -407,7 +406,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_timezone_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -427,7 +426,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_calendar"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -446,7 +445,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text=""
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -466,7 +465,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_settings"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -485,14 +484,14 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_timezone_format_gmt_only"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:src="@drawable/ic_arrow_right"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
                 <View style="@style/SettingsDivider" />
 
@@ -505,7 +504,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -524,7 +523,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_utm_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -533,22 +532,12 @@
                         android:layout_height="52dp"
                         android:layout_gravity="center_vertical" />
                 </LinearLayout>
-                <LinearLayout
+                <com.fadcam.ui.SettingsFooterView
                     android:id="@+id/row_utm_helper"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="52dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="8dp"
-                    android:visibility="gone">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/watermark_utm_helper"
-                        android:textColor="@android:color/darker_gray"
-                        android:textSize="11sp"/>
-                </LinearLayout>
+                    android:text="@string/watermark_utm_helper"
+                    android:visibility="gone"/>
                 <View style="@style/SettingsDivider" />
 
                 <!-- Speed Toggle Row -->
@@ -560,7 +549,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -579,7 +568,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_speed_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -599,7 +588,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -618,7 +607,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_altitude_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -638,7 +627,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -657,7 +646,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_accuracy_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -677,7 +666,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -696,7 +685,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_compass_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -716,7 +705,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_mic"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -735,7 +724,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_noise_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -755,7 +744,7 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_location"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -774,7 +763,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="12dp"
                             android:text="@string/watermark_weather_off"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView

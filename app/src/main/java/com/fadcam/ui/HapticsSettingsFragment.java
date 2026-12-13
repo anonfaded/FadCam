@@ -56,7 +56,7 @@ public class HapticsSettingsFragment extends Fragment {
 
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> handleBack());
+            back.setOnClickListener(v -> { OverlayNavUtil.backFeedback(v); handleBack(); });
         }
 
         // ── Master switch (header) ──────────────────────────────────────────

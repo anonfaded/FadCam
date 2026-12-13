@@ -70,13 +70,6 @@ public class AboutFragment extends BaseFragment {
         // Initialize views and setup interactions
         initializeViews();
         
-        // Apply theme-specific UI adjustments for Snow Veil theme
-        SharedPreferencesManager sharedPreferencesManager = SharedPreferencesManager.getInstance(requireContext());
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        if ("Snow Veil".equals(currentTheme)) {
-            applySnowVeilThemeToUI(view);
-        }
-        
         return view;
     }
 
@@ -84,7 +77,7 @@ public class AboutFragment extends BaseFragment {
         // Header back button handling (new)
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.dismiss(requireActivity()));
+            back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v));
         }
         ImageView appIcon = view.findViewById(R.id.app_icon);
         TextView appName = view.findViewById(R.id.app_name);
@@ -127,7 +120,7 @@ public class AboutFragment extends BaseFragment {
                     @Override
                     public void updateDrawState(android.text.TextPaint ds) {
                         super.updateDrawState(ds);
-                        ds.setColor(Color.parseColor("#E43C3C"));
+                        ds.setColor(resolveThemeColor(R.attr.fadAccentForeground));
                         ds.setUnderlineText(false);
                     }
                 }, urlStart, urlEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -136,37 +129,15 @@ public class AboutFragment extends BaseFragment {
             }
         }
 
-        int colorHeading = resolveThemeColor(R.attr.colorHeading);
-        int colorButton = resolveThemeColor(R.attr.colorButton);
-        int colorDialog = resolveThemeColor(R.attr.colorDialog);
-        int colorOnPrimary = resolveThemeColor(android.R.attr.textColorPrimary);
-        int colorOnSurface = resolveThemeColor(android.R.attr.textColorSecondary);
-        
-        // Get current theme directly from Constants to ensure consistent theme naming
-        String currentTheme = com.fadcam.SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        
-        // Define theme-specific colors - use theme-specific colors from resources instead of hardcoded values
-        int themeTextColor;
-        if ("Midnight Dusk".equals(currentTheme)) {
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.colorPrimary); // Light purple (#cfbafd)
-        } else if ("Crimson Bloom".equals(currentTheme)) {
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.red_theme_primary); // Red primary color
-        } else if ("Premium Gold".equals(currentTheme)) {
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.gold_theme_primary); // Gold
-        } else if ("Silent Forest".equals(currentTheme)) {
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.silentforest_theme_primary); // Green
-        } else if ("Shadow Alloy".equals(currentTheme)) {
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.shadowalloy_theme_primary); // Silver
-        } else if ("Pookie Pink".equals(currentTheme)) {
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.pookiepink_theme_primary); // Pink
-        } else if ("Snow Veil".equals(currentTheme)) {
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.snowveil_theme_text_primary); // Black
-        } else if ("Faded Night".equals(currentTheme)) {
-            themeTextColor = Color.WHITE; // Default for Faded Night
-        } else {
-            // Default to Crimson Bloom if no matches
-            themeTextColor = ContextCompat.getColor(requireContext(), R.color.red_theme_primary);
-        }
+        int colorHeading = resolveThemeColor(R.attr.fadAccent);
+        int colorPrimaryText = resolveThemeColor(R.attr.fadForegroundPrimary);
+        int colorSecondaryText = resolveThemeColor(R.attr.fadForegroundSecondary);
+        int colorAccent = resolveThemeColor(R.attr.fadAccent);
+        int colorAccentForeground = resolveThemeColor(R.attr.fadAccentForeground);
+        int colorOnAccent = resolveThemeColor(R.attr.fadOnAccent);
+        int colorDialog = resolveThemeColor(R.attr.fadSurface);
+        int colorBorder = resolveThemeColor(R.attr.fadBorder);
+        int themeTextColor = colorPrimaryText;
 
         appIcon.setImageResource(R.mipmap.ic_launcher);
         String displayName = com.fadcam.BuildConfig.LITE_EDITION
@@ -194,7 +165,7 @@ public class AboutFragment extends BaseFragment {
             // Format: "Version Name (versionCode)\npackage.name"
             String versionText = getString(R.string.version_format, versionName) + " (" + versionCode + ")\n" + packageName;
             appVersion.setText(versionText);
-            appVersion.setTextColor(Color.WHITE);
+            appVersion.setTextColor(colorSecondaryText);
         } catch (Exception e) {
             appVersion.setText("");
         }
@@ -203,65 +174,45 @@ public class AboutFragment extends BaseFragment {
         // The text with format markers for highlights and links
         String formattedAppDesc = "";
         
-        // Setup highlight colors that match the theme colors
-        String highlightColorHex;
-        if ("Midnight Dusk".equals(currentTheme)) {
-            highlightColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.colorPrimary)));
-        } else if ("Crimson Bloom".equals(currentTheme)) {
-            highlightColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.red_theme_primary)));
-        } else if ("Premium Gold".equals(currentTheme)) {
-            highlightColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.gold_theme_primary)));
-        } else if ("Silent Forest".equals(currentTheme)) {
-            highlightColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.silentforest_theme_primary)));
-        } else if ("Shadow Alloy".equals(currentTheme)) {
-            highlightColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.shadowalloy_theme_primary)));
-        } else if ("Pookie Pink".equals(currentTheme)) {
-            highlightColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.pookiepink_theme_primary)));
-        } else if ("Snow Veil".equals(currentTheme)) {
-            highlightColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.snowveil_theme_text_primary)));
-        } else {
-            // Faded Night or default
-            highlightColorHex = "#FFFFFF"; // White for Faded Night
-        }
-        
+        // Highlight accents follow the selected theme's accent foreground.
+        String highlightColorHex = String.format("#%06X", (0xFFFFFF & colorAccentForeground));
+
         // Replace any hardcoded color with the theme-specific one
         appDesc = appDesc.replaceAll("#cfbafd", highlightColorHex);
         
         appDescription.setText(Html.fromHtml(appDesc, Html.FROM_HTML_MODE_LEGACY));
-        appDescription.setTextColor(Color.WHITE);
-        checkUpdatesButton.setTextColor(Color.WHITE);
-        checkUpdatesButton.setIconTint(ColorStateList.valueOf(Color.WHITE));
-        checkUpdatesButton.setStrokeColor(ColorStateList.valueOf(colorButton));
+        appDescription.setTextColor(colorPrimaryText);
+        checkUpdatesButton.setTextColor(colorAccentForeground);
+        checkUpdatesButton.setIconTint(ColorStateList.valueOf(colorAccentForeground));
+        checkUpdatesButton.setStrokeColor(ColorStateList.valueOf(colorAccent));
         fadSecInfoCard.setCardBackgroundColor(colorDialog);
-        fadSecInfoCard.setStrokeColor(colorButton);
+        fadSecInfoCard.setStrokeColor(colorBorder);
         TextView fadSecInfoText = fadSecInfoCard.findViewById(R.id.fadsec_info_text);
-        if (fadSecInfoText != null) fadSecInfoText.setTextColor(Color.WHITE);
-        sourceCodeButton.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.gray_button_filled)));
-        sourceCodeButton.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.gray)));
-        sourceCodeButton.setTextColor(Color.WHITE);
-        sourceCodeButton.setIconTint(ColorStateList.valueOf(Color.WHITE));
-        int gold = ContextCompat.getColor(requireContext(), R.color.gold);
-        int black = ContextCompat.getColor(requireContext(), R.color.black);
-        donateButton.setBackgroundTintList(ColorStateList.valueOf(gold));
-        donateButton.setTextColor(black);
-        donateButton.setIconTint(ColorStateList.valueOf(black));
-        emailText.setTextColor(Color.WHITE);
-        discordText.setTextColor(Color.WHITE);
-        if (xText != null) xText.setTextColor(Color.WHITE);
+        if (fadSecInfoText != null) fadSecInfoText.setTextColor(colorPrimaryText);
+        sourceCodeButton.setBackgroundTintList(ColorStateList.valueOf(colorDialog));
+        sourceCodeButton.setStrokeColor(ColorStateList.valueOf(colorBorder));
+        sourceCodeButton.setTextColor(colorPrimaryText);
+        sourceCodeButton.setIconTint(ColorStateList.valueOf(colorPrimaryText));
+        donateButton.setBackgroundTintList(ColorStateList.valueOf(colorAccent));
+        donateButton.setTextColor(colorOnAccent);
+        donateButton.setIconTint(ColorStateList.valueOf(colorOnAccent));
+        emailText.setTextColor(colorAccentForeground);
+        discordText.setTextColor(colorAccentForeground);
+        if (xText != null) xText.setTextColor(colorAccentForeground);
         privacyInfoCard.setCardBackgroundColor(colorDialog);
-        privacyInfoCard.setStrokeColor(colorButton);
+        privacyInfoCard.setStrokeColor(colorBorder);
         LinearLayout privacyHeader = privacyInfoCard.findViewById(R.id.privacy_info_header);
         if (privacyHeader != null) {
             TextView privacyTitle = privacyHeader.findViewById(R.id.privacy_info_title);
-            if (privacyTitle != null) privacyTitle.setTextColor(themeTextColor);
+            if (privacyTitle != null) privacyTitle.setTextColor(colorPrimaryText);
             ImageView expandIcon = privacyHeader.findViewById(R.id.expand_icon);
-            if (expandIcon != null) expandIcon.setColorFilter(themeTextColor);
+            if (expandIcon != null) expandIcon.setColorFilter(colorAccentForeground);
         }
         TextView privacyInfoContent = privacyInfoCard.findViewById(R.id.privacy_info_content);
-        if (privacyInfoContent != null) privacyInfoContent.setTextColor(Color.WHITE);
+        if (privacyInfoContent != null) privacyInfoContent.setTextColor(colorPrimaryText);
         String[] questions = getResources().getStringArray(R.array.questions_array);
         String[] answers = getResources().getStringArray(R.array.answers_array);
-        
+
         // Setup footer text with Palestine and Pakistan flags
         if (tvAboutFooter != null) {
             String footer = "Made with Palestine at FadSec Lab in Pakistan";
@@ -305,44 +256,24 @@ public class AboutFragment extends BaseFragment {
                     @Override
                     public void updateDrawState(android.text.TextPaint ds) {
                         super.updateDrawState(ds);
-                        ds.setColor(Color.parseColor("#E43C3C")); // Red color
+                        ds.setColor(resolveThemeColor(R.attr.fadAccentForeground)); // Red color
                         ds.setUnderlineText(false); // No underline
                     }
                 }, fadSecLabStart, fadSecLabEnd, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             
             tvAboutFooter.setText(spannable);
-            tvAboutFooter.setTextColor(isSnowVeilTheme() ? Color.BLACK : Color.WHITE);
+            tvAboutFooter.setTextColor(colorPrimaryText);
             tvAboutFooter.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
         }
         
-        // Check current theme to determine answers color
-        String currentThemeAnswers = com.fadcam.SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        
-        // Use theme-specific colors for answers
-        String answerColorHex;
-        if ("Midnight Dusk".equals(currentThemeAnswers)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.colorPrimary)));
-        } else if ("Crimson Bloom".equals(currentThemeAnswers)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.red_theme_primary)));
-        } else if ("Premium Gold".equals(currentThemeAnswers)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.gold_theme_primary)));
-        } else if ("Silent Forest".equals(currentThemeAnswers)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.silentforest_theme_primary)));
-        } else if ("Shadow Alloy".equals(currentThemeAnswers)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.shadowalloy_theme_primary)));
-        } else if ("Pookie Pink".equals(currentThemeAnswers)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.pookiepink_theme_primary)));
-        } else if ("Snow Veil".equals(currentThemeAnswers)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.snowveil_theme_text_primary)));
-        } else {
-            answerColorHex = "#FFFFFF"; // White for Faded Night
-        }
-        
+        String answerColorHex = String.format("#%06X", (0xFFFFFF & colorAccentForeground));
         StringBuilder qnaContent = new StringBuilder();
         for (int i = 0; i < questions.length; i++) {
-            qnaContent.append("<b><font color='#FFFFFF'>").append(questions[i]).append("</font></b><br>")
-                    .append("<font color='" + answerColorHex + "'>").append(answers[i]).append("</font><br><br>");
+            qnaContent.append("<b><font color='").append(String.format("#%06X", (0xFFFFFF & colorPrimaryText)))
+                    .append("'>").append(questions[i]).append("</font></b><br>")
+                    .append("<font color='").append(answerColorHex).append("'>").append(answers[i])
+                    .append("</font><br><br>");
         }
         privacyInfoContent.setText(Html.fromHtml(qnaContent.toString(), Html.FROM_HTML_MODE_LEGACY));
         // The source code lives in the main FadCam repository for every flavor (Lite is a
@@ -396,35 +327,10 @@ public class AboutFragment extends BaseFragment {
         String[] questions = getResources().getStringArray(R.array.questions_array);
         String[] answers = getResources().getStringArray(R.array.answers_array);
         
-        // Check current theme to determine answers color
-        String currentTheme = com.fadcam.SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        
-        // Use theme-specific colors for answers
-        String answerColorHex;
-        if ("Midnight Dusk".equals(currentTheme)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.colorPrimary)));
-        } else if ("Crimson Bloom".equals(currentTheme)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.red_theme_primary)));
-        } else if ("Premium Gold".equals(currentTheme)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.gold_theme_primary)));
-        } else if ("Silent Forest".equals(currentTheme)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.silentforest_theme_primary)));
-        } else if ("Shadow Alloy".equals(currentTheme)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.shadowalloy_theme_primary)));
-        } else if ("Pookie Pink".equals(currentTheme)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.pookiepink_theme_primary)));
-        } else if ("Snow Veil".equals(currentTheme)) {
-            answerColorHex = String.format("#%06X", (0xFFFFFF & ContextCompat.getColor(requireContext(), R.color.snowveil_theme_text_primary)));
-        } else {
-            answerColorHex = "#FFFFFF"; // White for Faded Night
-        }
-        
-        // Determine question text color based on theme
-        String questionColorHex = "#FFFFFF"; // Default white for most themes
-        if ("Snow Veil".equals(currentTheme)) {
-            questionColorHex = "#000000"; // Black for Snow Veil theme
-        }
-        
+        int questionColor = resolveThemeColor(R.attr.fadForegroundPrimary);
+        int answerColor = resolveThemeColor(R.attr.fadAccentForeground);
+        String answerColorHex = String.format("#%06X", (0xFFFFFF & answerColor));
+        String questionColorHex = String.format("#%06X", (0xFFFFFF & questionColor));
         StringBuilder qnaContent = new StringBuilder();
         for (int i = 0; i < questions.length; i++) {
             qnaContent.append("<b><font color='").append(questionColorHex).append("'>").append(questions[i]).append("</font></b><br>")
@@ -578,12 +484,7 @@ public class AboutFragment extends BaseFragment {
             TextView messageView = new TextView(requireContext());
             messageView.setText(message);
             
-            // Check if we're using Snow Veil theme
-            String currentTheme = SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-            boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-            
-            // Set text color based on theme
-            messageView.setTextColor(isSnowVeilTheme ? Color.BLACK : Color.WHITE);
+            messageView.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
             
             messageView.setPadding(48, 32, 48, 32);
             messageView.setTextSize(16);
@@ -617,12 +518,7 @@ public class AboutFragment extends BaseFragment {
         }
         messageView.setText(msg);
         
-        // Check if we're using Snow Veil theme
-        String currentTheme = SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-        
-        // Set text color based on theme
-        messageView.setTextColor(isSnowVeilTheme ? Color.BLACK : Color.WHITE);
+        messageView.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
         
         messageView.setPadding(48, 32, 48, 32);
         messageView.setTextSize(16);
@@ -642,10 +538,6 @@ public class AboutFragment extends BaseFragment {
     }
 
     private void showErrorDialog(String message) {
-        // Check if we're using Snow Veil theme
-        String currentTheme = SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-        
         MaterialAlertDialogBuilder builder = themedDialogBuilder(requireContext())
                 .setTitle(getString(R.string.about_dialog_error))
                 .setMessage(message)
@@ -655,10 +547,6 @@ public class AboutFragment extends BaseFragment {
         dialog.setOnShowListener(dialogInterface -> setDialogButtonColors(dialog));
         dialog.show();
         
-        // If using Snow Veil theme, make sure the message text is black
-        if (isSnowVeilTheme && dialog.findViewById(android.R.id.message) instanceof TextView) {
-            ((TextView) dialog.findViewById(android.R.id.message)).setTextColor(Color.BLACK);
-        }
     }
 
     private void openUpdateUrl(String url) {
@@ -674,193 +562,21 @@ public class AboutFragment extends BaseFragment {
     }
 
     private MaterialAlertDialogBuilder themedDialogBuilder(Context context) {
-        // Get current theme
-        SharedPreferencesManager spm = SharedPreferencesManager.getInstance(context);
-        String currentTheme = spm.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        
-        // Select the appropriate dialog theme based on current app theme
-        int dialogTheme;
-        if ("Crimson Bloom".equals(currentTheme)) {
-            dialogTheme = R.style.ThemeOverlay_FadCam_Red_Dialog;
-        } else if ("Faded Night".equals(currentTheme)) {
-            dialogTheme = R.style.ThemeOverlay_FadCam_Amoled_MaterialAlertDialog;
-        } else if ("Snow Veil".equals(currentTheme)) {
-            dialogTheme = R.style.ThemeOverlay_FadCam_SnowVeil_Dialog;
-        } else {
-            dialogTheme = R.style.ThemeOverlay_FadCam_Dialog;
-        }
-        
-        return new MaterialAlertDialogBuilder(context, dialogTheme);
+        return new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_FadCam_Dialog);
     }
-    
-    // Helper method to make dialog buttons white or black based on theme
+
     private void setDialogButtonColors(AlertDialog dialog) {
         if (dialog == null) return;
-        
-        // Check if we're using Snow Veil theme
-        String currentTheme = SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-        
-        // Set button colors based on theme
-        int buttonColor = isSnowVeilTheme ? Color.BLACK : Color.WHITE;
-        
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(buttonColor);
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(buttonColor);
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(buttonColor);
+        int actionColor = resolveThemeColor(R.attr.fadAccentForeground);
+        setButtonColor(dialog, AlertDialog.BUTTON_POSITIVE, actionColor);
+        setButtonColor(dialog, AlertDialog.BUTTON_NEGATIVE, actionColor);
+        setButtonColor(dialog, AlertDialog.BUTTON_NEUTRAL, actionColor);
     }
 
-    // New method to handle Snow Veil theme UI adjustments
-    private void applySnowVeilThemeToUI(View rootView) {
-        // Find all icon views and set them to black for better contrast
-        tintAllIcons(rootView, Color.BLACK);
-        
-        // Ensure all text views have proper contrast
-        ensureTextContrast(rootView);
-        
-        // Apply specific adjustments to MaterialCardViews
-        applySnowVeilToCards(rootView);
-    }
-    
-    private void applySnowVeilToCards(View rootView) {
-        try {
-            // Find MaterialCardViews in the fragment
-            MaterialCardView fadsecInfoCard = rootView.findViewById(R.id.fadsec_info_card);
-            MaterialCardView privacyInfoCard = rootView.findViewById(R.id.privacy_info_card);
-            
-            // Apply Snow Veil theme styles to cards
-            if (fadsecInfoCard != null) {
-                fadsecInfoCard.setCardBackgroundColor(Color.WHITE);
-                fadsecInfoCard.setStrokeColor(Color.LTGRAY);
-                
-                // Find text views inside the card and set color
-                TextView fadsecInfoText = fadsecInfoCard.findViewById(R.id.fadsec_info_text);
-                if (fadsecInfoText != null) {
-                    fadsecInfoText.setTextColor(Color.BLACK);
-                }
-            }
-            
-            if (privacyInfoCard != null) {
-                privacyInfoCard.setCardBackgroundColor(Color.WHITE);
-                privacyInfoCard.setStrokeColor(Color.LTGRAY);
-                
-                // Find views inside the privacy card
-                TextView privacyTitle = privacyInfoCard.findViewById(R.id.privacy_info_title);
-                TextView privacyContent = privacyInfoCard.findViewById(R.id.privacy_info_content);
-                ImageView expandIcon = privacyInfoCard.findViewById(R.id.expand_icon);
-                
-                if (privacyTitle != null) {
-                    privacyTitle.setTextColor(Color.BLACK);
-                }
-                
-                if (privacyContent != null) {
-                    privacyContent.setTextColor(Color.BLACK);
-                }
-                
-                if (expandIcon != null) {
-                    expandIcon.setColorFilter(Color.BLACK);
-                }
-            }
-            
-            // Apply to other UI elements
-            MaterialButton sourceCodeButton = rootView.findViewById(R.id.source_code_button);
-            MaterialButton donateButton = rootView.findViewById(R.id.donate_button);
-            MaterialButton checkUpdatesButton = rootView.findViewById(R.id.check_updates_button);
-            
-            if (sourceCodeButton != null) {
-                sourceCodeButton.setTextColor(Color.WHITE);
-                sourceCodeButton.setIconTint(ColorStateList.valueOf(Color.WHITE));
-                sourceCodeButton.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.gray)));
-                sourceCodeButton.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.gray_button_filled)));
-            }
-            
-            if (donateButton != null) {
-                donateButton.setTextColor(Color.BLACK);
-                donateButton.setIconTint(ColorStateList.valueOf(Color.BLACK));
-            }
-            
-            if (checkUpdatesButton != null) {
-                checkUpdatesButton.setTextColor(Color.BLACK);
-                checkUpdatesButton.setIconTint(ColorStateList.valueOf(Color.BLACK));
-                checkUpdatesButton.setStrokeColor(ColorStateList.valueOf(Color.BLACK));
-            }
-            
-            // Find and apply black tint ONLY to the email icon
-            TextView emailText = rootView.findViewById(R.id.email_text);
-            if (emailText != null) {
-                // For the email icon, use direct approach to set the drawable tint
-                Drawable[] emailDrawables = emailText.getCompoundDrawablesRelative();
-                if (emailDrawables[0] != null) { // Start drawable
-                    Drawable emailIcon = emailDrawables[0].mutate(); // Create a mutable copy
-                    emailIcon.setTint(Color.BLACK);
-                    emailText.setCompoundDrawablesRelativeWithIntrinsicBounds(emailIcon, null, null, null);
-                }
-                emailText.setTextColor(Color.BLACK);
-            }
-            
-        } catch (Exception e) {
-            FLog.e("AboutFragment", "Error applying Snow Veil theme to cards: " + e.getMessage());
+    private void setButtonColor(AlertDialog dialog, int which, int color) {
+        if (dialog.getButton(which) != null) {
+            dialog.getButton(which).setTextColor(color);
         }
-    }
-    
-    private void setTextRecursive(ViewGroup viewGroup, int color) {
-        for (int i = 0; i < viewGroup.getChildCount(); i++) {
-            View child = viewGroup.getChildAt(i);
-            if (child instanceof TextView) {
-                ((TextView) child).setTextColor(color);
-            } else if (child instanceof ViewGroup) {
-                setTextRecursive((ViewGroup) child, color);
-            }
-        }
-    }
-    
-    // Helper method to tint all icons in the view hierarchy
-    private void tintAllIcons(View view, int color) {
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                tintAllIcons(viewGroup.getChildAt(i), color);
-            }
-        } else if (view instanceof ImageView) {
-            // Skip applying tint to the app icon
-            if (view.getId() == R.id.app_icon) {
-                return; // Don't apply tint to app logo
-            }
-            
-            ((ImageView) view).setColorFilter(color);
-        } else if (view instanceof MaterialButton) {
-            MaterialButton button = (MaterialButton) view;
-            if (button.getIcon() != null) {
-                button.setIconTint(ColorStateList.valueOf(color));
-            }
-        }
-    }
-    
-    // Helper method to ensure text has proper contrast
-    private void ensureTextContrast(View view) {
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                ensureTextContrast(viewGroup.getChildAt(i));
-            }
-        } else if (view instanceof TextView) {
-            TextView textView = (TextView) view;
-            // Only override if the text is very light (poor contrast against white)
-            int currentColor = textView.getCurrentTextColor();
-            if (isLightColor(currentColor)) {
-                textView.setTextColor(Color.BLACK);
-            }
-        }
-    }
-    
-    // Helper method to determine if a color is light
-    private boolean isLightColor(int color) {
-        double darkness = 1 - (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255;
-        return darkness < 0.5; // If darkness is less than 0.5, it's a light color
     }
 
-    // Helper method to check if Snow Veil theme is active
-    private boolean isSnowVeilTheme() {
-        String currentTheme = com.fadcam.SharedPreferencesManager.getInstance(requireContext()).sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        return "Snow Veil".equals(currentTheme);
-    }
 }

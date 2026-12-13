@@ -455,11 +455,6 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
                 );
             }
         }
-        View divider = view.findViewById(R.id.picker_title_divider);
-        if (divider != null) {
-            divider.setAlpha(0f);
-            divider.animate().alpha(1f).setDuration(260).start();
-        }
         LinearLayout containerLayout = view.findViewById(
             R.id.picker_list_container
         );
@@ -874,7 +869,7 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
             if (switchRow != null && swc != null && switchLabel != null) {
                 FLog.d("PickerBottomSheet", "DEBUG: Setting up switch with title: " + switchTitle + ", state: " + switchState);
                 switchRow.setVisibility(View.VISIBLE);
-                if (switchDivider != null && !items.isEmpty()) switchDivider.setVisibility(View.VISIBLE);
+                if (switchDivider != null && (sliderMode || !items.isEmpty())) switchDivider.setVisibility(View.VISIBLE);
                 switchLabel.setText(switchTitle);
                 swc.setChecked(switchState);
                 boolean swEnabled = getArguments().getBoolean(ARG_SWITCH_ENABLED, true);
@@ -962,6 +957,9 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
                         row.setBackgroundResource(
                             R.drawable.settings_home_row_bg
                         );
+                        // The tinted background carries the danger wash; drop the shared
+                        // foreground ripple so the row does not ripple twice.
+                        row.setForeground(null);
                         // overlay red tint for danger row
                         row.getBackground().mutate();
                         row.setBackgroundTintList(
@@ -1167,13 +1165,15 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
                 if (item.disabled != null && item.disabled) {
                     row.setEnabled(false);
                     row.setAlpha(0.5f);
-                    tvTitle.setTextColor(0xFFAAAAAA);
-                    tvSubtitle.setTextColor(0xFF777777);
+                    int disabled = com.fadcam.theme.FadCamThemeRegistry.color(
+                            getContext(), R.attr.fadForegroundDisabled);
+                    tvTitle.setTextColor(disabled);
+                    tvSubtitle.setTextColor(disabled);
                     if (leadingSymbol != null) {
-                        leadingSymbol.setTextColor(0xFFAAAAAA);
+                        leadingSymbol.setTextColor(disabled);
                     }
                     if (leadingIcon != null) {
-                        leadingIcon.setColorFilter(0xFFAAAAAA);
+                        leadingIcon.setColorFilter(disabled);
                     }
                 }
 
@@ -1290,24 +1290,19 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
                 }); 
                 } // end if (!infoMode)
                 containerLayout.addView(row);
-                // Add divider between rows replicating settings group style
+                // One full-width divider between rows. Rows are transparent (the card paints
+                // the surface), so this is the only line at a boundary — an inset divider next
+                // to the card fill used to read as a second, padded line.
                 if (index < last) {
                     View rowDivider = new View(view.getContext());
                     LinearLayout.LayoutParams lp =
                         new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,
-                            1
+                            dp(1)
                         );
-                    // Divider margins match row's horizontal padding (14dp start, 12dp end)
-                    // No vertical margins - rows provide spacing through their padding
-                    lp.setMargins(
-                        dp(14),
-                        0,
-                        dp(12),
-                        0
-                    );
                     rowDivider.setLayoutParams(lp);
-                    rowDivider.setBackgroundColor(0xFF262626);
+                    rowDivider.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                            requireContext(), R.attr.fadDivider));
                     containerLayout.addView(rowDivider);
                 }
                 index++;
@@ -1355,8 +1350,6 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
         applyInitialDateFormatDependency();
         applyInitialArabicDateFormatDependency();
 
-        // Apply Snow Veil theme text color fixes for dark backgrounds
-        applySnowVeilThemeTextFixes(view);
     }
 
     private int dp(int value) {
@@ -1726,94 +1719,6 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
     private int adjustAlpha(int color, int alpha) {
         int safeAlpha = Math.max(0, Math.min(255, alpha));
         return Color.argb(safeAlpha, Color.red(color), Color.green(color), Color.blue(color));
-    }
-
-    /**
-     * Apply Snow Veil theme text color fixes for dark backgrounds in bottom pickers
-     */
-    private void applySnowVeilThemeTextFixes(View view) {
-        try {
-            // Check if we're using Snow Veil theme
-            if (getContext() == null) return;
-
-            String currentTheme =
-                com.fadcam.SharedPreferencesManager.getInstance(
-                    getContext()
-                ).sharedPreferences.getString(
-                    com.fadcam.Constants.PREF_APP_THEME,
-                    com.fadcam.Constants.DEFAULT_APP_THEME
-                );
-
-            if (!"Snow Veil".equals(currentTheme)) return;
-
-            // Fix text colors for Snow Veil theme on dark backgrounds
-            // The picker has dark areas where we need white text instead of black
-
-            // Fix slider labels and values (exposure compensation numbers)
-            TextView sliderValue = view.findViewById(R.id.picker_slider_value);
-            TextView minusButton = view.findViewById(R.id.picker_slider_minus);
-            TextView plusButton = view.findViewById(R.id.picker_slider_plus);
-
-            if (sliderValue != null) {
-                sliderValue.setTextColor(android.graphics.Color.WHITE);
-            }
-            if (minusButton != null) {
-                minusButton.setTextColor(android.graphics.Color.WHITE);
-            }
-            if (plusButton != null) {
-                plusButton.setTextColor(android.graphics.Color.WHITE);
-            }
-
-            // Fix switch label (Lock AE text)
-            TextView switchLabel = view.findViewById(R.id.picker_switch_label);
-            if (switchLabel != null) {
-                switchLabel.setTextColor(android.graphics.Color.WHITE);
-            }
-
-            // Fix helper text at bottom
-            TextView helperText = view.findViewById(R.id.picker_helper);
-            if (helperText != null) {
-                helperText.setTextColor(
-                    android.graphics.Color.parseColor("#E0E0E0")
-                ); // Light gray for better readability
-            }
-
-            // Fix any other text views in the picker that might be black on dark background
-            fixTextViewsRecursively(view);
-        } catch (Exception e) {
-            // Silently handle any errors to avoid crashes
-            FLog.w(
-                "PickerBottomSheet",
-                "Error applying Snow Veil theme fixes",
-                e
-            );
-        }
-    }
-
-    /**
-     * Recursively fix text colors in Snow Veil theme for dark backgrounds
-     */
-    private void fixTextViewsRecursively(View view) {
-        if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                fixTextViewsRecursively(group.getChildAt(i));
-            }
-        } else if (view instanceof TextView) {
-            TextView textView = (TextView) view;
-            // Check if this TextView has black text (which would be unreadable on dark background)
-            int currentColor = textView.getCurrentTextColor();
-            if (
-                currentColor == android.graphics.Color.BLACK ||
-                currentColor == android.graphics.Color.parseColor("#000000") ||
-                (android.graphics.Color.red(currentColor) < 50 &&
-                    android.graphics.Color.green(currentColor) < 50 &&
-                    android.graphics.Color.blue(currentColor) < 50)
-            ) {
-                // This is dark text, make it white for Snow Veil theme
-                textView.setTextColor(android.graphics.Color.WHITE);
-            }
-        }
     }
 
     @Override

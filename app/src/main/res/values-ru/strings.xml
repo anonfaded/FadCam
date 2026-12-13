@@ -2167,7 +2167,7 @@
     <string name="cloud_streaming_title">Облачная трансляция</string>
 
     <!-- Digital Forensics Preview -->
-    <string name="digital_forensics_preview_subtitle">Симуляция наложения предпросмотра, чтобы пользователи понимали метки, уверенность и кадрирование улик.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics основана на Motion Lab. Motion Lab следит за камерой на предмет движения, а Digital Forensics добавляет ИИ на устройстве, который распознаёт людей и объекты. Предпросмотр показывает, что обнаружено и насколько уверенно. Если Motion Lab и сбор доказательств включены, каждое событие сохраняется вместе с доказательным снимком в галерее доказательств на вкладке Lab, даже если исходное видео позже перемещено или удалено.</string>
     <string name="digital_forensics_preview_title">Живой предпросмотр обнаружений</string>
 
     <!-- E2E Encryption -->
@@ -3401,4 +3401,6 @@
     <string name="shape_picker_triangle">Треугольник</string>
     <string name="remote_excellent">Отлично</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (По умолчанию)</string>
+    <string name="motion_lab_preview_title">Предпросмотр движения в реальном времени</string>
+    <string name="motion_lab_preview_description">Motion Lab смотрит за камерой в реальном времени и анализирует каждый кадр на наличие движения. Сама трансляция не сохраняется и не записывается в видеофайл. Если движение достаточно сильное, FadCam может автоматически начать запись и поставить её на паузу, когда движение прекратится. Ничего не сохраняется, пока этот триггер не сработает.</string>
 </resources>

@@ -2,14 +2,14 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/watermark_preview_bg"
+    android:background="@drawable/preview_card_bg"
     android:padding="14dp">
 
     <TextView
         android:id="@+id/text_watermark_preview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@android:color/white"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textSize="14sp"
         android:textStyle="bold"
         android:lineSpacingMultiplier="1.3"

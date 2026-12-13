@@ -56,12 +56,22 @@ public class ShortcutsSettingsFragment extends Fragment {
         initImagePicker();
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.dismiss(requireActivity()));
+            back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v));
         }
 
         TextView helper = view.findViewById(R.id.shortcuts_helper);
         if (helper != null) {
-            helper.setText(getString(R.string.shortcuts_helper_text));
+            // The MacroDroid template belongs to the footer, not as a separate floating row.
+            android.text.SpannableString footer = new android.text.SpannableString(
+                    getString(R.string.shortcuts_helper_text)
+                            + "\n\n"
+                            + getString(R.string.shortcuts_macrodroid_template));
+            android.text.util.Linkify.addLinks(footer, android.text.util.Linkify.WEB_URLS);
+            helper.setText(footer);
+            helper.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
+            helper.setLinkTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadAccentForeground));
+            helper.setHighlightColor(android.graphics.Color.TRANSPARENT);
         }
         // Ensure dynamic shortcuts reflect current customization when opening screen
         try {

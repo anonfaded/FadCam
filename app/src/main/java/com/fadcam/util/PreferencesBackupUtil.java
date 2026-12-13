@@ -251,6 +251,20 @@ public final class PreferencesBackupUtil {
                 FLog.w(TAG, "Unsupported import type for key: " + key);
             }
         }
+        // Normalise imported appearance values without changing the documented stored format.
+        String importedTheme = sp.getString(Constants.PREF_APP_THEME, null);
+        if (importedTheme != null) {
+            editor.putString(
+                    Constants.PREF_APP_THEME,
+                    com.fadcam.theme.FadCamTheme.canonicalPreferenceValue(importedTheme));
+        }
+        // Legacy backups may contain a clock colour but no provenance mode. Preserve the
+        // visible colour as an explicit override rather than silently rewriting it.
+        if (!sp.contains("clock_card_color_mode") && !root.has("clock_card_color_mode")) {
+            editor.putString("clock_card_color_mode",
+                    (sp.contains("clock_card_color") || root.has("clock_card_color"))
+                            ? "custom" : "theme");
+        }
         editor.apply();
     }
 

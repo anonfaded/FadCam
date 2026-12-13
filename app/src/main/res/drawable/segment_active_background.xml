@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <gradient
-        android:angle="90"
-        android:startColor="#8E0000"
-        android:endColor="#FF5252" />
-    <corners android:radius="14dp" />
-</shape>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="3dp"
+    android:insetTop="3dp"
+    android:insetRight="3dp"
+    android:insetBottom="3dp">
+    <shape android:shape="rectangle">
+        <solid android:color="?attr/fadAccent" />
+        <corners android:radius="9dp" />
+    </shape>
+</inset>

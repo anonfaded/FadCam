@@ -1299,7 +1299,7 @@
     <string name="forensics_timeline_label">Ajajooneline positsioon</string>
     <string name="forensics_copy_done">Tõendi üksikasjad kopeeritud</string>
     <string name="digital_forensics_preview_title">Otsetuvastuse eelvaade</string>
-    <string name="digital_forensics_preview_subtitle">Simuleeritud ülekatte eelvaade, et kasutajad mõistaksid silte, usaldusväärsust ja tõendite raamimist.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics põhineb Motion Labil. Motion Lab jälgib kaamerat liikumise suhtes ja Digital Forensics lisab seadmes oleva AI, mis tunneb ära inimesi ja objekte. Eelvaade näitab, mida tuvastatakse ja kui kindel see on. Kui Motion Lab ja tõendite kogumine on sees, salvestatakse iga sündmus koos tõendusfotoga Lab-vahekaardi tõendite galeriisse, isegi kui algne video hiljem liigutatakse või kustutatakse.</string>
     <string name="settings_watermark_subtitle">Brändi ülekatte režiim</string>
     <string name="prefs_import_export_title">Import / Eksport</string>
     <string name="prefs_import_export_subtitle">Varunda, taasta, lähtesta</string>
@@ -2738,4 +2738,6 @@ Igavesti sinu.</string>
     <string name="shape_picker_triangle">Kolmnurk</string>
     <string name="remote_excellent">Suurepärane</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (vaikimisi)</string>
+    <string name="motion_lab_preview_title">Liikumise reaalajas eelvaade</string>
+    <string name="motion_lab_preview_description">Motion Lab jälgib kaamerat reaalajas ja analüüsib liikumise leidmiseks igat kaadrit. Eelvaadet ennast ei salvestata ega kirjutata videofaili. Piisava liikumise tuvastamisel võib FadCam automaatselt salvestama hakata ja liikumise lakkamisel pausile minna. Midagi ei salvestata, kui see käivitaja ei rakendu.</string>
 </resources>

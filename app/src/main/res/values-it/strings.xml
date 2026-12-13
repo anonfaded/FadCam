@@ -1305,7 +1305,7 @@
     <string name="forensics_timeline_label">Posizione timeline</string>
     <string name="forensics_copy_done">Dettagli prova copiati</string>
     <string name="digital_forensics_preview_title">Anteprima rilevazione live</string>
-    <string name="digital_forensics_preview_subtitle">Anteprima overlay simulata</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics si basa su Motion Lab. Motion Lab osserva la fotocamera per rilevare il movimento e Digital Forensics aggiunge l’IA sul dispositivo che riconosce persone e oggetti. L’anteprima mostra cosa viene rilevato e con quale livello di sicurezza. Se Motion Lab e la raccolta prove sono attivi, ogni evento viene salvato con una foto di prova nella Galleria prove nella scheda Lab, anche se il video originale viene spostato o eliminato in seguito.</string>
     <string name="settings_watermark_subtitle">Modalità overlay marchio</string>
     <string name="prefs_import_export_title">Importa / Esporta</string>
     <string name="prefs_import_export_subtitle">Backup, ripristino, reset</string>
@@ -2719,4 +2719,6 @@ Tue per sempre.</string>
     <string name="shape_picker_triangle">Triangolo</string>
     <string name="remote_excellent">Eccellente</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (predefinito)</string>
+    <string name="motion_lab_preview_title">Anteprima movimento in tempo reale</string>
+    <string name="motion_lab_preview_description">Motion Lab osserva la fotocamera in tempo reale e analizza ogni fotogramma alla ricerca di movimento. L’anteprima stessa non viene salvata né scritta in un file video. Se viene rilevato movimento sufficiente, FadCam può avviare automaticamente una registrazione e metterla in pausa quando il movimento si ferma. Nulla viene salvato finché quel trigger non scatta.</string>
 </resources>

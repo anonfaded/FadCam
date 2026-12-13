@@ -5,7 +5,7 @@
     android:id="@+id/constraint_layout_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="?attr/fadBackground"
     tools:context=".ui.TrashFragment">
 
     <!-- Fixed Header -->
@@ -19,7 +19,7 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
+        android:background="@drawable/header_bar_solid_bg"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -30,7 +30,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/watch_back_desc"
-            app:tint="@android:color/white"/>
+            app:tint="?attr/fadForegroundPrimary"/>
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -44,7 +44,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="start|center_vertical"
                 android:text="@string/trash_fragment_title_text"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -60,14 +60,14 @@
                     android:layout_width="12dp"
                     android:layout_height="12dp"
                     android:src="@drawable/ic_stat_playback"
-                    app:tint="#CCFFFFFF" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
                 <TextView
                     android:id="@+id/text_trash_stat_videos"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
-                    android:textColor="#CCFFFFFF"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     tools:text="5" />
@@ -77,14 +77,14 @@
                     android:layout_height="12dp"
                     android:layout_marginStart="10dp"
                     android:src="@drawable/ic_photo"
-                    app:tint="#CCFFFFFF" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
                 <TextView
                     android:id="@+id/text_trash_stat_evidence"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
-                    android:textColor="#CCFFFFFF"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     tools:text="2" />
@@ -94,14 +94,14 @@
                     android:layout_height="12dp"
                     android:layout_marginStart="10dp"
                     android:src="@drawable/database_24px"
-                    app:tint="#CCFFFFFF" />
+                    app:tint="?attr/fadForegroundSecondary" />
 
                 <TextView
                     android:id="@+id/text_trash_stat_size"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
-                    android:textColor="#CCFFFFFF"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     tools:text="256 MB" />
@@ -118,7 +118,7 @@
                 android:padding="2dp"
                 android:src="@drawable/ic_settings"
                 android:contentDescription="@string/trash_menu_auto_delete_settings"
-                app:tint="@android:color/white"
+                app:tint="?attr/fadForegroundPrimary"
                 android:background="?attr/selectableItemBackgroundBorderless"/>
             <FrameLayout
                 android:id="@+id/action_select_all_container"
@@ -138,7 +138,7 @@
                     android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    app:tint="?attr/homeRailAccent"
+                    app:tint="@android:color/white"
                     android:visibility="invisible" />
             </FrameLayout>
         </FrameLayout>
@@ -161,9 +161,9 @@
         <androidx.cardview.widget.CardView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            app:cardBackgroundColor="?attr/colorTopBar">
+            app:cardCornerRadius="@dimen/fad_corner_radius"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="?attr/fadSurface">
 
             <HorizontalScrollView
                 android:layout_width="wrap_content"
@@ -172,10 +172,10 @@
                 android:overScrollMode="never"
                 android:requiresFadingEdge="horizontal"
                 android:fadingEdgeLength="24dp"
-                android:paddingStart="8dp"
-                android:paddingTop="4dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="4dp">
+                android:paddingStart="4dp"
+                android:paddingTop="1dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="1dp">
 
                 <com.google.android.material.chip.ChipGroup
                     android:layout_width="wrap_content"
@@ -215,8 +215,10 @@
         android:id="@+id/recycler_view_trash_items"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:layout_marginBottom="8dp"
+        android:paddingTop="4dp"
+        android:clipToPadding="false"
         android:scrollbars="none"
         app:layout_constraintTop_toBottomOf="@id/trash_filter_scroll"
         app:layout_constraintBottom_toTopOf="@id/trash_actions_layout"
@@ -242,7 +244,7 @@
             android:layout_width="72dp"
             android:layout_height="72dp"
             android:src="@drawable/ic_no_videos"
-            app:tint="#80FFFFFF"
+            app:tint="?attr/fadForegroundTertiary"
             android:contentDescription="@string/trash_empty_icon_description"
             android:layout_marginBottom="12dp"/>
 
@@ -252,7 +254,7 @@
             android:layout_height="wrap_content"
             android:text="@string/trash_empty_text"
             android:textSize="18sp"
-            android:textColor="#80FFFFFF" />
+            android:textColor="?attr/fadForegroundTertiary" />
 
     </LinearLayout>
 
@@ -277,7 +279,6 @@
             android:paddingEnd="12dp"
             android:paddingTop="12dp"
             android:paddingBottom="12dp"
-            android:background="@drawable/bg_trash_toggle_row"
             android:clickable="true"
             android:focusable="true">
             <LinearLayout
@@ -295,7 +296,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/trash_show_in_settings_desc"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="11sp"
                     android:layout_marginTop="2dp"/>
             </LinearLayout>
@@ -308,6 +309,11 @@
                 android:focusable="true"/>
         </LinearLayout>
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/fadDivider" />
+
         <!-- Auto-delete information text -->
         <TextView
             android:id="@+id/tvAutoDeleteInfo"
@@ -319,42 +325,49 @@
             android:layout_marginBottom="8dp"
             android:gravity="center_horizontal"
             tools:text="Items are automatically deleted after 30 days."
-            android:textAppearance="@style/TextAppearance.MaterialComponents.Caption" />
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Caption"
+            android:textColor="?attr/fadForegroundSecondary" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="8dp">
+            android:paddingStart="14dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="12dp">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_restore_selected"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/universal_restore"
+                app:cornerRadius="@dimen/fad_corner_radius"
                 android:layout_marginEnd="4dp"/>
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_delete_selected_permanently"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/universal_delete"
+                app:cornerRadius="@dimen/fad_corner_radius"
                 android:textColor="@color/colorError"
                 app:strokeColor="@color/colorError"
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"/>
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_empty_all_trash"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/trash_button_empty_all_action"
+                app:cornerRadius="@dimen/fad_corner_radius"
                 android:textColor="@color/colorError"
                 android:layout_marginStart="4dp"/>
         </LinearLayout>

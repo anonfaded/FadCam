@@ -36,13 +36,13 @@
             android:text="@string/app_icon_dialog_title"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="#E43C3C"
+            android:textColor="?attr/fadForegroundPrimary"
             android:gravity="center" />
 
         <View
             android:layout_width="80dp"
             android:layout_height="2dp"
-            android:background="#FFFFFF"
+            android:background="?attr/fadAccent"
             android:layout_marginBottom="16dp"
             android:layout_gravity="center_horizontal" />
 
@@ -56,7 +56,7 @@
             android:text="@string/app_icon_description"
             android:textSize="14sp"
             android:gravity="center"
-            android:textColor="#CCCCCC" />
+            android:textColor="?attr/fadForegroundSecondary" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/icon_grid_recycler_view"

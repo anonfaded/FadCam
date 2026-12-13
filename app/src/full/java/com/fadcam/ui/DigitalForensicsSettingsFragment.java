@@ -46,7 +46,7 @@ public class DigitalForensicsSettingsFragment extends Fragment {
 
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.popLevel(requireActivity()));
+            back.setOnClickListener(v -> { OverlayNavUtil.backFeedback(v); OverlayNavUtil.popLevel(requireActivity()); });
         }
 
         valueStatus = view.findViewById(R.id.value_df_status);

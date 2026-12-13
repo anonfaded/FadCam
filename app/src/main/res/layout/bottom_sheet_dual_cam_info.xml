@@ -41,7 +41,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#404040"
+        android:background="?attr/fadDivider"
         android:layout_marginBottom="12dp" />
 
     <!-- Info Card -->
@@ -50,6 +50,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:paddingTop="8dp"
         android:paddingBottom="8dp">
 
@@ -68,14 +69,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/dual_cam_info_device_label"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="13sp" />
             <TextView
                 android:id="@+id/info_device_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textStyle="bold"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -96,14 +97,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/dual_cam_info_processor_label"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="13sp" />
             <TextView
                 android:id="@+id/info_processor_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textStyle="bold"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -124,14 +125,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/dual_cam_info_android_label"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="13sp" />
             <TextView
                 android:id="@+id/info_android_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textStyle="bold"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -152,14 +153,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/dual_cam_info_api_label"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="13sp" />
             <TextView
                 android:id="@+id/info_api_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textStyle="bold"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -180,14 +181,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/dual_cam_info_concurrent_label"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="13sp" />
             <TextView
                 android:id="@+id/info_concurrent_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textStyle="bold"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -219,7 +220,7 @@
             android:id="@+id/info_reason"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#FFBBBBBB"
+            android:textColor="?attr/fadForegroundSecondary"
             android:textSize="12sp"
             android:lineSpacingMultiplier="1.3"
             android:visibility="gone"
@@ -238,7 +239,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/dual_cam_info_unsupported_explanation"
-            android:textColor="#FFBBBBBB"
+            android:textColor="?attr/fadForegroundSecondary"
             android:textSize="12sp"
             android:lineSpacingMultiplier="1.3"
             android:layout_marginBottom="12dp" />
@@ -256,7 +257,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/dual_cam_info_devices_explanation"
-            android:textColor="#FFBBBBBB"
+            android:textColor="?attr/fadForegroundSecondary"
             android:textSize="12sp"
             android:lineSpacingMultiplier="1.3" />
     </LinearLayout>

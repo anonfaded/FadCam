@@ -102,7 +102,8 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="12dp"
-        android:background="@drawable/settings_group_card_bg">
+        android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -135,7 +136,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/mini_app_info_discord"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:textSize="12sp"
             android:layout_marginStart="36dp" />
 

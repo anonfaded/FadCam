@@ -19,18 +19,17 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="?attr/colorTopBar"
-        android:elevation="11dp"
+        android:elevation="0dp"
         android:outlineProvider="none"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <FrameLayout
+    <com.fadcam.ui.widgets.BottomRoundedFrameLayout
         android:id="@+id/fragment_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?android:attr/colorBackground"
-        android:clipToOutline="true"
+        android:background="?attr/fadBackground"
         android:focusable="false"
         android:clipToPadding="false"
         android:clipChildren="false"
@@ -99,7 +98,7 @@
             app:itemPaddingBottom="@dimen/home_rail_dock_item_padding"
             app:itemPaddingTop="@dimen/home_rail_dock_item_padding"
             app:itemTextColor="@color/bottom_nav_item_color"
-            app:labelVisibilityMode="unlabeled"
+            app:labelVisibilityMode="selected"
             app:menu="@menu/bottom_nav_menu"
             app:menuGravity="center" />
         <!-- Lite compact dock (enhanced duplicate; drives the hidden nav above) -->
@@ -264,7 +263,7 @@
     android:clickable="true"
     android:focusable="true"
     android:focusableInTouchMode="true"
-        android:background="?android:colorBackground"
+        android:background="?attr/fadBackground"
         android:elevation="10dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -335,9 +335,13 @@ public class MiniAppsReorderBottomSheet extends BottomSheetDialogFragment {
             // Divider between rows (matches the sidebar's divider color)
             if (i < order.size() - 1) {
                 View divider = new View(requireContext());
+                // 1dp, full width: rows are transparent now, so this is the only line.
+                int dividerHeight = Math.max(1,
+                        Math.round(getResources().getDisplayMetrics().density));
                 divider.setLayoutParams(new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, 1));
-                divider.setBackgroundColor(0xFF262626);
+                        ViewGroup.LayoutParams.MATCH_PARENT, dividerHeight));
+                divider.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadDivider));
                 listContainer.addView(divider);
             }
         }

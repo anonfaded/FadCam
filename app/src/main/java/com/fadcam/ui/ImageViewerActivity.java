@@ -94,24 +94,14 @@ public class ImageViewerActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        SharedPreferencesManager spm = SharedPreferencesManager.getInstance(this);
-        String savedTheme = spm.sharedPreferences.getString(
-                Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME
-        );
-        if ("Crimson Bloom".equals(savedTheme)) {
-            setTheme(R.style.Theme_FadCam_Red);
-        } else if ("Faded Night".equals(savedTheme)) {
-            setTheme(R.style.Theme_FadCam_Amoled);
-        } else {
-            setTheme(R.style.Base_Theme_FadCam);
-        }
+        com.fadcam.theme.FadCamThemeRegistry.apply(this);
         super.onCreate(savedInstanceState);
         enableEdgeToEdge();
         setContentView(R.layout.activity_image_viewer);
 
         ImageView back = findViewById(R.id.imageViewerBack);
         ImageView more = findViewById(R.id.imageViewerMore);
+        ImageView actions = findViewById(R.id.imageViewerActions);
         ZoomableImageView imageView = findViewById(R.id.imageViewerImage);
         TextView metaView = findViewById(R.id.imageViewerMeta);
         topDock = findViewById(R.id.imageViewerTopDock);
@@ -145,6 +135,9 @@ public class ImageViewerActivity extends AppCompatActivity {
         }
         if (more != null) {
             more.setOnClickListener(v -> showInfoSheet(uri));
+        }
+        if (actions != null) {
+            actions.setOnClickListener(v -> showContentActions(v, uri));
         }
 
         Glide.with(this)
@@ -312,6 +305,35 @@ public class ImageViewerActivity extends AppCompatActivity {
                 confidence,
                 when
         );
+    }
+
+    /**
+     * Opens the same file menu used by the Records tab while the photo is on screen.
+     * Info keeps the forensic evidence sheet that this viewer already uses.
+     */
+    private void showContentActions(@NonNull View anchor, @NonNull Uri uri) {
+        VideoItem.Category category = VideoItem.Category.UNKNOWN;
+        if (itemCategory != null) {
+            try {
+                category = VideoItem.Category.valueOf(itemCategory);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        String name = itemDisplayName != null ? itemDisplayName : uri.getLastPathSegment();
+        VideoItem item = new VideoItem(
+                uri,
+                name != null ? name : "",
+                0L,
+                System.currentTimeMillis(),
+                category,
+                VideoItem.MediaType.IMAGE);
+        RecordsAdapter.showVideoActionsSheet(this, item, (actionId, actionItem) ->
+                RecordsAdapter.handleViewerFileAction(
+                        this,
+                        actionItem,
+                        actionId,
+                        () -> finish(),
+                        () -> showInfoSheet(uri)));
     }
 
     private void showInfoSheet(@NonNull Uri snapshotUri) {

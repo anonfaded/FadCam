@@ -70,7 +70,7 @@ public class AppearanceSettingsFragment extends Fragment {
         View backBtn = view.findViewById(R.id.back_button);
         if (backBtn != null) {
             backBtn.setOnClickListener(v ->
-                OverlayNavUtil.dismiss(getActivity())
+                OverlayNavUtil.dismissWithBackFeedback(getActivity(), v)
             );
         }
         // -------------- Update End for this method(onViewCreated)-----------
@@ -86,7 +86,7 @@ public class AppearanceSettingsFragment extends Fragment {
                 Constants.PREF_APP_THEME,
                 Constants.DEFAULT_APP_THEME
             );
-        value.setText(currentTheme);
+        value.setText(com.fadcam.theme.FadCamTheme.resolve(currentTheme).displayName());
         row.setOnClickListener(v -> showThemePicker(value));
     }
 
@@ -96,144 +96,54 @@ public class AppearanceSettingsFragment extends Fragment {
                 resultKey,
                 this,
                 (k, b) -> {
-                    if (
-                        b.containsKey(
-                            com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID
-                        )
-                    ) {
-                        String id = b.getString(
-                            com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID
-                        );
-                        if (id != null) {
-                            // Persist immediately
-                            sharedPreferencesManager.sharedPreferences
-                                .edit()
-                                .putString(Constants.PREF_APP_THEME, id)
-                                .putBoolean(
-                                    "reopen_appearance_after_theme",
-                                    true
-                                )
-                                .putBoolean(
-                                    "reopen_theme_sheet_after_theme",
-                                    true
-                                )
-                                .apply();
-                            // Update visible value text now
-                            value.setText(id);
-                            // Defer activity recreate until after sheet dismissal animation finishes to preserve
-                            // correct checkmark animation & keep user on Appearance screen.
-                            View root = getView();
-                            if (root != null) {
-                                root.postDelayed(
-                                    () -> {
-                                        if (!isAdded()) return; // fragment no longer attached
-                                        if (
-                                            getActivity() instanceof
-                                            MainActivity
-                                        ) {
-                                            ((MainActivity) requireActivity()).applyThemeFromSettings(
-                                                id
-                                            );
-                                        }
-                                    },
-                                    260
-                                ); // picker uses 160ms dismiss delay; add buffer
-                            }
-                        }
+                    if (b == null || !b.containsKey(
+                            com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID)) {
+                        return;
                     }
-                }
-            );
-        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items =
-            new java.util.ArrayList<>();
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Crimson Bloom",
-                getString(R.string.theme_red),
-                null,
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.red_theme_primary
-                )
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Midnight Dusk",
-                "Midnight Dusk",
-                null,
-                ContextCompat.getColor(requireContext(), R.color.gray)
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Faded Night",
-                "Faded Night",
-                null,
-                ContextCompat.getColor(requireContext(), R.color.amoled_surface)
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Premium Gold",
-                getString(R.string.theme_gold),
-                null,
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.gold_theme_primary
-                )
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Silent Forest",
-                getString(R.string.theme_silentforest),
-                null,
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.silentforest_theme_primary
-                )
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Shadow Alloy",
-                getString(R.string.theme_shadowalloy),
-                null,
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.shadowalloy_theme_primary
-                )
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Pookie Pink",
-                getString(R.string.theme_pookiepink),
-                null,
-                ContextCompat.getColor(
-                    requireContext(),
-                    R.color.pookiepink_theme_primary
-                )
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                "Snow Veil",
-                getString(R.string.theme_snowveil),
-                null,
-                Color.WHITE
-            )
-        );
-        String currentTheme =
-            sharedPreferencesManager.sharedPreferences.getString(
+                    String raw = b.getString(
+                            com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID);
+                    com.fadcam.theme.FadCamTheme theme =
+                            com.fadcam.theme.FadCamTheme.resolve(raw);
+                    // Persist the canonical historical name for backup/downgrade compatibility.
+                    sharedPreferencesManager.sharedPreferences.edit()
+                            .putString(Constants.PREF_APP_THEME, theme.displayName())
+                            .putBoolean("reopen_appearance_after_theme", true)
+                            .putBoolean("reopen_theme_sheet_after_theme", true)
+                            .apply();
+                    value.setText(theme.displayName());
+                    View root = getView();
+                    if (root != null) {
+                        root.postDelayed(() -> {
+                            if (!isAdded()) return;
+                            if (getActivity() instanceof MainActivity) {
+                                ((MainActivity) requireActivity()).applyThemeFromSettings(
+                                        theme.displayName());
+                            }
+                        }, 260);
+                    }
+                });
+
+        String stored = sharedPreferencesManager.sharedPreferences.getString(
                 Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME
-            );
+                Constants.DEFAULT_APP_THEME);
+        com.fadcam.theme.FadCamTheme selected =
+                com.fadcam.theme.FadCamTheme.resolve(stored);
+        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items =
+                new java.util.ArrayList<>();
+        for (com.fadcam.theme.FadCamTheme theme : com.fadcam.theme.FadCamTheme.values()) {
+            items.add(new com.fadcam.ui.picker.OptionItem(
+                    theme.displayName(),
+                    theme.displayName(),
+                    null,
+                    null,
+                    theme.previewRes()
+            ));
+        }
         com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
             com.fadcam.ui.picker.PickerBottomSheetFragment.newInstanceGradient(
                 getString(R.string.settings_option_theme),
                 items,
-                currentTheme,
+                selected.displayName(),
                 resultKey,
                 getString(R.string.helper_theme_option),
                 true

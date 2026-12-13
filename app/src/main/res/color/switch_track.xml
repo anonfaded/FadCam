@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Disabled state -->
-    <item android:state_enabled="false" android:color="#33212121"/>
-    <!-- Checked/on state (use custom switch track color) -->
-    <item android:state_checked="true" android:color="?attr/colorSwitchTrack"/>
-    <!-- Default/off state (semi-transparent gray) -->
-    <item android:color="#33757575"/>
+    <item android:color="?attr/fadBorder" android:state_enabled="false"/>
+    <item android:color="?attr/fadAccent" android:state_checked="true"/>
+    <item android:color="?attr/fadSurfaceElevated"/>
 </selector>

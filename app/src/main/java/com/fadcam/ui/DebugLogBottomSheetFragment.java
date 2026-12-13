@@ -103,6 +103,7 @@ public class DebugLogBottomSheetFragment extends BottomSheetDialogFragment {
         LinearLayout previewCard = new LinearLayout(requireContext());
         previewCard.setOrientation(LinearLayout.VERTICAL);
         previewCard.setBackgroundResource(R.drawable.settings_group_card_bg);
+        previewCard.setClipToOutline(true);
         previewCard.setPadding(dp(12), dp(8), dp(12), dp(8));
         previewCard.addView(preview);
         int mainIndex = scrollContent.indexOfChild(mainCard);
@@ -169,8 +170,10 @@ public class DebugLogBottomSheetFragment extends BottomSheetDialogFragment {
         searchEdit.setBackgroundResource(R.drawable.prefs_input_bg);
         int pad = dp(10);
         searchEdit.setPadding(pad, pad, pad, pad);
-        searchEdit.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), android.R.color.white));
-        searchEdit.setHintTextColor(0xFF777777);
+        searchEdit.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary));
+        searchEdit.setHintTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundTertiary));
         searchEdit.setSingleLine(true);
         searchEdit.setMaxLines(1);
         searchEdit.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
@@ -270,9 +273,10 @@ public class DebugLogBottomSheetFragment extends BottomSheetDialogFragment {
         View d = new View(requireContext());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
         // Match SettingsDivider insets and color
-        lp.setMargins(dp(14), dp(2), dp(12), dp(2));
+        lp.setMargins(0, 0, 0, 0);
         d.setLayoutParams(lp);
-    d.setBackgroundColor(0xFF262626);
+    d.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadDivider));
         return d;
     }
 
@@ -284,7 +288,7 @@ public class DebugLogBottomSheetFragment extends BottomSheetDialogFragment {
         row.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         row.setMinimumHeight(dp(52));
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setBackgroundResource(R.drawable.settings_home_row_bg);
+        row.setBackgroundResource(R.drawable.asset_action_row_bg);
         // 14dp start / 12dp end gutters, light vertical padding
         row.setPadding(dp(14), dp(12), dp(12), dp(12));
         android.widget.ImageView icon = new android.widget.ImageView(requireContext());
@@ -301,7 +305,8 @@ public class DebugLogBottomSheetFragment extends BottomSheetDialogFragment {
         TextView primary = new TextView(requireContext());
         primary.setText(title);
         primary.setTypeface(primary.getTypeface(), android.graphics.Typeface.BOLD);
-        primary.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.colorHeading));
+        primary.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary));
         primary.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
         TextView secondary = new TextView(requireContext());
         secondary.setText(subtitle);
@@ -325,12 +330,13 @@ public class DebugLogBottomSheetFragment extends BottomSheetDialogFragment {
         row.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         row.setMinimumHeight(dp(52));
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setBackgroundResource(R.drawable.settings_home_row_bg);
+        row.setBackgroundResource(R.drawable.asset_action_row_bg);
         row.setPadding(dp(14), dp(12), dp(12), dp(12));
         TextView label = new TextView(requireContext());
         label.setText(getString(R.string.setting_debug_title));
         label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
-        label.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.colorHeading));
+        label.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary));
         label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         row.addView(label, lp);
@@ -535,30 +541,31 @@ public class DebugLogBottomSheetFragment extends BottomSheetDialogFragment {
     }
 
     private int resolveAccentColor(){
-        android.util.TypedValue tv = new android.util.TypedValue();
-        android.content.res.Resources.Theme theme = requireContext().getTheme();
-        int color = 0xFF33B5E5;
-        if (theme.resolveAttribute(com.google.android.material.R.attr.colorSecondary, tv, true)) {
-            color = tv.data;
-        } else if (theme.resolveAttribute(androidx.appcompat.R.attr.colorAccent, tv, true)) {
-            color = tv.data;
-        }
-        return color;
+        return com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadAccentForeground);
     }
 
     private class LogAdapter extends RecyclerView.Adapter<LogAdapter.VH>{
-        private final int grey = androidx.core.content.ContextCompat.getColor(requireContext(), android.R.color.darker_gray);
-        private final int colorError = 0xFFDC2626;
-        private final int colorWarn  = 0xFFD97706;
-        private final int colorDebug = 0xFF5B9BD5;
-        private final int colorVerbose = 0xFF8B8B8B;
-        private final int colorSystem = 0xFFDC2626;
-        private final int colorInfo  = 0xFFDDDDDD;
+        private final int grey = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary);
+        private final int colorError = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusError);
+        private final int colorWarn = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusWarning);
+        private final int colorDebug = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusInformation);
+        private final int colorVerbose = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundTertiary);
+        private final int colorSystem = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusError);
+        private final int colorInfo = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary);
         private String query = "";
         void setQuery(String q){ this.query = q==null?"":q; notifyDataSetChanged(); }
         @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType){
             TextView tv = new TextView(parent.getContext());
-            tv.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), android.R.color.white));
+            tv.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundPrimary));
             tv.setTypeface(android.graphics.Typeface.MONOSPACE);
             tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
             return new VH(tv);

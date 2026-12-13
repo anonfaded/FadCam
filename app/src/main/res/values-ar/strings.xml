@@ -2504,7 +2504,7 @@
 
     <string name="digital_forensics_preview_title">معاينة الاكتشاف المباشر</string>
 
-    <string name="digital_forensics_preview_subtitle">معاينة تراكب محاكاة حتى يفهم المستخدمون التسميات والثقة وتأطير الأدلة.</string>
+    <string name="digital_forensics_preview_subtitle">يعتمد Digital Forensics على Motion Lab. يراقب Motion Lab الكاميرا بحثًا عن الحركة، ويضيف Digital Forensics ذكاءً اصطناعيًا على الجهاز يتعرف على الأشخاص والأشياء. تعرض المعاينة ما يتم اكتشافه ومدى الثقة فيه. عند تفعيل Motion Lab وجمع الأدلة، تُحفظ كل حادثة مع لقطة إثبات في معرض الأدلة في تبويب Lab، حتى إذا نُقل الفيديو الأصلي أو حُذف لاحقًا.</string>
 
     <string name="settings_watermark_subtitle">وضع العلامة التجارية للتراكب</string>
 
@@ -4472,4 +4472,6 @@
     <string name="shape_picker_triangle">مثلث</string>
     <string name="remote_excellent">ممتاز</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (افتراضي)</string>
+    <string name="motion_lab_preview_title">معاينة الحركة المباشرة</string>
+    <string name="motion_lab_preview_description">يراقب Motion Lab الكاميرا مباشرة ويحلل كل إطار بحثًا عن الحركة. لا يتم حفظ المعاينة نفسها أو كتابتها في ملف فيديو. وعند اكتشاف حركة كافية، يمكن لـ FadCam بدء التسجيل تلقائيًا، ويمكنه الإيقاف المؤقت عند توقف الحركة. لا يتم تخزين أي شيء ما لم يتم تفعيل هذا الشرط.</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <!-- Dynamic gradient using theme attributes - Records sidebar (right-side) rounded on left -->
+    <!-- Theme-specific sheet gradient - Records sidebar (right-side) rounded on left -->
     <corners
         android:topLeftRadius="24dp"
         android:bottomLeftRadius="24dp"

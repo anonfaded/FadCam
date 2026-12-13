@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="?attr/fadBackground">
 
     <!-- Fixed Header with cloud branding -->
     <LinearLayout
@@ -28,7 +28,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/back"
-            app:tint="@android:color/white"
+            app:tint="?attr/fadForegroundPrimary"
             android:clickable="true"
             android:focusable="true" />
         
@@ -49,14 +49,14 @@
             android:text="@string/cloud_account_webview_title"
             android:textStyle="bold"
             android:textSize="18sp"
-            android:textColor="@android:color/white" />
+            android:textColor="?attr/fadForegroundPrimary" />
         
         <TextView
             android:id="@+id/cloud_status_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="12sp"
-            android:textColor="#888888" />
+            android:textColor="?attr/fadForegroundSecondary" />
     </LinearLayout>
 
     <!-- Progress bar below header -->

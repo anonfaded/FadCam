@@ -7,9 +7,7 @@
         android:startColor="?attr/pickerGradientStart"
         android:centerColor="?attr/pickerGradientMid"
         android:endColor="?attr/pickerGradientEnd" />
-    <!-- Square bottom corners so the sheet's own surface reaches the bottom edge;
-         rounded top corners keep the floating-sheet silhouette. -->
     <corners
-        android:topLeftRadius="20dp"
-        android:topRightRadius="20dp" />
+        android:topLeftRadius="24dp"
+        android:topRightRadius="24dp" />
 </shape>

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Canonical FadCam palette. These are the only per-theme raw colour values.
+      Theme styles map semantic attributes to these resources; UI code should consume the
+      semantic attributes, not these raw values directly.
+    -->
+
+    <!-- Crimson Bloom -->
+    <color name="fad_crimson_background">#161314</color>
+    <color name="fad_crimson_surface">#211B1D</color>
+    <color name="fad_crimson_surface_elevated">#2D2427</color>
+    <color name="fad_crimson_surface_recessed">#120F10</color>
+    <color name="fad_crimson_accent">#EF4444</color>
+    <color name="fad_crimson_accent_foreground">#FF7979</color>
+    <color name="fad_crimson_on_accent">#101113</color>
+    <color name="fad_crimson_selected_surface">#3B2529</color>
+    <color name="fad_crimson_fg_primary">#F5F5F7</color>
+    <color name="fad_crimson_fg_secondary">#A9ADB5</color>
+    <color name="fad_crimson_footer_text">#B6BAC0</color>
+    <color name="fad_crimson_fg_tertiary">#9297A0</color>
+    <color name="fad_crimson_fg_disabled">#686D76</color>
+    <color name="fad_crimson_border">#3B2F32</color>
+    <color name="fad_crimson_divider">#3B2F32</color>
+    <color name="fad_crimson_outline">#777D87</color>
+    <color name="fad_crimson_moon">#4E4044</color>
+    <color name="fad_crimson_stars">#3A2E31</color>
+    <color name="fad_crimson_sleep_text">#A9ADB5</color>
+
+    <!-- Midnight Dusk -->
+    <color name="fad_midnight_background">#15131B</color>
+    <color name="fad_midnight_surface">#211E2B</color>
+    <color name="fad_midnight_surface_elevated">#2D283A</color>
+    <color name="fad_midnight_surface_recessed">#110F17</color>
+    <color name="fad_midnight_accent">#B39DDB</color>
+    <color name="fad_midnight_accent_foreground">#CBB8F0</color>
+    <color name="fad_midnight_on_accent">#17121F</color>
+    <color name="fad_midnight_selected_surface">#342A48</color>
+    <color name="fad_midnight_fg_primary">#F0EDF7</color>
+    <color name="fad_midnight_fg_secondary">#B8B1C8</color>
+    <color name="fad_midnight_footer_text">#C2BCD0</color>
+    <color name="fad_midnight_fg_tertiary">#A198B2</color>
+    <color name="fad_midnight_fg_disabled">#716A82</color>
+    <color name="fad_midnight_border">#383244</color>
+    <color name="fad_midnight_divider">#383244</color>
+    <color name="fad_midnight_outline">#82788F</color>
+    <color name="fad_midnight_moon">#484155</color>
+    <color name="fad_midnight_stars">#393345</color>
+    <color name="fad_midnight_sleep_text">#B8B1C8</color>
+
+    <!-- Faded Night (AMOLED) -->
+    <color name="fad_faded_background">#000000</color>
+    <color name="fad_faded_surface">#121212</color>
+    <color name="fad_faded_surface_elevated">#222222</color>
+    <color name="fad_faded_surface_recessed">#080808</color>
+    <color name="fad_faded_accent">#C4C4C4</color>
+    <color name="fad_faded_accent_foreground">#E0E0E0</color>
+    <color name="fad_faded_on_accent">#111111</color>
+    <color name="fad_faded_selected_surface">#303030</color>
+    <color name="fad_faded_fg_primary">#F5F5F5</color>
+    <color name="fad_faded_fg_secondary">#B0B0B0</color>
+    <color name="fad_faded_footer_text">#C1C1C1</color>
+    <color name="fad_faded_fg_tertiary">#909090</color>
+    <color name="fad_faded_fg_disabled">#686868</color>
+    <color name="fad_faded_border">#292929</color>
+    <color name="fad_faded_divider">#292929</color>
+    <color name="fad_faded_outline">#808080</color>
+    <color name="fad_faded_moon">#383838</color>
+    <color name="fad_faded_stars">#282828</color>
+    <color name="fad_faded_sleep_text">#B0B0B0</color>
+
+    <!-- Premium Gold -->
+    <color name="fad_gold_background">#181612</color>
+    <color name="fad_gold_surface">#24211B</color>
+    <color name="fad_gold_surface_elevated">#302B23</color>
+    <color name="fad_gold_surface_recessed">#12110E</color>
+    <color name="fad_gold_accent">#E3B960</color>
+    <color name="fad_gold_accent_foreground">#E3B960</color>
+    <color name="fad_gold_on_accent">#18150F</color>
+    <color name="fad_gold_selected_surface">#3C3120</color>
+    <color name="fad_gold_fg_primary">#F5F0E6</color>
+    <color name="fad_gold_fg_secondary">#B8AFA0</color>
+    <color name="fad_gold_footer_text">#CBC4B6</color>
+    <color name="fad_gold_fg_tertiary">#A69B89</color>
+    <color name="fad_gold_fg_disabled">#746B5D</color>
+    <color name="fad_gold_border">#3A342A</color>
+    <color name="fad_gold_divider">#3A342A</color>
+    <color name="fad_gold_outline">#8B7C63</color>
+    <color name="fad_gold_moon">#494238</color>
+    <color name="fad_gold_stars">#393328</color>
+    <color name="fad_gold_sleep_text">#B8AFA0</color>
+
+    <!-- Silent Forest -->
+    <color name="fad_forest_background">#121916</color>
+    <color name="fad_forest_surface">#1C2822</color>
+    <color name="fad_forest_surface_elevated">#28382F</color>
+    <color name="fad_forest_surface_recessed">#0E1411</color>
+    <color name="fad_forest_accent">#83C6A0</color>
+    <color name="fad_forest_accent_foreground">#A0D8B6</color>
+    <color name="fad_forest_on_accent">#102018</color>
+    <color name="fad_forest_selected_surface">#293F33</color>
+    <color name="fad_forest_fg_primary">#EDF5F0</color>
+    <color name="fad_forest_fg_secondary">#A5B7AC</color>
+    <color name="fad_forest_footer_text">#C5D2CA</color>
+    <color name="fad_forest_fg_tertiary">#8FA697</color>
+    <color name="fad_forest_fg_disabled">#62796B</color>
+    <color name="fad_forest_border">#314438</color>
+    <color name="fad_forest_divider">#314438</color>
+    <color name="fad_forest_outline">#718F7D</color>
+    <color name="fad_forest_moon">#35483D</color>
+    <color name="fad_forest_stars">#293B31</color>
+    <color name="fad_forest_sleep_text">#A5B7AC</color>
+
+    <!-- Shadow Alloy -->
+    <color name="fad_alloy_background">#15191E</color>
+    <color name="fad_alloy_surface">#20262D</color>
+    <color name="fad_alloy_surface_elevated">#2D353F</color>
+    <color name="fad_alloy_surface_recessed">#101419</color>
+    <color name="fad_alloy_accent">#A8BED5</color>
+    <color name="fad_alloy_accent_foreground">#BFD1E4</color>
+    <color name="fad_alloy_on_accent">#101820</color>
+    <color name="fad_alloy_selected_surface">#303D4B</color>
+    <color name="fad_alloy_fg_primary">#EDF2F7</color>
+    <color name="fad_alloy_fg_secondary">#AAB8C6</color>
+    <color name="fad_alloy_footer_text">#C9D2DC</color>
+    <color name="fad_alloy_fg_tertiary">#96A6B6</color>
+    <color name="fad_alloy_fg_disabled">#657484</color>
+    <color name="fad_alloy_border">#36414D</color>
+    <color name="fad_alloy_divider">#36414D</color>
+    <color name="fad_alloy_outline">#7B8D9F</color>
+    <color name="fad_alloy_moon">#3E4A58</color>
+    <color name="fad_alloy_stars">#303B47</color>
+    <color name="fad_alloy_sleep_text">#AAB8C6</color>
+
+    <!-- Pookie Pink -->
+    <color name="fad_pink_background">#1B151B</color>
+    <color name="fad_pink_surface">#29202A</color>
+    <color name="fad_pink_surface_elevated">#382B38</color>
+    <color name="fad_pink_surface_recessed">#151015</color>
+    <color name="fad_pink_accent">#E6A0BC</color>
+    <color name="fad_pink_accent_foreground">#F0B4CD</color>
+    <color name="fad_pink_on_accent">#24131D</color>
+    <color name="fad_pink_selected_surface">#493044</color>
+    <color name="fad_pink_fg_primary">#F6EDF2</color>
+    <color name="fad_pink_fg_secondary">#C0AFBC</color>
+    <color name="fad_pink_footer_text">#D5C8D1</color>
+    <color name="fad_pink_fg_tertiary">#AA96A5</color>
+    <color name="fad_pink_fg_disabled">#796778</color>
+    <color name="fad_pink_border">#473747</color>
+    <color name="fad_pink_divider">#473747</color>
+    <color name="fad_pink_outline">#92788C</color>
+    <color name="fad_pink_moon">#4C3D4B</color>
+    <color name="fad_pink_stars">#3E303E</color>
+    <color name="fad_pink_sleep_text">#C0AFBC</color>
+
+    <!-- Snow Veil -->
+    <color name="fad_snow_background">#EDF1F5</color>
+    <color name="fad_snow_surface">#FFFFFF</color>
+    <color name="fad_snow_surface_elevated">#DEE5ED</color>
+    <color name="fad_snow_surface_recessed">#E4E9EF</color>
+    <color name="fad_snow_accent">#4E7199</color>
+    <color name="fad_snow_accent_foreground">#426489</color>
+    <color name="fad_snow_on_accent">#FFFFFF</color>
+    <color name="fad_snow_selected_surface">#DCE7F2</color>
+    <color name="fad_snow_fg_primary">#17212D</color>
+    <color name="fad_snow_fg_secondary">#526170</color>
+    <color name="fad_snow_footer_text">#3F4C5B</color>
+    <color name="fad_snow_fg_tertiary">#5E6D7C</color>
+    <color name="fad_snow_fg_disabled">#929EAA</color>
+    <color name="fad_snow_border">#D1D9E2</color>
+    <color name="fad_snow_divider">#D1D9E2</color>
+    <color name="fad_snow_outline">#737F8D</color>
+    <color name="fad_snow_moon">#B9C6D3</color>
+    <color name="fad_snow_stars">#CCD5DF</color>
+    <color name="fad_snow_sleep_text">#526170</color>
+
+
+    <!-- Distinct themed header layer. Slightly stronger than surface so headers do not
+         blend into the page while remaining calmer than a saturated accent bar. -->
+    <color name="fad_crimson_header">#35191C</color>
+    <color name="fad_midnight_header">#2A2338</color>
+    <color name="fad_faded_header">#181A1B</color>
+    <color name="fad_gold_header">#2D261B</color>
+    <color name="fad_forest_header">#21332A</color>
+    <color name="fad_alloy_header">#252F39</color>
+    <color name="fad_pink_header">#33252F</color>
+    <color name="fad_snow_header">#DCE7F2</color>
+
+    <!-- Functional states: ordinary application surfaces -->
+    <color name="fad_status_recording_dark">#F87171</color>
+    <color name="fad_status_success_dark">#4ADE80</color>
+    <color name="fad_status_error_dark">#F87171</color>
+    <color name="fad_status_warning_dark">#FBBF24</color>
+    <color name="fad_status_information_dark">#60A5FA</color>
+    <color name="fad_status_paused_dark">#F59E0B</color>
+    <color name="fad_status_recording_light">#B91C1C</color>
+    <color name="fad_status_success_light">#15803D</color>
+    <color name="fad_status_error_light">#B91C1C</color>
+    <color name="fad_status_warning_light">#92400E</color>
+    <color name="fad_status_information_light">#1D4ED8</color>
+    <color name="fad_status_paused_light">#B45309</color>
+    <color name="fad_status_success_surface_dark">#1B3326</color>
+    <color name="fad_status_error_surface_dark">#382326</color>
+    <color name="fad_status_warning_surface_dark">#3B301E</color>
+    <color name="fad_status_information_surface_dark">#24354A</color>
+    <color name="fad_status_success_surface_light">#E0F1E6</color>
+    <color name="fad_status_error_surface_light">#FBE4E4</color>
+    <color name="fad_status_warning_surface_light">#FBEDD5</color>
+    <color name="fad_status_information_surface_light">#DFEBFA</color>
+
+    <!-- Functional recording actions (theme independent) -->
+    <color name="fad_action_start">#22C55E</color>
+    <color name="fad_action_start_foreground">#FFFFFFFF</color>
+    <color name="fad_action_stop">#EF4444</color>
+    <color name="fad_action_stop_foreground">#FFFFFFFF</color>
+    <color name="fad_action_pause">#F59E0B</color>
+    <color name="fad_action_pause_foreground">#FFFFFFFF</color>
+
+    <!-- Functional canvas and on-media values (theme independent) -->
+    <color name="fad_nav_foundation">#000000</color>
+    <color name="fad_nav_foreground">#FFFFFF</color>
+    <color name="fad_nav_inactive">#808080</color>
+    <color name="fad_nav_pressed">#0FFFFFFF</color>
+    <color name="fad_camera_canvas">#000000</color>
+    <color name="fad_media_canvas">#000000</color>
+    <color name="fad_on_media">#FFFFFF</color>
+    <color name="fad_on_media_secondary">#D1D5DB</color>
+    <color name="fad_on_media_disabled">#858891</color>
+    <color name="fad_media_plate">#CC17191C</color>
+    <color name="fad_media_plate_border">#40FFFFFF</color>
+    <color name="fad_pressed_dark">#0FFFFFFF</color>
+    <color name="fad_pressed_light">#0F000000</color>
+    <color name="fad_modal_scrim">#80000000</color>
+    <color name="fad_focus_indication">#A1A4AD</color>
+
+    <!-- Product and scoped identities -->
+    <color name="fad_brand_red">#E43C3C</color>
+    <color name="fad_pro_background">#101112</color>
+    <color name="fad_pro_surface">#1B1C1E</color>
+    <color name="fad_pro_surface_elevated">#1E1F22</color>
+    <color name="fad_pro_gold">#E8C77B</color>
+    <color name="fad_pro_champagne">#C6A66A</color>
+    <color name="fad_pro_text">#F5F2EA</color>
+    <color name="fad_pro_text_secondary">#B8B7B2</color>
+    <color name="fad_pro_on_gold">#18150F</color>
+    <color name="fad_pro_gold_on_light">#805A18</color>
+    <color name="fad_dossier_red">#D9564A</color>
+    <color name="fad_dossier_olive">#6B5E44</color>
+    <color name="fad_terminal_green">#7CFF8A</color>
+    <color name="fad_terminal_lime">#B2FF59</color>
+    <color name="fad_terminal_cyan">#67E8F9</color>
+</resources>

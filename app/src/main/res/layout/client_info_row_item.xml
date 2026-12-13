@@ -62,7 +62,7 @@
                 android:layout_weight="1"
                 android:text="192.168.1.100"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:fontFamily="monospace" />
 
             <ImageView
@@ -70,7 +70,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/ic_copy"
-                app:tint="@android:color/darker_gray"
+                app:tint="?attr/fadForegroundSecondary"
                 android:contentDescription="@string/desc_copy_ip"
                 android:layout_marginStart="8dp" />
         </LinearLayout>
@@ -97,7 +97,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_view_event_logs"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:layout_marginStart="6dp" />
         </LinearLayout>
     </LinearLayout>

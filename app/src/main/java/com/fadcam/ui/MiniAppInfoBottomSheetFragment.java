@@ -128,7 +128,8 @@ public class MiniAppInfoBottomSheetFragment extends BottomSheetDialogFragment {
             // Bullet point icon
             TextView bulletTv = new TextView(requireContext());
             bulletTv.setText("•");
-            bulletTv.setTextColor(getResources().getColor(android.R.color.white, null));
+            bulletTv.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundSecondary));
             bulletTv.setTextSize(16);
             bulletTv.setLayoutParams(new LinearLayout.LayoutParams(
                 32,
@@ -139,7 +140,8 @@ public class MiniAppInfoBottomSheetFragment extends BottomSheetDialogFragment {
             // Feature text
             TextView featureTv = new TextView(requireContext());
             featureTv.setText(feature);
-            featureTv.setTextColor(getResources().getColor(android.R.color.white, null));
+            featureTv.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundPrimary));
             featureTv.setTextSize(14);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 0,

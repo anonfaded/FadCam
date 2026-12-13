@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:lineSpacingMultiplier="1.2"
         android:textSize="13sp"
-        android:textColor="?android:attr/textColorSecondary" />
+        android:textColor="?attr/fadForegroundSecondary" />
 
     <TextView
         android:id="@+id/license_link"

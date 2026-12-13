@@ -1329,7 +1329,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="forensics_timeline_label">Θέση χρονολογίου</string>
     <string name="forensics_copy_done">Οι λεπτομέρειες αντιγράφηκαν</string>
     <string name="digital_forensics_preview_title">Ζωντανή Προεπισκόπηση Ανίχνευσης</string>
-    <string name="digital_forensics_preview_subtitle">Προσομοίωση επικάλυψης προεπισκόπησης.</string>
+    <string name="digital_forensics_preview_subtitle">Το Digital Forensics βασίζεται στο Motion Lab. Το Motion Lab παρακολουθεί την κάμερα για κίνηση και το Digital Forensics προσθέτει AI στη συσκευή που αναγνωρίζει άτομα και αντικείμενα. Η προεπισκόπηση δείχνει τι εντοπίζεται και πόσο βέβαιη είναι η ανίχνευση. Όταν το Motion Lab και η συλλογή αποδεικτικών είναι ενεργά, κάθε συμβάν αποθηκεύεται με φωτογραφία απόδειξης στη Συλλογή Αποδεικτικών στην καρτέλα Lab, ακόμη και αν το αρχικό βίντεο μετακινηθεί ή διαγραφεί αργότερα.</string>
     <string name="settings_watermark_subtitle">Λειτουργία επικάλυψης</string>
     <string name="prefs_import_export_title">Εισαγωγή / Εξαγωγή</string>
     <string name="prefs_import_export_subtitle">Αντίγραφο, επαναφορά, reset</string>
@@ -2800,4 +2800,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="shape_picker_triangle">Τρίγωνο</string>
     <string name="remote_excellent">Εξαιρετική</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Προεπιλογή)</string>
+    <string name="motion_lab_preview_title">Ζωντανή προεπισκόπηση κίνησης</string>
+    <string name="motion_lab_preview_description">Το Motion Lab παρακολουθεί την κάμερα ζωντανά και αναλύει κάθε καρέ για κίνηση. Η ίδια η προεπισκόπηση δεν αποθηκεύεται ούτε γράφεται σε αρχείο βίντεο. Όταν ανιχνευθεί αρκετή κίνηση, το FadCam μπορεί να ξεκινήσει αυτόματα εγγραφή και να κάνει παύση όταν σταματήσει η κίνηση. Τίποτα δεν αποθηκεύεται αν δεν ενεργοποιηθεί αυτό το σημείο.</string>
 </resources>

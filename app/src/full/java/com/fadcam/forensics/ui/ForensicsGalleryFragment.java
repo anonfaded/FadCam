@@ -206,7 +206,7 @@ public class ForensicsGalleryFragment extends Fragment {
             View statRow = view.findViewById(R.id.row_gallery_stats_icons);
             if (statRow != null) statRow.setVisibility(View.GONE);
         } else if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.popLevel(requireActivity()));
+            back.setOnClickListener(v -> { OverlayNavUtil.backFeedback(v); OverlayNavUtil.popLevel(requireActivity()); });
         }
 
         applyChipIcon(chipAll, R.drawable.ic_list);

@@ -36,7 +36,7 @@ public class AutomationSettingsFragment extends BaseFragment {
         prefs = SharedPreferencesManager.getInstance(requireContext());
         toggleVolumeShutter = view.findViewById(R.id.toggle_volume_shutter);
         View back = view.findViewById(R.id.back_button);
-        if (back != null) back.setOnClickListener(v -> OverlayNavUtil.dismiss(requireActivity()));
+        if (back != null) back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v));
 
         if (toggleVolumeShutter != null) {
             toggleVolumeShutter.setChecked(prefs.isVolumeShutterEnabled());

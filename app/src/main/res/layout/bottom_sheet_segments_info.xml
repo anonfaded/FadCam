@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:text="@string/remote_buffered_segments_desc"
         android:textSize="13sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:layout_marginBottom="16dp" />
 
     <!-- Buffer Status -->
@@ -46,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_buffered"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/buffered_count_text"
@@ -73,7 +73,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_buffer_size"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/buffer_size_text"
@@ -101,7 +101,7 @@
             android:layout_height="wrap_content"
             android:text="@string/remote_sequence_range"
             android:textSize="11sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginBottom="8dp" />
 
         <LinearLayout
@@ -121,7 +121,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/remote_oldest"
                     android:textSize="10sp"
-                    android:textColor="@android:color/darker_gray" />
+                    android:textColor="?attr/fadForegroundSecondary" />
 
                 <TextView
                     android:id="@+id/oldest_sequence_text"
@@ -145,7 +145,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/remote_latest"
                     android:textSize="10sp"
-                    android:textColor="@android:color/darker_gray" />
+                    android:textColor="?attr/fadForegroundSecondary" />
 
                 <TextView
                     android:id="@+id/latest_sequence_text"
@@ -175,7 +175,7 @@
         android:layout_height="wrap_content"
         android:text="@string/remote_segments_info"
         android:textSize="12sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:lineSpacingExtra="4dp" />
 
 </LinearLayout>

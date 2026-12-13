@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_data_served"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/client_data_served_text"
@@ -84,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:text="Duration"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/client_duration_text"
@@ -108,7 +108,7 @@
                 android:layout_height="wrap_content"
                 android:text="Fragments"
                 android:textSize="11sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/client_fragments_text"

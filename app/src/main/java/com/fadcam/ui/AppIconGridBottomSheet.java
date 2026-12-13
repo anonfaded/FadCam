@@ -139,11 +139,6 @@ public class AppIconGridBottomSheet extends BottomSheetDialogFragment {
             Constants.APP_ICON_BLACK
         };
 
-        // Check current theme for text color
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(
-                Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-
         // Create adapter
         AppIconAdapter adapter = new AppIconAdapter(
                 requireContext(),
@@ -151,7 +146,6 @@ public class AppIconGridBottomSheet extends BottomSheetDialogFragment {
                 iconResources,
                 iconKeys,
                 currentIcon,
-                isSnowVeilTheme,
                 (iconKey, position) -> {
                     if (!iconKey.equals(currentIcon)) {
                         // Save the new icon preference

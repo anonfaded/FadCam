@@ -88,7 +88,7 @@ public class ScreenRecordingSettingsFragment extends Fragment {
         if (backBtn != null) {
             backBtn.setOnClickListener(v -> {
                 if (getActivity() != null) {
-                    OverlayNavUtil.dismiss(getActivity());
+                    OverlayNavUtil.dismissWithBackFeedback(getActivity(), v);
                 }
             });
         }

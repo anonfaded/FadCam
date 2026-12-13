@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?android:attr/colorBackground">
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/fadBackground">
 
     <!-- Fixed Header with rounded corners (ConstraintLayout like portrait mode) -->
     <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/header_bar" android:layout_width="0dp" android:layout_height="wrap_content" android:paddingStart="@dimen/home_land_header_padding_h" android:paddingEnd="@dimen/home_land_header_padding_h" android:paddingTop="@dimen/home_land_header_padding_top" android:paddingBottom="@dimen/home_land_header_padding_bottom" android:clipChildren="false" android:clipToPadding="false" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
@@ -24,7 +24,7 @@
                 android:layout_gravity="center_vertical|start"
                 android:padding="@dimen/home_land_gap_xs"
                 android:src="@drawable/ic_home_hamburger"
-                app:tint="@android:color/white"
+                app:tint="?attr/fadForegroundPrimary"
                 android:contentDescription="@string/home_menu"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
@@ -172,7 +172,7 @@
                             android:layout_marginEnd="@dimen/home_land_gap_xs"
                             android:layout_marginBottom="@dimen/home_land_gap_s"
                             android:alpha="0.5"
-                            android:background="#22FFFFFF" />
+                            android:background="?attr/fadDivider" />
 
                         <com.google.android.material.card.MaterialCardView 
                             android:id="@+id/rowEstimateTime" 
@@ -197,7 +197,7 @@
 
                                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
 
-                                    <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvEstimateTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="ltr" android:text="1h 30m" android:textColor="#F44336" android:textSize="@dimen/home_land_text_body" android:textStyle="bold" />
+                                    <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvEstimateTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="ltr" android:text="1h 30m" android:textColor="?attr/fadAccentForeground" android:textSize="@dimen/home_land_text_body" android:textStyle="bold" />
 
                                     <TextView android:id="@+id/tvEstimateSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recording_time_left" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_caption" />
                                 </LinearLayout>
@@ -213,7 +213,7 @@
                             android:layout_marginEnd="@dimen/home_land_gap_xs"
                             android:layout_marginBottom="@dimen/home_land_gap_s"
                             android:alpha="0.5"
-                            android:background="#22FFFFFF" />
+                            android:background="?attr/fadDivider" />
 
                         <!-- Available Space Row -->
                         <com.google.android.material.card.MaterialCardView 
@@ -323,7 +323,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/recording_elapsed_time"
                                 android:textAllCaps="true"
-                                android:textColor="#90A4AE"
+                                android:textColor="?attr/fadForegroundSecondary"
                                 android:textSize="@dimen/home_land_text_tiny"
                                 android:textStyle="bold" />
                             </LinearLayout>
@@ -342,7 +342,7 @@
                                 android:maxLines="1"
                                 android:ellipsize="end"
                                 android:text="00:00"
-                                android:textColor="#D6E2EA"
+                                android:textColor="?attr/fadForegroundPrimary"
                                 android:textSize="@dimen/home_land_text_icon_lg"
                                 android:textStyle="bold" />
 
@@ -362,7 +362,7 @@
                                 android:includeFontPadding="false"
                                 android:gravity="center"
                                 android:text="m • s"
-                                android:textColor="#B0BEC5"
+                                android:textColor="?attr/fadForegroundSecondary"
                                 android:textSize="@dimen/home_land_text_label"
                                 android:visibility="gone" />
 
@@ -475,14 +475,15 @@
     <LinearLayout android:id="@+id/rightPanel" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="@dimen/home_land_gap_s" android:layout_marginTop="@dimen/home_land_gap" android:layout_marginEnd="@dimen/home_land_gap_l" android:layout_marginBottom="0dp" android:orientation="vertical" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_weight="1.30" app:layout_constraintStart_toEndOf="@+id/cardRailToggleLandscape" app:layout_constraintTop_toBottomOf="@id/header_bar">
 
         <!-- Camera Preview Area -->
-        <androidx.cardview.widget.CardView android:id="@+id/cardPreview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="0dp" app:strokeColor="?attr/homeRailAccent" app:strokeWidth="@dimen/home_land_preview_stroke">
+        <androidx.cardview.widget.CardView android:id="@+id/cardPreview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:cardBackgroundColor="@android:color/black" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="0dp">
 
-            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/black">
 
                 <!-- Avatar toggle + sleep ambiance container. match_parent so ambiance fills the preview area.
                      Toggled GONE/VISIBLE as one unit when camera preview starts/stops. -->
                 <FrameLayout
                     android:id="@+id/fl_preview_avatar"
+                    android:background="@android:color/black"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:paddingStart="@dimen/home_land_avatar_inset"
@@ -556,7 +557,7 @@
                                 android:tag="preserve_color"
                                 android:text="z"
                                 android:textSize="@dimen/home_land_text_label"
-                                android:textColor="#a8d8f0"
+                                android:textColor="?attr/fadOnMediaSecondary"
                                 android:fontFamily="sans-serif-black"
                                 android:textStyle="bold" />
 
@@ -567,7 +568,7 @@
                                 android:tag="preserve_color"
                                 android:text="Z"
                                 android:textSize="@dimen/home_land_text_body"
-                                android:textColor="#ceecf8"
+                                android:textColor="?attr/fadOnMediaSecondary"
                                 android:fontFamily="sans-serif-black"
                                 android:textStyle="bold" />
 
@@ -578,13 +579,21 @@
                                 android:tag="preserve_color"
                                 android:text="Z"
                                 android:textSize="@dimen/home_land_text_zzz"
-                                android:textColor="#e8f5fd"
+                                android:textColor="?attr/fadOnMediaSecondary"
                                 android:fontFamily="sans-serif-black"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </FrameLayout>
                 </FrameLayout>
 
+                <!-- Functional black camera canvas behind the transparent TextureView. -->
+                <View
+                    android:id="@+id/camera_canvas"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/black"
+                    android:visibility="gone"
+                    android:importantForAccessibility="no" />
                 <!-- TextureView for live camera preview (shows on top when recording) -->
                 <TextureView android:id="@+id/textureView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" />
 
@@ -628,7 +637,7 @@
                 </LinearLayout>
 
                 <!-- Hidden placeholder text (replaced by icons) -->
-                <TextView android:id="@+id/tvPreviewPlaceholder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="@string/ui_preview_area" android:textColor="?attr/homeRailTextPrimary" android:textSize="@dimen/home_land_text_placeholder" android:visibility="gone" />
+                <TextView android:id="@+id/tvPreviewPlaceholder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="@string/ui_preview_area" android:textColor="?attr/fadOnMedia" android:textSize="@dimen/home_land_text_placeholder" android:visibility="gone" />
 
                 <!-- Bottom-right controls container (quick actions row — mirrors portrait exactly) -->
             <FrameLayout
@@ -659,6 +668,7 @@
                     android:background="?attr/selectableItemBackgroundBorderless" android:clipChildren="false" android:clipToPadding="false">
 
                     <ImageView
+                        android:id="@+id/ivQuickTimerBg"
                         android:layout_width="@dimen/home_land_touch_xl"
                         android:layout_height="@dimen/home_land_touch_xl"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
@@ -668,10 +678,11 @@
                         android:contentDescription="@string/quick_timer_desc" />
 
                     <TextView
+                        android:id="@+id/tvQuickTimerLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/quick_timer_label"
-                        android:textColor="@android:color/white"
+                        android:textColor="?attr/fadOnMedia"
                         android:textSize="@dimen/home_land_text_label"
                         android:textStyle="bold"
                         android:maxLines="2"
@@ -726,7 +737,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/quick_mute_label"
-                        android:textColor="@android:color/white"
+                        android:textColor="?attr/fadOnMedia"
                         android:textSize="@dimen/home_land_text_label"
                         android:textStyle="bold"
                         android:maxLines="2"
@@ -751,6 +762,7 @@
                     android:background="?attr/selectableItemBackgroundBorderless" android:clipChildren="false" android:clipToPadding="false">
 
                     <ImageView
+                        android:id="@+id/ivQuickFullscreenBg"
                         android:layout_width="@dimen/home_land_touch_xl"
                         android:layout_height="@dimen/home_land_touch_xl"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
@@ -760,10 +772,11 @@
                         android:contentDescription="@string/watch_fullscreen_desc" />
 
                     <TextView
+                        android:id="@+id/tvQuickFullscreenLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Full"
-                        android:textColor="@android:color/white"
+                        android:textColor="?attr/fadOnMedia"
                         android:textSize="@dimen/home_land_text_label"
                         android:textStyle="bold"
                         android:maxLines="2"
@@ -788,6 +801,7 @@
                     android:background="?attr/selectableItemBackgroundBorderless" android:clipChildren="false" android:clipToPadding="false">
 
                     <ImageView
+                        android:id="@+id/ivQuickShotBg"
                         android:layout_width="@dimen/home_land_touch_xl"
                         android:layout_height="@dimen/home_land_touch_xl"
                         android:background="@drawable/fullscreen_icon_bg_gradient"
@@ -797,10 +811,11 @@
                         android:contentDescription="@string/watch_fadshot_desc" />
 
                     <TextView
+                        android:id="@+id/tvQuickShotLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="FadShot"
-                        android:textColor="@android:color/white"
+                        android:textColor="?attr/fadOnMedia"
                         android:textSize="@dimen/home_land_text_label"
                         android:textStyle="bold"
                         android:maxLines="2"
@@ -883,13 +898,13 @@
 
                 <!-- Hint text for long press to enable preview — INSIDE the preview
                      card (bottom), same placement as portrait. -->
-                <TextView android:id="@+id/tvPreviewHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center|bottom" android:layout_marginBottom="@dimen/home_land_gap_l" android:text="@string/preview_enable_hint" android:textColor="?attr/colorHeading" android:textSize="@dimen/home_land_text_body" android:alpha="0.75" android:letterSpacing="0.05" android:visibility="gone" />
+                <TextView android:id="@+id/tvPreviewHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center|bottom" android:layout_marginBottom="@dimen/home_land_gap_l" android:text="@string/preview_enable_hint" android:textColor="?attr/fadOnMediaSecondary" android:textSize="@dimen/home_land_text_body" android:alpha="0.75" android:letterSpacing="0.05" android:visibility="gone" />
 
             </FrameLayout>
         </androidx.cardview.widget.CardView>
 
         <!-- Main Action Buttons -->
-        <LinearLayout android:id="@+id/layoutControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:layout_marginBottom="@dimen/home_controls_bottom_margin" android:paddingTop="@dimen/home_land_gap" android:paddingBottom="@dimen/home_land_gap" android:gravity="center" android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <LinearLayout android:id="@+id/layoutControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:layout_marginBottom="@dimen/home_land_controls_bottom" android:paddingTop="@dimen/home_land_gap" android:paddingBottom="@dimen/home_land_gap" android:gravity="center" android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
 
         <com.fadcam.ui.widgets.StatusControlButton
             android:id="@+id/torch_btn_wrapper"
@@ -907,7 +922,7 @@
             app:scb_statusMarginBottom="@dimen/home_land_gap_l"
             app:scb_statusMarginEnd="@dimen/home_land_gap_w"
             app:scb_statusText="OFF"
-            app:scb_statusTextColor="#E43C3C"
+            app:scb_statusTextColor="?attr/fadForegroundSecondary"
             app:scb_statusTextSize="@dimen/home_land_text_micro" />
 
 
@@ -926,21 +941,21 @@
             android:maxLines="1"
             android:ellipsize="end"
             app:icon="@drawable/play_button_rounded"
-            app:iconTint="@color/white"
+            app:iconTint="@color/fad_action_start_foreground"
             app:iconSize="@dimen/home_land_control_icon_start"
             app:iconGravity="textStart"
             app:iconPadding="@dimen/home_land_gap_s"
             android:gravity="center"
             android:enabled="false"
             android:background="@drawable/control_button_bg_green"
-            android:textColor="@color/white"
+            android:textColor="@color/fad_action_start_foreground"
             android:text="@string/button_start"
             android:nextFocusUp="@+id/cardRailToggleLandscape"
-            android:nextFocusDown="@+id/buttonPauseResume" />
+            android:nextFocusDown="@+id/buttonPauseResume" app:backgroundTint="@null" />
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/buttonPauseResume" android:layout_width="@dimen/home_land_control_size" android:layout_height="@dimen/home_land_control_size" android:layout_marginStart="@dimen/home_land_gap" app:icon="@drawable/pause_rounded" app:iconTint="@color/white" app:iconSize="@dimen/home_land_control_icon_s" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg_orange" app:cornerRadius="@dimen/home_land_preview_stroke"
+        <com.google.android.material.button.MaterialButton android:id="@+id/buttonPauseResume" android:layout_width="@dimen/home_land_control_size" android:layout_height="@dimen/home_land_control_size" android:layout_marginStart="@dimen/home_land_gap" app:icon="@drawable/pause_rounded" app:iconTint="@color/fad_action_start_foreground" app:iconSize="@dimen/home_land_control_icon_s" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg_orange" app:cornerRadius="@dimen/home_land_preview_stroke"
             android:nextFocusUp="@+id/cardRailToggleLandscape"
-            android:nextFocusDown="@+id/buttonCamSwitch" />
+            android:nextFocusDown="@+id/buttonCamSwitch" app:backgroundTint="@null" />
 
         <com.fadcam.ui.widgets.StatusControlButton
             android:id="@+id/fadrec_mute_wrapper"
@@ -954,18 +969,18 @@
             app:scb_centerIconId="@+id/fadrec_mute_icon"
             app:scb_centerIconSize="@dimen/home_land_text_icon"
             app:scb_centerIconText="mic"
-            app:scb_iconTint="@android:color/white"
+            app:scb_iconTint="?attr/fadForegroundPrimary"
             app:scb_statusId="@+id/fadrec_mute_status_label"
             app:scb_statusMarginBottom="@dimen/home_land_gap_l"
             app:scb_statusMarginEnd="@dimen/home_land_gap_w"
             app:scb_statusText="OFF"
-            app:scb_statusTextColor="@android:color/white"
+            app:scb_statusTextColor="?attr/fadForegroundSecondary"
             app:scb_statusTextSize="@dimen/home_land_text_micro" />
 
 
         <com.google.android.material.button.MaterialButton android:id="@+id/buttonCamSwitch" android:layout_width="@dimen/home_land_control_size" android:layout_height="@dimen/home_land_control_size" android:layout_marginStart="@dimen/home_land_gap" app:icon="@drawable/ic_camera_switch" app:iconTint="@null" app:iconSize="@dimen/home_land_control_icon_cam" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg" app:cornerRadius="@dimen/home_land_preview_stroke"
             android:nextFocusUp="@+id/cardRailToggleLandscape"
-            android:nextFocusDown="@+id/buttonMirrorSwitch" />
+            android:nextFocusDown="@+id/buttonMirrorSwitch" app:backgroundTint="@null" />
 
 
 
@@ -986,7 +1001,7 @@
             app:scb_statusMarginBottom="@dimen/home_land_gap_l"
             app:scb_statusMarginEnd="@dimen/home_land_gap_w"
             app:scb_statusText="OFF"
-            app:scb_statusTextColor="#FFB0BEC5"
+            app:scb_statusTextColor="?attr/fadForegroundSecondary"
             app:scb_statusTextSize="@dimen/home_land_text_micro" />
 
     </LinearLayout>

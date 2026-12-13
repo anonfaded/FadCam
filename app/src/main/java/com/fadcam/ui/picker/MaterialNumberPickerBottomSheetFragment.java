@@ -321,15 +321,10 @@ public class MaterialNumberPickerBottomSheetFragment extends BottomSheetDialogFr
         // (their one and only touch listener) so scrolling them never moves
         // the sheet.
 
-        int dividerColor = 0x40FFFFFF;
-        int selectedColor = 0xFFFFFFFF;
-        try {
-            if (getContext() != null) {
-                dividerColor = androidx.core.content.ContextCompat.getColor(getContext(), R.color.picker_divider_color);
-                selectedColor = androidx.core.content.ContextCompat.getColor(getContext(), R.color.picker_selected_text_color);
-            }
-        } catch (Exception ignored) {
-        }
+        int dividerColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadDivider);
+        int selectedColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary);
 
         if (mode == MODE_TIME_HMS) {
             if (intWheels != null) intWheels.setVisibility(View.GONE);
@@ -731,11 +726,8 @@ public class MaterialNumberPickerBottomSheetFragment extends BottomSheetDialogFr
             final int minValue, final int maxValue, final String titleText) {
         final float density = getResources().getDisplayMetrics().density;
         final android.util.TypedValue tv = new android.util.TypedValue();
-        int accent = 0xFF000000;
-        if (getContext() != null && getContext().getTheme()
-                .resolveAttribute(R.attr.pickerButtonBackground, tv, true)) {
-            accent = tv.data;
-        }
+        int accent = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadAccent);
         final int bandColor = (accent & 0x00FFFFFF) | 0x73000000; // ~45% accent
         final com.fadcam.ui.picker.CenterCellBandDrawable band =
                 new com.fadcam.ui.picker.CenterCellBandDrawable(bandColor,

@@ -1,95 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One row of three recording-control tiles. Heights are driven natively:
-     the parent card gives this row the leftover height (layout_weight), this row is
-     match_parent, and each tile is match_parent so the glass pill fills the tile. No
-     custom measurement — same idiom as every other row in the app. -->
+<!-- One row of three recording-control tiles. Each tile is a single rounded
+     surface: the glyph is centred in the whole pill, and its value/status label
+     is a small bottom-right overlay with fixed insets. This is intentionally
+     simple — no weighted icon area, no footer row, no dynamic offsets. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingTop="2dp"
-    android:paddingBottom="2dp"
-    android:weightSum="3">
+    android:paddingTop="1dp"
+    android:paddingBottom="1dp"
+    android:weightSum="3"
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
-    <!-- AF mode toggle (continuous / off) — lock status icon bottom-right -->
+    <!-- AF mode toggle -->
     <FrameLayout
+        android:id="@+id/tile_af_holder"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:layout_marginEnd="@dimen/home_tile_gap">
+        android:layout_marginEnd="@dimen/home_tile_gap"
+        android:background="@drawable/home_tile_bg"
+        android:padding="@dimen/home_tile_padding"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_autofocus_toggle"
+        android:nextFocusUp="@+id/cardStats"
+        android:nextFocusDown="@+id/cardRailTogglePortrait"
+        android:clipChildren="false">
 
         <TextView
             android:id="@+id/tile_af_toggle"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/home_tile_bg_glass"
             android:gravity="center"
             android:fontFamily="@font/materialicons"
             android:text="center_focus_strong"
-            android:contentDescription="@string/desc_autofocus_toggle"
             android:textColor="?attr/homeRailTextPrimary"
             android:textSize="@dimen/home_tile_icon_size"
-            android:paddingStart="@dimen/home_tile_padding"
-            android:paddingEnd="@dimen/home_tile_padding"
-            android:paddingTop="@dimen/home_tile_padding"
-            android:paddingBottom="@dimen/home_tile_padding"
-            android:clickable="true"
-            android:focusable="true"
-            android:nextFocusUp="@+id/cardStats"
-            android:nextFocusDown="@+id/cardRailTogglePortrait" />
+            android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/tile_af_status_icon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
-            android:layout_marginBottom="@dimen/home_tile_label_margin_bottom"
             android:layout_marginEnd="@dimen/home_tile_label_margin_end"
+            android:layout_marginBottom="@dimen/home_tile_label_margin_bottom"
             android:text="lock_open"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/fadForegroundSecondary"
             android:textSize="@dimen/home_tile_status_text"
             android:fontFamily="@font/materialicons"
             android:includeFontPadding="false" />
     </FrameLayout>
 
-    <!-- Exposure (single tile opens slider picker) — value label bottom-right -->
+    <!-- Exposure -->
     <FrameLayout
+        android:id="@+id/tile_exp_holder"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:layout_marginEnd="@dimen/home_tile_gap">
+        android:layout_marginEnd="@dimen/home_tile_gap"
+        android:background="@drawable/home_tile_bg"
+        android:padding="@dimen/home_tile_padding"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_exposure_compensation"
+        android:nextFocusUp="@+id/cardStats"
+        android:nextFocusDown="@+id/cardRailTogglePortrait"
+        android:clipChildren="false">
 
         <TextView
             android:id="@+id/tile_exp"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/home_tile_bg_glass"
             android:gravity="center"
             android:text="exposure"
             android:fontFamily="@font/materialicons"
             android:textSize="@dimen/home_tile_icon_size"
-            android:contentDescription="@string/desc_exposure_compensation"
             android:textColor="?attr/homeRailTextPrimary"
-            android:paddingStart="@dimen/home_tile_padding"
-            android:paddingEnd="@dimen/home_tile_padding"
-            android:paddingTop="@dimen/home_tile_padding"
-            android:paddingBottom="@dimen/home_tile_padding"
-            android:clickable="true"
-            android:focusable="true"
-            android:nextFocusUp="@+id/cardStats"
-            android:nextFocusDown="@+id/cardRailTogglePortrait" />
+            android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/tile_exp_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
-            android:textDirection="ltr"
-            android:layout_marginBottom="@dimen/home_tile_label_margin_bottom"
             android:layout_marginEnd="@dimen/home_tile_label_margin_end"
+            android:layout_marginBottom="@dimen/home_tile_label_margin_bottom"
+            android:textDirection="ltr"
             android:text="+0.0"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/fadForegroundPrimary"
             android:textSize="@dimen/home_tile_label_size"
             android:fontFamily="monospace"
             android:textStyle="bold"
@@ -97,42 +99,42 @@
             android:includeFontPadding="false" />
     </FrameLayout>
 
-    <!-- Zoom ratio (quick access to zoom settings) — level label bottom-right -->
+    <!-- Zoom -->
     <FrameLayout
+        android:id="@+id/tile_zoom_holder"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:background="@drawable/home_tile_bg"
+        android:padding="@dimen/home_tile_padding"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_zoom_ratio"
+        android:nextFocusUp="@+id/cardStats"
+        android:nextFocusDown="@+id/cardRailTogglePortrait"
+        android:clipChildren="false">
 
         <TextView
             android:id="@+id/tile_zoom"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/home_tile_bg_glass"
-            android:paddingStart="@dimen/home_tile_padding"
-            android:paddingEnd="@dimen/home_tile_padding"
-            android:paddingTop="@dimen/home_tile_padding"
-            android:paddingBottom="@dimen/home_tile_padding"
             android:gravity="center"
             android:text="zoom_in"
             android:fontFamily="@font/materialicons"
             android:textSize="@dimen/home_tile_icon_size"
-            android:contentDescription="@string/desc_zoom_ratio"
             android:textColor="?attr/homeRailTextPrimary"
-            android:clickable="true"
-            android:focusable="true"
-            android:nextFocusUp="@+id/cardStats"
-            android:nextFocusDown="@+id/cardRailTogglePortrait" />
+            android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/tile_zoom_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
-            android:textDirection="ltr"
-            android:layout_marginBottom="@dimen/home_tile_label_margin_bottom"
             android:layout_marginEnd="@dimen/home_tile_label_margin_end"
+            android:layout_marginBottom="@dimen/home_tile_label_margin_bottom"
+            android:textDirection="ltr"
             android:text="1.0x"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/fadForegroundPrimary"
             android:textSize="@dimen/home_tile_label_size"
             android:fontFamily="monospace"
             android:textStyle="bold"

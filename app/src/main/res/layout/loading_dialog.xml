@@ -16,7 +16,7 @@
             android:layout_height="wrap_content"
             android:id="@+id/loading_message"
             android:text="@string/dialog_checking_for_updates"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/fadForegroundPrimary"
             android:paddingTop="8dp"/>
     </LinearLayout>
 </layout>

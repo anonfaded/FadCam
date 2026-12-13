@@ -211,9 +211,11 @@
     <string name="home_clock_display_timeonly_desc">Show only the main time line</string>
     <string name="home_clock_display_english_desc">Show time with the English date line</string>
     <string name="home_clock_display_islamic_desc">Show time with English and Islamic calendar lines</string>
+    <string name="home_clock_color_follow_theme">Follow theme</string>
+    <string name="home_clock_color_follow_theme_desc">Use the selected theme\'s clock surface and accent.</string>
     <string name="home_clock_color_option">Clock color</string>
     <string name="home_clock_color_option_desc">Choose the accent/background color used by the clock card</string>
-    <string name="home_clock_color_helper">Choose a clock card color from the Home palette.</string>
+    <string name="home_clock_color_helper">Follow the current theme, or choose an explicit clock color.</string>
     <string name="home_clock_color_choice_desc">Clock color %1$s</string>
     <string name="home_clock_hour_format_option">Hour format</string>
     <string name="home_clock_hour_format_option_desc">Choose whether the clock shows 12-hour or 24-hour time</string>
@@ -623,6 +625,7 @@
     <string name="rename_video_title">Rename Video</string>
     <string name="rename_video_hint">Enter new name</string>
     <string name="toast_rename_name_empty">Name cannot be empty</string>
+    <string name="toast_rename_same_name">Name is unchanged</string>
     <string name="toast_rename_failed">Failed to rename video</string>
     <string name="toast_rename_success">Video renamed successfully</string>
     <string name="rename_layer_title">Rename Layer</string>
@@ -811,7 +814,7 @@
     <string name="location_watermark_sheet_title">Location Overlay</string>
     <string name="location_watermark_switch_label">Location Overlay</string>
     <string name="helper_location_overlay_short">Adds approximate coordinates under the watermark.</string>
-    <string name="helper_theme_option">Select a theme. Applies instantly.</string>
+    <string name="helper_theme_option">Select a theme to apply it.</string>
     <string name="helper_language_option">Choose the app language.</string>
     <string name="watermark_disabled_message">Watermark disabled (no watermark will appear in recordings).</string>
     <string name="watermark_custom_text_title">Custom Watermark Text</string>
@@ -1591,7 +1594,7 @@
     <string name="forensics_timeline_label">Timeline position</string>
     <string name="forensics_copy_done">Evidence details copied</string>
     <string name="digital_forensics_preview_title">Live Detection Preview</string>
-    <string name="digital_forensics_preview_subtitle">Simulated overlay preview so users understand labels, confidence, and evidence framing.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics builds on Motion Lab. Motion Lab watches the camera for movement, and Digital Forensics adds on-device AI that recognises people and objects. The preview shows what it detects and how confident it is. With Motion Lab and evidence collection on, each event is saved with a proof snapshot in the Evidence Gallery in the Lab tab, even if the original video is later moved or deleted.</string>
     <string name="settings_watermark_subtitle">Overlay branding mode</string>
     <string name="prefs_import_export_title">Import / Export</string>
     <string name="prefs_import_export_subtitle">Backup, restore, reset</string>
@@ -3290,4 +3293,9 @@
     <string name="webview_more_options">More options</string>
     <string name="webview_open_in_browser">Open in browser</string>
     <string name="webview_no_browser">No app found to open this link</string>
+    <string name="universal_continue">Continue</string>
+    <string name="review_confirm_message">This opens the FadCam feedback form in the in-app browser.</string>
+    <string name="report_confirm_message">This opens the FadCam issue tracker in the in-app browser.</string>
+    <string name="motion_lab_preview_title">Live Motion Preview</string>
+    <string name="motion_lab_preview_description">Motion Lab watches the camera live and analyses each frame for movement. The preview itself is not saved or written to a video file. When enough movement is detected, FadCam can start recording automatically, and it can pause when the movement stops. Nothing is stored unless that trigger fires.</string>
 </resources>

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- Fixed Header -->
     <LinearLayout
@@ -16,8 +16,8 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
-                android:elevation="8dp"
+        android:background="@drawable/header_bar_solid_bg"
+                android:elevation="0dp"
 app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -28,7 +28,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/watch_back_desc"
-            app:tint="@android:color/white"/>
+            app:tint="?attr/fadForegroundPrimary"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -36,7 +36,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginStart="12dp"
-            android:textColor="@android:color/white"/>
+            android:textColor="?attr/fadForegroundPrimary"/>
     </LinearLayout>
 
     <ScrollView
@@ -62,7 +62,8 @@ app:layout_constraintTop_toTopOf="parent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/settings_group_card_bg">
+                android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true">
 
                 <!-- Volume Shutter Toggle -->
                 <LinearLayout
@@ -77,7 +78,7 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_height="24dp"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/ic_volume_up_24"
-                        app:tint="@android:color/darker_gray"/>
+                        app:tint="?attr/fadForegroundSecondary"/>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -94,7 +95,7 @@ app:layout_constraintTop_toTopOf="parent"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/setting_volume_shutter_summary"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundSecondary"
                             android:textSize="12sp"/>
                     </LinearLayout>
                     <com.fadcam.ui.AvatarToggleView
@@ -103,20 +104,14 @@ app:layout_constraintTop_toTopOf="parent"
                         android:layout_height="52dp"
                         android:layout_gravity="center_vertical"/>
                 </LinearLayout>
-            </LinearLayout>
 
-            <!-- Footer note below the card -->
-            <TextView
-                android:id="@+id/setting_volume_shutter_footer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:text="@string/setting_volume_shutter_footer"
-                android:textColor="@android:color/darker_gray"
-                android:textSize="12sp"
-                android:lineSpacingExtra="3dp"/>
+                <!-- Footer note, part of the card so it shares the bottom rounding -->
+                <com.fadcam.ui.SettingsFooterView
+                    android:id="@+id/setting_volume_shutter_footer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setting_volume_shutter_footer"/>
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

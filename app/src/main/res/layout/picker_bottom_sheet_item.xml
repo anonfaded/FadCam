@@ -9,7 +9,8 @@
     android:paddingTop="12dp"
     android:paddingBottom="12dp"
     android:gravity="center_vertical"
-    android:background="@drawable/settings_home_row_bg">
+    android:background="@android:color/transparent"
+    android:foreground="?attr/selectableItemBackground">
 
     <TextView
         android:id="@+id/picker_item_leading_symbol"
@@ -17,7 +18,7 @@
         android:layout_height="24dp"
         android:layout_marginEnd="16dp"
         android:gravity="center"
-        android:textColor="@android:color/white"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textSize="22sp"
         android:visibility="gone"
         android:fontFamily="@font/materialicons"/>
@@ -64,7 +65,7 @@
                     android:id="@+id/picker_item_badge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@android:color/white"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="11sp"
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
@@ -106,7 +107,7 @@
             android:layout_height="12dp"
             android:layout_marginEnd="12dp"
             android:visibility="gone"
-            app:tint="@android:color/darker_gray"/>
+            app:tint="?attr/fadForegroundSecondary"/>
 
         <FrameLayout
         android:id="@+id/picker_item_check_container"
@@ -126,7 +127,7 @@
             android:layout_height="20dp"
             android:layout_gravity="center"
             android:src="@drawable/ic_check"
-            app:tint="?attr/homeRailAccent" />
+            app:tint="@android:color/white" />
         </FrameLayout>
     </LinearLayout>
 </LinearLayout>

@@ -69,7 +69,7 @@ public class AudioSettingsFragment extends Fragment {
         refreshMicList();
         refreshAllValues();
     View back = view.findViewById(R.id.back_button);
-    if(back!=null){ back.setOnClickListener(v -> com.fadcam.ui.OverlayNavUtil.dismiss(requireActivity())); }
+    if(back!=null){ back.setOnClickListener(v -> com.fadcam.ui.OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v)); }
         // Removed redundant back handling; central navigation handles this globally.
     }
 

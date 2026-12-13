@@ -12,11 +12,11 @@
         android:id="@+id/license_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#12888888"
+        android:background="@drawable/license_text_bg"
         android:fontFamily="monospace"
         android:lineSpacingMultiplier="1.1"
         android:padding="12dp"
         android:textIsSelectable="true"
         android:textSize="11sp"
-        android:textColor="?android:attr/textColorPrimary" />
+        android:textColor="?attr/fadForegroundPrimary" />
 </LinearLayout>

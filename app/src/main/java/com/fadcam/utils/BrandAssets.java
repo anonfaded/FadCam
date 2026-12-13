@@ -25,4 +25,12 @@ public final class BrandAssets {
                 ? R.drawable.fadcam_lite_header_icon
                 : R.drawable.menu_icon_unknown;
     }
+
+    /**
+     * Header wordmark for this build. The production artwork always keeps its original
+     * full-colour treatment; there is no theme-dependent white-detail substitute.
+     */
+    public static int headerLogo() {
+        return logo();
+    }
 }

@@ -36,7 +36,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_total_served"
                 android:textSize="12sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/total_data_served_text"
@@ -61,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/remote_active_clients"
                 android:textSize="12sp"
-                android:textColor="@android:color/darker_gray" />
+                android:textColor="?attr/fadForegroundSecondary" />
 
             <TextView
                 android:id="@+id/active_clients_count_text"
@@ -99,7 +99,7 @@
         android:layout_height="wrap_content"
         android:text="@string/remote_no_clients"
         android:textSize="14sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:layout_gravity="center"
         android:layout_marginTop="20dp"
         android:layout_marginBottom="20dp"

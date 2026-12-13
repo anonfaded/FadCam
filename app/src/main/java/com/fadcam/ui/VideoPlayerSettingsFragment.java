@@ -215,7 +215,7 @@ public class VideoPlayerSettingsFragment extends Fragment {
         View back = root.findViewById(R.id.back_button);
         if (back != null) {
             back.setOnClickListener(v ->
-                OverlayNavUtil.dismiss(requireActivity())
+                OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v)
             );
         }
 

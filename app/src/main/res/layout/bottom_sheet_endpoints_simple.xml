@@ -28,7 +28,7 @@
         android:layout_height="wrap_content"
         android:text="@string/remote_access_endpoints_desc"
         android:textSize="12sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:layout_marginBottom="16dp" />
 
     <!-- GET Endpoints Section -->
@@ -38,7 +38,7 @@
         android:text="@string/remote_get_requests"
         android:textSize="13sp"
         android:textStyle="bold"
-        android:textColor="#4CAF50"
+        android:textColor="?attr/fadStatusSuccess"
         android:layout_marginBottom="8dp" />
 
     <LinearLayout
@@ -47,6 +47,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
 
 
         android:layout_marginBottom="16dp" />
@@ -58,7 +59,7 @@
         android:text="@string/remote_post_requests_remote_control"
         android:textSize="13sp"
         android:textStyle="bold"
-        android:textColor="#FF9800"
+        android:textColor="?attr/fadStatusWarning"
         android:layout_marginBottom="4dp" />
 
     <TextView
@@ -66,7 +67,7 @@
         android:layout_height="wrap_content"
         android:text="@string/remote_control_via_api_desc"
         android:textSize="11sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:layout_marginBottom="8dp" />
 
     <LinearLayout
@@ -75,6 +76,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
 
  />
 

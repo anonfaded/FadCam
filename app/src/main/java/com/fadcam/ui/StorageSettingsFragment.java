@@ -84,7 +84,7 @@ public class StorageSettingsFragment extends Fragment {
         view.findViewById(R.id.row_storage_mode).setOnClickListener(v -> showStorageOptionsSheet());
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.dismiss(requireActivity()));
+            back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v));
         }
         refreshValue();
     }

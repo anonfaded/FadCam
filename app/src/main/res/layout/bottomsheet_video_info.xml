@@ -43,16 +43,6 @@
             android:text="@string/video_menu_info" />
 
     </LinearLayout>
-
-    <View
-        android:id="@+id/picker_title_divider"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#404040"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginBottom="12dp"/>
-
     <!-- Scroll container for video info -->
     <ScrollView
         android:id="@+id/picker_scroll"
@@ -76,6 +66,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
 
 >
 
@@ -92,11 +83,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="14dp"
-                    android:layout_marginEnd="12dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="4dp"
-                    android:background="#404040" />
+                    android:background="?attr/fadDivider" />
 
                 <!-- Copy to Clipboard Action -->
                 <LinearLayout
@@ -104,7 +91,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:background="@drawable/settings_home_row_bg"
+                    android:background="@android:color/transparent"
+                    android:foreground="?attr/selectableItemBackground"
                     android:paddingStart="14dp"
                     android:paddingEnd="12dp"
                     android:paddingTop="12dp"

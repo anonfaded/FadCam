@@ -1,12 +1,10 @@
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="true">
-        <shape android:shape="rectangle">
-            <solid android:color="#2A2A2A"/>
-        </shape>
-    </item>
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/fadPressedOverlay">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#1E1E1E"/>
+            <solid android:color="?attr/fadSurface"/>
+            <corners android:radius="12dp"/>
+            <stroke android:width="1dp" android:color="?attr/fadBorder"/>
         </shape>
     </item>
-</selector>
+</ripple>

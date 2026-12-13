@@ -63,7 +63,7 @@ public class AssetManagerFragment extends BaseFragment
         }
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.dismiss(getActivity()));
+            back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(getActivity(), v));
         }
         View source = view.findViewById(R.id.row_asset_source);
         if (source != null) {
@@ -193,7 +193,7 @@ public class AssetManagerFragment extends BaseFragment
                 dlp.setMargins(Math.round(14 * getResources().getDisplayMetrics().density), 0,
                         Math.round(12 * getResources().getDisplayMetrics().density), 0);
                 divider.setLayoutParams(dlp);
-                divider.setBackgroundColor(0xFF262626);
+                divider.setBackgroundColor(com.fadcam.ui.utils.ThemeDivider.color(requireContext()));
                 rowsContainer.addView(divider);
             }
             View row = LayoutInflater.from(requireContext())

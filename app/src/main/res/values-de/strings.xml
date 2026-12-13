@@ -1107,7 +1107,7 @@
     <string name="digital_forensics_overlay">KI-Overlay in der Live-Vorschau anzeigen</string>
     <string name="digital_forensics_overlay_helper">Wenn verfügbar, zeichnet dies einfache Label in der Live-Vorschau, damit du sehen kannst, was die KI in Echtzeit bemerkt. Deaktiviere für eine saubere Vorschau.</string>
     <string name="digital_forensics_picker_switch_label">Diese Option aktivieren</string>
-    <string name="digital_forensics_preview_subtitle">Simulierte Overlay-Vorschau, damit Benutzer Label, Konfidenz und Beweisbildverarbeitung verstehen.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics baut auf Motion Lab auf. Motion Lab beobachtet die Kamera auf Bewegung, und Digital Forensics ergänzt KI direkt auf dem Gerät, die Personen und Objekte erkennt. Die Vorschau zeigt, was erkannt wurde und wie sicher die Erkennung ist. Wenn Motion Lab und die Beweissammlung aktiv sind, wird jedes Ereignis mit einem Beweisfoto in der Beweissammlung im Lab-Tab gespeichert, auch wenn das Originalvideo später verschoben oder gelöscht wird.</string>
     <string name="digital_forensics_preview_title">Live-Erkennungsvorschau</string>
     <string name="digital_forensics_row_subtitle">Beweiszeitleiste, Identitätsverknüpfung und intelligente Erkenntnisse</string>
     <string name="digital_forensics_scope_both">Personen und Objekte</string>
@@ -2639,4 +2639,6 @@ Für immer dein.</string>
     <string name="shape_picker_triangle">Dreieck</string>
     <string name="remote_excellent">Ausgezeichnet</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Standard)</string>
+    <string name="motion_lab_preview_title">Live-Bewegungsvorschau</string>
+    <string name="motion_lab_preview_description">Motion Lab beobachtet die Kamera live und analysiert jedes Bild auf Bewegung. Die Vorschau selbst wird nicht gespeichert oder in eine Videodatei geschrieben. Bei ausreichender Bewegung kann FadCam automatisch mit der Aufnahme beginnen und pausieren, wenn die Bewegung endet. Gespeichert wird nur dann etwas, wenn dieser Auslöser greift.</string>
 </resources>

@@ -141,21 +141,24 @@ public class ModeSwitcherComponent {
             android.widget.TextView tvFadRec = (android.widget.TextView) segmentFadRec.getChildAt(0);
             android.widget.TextView tvFadMic = (android.widget.TextView) segmentFadMic.getChildAt(0);
             
-            int whiteColor = ContextCompat.getColor(context, android.R.color.white);
-            int grayColor = ContextCompat.getColor(context, R.color.amoled_text_secondary);
+            int activeColor = android.graphics.Color.WHITE;
+            int inactiveColor = themeColor(R.attr.fadForegroundSecondary);
             
             if (tvFadCam != null) {
-                tvFadCam.setTextColor(Constants.MODE_FADCAM.equals(currentMode) ? whiteColor : grayColor);
+                tvFadCam.setTextColor(Constants.MODE_FADCAM.equals(currentMode) ? activeColor : inactiveColor);
                 tvFadCam.setTypeface(null, Constants.MODE_FADCAM.equals(currentMode) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
             }
             if (tvFadRec != null) {
-                tvFadRec.setTextColor(Constants.MODE_FADREC.equals(currentMode) ? whiteColor : grayColor);
+                tvFadRec.setTextColor(Constants.MODE_FADREC.equals(currentMode) ? activeColor : inactiveColor);
                 tvFadRec.setTypeface(null, Constants.MODE_FADREC.equals(currentMode) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
             }
             if (tvFadMic != null) {
-                tvFadMic.setTextColor(Constants.MODE_FADMIC.equals(currentMode) ? whiteColor : grayColor);
-                tvFadMic.setTypeface(null, Constants.MODE_FADMIC.equals(currentMode) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+                tvFadMic.setTextColor(inactiveColor);
+                tvFadMic.setAlpha(0.72f);
+                tvFadMic.setTypeface(null, android.graphics.Typeface.NORMAL);
             }
+            if (segmentFadMic != null) segmentFadMic.setContentDescription(
+                    context.getString(R.string.fadmic_coming_soon));
 
             // Set backgrounds after text is set
             // Use post() to ensure view is fully laid out
@@ -412,7 +415,7 @@ public class ModeSwitcherComponent {
         if (tv == null) return;
         
         int currentColor = tv.getCurrentTextColor();
-        int targetColor = ContextCompat.getColor(context, active ? android.R.color.white : R.color.amoled_text_secondary);
+        int targetColor = active ? android.graphics.Color.WHITE : themeColor(R.attr.fadForegroundSecondary);
         tv.setTypeface(null, active ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
         
         // Only change color if it's actually different
@@ -436,6 +439,15 @@ public class ModeSwitcherComponent {
         }
     }
     
+    private int themeColor(int attr) {
+        android.util.TypedValue value = new android.util.TypedValue();
+        if (!context.getTheme().resolveAttribute(attr, value, true)) {
+            throw new IllegalStateException(
+                    "Missing mode-switcher theme role 0x" + Integer.toHexString(attr));
+        }
+        return value.data;
+    }
+
     /**
      * Setup click listeners for all segments
      */

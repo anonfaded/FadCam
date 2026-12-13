@@ -3,14 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- ═══ Header bar ═══ -->
     <LinearLayout
         android:id="@+id/header_bar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/header_bar_rounded_bg"
+        android:background="@drawable/header_bar_solid_bg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
@@ -121,9 +121,9 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="10dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="?attr/colorTopBar">
+                app:cardCornerRadius="@dimen/fad_corner_radius"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/fadSurface">
 
                 <HorizontalScrollView
                     android:layout_width="wrap_content"
@@ -132,10 +132,10 @@
                     android:overScrollMode="never"
                     android:requiresFadingEdge="horizontal"
                     android:fadingEdgeLength="24dp"
-                    android:paddingStart="8dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="8dp"
-                    android:paddingBottom="4dp">
+                    android:paddingStart="4dp"
+                    android:paddingTop="1dp"
+                    android:paddingEnd="4dp"
+                    android:paddingBottom="1dp">
 
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/time_range_container"
@@ -184,6 +184,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="20dp">
@@ -232,6 +233,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="14dp">
@@ -290,6 +292,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:orientation="vertical"
                 android:padding="6dp">
 
@@ -478,6 +481,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -587,6 +591,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:orientation="vertical"
                 android:padding="8dp">
 
@@ -854,6 +859,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                 android:orientation="vertical"
                 android:padding="14dp">
 

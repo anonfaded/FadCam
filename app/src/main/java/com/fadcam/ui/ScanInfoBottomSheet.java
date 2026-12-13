@@ -195,9 +195,10 @@ public class ScanInfoBottomSheet extends BottomSheetDialogFragment {
             View div = new View(getContext());
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
-            dlp.setMargins(dp(14), 0, dp(12), 0);
+            dlp.setMargins(0, 0, 0, 0);
             div.setLayoutParams(dlp);
-            div.setBackgroundColor(0xff404040);
+            div.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadDivider));
             container.addView(div);
         }
 
@@ -222,9 +223,10 @@ public class ScanInfoBottomSheet extends BottomSheetDialogFragment {
             View div = new View(getContext());
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
-            dlp.setMargins(dp(14), 0, dp(12), 0);
+            dlp.setMargins(0, 0, 0, 0);
             div.setLayoutParams(dlp);
-            div.setBackgroundColor(0xff404040);
+            div.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadDivider));
             container.addView(div);
         }
 
@@ -260,7 +262,8 @@ public class ScanInfoBottomSheet extends BottomSheetDialogFragment {
 
             TextView valText = new TextView(getContext());
             valText.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
-            valText.setTextColor(getResources().getColor(R.color.gray_text_light, null));
+            valText.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundSecondary));
             valText.setText(value != null ? value : "");
             valText.setMaxLines(Integer.MAX_VALUE);
             LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -273,7 +276,8 @@ public class ScanInfoBottomSheet extends BottomSheetDialogFragment {
             copyIcon.setTypeface(materialIconsTypeface);
             copyIcon.setText("content_copy");
             copyIcon.setTextSize(16);
-            copyIcon.setTextColor(getResources().getColor(R.color.gray_text_light, null));
+            copyIcon.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundSecondary));
             copyIcon.setGravity(android.view.Gravity.CENTER);
             valueRow.addView(copyIcon);
 

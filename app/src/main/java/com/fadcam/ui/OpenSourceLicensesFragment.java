@@ -41,7 +41,7 @@ public class OpenSourceLicensesFragment extends Fragment {
         if (back != null) {
             back.setOnClickListener(v -> {
                 if (getActivity() != null) {
-                    OverlayNavUtil.dismiss(requireActivity());
+                    OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v);
                 }
             });
         }

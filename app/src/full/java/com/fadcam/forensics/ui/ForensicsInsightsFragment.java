@@ -173,7 +173,7 @@ public class ForensicsInsightsFragment extends Fragment {
             if (embeddedMode) {
                 backButton.setVisibility(View.GONE);
             } else {
-                backButton.setOnClickListener(v -> OverlayNavUtil.popLevel(requireActivity()));
+                backButton.setOnClickListener(v -> { OverlayNavUtil.backFeedback(v); OverlayNavUtil.popLevel(requireActivity()); });
             }
         }
 

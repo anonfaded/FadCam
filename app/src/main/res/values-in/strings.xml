@@ -1410,7 +1410,7 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="forensics_timeline_label">Posisi timeline</string>
     <string name="forensics_copy_done">Detail bukti disalin</string>
     <string name="digital_forensics_preview_title">Pratinjau Deteksi Langsung</string>
-    <string name="digital_forensics_preview_subtitle">Pratinjau overlay simulasi agar pengguna memahami label, kepercayaan, dan pembingkaian bukti.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics dibangun di atas Motion Lab. Motion Lab memantau kamera untuk gerakan, dan Digital Forensics menambahkan AI di perangkat yang mengenali orang dan objek. Pratinjau menunjukkan apa yang terdeteksi dan seberapa yakin hasilnya. Jika Motion Lab dan pengumpulan bukti aktif, setiap kejadian disimpan dengan foto bukti di Galeri Bukti pada tab Lab, meskipun video aslinya dipindahkan atau dihapus nanti.</string>
     <string name="settings_watermark_subtitle">Mode merek overlay</string>
     <string name="prefs_import_export_title">Impor / Ekspor</string>
     <string name="prefs_import_export_subtitle">Cadangan, pulihkan, reset</string>
@@ -2991,4 +2991,6 @@ Milikmu selamanya.</string>
     <string name="shape_picker_triangle">Segitiga</string>
     <string name="remote_excellent">Sangat Baik</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Default)</string>
+    <string name="motion_lab_preview_title">Pratinjau Gerakan Langsung</string>
+    <string name="motion_lab_preview_description">Motion Lab memantau kamera secara langsung dan menganalisis setiap frame untuk mendeteksi gerakan. Pratinjaunya sendiri tidak disimpan atau ditulis ke file video. Jika gerakan cukup terdeteksi, FadCam dapat memulai perekaman secara otomatis dan menjeda saat gerakan berhenti. Tidak ada yang disimpan kecuali pemicu itu aktif.</string>
 </resources>

@@ -301,20 +301,6 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
 
 
-    private boolean isSnowVeilTheme = false;
-
-    /**
-     * Set whether we're currently using the Snow Veil theme
-     * This allows special styling for cards in the Snow Veil theme
-     */
-    public void setSnowVeilTheme(boolean isSnowVeilTheme) {
-        if (this.isSnowVeilTheme != isSnowVeilTheme) {
-            this.isSnowVeilTheme = isSnowVeilTheme;
-            // Need to refresh all items when theme changes
-            notifyDataSetChanged();
-        }
-    }
-
     @Override
     public int getItemViewType(int position) {
         if (position < 0 || position >= entries.size()) return VIEW_TYPE_ITEM;
@@ -398,7 +384,6 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         final boolean isOpened = sharedPreferencesManager.getOpenedVideoUris().contains(uriString);
         final boolean showNewBadge = !isOpened && !isProcessing;
         final boolean allowGeneralInteractions = !isProcessing;
-        final boolean allowMenuClick = allowGeneralInteractions && !this.isSelectionModeActive;
 
         // --- 3. Bind Standard Data, optimized for fewer UI operations ---
         if (holder.textViewSerialNumber != null)
@@ -408,77 +393,39 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder.textViewFileSize != null)
             holder.textViewFileSize.setText(formatFileSize(videoItem.size));
 
-        // Apply proper background and text colors based on theme
-        if (isSnowVeilTheme) {
-            // For Snow Veil theme, ALWAYS use white card background with black text for
-            // maximum contrast
-            if (holder.itemView instanceof CardView) {
-                CardView cardView = (CardView) holder.itemView;
-                // Force pure white background for all cards in Snow Veil theme
-                cardView.setCardBackgroundColor(Color.WHITE);
-                if (holder.itemView instanceof MaterialCardView) {
-                    MaterialCardView materialCardView = (MaterialCardView) holder.itemView;
-                    materialCardView.setStrokeColor(resolveThemeColor(context, R.attr.homeRailCardBorder));
-                    materialCardView.setStrokeWidth(dpToPx(1));
-                }
+        // Apply semantic card and metadata roles. Snow Veil no longer needs a separate
+        // white-on-black emergency branch.
+        int cardSurface = resolveThemeColor(context, R.attr.fadSurface);
+        int cardBorder = resolveThemeColor(context, R.attr.fadBorder);
+        int primaryText = resolveThemeColor(context, R.attr.fadForegroundPrimary);
+        int secondaryText = resolveThemeColor(context, R.attr.fadForegroundSecondary);
 
-                // Log for debugging
-                FLog.d(TAG, "Setting WHITE card background for Snow Veil theme at position " + position);
+        if (holder.itemView instanceof CardView && context != null) {
+            CardView cardView = (CardView) holder.itemView;
+            cardView.setCardBackgroundColor(cardSurface);
+            if (holder.itemView instanceof MaterialCardView) {
+                MaterialCardView materialCardView = (MaterialCardView) holder.itemView;
+                materialCardView.setStrokeColor(cardBorder);
+                materialCardView.setStrokeWidth(dpToPx(1));
             }
+        }
 
-            // Apply black tint to the three-dot menu icon for better contrast on white
-            // background
-            if (holder.menuButton != null) {
-                holder.menuButton.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN);
-            }
-            if (holder.menuCompactButton != null) {
-                holder.menuCompactButton.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN);
-            }
-
-            // Ensure metadata has good contrast on white cards.
-            if (holder.textViewFileSize != null) holder.textViewFileSize.setTextColor(Color.BLACK);
-            if (holder.textViewFileTime != null) holder.textViewFileTime.setTextColor(Color.BLACK);
-            if (holder.textViewTimeAgo != null) holder.textViewTimeAgo.setTextColor(Color.BLACK);
-        } else {
-            int cardSurface = resolveThemeColor(context, R.attr.homeRailCardSurface);
-            int cardBorder = resolveThemeColor(context, R.attr.homeRailCardBorder);
-            int primaryText = resolveThemeColor(context, R.attr.homeRailTextPrimary);
-            int secondaryText = resolveThemeColor(context, R.attr.homeRailTextSecondary);
-
-            if (holder.itemView instanceof CardView && context != null) {
-                CardView cardView = (CardView) holder.itemView;
-                cardView.setCardBackgroundColor(cardSurface);
-                if (holder.itemView instanceof MaterialCardView) {
-                    MaterialCardView materialCardView = (MaterialCardView) holder.itemView;
-                    materialCardView.setStrokeColor(cardBorder);
-                    materialCardView.setStrokeWidth(dpToPx(1));
-                }
-
-            }
-
-            if (holder.menuButton != null) {
-                holder.menuButton.setColorFilter(secondaryText, PorterDuff.Mode.SRC_IN);
-            }
-            if (holder.menuCompactButton != null) {
-                holder.menuCompactButton.setColorFilter(secondaryText, PorterDuff.Mode.SRC_IN);
-            }
-
-            if (holder.textViewRecord != null) {
-                holder.textViewRecord.setTextColor(primaryText);
-            }
-            if (holder.textViewTimeAgo != null) {
-                holder.textViewTimeAgo.setTextColor(secondaryText);
-            }
-            if (holder.textViewFileSize != null) holder.textViewFileSize.setTextColor(secondaryText);
-            if (holder.textViewFileTime != null) holder.textViewFileTime.setTextColor(secondaryText);
-            if (holder.recordMetaDivider != null) {
-                holder.recordMetaDivider.setBackgroundColor(Color.argb(
-                    48,
-                    Color.red(secondaryText),
-                    Color.green(secondaryText),
-                    Color.blue(secondaryText)
-                ));
-            }
+        if (holder.menuButton != null) {
+            holder.menuButton.setColorFilter(secondaryText, PorterDuff.Mode.SRC_IN);
+        }
+        if (holder.menuCompactButton != null) {
+            holder.menuCompactButton.setColorFilter(secondaryText, PorterDuff.Mode.SRC_IN);
+        }
+        if (holder.textViewRecord != null) {
+            holder.textViewRecord.setTextColor(primaryText);
+        }
+        if (holder.textViewTimeAgo != null) {
+            holder.textViewTimeAgo.setTextColor(secondaryText);
+        }
+        if (holder.textViewFileSize != null) holder.textViewFileSize.setTextColor(secondaryText);
+        if (holder.textViewFileTime != null) holder.textViewFileTime.setTextColor(secondaryText);
+        if (holder.recordMetaDivider != null) {
+            holder.recordMetaDivider.setBackgroundColor(resolveThemeColor(context, R.attr.fadDivider));
         }
 
         // Optimize time-consuming operations using DB-backed duration cache
@@ -715,18 +662,20 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         // --- 6. Set Enabled State and Listeners ---
         holder.itemView.setEnabled(allowGeneralInteractions); // Click/LongClick allowed if not processing
         if (holder.menuButtonContainer != null) {
-            holder.menuButtonContainer.setEnabled(allowMenuClick); // Menu allowed if !processing AND !selectionMode
-            holder.menuButtonContainer.setClickable(allowMenuClick);
+            // In selection mode the overflow is a selection target, not a menu trigger.
+            holder.menuButtonContainer.setEnabled(allowGeneralInteractions);
+            holder.menuButtonContainer.setClickable(allowGeneralInteractions);
             if (holder.menuButton != null)
-                holder.menuButton.setAlpha(allowMenuClick ? 1.0f : 0.4f); // Dim if disabled
+                holder.menuButton.setAlpha(allowGeneralInteractions ? 1.0f : 0.4f);
         } else {
             FLog.w(TAG, "menuButtonContainer is null at pos " + position);
         }
         if (holder.menuCompactContainer != null) {
-            holder.menuCompactContainer.setEnabled(allowMenuClick);
-            holder.menuCompactContainer.setClickable(allowMenuClick);
-            if (holder.menuCompactButton != null)
-                holder.menuCompactButton.setAlpha(allowMenuClick ? 1.0f : 0.4f);
+            holder.menuCompactContainer.setEnabled(allowGeneralInteractions);
+            holder.menuCompactContainer.setClickable(allowGeneralInteractions);
+            if (holder.menuCompactButton != null) {
+                holder.menuCompactButton.setAlpha(allowGeneralInteractions ? 1.0f : 0.4f);
+            }
         }
 
         holder.itemView.setOnClickListener(v -> {
@@ -776,35 +725,56 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         // INSTEAD, set a click listener on the menuButtonContainer
         if (holder.menuButtonContainer != null) {
             holder.menuButtonContainer.setOnClickListener(v -> {
-                boolean isStillAllowMenuClick = !this.currentlyProcessingUris.contains(videoItem.uri)
-                        && !this.isSelectionModeActive;
+                if (isSelectionModeActive) {
+                    if (clickListener != null) clickListener.onVideoClick(videoItem);
+                    return;
+                }
+                boolean isStillAllowMenuClick =
+                        !this.currentlyProcessingUris.contains(videoItem.uri);
                 if (isStillAllowMenuClick) {
                     showVideoActionsSheet(holder, videoItem);
                 }
             });
+            holder.menuButtonContainer.setOnLongClickListener(
+                    v -> showQuickInfoSheet(videoItem));
         }
         if (holder.menuThumbButton != null) {
             holder.menuThumbButton.setOnClickListener(v -> {
-                boolean isStillAllowMenuClick = !this.currentlyProcessingUris.contains(videoItem.uri)
-                        && !this.isSelectionModeActive;
+                if (isSelectionModeActive) {
+                    if (clickListener != null) clickListener.onVideoClick(videoItem);
+                    return;
+                }
+                boolean isStillAllowMenuClick =
+                        !this.currentlyProcessingUris.contains(videoItem.uri);
                 if (isStillAllowMenuClick) {
                     showVideoActionsSheet(holder, videoItem);
                 }
             });
+            holder.menuThumbButton.setOnLongClickListener(
+                    v -> showQuickInfoSheet(videoItem));
         }
         // Compact tiles move the menu into the meta row; both entry points stay wired.
         if (holder.menuCompactContainer != null) {
             holder.menuCompactContainer.setOnClickListener(v -> {
-                boolean isStillAllowMenuClick = !this.currentlyProcessingUris.contains(videoItem.uri)
-                        && !this.isSelectionModeActive;
+                if (isSelectionModeActive) {
+                    if (clickListener != null) clickListener.onVideoClick(videoItem);
+                    return;
+                }
+                boolean isStillAllowMenuClick =
+                        !this.currentlyProcessingUris.contains(videoItem.uri);
                 if (isStillAllowMenuClick) {
                     showVideoActionsSheet(holder, videoItem);
                 }
             });
+            holder.menuCompactContainer.setOnLongClickListener(
+                    v -> showQuickInfoSheet(videoItem));
         }
         applyPressFeedback(holder.itemView, holder.itemView);
         applyPressFeedback(holder.imageViewThumbnail, holder.itemView);
         applyPressFeedback(holder.thumbnailContainer, holder.itemView);
+        applyPressFeedback(holder.menuButtonContainer, holder.itemView);
+        applyPressFeedback(holder.menuThumbButton, holder.itemView);
+        applyPressFeedback(holder.menuCompactContainer, holder.itemView);
 
         // --- Adapt card content for available cell width ---
         applyResponsiveLayout(holder, isImage);
@@ -1013,12 +983,11 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         // Keep card colors stable in selection mode; selected state is shown by dim+center check only.
         if (holder.itemView instanceof CardView && context != null) {
-            if (isSnowVeilTheme) {
-                ((CardView) holder.itemView).setCardBackgroundColor(Color.WHITE);
-                if (holder.textViewRecord != null) holder.textViewRecord.setTextColor(Color.BLACK);
-            } else {
-                ((CardView) holder.itemView).setCardBackgroundColor(ContextCompat.getColor(context, R.color.gray));
-                if (holder.textViewRecord != null) holder.textViewRecord.setTextColor(holder.defaultTextColor);
+            ((CardView) holder.itemView).setCardBackgroundColor(
+                    resolveThemeColor(context, R.attr.fadSurface));
+            if (holder.textViewRecord != null) {
+                holder.textViewRecord.setTextColor(
+                        resolveThemeColor(context, R.attr.fadForegroundPrimary));
             }
         }
 
@@ -1248,14 +1217,19 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     applySelectionVisuals(holder, isCurrentlySelected, false);
                     boolean isProcessing = this.currentlyProcessingUris.contains(videoItem.uri);
                     boolean allowGeneralInteractions = !isProcessing;
-                    boolean allowMenuClick = !isProcessing && !this.isSelectionModeActive;
                     holder.itemView.setEnabled(allowGeneralInteractions);
                     if (holder.menuButtonContainer != null) {
-                        holder.menuButtonContainer.setEnabled(allowMenuClick);
-                        holder.menuButtonContainer.setClickable(allowMenuClick);
+                        // The overflow stays tappable in selection mode: it toggles the card.
+                        holder.menuButtonContainer.setEnabled(allowGeneralInteractions);
+                        holder.menuButtonContainer.setClickable(allowGeneralInteractions);
                     }
                     if (holder.menuButton != null) {
-                        holder.menuButton.setAlpha(allowMenuClick ? 1.0f : 0.4f);
+                        holder.menuButton.setAlpha(allowGeneralInteractions ? 1.0f : 0.4f);
+                    }
+                    if (!isSelectionModeActive) {
+                        holder.itemView.animate().cancel();
+                        holder.itemView.setScaleX(1f);
+                        holder.itemView.setScaleY(1f);
                     }
                 }
                 return;
@@ -1274,21 +1248,6 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         // If no specific payload, do a full bind
         onBindViewHolder(holder, position);
 
-        // EMERGENCY FIX: Force apply Snow Veil card color after normal binding
-        if (isSnowVeilTheme && holder.itemView instanceof CardView) {
-            ((CardView) holder.itemView).setCardBackgroundColor(Color.WHITE);
-            FLog.d(TAG, "🔴 EMERGENCY: Forced WHITE card for Snow Veil at position " + position);
-
-            // Force black text on all text elements
-            if (holder.textViewRecord != null)
-                holder.textViewRecord.setTextColor(Color.BLACK);
-            if (holder.textViewTimeAgo != null)
-                holder.textViewTimeAgo.setTextColor(Color.BLACK);
-            if (holder.textViewFileSize != null)
-                holder.textViewFileSize.setTextColor(Color.BLACK);
-            if (holder.textViewFileTime != null)
-                holder.textViewFileTime.setTextColor(Color.BLACK);
-        }
     }
 
     // --- Selection Handling ---
@@ -1382,29 +1341,24 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     /**
-     * showVideoActionsSheet
-     * Replaces legacy PopupMenu with our unified bottom sheet picker using ligature
-     * icons.
-     * Preserves existing behaviors by mapping item ids to the same handlers.
+     * Shows the unified file-actions bottom sheet. This is the one implementation used by
+     * the Records grid and the media viewers; callers only supply the action handler.
      */
-    private void showVideoActionsSheet(RecordViewHolder holder, VideoItem videoItem) {
-        Context ctx = holder.itemView.getContext();
-        boolean isImage = videoItem != null && videoItem.mediaType == VideoItem.MediaType.IMAGE;
-        if (!(ctx instanceof FragmentActivity)) {
-            // Fallback to popup if we don't have a FragmentActivity context
-            PopupMenu popup = setupPopupMenu(holder, videoItem);
-            if (popup != null)
-                popup.show();
-            return;
-        }
+    public interface OnFileAction {
+        void onAction(@NonNull String actionId, @NonNull VideoItem item);
+    }
 
+    public static void showVideoActionsSheet(
+            @NonNull FragmentActivity host,
+            @NonNull VideoItem videoItem,
+            @NonNull OnFileAction onAction
+    ) {
+        boolean isImage = videoItem.mediaType == VideoItem.MediaType.IMAGE;
         ArrayList<OptionItem> items = new ArrayList<>();
-        // Order mirrors existing menu; use contextual ligatures per repo policy and
-        // helper subtitles
         items.add(new OptionItem(
                 "action_save",
-                ctx.getString(R.string.video_menu_save),
-                ctx.getString(R.string.records_batch_save_desc),
+                host.getString(R.string.video_menu_save),
+                host.getString(R.string.records_batch_save_desc),
                 null,
                 null,
                 R.drawable.ic_arrow_right,
@@ -1414,81 +1368,41 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 null,
                 null,
                 null));
-        // Fix Video (ffmpeg repair) removed: hybrid-MP4 recordings self-heal via the
-        // patched media3 finalization — the manual repair feature was abandoned.
-        items.add(OptionItem.withLigature("action_rename", ctx.getString(R.string.video_menu_rename),
-                "drive_file_rename_outline"));
-        items.add(OptionItem.withLigature("action_info", ctx.getString(R.string.video_menu_info), "info"));
+        items.add(OptionItem.withLigature("action_rename",
+                host.getString(R.string.video_menu_rename), "drive_file_rename_outline"));
+        items.add(OptionItem.withLigature("action_info",
+                host.getString(R.string.video_menu_info), "info"));
         if (!isImage) {
-            items.add(OptionItem.withLigature("action_upload_youtube", ctx.getString(R.string.video_menu_upload_youtube),
-                    "play_circle"));
-            items.add(OptionItem.withLigature("action_upload_drive", ctx.getString(R.string.video_menu_upload_drive),
-                    "cloud_upload"));
-            items.add(OptionItem.withLigature("action_open_with", ctx.getString(R.string.video_menu_open_with),
-                    "open_in_new"));
-        }
-        // New: Upload to FadDrive (coming soon) — badge only, no helper line
-        if (!isImage) {
+            items.add(OptionItem.withLigature("action_upload_youtube",
+                    host.getString(R.string.video_menu_upload_youtube), "play_circle"));
+            items.add(OptionItem.withLigature("action_upload_drive",
+                    host.getString(R.string.video_menu_upload_drive), "cloud_upload"));
+            items.add(OptionItem.withLigature("action_open_with",
+                    host.getString(R.string.video_menu_open_with), "open_in_new"));
             items.add(OptionItem.withLigatureBadge("action_upload_faddrive",
-                    ctx.getString(R.string.video_menu_upload_faddrive), "cloud",
-                    ctx.getString(R.string.remote_coming_soon_badge),
+                    host.getString(R.string.video_menu_upload_faddrive), "cloud",
+                    host.getString(R.string.remote_coming_soon_badge),
                     R.drawable.badge_background_coming_soon, true, null));
         }
-        // Edit with Faditor Mini (Full-only; Lite v1 hides the entry)
         if (!isImage && !com.fadcam.BuildConfig.LITE_EDITION) {
-            items.add(OptionItem.withLigature("action_edit_faditorx", ctx.getString(R.string.edit_with_faditorx),
-                    "content_cut"));
+            items.add(OptionItem.withLigature("action_edit_faditorx",
+                    host.getString(R.string.edit_with_faditorx), "content_cut"));
         }
-        items.add(OptionItem.withLigature("action_delete", ctx.getString(R.string.video_menu_del), "delete"));
+        items.add(OptionItem.withLigature("action_delete",
+                host.getString(R.string.video_menu_del), "delete"));
 
         String resultKey = "video_actions:"
-                + (videoItem.uri != null ? videoItem.uri.toString() : System.identityHashCode(videoItem));
-        FragmentManager fm = ((FragmentActivity) ctx).getSupportFragmentManager();
-        fm.setFragmentResultListener(resultKey, (FragmentActivity) ctx, (requestKey, bundle) -> {
-            if (bundle == null)
-                return;
+                + (videoItem.uri != null ? videoItem.uri.toString()
+                : System.identityHashCode(videoItem));
+        FragmentManager fm = host.getSupportFragmentManager();
+        fm.setFragmentResultListener(resultKey, host, (requestKey, bundle) -> {
+            if (bundle == null) return;
             String id = bundle.getString(PickerBottomSheetFragment.BUNDLE_SELECTED_ID);
-            if (id == null)
-                return;
-            switch (id) {
-                case "action_edit_faditorx":
-                    launchFaditorMini(ctx, videoItem);
-                    break;
-                case "action_upload_faddrive":
-                    Toast.makeText(ctx, R.string.remote_toast_coming_soon, Toast.LENGTH_SHORT).show();
-                    break;
-                case "action_save":
-                    showSaveOptionsSheet(videoItem, ctx);
-                    break;
-                case "action_rename":
-                    showRenameDialog(videoItem);
-                    break;
-                case "action_info":
-                    if (videoItem.category == VideoItem.Category.MINIAPPS) {
-                        showMiniAppsInfoDialog(videoItem);
-                    } else {
-                        showVideoInfoDialog(videoItem);
-                    }
-                    break;
-                case "action_delete":
-                    if (actionListener != null)
-                        actionListener.onDeleteVideo(videoItem);
-                    break;
-                case "action_upload_youtube":
-                    openVideoInYouTube(videoItem);
-                    break;
-                case "action_upload_drive":
-                    openVideoInGoogleDrive(videoItem);
-                    break;
-                case "action_open_with":
-                    openWithExternalPlayer(videoItem);
-                    break;
-            }
+            if (id != null) onAction.onAction(id, videoItem);
         });
 
-        // Title: show the file name or a generic label
-        String sheetTitle = (videoItem != null && videoItem.displayName != null) ? videoItem.displayName
-                : ctx.getString(R.string.records_title);
+        String sheetTitle = videoItem.displayName != null
+                ? videoItem.displayName : host.getString(R.string.records_title);
         PickerBottomSheetFragment sheet = PickerBottomSheetFragment.newInstanceGradient(
                 sheetTitle,
                 items,
@@ -1496,13 +1410,363 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 resultKey,
                 null,
                 true);
-
-        // Hide selection checkmarks for action sheets so rows are compact
         Bundle args = sheet.getArguments();
-        if (args != null)
+        if (args != null) {
             args.putBoolean(PickerBottomSheetFragment.ARG_HIDE_CHECK, true);
-
+        }
         sheet.show(fm, "video_actions_sheet");
+    }
+
+    /**
+     * Executes an action selected from the shared sheet in a content viewer. Uses the same
+     * services and sheets as the Records surface, so there is still only one menu component.
+     */
+    public static void handleViewerFileAction(
+            @NonNull Activity activity,
+            @NonNull VideoItem item,
+            @NonNull String actionId,
+            @Nullable Runnable onContentChanged,
+            @Nullable Runnable infoOverride
+    ) {
+        switch (actionId) {
+            case "action_info":
+                if (infoOverride != null) {
+                    infoOverride.run();
+                } else if (item.category == VideoItem.Category.MINIAPPS) {
+                    if (activity instanceof FragmentActivity) {
+                        ScanInfoBottomSheet.newInstance(item.uri.toString(), item.displayName)
+                                .show(((FragmentActivity) activity).getSupportFragmentManager(), "scan_info");
+                    }
+                } else if (activity instanceof FragmentActivity) {
+                    VideoInfoBottomSheet.newInstance(item)
+                            .show(((FragmentActivity) activity).getSupportFragmentManager(),
+                                    "video_info_bottom_sheet");
+                }
+                break;
+            case "action_edit_faditorx":
+                if (!FeatureRegistry.features().launchFaditorEditor(activity, item.uri)) {
+                    Toast.makeText(activity, R.string.records_cannot_open_editor,
+                            Toast.LENGTH_SHORT).show();
+                }
+                break;
+            case "action_upload_faddrive":
+                Toast.makeText(activity, R.string.remote_toast_coming_soon,
+                        Toast.LENGTH_SHORT).show();
+                break;
+            case "action_save":
+                startViewerSave(activity, item);
+                break;
+            case "action_rename":
+                showViewerRename(activity, item, onContentChanged);
+                break;
+            case "action_delete":
+                confirmViewerDelete(activity, item, onContentChanged);
+                break;
+            case "action_upload_youtube":
+                shareViewerFile(activity, item, "com.google.android.youtube",
+                        activity.getString(R.string.video_menu_upload_youtube));
+                break;
+            case "action_upload_drive":
+                shareViewerFile(activity, item, "com.google.android.apps.docs",
+                        activity.getString(R.string.video_menu_upload_drive));
+                break;
+            case "action_open_with":
+                openViewerWith(activity, item);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private static void startViewerSave(Activity activity, VideoItem item) {
+        if (item.uri == null) return;
+        java.util.List<com.fadcam.service.RecordsDeletionRequestItem> items =
+                java.util.Collections.singletonList(
+                        new com.fadcam.service.RecordsDeletionRequestItem(
+                                item.uri.toString(),
+                                item.displayName != null ? item.displayName : "",
+                                Math.max(0L, item.size),
+                                "content".equals(item.uri.getScheme())));
+        com.fadcam.service.RecordsDeletionService.startSaveSession(activity, items, false);
+        Toast.makeText(activity, activity.getString(
+                R.string.records_batch_save_queued, 1), Toast.LENGTH_SHORT).show();
+    }
+
+    private static void confirmViewerDelete(
+            Activity activity, VideoItem item, @Nullable Runnable onContentChanged) {
+        if (!(activity instanceof FragmentActivity) || item.uri == null) return;
+        InputActionBottomSheetFragment sheet = InputActionBottomSheetFragment.newConfirm(
+                activity.getString(R.string.dialog_multi_video_del_title),
+                activity.getString(R.string.dialog_multi_video_del_yes),
+                activity.getString(R.string.universal_cancel),
+                R.drawable.ic_delete);
+        sheet.withHelperText(activity.getString(R.string.dialog_multi_video_del_note));
+        sheet.setCallbacks(new InputActionBottomSheetFragment.Callbacks() {
+            @Override public void onImportConfirmed(org.json.JSONObject json) { }
+
+            @Override public void onResetConfirmed() {
+                java.util.List<com.fadcam.service.RecordsDeletionRequestItem> items =
+                        java.util.Collections.singletonList(
+                                new com.fadcam.service.RecordsDeletionRequestItem(
+                                        item.uri.toString(),
+                                        item.displayName != null ? item.displayName : "",
+                                        Math.max(0L, item.size),
+                                        "content".equals(item.uri.getScheme())));
+                com.fadcam.service.RecordsDeletionService.startDeleteSession(activity, items);
+                Toast.makeText(activity, activity.getResources().getQuantityString(
+                        R.plurals.records_delete_queued_toast, 1, 1),
+                        Toast.LENGTH_SHORT).show();
+                if (onContentChanged != null) onContentChanged.run();
+            }
+        });
+        sheet.show(((FragmentActivity) activity).getSupportFragmentManager(),
+                "viewer_delete_confirm_sheet");
+    }
+
+    private static void showViewerRename(
+            Activity activity, VideoItem item, @Nullable Runnable onContentChanged) {
+        if (!(activity instanceof FragmentActivity) || item.uri == null) return;
+        String currentName = item.displayName != null ? item.displayName : "";
+        int dot = currentName.lastIndexOf('.');
+        String baseName = dot > 0 ? currentName.substring(0, dot) : currentName;
+        InputActionBottomSheetFragment sheet = InputActionBottomSheetFragment.newInput(
+                activity.getString(R.string.rename_video_title),
+                baseName,
+                activity.getString(R.string.rename_video_hint),
+                activity.getString(R.string.rename_video_title),
+                activity.getString(R.string.rename_video_hint),
+                R.drawable.ic_edit_cut);
+        sheet.setCallbacks(new InputActionBottomSheetFragment.Callbacks() {
+            @Override public void onImportConfirmed(org.json.JSONObject json) { }
+
+            @Override public void onResetConfirmed() { }
+
+            @Override public void onInputConfirmed(String input) {
+                sheet.dismiss();
+                String entered = input != null ? input.trim() : "";
+                if (entered.isEmpty()) {
+                    Toast.makeText(activity, R.string.toast_rename_name_empty,
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                String sanitized = entered
+                        .replaceAll("[^a-zA-Z0-9\\-_]", "_")
+                        .replaceAll("\\s+", "_")
+                        .replaceAll("_+", "_")
+                        .replaceAll("^_|_$", "");
+                if (sanitized.isEmpty()) sanitized = "renamed_media";
+                String extension = dot > 0 && dot < currentName.length() - 1
+                        ? currentName.substring(dot)
+                        : (item.mediaType == VideoItem.MediaType.IMAGE ? ".jpg"
+                        : "." + Constants.RECORDING_FILE_EXTENSION);
+                String newName = sanitized + extension;
+                if (newName.equals(currentName)) {
+                    Toast.makeText(activity, R.string.toast_rename_same_name,
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                new Thread(() -> renameViewerFile(activity, item, newName, onContentChanged),
+                        "viewer-rename").start();
+            }
+        });
+        sheet.show(((FragmentActivity) activity).getSupportFragmentManager(),
+                "viewer_rename_sheet");
+    }
+
+    private static void renameViewerFile(
+            Activity activity, VideoItem item, String newName, @Nullable Runnable onContentChanged) {
+        Uri oldUri = item.uri;
+        Uri newUri = null;
+        boolean success = false;
+        try {
+            if ("file".equals(oldUri.getScheme()) && oldUri.getPath() != null) {
+                File oldFile = new File(oldUri.getPath());
+                File parent = oldFile.getParentFile();
+                if (parent == null) throw new IOException("No parent directory");
+                File target = new File(parent, uniqueViewerName(parent, newName));
+                if (oldFile.renameTo(target)) {
+                    newUri = Uri.fromFile(target);
+                    success = true;
+                }
+            } else if ("content".equals(oldUri.getScheme())) {
+                DocumentFile source = DocumentFile.fromSingleUri(activity, oldUri);
+                DocumentFile parent = source != null ? source.getParentFile() : null;
+                String finalName = newName;
+                if (parent != null) {
+                    DocumentFile existing = parent.findFile(newName);
+                    if (existing != null && existing.exists()
+                            && !existing.getUri().equals(oldUri)) {
+                        finalName = uniqueViewerName(parent, newName);
+                    }
+                }
+                newUri = DocumentsContract.renameDocument(
+                        activity.getContentResolver(), oldUri, finalName);
+                if (newUri != null) {
+                    success = true;
+                } else {
+                    DocumentFile check = DocumentFile.fromSingleUri(activity, oldUri);
+                    if (check != null && finalName.equals(check.getName())) {
+                        newUri = check.getUri();
+                        success = true;
+                    } else if (check != null && check.getParentFile() != null) {
+                        DocumentFile renamed = check.getParentFile().findFile(finalName);
+                        if (renamed != null && renamed.exists()) {
+                            newUri = renamed.getUri();
+                            success = true;
+                        }
+                    }
+                }
+            }
+            if (success) {
+                try {
+                    com.fadcam.data.VideoIndexRepository repo =
+                            com.fadcam.data.VideoIndexRepository.getInstance(activity);
+                    repo.removeFromIndex(oldUri.toString());
+                    repo.invalidateIndex();
+                } catch (Exception ignored) {
+                }
+                try {
+                    com.fadcam.utils.VideoStatsCache.invalidateStats(
+                            SharedPreferencesManager.getInstance(activity));
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+            success = false;
+        }
+        final boolean renamed = success;
+        new Handler(Looper.getMainLooper()).post(() -> {
+            Toast.makeText(activity,
+                    renamed ? R.string.toast_rename_success : R.string.toast_rename_failed,
+                    Toast.LENGTH_SHORT).show();
+            if (renamed && onContentChanged != null) onContentChanged.run();
+        });
+    }
+
+    private static String uniqueViewerName(File directory, String name) {
+        File candidate = new File(directory, name);
+        if (!candidate.exists()) return name;
+        int dot = name.lastIndexOf('.');
+        String stem = dot > 0 ? name.substring(0, dot) : name;
+        String extension = dot > 0 ? name.substring(dot) : "";
+        int index = 1;
+        while (true) {
+            String next = String.format(Locale.US, "%s (%d)%s", stem, index, extension);
+            if (!new File(directory, next).exists()) return next;
+            index++;
+        }
+    }
+
+    private static String uniqueViewerName(DocumentFile directory, String name) {
+        DocumentFile candidate = directory.findFile(name);
+        if (candidate == null || !candidate.exists()) return name;
+        int dot = name.lastIndexOf('.');
+        String stem = dot > 0 ? name.substring(0, dot) : name;
+        String extension = dot > 0 ? name.substring(dot) : "";
+        int index = 1;
+        while (true) {
+            String next = String.format(Locale.US, "%s (%d)%s", stem, index, extension);
+            DocumentFile check = directory.findFile(next);
+            if (check == null || !check.exists()) return next;
+            index++;
+        }
+    }
+
+    private static void shareViewerFile(
+            Activity activity, VideoItem item, String packageName, String chooserTitle) {
+        if (item.uri == null) return;
+        Uri shareUri = viewerShareUri(activity, item.uri);
+        Intent intent = new Intent(Intent.ACTION_SEND)
+                .setType("video/*")
+                .putExtra(Intent.EXTRA_STREAM, shareUri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.setPackage(packageName);
+        try {
+            activity.startActivity(intent);
+        } catch (Exception notInstalled) {
+            try {
+                activity.startActivity(Intent.createChooser(
+                        new Intent(Intent.ACTION_SEND)
+                                .setType("video/*")
+                                .putExtra(Intent.EXTRA_STREAM, shareUri)
+                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
+                        chooserTitle));
+            } catch (Exception e) {
+                Toast.makeText(activity, R.string.records_cannot_share,
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    private static void openViewerWith(Activity activity, VideoItem item) {
+        if (item.uri == null) return;
+        Uri shareUri = viewerShareUri(activity, item.uri);
+        Intent intent = new Intent(Intent.ACTION_VIEW)
+                .setDataAndType(shareUri, "video/*")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try {
+            activity.startActivity(Intent.createChooser(
+                    intent, activity.getString(R.string.chooser_open_with)));
+        } catch (Exception e) {
+            Toast.makeText(activity, R.string.records_cannot_share,
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static Uri viewerShareUri(Context context, Uri uri) {
+        if ("content".equals(uri.getScheme())) return uri;
+        if ("file".equals(uri.getScheme())) {
+            try {
+                return FileProvider.getUriForFile(context,
+                        context.getPackageName() + ".provider", new File(uri.getPath()));
+            } catch (Exception ignored) {
+            }
+        }
+        return uri;
+    }
+
+    private void showVideoActionsSheet(RecordViewHolder holder, VideoItem videoItem) {
+        Context ctx = holder.itemView.getContext();
+        if (!(ctx instanceof FragmentActivity)) {
+            PopupMenu popup = setupPopupMenu(holder, videoItem);
+            if (popup != null) popup.show();
+            return;
+        }
+        showVideoActionsSheet((FragmentActivity) ctx, videoItem, (id, item) -> {
+            switch (id) {
+                case "action_edit_faditorx":
+                    launchFaditorMini(ctx, item);
+                    break;
+                case "action_upload_faddrive":
+                    Toast.makeText(ctx, R.string.remote_toast_coming_soon, Toast.LENGTH_SHORT).show();
+                    break;
+                case "action_save":
+                    showSaveOptionsSheet(item, ctx);
+                    break;
+                case "action_rename":
+                    showRenameDialog(item);
+                    break;
+                case "action_info":
+                    if (item.category == VideoItem.Category.MINIAPPS) {
+                        showMiniAppsInfoDialog(item);
+                    } else {
+                        showVideoInfoDialog(item);
+                    }
+                    break;
+                case "action_delete":
+                    if (actionListener != null) actionListener.onDeleteVideo(item);
+                    break;
+                case "action_upload_youtube":
+                    openVideoInYouTube(item);
+                    break;
+                case "action_upload_drive":
+                    openVideoInGoogleDrive(item);
+                    break;
+                case "action_open_with":
+                    openWithExternalPlayer(item);
+                    break;
+            }
+        });
     }
 
     // -------------- Save Options Sheet (Copy vs Move) -----------
@@ -1604,17 +1868,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private PopupMenu setupPopupMenu(RecordViewHolder holder, VideoItem videoItem) {
         Context context = holder.itemView.getContext();
         boolean isImage = videoItem != null && videoItem.mediaType == VideoItem.MediaType.IMAGE;
-        int popupMenuStyle = 0;
-        // Dynamically select the correct style for the current theme
-        SharedPreferencesManager spm = SharedPreferencesManager.getInstance(context);
-        String currentTheme = spm.sharedPreferences.getString(Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        if ("Crimson Bloom".equals(currentTheme)) {
-            popupMenuStyle = R.style.Widget_FadCam_Red_PopupMenu; // Use underscore, not dot
-        } else if ("Faded Night".equals(currentTheme)) {
-            // If you have a custom style for AMOLED, set it here
-            // popupMenuStyle = R.style.Widget_FadCam_Amoled_PopupMenu;
-            popupMenuStyle = 0; // fallback to default
-        }
+        int popupMenuStyle = R.style.Widget_FadCam_PopupMenu;
         PopupMenu popup = (popupMenuStyle != 0)
                 ? new PopupMenu(context, holder.menuButtonContainer, 0, 0, popupMenuStyle)
                 : new PopupMenu(context, holder.menuButtonContainer);
@@ -1625,15 +1879,8 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             popup.getMenu().removeItem(R.id.action_upload_drive);
         }
 
-        // Set text color for all menu items
-        int colorMenuText;
-        if ("Crimson Bloom".equals(currentTheme)) {
-            colorMenuText = ContextCompat.getColor(context, R.color.white);
-        } else if ("Faded Night".equals(currentTheme)) {
-            colorMenuText = ContextCompat.getColor(context, R.color.amoled_text_primary);
-        } else {
-            colorMenuText = resolveThemeColor(context, R.attr.colorHeading);
-        }
+        // Set text colour for all menu items from the active theme.
+        int colorMenuText = resolveThemeColor(context, R.attr.fadForegroundPrimary);
         for (int i = 0; i < popup.getMenu().size(); i++) {
             MenuItem item = popup.getMenu().getItem(i);
             SpannableString spanString = new SpannableString(item.getTitle());
@@ -2077,6 +2324,24 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 notifyDataSetChanged();
             }
         }
+    }
+
+    /**
+     * Long-pressing a card's overflow button is the quick path to Info. It uses the
+     * exact same sheet as the menu entry and is a no-op while the card is processing or
+     * the list is in selection mode.
+     */
+    private boolean showQuickInfoSheet(VideoItem videoItem) {
+        if (videoItem == null || videoItem.uri == null) return false;
+        if (isSelectionModeActive || currentlyProcessingUris.contains(videoItem.uri)) {
+            return false;
+        }
+        if (videoItem.category == VideoItem.Category.MINIAPPS) {
+            showMiniAppsInfoDialog(videoItem);
+        } else {
+            showVideoInfoDialog(videoItem);
+        }
+        return true;
     }
 
     private void showMiniAppsInfoDialog(VideoItem videoItem) {
@@ -3557,6 +3822,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         if (holder.menuButtonContainer != null) {
             holder.menuButtonContainer.setOnClickListener(null);
+            holder.menuButtonContainer.setOnLongClickListener(null);
         }
 
 
@@ -3698,16 +3964,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     // For dialogs, use themed MaterialAlertDialogBuilder as in SettingsFragment
     private MaterialAlertDialogBuilder themedDialogBuilder(Context context) {
-        int dialogTheme = R.style.ThemeOverlay_FadCam_Dialog;
-        SharedPreferencesManager spm = SharedPreferencesManager.getInstance(context);
-        String currentTheme = spm.sharedPreferences.getString(Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME);
-        if ("Crimson Bloom".equals(currentTheme))
-            dialogTheme = R.style.ThemeOverlay_FadCam_Red_Dialog;
-        else if ("Faded Night".equals(currentTheme))
-            dialogTheme = R.style.ThemeOverlay_FadCam_Amoled_MaterialAlertDialog;
-        else if ("Snow Veil".equals(currentTheme))
-            dialogTheme = R.style.ThemeOverlay_FadCam_SnowVeil_Dialog;
-        return new MaterialAlertDialogBuilder(context, dialogTheme);
+        return new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_FadCam_Dialog);
     }
 
     /**
@@ -3716,48 +3973,21 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
      * @param dialog The dialog whose buttons need color adjustment
      */
     private void setSnowVeilButtonColors(androidx.appcompat.app.AlertDialog dialog) {
-        if (dialog == null)
-            return;
-
-        // Check current theme
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-        boolean isFadedNightTheme = "Faded Night".equals(currentTheme);
-
-        if (isSnowVeilTheme) {
-            // Set black text color for both positive and negative buttons
-            if (dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE) != null) {
-                dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setTextColor(Color.BLACK);
-            }
-            if (dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE) != null) {
-                dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.BLACK);
-            }
-            if (dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL) != null) {
-                dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL).setTextColor(Color.BLACK);
-            }
-        } else if (isFadedNightTheme) {
-            // Set white text color for Faded Night theme buttons
-            if (dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE) != null) {
-                dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setTextColor(Color.WHITE);
-            }
-            if (dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE) != null) {
-                dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.WHITE);
-            }
-            if (dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL) != null) {
-                dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL).setTextColor(Color.WHITE);
+        if (dialog == null) return;
+        int actionColor = resolveThemeColor(context, R.attr.fadAccentForeground);
+        int[] buttons = {
+                androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE,
+                androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE,
+                androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL
+        };
+        for (int which : buttons) {
+            if (dialog.getButton(which) != null) {
+                dialog.getButton(which).setTextColor(actionColor);
             }
         }
     }
 
-    /**
-     * Generates a unique filename in the given directory to prevent overwriting existing files.
-     * If a file with the requested name already exists, appends a counter like " (1)", " (2)", etc.
-     * 
-     * @param directory The parent directory to check for existing files
-     * @param originalName The desired filename
-     * @return A unique filename that doesn't exist in the directory
-     */
+
     private String getUniqueFileNameInDirectory(File directory, String originalName) {
         if (directory == null || !directory.exists()) {
             FLog.w(TAG, "getUniqueFileNameInDirectory: Target directory doesn't exist: " 
@@ -3895,6 +4125,9 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 break;
             }
         }
+        holder.selectBg.setBackgroundResource(allSelected
+                ? R.drawable.picker_check_background
+                : R.drawable.picker_check_outline_background);
         holder.selectBg.setVisibility(isSelectionModeActive ? View.VISIBLE : View.INVISIBLE);
         holder.selectCheck.setVisibility(isSelectionModeActive && allSelected ? View.VISIBLE : View.INVISIBLE);
         holder.selectContainer.setOnClickListener(isSelectionModeActive ? v -> {

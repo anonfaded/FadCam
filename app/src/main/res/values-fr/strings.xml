@@ -2456,7 +2456,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
     <string name="digital_forensics_preview_title">Aperçu de la détection en direct</string>
 
-    <string name="digital_forensics_preview_subtitle">Aperçu simulé de la superposition pour comprendre les étiquettes, la confiance et le cadrage des preuves.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics s’appuie sur Motion Lab. Motion Lab surveille la caméra pour détecter les mouvements, et Digital Forensics ajoute une IA sur l’appareil qui reconnaît les personnes et les objets. L’aperçu montre ce qui est détecté et avec quel niveau de confiance. Si Motion Lab et la collecte de preuves sont activés, chaque événement est enregistré avec une photo de preuve dans la galerie de preuves de l’onglet Lab, même si la vidéo d’origine est déplacée ou supprimée plus tard.</string>
 
     <string name="settings_watermark_subtitle">Mode d\'incrustation de l\'image de marque</string>
 
@@ -4376,4 +4376,6 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="shape_picker_triangle">Triangle</string>
     <string name="remote_excellent">Excellent</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (par défaut)</string>
+    <string name="motion_lab_preview_title">Aperçu du mouvement en direct</string>
+    <string name="motion_lab_preview_description">Motion Lab surveille la caméra en direct et analyse chaque image à la recherche de mouvement. L’aperçu lui-même n’est ni enregistré ni écrit dans un fichier vidéo. Si le mouvement est suffisant, FadCam peut lancer automatiquement un enregistrement et le mettre en pause lorsque le mouvement s’arrête. Rien n’est stocké tant que ce déclencheur ne s’active pas.</string>
 </resources>

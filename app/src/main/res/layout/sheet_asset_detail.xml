@@ -54,7 +54,7 @@
         android:id="@+id/detail_title_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#404040"
+        android:background="?attr/fadDivider"
         android:layout_marginBottom="8dp" />
 
     <!-- One container holding every action row, with dividers added between them at runtime.
@@ -64,7 +64,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/settings_group_card_bg" />
+        android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true" />
 
     <!-- Footer: the description, what needs it, the fingerprint. Text only, below the rows. -->
     <TextView
@@ -75,7 +76,7 @@
         android:paddingStart="14dp"
         android:paddingEnd="12dp"
         android:textSize="13sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:textAlignment="viewStart" />
 
     <TextView
@@ -87,7 +88,7 @@
         android:paddingEnd="12dp"
         android:textSize="13sp"
         android:lineSpacingExtra="2dp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:textAlignment="viewStart" />
 
     <TextView
@@ -99,7 +100,7 @@
         android:paddingEnd="12dp"
         android:textSize="13sp"
         android:lineSpacingExtra="2dp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:textAlignment="viewStart" />
 
     <TextView
@@ -111,6 +112,6 @@
         android:paddingEnd="12dp"
         android:textSize="10sp"
         android:fontFamily="monospace"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:textAlignment="viewStart" />
 </LinearLayout>

@@ -68,7 +68,7 @@ public class ForensicsExportCenterFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> OverlayNavUtil.popLevel(requireActivity()));
+            back.setOnClickListener(v -> { OverlayNavUtil.backFeedback(v); OverlayNavUtil.popLevel(requireActivity()); });
         }
 
         pathButton = view.findViewById(R.id.button_pick_export_path);

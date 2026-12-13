@@ -23,6 +23,7 @@
         android:insetBottom="0dp"
         android:paddingStart="0dp"
         android:paddingEnd="0dp"
+        android:paddingBottom="5dp"
         app:iconGravity="textStart"
         app:iconPadding="0dp"
         app:rippleColor="#22FFFFFF" />
@@ -36,6 +37,7 @@
         android:includeFontPadding="false"
         android:textColor="@android:color/white"
         android:textSize="@dimen/home_control_icon_mute"
+        android:translationY="-3dp"
         android:visibility="gone" />
 
     <TextView

@@ -50,7 +50,7 @@ public class LocationPrivacySettingsFragment extends Fragment {
         valueEmbed = view.findViewById(R.id.value_location_embed);
         view.findViewById(R.id.row_location_embed).setOnClickListener(v -> toggleLocationEmbed());
     View back = view.findViewById(R.id.back_button);
-    if(back!=null){ back.setOnClickListener(v -> OverlayNavUtil.dismiss(requireActivity())); }
+    if(back!=null){ back.setOnClickListener(v -> OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v)); }
         permissionLauncher = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
             boolean fine = Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_FINE_LOCATION));
             boolean coarse = Boolean.TRUE.equals(result.get(Manifest.permission.ACCESS_COARSE_LOCATION));

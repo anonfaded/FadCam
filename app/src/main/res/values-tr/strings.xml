@@ -1634,7 +1634,7 @@
     <string name="forensics_timeline_label">Zaman çizelgesi konumu</string>
     <string name="forensics_copy_done">Kanıt ayrıntıları kopyalandı</string>
     <string name="digital_forensics_preview_title">Canlı Tespit Önizlemesi</string>
-    <string name="digital_forensics_preview_subtitle">Kullanıcıların etiketleri, güveni ve kanıt çerçevelemeyi anlaması için simüle edilmiş katman önizlemesi.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics, Motion Lab üzerine kuruludur. Motion Lab kamerayı hareket için izler ve Digital Forensics cihaz üzerindeki yapay zekâyı ekleyerek kişi ve nesneleri tanır. Önizleme ne algılandığını ve bunun ne kadar güvenilir olduğunu gösterir. Motion Lab ve kanıt toplama açıksa her olay, kanıt fotoğrafıyla birlikte Lab sekmesindeki Kanıt Galerisi\'ne kaydedilir; özgün video daha sonra taşınsa veya silinse bile.</string>
     <string name="prefs_import_export_title">İçe / Dışa Aktar</string>
     <string name="prefs_import_export_subtitle">Yedekle, geri yükle, sıfırla</string>
     <string name="about_version_update_licenses">Sürüm, güncelleme, lisanslar</string>
@@ -2634,4 +2634,6 @@ Sonsuza dek senin.</string>
     <string name="shape_picker_triangle">Üçgen</string>
     <string name="remote_excellent">Mükemmel</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Varsayılan)</string>
+    <string name="motion_lab_preview_title">Canlı Hareket Önizlemesi</string>
+    <string name="motion_lab_preview_description">Motion Lab kamerayı canlı izler ve her kareyi hareket için analiz eder. Önizlemenin kendisi kaydedilmez veya bir video dosyasına yazılmaz. Yeterli hareket algılandığında FadCam otomatik olarak kayda başlayabilir ve hareket durduğunda duraklatabilir. Bu tetikleyici çalışmadıkça hiçbir şey kaydedilmez.</string>
 </resources>

@@ -28,7 +28,7 @@
         android:gravity="center"
         android:text="extension"
         android:textSize="22sp"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="?attr/fadForegroundSecondary"
         android:importantForAccessibility="no" />
 
     <LinearLayout
@@ -52,7 +52,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textSize="12sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:textAlignment="viewStart" />
     </LinearLayout>
 
@@ -66,7 +66,7 @@
         app:indicatorSize="32dp"
         app:trackThickness="3dp"
         app:indicatorColor="?attr/homeRailAccent"
-        app:trackColor="@android:color/darker_gray"
+        app:trackColor="?attr/fadForegroundSecondary"
         app:indicatorInset="0dp" />
 
     <!-- Short state word. The check sits in the state area, next to it, so the leading
@@ -95,6 +95,6 @@
         android:layout_height="14dp"
         android:layout_marginStart="8dp"
         android:src="@drawable/ic_arrow_right"
-        app:tint="@android:color/darker_gray"
+        app:tint="?attr/fadForegroundSecondary"
         android:importantForAccessibility="no" />
 </LinearLayout>

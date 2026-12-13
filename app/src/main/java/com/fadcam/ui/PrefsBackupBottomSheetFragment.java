@@ -130,9 +130,10 @@ public class PrefsBackupBottomSheetFragment extends BottomSheetDialogFragment {
         View divider = new View(requireContext());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
         // Match SettingsDivider horizontal insets (14dp start / 12dp end)
-        lp.setMargins(dp(14), dp(2), dp(12), dp(2));
+        lp.setMargins(0, 0, 0, 0);
         divider.setLayoutParams(lp);
-    divider.setBackgroundColor(0xFF262626);
+    divider.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadDivider));
         return divider;
     }
 
@@ -140,7 +141,7 @@ public class PrefsBackupBottomSheetFragment extends BottomSheetDialogFragment {
         LinearLayout row = new LinearLayout(requireContext());
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setBackgroundResource(R.drawable.settings_home_row_bg);
+        row.setBackgroundResource(R.drawable.asset_action_row_bg);
     // Match gutters 14dp start / 12dp end
     row.setPadding(dp(14), dp(8), dp(12), dp(8));
         row.setOnClickListener(click);
@@ -149,7 +150,8 @@ public class PrefsBackupBottomSheetFragment extends BottomSheetDialogFragment {
         iconLp.setMarginEnd(dp(16));
         icon.setLayoutParams(iconLp);
         icon.setImageResource(iconRes);
-        icon.setImageTintList(android.content.res.ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(requireContext(), android.R.color.darker_gray)));
+        icon.setImageTintList(android.content.res.ColorStateList.valueOf(
+                com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), R.attr.fadForegroundSecondary)));
         row.addView(icon);
         LinearLayout text = new LinearLayout(requireContext());
         text.setOrientation(LinearLayout.VERTICAL);
@@ -164,8 +166,8 @@ public class PrefsBackupBottomSheetFragment extends BottomSheetDialogFragment {
         if (requireContext().getTheme().resolveAttribute(R.attr.colorHeading, heading, true)) {
             primary.setTextColor(heading.data);
         } else {
-            primary.setTextColor(androidx.core.content.ContextCompat.getColor(
-                    requireContext(), R.color.colorHeading));
+            primary.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundPrimary));
         }
         primary.setTypeface(primary.getTypeface(), android.graphics.Typeface.BOLD);
         primary.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);

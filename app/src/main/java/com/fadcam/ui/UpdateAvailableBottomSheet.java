@@ -106,7 +106,8 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
         TextView tvSarcastic = view.findViewById(R.id.tvSarcasticMessage);
         if (tvSarcastic != null) {
             tvSarcastic.setText(getString(R.string.update_sarcastic_heading));
-            tvSarcastic.setTextColor(Color.WHITE);
+            tvSarcastic.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundSecondary));
             tvSarcastic.setAlpha(0f);
             tvSarcastic.animate().alpha(1f).setDuration(900).start();
         }
@@ -130,7 +131,8 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
             int idx = rand.nextInt(variations.length);
             originalVariationHtml = variations[idx]; // Store the original HTML
             tvUpdateDescription.setText(fromHtml(originalVariationHtml));
-            tvUpdateDescription.setTextColor(Color.WHITE);
+            tvUpdateDescription.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary));
             
             // Fetch changelog from GitHub
             fetchAndDisplayChangelog(tvUpdateDescription);
@@ -147,7 +149,8 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
         }
         if (tvArrow != null) {
             tvArrow.setText(getString(R.string.update_version_arrow));
-            tvArrow.setTextColor(Color.WHITE);
+            tvArrow.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadAccentForeground));
         }
         if (tvNewVersion != null) {
             tvNewVersion.setText(getString(R.string.update_version_prefix) + version);

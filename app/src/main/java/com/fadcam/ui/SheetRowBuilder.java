@@ -88,7 +88,8 @@ public final class SheetRowBuilder {
         if (context.getTheme().resolveAttribute(R.attr.colorHeading, heading, true)) {
             primary.setTextColor(heading.data);
         } else {
-            primary.setTextColor(ContextCompat.getColor(context, R.color.colorHeading));
+            primary.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    context, R.attr.fadForegroundPrimary));
         }
         primary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         text.addView(primary);
@@ -136,7 +137,8 @@ public final class SheetRowBuilder {
                         ViewGroup.LayoutParams.MATCH_PARENT, 1);
         lp.setMargins(dp(context, 14), 0, dp(context, 12), 0);
         view.setLayoutParams(lp);
-        view.setBackgroundColor(0xFF262626);
+        view.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                context, R.attr.fadDivider));
         return view;
     }
 

@@ -386,7 +386,7 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         // matters more than the explanation the user has already read.
         if (!downloading && reason != null && !reason.isEmpty()) {
             why.setText(reason);
-            why.setTextColor(onAccent(0.78f));
+            why.setTextColor(themeColor(getContext(), R.attr.fadForegroundSecondary, accent));
             why.setVisibility(VISIBLE);
         } else {
             why.setVisibility(GONE);
@@ -406,7 +406,7 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
             meta.setText(safeString(R.string.assets_banner_meta,
                     fmt(registry.downloadSize(asset)), asset.license));
         }
-        meta.setTextColor(onAccent(0.60f));
+        meta.setTextColor(themeColor(getContext(), R.attr.fadForegroundTertiary, accent));
 
         // Progress rail only while a download is running.
         progressTrack.setVisibility(downloading ? VISIBLE : GONE);
@@ -718,6 +718,20 @@ public final class AssetBanner extends LinearLayout implements AssetEvents.Liste
         float g = ((color >> 8) & 0xFF) / 255f;
         float b = (color & 0xFF) / 255f;
         return 0.2126f * r + 0.7152f * g + 0.0722f * b;
+    }
+
+    private int themeColor(Context context, int attr, int fallback) {
+        TypedValue value = new TypedValue();
+        if (context.getTheme().resolveAttribute(attr, value, true)) {
+            if (value.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                    && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+                return value.data;
+            }
+            if (value.resourceId != 0) {
+                return context.getResources().getColor(value.resourceId, context.getTheme());
+            }
+        }
+        return fallback;
     }
 
     private int themeAccent(Context context) {

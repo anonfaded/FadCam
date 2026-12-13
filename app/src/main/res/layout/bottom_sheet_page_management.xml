@@ -5,6 +5,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
     android:padding="16dp">
 
     <!-- Header -->

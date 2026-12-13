@@ -1373,7 +1373,7 @@
     <string name="forensics_timeline_label">Posición en línea de tiempo</string>
     <string name="forensics_copy_done">Detalles de evidencia copiados</string>
     <string name="digital_forensics_preview_title">Vista previa de detección en vivo</string>
-    <string name="digital_forensics_preview_subtitle">Vista previa de superposición simulada para que los usuarios entiendan etiquetas, confianza y marco de evidencia.</string>
+    <string name="digital_forensics_preview_subtitle">Digital Forensics se basa en Motion Lab. Motion Lab observa la cámara en busca de movimiento, y Digital Forensics añade IA en el dispositivo que reconoce personas y objetos. La vista previa muestra qué detecta y con qué confianza. Con Motion Lab y la recopilación de pruebas activados, cada evento se guarda con una captura de prueba en la Galería de pruebas de la pestaña Lab, aunque el vídeo original se mueva o se elimine después.</string>
     <string name="settings_watermark_subtitle">Modo de marca de superposición</string>
     <string name="prefs_import_export_title">Importar / Exportar</string>
     <string name="prefs_import_export_subtitle">Respaldo, restaurar, restablecer</string>
@@ -2802,4 +2802,6 @@ Tuyas para siempre.</string>
     <string name="shape_picker_triangle">Triángulo</string>
     <string name="remote_excellent">Excelente</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (predeterminada)</string>
+    <string name="motion_lab_preview_title">Vista previa de movimiento en vivo</string>
+    <string name="motion_lab_preview_description">Motion Lab observa la cámara en directo y analiza cada fotograma en busca de movimiento. La vista previa no se guarda ni se escribe en un archivo de vídeo. Si se detecta movimiento suficiente, FadCam puede iniciar una grabación automáticamente y pausarla cuando el movimiento se detiene. No se guarda nada salvo que se active ese disparador.</string>
 </resources>

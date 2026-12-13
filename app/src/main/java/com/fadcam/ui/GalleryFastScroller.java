@@ -20,6 +20,8 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.fadcam.R;
+
 /**
  * Gallery-style fast scroller with a draggable thumb and date bubble popup.
  * Attach to any RecyclerView via {@link #attachTo(RecyclerView)}.
@@ -124,10 +126,12 @@ public class GalleryFastScroller extends View {
 
         currentThumbWidth = thumbWidth;
 
-        trackPaint.setColor(0x1AFFFFFF);
-        thumbPaint.setColor(0xCCFFFFFF);
-        bubblePaint.setColor(0xE6333333);
-
+        int fg = com.fadcam.theme.FadCamThemeRegistry.color(
+                getContext(), R.attr.fadForegroundPrimary);
+        trackPaint.setColor((fg & 0x00FFFFFF) | 0x1A000000);
+        thumbPaint.setColor((fg & 0x00FFFFFF) | 0xCC000000);
+        boolean light = com.fadcam.theme.FadCamThemeRegistry.current(getContext()).isLightTheme();
+        bubblePaint.setColor(light ? 0xE617212D : 0xE6333333);
         bubbleTextPaint.setColor(0xFFFFFFFF);
         bubbleTextPaint.setTextSize(bubbleTextSize);
         bubbleTextPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));

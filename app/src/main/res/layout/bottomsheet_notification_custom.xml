@@ -21,7 +21,7 @@
         android:text="@string/notification_custom_editor_helper"
         android:gravity="center"
         android:textSize="12sp"
-        android:textColor="@android:color/darker_gray"/>
+        android:textColor="?attr/fadForegroundSecondary"/>
     <EditText
         android:id="@+id/input_custom_title"
         android:layout_width="match_parent"
@@ -32,8 +32,9 @@
         android:maxLines="1"
         android:padding="10dp"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:textColor="@android:color/white"
-        android:textColorHint="@android:color/darker_gray"/>
+        android:textColorHint="?attr/fadForegroundSecondary"/>
     <EditText
         android:id="@+id/input_custom_text"
         android:layout_width="match_parent"
@@ -43,8 +44,9 @@
         android:maxLines="3"
         android:padding="10dp"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:textColor="@android:color/white"
-        android:textColorHint="@android:color/darker_gray"/>
+        android:textColorHint="?attr/fadForegroundSecondary"/>
     <!-- Removed hide stop switch here; it lives in main screen -->
 
     <LinearLayout

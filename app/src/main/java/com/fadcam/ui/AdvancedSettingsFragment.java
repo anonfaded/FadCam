@@ -30,7 +30,7 @@ public class AdvancedSettingsFragment extends Fragment {
 
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> handleBack());
+            back.setOnClickListener(v -> { OverlayNavUtil.backFeedback(v); handleBack(); });
         }
         View motionLab = view.findViewById(R.id.row_motion_lab);
         if (motionLab != null) {

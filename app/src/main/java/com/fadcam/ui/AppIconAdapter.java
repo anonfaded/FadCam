@@ -26,7 +26,6 @@ public class AppIconAdapter extends RecyclerView.Adapter<AppIconAdapter.IconView
     private final String[] iconKeys;
     private final String currentIcon;
     private final OnIconSelectedListener listener;
-    private final boolean isSnowVeilTheme;
     private int lastPosition = -1;
 
     public interface OnIconSelectedListener {
@@ -34,14 +33,13 @@ public class AppIconAdapter extends RecyclerView.Adapter<AppIconAdapter.IconView
     }
 
     public AppIconAdapter(Context context, String[] iconNames, int[] iconResources, 
-                          String[] iconKeys, String currentIcon, 
-                          boolean isSnowVeilTheme, OnIconSelectedListener listener) {
+                          String[] iconKeys, String currentIcon,
+                          OnIconSelectedListener listener) {
         this.context = context;
         this.iconNames = iconNames;
         this.iconResources = iconResources;
         this.iconKeys = iconKeys;
         this.currentIcon = currentIcon;
-        this.isSnowVeilTheme = isSnowVeilTheme;
         this.listener = listener;
     }
 
@@ -58,12 +56,8 @@ public class AppIconAdapter extends RecyclerView.Adapter<AppIconAdapter.IconView
         holder.iconName.setText(iconNames[position]);
         holder.iconPreview.setImageResource(iconResources[position]);
         
-        // Set text color based on theme
-        if (isSnowVeilTheme) {
-            holder.iconName.setTextColor(Color.BLACK);
-        } else {
-            holder.iconName.setTextColor(ContextCompat.getColor(context, android.R.color.white));
-        }
+        holder.iconName.setTextColor(
+                com.fadcam.theme.FadCamThemeRegistry.color(context, R.attr.fadForegroundPrimary));
         
         // Set radio button checked state
         boolean isSelected = iconKeys[position].equals(currentIcon);

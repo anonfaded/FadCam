@@ -226,7 +226,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="20dp"
         android:visibility="gone"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="@dimen/fad_corner_radius"
         app:cardElevation="24dp"
         app:cardBackgroundColor="#EE0F0F0F"
         app:strokeColor="#33E8C77B"

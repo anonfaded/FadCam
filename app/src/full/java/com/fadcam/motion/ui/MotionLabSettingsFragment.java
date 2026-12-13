@@ -186,7 +186,7 @@ public class MotionLabSettingsFragment extends Fragment {
     private void setupClickListeners(@NonNull View view) {
         View back = view.findViewById(R.id.back_button);
         if (back != null) {
-            back.setOnClickListener(v -> handleBack());
+            back.setOnClickListener(v -> { OverlayNavUtil.backFeedback(v); handleBack(); });
         }
 
         switchMotionEnabled.setOnCheckedChangeListener((buttonView, isChecked) -> viewModel.onEnabledChanged(isChecked));

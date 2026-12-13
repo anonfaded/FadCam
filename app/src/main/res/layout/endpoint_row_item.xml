@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:text="http://192.168.1.100:8080/"
             android:textSize="11sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="2dp"
             android:fontFamily="monospace"
             android:maxLines="1"
@@ -70,7 +70,7 @@
         android:src="@drawable/ic_content_copy"
         android:contentDescription="@string/desc_copy_url"
         android:scaleType="centerInside"
-        app:tint="@android:color/darker_gray"
+        app:tint="?attr/fadForegroundSecondary"
         android:layout_marginStart="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:padding="4dp" />

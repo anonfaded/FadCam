@@ -5,7 +5,7 @@
     android:id="@+id/webview_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white">
+    android:background="?attr/fadBackground">
 
     <!-- The page sits fully below the header. The root is white so the header's rounded
          bottom corners blend into the form instead of showing a solid themed block. -->
@@ -13,7 +13,7 @@
         android:id="@+id/webview"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@android:color/white"
+        android:background="?attr/fadBackground"
         app:layout_constraintTop_toBottomOf="@id/header_bar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -40,7 +40,7 @@
         android:paddingEnd="8dp"
         android:paddingTop="16dp"
         android:paddingBottom="12dp"
-        android:background="@drawable/header_bar_rounded_bg"
+        android:background="@drawable/header_bar_solid_bg"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -52,7 +52,7 @@
             android:padding="2dp"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/watch_back_desc"
-            app:tint="@android:color/white" />
+            app:tint="?attr/fadForegroundPrimary" />
 
         <TextView
             android:id="@+id/title_text"
@@ -65,7 +65,7 @@
             android:text="@string/review_dialog_title"
             android:textStyle="bold"
             android:textSize="20sp"
-            android:textColor="@android:color/white" />
+            android:textColor="?attr/fadForegroundPrimary" />
 
         <!-- Overflow: open the current page in an external browser -->
         <ImageView
@@ -78,6 +78,6 @@
             android:contentDescription="@string/webview_more_options"
             android:clickable="true"
             android:focusable="true"
-            app:tint="@android:color/white" />
+            app:tint="?attr/fadForegroundPrimary" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

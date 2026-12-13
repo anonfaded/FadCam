@@ -73,6 +73,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.DialogFragment;
@@ -338,7 +339,7 @@ public class HomeFragment extends BaseFragment {
     private View btnQuickMuteAudio;
     private View btnQuickTimer;
     private TextView tvQuickTimerValue;
-    private ImageView ivQuickMuteIcon;
+    private TextView ivQuickMuteIcon;
     private TextView tvQuickMuteLabel;
     private boolean quickAudioMuted = false;
 
@@ -840,9 +841,12 @@ public class HomeFragment extends BaseFragment {
 
         // Keep the grid overlay in sync with the live preview on every call.
         updateGridOverlayVisibility();
+        setCameraCanvasVisible(textureView != null && textureView.getVisibility() == View.VISIBLE);
 
         if (usesModeSpecificPreviewBehavior()) {
             updateModeSpecificPreviewVisibility();
+            setCameraCanvasVisible(isLivePreviewShowing());
+            applyQuickActionSurfaceMode(isLivePreviewShowing());
             return;
         }
 
@@ -857,6 +861,7 @@ public class HomeFragment extends BaseFragment {
             if (isPreviewEnabled) {
                 // Show preview
                 textureView.setVisibility(View.VISIBLE);
+                setCameraCanvasVisible(true);
                 // If animating, keep textureView transparent until the circular reveal plays
                 if (animateNextPreviewTransition) textureView.setAlpha(0f);
                 tvPreviewPlaceholder.setVisibility(View.GONE);
@@ -874,6 +879,7 @@ public class HomeFragment extends BaseFragment {
             } else {
                 // Hide preview but show hint text (using layered icons with hint)
                 textureView.setVisibility(View.INVISIBLE);
+                setCameraCanvasVisible(false);
                 resetPreviewTransform();
                 tvPreviewPlaceholder.setVisibility(View.GONE); // Keep hidden
                 setHintVisibilityAnimated(true);
@@ -894,6 +900,7 @@ public class HomeFragment extends BaseFragment {
             }
             if (pendingStillFresh && isPreviewEnabled) {
                 textureView.setVisibility(View.VISIBLE);
+                setCameraCanvasVisible(true);
                 if (animateNextPreviewTransition) textureView.setAlpha(0f);
                 tvPreviewPlaceholder.setVisibility(View.GONE);
                 if (tvPreviewHint != null) tvPreviewHint.setText(getPreviewEnableHintResId());
@@ -904,10 +911,12 @@ public class HomeFragment extends BaseFragment {
                 }
                 updateFullscreenButtonVisibility();
                 updateGridOverlayVisibility();
+                applyQuickActionSurfaceMode(true);
                 return;
             }
             // Not recording, keep placeholder and hint hidden (using layered icons only)
             textureView.setVisibility(View.INVISIBLE);
+            setCameraCanvasVisible(false);
             resetPreviewTransform();
             tvPreviewPlaceholder.setVisibility(View.GONE); // Keep hidden
             if (tvPreviewHint != null) tvPreviewHint.setText(getPreviewEnableHintResId());
@@ -1006,6 +1015,7 @@ public class HomeFragment extends BaseFragment {
                     if (textureView != null) {
                         textureView.setVisibility(View.VISIBLE);
                         textureView.setAlpha(1f);
+                        setCameraCanvasVisible(true);
                     }
 
                     // Contract textureView from maxRadius → 0 (iris-close).
@@ -1023,6 +1033,7 @@ public class HomeFragment extends BaseFragment {
                                 @Override public void onAnimationEnd(Animator a) {
                                     isPreviewCloseAnimating = false;
                                     if (textureView != null) textureView.setVisibility(View.INVISIBLE);
+                                    setCameraCanvasVisible(false);
                                     updateGridOverlayVisibility();
                                     if (!isAdded()) return;
                                     // Brief hold so user sees the awake avatar before sleeping.
@@ -1041,6 +1052,7 @@ public class HomeFragment extends BaseFragment {
                         } else {
                             isPreviewCloseAnimating = false;
                             textureView.setVisibility(View.INVISIBLE);
+                            setCameraCanvasVisible(false);
                             updateGridOverlayVisibility();
                         }
                     } else {
@@ -1051,6 +1063,7 @@ public class HomeFragment extends BaseFragment {
                                     isPreviewCloseAnimating = false;
                                     textureView.setVisibility(View.INVISIBLE);
                                     textureView.setAlpha(1f);
+                                    setCameraCanvasVisible(false);
                                     updateGridOverlayVisibility();
                                     if (isAdded()) applyHomeAvatarState(false, true);
                                 }).start();
@@ -1081,6 +1094,8 @@ public class HomeFragment extends BaseFragment {
                 }
             }
         }
+
+        applyQuickActionSurfaceMode(isLivePreviewShowing());
 
         // Show fullscreen button only when preview is active and recording
         updateFullscreenButtonVisibility();
@@ -1241,8 +1256,19 @@ public class HomeFragment extends BaseFragment {
 
             // Keep the hint inside the card and clear of the quick-action row when it shows.
             int minMargin = dpToPxInt(4);
-            int maxMargin = dpToPxInt(quickVisible ? 76 : 48);
+            int maxMargin = dpToPxInt(quickVisible ? 122 : 48);
             int target = Math.max(minMargin, Math.min(desired, maxMargin));
+
+            // When the quick-action row is visible, its measured height is the hard lower
+            // bound for the hint's bottom margin. The avatar-derived target alone can clamp
+            // short and overlap the icons on compact screens.
+            if (quickVisible && getView() != null) {
+                View quick = getView().findViewById(R.id.quick_actions_row);
+                if (quick != null && quick.getHeight() > 0) {
+                    int quickLift = quick.getHeight() + dpToPxInt(12);
+                    target = Math.max(target, quickLift);
+                }
+            }
 
             android.view.ViewGroup.MarginLayoutParams lp =
                     (android.view.ViewGroup.MarginLayoutParams) tvPreviewHint.getLayoutParams();
@@ -1737,6 +1763,53 @@ public class HomeFragment extends BaseFragment {
         }
     }
 
+    private void setCameraCanvasVisible(boolean visible) {
+        View canvas = getView() != null ? getView().findViewById(R.id.camera_canvas) : null;
+        if (canvas != null) {
+            canvas.setVisibility(visible ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private boolean isLivePreviewShowing() {
+        return textureView != null && textureView.getVisibility() == View.VISIBLE;
+    }
+
+    /**
+     * Quick actions sit on the themed idle surface, but become on-media controls when
+     * actual camera frames are behind them. Keep the plate and label roles in sync with
+     * that functional canvas without changing the artwork.
+     */
+    private void applyQuickActionSurfaceMode(boolean live) {
+        View root = getView();
+        if (root == null) return;
+        // The Home preview is intentionally a permanent black instrument canvas. Quick
+        // actions therefore always use the on-media treatment, whether the avatar or the
+        // live camera is showing.
+        int plate = R.drawable.quick_action_plate;
+        int labelColor = resolveThemeColor(R.attr.fadOnMedia);
+        applyQuickActionPlate(root.findViewById(R.id.ivQuickTimerBg), plate);
+        applyQuickActionPlate(root.findViewById(R.id.ivQuickFullscreenBg), plate);
+        applyQuickActionPlate(root.findViewById(R.id.ivQuickShotBg), plate);
+        applyQuickActionLabel(root.findViewById(R.id.tvQuickTimerLabel), labelColor);
+        applyQuickActionLabel(root.findViewById(R.id.tvQuickMuteLabel), labelColor);
+        applyQuickActionLabel(root.findViewById(R.id.tvQuickFullscreenLabel), labelColor);
+        applyQuickActionLabel(root.findViewById(R.id.tvQuickShotLabel), labelColor);
+        View mute = root.findViewById(R.id.ivQuickMuteIcon);
+        if (mute != null) {
+            mute.setBackgroundResource(quickAudioMuted
+                    ? R.drawable.quick_action_plate_red
+                    : R.drawable.quick_action_plate_green);
+        }
+    }
+
+    private void applyQuickActionPlate(View view, int drawableRes) {
+        if (view != null) view.setBackgroundResource(drawableRes);
+    }
+
+    private void applyQuickActionLabel(TextView view, int color) {
+        if (view != null) view.setTextColor(color);
+    }
+
     private void showPausedOverlay() {
         if (pausedPreviewOverlay == null || textureView == null) {
             FLog.w(TAG, "showPausedOverlay: view null, overlay=" + (pausedPreviewOverlay == null) + " texture=" + (textureView == null));
@@ -1861,15 +1934,6 @@ public class HomeFragment extends BaseFragment {
             return;
         }
         try {
-            String themeName =
-                sharedPreferencesManager.sharedPreferences.getString(
-                    com.fadcam.Constants.PREF_APP_THEME,
-                    Constants.DEFAULT_APP_THEME
-                );
-            boolean isAmoledLocal =
-                "AMOLED".equalsIgnoreCase(themeName) ||
-                "Amoled".equalsIgnoreCase(themeName) ||
-                "Faded Night".equalsIgnoreCase(themeName);
             if (buttonStartStop != null) {
                 applyButtonTransition(buttonStartStop, getString(R.string.button_start),
                         AppCompatResources.getDrawable(getContext(), R.drawable.play_button_rounded), () -> {
@@ -1888,7 +1952,7 @@ public class HomeFragment extends BaseFragment {
                 // alpha below and leave the button looking ENABLED while idle.
                 buttonPauseResume.animate().cancel();
                 buttonPauseResume.setEnabled(false);
-                buttonPauseResume.setAlpha(0.5f);
+                buttonPauseResume.setAlpha(1.0f);
                 buttonPauseResume.setIcon(
                     AppCompatResources.getDrawable(
                         getContext(),
@@ -1932,7 +1996,7 @@ public class HomeFragment extends BaseFragment {
         if (recordingState == RecordingState.NONE) {
             boolean shouldEnable = areCameraResourcesAvailable && hasRequiredRecordingHardware;
             buttonStartStop.setEnabled(shouldEnable);
-            buttonStartStop.setAlpha(shouldEnable ? 1.0f : 0.5f);
+            buttonStartStop.setAlpha(1.0f);
 
             // Always maintain green color even when disabled
             buttonStartStop.setBackgroundResource(R.drawable.control_button_bg_green);;
@@ -3031,7 +3095,7 @@ public class HomeFragment extends BaseFragment {
             if (buttonTorchSwitch != null) {
                 boolean hasFlash = getCameraWithFlashQuietly() != null;
                 buttonTorchSwitch.setEnabled(hasFlash);
-                buttonTorchSwitch.setAlpha(hasFlash ? 1.0f : 0.5f);
+                buttonTorchSwitch.setAlpha(1.0f);
             }
 
             // Manage preview and timers
@@ -3076,7 +3140,7 @@ public class HomeFragment extends BaseFragment {
             if (buttonTorchSwitch != null) {
                 boolean hasFlash = getCameraWithFlashQuietly() != null;
                 buttonTorchSwitch.setEnabled(hasFlash);
-                buttonTorchSwitch.setAlpha(hasFlash ? 1.0f : 0.5f);
+                buttonTorchSwitch.setAlpha(1.0f);
             }
 
             // Manage preview and timers
@@ -3106,7 +3170,7 @@ public class HomeFragment extends BaseFragment {
 
             // Disable pause button during camera interruption (doesn't make sense)
             buttonPauseResume.setEnabled(false);
-            buttonPauseResume.setAlpha(0.5f);
+            buttonPauseResume.setAlpha(1.0f);
             buttonPauseResume.setIcon(
                 AppCompatResources.getDrawable(
                     requireContext(),
@@ -3117,12 +3181,12 @@ public class HomeFragment extends BaseFragment {
             // Disable camera switch (camera not available)
             if (buttonCamSwitch != null) {
                 buttonCamSwitch.setEnabled(false);
-                buttonCamSwitch.setAlpha(0.5f);
+                buttonCamSwitch.setAlpha(1.0f);
             }
             // Disable torch (camera not available)
             if (buttonTorchSwitch != null) {
                 buttonTorchSwitch.setEnabled(false);
-                buttonTorchSwitch.setAlpha(0.5f);
+                buttonTorchSwitch.setAlpha(1.0f);
             }
 
             // Keep updating timer since recording is still ongoing (black frames)
@@ -4057,6 +4121,9 @@ public class HomeFragment extends BaseFragment {
         // Initialize views first
         initializeViews(view);
 
+
+
+
         // Trigger logo reveal animation on fresh start
         if (savedInstanceState == null) {
             startLogoRevealAnimation();
@@ -4080,17 +4147,11 @@ public class HomeFragment extends BaseFragment {
             afMode
         );
 
-        // Initialize isAmoledTheme at the top of the method for use throughout
         String currentTheme =
             sharedPreferencesManager.sharedPreferences.getString(
                 com.fadcam.Constants.PREF_APP_THEME,
                 Constants.DEFAULT_APP_THEME
             );
-        boolean isAmoledTheme =
-            currentTheme != null &&
-            (currentTheme.equalsIgnoreCase("AMOLED") ||
-                currentTheme.equalsIgnoreCase("Amoled") ||
-                currentTheme.equalsIgnoreCase("Faded Night"));
 
         // default) -----
         String lastTheme = sharedPreferencesManager.sharedPreferences.getString(
@@ -4268,28 +4329,8 @@ public class HomeFragment extends BaseFragment {
                                 );
                                 tileExp.setTextColor(orange);
                             } else {
-                                // Reset to appropriate default color based on theme
-                                boolean isSnowVeilTheme = "Snow Veil".equals(
-                                    currentTheme
-                                );
-
-                                if (isSnowVeilTheme) {
-                                    tileExp.setTextColor(
-                                        Color.parseColor("#424242")
-                                    ); // Dark gray for Snow Veil
-                                } else {
-                                    // Use theme's colorOnSurface for other themes
-                                    android.util.TypedValue typedValue =
-                                        new android.util.TypedValue();
-                                    requireContext()
-                                        .getTheme()
-                                        .resolveAttribute(
-                                            com.google.android.material.R.attr.colorOnSurface,
-                                            typedValue,
-                                            true
-                                        );
-                                    tileExp.setTextColor(typedValue.data);
-                                }
+                                tileExp.setTextColor(
+                                        resolveThemeColor(R.attr.fadForegroundPrimary));
                             }
                         }
                         updateExposureTileLabel(currentEvIndex);
@@ -4353,28 +4394,8 @@ public class HomeFragment extends BaseFragment {
                                     "Applied orange tint to exposure tile"
                                 );
                             } else {
-                                // Reset to appropriate default color based on theme
-                                boolean isSnowVeilTheme = "Snow Veil".equals(
-                                    currentTheme
-                                );
-
-                                if (isSnowVeilTheme) {
-                                    tileExp.setTextColor(
-                                        Color.parseColor("#424242")
-                                    ); // Dark gray for Snow Veil
-                                } else {
-                                    // Use theme's colorOnSurface for other themes
-                                    android.util.TypedValue typedValue =
-                                        new android.util.TypedValue();
-                                    requireContext()
-                                        .getTheme()
-                                        .resolveAttribute(
-                                            com.google.android.material.R.attr.colorOnSurface,
-                                            typedValue,
-                                            true
-                                        );
-                                    tileExp.setTextColor(typedValue.data);
-                                }
+                                tileExp.setTextColor(
+                                        resolveThemeColor(R.attr.fadForegroundPrimary));
                                 FLog.d(
                                     TAG,
                                     "Cleared tint from exposure tile"
@@ -4492,9 +4513,6 @@ public class HomeFragment extends BaseFragment {
                             // Update zoom tile tinting
                             try {
                                 if (tileZoom != null) {
-                                    boolean isSnowVeilTheme =
-                                        "Snow Veil".equals(currentTheme);
-
                                     if (Math.abs(zoomRatio - 1.0f) > 0.01f) {
                                         // Not at 1.0x default
                                         tileZoom.setTextColor(
@@ -4504,19 +4522,8 @@ public class HomeFragment extends BaseFragment {
                                             )
                                         );
                                     } else {
-                                        // Use appropriate default color based on theme
-                                        if (isSnowVeilTheme) {
-                                            tileZoom.setTextColor(
-                                                Color.parseColor("#424242")
-                                            ); // Dark gray for Snow Veil
-                                        } else {
-                                            tileZoom.setTextColor(
-                                                ContextCompat.getColor(
-                                                    requireContext(),
-                                                    android.R.color.white
-                                                )
-                                            );
-                                        }
+                                        tileZoom.setTextColor(
+                                                resolveThemeColor(R.attr.fadForegroundPrimary));
                                     }
                                 }
                             } catch (Exception ignored) {}
@@ -4636,19 +4643,8 @@ public class HomeFragment extends BaseFragment {
 
         CardView cardPreview = view.findViewById(R.id.cardPreview);
 
-        String themeName = sharedPreferencesManager.sharedPreferences.getString(
-            com.fadcam.Constants.PREF_APP_THEME,
-            Constants.DEFAULT_APP_THEME
-        );
-
         if (cardPreview != null) {
-            cardPreview.setCardBackgroundColor(Color.TRANSPARENT);
-        }
-
-        applyModeSwitcherTheming(themeName);
-
-        if ("Snow Veil".equals(themeName)) {
-            applySnowVeilThemeToUI(view);
+            cardPreview.setCardBackgroundColor(android.graphics.Color.BLACK);
         }
 
         setupStatsCardNavigation(view);
@@ -4820,13 +4816,7 @@ public class HomeFragment extends BaseFragment {
         // -----
         View headerBar = view.findViewById(R.id.header_bar);
         if (headerBar != null) {
-            // Use drawable background for consistency with other tabs (portrait home, records, etc)
-            int colorTopBar = resolveThemeColor(R.attr.colorTopBar);
-            // Create drawable with correct color
-            android.graphics.drawable.GradientDrawable drawable = new android.graphics.drawable.GradientDrawable();
-            drawable.setColor(colorTopBar);
-            drawable.setCornerRadii(new float[]{0, 0, 0, 0, 24*getResources().getDisplayMetrics().density, 24*getResources().getDisplayMetrics().density, 24*getResources().getDisplayMetrics().density, 24*getResources().getDisplayMetrics().density});
-            headerBar.setBackground(drawable);
+            headerBar.setBackgroundColor(resolveThemeColor(R.attr.fadHeader));
         }
         // If you have FABs or MaterialButtons, set their background tint to colorButton
         // here
@@ -5614,7 +5604,9 @@ public class HomeFragment extends BaseFragment {
         // carried by the red edge instead of a red fill. "OFF" stays the quiet neutral grey.
         if (mirrorStatusLabel != null) {
             String label = enabled ? "ON" : "OFF";
-            int color = enabled ? 0xFFFFFFFF : 0xFFB0BEC5;
+            int color = enabled
+                    ? resolveThemeColor(R.attr.fadStatusError)
+                    : resolveThemeColor(R.attr.fadForegroundSecondary);
             if (!label.equals(mirrorStatusLabel.getText().toString())) {
                 mirrorStatusLabel.setText(label);
                 mirrorStatusLabel.setTextColor(color);
@@ -6299,8 +6291,18 @@ public class HomeFragment extends BaseFragment {
     private void showClockColorChooserDialog() {
         if (!isAdded()) return;
 
+        boolean followTheme = sharedPreferencesManager.isClockColorFollowTheme();
         String currentSelectedColorHex = sharedPreferencesManager.getClockCardColor();
+        String selectedId = followTheme
+                ? "follow_theme"
+                : currentSelectedColorHex;
         ArrayList<com.fadcam.ui.picker.OptionItem> items = new ArrayList<>();
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "follow_theme",
+                getString(R.string.home_clock_color_follow_theme),
+                getString(R.string.home_clock_color_follow_theme_desc),
+                resolveThemeColor(R.attr.fadClockForeground),
+                null, null, null, null, null));
         for (int i = 0; i < CLOCK_COLOR_HEX_VALUES.length; i++) {
             items.add(new com.fadcam.ui.picker.OptionItem(
                     CLOCK_COLOR_HEX_VALUES[i],
@@ -6315,23 +6317,15 @@ public class HomeFragment extends BaseFragment {
                 getViewLifecycleOwner(),
                 (key, bundle) -> {
                     if (bundle == null) return;
-                    String selectedColorHex = bundle.getString(
+                    String selected = bundle.getString(
                             com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID,
-                            currentSelectedColorHex);
-                    sharedPreferencesManager.setClockCardColor(selectedColorHex);
-                    applyClockCardColor(selectedColorHex);
-
-                    int selectedColor = Color.parseColor(selectedColorHex);
-                    boolean isLightColor = isLightColor(selectedColor);
-                    if (isLightColor) {
-                        tvClock.setTextColor(Color.BLACK);
-                        tvDateEnglish.setTextColor(Color.BLACK);
-                        tvDateArabic.setTextColor(Color.BLACK);
+                            selectedId);
+                    if ("follow_theme".equals(selected)) {
+                        sharedPreferencesManager.followThemeForClockColor();
                     } else {
-                        tvClock.setTextColor(Color.WHITE);
-                        tvDateEnglish.setTextColor(Color.WHITE);
-                        tvDateArabic.setTextColor(Color.WHITE);
+                        sharedPreferencesManager.setClockCardColor(selected);
                     }
+                    applyClockCardColor(sharedPreferencesManager.getClockCardColor());
                     updateClock();
                 });
 
@@ -6339,14 +6333,10 @@ public class HomeFragment extends BaseFragment {
                 com.fadcam.ui.picker.PickerBottomSheetFragment.newInstanceGradient(
                         getString(R.string.home_clock_color_option),
                         items,
-                        currentSelectedColorHex,
+                        selectedId,
                         CLOCK_COLOR_RESULT_KEY,
                         getString(R.string.home_clock_color_helper),
                         true);
-        Bundle args = sheet.getArguments();
-        if (args != null) {
-            args.putBoolean(com.fadcam.ui.picker.PickerBottomSheetFragment.ARG_HIDE_CHECK, true);
-        }
         sheet.show(getParentFragmentManager(), "home_clock_color_sheet");
     }
 
@@ -6401,14 +6391,8 @@ public class HomeFragment extends BaseFragment {
      * @return true if the color is light, false if dark
      */
     private boolean isLightColor(int color) {
-        // Calculate the perceived brightness using the formula
-        // (0.299*R + 0.587*G + 0.114*B)
-        double brightness =
-            (Color.red(color) * 0.299) +
-            (Color.green(color) * 0.587) +
-            (Color.blue(color) * 0.114);
-        // If the brightness is greater than 160, consider it a light color
-        return brightness > 160;
+        return ColorUtils.calculateContrast(Color.BLACK, color)
+                > ColorUtils.calculateContrast(Color.WHITE, color);
     }
 
     private int dpToPxInt(int dp) {
@@ -6478,41 +6462,9 @@ public class HomeFragment extends BaseFragment {
             tvClock.setText(currentTime);
         }
 
-        // OPTIMIZATION: Cache color calculation (only recalculate every 1 second)
-        // This reduces expensive isLightColor() calls from 1/sec to 0.001/sec
-        long currentTime_ms = System.currentTimeMillis();
-        int textColor = cachedClockTextColor;
-        
-        if (cardClock != null && (currentTime_ms - lastClockColorCalcTime) >= CLOCK_COLOR_CACHE_MS) {
-            int backgroundColor = ((ColorStateList) cardClock.getCardBackgroundColor()).getDefaultColor();
-            
-            // Only recalculate if background color changed
-            if (backgroundColor != lastClockBackgroundColor) {
-                lastClockBackgroundColor = backgroundColor;
-                boolean isLightBackground = isLightColor(backgroundColor);
-                textColor = isLightBackground ? Color.BLACK : Color.WHITE;
-                cachedClockTextColor = textColor;
-                lastClockColorCalcTime = currentTime_ms;
-            }
-        } else if (cardClock == null) {
-            // Fallback to theme-based coloring if card is null
-            String currentTheme = sharedPreferencesManager.sharedPreferences.getString(
-                com.fadcam.Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME
-            );
-            if ("Crimson Bloom".equals(currentTheme)) {
-                textColor = Color.WHITE;
-            } else if ("Premium Gold".equals(currentTheme)) {
-                textColor = Color.BLACK;
-            } else {
-                textColor = Color.WHITE;
-            }
-            cachedClockTextColor = textColor;
-        }
-        
-        tvClock.setTextColor(textColor);
-        tvDateEnglish.setTextColor(textColor);
-        tvDateArabic.setTextColor(textColor);
+        // Clock colours are owned by applyClockCardColor(): Follow Theme resolves the
+        // semantic roles, explicit colours use the user's stored value. Do not recalculate or
+        // overwrite them on every tick.
 
         // Update the date in English
         // Use the locale's own field order (Arabic puts the day before the month) rather than
@@ -6551,7 +6503,8 @@ public class HomeFragment extends BaseFragment {
         }
 
         if (layoutClockInner != null) {
-            int horizontalPadding = dpToPxInt(4);
+            int horizontalPadding = getResources().getDimensionPixelSize(
+                    R.dimen.home_card_padding_small);
             int verticalPadding = displayOption == 0 ? dpToPxInt(4) : dpToPxInt(3);
             layoutClockInner.setPadding(
                     horizontalPadding,
@@ -6583,7 +6536,11 @@ public class HomeFragment extends BaseFragment {
         } else {
             tvDateArabic.setText(displayDateArabic);
         }
-        tvDateArabic.setPadding(0, 0, 0, 0);
+        // The Arabic view is RTL, so end-relative padding/margins flip to the
+        // left. Use absolute right padding so the date keeps a fixed gap from
+        // the clock card's right edge.
+        tvDateArabic.setPadding(0, 0,
+                Math.round(12f * getResources().getDisplayMetrics().density), 0);
         tvDateArabic.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         tvDateArabic.setTextAlignment(View.TEXT_ALIGNMENT_TEXT_END);
         tvDateArabic.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -6658,11 +6615,11 @@ public class HomeFragment extends BaseFragment {
                 // Active recording: accent color; last 10s: red pulse; paused: dimmed.
                 int color;
                 if (isPaused()) {
-                    color = 0xFF9E9E9E;
+                    color = resolveThemeColor(R.attr.fadForegroundSecondary);
                 } else if (remainingSec <= 10L) {
-                    color = 0xFFFF5252;
+                    color = resolveThemeColor(R.attr.fadStatusError);
                 } else {
-                    color = 0xFFFFD54F;
+                    color = resolveThemeColor(R.attr.fadStatusWarning);
                 }
                 tvQuickTimerValue.setTextColor(color);
                 // Slot-machine roll, same as the elapsed display: only the
@@ -8437,6 +8394,7 @@ public class HomeFragment extends BaseFragment {
         requireActivity().startService(recordingServiceIntent);
     }
 
+
     private void setupRecordingTiles(View root) {
         try {
             tileAfToggle = root.findViewById(R.id.tile_af_toggle);
@@ -8451,20 +8409,33 @@ public class HomeFragment extends BaseFragment {
                         java.util.Locale.US, "%.1fx",
                         sharedPreferencesManager.getSpecificZoomRatio(
                                 sharedPreferencesManager.getCameraSelection())));
+                tileZoomLabel.setAlpha(1f);
+                tileZoomLabel.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
             }
             if (tileExpLabel != null) {
                 float step = sharedPreferencesManager.getExposureCompensationStep();
                 tileExpLabel.setText(String.format(
                         java.util.Locale.US, "%+.1f",
                         sharedPreferencesManager.getSavedExposureCompensation() * step));
+                tileExpLabel.setAlpha(1f);
+                tileExpLabel.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
             }
 
-            // Pill-style tap animations for the AF/exposure/zoom tiles — the
-            // value label overlays scale in sync with their button so the
-            // whole control moves as one unit.
-            Utils.attachPressScaleWithCompanions(tileAfToggle, 1.06f, tileAfStatusIcon);
-            Utils.attachPressScaleWithCompanions(tileExp, 1.06f, tileExpLabel);
-            Utils.attachPressScaleWithCompanions(tileZoom, 1.06f, tileZoomLabel);
+            // The pill background lives on each holder, so scale/click the holder
+            // and forward the click to the icon view that owns the real listener.
+            View afHolder = tileAfToggle != null ? (View) tileAfToggle.getParent() : null;
+            View expHolder = tileExp != null ? (View) tileExp.getParent() : null;
+            View zoomHolder = tileZoom != null ? (View) tileZoom.getParent() : null;
+            if (afHolder != null) {
+                Utils.attachPressScale(afHolder, 1.12f);
+            }
+            if (expHolder != null) {
+                Utils.attachPressScale(expHolder, 1.12f);
+            }
+            if (zoomHolder != null) {
+                Utils.attachPressScale(zoomHolder, 1.12f);
+            }
+
 
             // Initialize AF tile icon from saved afMode and apply Material Icons typeface
             try {
@@ -8515,23 +8486,8 @@ public class HomeFragment extends BaseFragment {
                             Constants.PREF_APP_THEME,
                             Constants.DEFAULT_APP_THEME
                         );
-                    boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-
-                    if (isSnowVeilTheme) {
-                        tileAfToggle.setTextColor(Color.parseColor("#424242")); // Dark gray for Snow Veil
-                    } else {
-                        // Use theme's colorOnSurface for other themes
-                        android.util.TypedValue typedValue =
-                            new android.util.TypedValue();
-                        requireContext()
-                            .getTheme()
-                            .resolveAttribute(
-                                com.google.android.material.R.attr.colorOnSurface,
-                                typedValue,
-                                true
-                            );
-                        tileAfToggle.setTextColor(typedValue.data);
-                    }
+                    tileAfToggle.setTextColor(
+                            resolveThemeColor(R.attr.fadForegroundPrimary));
                     // theme)-----------
                 }
             } catch (Exception ignored) {}
@@ -8579,31 +8535,9 @@ public class HomeFragment extends BaseFragment {
                             ")"
                         );
                     } else {
-                        // Reset to appropriate default color based on theme
-                        String currentTheme =
-                            sharedPreferencesManager.sharedPreferences.getString(
-                                Constants.PREF_APP_THEME,
-                                Constants.DEFAULT_APP_THEME
-                            );
-                        boolean isSnowVeilTheme = "Snow Veil".equals(
-                            currentTheme
-                        );
-
-                        if (isSnowVeilTheme) {
-                            tileExp.setTextColor(Color.parseColor("#424242")); // Dark gray for Snow Veil
-                        } else {
-                            // Use theme's colorOnSurface for other themes
-                            android.util.TypedValue typedValue =
-                                new android.util.TypedValue();
-                            requireContext()
-                                .getTheme()
-                                .resolveAttribute(
-                                    com.google.android.material.R.attr.colorOnSurface,
-                                    typedValue,
-                                    true
-                                );
-                            tileExp.setTextColor(typedValue.data);
-                        }
+                        // Reset to the ordinary instrument foreground.
+                        tileExp.setTextColor(
+                                resolveThemeColor(R.attr.fadForegroundPrimary));
                         tileExp.setScaleX(1f);
                         tileExp.setScaleY(1f);
                         FLog.d(
@@ -8642,13 +8576,6 @@ public class HomeFragment extends BaseFragment {
                         SharedPreferencesManager.getInstance(requireContext());
                     CameraType currentCamera = sp.getCameraSelection();
                     float currentZoom = sp.getSpecificZoomRatio(currentCamera);
-                    String currentTheme =
-                        sharedPreferencesManager.sharedPreferences.getString(
-                            Constants.PREF_APP_THEME,
-                            Constants.DEFAULT_APP_THEME
-                        );
-                    boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-
                     if (Math.abs(currentZoom - 1.0f) > 0.01f) {
                         // Not at 1.0x default
                         tileZoom.setTextColor(
@@ -8658,23 +8585,14 @@ public class HomeFragment extends BaseFragment {
                             )
                         );
                     } else {
-                        // Use appropriate default color based on theme
-                        if (isSnowVeilTheme) {
-                            tileZoom.setTextColor(Color.parseColor("#424242")); // Dark gray for Snow Veil
-                        } else {
-                            tileZoom.setTextColor(
-                                ContextCompat.getColor(
-                                    requireContext(),
-                                    android.R.color.white
-                                )
-                            );
-                        }
+                        tileZoom.setTextColor(
+                                resolveThemeColor(R.attr.fadForegroundPrimary));
                     }
                     // theme)-----------
                 }
             } catch (Exception ignored) {}
 
-            tileAfToggle.setOnClickListener(v -> {
+            afHolder.setOnClickListener(v -> {
                 // show overlay to pick AF mode
                 FLog.d(
                     TAG,
@@ -8728,7 +8646,7 @@ public class HomeFragment extends BaseFragment {
 
             // AE lock control moved into Exposure slider sheet (handled below)
 
-            tileExp.setOnClickListener(v -> {
+            expHolder.setOnClickListener(v -> {
                 // Reload exposure value from SharedPreferences before showing picker
                 // This ensures UI reflects any changes made by web/RecordingService
                 currentEvIndex =
@@ -8793,7 +8711,7 @@ public class HomeFragment extends BaseFragment {
                 evSlider.show(getParentFragmentManager(), "ev_slider_sheet");
             });
 
-            tileZoom.setOnClickListener(v -> {
+            zoomHolder.setOnClickListener(v -> {
                 FLog.d(
                     TAG,
                     "Zoom tile clicked. Opening zoom slider picker"
@@ -9218,16 +9136,12 @@ public class HomeFragment extends BaseFragment {
         animateTileLabel(tileExpLabel, text, active);
     }
 
-    /** Active → orange, Snow Veil → dark gray, otherwise white. */
+    /** Active → functional warning, otherwise the theme primary foreground. */
     private int tileLabelColor(boolean active) {
         if (active) {
             return ContextCompat.getColor(requireContext(), R.color.orange_accent);
         }
-        if ("Snow Veil".equals(sharedPreferencesManager.sharedPreferences.getString(
-                Constants.PREF_APP_THEME, Constants.DEFAULT_APP_THEME))) {
-            return Color.parseColor("#424242");
-        }
-        return android.graphics.Color.WHITE;
+        return resolveThemeColor(R.attr.fadForegroundPrimary);
     }
 
     /** Scale/fade/overshoot animation for the tile status labels (torch-style). */
@@ -9333,27 +9247,12 @@ public class HomeFragment extends BaseFragment {
             return;
         }
 
-        boolean isSnowVeilTheme = "Snow Veil".equals(
-            sharedPreferencesManager.sharedPreferences.getString(
-                Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME
-            )
-        );
-
         if (aeLocked || currentEvIndex != 0) {
             tileExp.setTextColor(
                 ContextCompat.getColor(requireContext(), R.color.orange_accent)
             );
-        } else if (isSnowVeilTheme) {
-            tileExp.setTextColor(Color.parseColor("#424242"));
         } else {
-            android.util.TypedValue typedValue = new android.util.TypedValue();
-            requireContext().getTheme().resolveAttribute(
-                com.google.android.material.R.attr.colorOnSurface,
-                typedValue,
-                true
-            );
-            tileExp.setTextColor(typedValue.data);
+            tileExp.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
         }
 
         tileExp.setScaleX(aeLocked ? 1.05f : 1f);
@@ -9368,27 +9267,12 @@ public class HomeFragment extends BaseFragment {
 
         CameraType currentCamera = sharedPreferencesManager.getCameraSelection();
         float currentZoom = sharedPreferencesManager.getSpecificZoomRatio(currentCamera);
-        boolean isSnowVeilTheme = "Snow Veil".equals(
-            sharedPreferencesManager.sharedPreferences.getString(
-                Constants.PREF_APP_THEME,
-                Constants.DEFAULT_APP_THEME
-            )
-        );
-
         if (Math.abs(currentZoom - 1.0f) > 0.01f) {
             tileZoom.setTextColor(
                 ContextCompat.getColor(requireContext(), R.color.orange_accent)
             );
-        } else if (isSnowVeilTheme) {
-            tileZoom.setTextColor(Color.parseColor("#424242"));
         } else {
-            android.util.TypedValue typedValue = new android.util.TypedValue();
-            requireContext().getTheme().resolveAttribute(
-                com.google.android.material.R.attr.colorOnSurface,
-                typedValue,
-                true
-            );
-            tileZoom.setTextColor(typedValue.data);
+            tileZoom.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
         }
     }
 
@@ -10404,8 +10288,11 @@ public class HomeFragment extends BaseFragment {
                         // animation as the custom AvatarToggleView status label.
                         if (torchStatusLabel != null) {
                             torchStatusLabel.setText(isOn ? "ON" : "OFF");
-                            // Neutral palette matching the cam-switch button (white on / gray off).
-                            torchStatusLabel.setTextColor(isOn ? 0xFFFFFFFF : 0xFFB0BEC5);
+                            // Active torch uses the functional warning role; idle uses the
+                            // ordinary supporting foreground.
+                            torchStatusLabel.setTextColor(isOn
+                                    ? resolveThemeColor(R.attr.fadStatusWarning)
+                                    : resolveThemeColor(R.attr.fadForegroundSecondary));
                             torchStatusLabel.animate().cancel();
                             torchStatusLabel.setAlpha(0f);
                             torchStatusLabel.setScaleX(0.4f);
@@ -10419,29 +10306,6 @@ public class HomeFragment extends BaseFragment {
 
                         // Store the torch state
                         isTorchOn = isOn;
-
-                        // Check if we're in Snow Veil theme and reapply special tinting
-                        String currentTheme =
-                            sharedPreferencesManager.sharedPreferences.getString(
-                                com.fadcam.Constants.PREF_APP_THEME,
-                                Constants.DEFAULT_APP_THEME
-                            );
-                        if ("Snow Veil".equals(currentTheme)) {
-                            // For Snow Veil theme, we need to manually handle the icon tint
-                            if (isOn) {
-                                // Use yellow/amber color for ON state
-                                buttonTorchSwitch.setIconTint(
-                                    ColorStateList.valueOf(
-                                        Color.parseColor("#FFC107")
-                                    )
-                                );
-                            } else {
-                                // Use black for OFF state
-                                buttonTorchSwitch.setIconTint(
-                                    ColorStateList.valueOf(Color.BLACK)
-                                );
-                            }
-                        }
 
                         // DO NOT set enabled state here; it's handled by recording state UI methods.
                         FLog.d(
@@ -10599,7 +10463,7 @@ public class HomeFragment extends BaseFragment {
             // Restore default FadCam text logo.
             stopHeaderBlinkLoop();
             ivAppTitle.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
-            ivAppTitle.setImageResource(com.fadcam.utils.BrandAssets.logo());
+            ivAppTitle.setImageResource(com.fadcam.utils.BrandAssets.headerLogo());
         }
     }
 
@@ -10748,8 +10612,9 @@ public class HomeFragment extends BaseFragment {
         hamburgerBadgeDot = view.findViewById(R.id.hamburgerBadgeDot);
         ivAppTitle = view.findViewById(R.id.ivAppTitle);
         if (ivAppTitle != null) {
-            // Both editions ship their own header wordmark; same dimensions, different art.
-            ivAppTitle.setImageResource(com.fadcam.utils.BrandAssets.logo());
+            // Both editions ship their own header wordmark; dark themes use the
+            // light-detail variant so the near-black artwork stays visible.
+            ivAppTitle.setImageResource(com.fadcam.utils.BrandAssets.headerLogo());
         }
         // Set up header logo click handler for Privacy Black Mode
         if (ivAppTitle != null) {
@@ -10878,7 +10743,7 @@ public class HomeFragment extends BaseFragment {
         // Initialize pause button to be visibly disabled from the start
         if (buttonPauseResume != null) {
             buttonPauseResume.setEnabled(false);
-            buttonPauseResume.setAlpha(0.5f);
+            buttonPauseResume.setAlpha(1.0f);
         }
 
         // Clock related views
@@ -11610,7 +11475,7 @@ public class HomeFragment extends BaseFragment {
                 tvQuickTimerValue.setVisibility(
                         btnQuickTimer.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
                 // Idle state: neutral gray (default = no limit, not an active color).
-                tvQuickTimerValue.setTextColor(0xFFB0BEC5);
+                tvQuickTimerValue.setTextColor(resolveThemeColor(R.attr.fadForegroundSecondary));
                 tvQuickTimerValue.animate().scaleX(1f).scaleY(1f).setDuration(120L).start();
             }
         } catch (Exception e) {
@@ -11658,12 +11523,10 @@ public class HomeFragment extends BaseFragment {
     private void updateQuickMuteUi() {
         if (btnQuickMuteAudio == null) return;
         if (ivQuickMuteIcon != null) {
-            ivQuickMuteIcon.setImageResource(quickAudioMuted
-                    ? R.drawable.ic_mic_off
-                    : R.drawable.ic_mic_on);
+            ivQuickMuteIcon.setText(quickAudioMuted ? "mic_off" : "mic");
             ivQuickMuteIcon.setBackgroundResource(quickAudioMuted
-                    ? R.drawable.fullscreen_icon_bg_gradient_red
-                    : R.drawable.fullscreen_icon_bg_gradient_green);
+                    ? R.drawable.quick_action_plate_red
+                    : R.drawable.quick_action_plate_green);
         }
         if (tvQuickMuteLabel != null) {
             tvQuickMuteLabel.setText(quickAudioMuted
@@ -12082,6 +11945,7 @@ public class HomeFragment extends BaseFragment {
         quickSlotCount = Math.max(4, contentW / quickSlotWidth); // min 4 slots (mute, full, fadshot, timer)
         quickSlotStep = contentW / (float) quickSlotCount;
         // Skeleton mirrors the real button: icon-shaped ghost + label bar ghost.
+        int btnW = Math.round(getResources().getDimension(R.dimen.home_quick_btn_w));
         int outlineSize = Math.round(getResources().getDimension(R.dimen.home_quick_icon_size));
         int barW = Math.round(getResources().getDimension(R.dimen.home_quick_slot_bar_w));
         int barH = Math.round(getResources().getDimension(R.dimen.home_quick_slot_bar_h));
@@ -12106,11 +11970,11 @@ public class HomeFragment extends BaseFragment {
             // Insert BELOW the row so the dragged icon (and its label) always
             // draws on top of the slot skeletons — professional drag UX.
             int insertAt = Math.max(0, parent.indexOfChild(quickActionsRow));
-            parent.addView(skeleton, insertAt, new ViewGroup.LayoutParams(quickSlotWidth,
+            parent.addView(skeleton, insertAt, new ViewGroup.LayoutParams(btnW,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
-            float slotCenterX = quickActionsRow.getLeft()
-                    + quickActionsRow.getPaddingLeft() + quickSlotStep * (i + 0.5f);
-            skeleton.setX(slotCenterX - quickSlotWidth / 2f);
+            float slotLeftX = quickActionsRow.getLeft()
+                    + quickActionsRow.getPaddingLeft() + quickSlotStep * i;
+            skeleton.setX(slotLeftX);
             skeleton.setY(quickActionsRow.getTop() + quickActionsRow.getPaddingTop());
             skeleton.setVisibility(View.GONE);
             quickSnapMarkers.add(skeleton);
@@ -12546,73 +12410,51 @@ public class HomeFragment extends BaseFragment {
     }
 
     private void applyClockCardColor(String colorHex) {
-        if (
-            cardClock != null &&
-            colorHex != null &&
-            tvClock != null &&
-            tvDateEnglish != null &&
-            tvDateArabic != null
-        ) {
-            try {
-                // Parse the color and apply background immediately
-                int backgroundColor = Color.parseColor(colorHex);
-                cardClock.setCardBackgroundColor(backgroundColor);
-
-                // Determine if the background color is light or dark
-                boolean isLightBackground = isLightColor(backgroundColor);
-
-                // Set text colors IMMEDIATELY based on background brightness for better
-                // contrast
-                int textColor = isLightBackground ? Color.BLACK : Color.WHITE;
-
-                // Apply text colors directly without delay
-                tvClock.setTextColor(textColor);
-                tvDateEnglish.setTextColor(textColor);
-                tvDateArabic.setTextColor(textColor);
-
-                // Force redraw
-                cardClock.invalidate();
-
-                FLog.i(
-                    TAG,
-                    "Applied clock card color: " +
-                    colorHex +
-                    " with text color: " +
-                    (isLightBackground ? "BLACK" : "WHITE")
-                );
-            } catch (IllegalArgumentException e) {
-                FLog.e(
-                    TAG,
-                    "Invalid color hex for clock card: " + colorHex,
-                    e
-                );
-                // Optionally apply default color if parse fails
-                cardClock.setCardBackgroundColor(
-                    Color.parseColor(
-                        SharedPreferencesManager.DEFAULT_CLOCK_CARD_COLOR
-                    )
-                );
-                FLog.i(
-                    TAG,
-                    "Fallback to default color: " +
-                    SharedPreferencesManager.DEFAULT_CLOCK_CARD_COLOR
-                );
-            }
-        } else {
-            FLog.w(
-                TAG,
-                "Cannot apply clock color - missing views: cardClock=" +
-                (cardClock != null) +
-                ", tvClock=" +
-                (tvClock != null) +
-                ", tvDateEnglish=" +
-                (tvDateEnglish != null) +
-                ", tvDateArabic=" +
-                (tvDateArabic != null) +
-                ", colorHex=" +
-                colorHex
-            );
+        if (cardClock == null || tvClock == null || tvDateEnglish == null || tvDateArabic == null) {
+            FLog.w(TAG, "Cannot apply clock colour - missing views");
+            return;
         }
+
+        boolean followTheme = sharedPreferencesManager.isClockColorFollowTheme();
+        int backgroundColor;
+        int clockColor;
+        int supportingColor;
+
+        if (followTheme) {
+            backgroundColor = resolveThemeColor(R.attr.fadClockBackground);
+            clockColor = resolveThemeColor(R.attr.fadClockForeground);
+            supportingColor = resolveThemeColor(R.attr.fadForegroundSecondary);
+        } else {
+            try {
+                backgroundColor = Color.parseColor(colorHex);
+            } catch (IllegalArgumentException e) {
+                FLog.e(TAG, "Invalid custom clock colour: " + colorHex, e);
+                sharedPreferencesManager.followThemeForClockColor();
+                applyClockCardColor(sharedPreferencesManager.getClockCardColor());
+                return;
+            }
+            // Preserve the user's exact background. Choose the readable neutral by actual
+            // relative-luminance contrast instead of a brightness threshold.
+            double whiteContrast = ColorUtils.calculateContrast(Color.WHITE, backgroundColor);
+            double blackContrast = ColorUtils.calculateContrast(Color.BLACK, backgroundColor);
+            clockColor = whiteContrast >= blackContrast ? Color.WHITE : Color.BLACK;
+            int candidate = ColorUtils.setAlphaComponent(
+                    clockColor,
+                    Math.round(255f * (whiteContrast >= blackContrast ? 0.78f : 0.72f))
+            );
+            // Never let a decorative secondary alpha push date text below normal-text
+            // contrast on a user-selected colour.
+            supportingColor = ColorUtils.calculateContrast(candidate, backgroundColor) >= 4.5
+                    ? candidate : clockColor;
+        }
+
+        cardClock.setCardBackgroundColor(backgroundColor);
+        tvClock.setTextColor(clockColor);
+        tvDateEnglish.setTextColor(supportingColor);
+        tvDateArabic.setTextColor(supportingColor);
+        cardClock.invalidate();
+        FLog.i(TAG, "Clock colour mode=" + (followTheme ? "theme" : "custom")
+                + " background=#" + String.format(java.util.Locale.US, "%06X", backgroundColor & 0xFFFFFF));
     }
 
     /**
@@ -12894,562 +12736,6 @@ public class HomeFragment extends BaseFragment {
             FLog.d(TAG, "dispatchStopPreviewOnly: sent stop preview-only intent");
         } catch (Exception e) {
             FLog.w(TAG, "dispatchStopPreviewOnly: failed to dispatch: " + e.getMessage());
-        }
-    }
-
-    private void setTextColorsRecursive(View view, int primary, int secondary) {
-        if (view == null) return;
-        // Skip views tagged "preserve_color" (e.g. zzZ badge letters) — they have
-        // semantic colors that must not be overridden by theme recoloring.
-        if ("preserve_color".equals(view.getTag())) return;
-        if (view instanceof TextView) {
-            TextView tv = (TextView) view;
-            CharSequence text = tv.getText();
-            if (
-                text != null && text.length() > 0 && (tv.getTextSize() >= 16f)
-            ) {
-                tv.setTextColor(primary);
-            } else {
-                tv.setTextColor(secondary);
-            }
-        } else if (view instanceof ViewGroup) {
-            ViewGroup vg = (ViewGroup) view;
-            for (int i = 0; i < vg.getChildCount(); i++) {
-                setTextColorsRecursive(vg.getChildAt(i), primary, secondary);
-            }
-        }
-    }
-
-    private String getDefaultClockColorForTheme(String themeName) {
-        FLog.i(
-            TAG,
-            "getDefaultClockColorForTheme called with themeName=[" +
-            themeName +
-            "]"
-        );
-
-        String result;
-        // Check for AMOLED theme first (prioritize this check)
-        if (
-            "AMOLED".equals(themeName) ||
-            "Faded Night".equals(themeName) ||
-            "Amoled".equals(themeName) ||
-            "amoled".equals(themeName)
-        ) {
-            result = CLOCK_COLOR_HEX_VALUES[6]; // Dark Grey (#424242)
-            FLog.i(
-                TAG,
-                "AMOLED theme match, using Dark Grey: " + result
-            );
-
-            // Extra check: force reset the saved color for any AMOLED theme variant
-            String savedColor = sharedPreferencesManager.getClockCardColor();
-            if ("#673AB7".equals(savedColor)) {
-                // If it's still the default purple
-                sharedPreferencesManager.setClockCardColor("#424242"); // Force set to Dark Grey
-                Toast.makeText(
-                    requireContext(),
-                    "Applied Dark Grey for AMOLED theme",
-                    Toast.LENGTH_SHORT
-                ).show();
-                FLog.i(
-                    TAG,
-                    "FORCE RESET: Changed saved clock color from Purple to Dark Grey for AMOLED"
-                );
-            }
-        } else if ("Crimson Bloom".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[5]; // Red (#F44336)
-            FLog.i(
-                TAG,
-                "Crimson Bloom theme match, using Red: " + result
-            );
-        } else if ("Premium Gold".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[9]; // Gold (#FFD700)
-            FLog.i(
-                TAG,
-                "Premium Gold theme match, using Gold: " + result
-            );
-        } else if ("Midnight Dusk".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[0]; // Purple (#673AB7)
-            FLog.i(
-                TAG,
-                "Midnight Dusk theme match, using Purple: " + result
-            );
-        } else if ("Blue Ocean".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[1]; // Blue (#2196F3)
-            FLog.i(
-                TAG,
-                "Blue Ocean theme match, using Blue: " + result
-            );
-        } else if ("Green Fields".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[2]; // Green (#4CAF50)
-            FLog.i(
-                TAG,
-                "Green Fields theme match, using Green: " + result
-            );
-        } else if ("Teal Dream".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[3]; // Teal (#009688)
-            FLog.i(
-                TAG,
-                "Teal Dream theme match, using Teal: " + result
-            );
-        } else if ("Orange Sunset".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[4]; // Orange (#FF9800)
-            FLog.i(
-                TAG,
-                "Orange Sunset theme match, using Orange: " + result
-            );
-        } else if ("Dark Grey".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[6]; // Dark Grey (#424242)
-            FLog.i(
-                TAG,
-                "Dark Grey theme match, using Dark Grey: " + result
-            );
-        } else if ("Silent Forest".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[2]; // Green (#4CAF50)
-            FLog.i(
-                TAG,
-                "Silent Forest theme match, using Green: " + result
-            );
-        } else if ("Shadow Alloy".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[8]; // Amoled Gray closest to silver
-            FLog.i(
-                TAG,
-                "Shadow Alloy theme match, using Silver-ish: " + result
-            );
-        } else if ("Pookie Pink".equals(themeName)) {
-            result = CLOCK_COLOR_HEX_VALUES[10]; // Pink (#F06292)
-            FLog.i(
-                TAG,
-                "Pookie Pink theme match, using Pink: " + result
-            );
-        } else {
-            // Fallback to default
-            result = CLOCK_COLOR_HEX_VALUES[0]; // Purple (#673AB7)
-            FLog.w(
-                TAG,
-                "No specific theme match found for [" +
-                themeName +
-                "], defaulting to Purple"
-            );
-        }
-
-        FLog.i(
-            TAG,
-            "Final default clock color for theme [" + themeName + "]: " + result
-        );
-        return result;
-    }
-
-    /**
-     * Applies Snow Veil theme UI adjustments to improve contrast
-     */
-    private void applySnowVeilThemeToUI(View rootView) {
-        // Selectively tint only essential buttons, not all icons
-        applyButtonTinting();
-
-        // Ensure text in cards has proper contrast
-        ensureCardTextContrast(rootView);
-
-        // Apply Snow Veil specific fixes
-        applySnowVeilSpecificFixes(rootView);
-    }
-
-    /**
-     * Apply Snow Veil theme specific fixes for text contrast and colors
-     */
-    private void applySnowVeilSpecificFixes(View rootView) {
-        // Find storage card and ensure all text is black
-        CardView cardStorage = rootView.findViewById(R.id.cardStorage);
-        if (cardStorage != null) {
-            // Force all text in storage card to black for better contrast on white
-            // background
-            setTextColorsRecursive(
-                cardStorage,
-                Color.BLACK,
-                Color.parseColor("#424242")
-            );
-        }
-
-        // Find any other text views that might need contrast fixes
-        // This ensures all text is properly visible on the light theme
-        View[] textContainers = {
-            rootView.findViewById(R.id.cardStats),
-            rootView.findViewById(R.id.cardClock),
-        };
-
-        for (View container : textContainers) {
-            if (container != null) {
-                setTextColorsRecursive(
-                    container,
-                    Color.BLACK,
-                    Color.parseColor("#424242")
-                );
-            }
-        }
-    }
-
-    /**
-     * Apply tinting only to main action buttons
-     */
-    private void applyButtonTinting() {
-        // Only tint the main action buttons that we already have references to
-        // This avoids searching for IDs that might not exist
-
-        // Start/Stop button
-        if (buttonStartStop != null) {
-            buttonStartStop.setTextColor(Color.BLACK);
-            buttonStartStop.setIconTint(ColorStateList.valueOf(Color.BLACK));
-        }
-
-        // Pause/Resume button
-        if (buttonPauseResume != null) {
-            buttonPauseResume.setTextColor(Color.BLACK);
-            buttonPauseResume.setIconTint(ColorStateList.valueOf(Color.BLACK));
-        }
-
-        // Torch switch button - special handling for on/off state
-        if (buttonTorchSwitch != null) {
-            buttonTorchSwitch.setTextColor(Color.BLACK);
-
-            // Only set black icon tint if torch is OFF
-            // For ON state, preserve the yellow color by not setting a black tint
-            if (!isTorchOn) {
-                buttonTorchSwitch.setIconTint(
-                    ColorStateList.valueOf(Color.BLACK)
-                );
-            } else {
-                // Use yellow/amber color for the torch when it's ON
-                buttonTorchSwitch.setIconTint(
-                    ColorStateList.valueOf(Color.parseColor("#FFC107"))
-                );
-            }
-        }
-
-        // Camera switch button
-        if (buttonCamSwitch != null) {
-            buttonCamSwitch.setTextColor(Color.BLACK);
-        }
-
-        // Recording tiles - apply dark colors for Snow Veil theme visibility
-        if (tileAfToggle != null) {
-            // Use dark gray instead of black for better visibility on light background
-            tileAfToggle.setTextColor(Color.parseColor("#424242"));
-        }
-
-        if (tileExp != null) {
-            // Check if exposure is active (orange tint should be preserved)
-            if (aeLocked || currentEvIndex != 0) {
-                // Keep orange tint for active state
-                tileExp.setTextColor(
-                    ContextCompat.getColor(
-                        requireContext(),
-                        R.color.orange_accent
-                    )
-                );
-            } else {
-                // Use dark gray for inactive state
-                tileExp.setTextColor(Color.parseColor("#424242"));
-            }
-        }
-
-        if (tileZoom != null) {
-            // Check if zoom is active (not at 1.0x)
-            SharedPreferencesManager sp = SharedPreferencesManager.getInstance(
-                requireContext()
-            );
-            CameraType currentCamera = sp.getCameraSelection();
-            float currentZoom = sp.getSpecificZoomRatio(currentCamera);
-
-            if (Math.abs(currentZoom - 1.0f) > 0.01f) {
-                // Keep orange tint for active zoom
-                tileZoom.setTextColor(
-                    ContextCompat.getColor(
-                        requireContext(),
-                        R.color.orange_accent
-                    )
-                );
-            } else {
-                // Use dark gray for default zoom
-                tileZoom.setTextColor(Color.parseColor("#424242"));
-            }
-        }
-    }
-
-    /**
-     * Apply Faded Night theme styling to recording control tiles
-     */
-    private void applyFadedNightThemeToTiles() {
-        // Define the Faded Night surface color (same as used for cards)
-        int fadedNightSurface = Color.parseColor("#181A1B");
-
-        // Create a custom drawable with ripple effect for Faded Night theme
-        android.graphics.drawable.GradientDrawable shape =
-            new android.graphics.drawable.GradientDrawable();
-        shape.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
-        shape.setColor(fadedNightSurface);
-        shape.setCornerRadius(8 * getResources().getDisplayMetrics().density); // 8dp in pixels
-
-        // Create ripple drawable with the custom background
-        android.graphics.drawable.RippleDrawable rippleDrawable =
-            new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(
-                    Color.parseColor("#33FFFFFF")
-                ), // Ripple color
-                // (semi-transparent white)
-                shape, // Background
-                null // Mask (null means use background as mask)
-            );
-
-        // Apply the custom drawable to recording tiles
-        if (tileAfToggle != null) {
-            tileAfToggle.setBackground(rippleDrawable);
-        }
-        if (tileExp != null) {
-            // Create a new instance for each tile to avoid sharing the same drawable
-            android.graphics.drawable.GradientDrawable expShape =
-                new android.graphics.drawable.GradientDrawable();
-            expShape.setShape(
-                android.graphics.drawable.GradientDrawable.RECTANGLE
-            );
-            expShape.setColor(fadedNightSurface);
-            expShape.setCornerRadius(
-                8 * getResources().getDisplayMetrics().density
-            );
-
-            android.graphics.drawable.RippleDrawable expRipple =
-                new android.graphics.drawable.RippleDrawable(
-                    android.content.res.ColorStateList.valueOf(
-                        Color.parseColor("#33FFFFFF")
-                    ),
-                    expShape,
-                    null
-                );
-            tileExp.setBackground(expRipple);
-        }
-        if (tileZoom != null) {
-            // Create a new instance for each tile to avoid sharing the same drawable
-            android.graphics.drawable.GradientDrawable zoomShape =
-                new android.graphics.drawable.GradientDrawable();
-            zoomShape.setShape(
-                android.graphics.drawable.GradientDrawable.RECTANGLE
-            );
-            zoomShape.setColor(fadedNightSurface);
-            zoomShape.setCornerRadius(
-                8 * getResources().getDisplayMetrics().density
-            );
-
-            android.graphics.drawable.RippleDrawable zoomRipple =
-                new android.graphics.drawable.RippleDrawable(
-                    android.content.res.ColorStateList.valueOf(
-                        Color.parseColor("#33FFFFFF")
-                    ),
-                    zoomShape,
-                    null
-                );
-            tileZoom.setBackground(zoomRipple);
-        }
-    }
-
-    /**
-     * Apply Midnight Dusk theme styling to recording control tiles
-     */
-    private void applyMidnightDuskThemeToTiles() {
-        // Define the Midnight Dusk surface color (same as used for cards)
-        int midnightDuskSurface = ContextCompat.getColor(
-            requireContext(),
-            R.color.dark_purple_bar
-        );
-
-        // Create a custom drawable with ripple effect for Midnight Dusk theme
-        android.graphics.drawable.GradientDrawable shape =
-            new android.graphics.drawable.GradientDrawable();
-        shape.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
-        shape.setColor(midnightDuskSurface);
-        shape.setCornerRadius(8 * getResources().getDisplayMetrics().density); // 8dp in pixels
-
-        // Create ripple drawable with the custom background
-        android.graphics.drawable.RippleDrawable rippleDrawable =
-            new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(
-                    Color.parseColor("#33FFFFFF")
-                ), // Ripple color
-                // (semi-transparent white)
-                shape, // Background
-                null // Mask (null means use background as mask)
-            );
-
-        // Apply the custom drawable to recording tiles
-        if (tileAfToggle != null) {
-            tileAfToggle.setBackground(rippleDrawable);
-        }
-        if (tileExp != null) {
-            // Create a new instance for each tile to avoid sharing the same drawable
-            android.graphics.drawable.GradientDrawable expShape =
-                new android.graphics.drawable.GradientDrawable();
-            expShape.setShape(
-                android.graphics.drawable.GradientDrawable.RECTANGLE
-            );
-            expShape.setColor(midnightDuskSurface);
-            expShape.setCornerRadius(
-                8 * getResources().getDisplayMetrics().density
-            );
-
-            android.graphics.drawable.RippleDrawable expRipple =
-                new android.graphics.drawable.RippleDrawable(
-                    android.content.res.ColorStateList.valueOf(
-                        Color.parseColor("#33FFFFFF")
-                    ),
-                    expShape,
-                    null
-                );
-            tileExp.setBackground(expRipple);
-        }
-        if (tileZoom != null) {
-            // Create a new instance for each tile to avoid sharing the same drawable
-            android.graphics.drawable.GradientDrawable zoomShape =
-                new android.graphics.drawable.GradientDrawable();
-            zoomShape.setShape(
-                android.graphics.drawable.GradientDrawable.RECTANGLE
-            );
-            zoomShape.setColor(midnightDuskSurface);
-            zoomShape.setCornerRadius(
-                8 * getResources().getDisplayMetrics().density
-            );
-
-            android.graphics.drawable.RippleDrawable zoomRipple =
-                new android.graphics.drawable.RippleDrawable(
-                    android.content.res.ColorStateList.valueOf(
-                        Color.parseColor("#33FFFFFF")
-                    ),
-                    zoomShape,
-                    null
-                );
-            tileZoom.setBackground(zoomRipple);
-        }
-    }
-
-    /**
-     * Apply theme-specific colors to the mode switcher (FadCam, FadRec, FadMic)
-     */
-    private void applyModeSwitcherTheming(String themeName) {
-        try {
-            View root = getView();
-            if (root == null) return;
-
-            View activeIndicator = root.findViewById(R.id.segment_active_indicator);
-            if (activeIndicator != null) {
-                activeIndicator.setBackgroundResource(R.drawable.segment_active_background);
-            }
-
-            View segmentFadCam = root.findViewById(R.id.segment_fadcam);
-            View segmentFadRec = root.findViewById(R.id.segment_fadrec);
-            View segmentFadMic = root.findViewById(R.id.segment_fadmic);
-
-            if (segmentFadCam != null) segmentFadCam.setBackground(null);
-            if (segmentFadRec != null) segmentFadRec.setBackground(null);
-            if (segmentFadMic != null) segmentFadMic.setBackground(null);
-        } catch (Exception e) {
-            FLog.w(
-                "HomeFragment",
-                "Error applying mode switcher theming",
-                e
-            );
-        }
-    }
-
-    /**
-     * Ensure text in cards has proper contrast with focused handling for video
-     * states card
-     */
-    private void ensureCardTextContrast(View rootView) {
-        // Find cards by their actual IDs from the layout
-        CardView cardStats = rootView.findViewById(R.id.cardStats);
-        CardView cardStorage = rootView.findViewById(R.id.cardStorage);
-        CardView cardClock = rootView.findViewById(R.id.cardClock);
-
-        // Stats card text — tvVideoCount and tvVideoSize preserve their XML colors
-        // via android:tag="preserve_color" so no extra colour handling is needed here.
-        if (cardStats != null) {
-            // Force all text in the stats card to black (Snow Veil theme — white background).
-            forceForceMakeAllTextBlack(cardStats);
-        }
-
-        // Storage info card text - use white text since it has dark background
-        if (cardStorage != null) {
-            makeStorageCardTextWhite(cardStorage);
-        }
-
-        // Direct access to known TextViews for clock
-        if (tvClock != null) {
-            tvClock.setTextColor(Color.BLACK);
-        }
-
-        if (tvDateEnglish != null) {
-            tvDateEnglish.setTextColor(Color.BLACK);
-        }
-
-        if (tvDateArabic != null) {
-            tvDateArabic.setTextColor(Color.BLACK);
-        }
-
-        // Update colors for storage widget TextViews - use white for dark background
-        if (tvCameraTitle != null) tvCameraTitle.setTextColor(Color.WHITE);
-        if (tvCameraSubtitle != null) tvCameraSubtitle.setTextColor(
-            Color.WHITE
-        );
-        applyTimeLeftAccentPreference();
-        if (tvEstimateSubtitle != null) tvEstimateSubtitle.setTextColor(
-            Color.parseColor("#B0B0B0")
-        );
-        if (tvSpaceTitle != null) tvSpaceTitle.setTextColor(Color.WHITE);
-        if (tvSpaceSubtitle != null) tvSpaceSubtitle.setTextColor(Color.WHITE);
-        updateElapsedHeroAppearance();
-
-        // The camera icon follows the rail's primary text colour (white on dark
-        // cards, dark on the Snow Veil light card); no per-theme override here.
-
-        // Handle other icons by finding them in the storage card
-        if (cardStorage != null) {
-            findAndColorIconsByText(cardStorage);
-        }
-    }
-
-    /**
-     * Helper method to find and color icon TextViews by their text content
-     */
-    private void findAndColorIconsByText(ViewGroup viewGroup) {
-        try {
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                View child = viewGroup.getChildAt(i);
-                if (child instanceof TextView) {
-                    TextView textView = (TextView) child;
-                    String text = textView.getText().toString();
-
-                    // Apply semantic colors based on icon text
-                    switch (text) {
-                        case "timer":
-                            textView.setTextColor(Color.parseColor("#D32F2F")); // Red for timer
-                            break;
-                        case "access_time":
-                            textView.setTextColor(Color.parseColor("#F57C00")); // Orange for hourglass/estimated time
-                            break;
-                        case "play_arrow":
-                            textView.setTextColor(Color.parseColor("#4CAF50")); // Green for play/elapsed time
-                            break;
-                        case "folder":
-                            textView.setTextColor(Color.parseColor("#616161")); // Gray for folder/storage
-                            break;
-                        case "database":
-                            textView.setTextColor(Color.parseColor("#1976D2")); // Blue for database/storage
-                            break;
-                    }
-                } else if (child instanceof ViewGroup) {
-                    findAndColorIconsByText((ViewGroup) child);
-                }
-            }
-        } catch (Exception e) {
-            FLog.e(TAG, "Error coloring icons: " + e.getMessage());
         }
     }
 
@@ -14177,6 +13463,7 @@ public class HomeFragment extends BaseFragment {
                                     .apply();
                         }
                         applyStorageTotalVisibilityPreference();
+                        updateStorageInfo();
                     }
                 });
 
@@ -14287,6 +13574,7 @@ public class HomeFragment extends BaseFragment {
                                 .apply();
                     }
                     applyStorageTotalVisibilityPreference();
+                    updateStorageInfo();
                 });
 
         com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
@@ -14308,12 +13596,20 @@ public class HomeFragment extends BaseFragment {
         if (!isAdded() || getActivity() == null) return;
 
         ArrayList<com.fadcam.ui.picker.OptionItem> items = new ArrayList<>();
-        String currentHex = sharedPreferencesManager != null
+        boolean hasCustom = sharedPreferencesManager != null
+                && sharedPreferencesManager.sharedPreferences.contains(
+                        Constants.PREF_HOME_TIME_LEFT_COLOR);
+        String currentHex = hasCustom
                 ? sharedPreferencesManager.sharedPreferences.getString(
-                        Constants.PREF_HOME_TIME_LEFT_COLOR,
-                        "#F44336")
-                : "#F44336";
-        String selectedId = currentHex;
+                        Constants.PREF_HOME_TIME_LEFT_COLOR, "#F44336")
+                : resolveThemeColor(R.attr.fadAccentForeground) + "";
+        String selectedId = hasCustom ? currentHex : "follow_theme";
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "follow_theme",
+                getString(R.string.home_clock_color_follow_theme),
+                getString(R.string.home_clock_color_follow_theme_desc),
+                resolveThemeColor(R.attr.fadAccentForeground),
+                null, null, null, null, null));
         for (int i = 0; i < CLOCK_COLOR_HEX_VALUES.length; i++) {
             items.add(new com.fadcam.ui.picker.OptionItem(
                     CLOCK_COLOR_HEX_VALUES[i],
@@ -14330,11 +13626,17 @@ public class HomeFragment extends BaseFragment {
                     if (bundle == null) return;
                     String selected = bundle.getString(
                             com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID,
-                            "#F44336");
+                            selectedId);
                     if (sharedPreferencesManager != null) {
-                        sharedPreferencesManager.sharedPreferences.edit()
-                                .putString(Constants.PREF_HOME_TIME_LEFT_COLOR, selected)
-                                .apply();
+                        if ("follow_theme".equals(selected)) {
+                            sharedPreferencesManager.sharedPreferences.edit()
+                                    .remove(Constants.PREF_HOME_TIME_LEFT_COLOR)
+                                    .apply();
+                        } else {
+                            sharedPreferencesManager.sharedPreferences.edit()
+                                    .putString(Constants.PREF_HOME_TIME_LEFT_COLOR, selected)
+                                    .apply();
+                        }
                     }
                     applyTimeLeftAccentPreference();
                 });
@@ -14347,10 +13649,6 @@ public class HomeFragment extends BaseFragment {
                         TIME_LEFT_COLOR_RESULT_KEY,
                         getString(R.string.home_time_left_color_helper),
                         true);
-        Bundle args = sheet.getArguments();
-        if (args != null) {
-            args.putBoolean(com.fadcam.ui.picker.PickerBottomSheetFragment.ARG_HIDE_CHECK, true);
-        }
         sheet.show(getParentFragmentManager(), "home_time_left_color_sheet");
     }
 
@@ -14543,10 +13841,20 @@ public class HomeFragment extends BaseFragment {
         if (sharedPreferencesManager == null) {
             return;
         }
-        String colorHex = sharedPreferencesManager.sharedPreferences.getString(
-                Constants.PREF_HOME_TIME_LEFT_COLOR,
-                "#F44336");
-        int accentColor = Color.parseColor(colorHex);
+        boolean hasCustom = sharedPreferencesManager.sharedPreferences.contains(
+                Constants.PREF_HOME_TIME_LEFT_COLOR);
+        int accentColor;
+        if (hasCustom) {
+            try {
+                accentColor = Color.parseColor(
+                        sharedPreferencesManager.sharedPreferences.getString(
+                                Constants.PREF_HOME_TIME_LEFT_COLOR, "#F44336"));
+            } catch (IllegalArgumentException e) {
+                accentColor = resolveThemeColor(R.attr.fadAccentForeground);
+            }
+        } else {
+            accentColor = resolveThemeColor(R.attr.fadAccentForeground);
+        }
         if (tvEstimateTitle != null) {
             tvEstimateTitle.setTextColor(accentColor);
         }
@@ -14570,6 +13878,37 @@ public class HomeFragment extends BaseFragment {
                 : ELAPSED_BACKGROUND_BLACK;
         boolean useBlackCard = ELAPSED_BACKGROUND_BLACK.equals(backgroundPref);
         boolean useWhiteCard = ELAPSED_BACKGROUND_WHITE.equals(backgroundPref);
+
+        if (!useBlackCard && !useWhiteCard) {
+            int primary = resolveThemeColor(R.attr.fadForegroundPrimary);
+            int secondary = resolveThemeColor(R.attr.fadForegroundSecondary);
+            int iconColor;
+            int stateIconRes;
+            if (isModePausedForElapsedAppearance()) {
+                iconColor = resolveThemeColor(R.attr.fadStatusPaused);
+                stateIconRes = R.drawable.pause_rounded;
+            } else if (isModeRecordingForElapsedAppearance()) {
+                iconColor = resolveThemeColor(R.attr.fadStatusSuccess);
+                stateIconRes = R.drawable.play_button_rounded;
+            } else {
+                iconColor = secondary;
+                stateIconRes = R.drawable.play_button_rounded;
+            }
+            cardElapsedHero.setCardBackgroundColor(Color.TRANSPARENT);
+            cardElapsedHero.setStrokeColor(Color.TRANSPARENT);
+            cardElapsedHero.setStrokeWidth(0);
+            cardElapsedHero.setRadius(getResources().getDimensionPixelSize(R.dimen.fad_corner_radius));
+            cardElapsedHero.setCardElevation(0);
+            cardElapsedHero.setMinimumHeight(dpToPxInt(isLandscapeMode() ? 46 : 48));
+            if (tvElapsedTitle != null) tvElapsedTitle.setTextColor(primary);
+            if (viewElapsedCompact != null) viewElapsedCompact.setSegmentTextColor(primary);
+            if (tvElapsedSubtitle != null) tvElapsedSubtitle.setTextColor(secondary);
+            if (tvElapsedStateIcon != null) {
+                tvElapsedStateIcon.setImageResource(stateIconRes);
+                tvElapsedStateIcon.setColorFilter(iconColor);
+            }
+            return;
+        }
 
         int backgroundColor;
         int strokeColor;
@@ -14611,7 +13950,7 @@ public class HomeFragment extends BaseFragment {
         cardElapsedHero.setCardBackgroundColor(backgroundColor);
         cardElapsedHero.setStrokeColor(strokeColor);
         cardElapsedHero.setStrokeWidth((useBlackCard || useWhiteCard) ? dpToPxInt(1) : 0);
-        cardElapsedHero.setRadius(dpToPxInt(12));
+        cardElapsedHero.setRadius(getResources().getDimensionPixelSize(R.dimen.fad_corner_radius));
         cardElapsedHero.setCardElevation((useBlackCard || useWhiteCard) ? dpToPxInt(4) : 0);
         cardElapsedHero.setMinimumHeight(dpToPxInt(isLandscapeMode() ? 46 : 48));
 
@@ -14627,89 +13966,6 @@ public class HomeFragment extends BaseFragment {
         if (tvElapsedStateIcon != null) {
             tvElapsedStateIcon.setImageResource(stateIconRes);
             tvElapsedStateIcon.setColorFilter(iconColor);
-        }
-    }
-
-    /**
-     * Helper method to make storage card text white for dark background
-     */
-    private void makeStorageCardTextWhite(ViewGroup viewGroup) {
-        try {
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                View child = viewGroup.getChildAt(i);
-                if (child instanceof TextView) {
-                    TextView textView = (TextView) child;
-                    String text = textView.getText().toString();
-
-                    // Skip icon TextViews (they have their own colors)
-                    if (
-                        text.equals("timer") ||
-                        text.equals("access_time") ||
-                        text.equals("play_arrow") ||
-                        text.equals("folder") ||
-                        text.equals("database") ||
-                        text.equals("camera_alt")
-                    ) {
-                        continue; // Skip icons, they're handled separately
-                    }
-
-                    // Make regular text white for dark background
-                    textView.setTextColor(Color.WHITE);
-
-                    // Handle if the text has any spans (HTML formatting)
-                    CharSequence textContent = textView.getText();
-                    if (textContent instanceof Spanned) {
-                        // Create a new SpannableString that preserves formatting but forces white color
-                        SpannableString newText = new SpannableString(
-                            textContent
-                        );
-                        newText.setSpan(
-                            new ForegroundColorSpan(Color.WHITE),
-                            0,
-                            newText.length(),
-                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                        );
-                        textView.setText(newText);
-                    }
-                } else if (child instanceof ViewGroup) {
-                    makeStorageCardTextWhite((ViewGroup) child);
-                }
-            }
-        } catch (Exception e) {
-            FLog.e(TAG, "Error making storage text white: " + e.getMessage());
-        }
-    }
-
-    /**
-     * Helper method to make all text in a ViewGroup black - more aggressive version
-     */
-    private void forceForceMakeAllTextBlack(ViewGroup viewGroup) {
-        try {
-            for (int i = 0; i < viewGroup.getChildCount(); i++) {
-                View child = viewGroup.getChildAt(i);
-                if (child instanceof TextView) {
-                    TextView textView = (TextView) child;
-                    textView.setTextColor(Color.BLACK);
-
-                    // Handle if the text has any spans (HTML formatting)
-                    CharSequence text = textView.getText();
-                    if (text instanceof Spanned) {
-                        // Create a new SpannableString that preserves formatting but forces black color
-                        SpannableString newText = new SpannableString(text);
-                        newText.setSpan(
-                            new ForegroundColorSpan(Color.BLACK),
-                            0,
-                            newText.length(),
-                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                        );
-                        textView.setText(newText);
-                    }
-                } else if (child instanceof ViewGroup) {
-                    forceForceMakeAllTextBlack((ViewGroup) child);
-                }
-            }
-        } catch (Exception e) {
-            FLog.e(TAG, "Error making text black: " + e.getMessage());
         }
     }
 

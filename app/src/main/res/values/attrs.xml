@@ -37,6 +37,61 @@
     <attr name="homeRailTextSecondary" format="color" />
     <attr name="homeRailAccent" format="color" />
 
+
+    <!-- FadCam semantic colour roles. UI code should prefer these over raw palette values. -->
+    <attr name="fadBackground" format="color" />
+    <attr name="fadSurface" format="color" />
+    <attr name="fadSurfaceElevated" format="color" />
+    <attr name="fadSurfaceRecessed" format="color" />
+    <attr name="fadSurfaceSelected" format="color" />
+    <attr name="fadForegroundPrimary" format="color" />
+    <attr name="fadForegroundSecondary" format="color" />
+    <attr name="fadForegroundTertiary" format="color" />
+    <!-- Ink for informational footers. Palette-tuned against both footer surfaces
+         (settings card and bottom sheet) so small text clears 6:1 without runtime math. -->
+    <attr name="fadFooterText" format="color" />
+    <attr name="fadForegroundDisabled" format="color" />
+    <attr name="fadBorder" format="color" />
+    <attr name="fadDivider" format="color" />
+    <attr name="fadOutline" format="color" />
+    <attr name="fadAccent" format="color" />
+    <attr name="fadAccentForeground" format="color" />
+    <attr name="fadOnAccent" format="color" />
+    <attr name="fadHeader" format="color" />
+    <attr name="fadDialog" format="color" />
+    <attr name="fadSheet" format="color" />
+    <attr name="fadInput" format="color" />
+    <attr name="fadNavigationFoundation" format="color" />
+    <attr name="fadNavigationForeground" format="color" />
+    <attr name="fadNavigationInactive" format="color" />
+    <attr name="fadPressedOverlay" format="color" />
+    <attr name="fadFocus" format="color" />
+    <attr name="fadScrim" format="color" />
+    <attr name="fadCameraCanvas" format="color" />
+    <attr name="fadMediaCanvas" format="color" />
+    <attr name="fadOnMedia" format="color" />
+    <attr name="fadOnMediaSecondary" format="color" />
+    <attr name="fadOnMediaDisabled" format="color" />
+    <attr name="fadMediaPlate" format="color" />
+    <attr name="fadMediaPlateBorder" format="color" />
+    <attr name="fadStatusRecording" format="color" />
+    <attr name="fadStatusSuccess" format="color" />
+    <attr name="fadStatusError" format="color" />
+    <attr name="fadStatusWarning" format="color" />
+    <attr name="fadStatusInformation" format="color" />
+    <attr name="fadStatusPaused" format="color" />
+    <attr name="fadStatusSuccessSurface" format="color" />
+    <attr name="fadStatusErrorSurface" format="color" />
+    <attr name="fadStatusWarningSurface" format="color" />
+    <attr name="fadStatusInformationSurface" format="color" />
+    <attr name="fadClockBackground" format="color" />
+    <attr name="fadClockForeground" format="color" />
+    <attr name="fadAvatarMoon" format="color" />
+    <attr name="fadAvatarStars" format="color" />
+    <attr name="fadAvatarSleepText" format="color" />
+    <attr name="fadIsLightTheme" format="boolean" />
+    <attr name="fadIsAmoledTheme" format="boolean" />
+
     <declare-styleable name="AspectRatioFrameLayout">
         <!-- Height / width of the slot. The showcase keeps it equal to the phone model's aspect. -->
         <attr name="aspectRatio" format="float" />
@@ -80,5 +135,15 @@
         <attr name="scb_centerIconColor" format="color" />
         <attr name="scb_nextFocusUp" format="reference" />
         <attr name="scb_nextFocusDown" format="reference" />
+    </declare-styleable>
+
+    <!-- Shared informational footer. The variant selects the surface treatment:
+         settingsCard keeps the recessed card footer; bottomSheet uses a subtle tonal
+         overlay so the footer does not become a dark block inside a sheet. -->
+    <declare-styleable name="SettingsFooterView">
+        <attr name="footerVariant">
+            <enum name="settingsCard" value="0" />
+            <enum name="bottomSheet" value="1" />
+        </attr>
     </declare-styleable>
 </resources>

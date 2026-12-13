@@ -16,10 +16,10 @@
     <dimen name="home_land_panel_margin_top">2dp</dimen>
     <dimen name="home_land_card_padding">3dp</dimen>
     <dimen name="home_land_scroll_padding_bottom">4dp</dimen>
-    <dimen name="home_land_controls_bottom">4dp</dimen>
+    <dimen name="home_land_controls_bottom">12dp</dimen>
 
     <!-- Text scale (landscape is short: one step tighter than portrait) -->
-    <dimen name="home_land_text_micro">6sp</dimen>
+    <dimen name="home_land_text_micro">8sp</dimen>
     <dimen name="home_land_text_tiny">8sp</dimen>
     <dimen name="home_land_text_label">9sp</dimen>
     <dimen name="home_land_text_caption">10sp</dimen>
@@ -73,17 +73,17 @@
     <dimen name="home_land_zoom_map_w">42dp</dimen>
     <dimen name="home_land_zoom_map_h">56dp</dimen>
     <!-- Main camera controls (torch / start / pause / mirror) -->
-    <dimen name="home_land_control_size">36dp</dimen>
+    <dimen name="home_land_control_size">44dp</dimen>
     <dimen name="home_land_control_icon">18dp</dimen>
     <dimen name="home_land_control_icon_cam">27dp</dimen>
     <dimen name="home_land_control_icon_s">16dp</dimen>
     <dimen name="home_land_control_icon_mirror">27dp</dimen>
     <dimen name="home_land_control_start_w">76dp</dimen>
-    <dimen name="home_land_control_start_h">40dp</dimen>
+    <dimen name="home_land_control_start_h">44dp</dimen>
     <dimen name="home_land_control_icon_start">14dp</dimen>
-    <dimen name="home_land_card_radius">8dp</dimen>
-    <dimen name="home_land_card_radius_m">10dp</dimen>
-    <dimen name="home_land_card_radius_l">12dp</dimen>
+    <dimen name="home_land_card_radius">24dp</dimen>
+    <dimen name="home_land_card_radius_m">24dp</dimen>
+    <dimen name="home_land_card_radius_l">24dp</dimen>
     <dimen name="home_land_card_elevation_s">1dp</dimen>
     <dimen name="home_land_card_elevation_m">2dp</dimen>
     <dimen name="home_land_card_elevation_l">3dp</dimen>

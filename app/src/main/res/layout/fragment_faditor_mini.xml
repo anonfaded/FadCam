@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="?android:attr/colorBackground">
+    android:background="?attr/fadBackground">
 
     <!-- Header bar (consistent with other tabs) -->
     <com.fadcam.ui.widgets.TabHeaderLayout
@@ -47,7 +47,7 @@
                 android:text="@string/nav_faditor_mini"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:textColor="@android:color/white"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:gravity="start|center_vertical"
                 android:textAlignment="viewStart" />
 
@@ -59,7 +59,7 @@
                 android:contentDescription="@string/video_menu_info"
                 android:padding="2dp"
                 android:src="@drawable/ic_info"
-                app:tint="@android:color/white" />
+                app:tint="?attr/fadForegroundPrimary" />
         </LinearLayout>
 
         <!-- Host for the missing-engine notice. Sits inside the header, directly under the
@@ -96,7 +96,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_check_circle"
-                    app:tint="@android:color/white"
+                    app:tint="?attr/fadForegroundPrimary"
                     android:contentDescription="@string/export_status" />
 
                 <com.fadcam.ui.utils.AnimatedTextView
@@ -106,7 +106,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:text="@string/faditor_export_progress"
-                    android:textColor="@android:color/white"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -143,8 +143,8 @@
                 android:max="100"
                 android:progress="30"
                 app:trackThickness="8dp"
-                app:trackColor="#40FFFFFF"
-                app:indicatorColor="@android:color/white" />
+                app:trackColor="?attr/fadBorder"
+                app:indicatorColor="?attr/fadAccent" />
 
             <!-- Current item and ETA row -->
             <LinearLayout
@@ -161,7 +161,7 @@
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="#E6FFFFFF"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:textSize="13sp"
                     tools:text="Exporting project..." />
 
@@ -170,7 +170,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:textColor="#CCFFFFFF"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="12sp"
                     tools:text="ETA 14s" />
             </LinearLayout>
@@ -181,7 +181,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="#99FFFFFF"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="12sp"
                 android:paddingBottom="4dp"
                 tools:text="1.2 GB / 2.5 GB" />
@@ -231,7 +231,7 @@
                     android:text="@string/faditor_home_tagline"
                     android:textSize="15sp"
                     android:textStyle="bold"
-                    android:textColor="@color/pro_text"
+                    android:textColor="?attr/fadForegroundPrimary"
                     android:letterSpacing="0.01" />
 
                 <TextView
@@ -240,7 +240,7 @@
                     android:layout_marginTop="4dp"
                     android:text="@string/faditor_action_subtitle"
                     android:textSize="12sp"
-                    android:textColor="@color/pro_text_secondary"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:lineSpacingExtra="1dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -273,7 +273,7 @@
                     android:text="@string/faditor_recent_projects"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    android:textColor="@color/pro_gold"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textAllCaps="true"
                     android:letterSpacing="0.08"
                     android:layout_marginStart="16dp"
@@ -295,7 +295,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/materialicons"
                         android:text="video_library"
-                        android:textColor="#3A3428"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="48sp"
                         android:layout_marginBottom="12dp" />
 
@@ -305,7 +305,7 @@
                         android:text="@string/faditor_empty_title"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        android:textColor="@color/pro_text_secondary"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textAlignment="center"
                         android:layout_marginBottom="6dp" />
 
@@ -314,7 +314,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/faditor_empty_desc"
                         android:textSize="13sp"
-                        android:textColor="@color/pro_card_text_muted"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textAlignment="center"
                         android:lineSpacingExtra="2dp" />
                 </LinearLayout>
@@ -345,7 +345,7 @@
                         android:text="@string/faditor_recent_projects"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        android:textColor="@color/pro_gold"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textAllCaps="true"
                         android:letterSpacing="0.08" />
 
@@ -355,7 +355,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="12sp"
-                        android:textColor="@color/pro_text_secondary"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:layout_marginStart="6dp"
                         android:visibility="gone" />
 
@@ -371,7 +371,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/materialicons"
                         android:text="checklist"
-                        android:textColor="@color/pro_card_text_muted"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="22sp"
                         android:padding="4dp" />
                 </LinearLayout>
@@ -387,6 +387,7 @@
                     android:paddingEnd="8dp"
                     android:layout_marginBottom="8dp"
                     android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
                     android:visibility="gone">
 
                     <!-- Select all checkbox -->
@@ -396,7 +397,7 @@
                         android:layout_height="36dp"
                         android:gravity="center"
                         android:padding="0dp"
-                        app:buttonTint="@color/pro_gold" />
+                        app:buttonTint="?attr/fadAccent" />
 
                     <TextView
                         android:id="@+id/tv_selection_count"
@@ -404,7 +405,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/faditor_select_items"
-                        android:textColor="@color/pro_text"
+                        android:textColor="?attr/fadForegroundPrimary"
                         android:textSize="13sp"
                         android:layout_marginStart="4dp" />
 
@@ -415,7 +416,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/materialicons"
                         android:text="delete"
-                        android:textColor="#EF5350"
+                        android:textColor="?attr/fadStatusError"
                         android:textSize="22sp"
                         android:padding="6dp" />
 
@@ -426,7 +427,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/materialicons"
                         android:text="close"
-                        android:textColor="@color/pro_text_secondary"
+                        android:textColor="?attr/fadForegroundSecondary"
                         android:textSize="22sp"
                         android:padding="6dp" />
                 </LinearLayout>

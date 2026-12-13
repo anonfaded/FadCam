@@ -22,6 +22,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -49,7 +50,7 @@
             android:layout_height="wrap_content"
             android:text="8,243 seconds"
             android:textSize="12sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:layout_marginTop="4dp" />
     </LinearLayout>
 
@@ -59,6 +60,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/settings_group_card_bg"
+            android:clipToOutline="true"
         android:padding="16dp"
         android:layout_marginBottom="12dp">
 
@@ -95,7 +97,7 @@
             android:layout_height="wrap_content"
             android:text="Unix: 1765117862672"
             android:textSize="11sp"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundSecondary"
             android:fontFamily="monospace"
             android:layout_marginTop="4dp" />
     </LinearLayout>

@@ -2,7 +2,8 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
 
     <androidx.media3.ui.PlayerView
         android:id="@+id/player_view"
@@ -47,15 +48,33 @@
             android:orientation="vertical"
             android:gravity="end">
 
-            <ImageButton
-                android:id="@+id/info_button"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_info"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:padding="16dp"
-                android:contentDescription="@string/video_menu_info"
-                app:tint="@android:color/white" />
+                android:orientation="horizontal"
+                android:gravity="end|center_vertical">
+
+                <ImageButton
+                    android:id="@+id/info_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_info"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:padding="16dp"
+                    android:contentDescription="@string/video_menu_info"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/more_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:src="@drawable/ic_more_vert"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:padding="16dp"
+                    android:contentDescription="@string/desc_video_options"
+                    app:tint="@android:color/white" />
+            </LinearLayout>
 
             <!-- Reset zoom button (appears when video is zoomed) -->
             <ImageButton

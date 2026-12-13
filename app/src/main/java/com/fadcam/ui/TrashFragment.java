@@ -175,13 +175,14 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
         ImageView backButton = view.findViewById(R.id.back_button);
         if (backButton != null) {
             backButton.setOnClickListener(v -> {
+                com.fadcam.ui.OverlayNavUtil.backFeedback(v);
                 // If we're in selection mode, exit it instead of leaving the screen
                 if (isInSelectionMode()) {
                     exitSelectionMode();
                     return;
                 }
                 // Otherwise dismiss the overlay directly to avoid cascading back logic
-                try { com.fadcam.ui.OverlayNavUtil.dismiss(requireActivity()); } catch (Throwable ignored) {}
+                try { com.fadcam.ui.OverlayNavUtil.dismissWithBackFeedback(requireActivity(), v); } catch (Throwable ignored) {}
             });
         }
         
@@ -366,17 +367,6 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
     }
 
     private void setupButtonListeners() {
-        // Set the restore button to blue color for Faded Night theme
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME,
-                com.fadcam.Constants.DEFAULT_APP_THEME);
-        boolean isFadedNightTheme = "Faded Night".equals(currentTheme);
-
-        if (isFadedNightTheme && buttonRestoreSelected != null) {
-            // Use a blue color for restore button in Faded Night theme
-            int blueColor = Color.parseColor("#4285F4"); // Google blue
-            buttonRestoreSelected.setTextColor(blueColor);
-        }
-
         // Improve the delete button appearance when disabled - make it visually obvious
         if (buttonDeleteSelectedPermanently != null) {
             updateDeleteButtonAppearance(false); // Initially disabled (no selection)
@@ -494,13 +484,10 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
 
     private android.text.SpannableString makeChipLabel(String label, int count) {
         android.text.SpannableString ss = new android.text.SpannableString(label + "  " + count);
-        int accent = resolveThemeColor(R.attr.colorButton);
-        int shade = android.graphics.Color.rgb(
-                android.graphics.Color.red(accent) + (255 - android.graphics.Color.red(accent)) / 8,
-                android.graphics.Color.green(accent) + (255 - android.graphics.Color.green(accent)) / 8,
-                android.graphics.Color.blue(accent) + (255 - android.graphics.Color.blue(accent)) / 8);
+        int accent = resolveThemeColor(R.attr.fadAccent);
+        int badgeText = resolveThemeColor(R.attr.fadOnAccent);
         float density = getResources().getDisplayMetrics().density;
-        ss.setSpan(new com.fadcam.ui.utils.PillBadgeSpan(shade, 0xFFFFFFFF, density),
+        ss.setSpan(new com.fadcam.ui.utils.PillBadgeSpan(accent, badgeText, density),
                 label.length() + 2, ss.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         return ss;
     }
@@ -631,32 +618,15 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
             buttonRestoreSelected.setEnabled(true);
             buttonRestoreSelected.setAlpha(1.0f);
 
-            // Set proper color based on theme
-            String currentTheme = sharedPreferencesManager.sharedPreferences
-                    .getString(com.fadcam.Constants.PREF_APP_THEME, com.fadcam.Constants.DEFAULT_APP_THEME);
-            boolean isFadedNightTheme = "Faded Night".equals(currentTheme);
-
-            if (isFadedNightTheme) {
-                // For Faded Night theme, use blue color
-                buttonRestoreSelected.setTextColor(Color.parseColor("#4285F4")); // Google blue
-            } else {
-                // For other themes, use theme's primary/accent color
-                buttonRestoreSelected.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorPrimary));
-            }
+            buttonRestoreSelected.setTextColor(
+                    com.fadcam.theme.FadCamThemeRegistry.color(
+                            requireContext(), R.attr.fadAccentForeground));
         } else {
             // No items selected - button should be visually disabled
             buttonRestoreSelected.setEnabled(false);
             buttonRestoreSelected.setAlpha(0.5f); // Semi-transparent
 
-            // Check current theme to apply appropriate styling
-            String currentTheme = sharedPreferencesManager.sharedPreferences
-                    .getString(com.fadcam.Constants.PREF_APP_THEME, com.fadcam.Constants.DEFAULT_APP_THEME);
-            boolean isFadedNightTheme = "Faded Night".equals(currentTheme);
 
-            if (isFadedNightTheme) {
-                // For Faded Night theme, use darker blue for disabled state
-                buttonRestoreSelected.setTextColor(Color.parseColor("#2A4374")); // Darker blue
-            }
         }
     }
 
@@ -807,12 +777,8 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
             if (progressText != null) {
                 progressText.setText(getString(R.string.dialog_restoring_items, itemCount));
 
-                // Set text color based on theme
-                String currentTheme = sharedPreferencesManager.sharedPreferences
-                        .getString(com.fadcam.Constants.PREF_APP_THEME, com.fadcam.Constants.DEFAULT_APP_THEME);
-                boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-                progressText.setTextColor(ContextCompat.getColor(requireContext(),
-                        isSnowVeilTheme ? android.R.color.black : android.R.color.white));
+                progressText.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                        requireContext(), R.attr.fadForegroundPrimary));
             }
 
             builder.setView(dialogView);
@@ -1019,14 +985,8 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
             }
         }
 
-        // Determine text color based on theme
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME,
-                com.fadcam.Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-        boolean isFadedNightTheme = "Faded Night".equals(currentTheme);
-
-        int textColor = ContextCompat.getColor(requireContext(),
-                isSnowVeilTheme ? android.R.color.black : android.R.color.white);
+        int textColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadForegroundPrimary);
 
         // Create adapter with proper text colors
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(requireContext(),
@@ -1075,86 +1035,9 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
 
         dialog.show();
 
-        // After dialog is shown, tint the radio buttons for Faded Night theme
-        if (isFadedNightTheme && dialog.getListView() != null) {
-            try {
-                // Force a small delay to ensure the ListView has been populated
-                new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                    try {
-                        // For each visible list item, find and tint the RadioButton
-                        for (int i = 0; i < dialog.getListView().getChildCount(); i++) {
-                            View listItem = dialog.getListView().getChildAt(i);
-                            if (listItem != null) {
-                                // Try several common IDs for RadioButton
-                                int[] possibleIds = {
-                                        android.R.id.checkbox
-                                };
-
-                                RadioButton radioButton = null;
-                                for (int id : possibleIds) {
-                                    View potential = listItem.findViewById(id);
-                                    if (potential instanceof RadioButton) {
-                                        radioButton = (RadioButton) potential;
-                                        break;
-                                    }
-                                }
-
-                                // If not found by ID, try to find by class
-                                if (radioButton == null && listItem instanceof ViewGroup) {
-                                    ViewGroup vg = (ViewGroup) listItem;
-                                    for (int j = 0; j < vg.getChildCount(); j++) {
-                                        View child = vg.getChildAt(j);
-                                        if (child instanceof RadioButton) {
-                                            radioButton = (RadioButton) child;
-                                            break;
-                                        }
-                                    }
-                                }
-
-                                // Apply white tint if found
-                                if (radioButton != null) {
-                                    ColorStateList whiteStateList = ColorStateList.valueOf(Color.WHITE);
-
-                                    // Use appropriate method based on API level
-                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                                        radioButton.setButtonTintList(whiteStateList);
-                                    } else {
-                                        // For older versions, we can try reflection or a different approach
-                                        try {
-                                            Field buttonDrawable = RadioButton.class
-                                                    .getDeclaredField("mButtonDrawable");
-                                            buttonDrawable.setAccessible(true);
-                                            Drawable drawable = (Drawable) buttonDrawable.get(radioButton);
-                                            if (drawable != null) {
-                                                drawable.setTint(Color.WHITE);
-                                            }
-                                        } catch (Exception e) {
-                                            FLog.e(TAG, "Failed to tint radio button via reflection: " + e.getMessage());
-                                        }
-                                    }
-
-                                    // Also set the radio button's text color
-                                    radioButton.setTextColor(Color.WHITE);
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        FLog.e(TAG, "Failed to tint radio buttons after delay: " + e.getMessage());
-                    }
-                }, 100); // Short delay to ensure views are laid out
-            } catch (Exception e) {
-                FLog.e(TAG, "Failed to schedule radio button tinting: " + e.getMessage());
-            }
-        }
-
         // Apply theme-specific button colors
         setDialogButtonColors(dialog);
 
-        // Highlight the Save button with blue for better visibility in Faded Night
-        // theme
-        if (isFadedNightTheme && dialog.getButton(AlertDialog.BUTTON_POSITIVE) != null) {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#4285F4"));
-        }
     }
 
     private void updateAutoDeleteInfoText() {
@@ -1337,67 +1220,23 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
 
     // Add a helper method for themedDialogBuilder similar to other fragments
     private MaterialAlertDialogBuilder themedDialogBuilder(Context context) {
-        int dialogTheme = R.style.ThemeOverlay_FadCam_Dialog;
-
-        // Check the current theme
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME,
-                com.fadcam.Constants.DEFAULT_APP_THEME);
-        if ("Snow Veil".equals(currentTheme)) {
-            dialogTheme = R.style.ThemeOverlay_FadCam_SnowVeil_Dialog;
-        } else if ("Crimson Bloom".equals(currentTheme)) {
-            dialogTheme = R.style.ThemeOverlay_FadCam_Red_Dialog;
-        } else if ("Faded Night".equals(currentTheme)) {
-            dialogTheme = R.style.ThemeOverlay_FadCam_Amoled_MaterialAlertDialog;
-        }
-
-        return new MaterialAlertDialogBuilder(context, dialogTheme);
+        return new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_FadCam_Dialog);
     }
 
-    /**
-     * Sets dialog button colors based on theme
-     * 
-     * @param dialog The dialog whose buttons need color adjustment
-     */
     private void setDialogButtonColors(AlertDialog dialog) {
-        if (dialog == null)
-            return;
-
-        // Check current theme
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME,
-                com.fadcam.Constants.DEFAULT_APP_THEME);
-        boolean isSnowVeilTheme = "Snow Veil".equals(currentTheme);
-        boolean isFadedNightTheme = "Faded Night".equals(currentTheme);
-
-        if (isSnowVeilTheme) {
-            // Set black text color for buttons in Snow Veil theme
-            if (dialog.getButton(AlertDialog.BUTTON_POSITIVE) != null) {
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.BLACK);
-            }
-            if (dialog.getButton(AlertDialog.BUTTON_NEGATIVE) != null) {
-                dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.BLACK);
-            }
-            if (dialog.getButton(AlertDialog.BUTTON_NEUTRAL) != null) {
-                dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(Color.BLACK);
-            }
-        } else if (isFadedNightTheme) {
-            // Set white text color for Faded Night theme buttons
-            if (dialog.getButton(AlertDialog.BUTTON_POSITIVE) != null) {
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.WHITE);
-            }
-            if (dialog.getButton(AlertDialog.BUTTON_NEGATIVE) != null) {
-                dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.WHITE);
-            }
-            if (dialog.getButton(AlertDialog.BUTTON_NEUTRAL) != null) {
-                dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(Color.WHITE);
+        if (dialog == null) return;
+        int color = com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadAccentForeground);
+        int[] buttons = {AlertDialog.BUTTON_POSITIVE, AlertDialog.BUTTON_NEGATIVE,
+                AlertDialog.BUTTON_NEUTRAL};
+        for (int which : buttons) {
+            if (dialog.getButton(which) != null) {
+                dialog.getButton(which).setTextColor(color);
             }
         }
     }
 
-    /**
-     * Shows a picker dialog to select restore destination
-     * 
-     * @param selectedItems The list of selected trash items to restore
-     */
+
     private void showRestoreDestinationPicker(List<TrashItem> selectedItems) {
         if (getContext() == null) return;
 
@@ -1500,12 +1339,6 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
         dialog.show();
         setDialogButtonColors(dialog);
 
-        // Color the restore button specially for Faded Night theme
-        String currentTheme = sharedPreferencesManager.sharedPreferences.getString(com.fadcam.Constants.PREF_APP_THEME, com.fadcam.Constants.DEFAULT_APP_THEME);
-        boolean isFadedNightTheme = "Faded Night".equals(currentTheme);
-        if (isFadedNightTheme && dialog.getButton(AlertDialog.BUTTON_POSITIVE) != null) {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#4285F4"));
-        }
     }
 
     /**
