@@ -50,14 +50,14 @@
         <item name="fadAccentForeground">@color/fad_crimson_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_crimson_on_accent</item>
         <item name="fadHeader">@color/fad_crimson_header</item>
-        <item name="fadDialog">@color/fad_crimson_surface</item>
+        <item name="fadDialog">@color/fad_crimson_surface_elevated</item>
         <item name="fadSheet">@color/fad_crimson_surface</item>
         <item name="fadInput">@color/fad_crimson_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
         <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadFocus">@color/fad_crimson_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -76,11 +76,11 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_crimson_selected_surface</item>
-        <item name="fadClockForeground">@color/fad_crimson_accent_foreground</item>
+        <item name="fadClockBackground">@color/fad_crimson_clock_background</item>
+        <item name="fadClockForeground">@color/fad_crimson_clock_foreground</item>
         <item name="fadAvatarMoon">@color/fad_crimson_moon</item>
         <item name="fadAvatarStars">@color/fad_crimson_stars</item>
-        <item name="fadAvatarSleepText">@color/fad_crimson_fg_secondary</item>
+        <item name="fadAvatarSleepText">@color/fad_crimson_sleep_text</item>
         <item name="fadIsLightTheme">false</item>
         <item name="fadIsAmoledTheme">false</item>
 
@@ -122,7 +122,7 @@
         <item name="colorOutline">@color/fad_crimson_outline</item>
         <item name="colorOutlineVariant">@color/fad_crimson_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_crimson_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_crimson_fg_secondary</item>
@@ -139,21 +139,21 @@
         <item name="colorButton">@color/fad_crimson_accent</item>
         <item name="colorToggle">@color/fad_crimson_accent</item>
         <item name="colorSwitchTrack">@color/fad_crimson_accent</item>
-        <item name="colorDialog">@color/fad_crimson_surface</item>
+        <item name="colorDialog">@color/fad_crimson_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_crimson_header</item>
         <item name="sectionHeaderColor">@color/fad_crimson_fg_secondary</item>
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_crimson_header</item>
-        <item name="pickerGradientEnd">@color/fad_crimson_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_crimson_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_crimson_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_crimson_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_crimson_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_crimson_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_crimson_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_crimson_on_accent</item>
         <item name="pickerIconTint">@color/fad_crimson_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_crimson_accent</item>
         <item name="pickerSliderInactive">@color/fad_crimson_border</item>
         <item name="homeRailBgStart">@color/fad_crimson_surface</item>
-        <item name="homeRailBgEnd">@color/fad_crimson_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_crimson_surface</item>
         <item name="homeRailCardSurface">@color/fad_crimson_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_crimson_border</item>
         <item name="homeRailCardStroke">@color/fad_crimson_border</item>
@@ -196,6 +196,18 @@
         <item name="colorTertiaryFixedDim">@color/fad_crimson_accent_foreground</item>
         <item name="colorOnTertiaryFixed">@color/fad_crimson_fg_primary</item>
         <item name="colorOnTertiaryFixedVariant">@color/fad_crimson_fg_secondary</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_crimson_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_crimson_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_crimson_sheet_bottom</item>
+    <item name="android:textColorLink">@color/fad_crimson_accent_foreground</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="colorPrimaryDark">@color/fad_crimson_background</item>
+    <item name="colorPrimarySurface">@color/fad_crimson_accent</item>
+    <item name="colorOnPrimarySurface">@color/fad_crimson_on_accent</item>
+    <item name="fadClockSecondary">@color/fad_crimson_clock_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/white</item>
     </style>
 
     <style name="Theme.FadCam.Red" parent="Theme.Material3.Dark.NoActionBar">
@@ -217,14 +229,14 @@
         <item name="fadAccentForeground">@color/fad_crimson_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_crimson_on_accent</item>
         <item name="fadHeader">@color/fad_crimson_header</item>
-        <item name="fadDialog">@color/fad_crimson_surface</item>
+        <item name="fadDialog">@color/fad_crimson_surface_elevated</item>
         <item name="fadSheet">@color/fad_crimson_surface</item>
         <item name="fadInput">@color/fad_crimson_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
-        <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
+        <item name="fadFocus">@color/fad_crimson_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -243,8 +255,8 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_crimson_selected_surface</item>
-        <item name="fadClockForeground">@color/fad_crimson_accent_foreground</item>
+        <item name="fadClockBackground">@color/fad_crimson_clock_background</item>
+        <item name="fadClockForeground">@color/fad_crimson_clock_foreground</item>
         <item name="fadAvatarMoon">@color/fad_crimson_moon</item>
         <item name="fadAvatarStars">@color/fad_crimson_stars</item>
         <item name="fadAvatarSleepText">@color/fad_crimson_sleep_text</item>
@@ -294,12 +306,12 @@
         <item name="colorOutline">@color/fad_crimson_outline</item>
         <item name="colorOutlineVariant">@color/fad_crimson_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_crimson_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_crimson_fg_secondary</item>
         <item name="colorControlActivated">@color/fad_crimson_accent</item>
-        <item name="colorControlHighlight">@color/fad_pressed_light</item>
+        <item name="colorControlHighlight">@color/fad_pressed_dark</item>
         <item name="android:colorAccent">@color/fad_crimson_accent</item>
         <item name="colorAccent">@color/fad_crimson_accent</item>
         <item name="colorPrimaryVariant">@color/fad_crimson_accent</item>
@@ -314,25 +326,25 @@
         <item name="colorButton">@color/fad_crimson_accent</item>
         <item name="colorToggle">@color/fad_crimson_accent</item>
         <item name="colorSwitchTrack">@color/fad_crimson_accent</item>
-        <item name="colorDialog">@color/fad_crimson_surface</item>
+        <item name="colorDialog">@color/fad_crimson_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_crimson_header</item>
         <item name="sectionHeaderColor">@color/fad_crimson_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_crimson_header</item>
-        <item name="pickerGradientEnd">@color/fad_crimson_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_crimson_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_crimson_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_crimson_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_crimson_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_crimson_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_crimson_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_crimson_on_accent</item>
         <item name="pickerIconTint">@color/fad_crimson_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_crimson_accent</item>
         <item name="pickerSliderInactive">@color/fad_crimson_border</item>
 
         <!-- Home rail aliases. -->
         <item name="homeRailBgStart">@color/fad_crimson_surface</item>
-        <item name="homeRailBgEnd">@color/fad_crimson_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_crimson_surface</item>
         <item name="homeRailCardSurface">@color/fad_crimson_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_crimson_border</item>
         <item name="homeRailCardStroke">@color/fad_crimson_border</item>
@@ -382,6 +394,13 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_crimson_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_crimson_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_crimson_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_crimson_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_crimson_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_crimson_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_crimson_clock_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/white</item>
     </style>
 
     <style name="Theme.FadCam.MidnightDusk" parent="Theme.Material3.Dark.NoActionBar">
@@ -403,14 +422,14 @@
         <item name="fadAccentForeground">@color/fad_midnight_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_midnight_on_accent</item>
         <item name="fadHeader">@color/fad_midnight_header</item>
-        <item name="fadDialog">@color/fad_midnight_surface</item>
+        <item name="fadDialog">@color/fad_midnight_surface_elevated</item>
         <item name="fadSheet">@color/fad_midnight_surface</item>
         <item name="fadInput">@color/fad_midnight_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
-        <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
+        <item name="fadFocus">@color/fad_midnight_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -429,7 +448,7 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_midnight_selected_surface</item>
+        <item name="fadClockBackground">@color/fad_midnight_clock_background</item>
         <item name="fadClockForeground">@color/fad_midnight_accent_foreground</item>
         <item name="fadAvatarMoon">@color/fad_midnight_moon</item>
         <item name="fadAvatarStars">@color/fad_midnight_stars</item>
@@ -480,12 +499,12 @@
         <item name="colorOutline">@color/fad_midnight_outline</item>
         <item name="colorOutlineVariant">@color/fad_midnight_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_midnight_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_midnight_fg_secondary</item>
         <item name="colorControlActivated">@color/fad_midnight_accent</item>
-        <item name="colorControlHighlight">@color/fad_pressed_light</item>
+        <item name="colorControlHighlight">@color/fad_pressed_dark</item>
         <item name="android:colorAccent">@color/fad_midnight_accent</item>
         <item name="colorAccent">@color/fad_midnight_accent</item>
         <item name="colorPrimaryVariant">@color/fad_midnight_accent</item>
@@ -500,25 +519,25 @@
         <item name="colorButton">@color/fad_midnight_accent</item>
         <item name="colorToggle">@color/fad_midnight_accent</item>
         <item name="colorSwitchTrack">@color/fad_midnight_accent</item>
-        <item name="colorDialog">@color/fad_midnight_surface</item>
+        <item name="colorDialog">@color/fad_midnight_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_midnight_header</item>
         <item name="sectionHeaderColor">@color/fad_midnight_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_midnight_header</item>
-        <item name="pickerGradientEnd">@color/fad_midnight_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_midnight_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_midnight_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_midnight_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_midnight_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_midnight_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_midnight_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_midnight_on_accent</item>
         <item name="pickerIconTint">@color/fad_midnight_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_midnight_accent</item>
         <item name="pickerSliderInactive">@color/fad_midnight_border</item>
 
         <!-- Home rail aliases. -->
         <item name="homeRailBgStart">@color/fad_midnight_surface</item>
-        <item name="homeRailBgEnd">@color/fad_midnight_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_midnight_surface</item>
         <item name="homeRailCardSurface">@color/fad_midnight_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_midnight_border</item>
         <item name="homeRailCardStroke">@color/fad_midnight_border</item>
@@ -568,6 +587,13 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_midnight_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_midnight_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_midnight_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_midnight_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_midnight_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_midnight_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_midnight_fg_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/fad_midnight_on_accent</item>
     </style>
 
     <style name="Theme.FadCam.Amoled" parent="Theme.Material3.Dark.NoActionBar">
@@ -589,14 +615,14 @@
         <item name="fadAccentForeground">@color/fad_faded_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_faded_on_accent</item>
         <item name="fadHeader">@color/fad_faded_header</item>
-        <item name="fadDialog">@color/fad_faded_surface</item>
+        <item name="fadDialog">@color/fad_faded_surface_elevated</item>
         <item name="fadSheet">@color/fad_faded_surface</item>
         <item name="fadInput">@color/fad_faded_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
-        <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
+        <item name="fadFocus">@color/fad_faded_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -615,7 +641,7 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_faded_selected_surface</item>
+        <item name="fadClockBackground">@color/fad_faded_clock_background</item>
         <item name="fadClockForeground">@color/fad_faded_accent_foreground</item>
         <item name="fadAvatarMoon">@color/fad_faded_moon</item>
         <item name="fadAvatarStars">@color/fad_faded_stars</item>
@@ -666,12 +692,12 @@
         <item name="colorOutline">@color/fad_faded_outline</item>
         <item name="colorOutlineVariant">@color/fad_faded_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_faded_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_faded_fg_secondary</item>
         <item name="colorControlActivated">@color/fad_faded_accent</item>
-        <item name="colorControlHighlight">@color/fad_pressed_light</item>
+        <item name="colorControlHighlight">@color/fad_pressed_dark</item>
         <item name="android:colorAccent">@color/fad_faded_accent</item>
         <item name="colorAccent">@color/fad_faded_accent</item>
         <item name="colorPrimaryVariant">@color/fad_faded_accent</item>
@@ -686,25 +712,25 @@
         <item name="colorButton">@color/fad_faded_accent</item>
         <item name="colorToggle">@color/fad_faded_accent</item>
         <item name="colorSwitchTrack">@color/fad_faded_accent</item>
-        <item name="colorDialog">@color/fad_faded_surface</item>
+        <item name="colorDialog">@color/fad_faded_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_faded_header</item>
         <item name="sectionHeaderColor">@color/fad_faded_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_faded_header</item>
-        <item name="pickerGradientEnd">@color/fad_faded_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_faded_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_faded_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_faded_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_faded_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_faded_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_faded_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_faded_on_accent</item>
         <item name="pickerIconTint">@color/fad_faded_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_faded_accent</item>
         <item name="pickerSliderInactive">@color/fad_faded_border</item>
 
         <!-- Home rail aliases. -->
         <item name="homeRailBgStart">@color/fad_faded_surface</item>
-        <item name="homeRailBgEnd">@color/fad_faded_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_faded_surface</item>
         <item name="homeRailCardSurface">@color/fad_faded_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_faded_border</item>
         <item name="homeRailCardStroke">@color/fad_faded_border</item>
@@ -754,6 +780,13 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_faded_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_faded_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_faded_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_faded_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_faded_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_faded_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_faded_fg_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/fad_faded_on_accent</item>
     </style>
 
     <style name="Theme.FadCam.Gold" parent="Theme.Material3.Dark.NoActionBar">
@@ -775,14 +808,14 @@
         <item name="fadAccentForeground">@color/fad_gold_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_gold_on_accent</item>
         <item name="fadHeader">@color/fad_gold_header</item>
-        <item name="fadDialog">@color/fad_gold_surface</item>
+        <item name="fadDialog">@color/fad_gold_surface_elevated</item>
         <item name="fadSheet">@color/fad_gold_surface</item>
         <item name="fadInput">@color/fad_gold_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
-        <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
+        <item name="fadFocus">@color/fad_gold_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -801,7 +834,7 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_gold_selected_surface</item>
+        <item name="fadClockBackground">@color/fad_gold_clock_background</item>
         <item name="fadClockForeground">@color/fad_gold_accent_foreground</item>
         <item name="fadAvatarMoon">@color/fad_gold_moon</item>
         <item name="fadAvatarStars">@color/fad_gold_stars</item>
@@ -852,12 +885,12 @@
         <item name="colorOutline">@color/fad_gold_outline</item>
         <item name="colorOutlineVariant">@color/fad_gold_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_gold_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_gold_fg_secondary</item>
         <item name="colorControlActivated">@color/fad_gold_accent</item>
-        <item name="colorControlHighlight">@color/fad_pressed_light</item>
+        <item name="colorControlHighlight">@color/fad_pressed_dark</item>
         <item name="android:colorAccent">@color/fad_gold_accent</item>
         <item name="colorAccent">@color/fad_gold_accent</item>
         <item name="colorPrimaryVariant">@color/fad_gold_accent</item>
@@ -872,25 +905,25 @@
         <item name="colorButton">@color/fad_gold_accent</item>
         <item name="colorToggle">@color/fad_gold_accent</item>
         <item name="colorSwitchTrack">@color/fad_gold_accent</item>
-        <item name="colorDialog">@color/fad_gold_surface</item>
+        <item name="colorDialog">@color/fad_gold_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_gold_header</item>
         <item name="sectionHeaderColor">@color/fad_gold_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_gold_header</item>
-        <item name="pickerGradientEnd">@color/fad_gold_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_gold_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_gold_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_gold_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_gold_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_gold_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_gold_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_gold_on_accent</item>
         <item name="pickerIconTint">@color/fad_gold_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_gold_accent</item>
         <item name="pickerSliderInactive">@color/fad_gold_border</item>
 
         <!-- Home rail aliases. -->
         <item name="homeRailBgStart">@color/fad_gold_surface</item>
-        <item name="homeRailBgEnd">@color/fad_gold_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_gold_surface</item>
         <item name="homeRailCardSurface">@color/fad_gold_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_gold_border</item>
         <item name="homeRailCardStroke">@color/fad_gold_border</item>
@@ -940,6 +973,13 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_gold_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_gold_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_gold_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_gold_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_gold_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_gold_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_gold_fg_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/fad_gold_on_accent</item>
     </style>
 
     <style name="Theme.FadCam.SilentForest" parent="Theme.Material3.Dark.NoActionBar">
@@ -961,14 +1001,14 @@
         <item name="fadAccentForeground">@color/fad_forest_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_forest_on_accent</item>
         <item name="fadHeader">@color/fad_forest_header</item>
-        <item name="fadDialog">@color/fad_forest_surface</item>
+        <item name="fadDialog">@color/fad_forest_surface_elevated</item>
         <item name="fadSheet">@color/fad_forest_surface</item>
         <item name="fadInput">@color/fad_forest_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
-        <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
+        <item name="fadFocus">@color/fad_forest_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -987,7 +1027,7 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_forest_selected_surface</item>
+        <item name="fadClockBackground">@color/fad_forest_clock_background</item>
         <item name="fadClockForeground">@color/fad_forest_accent_foreground</item>
         <item name="fadAvatarMoon">@color/fad_forest_moon</item>
         <item name="fadAvatarStars">@color/fad_forest_stars</item>
@@ -1038,12 +1078,12 @@
         <item name="colorOutline">@color/fad_forest_outline</item>
         <item name="colorOutlineVariant">@color/fad_forest_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_forest_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_forest_fg_secondary</item>
         <item name="colorControlActivated">@color/fad_forest_accent</item>
-        <item name="colorControlHighlight">@color/fad_pressed_light</item>
+        <item name="colorControlHighlight">@color/fad_pressed_dark</item>
         <item name="android:colorAccent">@color/fad_forest_accent</item>
         <item name="colorAccent">@color/fad_forest_accent</item>
         <item name="colorPrimaryVariant">@color/fad_forest_accent</item>
@@ -1058,25 +1098,25 @@
         <item name="colorButton">@color/fad_forest_accent</item>
         <item name="colorToggle">@color/fad_forest_accent</item>
         <item name="colorSwitchTrack">@color/fad_forest_accent</item>
-        <item name="colorDialog">@color/fad_forest_surface</item>
+        <item name="colorDialog">@color/fad_forest_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_forest_header</item>
         <item name="sectionHeaderColor">@color/fad_forest_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_forest_header</item>
-        <item name="pickerGradientEnd">@color/fad_forest_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_forest_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_forest_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_forest_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_forest_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_forest_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_forest_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_forest_on_accent</item>
         <item name="pickerIconTint">@color/fad_forest_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_forest_accent</item>
         <item name="pickerSliderInactive">@color/fad_forest_border</item>
 
         <!-- Home rail aliases. -->
         <item name="homeRailBgStart">@color/fad_forest_surface</item>
-        <item name="homeRailBgEnd">@color/fad_forest_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_forest_surface</item>
         <item name="homeRailCardSurface">@color/fad_forest_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_forest_border</item>
         <item name="homeRailCardStroke">@color/fad_forest_border</item>
@@ -1126,6 +1166,13 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_forest_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_forest_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_forest_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_forest_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_forest_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_forest_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_forest_fg_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/fad_forest_on_accent</item>
     </style>
 
     <style name="Theme.FadCam.ShadowAlloy" parent="Theme.Material3.Dark.NoActionBar">
@@ -1147,14 +1194,14 @@
         <item name="fadAccentForeground">@color/fad_alloy_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_alloy_on_accent</item>
         <item name="fadHeader">@color/fad_alloy_header</item>
-        <item name="fadDialog">@color/fad_alloy_surface</item>
+        <item name="fadDialog">@color/fad_alloy_surface_elevated</item>
         <item name="fadSheet">@color/fad_alloy_surface</item>
         <item name="fadInput">@color/fad_alloy_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
-        <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
+        <item name="fadFocus">@color/fad_alloy_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -1173,7 +1220,7 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_alloy_selected_surface</item>
+        <item name="fadClockBackground">@color/fad_alloy_clock_background</item>
         <item name="fadClockForeground">@color/fad_alloy_accent_foreground</item>
         <item name="fadAvatarMoon">@color/fad_alloy_moon</item>
         <item name="fadAvatarStars">@color/fad_alloy_stars</item>
@@ -1224,12 +1271,12 @@
         <item name="colorOutline">@color/fad_alloy_outline</item>
         <item name="colorOutlineVariant">@color/fad_alloy_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_alloy_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_alloy_fg_secondary</item>
         <item name="colorControlActivated">@color/fad_alloy_accent</item>
-        <item name="colorControlHighlight">@color/fad_pressed_light</item>
+        <item name="colorControlHighlight">@color/fad_pressed_dark</item>
         <item name="android:colorAccent">@color/fad_alloy_accent</item>
         <item name="colorAccent">@color/fad_alloy_accent</item>
         <item name="colorPrimaryVariant">@color/fad_alloy_accent</item>
@@ -1244,25 +1291,25 @@
         <item name="colorButton">@color/fad_alloy_accent</item>
         <item name="colorToggle">@color/fad_alloy_accent</item>
         <item name="colorSwitchTrack">@color/fad_alloy_accent</item>
-        <item name="colorDialog">@color/fad_alloy_surface</item>
+        <item name="colorDialog">@color/fad_alloy_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_alloy_header</item>
         <item name="sectionHeaderColor">@color/fad_alloy_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_alloy_header</item>
-        <item name="pickerGradientEnd">@color/fad_alloy_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_alloy_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_alloy_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_alloy_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_alloy_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_alloy_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_alloy_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_alloy_on_accent</item>
         <item name="pickerIconTint">@color/fad_alloy_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_alloy_accent</item>
         <item name="pickerSliderInactive">@color/fad_alloy_border</item>
 
         <!-- Home rail aliases. -->
         <item name="homeRailBgStart">@color/fad_alloy_surface</item>
-        <item name="homeRailBgEnd">@color/fad_alloy_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_alloy_surface</item>
         <item name="homeRailCardSurface">@color/fad_alloy_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_alloy_border</item>
         <item name="homeRailCardStroke">@color/fad_alloy_border</item>
@@ -1312,6 +1359,13 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_alloy_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_alloy_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_alloy_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_alloy_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_alloy_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_alloy_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_alloy_fg_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/fad_alloy_on_accent</item>
     </style>
 
     <style name="Theme.FadCam.PookiePink" parent="Theme.Material3.Dark.NoActionBar">
@@ -1333,14 +1387,14 @@
         <item name="fadAccentForeground">@color/fad_pink_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_pink_on_accent</item>
         <item name="fadHeader">@color/fad_pink_header</item>
-        <item name="fadDialog">@color/fad_pink_surface</item>
+        <item name="fadDialog">@color/fad_pink_surface_elevated</item>
         <item name="fadSheet">@color/fad_pink_surface</item>
         <item name="fadInput">@color/fad_pink_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
-        <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadPressedOverlay">@color/fad_pressed_dark</item>
+        <item name="fadFocus">@color/fad_pink_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -1359,7 +1413,7 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
-        <item name="fadClockBackground">@color/fad_pink_selected_surface</item>
+        <item name="fadClockBackground">@color/fad_pink_clock_background</item>
         <item name="fadClockForeground">@color/fad_pink_accent_foreground</item>
         <item name="fadAvatarMoon">@color/fad_pink_moon</item>
         <item name="fadAvatarStars">@color/fad_pink_stars</item>
@@ -1410,12 +1464,12 @@
         <item name="colorOutline">@color/fad_pink_outline</item>
         <item name="colorOutlineVariant">@color/fad_pink_border</item>
         <item name="colorError">@color/fad_status_error_dark</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_pink_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_dark</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_dark</item>
         <item name="colorControlNormal">@color/fad_pink_fg_secondary</item>
         <item name="colorControlActivated">@color/fad_pink_accent</item>
-        <item name="colorControlHighlight">@color/fad_pressed_light</item>
+        <item name="colorControlHighlight">@color/fad_pressed_dark</item>
         <item name="android:colorAccent">@color/fad_pink_accent</item>
         <item name="colorAccent">@color/fad_pink_accent</item>
         <item name="colorPrimaryVariant">@color/fad_pink_accent</item>
@@ -1430,25 +1484,25 @@
         <item name="colorButton">@color/fad_pink_accent</item>
         <item name="colorToggle">@color/fad_pink_accent</item>
         <item name="colorSwitchTrack">@color/fad_pink_accent</item>
-        <item name="colorDialog">@color/fad_pink_surface</item>
+        <item name="colorDialog">@color/fad_pink_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_pink_header</item>
         <item name="sectionHeaderColor">@color/fad_pink_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@android:color/black</item>
-        <item name="pickerGradientMid">@color/fad_pink_header</item>
-        <item name="pickerGradientEnd">@color/fad_pink_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_pink_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_pink_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_pink_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_pink_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_pink_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_pink_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_pink_on_accent</item>
         <item name="pickerIconTint">@color/fad_pink_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_pink_accent</item>
         <item name="pickerSliderInactive">@color/fad_pink_border</item>
 
         <!-- Home rail aliases. -->
         <item name="homeRailBgStart">@color/fad_pink_surface</item>
-        <item name="homeRailBgEnd">@color/fad_pink_surface_recessed</item>
+        <item name="homeRailBgEnd">@color/fad_pink_surface</item>
         <item name="homeRailCardSurface">@color/fad_pink_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_pink_border</item>
         <item name="homeRailCardStroke">@color/fad_pink_border</item>
@@ -1498,6 +1552,13 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_pink_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_pink_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_pink_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_pink_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
+    <item name="fadSheetGradientStart">@color/fad_pink_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_pink_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_pink_fg_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/fad_pink_on_accent</item>
     </style>
 
     <style name="Theme.FadCam.SnowVeil" parent="Theme.Material3.Light.NoActionBar">
@@ -1519,14 +1580,14 @@
         <item name="fadAccentForeground">@color/fad_snow_accent_foreground</item>
         <item name="fadOnAccent">@color/fad_snow_on_accent</item>
         <item name="fadHeader">@color/fad_snow_header</item>
-        <item name="fadDialog">@color/fad_snow_surface</item>
+        <item name="fadDialog">@color/fad_snow_surface_elevated</item>
         <item name="fadSheet">@color/fad_snow_surface</item>
         <item name="fadInput">@color/fad_snow_surface_recessed</item>
         <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
         <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
         <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
         <item name="fadPressedOverlay">@color/fad_pressed_light</item>
-        <item name="fadFocus">@color/fad_focus_indication</item>
+        <item name="fadFocus">@color/fad_snow_accent_foreground</item>
         <item name="fadScrim">@color/fad_modal_scrim</item>
         <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
         <item name="fadMediaCanvas">@color/fad_media_canvas</item>
@@ -1545,7 +1606,7 @@
         <item name="fadStatusErrorSurface">@color/fad_status_error_surface_light</item>
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_light</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_light</item>
-        <item name="fadClockBackground">@color/fad_snow_selected_surface</item>
+        <item name="fadClockBackground">@color/fad_snow_clock_background</item>
         <item name="fadClockForeground">@color/fad_snow_accent_foreground</item>
         <item name="fadAvatarMoon">@color/fad_snow_moon</item>
         <item name="fadAvatarStars">@color/fad_snow_stars</item>
@@ -1596,7 +1657,7 @@
         <item name="colorOutline">@color/fad_snow_outline</item>
         <item name="colorOutlineVariant">@color/fad_snow_border</item>
         <item name="colorError">@color/fad_status_error_light</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorOnError">@color/fad_snow_on_accent</item>
         <item name="colorErrorContainer">@color/fad_status_error_surface_light</item>
         <item name="colorOnErrorContainer">@color/fad_status_error_light</item>
         <item name="colorControlNormal">@color/fad_snow_fg_secondary</item>
@@ -1616,24 +1677,24 @@
         <item name="colorButton">@color/fad_snow_accent</item>
         <item name="colorToggle">@color/fad_snow_accent</item>
         <item name="colorSwitchTrack">@color/fad_snow_accent</item>
-        <item name="colorDialog">@color/fad_snow_surface</item>
+        <item name="colorDialog">@color/fad_snow_surface_elevated</item>
         <item name="colorStatusBar">@color/fad_snow_header</item>
         <item name="sectionHeaderColor">@color/fad_snow_fg_secondary</item>
 
         <!-- Picker roles no longer come from saturated gradients. -->
-        <item name="pickerGradientStart">@color/fad_snow_surface</item>
-        <item name="pickerGradientMid">@color/fad_snow_header</item>
-        <item name="pickerGradientEnd">@color/fad_snow_selected_surface</item>
+        <item name="pickerGradientStart">@color/fad_snow_sheet_top</item>
+        <item name="pickerGradientMid">@color/fad_snow_sheet_top</item>
+        <item name="pickerGradientEnd">@color/fad_snow_sheet_bottom</item>
         <item name="pickerTextPrimary">@color/fad_snow_fg_primary</item>
         <item name="pickerTextSecondary">@color/fad_snow_fg_secondary</item>
         <item name="pickerButtonBackground">@color/fad_snow_accent</item>
-        <item name="pickerButtonText">@android:color/white</item>
+        <item name="pickerButtonText">@color/fad_snow_on_accent</item>
         <item name="pickerIconTint">@color/fad_snow_accent_foreground</item>
         <item name="pickerSliderActive">@color/fad_snow_accent</item>
         <item name="pickerSliderInactive">@color/fad_snow_border</item>
 
         <!-- Home rail aliases. -->
-        <item name="homeRailBgStart">@color/fad_snow_surface</item>
+        <item name="homeRailBgStart">@color/fad_snow_surface_recessed</item>
         <item name="homeRailBgEnd">@color/fad_snow_surface_recessed</item>
         <item name="homeRailCardSurface">@color/fad_snow_surface_elevated</item>
         <item name="homeRailCardBorder">@color/fad_snow_border</item>
@@ -1684,11 +1745,117 @@
         <item name="colorOnTertiaryFixedVariant">@color/fad_snow_fg_secondary</item>
         <item name="colorPrimarySurface">@color/fad_snow_accent</item>
         <item name="colorOnPrimarySurface">@color/fad_snow_on_accent</item>
+    <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+    <item name="fadSidebarGradientStart">@color/fad_snow_sidebar_top</item>
+    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_light</item>
+    <item name="fadSheetGradientStart">@color/fad_snow_sheet_top</item>
+    <item name="fadSheetGradientEnd">@color/fad_snow_sheet_bottom</item>
+    <item name="fadClockSecondary">@color/fad_snow_fg_secondary</item>
+    <item name="fadModeSwitcherSelectedText">@color/fad_snow_on_accent</item>
     </style>
 
 
     <!-- Dialog overlays: canonical implementation plus compatibility aliases referenced
          by existing Java code. All of them resolve the active theme's semantic roles. -->
+    <!-- Remote is a deliberately independent dark server-room surface. The overlay is
+         applied only while inflating the Remote fragment, so its fixed palette cannot
+         leak into other tabs. -->
+    <style name="ThemeOverlay.FadCam.Remote" parent="">
+        <item name="fadBackground">#000000</item>
+        <item name="fadSurface">#171717</item>
+        <item name="fadSurfaceElevated">#171717</item>
+        <item name="fadSurfaceRecessed">#0F0F0F</item>
+        <item name="fadSurfaceSelected">#2A2A2A</item>
+        <item name="fadForegroundPrimary">#FFFFFF</item>
+        <item name="fadForegroundSecondary">#B0B0B0</item>
+        <item name="fadForegroundTertiary">#8A8A8A</item>
+        <item name="fadForegroundDisabled">#666666</item>
+        <item name="fadFooterText">#C0C0C0</item>
+        <item name="fadBorder">#2C2C2C</item>
+        <item name="fadDivider">#262626</item>
+        <item name="fadOutline">#8A8A8A</item>
+        <item name="fadAccent">#E43C3C</item>
+        <item name="fadAccentForeground">#FF7979</item>
+        <item name="fadOnAccent">#101113</item>
+        <item name="fadHeader">#000000</item>
+        <item name="fadDialog">#1C1C1C</item>
+        <item name="fadSheet">#171717</item>
+        <item name="fadInput">#0F0F0F</item>
+        <item name="fadNavigationFoundation">#000000</item>
+        <item name="fadNavigationForeground">#FFFFFF</item>
+        <item name="fadNavigationInactive">#808080</item>
+        <item name="fadNavigationPressed">#0FFFFFFF</item>
+        <item name="fadPressedOverlay">#14FFFFFF</item>
+        <item name="fadFocus">#FF7979</item>
+        <item name="fadScrim">#80000000</item>
+        <item name="fadCameraCanvas">#000000</item>
+        <item name="fadMediaCanvas">#000000</item>
+        <item name="fadOnMedia">#FFFFFF</item>
+        <item name="fadOnMediaSecondary">#D1D5DB</item>
+        <item name="fadOnMediaDisabled">#858891</item>
+        <item name="fadMediaPlate">#CC17191C</item>
+        <item name="fadMediaPlateBorder">#40FFFFFF</item>
+        <item name="fadStatusRecording">#F87171</item>
+        <item name="fadStatusSuccess">#4ADE80</item>
+        <item name="fadStatusError">#F87171</item>
+        <item name="fadStatusWarning">#FBBF24</item>
+        <item name="fadStatusInformation">#60A5FA</item>
+        <item name="fadStatusPaused">#F59E0B</item>
+        <item name="fadStatusSuccessSurface">#1B3326</item>
+        <item name="fadStatusErrorSurface">#382326</item>
+        <item name="fadStatusWarningSurface">#3B301E</item>
+        <item name="fadStatusInformationSurface">#24354A</item>
+        <item name="fadClockBackground">#171717</item>
+        <item name="fadClockForeground">#FFFFFF</item>
+        <item name="fadClockSecondary">#B0B0B0</item>
+        <item name="fadModeSwitcherSelectedText">#101113</item>
+        <item name="fadAvatarMoon">#383838</item>
+        <item name="fadAvatarStars">#282828</item>
+        <item name="fadAvatarSleepText">#B0B0B0</item>
+        <item name="fadIsLightTheme">false</item>
+        <item name="fadIsAmoledTheme">false</item>
+        <item name="fadSidebarGradientStart">#171717</item>
+        <item name="fadSidebarGradientEnd">#000000</item>
+        <item name="fadSheetGradientStart">#171717</item>
+        <item name="fadSheetGradientEnd">#050505</item>
+        <item name="android:colorBackground">#000000</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#B0B0B0</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="colorPrimary">#E43C3C</item>
+        <item name="colorOnPrimary">#101113</item>
+        <item name="colorSurface">#171717</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">#0F0F0F</item>
+        <item name="colorOnSurfaceVariant">#B0B0B0</item>
+        <item name="colorOutline">#8A8A8A</item>
+        <item name="colorOutlineVariant">#2C2C2C</item>
+        <item name="colorError">#F87171</item>
+        <item name="colorOnError">#140F10</item>
+        <item name="colorErrorContainer">#382326</item>
+        <item name="colorOnErrorContainer">#F87171</item>
+        <item name="colorControlNormal">#B0B0B0</item>
+        <item name="colorControlActivated">#E43C3C</item>
+        <item name="colorControlHighlight">#14FFFFFF</item>
+        <item name="colorTopBar">#000000</item>
+        <item name="colorBottomNav">#000000</item>
+        <item name="colorHeading">#FFFFFF</item>
+        <item name="colorButton">#E43C3C</item>
+        <item name="colorToggle">#E43C3C</item>
+        <item name="colorDialog">#1C1C1C</item>
+        <item name="colorStatusBar">#000000</item>
+        <item name="sectionHeaderColor">#B0B0B0</item>
+        <item name="homeRailTextPrimary">#FFFFFF</item>
+        <item name="homeRailTextSecondary">#B0B0B0</item>
+        <item name="homeRailCardSurface">#171717</item>
+        <item name="homeRailCardBorder">#2C2C2C</item>
+        <item name="homeRailAccent">#FF7979</item>
+    </style>
+
     <style name="ThemeOverlay.FadCam.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="android:background">?attr/fadDialog</item>
         <item name="android:textColor">?attr/fadForegroundPrimary</item>
@@ -1848,6 +2015,27 @@
         <item name="colorOnError">@color/black</item>
         <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.Title</item>
         <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.Body</item>
+        <item name="fadSurface">#1B1C1E</item>
+        <item name="fadSurfaceElevated">#242424</item>
+        <item name="fadSurfaceRecessed">#0A0A0A</item>
+        <item name="fadSurfaceSelected">#2A2317</item>
+        <item name="fadForegroundPrimary">#F5F2EA</item>
+        <item name="fadForegroundSecondary">#B8B7B2</item>
+        <item name="fadFooterText">#C9C2B4</item>
+        <item name="fadBorder">#2E2E2E</item>
+        <item name="fadDivider">#282828</item>
+        <item name="fadAccent">#E8C77B</item>
+        <item name="fadAccentForeground">#F0D49A</item>
+        <item name="fadOnAccent">#18150F</item>
+        <item name="fadPressedOverlay">#14FFFFFF</item>
+        <item name="fadFocus">#F0D49A</item>
+        <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+        <item name="fadSidebarGradientStart">#1F1F1F</item>
+        <item name="fadSidebarGradientEnd">#0A0A0A</item>
+        <item name="fadSheetGradientStart">#1A1A1A</item>
+        <item name="fadSheetGradientEnd">#0A0A0A</item>
+    <item name="fadClockSecondary">#B8B7B2</item>
+    <item name="fadModeSwitcherSelectedText">#18150F</item>
     </style>
     <style name="MaterialAlertDialog.Title" parent="MaterialAlertDialog.MaterialComponents.Title.Text">
         <item name="android:textColor">@color/fad_pro_text</item>

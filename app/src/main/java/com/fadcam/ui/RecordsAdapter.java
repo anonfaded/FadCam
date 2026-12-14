@@ -1335,9 +1335,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     // --- Popup Menu and Actions (Major Updates Here) ---
     private int resolveThemeColor(Context context, int attr) {
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        context.getTheme().resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(context, attr);
     }
 
     /**

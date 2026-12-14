@@ -142,6 +142,79 @@
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
+    <!-- Remote-only information sheets stay inside the server-room identity. -->
+    <style name="CustomBottomSheetDialogTheme.Remote" parent="CustomBottomSheetDialogTheme">
+        <item name="fadBackground">#000000</item>
+        <item name="fadSurface">#171717</item>
+        <item name="fadSurfaceElevated">#171717</item>
+        <item name="fadSurfaceRecessed">#0F0F0F</item>
+        <item name="fadSurfaceSelected">#2A2A2A</item>
+        <item name="fadForegroundPrimary">#FFFFFF</item>
+        <item name="fadForegroundSecondary">#B0B0B0</item>
+        <item name="fadForegroundTertiary">#8A8A8A</item>
+        <item name="fadForegroundDisabled">#666666</item>
+        <item name="fadFooterText">#C0C0C0</item>
+        <item name="fadBorder">#2C2C2C</item>
+        <item name="fadDivider">#262626</item>
+        <item name="fadOutline">#8A8A8A</item>
+        <item name="fadAccent">#E43C3C</item>
+        <item name="fadAccentForeground">#FF7979</item>
+        <item name="fadOnAccent">#101113</item>
+        <item name="fadDialog">#1C1C1C</item>
+        <item name="fadSheet">#171717</item>
+        <item name="fadInput">#0F0F0F</item>
+        <item name="fadPressedOverlay">#14FFFFFF</item>
+        <item name="fadFocus">#FF7979</item>
+        <item name="fadStatusRecording">#F87171</item>
+        <item name="fadStatusSuccess">#4ADE80</item>
+        <item name="fadStatusError">#F87171</item>
+        <item name="fadStatusWarning">#FBBF24</item>
+        <item name="fadStatusInformation">#60A5FA</item>
+        <item name="fadStatusPaused">#F59E0B</item>
+        <item name="fadStatusSuccessSurface">#1B3326</item>
+        <item name="fadStatusErrorSurface">#382326</item>
+        <item name="fadStatusWarningSurface">#3B301E</item>
+        <item name="fadStatusInformationSurface">#24354A</item>
+        <item name="fadSheetGradientStart">#171717</item>
+        <item name="fadSheetGradientEnd">#050505</item>
+        <item name="colorPrimary">#E43C3C</item>
+        <item name="colorOnPrimary">#101113</item>
+        <item name="colorSurface">#171717</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">#0F0F0F</item>
+        <item name="colorOnSurfaceVariant">#B0B0B0</item>
+        <item name="colorOutline">#8A8A8A</item>
+        <item name="colorOutlineVariant">#2C2C2C</item>
+        <item name="colorError">#F87171</item>
+        <item name="colorOnError">#140F10</item>
+        <item name="colorControlNormal">#B0B0B0</item>
+        <item name="colorControlActivated">#E43C3C</item>
+        <item name="colorControlHighlight">#14FFFFFF</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#B0B0B0</item>
+        <item name="android:textColorTertiary">#8A8A8A</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="colorHeading">#FFFFFF</item>
+        <item name="sectionHeaderColor">#B0B0B0</item>
+        <item name="colorTopBar">#000000</item>
+        <item name="colorBottomNav">#000000</item>
+        <item name="colorButton">#E43C3C</item>
+        <item name="colorToggle">#E43C3C</item>
+        <item name="colorDialog">#1C1C1C</item>
+        <item name="colorStatusBar">#000000</item>
+        <item name="pickerTextPrimary">#FFFFFF</item>
+        <item name="pickerTextSecondary">#B0B0B0</item>
+        <item name="homeRailTextPrimary">#FFFFFF</item>
+        <item name="homeRailTextSecondary">#B0B0B0</item>
+        <item name="homeRailCardSurface">#171717</item>
+        <item name="homeRailCardBorder">#2C2C2C</item>
+        <item name="colorSurfaceContainerLowest">#000000</item>
+        <item name="colorSurfaceContainerLow">#171717</item>
+        <item name="colorSurfaceContainer">#171717</item>
+        <item name="colorSurfaceContainerHigh">#171717</item>
+        <item name="colorSurfaceContainerHighest">#1C1C1C</item>
+    </style>
+
     <style name="CustomSideSheetStyle" parent="Widget.Material3.SideSheet.Modal">
         <item name="backgroundTint">@null</item>
     </style>
@@ -394,6 +467,79 @@
         <item name="pickerGradientStart">@color/black</item>
         <item name="pickerGradientMid">#FF1A1A1A</item>
         <item name="pickerGradientEnd">#FF2A2A2A</item>
+        <item name="fadBackground">#0F0F0F</item>
+        <item name="fadSurface">#1B1C1E</item>
+        <item name="fadSurfaceElevated">#242424</item>
+        <item name="fadSurfaceRecessed">#0A0A0A</item>
+        <item name="fadSurfaceSelected">#2A2317</item>
+        <item name="fadForegroundPrimary">#F5F2EA</item>
+        <item name="fadForegroundSecondary">#B8B7B2</item>
+        <item name="fadForegroundTertiary">#8E8A80</item>
+        <item name="fadForegroundDisabled">#6A665C</item>
+        <item name="fadFooterText">#C9C2B4</item>
+        <item name="fadBorder">#2E2E2E</item>
+        <item name="fadDivider">#282828</item>
+        <item name="fadOutline">#7A7468</item>
+        <item name="fadAccent">#E8C77B</item>
+        <item name="fadAccentForeground">#F0D49A</item>
+        <item name="fadOnAccent">#18150F</item>
+        <item name="fadHeader">#181A1B</item>
+        <item name="fadDialog">#1B1C1E</item>
+        <item name="fadSheet">#1B1C1E</item>
+        <item name="fadInput">#0A0A0A</item>
+        <item name="fadNavigationFoundation">@color/fad_nav_foundation</item>
+        <item name="fadNavigationForeground">@color/fad_nav_foreground</item>
+        <item name="fadNavigationInactive">@color/fad_nav_inactive</item>
+        <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
+        <item name="fadPressedOverlay">#14FFFFFF</item>
+        <item name="fadFocus">#F0D49A</item>
+        <item name="fadScrim">@color/fad_modal_scrim</item>
+        <item name="fadCameraCanvas">@color/fad_camera_canvas</item>
+        <item name="fadMediaCanvas">@color/fad_media_canvas</item>
+        <item name="fadOnMedia">@color/fad_on_media</item>
+        <item name="fadOnMediaSecondary">@color/fad_on_media_secondary</item>
+        <item name="fadOnMediaDisabled">@color/fad_on_media_disabled</item>
+        <item name="fadMediaPlate">@color/fad_media_plate</item>
+        <item name="fadMediaPlateBorder">@color/fad_media_plate_border</item>
+        <item name="fadStatusRecording">@color/fad_status_error_dark</item>
+        <item name="fadStatusSuccess">@color/fad_status_success_dark</item>
+        <item name="fadStatusError">@color/fad_status_error_dark</item>
+        <item name="fadStatusWarning">@color/fad_status_warning_dark</item>
+        <item name="fadStatusInformation">@color/fad_status_information_dark</item>
+        <item name="fadStatusPaused">@color/fad_status_paused_dark</item>
+        <item name="fadStatusSuccessSurface">@color/fad_status_success_surface_dark</item>
+        <item name="fadStatusErrorSurface">@color/fad_status_error_surface_dark</item>
+        <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
+        <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
+        <item name="fadClockBackground">#2A2317</item>
+        <item name="fadClockForeground">#F0D49A</item>
+        <item name="fadAvatarMoon">#3A3428</item>
+        <item name="fadAvatarStars">#2E2A20</item>
+        <item name="fadAvatarSleepText">#B8B7B2</item>
+        <item name="fadIsLightTheme">false</item>
+        <item name="fadIsAmoledTheme">false</item>
+        <item name="fadSidebarGradientStart">#1F1F1F</item>
+        <item name="fadSidebarGradientEnd">#0A0A0A</item>
+        <item name="fadSheetGradientStart">#1A1A1A</item>
+        <item name="fadSheetGradientEnd">#0A0A0A</item>
+    <item name="fadClockSecondary">#B8B7B2</item>
+    <item name="fadModeSwitcherSelectedText">#18150F</item>
+    </style>
+
+    <!-- Scoped annotation workspace dialogs: dark, neutral, with the annotation
+         green accent. They must not inherit Crimson Bloom through the application
+         fallback theme. -->
+    <style name="Theme.FadCam.AnnotationDialog" parent="Theme.Material3.Dark.Dialog.Alert">
+        <item name="colorPrimary">@color/annotation_heading_accent</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorSurface">@color/annotation_menu_background</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/gray_text_light</item>
+        <item name="colorError">@color/danger_red_light</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorOutline">@color/annotation_border_subtle</item>
+        <item name="colorOutlineVariant">@color/annotation_border_divider</item>
     </style>
 
     <!-- Dark delete confirmation dialog with red action buttons.

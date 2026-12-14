@@ -2251,20 +2251,9 @@
     <string name="front_video_mirror_enable">Включить отражение фронтального видео</string>
 
     <!-- Fullscreen Preview -->
-    <string name="fullscreen_camera_switch">Переключить камеру</string>
-    <string name="fullscreen_focus_off">Фокус: ВЫКЛ</string>
-    <string name="fullscreen_focus_on">Фокус: ВКЛ</string>
-    <string name="fullscreen_focus_toggle">Переключение фокуса</string>
-    <string name="fullscreen_label_mirror">Отразить видео</string>
-    <string name="fullscreen_label_shot">Кадр</string>
-    <string name="fullscreen_label_switch">Переключить</string>
-    <string name="fullscreen_label_torch">Фонарик</string>
-    <string name="fullscreen_preview_close">Закрыть полноэкранный режим</string>
-    <string name="fullscreen_preview_enter">Превью FadCam</string>
+<string name="fullscreen_preview_close">Закрыть полноэкранный режим</string>
     <string name="fullscreen_preview_not_recording">Сначала начните запись для использования полноэкранного предпросмотра</string>
-    <string name="fullscreen_torch">Фонарик</string>
-
-    <!-- Home Sidebar -->
+<!-- Home Sidebar -->
     <string name="home_sidebar_discord_sub">Присоединяйтесь к сообществу</string>
 
     <!-- Intel Summaries -->
@@ -3090,6 +3079,9 @@
     <string name="permissions_description">FadCam нужно несколько разрешений, чтобы записывать и сохранять ваши видео.</string>
     <string name="grant_permissions">Предоставить разрешения</string>
     <string name="permissions_note">Чтобы продолжить, нужно предоставить все разрешения.</string>
+    <string name="recording_permissions_required_title">Требуются разрешения</string>
+    <string name="recording_permissions_required_message">FadCam нужен доступ к камере и микрофону, чтобы начать запись. Откройте разрешения приложения, разрешите доступ к камере и микрофону, затем вернитесь и повторите попытку.</string>
+    <string name="recording_permissions_open_settings">Открыть разрешения</string>
     <string name="permissions_granted">Все разрешения предоставлены. Можно начинать!</string>
     <string name="disable_battery_optimization">Отключить оптимизацию батареи</string>
     <string name="battery_optimization_disabled">Оптимизация батареи отключена</string>

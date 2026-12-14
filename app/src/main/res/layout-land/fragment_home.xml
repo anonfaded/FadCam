@@ -116,27 +116,27 @@
             <LinearLayout android:id="@+id/leftRailCard" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:background="@drawable/bg_home_card_rail_section"
                 android:orientation="vertical"
-                android:padding="@dimen/home_land_card_padding">
+                android:padding="@dimen/home_rail_padding_h">
 
                 <!-- Mode Switcher (FadCam, FadRec, FadMic) - Compact for landscape -->
-                <include android:id="@+id/mode_switcher" layout="@layout/mode_switcher_segmented" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" />
+                <include android:id="@+id/mode_switcher" layout="@layout/mode_switcher_segmented" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/home_land_gap_xl" android:layout_marginEnd="@dimen/home_land_gap_xl" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" />
 
                 <!-- 2-Column Layout within Left Panel -->
                 <com.fadcam.ui.widgets.EqualHeightRowLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
 
                 <!-- Left Column: Original Storage Widget -->
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="@dimen/home_land_gap_s" android:orientation="vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="@dimen/home_rail_card_gap" android:orientation="vertical">
 
-                <com.google.android.material.card.MaterialCardView android:id="@+id/cardStorage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_land_gap" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius_l" app:cardElevation="@dimen/home_land_card_elevation_l" app:strokeColor="?attr/homeRailCardBorder" app:strokeWidth="@dimen/home_land_card_stroke">
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardStorage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_rail_card_gap" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius_l" app:cardElevation="@dimen/home_land_card_elevation_l">
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/home_land_gap_l">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingTop="@dimen/home_card_padding" android:paddingBottom="@dimen/home_card_padding">
 
                         <!-- Camera Row -->
                         <com.google.android.material.card.MaterialCardView 
                             android:id="@+id/rowCamera" 
                             android:layout_width="match_parent" 
                             android:layout_height="wrap_content" 
-                            android:layout_marginBottom="@dimen/home_land_gap_s" 
+                            android:layout_marginBottom="@dimen/home_row_margin_b"
                             android:clickable="true" 
                             android:focusable="true"
                             android:nextFocusDown="@+id/rowEstimateTime"
@@ -144,12 +144,12 @@
                             app:cardBackgroundColor="@android:color/transparent" 
                             app:cardCornerRadius="@dimen/home_land_card_radius_m" 
                             app:cardElevation="0dp" 
-                            app:rippleColor="#22FFFFFF" 
+                            app:rippleColor="?attr/fadPressedOverlay" 
                             app:strokeWidth="0dp">
 
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_land_gap_xs" android:paddingTop="@dimen/home_land_stroke" android:paddingEnd="@dimen/home_land_gap_xs" android:paddingBottom="@dimen/home_land_stroke">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_row_padding_h" android:paddingTop="@dimen/home_row_padding_v" android:paddingEnd="@dimen/home_row_padding_h" android:paddingBottom="@dimen/home_row_padding_v">
 
-                                <FrameLayout android:layout_width="@dimen/home_land_touch_l" android:layout_height="@dimen/home_land_touch_m" android:layout_marginEnd="@dimen/home_land_gap_l">
+                                <FrameLayout android:layout_width="@dimen/home_row_icon_container_w" android:layout_height="@dimen/home_row_icon_container_h" android:layout_marginEnd="@dimen/home_row_icon_margin_end">
                                     <ImageView android:id="@+id/ivCameraIcon" android:layout_width="@dimen/home_row_icon_art" android:layout_height="@dimen/home_row_icon_art" android:layout_gravity="center" android:src="@drawable/ic_camera_back" android:contentDescription="@null" android:importantForAccessibility="no" android:scaleType="fitCenter" />
                                 </FrameLayout>
 
@@ -160,25 +160,20 @@
                                     <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvCameraSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="4K • 60fps" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_caption" />
                                 </LinearLayout>
 
-                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open settings" />
+                                <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="?attr/fadForegroundSecondary" android:contentDescription="@string/desc_open_settings" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
                         <!-- Estimated Time Row -->
                         <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/home_land_stroke"
-                            android:layout_marginStart="@dimen/home_land_divider_indent"
-                            android:layout_marginEnd="@dimen/home_land_gap_xs"
-                            android:layout_marginBottom="@dimen/home_land_gap_s"
-                            android:alpha="0.5"
-                            android:background="?attr/fadDivider" />
+                            style="@style/SettingsDivider"
+                            android:layout_marginBottom="@dimen/home_divider_margin_b" />
 
                         <com.google.android.material.card.MaterialCardView 
                             android:id="@+id/rowEstimateTime" 
                             android:layout_width="match_parent" 
                             android:layout_height="wrap_content" 
-                            android:layout_marginBottom="@dimen/home_land_gap_s" 
+                            android:layout_marginBottom="@dimen/home_row_margin_b"
                             android:clickable="true" 
                             android:focusable="true"
                             android:nextFocusUp="@+id/rowCamera"
@@ -186,13 +181,13 @@
                             app:cardBackgroundColor="@android:color/transparent" 
                             app:cardCornerRadius="@dimen/home_land_card_radius_m" 
                             app:cardElevation="0dp" 
-                            app:rippleColor="#22FFFFFF" 
+                            app:rippleColor="?attr/fadPressedOverlay" 
                             app:strokeWidth="0dp">
 
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_land_gap_xs" android:paddingTop="@dimen/home_land_stroke" android:paddingEnd="@dimen/home_land_gap_xs" android:paddingBottom="@dimen/home_land_stroke">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_row_padding_h" android:paddingTop="@dimen/home_row_padding_v" android:paddingEnd="@dimen/home_row_padding_h" android:paddingBottom="@dimen/home_row_padding_v">
 
-                                <FrameLayout android:layout_width="@dimen/home_land_touch_l" android:layout_height="@dimen/home_land_touch_m" android:layout_marginEnd="@dimen/home_land_gap_l">
-                                    <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_row_icon_art" android:layout_height="@dimen/home_row_icon_art" android:layout_gravity="center" android:src="@drawable/ic_home_timer" android:contentDescription="Time left icon" android:scaleType="fitCenter" />
+                                <FrameLayout android:layout_width="@dimen/home_row_icon_container_w" android:layout_height="@dimen/home_row_icon_container_h" android:layout_marginEnd="@dimen/home_row_icon_margin_end">
+                                    <ImageView android:id="@+id/ivEstimateIcon" android:layout_width="@dimen/home_row_icon_art" android:layout_height="@dimen/home_row_icon_art" android:layout_gravity="center" android:src="@drawable/ic_home_timer" android:contentDescription="@string/desc_time_left_icon" android:scaleType="fitCenter" />
                                 </FrameLayout>
 
                                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
@@ -202,18 +197,13 @@
                                     <TextView android:id="@+id/tvEstimateSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recording_time_left" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_caption" />
                                 </LinearLayout>
 
-                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open settings" />
+                                <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="?attr/fadForegroundSecondary" android:contentDescription="@string/desc_open_settings" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
                         <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/home_land_stroke"
-                            android:layout_marginStart="@dimen/home_land_divider_indent"
-                            android:layout_marginEnd="@dimen/home_land_gap_xs"
-                            android:layout_marginBottom="@dimen/home_land_gap_s"
-                            android:alpha="0.5"
-                            android:background="?attr/fadDivider" />
+                            style="@style/SettingsDivider"
+                            android:layout_marginBottom="@dimen/home_divider_margin_b" />
 
                         <!-- Available Space Row -->
                         <com.google.android.material.card.MaterialCardView 
@@ -227,13 +217,13 @@
                             app:cardBackgroundColor="@android:color/transparent" 
                             app:cardCornerRadius="@dimen/home_land_card_radius_m" 
                             app:cardElevation="0dp" 
-                            app:rippleColor="#22FFFFFF" 
+                            app:rippleColor="?attr/fadPressedOverlay" 
                             app:strokeWidth="0dp">
 
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_land_gap_xs" android:paddingTop="@dimen/home_land_stroke" android:paddingEnd="@dimen/home_land_gap_xs" android:paddingBottom="@dimen/home_land_stroke">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="@dimen/home_row_padding_h" android:paddingTop="@dimen/home_row_padding_v" android:paddingEnd="@dimen/home_row_padding_h" android:paddingBottom="@dimen/home_row_padding_v">
 
-                                <FrameLayout android:layout_width="@dimen/home_land_touch_l" android:layout_height="@dimen/home_land_touch_m" android:layout_marginEnd="@dimen/home_land_gap_l">
-                                    <com.fadcam.ui.utils.StorageProgressRingView android:id="@+id/storageProgressRing" android:layout_width="@dimen/home_land_touch_xs" android:layout_height="@dimen/home_land_touch_xs" android:layout_gravity="center" android:contentDescription="Available space progress" />
+                                <FrameLayout android:layout_width="@dimen/home_row_icon_container_w" android:layout_height="@dimen/home_row_icon_container_h" android:layout_marginEnd="@dimen/home_row_icon_margin_end">
+                                    <com.fadcam.ui.utils.StorageProgressRingView android:id="@+id/storageProgressRing" android:layout_width="@dimen/home_land_touch_xs" android:layout_height="@dimen/home_land_touch_xs" android:layout_gravity="center" android:contentDescription="@string/desc_available_space" />
                                 </FrameLayout>
 
                                 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
@@ -246,7 +236,7 @@
                                     <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvSpaceSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/storage_available_space" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_caption" />
                                 </LinearLayout>
 
-                                <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open settings" />
+                                <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="?attr/fadForegroundSecondary" android:contentDescription="@string/desc_open_settings" />
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
@@ -264,7 +254,7 @@
                     app:cardBackgroundColor="@android:color/transparent"
                     app:cardCornerRadius="@dimen/home_land_card_radius_l"
                     app:cardElevation="0dp"
-                    app:rippleColor="#22FFFFFF"
+                    app:rippleColor="?attr/fadPressedOverlay"
                     app:strokeWidth="0dp">
 
                     <FrameLayout
@@ -283,6 +273,7 @@
                             android:layout_width="@dimen/home_land_row_l"
                             android:layout_height="@dimen/home_land_touch_2xl"
                             android:layout_gravity="bottom|end"
+                            android:layout_marginEnd="@dimen/home_hero_flag_margin_end"
                             android:alpha="0.72"
                             android:scaleType="fitCenter"
                             android:contentDescription="@null"
@@ -315,7 +306,7 @@
                                 android:contentDescription="@null"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/play_button_rounded"
-                                app:tint="#90A4AE" />
+                                app:tint="?attr/fadForegroundSecondary" />
 
                             <TextView
                                 android:id="@+id/tvElapsedSubtitle"
@@ -375,34 +366,34 @@
                 </LinearLayout>
 
                 <!-- Right Column: Clock, Stats, and Recording Controls -->
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/home_land_gap_s" android:orientation="vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/home_rail_card_gap" android:orientation="vertical">
 
                     <!-- Clock Card -->
-                    <com.google.android.material.card.MaterialCardView android:id="@+id/cardClock" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_land_gap" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="@dimen/home_land_card_elevation_m" app:strokeWidth="0dp">
+                    <com.google.android.material.card.MaterialCardView android:id="@+id/cardClock" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_rail_card_gap" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="@dimen/home_land_card_elevation_m">
 
-                        <LinearLayout android:id="@+id/layoutClockInner" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="@dimen/home_land_gap">
+                        <LinearLayout android:id="@+id/layoutClockInner" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="@dimen/home_card_padding_small">
 
-                                    <ImageView android:layout_width="@dimen/home_row_icon_art" android:layout_height="@dimen/home_row_icon_art" android:layout_gravity="center_vertical" android:layout_marginEnd="@dimen/home_land_gap" android:src="@drawable/ic_home_clock" android:contentDescription="@null" android:importantForAccessibility="no" android:scaleType="fitCenter" />
+                                    <ImageView android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center_vertical" android:layout_marginEnd="@dimen/home_card_padding_small" android:src="@drawable/ic_home_clock" android:contentDescription="@null" android:importantForAccessibility="no" android:scaleType="fitCenter" />
 
-                            <LinearLayout android:id="@+id/layoutClockContent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="@dimen/home_land_gap">
+                            <LinearLayout android:id="@+id/layoutClockContent" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
 
-                                <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvClock" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/home_land_text_clock" android:textStyle="bold" android:layout_gravity="top" android:textColor="?attr/colorHeading" android:includeFontPadding="false" />
+                                <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvClock" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/home_land_text_clock" android:textStyle="bold" android:layout_gravity="top" android:textColor="?attr/fadClockForeground" android:includeFontPadding="false" />
 
-                                <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvDateEnglish" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/home_land_text_body" android:layout_gravity="left" android:textColor="?attr/homeRailTextPrimary" android:includeFontPadding="false" />
+                                <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvDateEnglish" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="@dimen/home_land_text_body" android:layout_gravity="left" android:textColor="?attr/fadClockSecondary" android:includeFontPadding="false" />
 
-                                <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvDateArabic" android:layout_width="wrap_content" android:layout_gravity="end" android:layout_height="wrap_content" android:textSize="@dimen/home_land_text_body" android:textColor="?attr/homeRailTextPrimary" android:includeFontPadding="false" />
+                                <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvDateArabic" android:layout_width="wrap_content" android:layout_gravity="end" android:layout_height="wrap_content" android:textSize="@dimen/home_land_text_body" android:textColor="?attr/fadClockSecondary" android:includeFontPadding="false" />
                             </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
                     <!-- Stats Card -->
-                    <com.google.android.material.card.MaterialCardView android:id="@+id/cardStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_land_gap" android:clickable="true" android:focusable="true" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="@dimen/home_land_card_elevation_m" app:strokeColor="?attr/homeRailCardBorder" app:strokeWidth="@dimen/home_land_card_stroke">
+                    <com.google.android.material.card.MaterialCardView android:id="@+id/cardStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_rail_card_gap" android:clickable="true" android:focusable="true" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="@dimen/home_land_card_elevation_m">
 
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="@dimen/home_land_gap">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="@dimen/home_card_padding_small">
 
-                            <ImageView android:layout_width="@dimen/home_land_touch_m" android:layout_height="@dimen/home_land_touch_m" android:layout_gravity="center" android:layout_marginEnd="@dimen/home_land_gap" android:src="@drawable/ic_tab_records" android:contentDescription="@null" android:scaleType="fitCenter" />
+                            <ImageView android:layout_width="@dimen/home_row_icon_size" android:layout_height="@dimen/home_row_icon_size" android:layout_gravity="center" android:layout_marginEnd="@dimen/home_card_padding_small" android:src="@drawable/ic_tab_records" android:contentDescription="@null" android:scaleType="fitCenter" />
 
-                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="@dimen/home_land_gap">
+                            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
                                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stats_label_videos" android:textColor="?attr/homeRailTextPrimary" android:textSize="@dimen/home_land_text_body" android:textStyle="bold" android:layout_marginEnd="@dimen/home_land_gap" android:tag="preserve_color" />
                                     <com.fadcam.ui.utils.AnimatedTextView android:id="@+id/tvVideoCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/homeRailTextSecondary" android:textSize="@dimen/home_land_text_body" android:tag="preserve_color" />
@@ -413,18 +404,18 @@
                                 </LinearLayout>
                             </LinearLayout>
 
-                            <ImageView android:layout_width="@dimen/home_land_gap_3xl" android:layout_height="@dimen/home_land_gap_3xl" android:layout_gravity="center" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="#555555" android:contentDescription="Open video stats" />
+                            <ImageView android:layout_width="@dimen/home_chevron_size" android:layout_height="@dimen/home_chevron_size" android:layout_gravity="center" android:layout_marginStart="@dimen/home_land_gap_xs" android:src="@drawable/ic_arrow_right" app:tint="?attr/fadForegroundSecondary" android:contentDescription="@string/desc_open_video_stats" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
                     <!-- Recording Controls Card. wrap_content (not weight) so every card
                          in the rail sizes to its own content; a weighted card here grew
                          to swallow the leftover height and made the decks unequal. -->
-                    <com.google.android.material.card.MaterialCardView android:id="@+id/cardRecordingControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_land_gap" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="@dimen/home_land_card_elevation_s" app:strokeColor="?attr/homeRailCardBorder" app:strokeWidth="@dimen/home_land_card_stroke">
+                    <com.google.android.material.card.MaterialCardView android:id="@+id/cardRecordingControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_rail_card_gap" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="@dimen/home_land_card_elevation_s">
 
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_vertical" android:padding="@dimen/home_land_gap_l">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_vertical" android:padding="@dimen/home_card_padding_small">
 
-                            <TextView android:id="@+id/tv_recording_controls_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recording_controls_title" android:textSize="@dimen/home_land_text_small" android:textStyle="bold" android:textColor="?attr/sectionHeaderColor" android:gravity="center" android:paddingStart="@dimen/home_land_gap" android:paddingEnd="@dimen/home_land_gap" android:paddingTop="0dp" android:paddingBottom="@dimen/home_land_gap_l" />
+                            <TextView android:id="@+id/tv_recording_controls_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/recording_controls_title" android:textSize="@dimen/home_land_text_small" android:textStyle="bold" android:textColor="?attr/sectionHeaderColor" android:gravity="center" android:paddingStart="@dimen/home_land_gap" android:paddingEnd="@dimen/home_land_gap" android:paddingTop="0dp" android:paddingBottom="@dimen/home_card_padding_small" />
 
                             <!-- Fixed height here: the row's root is match_parent, and a
                                  wrap_content parent would hand it an AT_MOST spec (the
@@ -466,24 +457,23 @@
             android:layout_width="@dimen/home_land_icon_m"
             android:layout_height="@dimen/home_land_icon_l"
             android:layout_gravity="center"
-            android:rotation="180"
-            android:src="@drawable/ic_double_chevron"
-            app:tint="#555555" />
+            android:src="@drawable/ic_expand_more"
+            app:tint="?attr/fadForegroundSecondary" />
     </FrameLayout>
 
     <!-- Right Panel: Camera Preview and Controls (Half Screen) -->
     <LinearLayout android:id="@+id/rightPanel" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="@dimen/home_land_gap_s" android:layout_marginTop="@dimen/home_land_gap" android:layout_marginEnd="@dimen/home_land_gap_l" android:layout_marginBottom="0dp" android:orientation="vertical" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_weight="1.30" app:layout_constraintStart_toEndOf="@+id/cardRailToggleLandscape" app:layout_constraintTop_toBottomOf="@id/header_bar">
 
         <!-- Camera Preview Area -->
-        <androidx.cardview.widget.CardView android:id="@+id/cardPreview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:cardBackgroundColor="@android:color/black" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="0dp">
+        <androidx.cardview.widget.CardView android:id="@+id/cardPreview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:cardBackgroundColor="?attr/fadCameraCanvas" app:cardCornerRadius="@dimen/home_land_card_radius" app:cardElevation="0dp" app:strokeColor="?attr/fadOutline" app:strokeWidth="@dimen/home_preview_stroke_width">
 
-            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/black">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/fadCameraCanvas">
 
                 <!-- Avatar toggle + sleep ambiance container. match_parent so ambiance fills the preview area.
                      Toggled GONE/VISIBLE as one unit when camera preview starts/stops. -->
                 <FrameLayout
                     android:id="@+id/fl_preview_avatar"
-                    android:background="@android:color/black"
+                    android:background="?attr/fadCameraCanvas"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:paddingStart="@dimen/home_land_avatar_inset"
@@ -591,7 +581,7 @@
                     android:id="@+id/camera_canvas"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@android:color/black"
+                    android:background="?attr/fadCameraCanvas"
                     android:visibility="gone"
                     android:importantForAccessibility="no" />
                 <!-- TextureView for live camera preview (shows on top when recording) -->
@@ -671,7 +661,7 @@
                         android:id="@+id/ivQuickTimerBg"
                         android:layout_width="@dimen/home_land_touch_xl"
                         android:layout_height="@dimen/home_land_touch_xl"
-                        android:background="@drawable/fullscreen_icon_bg_gradient"
+                        android:background="@drawable/quick_action_plate"
                         android:src="@drawable/ic_home_timer"
                         android:scaleType="fitCenter"
                         android:padding="@dimen/home_quick_icon_padding"
@@ -722,14 +712,16 @@
                     android:visibility="gone"
                     android:background="?attr/selectableItemBackgroundBorderless" android:clipChildren="false" android:clipToPadding="false">
 
-                    <ImageView
+                    <TextView
                         android:id="@+id/ivQuickMuteIcon"
                         android:layout_width="@dimen/home_land_touch_xl"
                         android:layout_height="@dimen/home_land_touch_xl"
-                        android:background="@drawable/fullscreen_icon_bg_gradient_green"
-                        android:src="@drawable/ic_mic_on"
-                        android:scaleType="fitCenter"
-                        android:padding="@dimen/home_quick_icon_padding"
+                        android:background="@drawable/quick_action_plate_green"
+                        android:fontFamily="@font/materialicons"
+                        android:gravity="center"
+                        android:text="mic"
+                        android:textColor="?attr/fadStatusSuccess"
+                        android:textSize="@dimen/home_quick_mute_icon"
                         android:contentDescription="@string/quick_mute_label" />
 
                     <TextView
@@ -761,14 +753,16 @@
                     android:visibility="gone"
                     android:background="?attr/selectableItemBackgroundBorderless" android:clipChildren="false" android:clipToPadding="false">
 
-                    <ImageView
+                    <TextView
                         android:id="@+id/ivQuickFullscreenBg"
                         android:layout_width="@dimen/home_land_touch_xl"
                         android:layout_height="@dimen/home_land_touch_xl"
-                        android:background="@drawable/fullscreen_icon_bg_gradient"
-                        android:src="@drawable/ic_fullscreen"
-                        android:scaleType="fitCenter"
-                        android:padding="@dimen/home_quick_icon_padding"
+                        android:background="@drawable/quick_action_plate"
+                        android:fontFamily="@font/materialicons"
+                        android:gravity="center"
+                        android:text="fullscreen"
+                        android:textColor="?attr/fadOnMedia"
+                        android:textSize="@dimen/home_quick_fullscreen_icon"
                         android:contentDescription="@string/watch_fullscreen_desc" />
 
                     <TextView
@@ -804,7 +798,7 @@
                         android:id="@+id/ivQuickShotBg"
                         android:layout_width="@dimen/home_land_touch_xl"
                         android:layout_height="@dimen/home_land_touch_xl"
-                        android:background="@drawable/fullscreen_icon_bg_gradient"
+                        android:background="@drawable/quick_action_plate"
                         android:src="@drawable/ic_fadshot"
                         android:scaleType="fitCenter"
                         android:padding="@dimen/home_quick_icon_padding"
@@ -941,19 +935,19 @@
             android:maxLines="1"
             android:ellipsize="end"
             app:icon="@drawable/play_button_rounded"
-            app:iconTint="@color/fad_action_start_foreground"
+            app:iconTint="@color/fad_action_control_content"
             app:iconSize="@dimen/home_land_control_icon_start"
             app:iconGravity="textStart"
             app:iconPadding="@dimen/home_land_gap_s"
             android:gravity="center"
             android:enabled="false"
             android:background="@drawable/control_button_bg_green"
-            android:textColor="@color/fad_action_start_foreground"
+            android:textColor="@color/fad_action_control_content"
             android:text="@string/button_start"
             android:nextFocusUp="@+id/cardRailToggleLandscape"
             android:nextFocusDown="@+id/buttonPauseResume" app:backgroundTint="@null" />
 
-        <com.google.android.material.button.MaterialButton android:id="@+id/buttonPauseResume" android:layout_width="@dimen/home_land_control_size" android:layout_height="@dimen/home_land_control_size" android:layout_marginStart="@dimen/home_land_gap" app:icon="@drawable/pause_rounded" app:iconTint="@color/fad_action_start_foreground" app:iconSize="@dimen/home_land_control_icon_s" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg_orange" app:cornerRadius="@dimen/home_land_preview_stroke"
+        <com.google.android.material.button.MaterialButton android:id="@+id/buttonPauseResume" android:layout_width="@dimen/home_land_control_size" android:layout_height="@dimen/home_land_control_size" android:layout_marginStart="@dimen/home_land_gap" app:icon="@drawable/pause_rounded" app:iconTint="@color/fad_action_control_content" app:iconSize="@dimen/home_land_control_icon_s" app:iconGravity="textStart" app:iconPadding="0dp" android:enabled="false" android:background="@drawable/control_button_bg_orange" app:cornerRadius="@dimen/home_land_preview_stroke"
             android:nextFocusUp="@+id/cardRailToggleLandscape"
             android:nextFocusDown="@+id/buttonCamSwitch" app:backgroundTint="@null" />
 

@@ -301,15 +301,14 @@
             android:paddingStart="12dp"
             android:paddingEnd="16dp"
             android:background="@drawable/settings_home_row_bg_danger"
-            android:clickable="true"
-            android:foreground="@drawable/ripple_danger_rounded">
+            android:clickable="true">
             <ImageView
                 android:id="@+id/row_delete_all_icon"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="12dp"
                 android:src="@drawable/ic_delete_all"
-                app:tint="@color/danger_red"/>
+                app:tint="?attr/fadStatusError"/>
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -320,14 +319,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/delete_all_videos_title"
-                    android:textColor="@color/danger_red"
+                    android:textColor="?attr/fadStatusError"
                     android:textStyle="bold"
                     android:textSize="15sp"/>
                 <TextView
                     android:id="@+id/row_delete_all_subtitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/danger_red"
+                    android:textColor="?attr/fadStatusError"
                     android:textSize="12sp"
                     android:text="@string/delete_all_videos_subtitle_short"/>
             </LinearLayout>
@@ -336,7 +335,7 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:src="@drawable/exo_ic_chevron_right"
-                app:tint="@color/danger_red"/>
+                app:tint="?attr/fadStatusError"/>
         </LinearLayout>
     </LinearLayout>
 

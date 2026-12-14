@@ -36,6 +36,7 @@
     <!-- Gaps -->
     <dimen name="home_land_stroke">1dp</dimen>
     <dimen name="home_land_gap_xs">2dp</dimen>
+    <dimen name="home_hero_flag_margin_end">2dp</dimen>
     <dimen name="home_land_gap_s">3dp</dimen>
     <dimen name="home_land_gap">4dp</dimen>
     <dimen name="home_land_gap_l">6dp</dimen>
@@ -84,9 +85,9 @@
     <dimen name="home_land_card_radius">24dp</dimen>
     <dimen name="home_land_card_radius_m">24dp</dimen>
     <dimen name="home_land_card_radius_l">24dp</dimen>
-    <dimen name="home_land_card_elevation_s">1dp</dimen>
-    <dimen name="home_land_card_elevation_m">2dp</dimen>
-    <dimen name="home_land_card_elevation_l">3dp</dimen>
+    <dimen name="home_land_card_elevation_s">0dp</dimen>
+    <dimen name="home_land_card_elevation_m">0dp</dimen>
+    <dimen name="home_land_card_elevation_l">0dp</dimen>
     <dimen name="home_land_card_stroke">1dp</dimen>
     <dimen name="home_land_preview_stroke">15dp</dimen>
     <dimen name="home_land_icon_ms">16dp</dimen>

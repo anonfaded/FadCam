@@ -160,7 +160,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -168,7 +168,7 @@
                 android:id="@+id/text_media_state_value"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -227,7 +227,7 @@
             android:gravity="center"
             android:padding="16dp"
             android:text="@string/forensics_events_empty"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundTertiary"
             android:visibility="gone" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

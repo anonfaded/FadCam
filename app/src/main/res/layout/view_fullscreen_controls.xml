@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Professional camera overlay: one bottom gradient, labelled controls, a draggable
+  zoom ruler, a single circular shutter and a pause control that sits beside it.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/topControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnExitFullscreen"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_pro_close"
+            android:clickable="true"
+            android:contentDescription="@string/fullscreen_preview_close"
+            android:elevation="6dp"
+            android:focusable="true"
+            android:fontFamily="@font/materialicons"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="chevron_left"
+            android:textColor="@color/fad_on_media"
+            android:textSize="27sp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/cameraInfoPill"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/row_camera_title"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <TextView
+                android:id="@+id/cameraInfoDot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:includeFontPadding="false"
+                android:text="●"
+                android:textColor="@color/fad_action_stop"
+                android:textSize="9sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/textCameraInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="6"
+                android:text="FHD · 30 FPS · HEVC"
+                android:textColor="@color/fad_on_media"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnImmersive"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_pro_close"
+            android:clickable="true"
+            android:contentDescription="@string/fullscreen_immersive_enter"
+            android:elevation="6dp"
+            android:focusable="true"
+            android:fontFamily="@font/materialicons"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="fullscreen"
+            android:textColor="@color/fad_on_media"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/fullscreenDock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="10dp"
+        android:paddingTop="6dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.fadcam.ui.widgets.ZoomRulerView
+            android:id="@+id/zoomRuler"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layoutDirection="ltr"
+            android:visibility="gone" />
+
+        <!-- Inline EV panel: appears between the zoom capsule and the tools.
+             Its height animates from 0, so the zoom capsule slides up while the
+             tools and actions stay anchored to the bottom. -->
+        <LinearLayout
+            android:id="@+id/evControlRow"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <com.fadcam.ui.widgets.EvSliderView
+                android:id="@+id/evSlider"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1" />
+
+            <FrameLayout
+                android:id="@+id/btnAeLock"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_pro_close"
+                android:clickable="true"
+                android:contentDescription="@string/ae_lock_switch_label"
+                android:focusable="true">
+
+                <TextView
+                    android:id="@+id/ivAeLock"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:fontFamily="@font/materialicons"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="lock_open"
+                    android:textColor="@color/fad_on_media"
+                    android:textSize="20sp" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cameraTools"
+            android:layout_width="wrap_content"
+            android:layout_height="54dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/toolTorch"
+                android:layout_width="56dp"
+                android:layout_height="58dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/torch_shortcut_short_label"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/ivToolTorch"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_flashlight_on"
+                    app:tint="@color/fad_on_media" />
+
+                <TextView
+                    android:id="@+id/tvToolTorch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="@string/torch_shortcut_short_label"
+                    android:textColor="@color/fad_on_media_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/toolFocus"
+                android:layout_width="56dp"
+                android:layout_height="58dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/af_mode_title"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ivToolFocus"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@null"
+                    android:fontFamily="@font/materialicons"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="center_focus_strong"
+                    android:textColor="@color/fad_on_media"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/tvToolFocus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="@string/fullscreen_label_focus"
+                    android:textColor="@color/fad_on_media_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/toolExposure"
+                android:layout_width="56dp"
+                android:layout_height="58dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/exposure_title"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ivToolExposure"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@null"
+                    android:fontFamily="@font/materialicons"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="exposure"
+                    android:textColor="@color/fad_on_media"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvToolExposure"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="@string/fullscreen_label_exposure"
+                    android:textColor="@color/fad_on_media_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/toolAudio"
+                android:layout_width="56dp"
+                android:layout_height="58dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/quick_mute_label"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ivToolAudio"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@null"
+                    android:fontFamily="@font/materialicons"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="mic"
+                    android:textColor="@color/fad_on_media"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/tvToolAudio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="@string/quick_mute_label"
+                    android:textColor="@color/fad_on_media_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/toolMirror"
+                android:layout_width="56dp"
+                android:layout_height="58dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/front_video_mirror_enable"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/ivToolMirror"
+                    android:layout_width="@dimen/home_control_icon_mirror"
+                    android:layout_height="@dimen/home_control_icon_mirror"
+                    android:contentDescription="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_mirror" />
+
+                <TextView
+                    android:id="@+id/tvToolMirror"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="@string/fullscreen_label_mirror"
+                    android:textColor="@color/fad_on_media_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/actionsRow"
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:layout_marginTop="2dp">
+
+            <!-- Camera switch on the left, per the final viewfinder direction. -->
+            <LinearLayout
+                android:id="@+id/btnCameraSwitch"
+                android:layout_width="56dp"
+                android:layout_height="72dp"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/shortcut_camera_switch_long"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/ivCameraSwitch"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_camera_switch" />
+
+                <TextView
+                    android:id="@+id/tvCameraSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="@string/shortcut_camera_switch"
+                    android:textColor="@color/fad_on_media_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <!-- Pause is offset to the left of a pinned shutter. The shutter is
+                 centred by itself, so Start/Stop never moves when Pause appears. -->
+            <FrameLayout
+                android:id="@+id/btnPauseAction"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:clickable="true"
+                android:contentDescription="@string/button_pause"
+                android:focusable="true"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/ivPauseIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:fontFamily="@font/materialicons"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="pause"
+                    android:textColor="@color/fad_media_canvas"
+                    android:textSize="20sp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btnShutter"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:clickable="true"
+                android:contentDescription="@string/button_start"
+                android:elevation="8dp"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/shutterInner"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_shutter_inner_idle"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <!-- FadShot on the right, always available. -->
+            <LinearLayout
+                android:id="@+id/btnFadShot"
+                android:layout_width="56dp"
+                android:layout_height="72dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/shortcut_take_photo"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/ivFadShot"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_fadshot" />
+
+                <TextView
+                    android:id="@+id/tvFadShot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="@string/records_filter_shot"
+                    android:textColor="@color/fad_on_media_secondary"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -39,7 +39,7 @@
             android:layout_height="15dp"
             android:layout_gravity="center"
             android:src="@drawable/ic_check"
-            app:tint="@android:color/white"
+            app:tint="?attr/fadOnAccent"
             android:visibility="invisible" />
     </FrameLayout>
 </LinearLayout>

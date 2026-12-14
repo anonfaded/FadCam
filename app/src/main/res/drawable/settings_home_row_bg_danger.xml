@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/danger_red_ripple">
-    <item android:id="@android:id/mask">
-        <shape android:shape="rectangle">
-            <solid android:color="#FFFFFF"/>
-            <corners android:radius="8dp"/>
-        </shape>
-    </item>
+    android:color="?attr/fadPressedOverlay">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/danger_red_translucent"/>
-            <corners android:radius="8dp"/>
+            <solid android:color="?attr/fadStatusErrorSurface"/>
+            <corners android:radius="24dp"/>
         </shape>
     </item>
 </ripple>

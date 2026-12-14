@@ -98,13 +98,13 @@
                 android:background="@android:color/transparent"
                 app:tabMode="fixed"
                 app:tabGravity="fill"
-                app:tabIndicatorColor="?attr/colorOnSurface"
+                app:tabIndicatorColor="?attr/fadForegroundPrimary"
                 app:tabIndicatorHeight="2dp"
                 app:tabPaddingStart="8dp"
                 app:tabPaddingEnd="8dp"
                 app:tabTextColor="?android:attr/textColorSecondary"
-                app:tabSelectedTextColor="?attr/colorOnSurface"
-                app:tabRippleColor="#7A000000"
+                app:tabSelectedTextColor="?attr/fadForegroundPrimary"
+                app:tabRippleColor="?attr/fadPressedOverlay"
                 android:elevation="0dp">
                 <com.google.android.material.tabs.TabItem
                     android:id="@+id/tab_fadcam"

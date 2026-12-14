@@ -76,9 +76,7 @@ public class MainActivity extends AppCompatActivity {
     /** nav_container's own padding before window insets are added on top. */
     private int navBasePaddingStart, navBasePaddingTop, navBasePaddingEnd, navBasePaddingBottom;
 
-    /** Monochrome navigation palette; never follows the app accent or theme. */
-    private static final int NAV_ACTIVE_COLOR = 0xFFFFFFFF;
-    private static final int NAV_INACTIVE_COLOR = 0xFF808080;
+    /** Monochrome navigation palette; resolved from semantic nav roles but never accent-tinted. */
     private static final long NAV_COLOR_ANIM_MS = 180L;
     /** Last color painted per item, so rapid tab switches animate from what is on screen. */
     private final java.util.Map<NavigationBarView, android.util.SparseIntArray> navColorState =
@@ -196,10 +194,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Set bottom navigation bar color dynamically.
-     * Used by fragments to change bottom nav color (e.g., Remote tab makes it black).
-     *
-     * @param color Color as integer (e.g., 0xFF000000 for black), or 0 to restore original
+     * Repaints the monochrome navigation foundation from the semantic nav role.
+     * The legacy {@code color} argument is retained for callers, but the dock is
+     * intentionally theme-independent.
      */
     public void setBottomNavColor(int color) {
         FLog.d("Chrome", "setBottomNavColor(0x" + Integer.toHexString(color)
@@ -208,7 +205,8 @@ public class MainActivity extends AppCompatActivity {
         // The navigation foundation is always pure black, independent of the theme
         // and of the tab-specific chrome. Callers keep their existing contracts;
         // only the resolved surface colour is pinned here.
-        int resolved = android.graphics.Color.BLACK;
+        int resolved = com.fadcam.theme.FadCamThemeRegistry.color(
+                this, R.attr.fadNavigationFoundation);
         if (bottomNavigationView != null) {
             bottomNavigationView.setBackgroundColor(resolved);
         }
@@ -287,8 +285,8 @@ public class MainActivity extends AppCompatActivity {
         if (statusBarScrim != null) {
             if (color == 0) {
                 // Restore theme color (resolve TopBar color attribute)
-                int colorTopBar = resolveThemeColor(this, R.attr.colorTopBar);
-                statusBarScrim.setBackgroundColor(colorTopBar);
+                int headerColor = resolveThemeColor(this, R.attr.fadHeader);
+                statusBarScrim.setBackgroundColor(headerColor);
                 
                 // Restore the explicit theme's system-bar foreground policy.
                 setStatusBarIconsLight(
@@ -304,9 +302,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Set the system navigation bar (gesture/buttons area at bottom) color.
-     *
-     * @param color Color as integer (e.g., 0xFF000000 for black), or 0 to restore theme color
+     * Paints the system navigation foundation from the semantic nav role. The
+     * legacy {@code color} argument is retained for callers.
      */
     public void setNavigationBarColor(int color) {
         if (getWindow() != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
@@ -322,7 +319,8 @@ public class MainActivity extends AppCompatActivity {
         // follow a themed chrome colour.
         View root = findViewById(R.id.main_root_layout);
         if (root != null) {
-            root.setBackgroundColor(android.graphics.Color.BLACK);
+            root.setBackgroundColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                    this, R.attr.fadNavigationFoundation));
         }
         // Light gesture indicator / buttons against the black foundation.
         setNavigationBarIconsLight(false);
@@ -2093,10 +2091,7 @@ public class MainActivity extends AppCompatActivity {
 
     // Helper to resolve theme color attribute
     private int resolveThemeColor(Context context, int attr) {
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        android.content.res.Resources.Theme theme = context.getTheme();
-        theme.resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(context, attr);
     }
 
     /**
@@ -2227,22 +2222,16 @@ public class MainActivity extends AppCompatActivity {
     private void restoreBarColorsForCurrentTab() {
         FLog.d("Chrome", "restoreBarColorsForCurrentTab: tab=" + currentFragmentPosition);
         if (currentFragmentPosition == 2) {
-            // Remote keeps the product's black navigation foundation, but its top scrim
-            // follows the theme so Snow Veil does not get a black strip.
+            // Remote is an independent black server-room surface.
             setBottomNavColor(0xFF000000);
-            setStatusBarColor(0);
+            setStatusBarColor(0xFF000000);
             setNavigationBarColor(0xFF000000);
         } else if (currentFragmentPosition == 3) {
-            // Faditor uses the same surface as its header so the dock and the top bar
-            // read as one chrome layer; champagne stays an accent on type and controls.
-            setBottomNavColor(getResources().getColor(R.color.amoled_card, getTheme()));
-            // Follow the theme's chrome rather than hardcoding black: in Faded Night this
-            // resolves to the same surface as the header below it, so the band and the
-            // header read as one piece instead of showing a black seam.
-            setStatusBarColor(0);
-            setNavigationBarColor(0);
+            // Faditor Mini keeps its original dark-grey chrome; the status band matches it.
+            setBottomNavColor(0xFF000000);
+            setStatusBarColor(getResources().getColor(R.color.amoled_card, getTheme()));
+            setNavigationBarColor(0xFF000000);
         } else {
-            // All other tabs use theme default colors
             setBottomNavColor(0);
             setStatusBarColor(0);
             setNavigationBarColor(0);
@@ -2310,11 +2299,8 @@ public class MainActivity extends AppCompatActivity {
      * Home a raised circle in the bar colour.
      */
     private void styleLitePortraitDock(@NonNull android.view.View dock) {
-        android.util.TypedValue tv = new android.util.TypedValue();
-        int color = 0xFF1E1E1E;
-        if (getTheme().resolveAttribute(com.fadcam.R.attr.colorBottomNav, tv, true)) {
-            color = tv.data;
-        }
+        int color = com.fadcam.theme.FadCamThemeRegistry.color(
+                this, R.attr.fadNavigationFoundation);
         float d = getResources().getDisplayMetrics().density;
         float homeH = getResources().getDimension(com.fadcam.R.dimen.home_dock_height);
         int sideColor = mix(color, 0xFF000000, 0.30f);
@@ -2359,11 +2345,8 @@ public class MainActivity extends AppCompatActivity {
      * trio reads as one shape, exactly like portrait.
      */
     private void styleLiteLandscapeDock(@NonNull android.view.View dockLand) {
-        android.util.TypedValue tv = new android.util.TypedValue();
-        int color = 0xFF1E1E1E;
-        if (getTheme().resolveAttribute(com.fadcam.R.attr.colorBottomNav, tv, true)) {
-            color = tv.data;
-        }
+        int color = com.fadcam.theme.FadCamThemeRegistry.color(
+                this, R.attr.fadNavigationFoundation);
         float d = getResources().getDisplayMetrics().density;
         float sideW = getResources().getDimension(com.fadcam.R.dimen.home_land_dock_side_width);
         int sideColor = mix(color, 0xFF000000, 0.30f);
@@ -2659,6 +2642,10 @@ public class MainActivity extends AppCompatActivity {
         final android.util.SparseIntArray navState = state;
 
         int count = nav.getMenu().size();
+        int activeColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                this, R.attr.fadNavigationForeground);
+        int inactiveColor = com.fadcam.theme.FadCamThemeRegistry.color(
+                this, R.attr.fadNavigationInactive);
         NavigationBarItemView[] items = new NavigationBarItemView[count];
         int[] from = new int[count];
         int[] to = new int[count];
@@ -2670,7 +2657,7 @@ public class MainActivity extends AppCompatActivity {
             if (!(itemView instanceof NavigationBarItemView)) continue;
             NavigationBarItemView item = (NavigationBarItemView) itemView;
             items[i] = item;
-            int target = menuItem.isChecked() ? NAV_ACTIVE_COLOR : NAV_INACTIVE_COLOR;
+            int target = menuItem.isChecked() ? activeColor : inactiveColor;
             int start = state.get(menuItem.getItemId(), target);
             from[i] = start;
             to[i] = target;

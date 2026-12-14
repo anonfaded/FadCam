@@ -63,7 +63,8 @@ public class CloudAccountActivity extends AppCompatActivity {
         boolean lightTheme = com.fadcam.theme.FadCamThemeRegistry.current(this).isLightTheme();
         com.fadcam.util.SystemBarUtil.setStatusBarColor(getWindow(), statusBackground);
         com.fadcam.util.SystemBarUtil.setStatusBarIconsLight(getWindow(), lightTheme);
-        com.fadcam.util.SystemBarUtil.setNavigationBarColor(getWindow(), 0xFF000000);
+        com.fadcam.util.SystemBarUtil.setNavigationBarColor(getWindow(),
+                com.fadcam.theme.FadCamThemeRegistry.color(this, com.fadcam.R.attr.fadNavigationFoundation));
         com.fadcam.util.SystemBarUtil.setNavigationBarIconsLight(getWindow(), false);
         
         setContentView(R.layout.activity_cloud_account);

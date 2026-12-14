@@ -524,10 +524,10 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
 
     private void styleFilterChip(@Nullable Chip chip) {
         if (chip == null || getContext() == null) return;
-        int checkedBg = resolveThemeColor(R.attr.colorButton);
-        int uncheckedBg = androidx.core.graphics.ColorUtils.setAlphaComponent(checkedBg, 77);
-        int checkedText = isDarkColor(checkedBg) ? Color.WHITE : Color.BLACK;
-        int uncheckedText = Color.WHITE;
+        int checkedBg = resolveThemeColor(R.attr.fadAccent);
+        int uncheckedBg = resolveThemeColor(R.attr.fadSurfaceElevated);
+        int checkedText = resolveThemeColor(R.attr.fadOnAccent);
+        int uncheckedText = resolveThemeColor(R.attr.fadForegroundSecondary);
         int[][] states = new int[][]{
                 new int[]{android.R.attr.state_checked},
                 new int[]{}
@@ -540,9 +540,7 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
     }
 
     private int resolveThemeColor(int attr) {
-        TypedValue typedValue = new TypedValue();
-        requireContext().getTheme().resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
     }
 
     private boolean isDarkColor(int color) {

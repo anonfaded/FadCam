@@ -1656,19 +1656,9 @@
     <string name="streaming_mode_helper">Elige cómo quieres transmitir tu cámara</string>
 
     <!-- Fullscreen Preview -->
-    <string name="fullscreen_preview_enter">Vista previa FadCam</string>
     <string name="fullscreen_preview_close">Cerrar pantalla completa</string>
     <string name="fullscreen_preview_not_recording">Inicia grabación primero para usar vista previa en pantalla completa</string>
-    <string name="fullscreen_focus_on">Enfoque: ACTIVADO</string>
-    <string name="fullscreen_focus_off">Enfoque: DESACTIVADO</string>
-    <string name="fullscreen_camera_switch">Cambiar cámara</string>
-    <string name="fullscreen_torch">Linterna</string>
-    <string name="fullscreen_focus_toggle">Alternar toque de enfoque</string>
-    <string name="fullscreen_label_switch">Cambiar</string>
-    <string name="fullscreen_label_mirror">Voltear video</string>
-    <string name="fullscreen_label_torch">Linterna</string>
-    <string name="fullscreen_label_shot">Foto</string>
-    <string name="front_video_mirror_enable">Habilitar volteo de video frontal</string>
+<string name="front_video_mirror_enable">Habilitar volteo de video frontal</string>
     <string name="front_video_mirror_disable">Desactivar volteo de video frontal</string>
     <string name="preview_dual_not_supported">La vista previa solo funciona en cámaras frontal/trasera</string>
     <string name="preview_enable_hint">Mantén presionado para activar la cámara</string>
@@ -2522,6 +2512,9 @@ Tuyas para siempre.</string>
     <string name="permissions_description">FadCam necesita unos permisos para grabar y guardar tus vídeos.</string>
     <string name="grant_permissions">Conceder permisos</string>
     <string name="permissions_note">Debes conceder todos los permisos para continuar.</string>
+    <string name="recording_permissions_required_title">Se requieren permisos</string>
+    <string name="recording_permissions_required_message">FadCam necesita acceso a la cámara y al micrófono antes de poder iniciar la grabación. Abre los permisos de la aplicación, permite Cámara y Micrófono y vuelve a intentarlo.</string>
+    <string name="recording_permissions_open_settings">Abrir permisos</string>
     <string name="permissions_granted">Todos los permisos concedidos. ¡Todo listo!</string>
     <string name="disable_battery_optimization">Desactivar la optimización de batería</string>
     <string name="battery_optimization_disabled">Optimización de batería desactivada</string>

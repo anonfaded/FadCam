@@ -76,7 +76,7 @@ public class WebViewActivity extends AppCompatActivity {
         WindowInsetsControllerCompat controller =
                 WindowCompat.getInsetsController(window, window.getDecorView());
         controller.setAppearanceLightStatusBars(lightTheme);
-        controller.setAppearanceLightNavigationBars(lightTheme);
+        controller.setAppearanceLightNavigationBars(false);
         controller.setSystemBarsBehavior(
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
 

@@ -3,6 +3,7 @@
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <solid android:color="?attr/fadSurfaceSelected"/>
+            <stroke android:width="2dp" android:color="?attr/fadFocus" />
         </shape>
     </item>
     <item>

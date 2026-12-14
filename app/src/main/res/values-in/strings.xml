@@ -1701,19 +1701,9 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <string name="streaming_mode_helper">Pilih cara Anda ingin streaming kamera Anda</string>
 
     <!-- Fullscreen Preview -->
-    <string name="fullscreen_preview_enter">Pratinjau FadCam</string>
     <string name="fullscreen_preview_close">Tutup layar penuh</string>
     <string name="fullscreen_preview_not_recording">Mulai perekaman terlebih dahulu untuk menggunakan pratinjau layar penuh</string>
-    <string name="fullscreen_focus_on">Fokus: AKTIF</string>
-    <string name="fullscreen_focus_off">Fokus: MATI</string>
-    <string name="fullscreen_camera_switch">Beralih kamera</string>
-    <string name="fullscreen_torch">Senter</string>
-    <string name="fullscreen_focus_toggle">Alihkan fokus ketuk</string>
-    <string name="fullscreen_label_switch">Beralih</string>
-    <string name="fullscreen_label_mirror">Balik Video</string>
-    <string name="fullscreen_label_torch">Senter</string>
-    <string name="fullscreen_label_shot">Foto</string>
-    <string name="front_video_mirror_enable">Aktifkan balik video depan</string>
+<string name="front_video_mirror_enable">Aktifkan balik video depan</string>
     <string name="front_video_mirror_disable">Nonaktifkan balik video depan</string>
     <string name="preview_dual_not_supported">Pratinjau-saja berfungsi pada kamera depan/belakang saja</string>
     <string name="preview_enable_hint">Tahan untuk membangunkan kamera</string>
@@ -2670,6 +2660,9 @@ Milikmu selamanya.</string>
     <string name="permissions_description">FadCam memerlukan beberapa izin untuk merekam dan menyimpan video Anda.</string>
     <string name="grant_permissions">Berikan Izin</string>
     <string name="permissions_note">Anda harus memberikan semua izin untuk melanjutkan.</string>
+    <string name="recording_permissions_required_title">Izin diperlukan</string>
+    <string name="recording_permissions_required_message">FadCam memerlukan akses kamera dan mikrofon sebelum dapat mulai merekam. Buka izin aplikasi, izinkan Kamera dan Mikrofon, lalu kembali dan coba lagi.</string>
+    <string name="recording_permissions_open_settings">Buka izin</string>
     <string name="permissions_granted">Semua izin diberikan. Anda siap beraksi!</string>
     <string name="disable_battery_optimization">Nonaktifkan optimasi baterai</string>
     <string name="battery_optimization_disabled">Optimasi baterai dinonaktifkan</string>

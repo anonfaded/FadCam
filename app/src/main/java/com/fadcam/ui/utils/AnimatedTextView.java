@@ -680,8 +680,25 @@ public class AnimatedTextView extends AppCompatTextView {
         return alignToRight ? Math.max(0f, availableWidth - textWidth) : 0f;
     }
 
+    /** Commit the target of an interrupted slot animation instead of losing it. */
+    private void commitPendingSlotText() {
+        if (slotPendingFinalText == null) return;
+        CharSequence pending = slotPendingFinalText;
+        slotPendingFinalText = null;
+        setText(pending);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        // Rotation detaches/reattaches tab views. Do not leave the clock or any other
+        // slot-animated value empty when the pending frame is interrupted.
+        commitPendingSlotText();
+        super.onDetachedFromWindow();
+    }
+
     /** Cancel any running animation and reset state. */
     public void cancelAnimation() {
+        commitPendingSlotText();
         cancelSlotAnimation();
         setScaleX(1f);
         setScaleY(1f);

@@ -32,6 +32,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.view.ContextThemeWrapper;
 
 import org.json.JSONObject;
 
@@ -189,7 +190,10 @@ public class RemoteFragment extends BaseFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_remote, container, false);
+        Context remoteContext = new ContextThemeWrapper(
+                requireContext(), R.style.ThemeOverlay_FadCam_Remote);
+        LayoutInflater remoteInflater = inflater.cloneInContext(remoteContext);
+        View view = remoteInflater.inflate(R.layout.fragment_remote, container, false);
         // Request focus on first focusable element for D-pad/TV remote support.
         view.post(() -> {
             View first = com.fadcam.ui.utils.DpadSettingsFocusHelper.findFirstFocusable(view);
@@ -436,12 +440,12 @@ public class RemoteFragment extends BaseFragment {
         }
     }
     
-    /** Keep the black navigation foundation; the top scrim follows the selected theme. */
+    /** Remote keeps its independent black chrome regardless of the selected theme. */
     private void applyRemoteBarColors() {
         if (getActivity() instanceof MainActivity) {
             MainActivity mainActivity = (MainActivity) getActivity();
             mainActivity.setBottomNavColor(0xFF000000);
-            mainActivity.setStatusBarColor(0);
+            mainActivity.setStatusBarColor(0xFF000000);
             mainActivity.setNavigationBarColor(0xFF000000);
         }
     }
@@ -640,7 +644,7 @@ public class RemoteFragment extends BaseFragment {
         if (isStreaming) {
                     streamingToggle.setChecked(true);
             statusText.setText(R.string.stream_active);
-            statusText.setTextColor(0xFF4CAF50); // Green for active
+            statusText.setTextColor(resolveThemeColor(R.attr.fadStatusSuccess));
             serverStateGradient.setBackgroundResource(R.drawable.remote_server_state_active);
             animateStatusIndicator(true);
             
@@ -668,7 +672,7 @@ public class RemoteFragment extends BaseFragment {
         } else {
             streamingToggle.setChecked(false);
             statusText.setText(R.string.stream_inactive);
-            statusText.setTextColor(0xFFFF5252); // Red for inactive
+            statusText.setTextColor(resolveThemeColor(R.attr.fadStatusError));
             serverStateGradient.setBackgroundResource(R.drawable.remote_server_state_inactive);
             animateStatusIndicator(false);
             
@@ -955,6 +959,7 @@ public class RemoteFragment extends BaseFragment {
                 }
             });
         
+        picker.setDialogThemeRes(R.style.CustomBottomSheetDialogTheme_Remote);
         picker.show(getParentFragmentManager(), "recording_mode_picker");
     }
     
@@ -1028,6 +1033,7 @@ public class RemoteFragment extends BaseFragment {
                 }
         );
 
+        picker.setDialogThemeRes(R.style.CustomBottomSheetDialogTheme_Remote);
         picker.show(getParentFragmentManager(), "quality_preset_picker");
     }
     
@@ -1182,6 +1188,7 @@ public class RemoteFragment extends BaseFragment {
             }
         });
         
+        sheet.setDialogThemeRes(R.style.CustomBottomSheetDialogTheme_Remote);
         sheet.show(getParentFragmentManager(), "set_password_sheet");
     }
 
@@ -1293,6 +1300,7 @@ public class RemoteFragment extends BaseFragment {
             }
         });
 
+        sheet.setDialogThemeRes(R.style.CustomBottomSheetDialogTheme_Remote);
         sheet.show(getParentFragmentManager(), "e2e_password_sheet");
     }
     
@@ -1344,6 +1352,7 @@ public class RemoteFragment extends BaseFragment {
             }
         );
         
+        picker.setDialogThemeRes(R.style.CustomBottomSheetDialogTheme_Remote);
         picker.show(getParentFragmentManager(), "auto_lock_timeout_picker");
     }
     
@@ -1436,9 +1445,8 @@ public class RemoteFragment extends BaseFragment {
     }
     
     private int resolveThemeColor(int attr) {
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        requireContext().getTheme().resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        Context context = getView() != null ? getView().getContext() : requireContext();
+        return com.fadcam.theme.FadCamThemeRegistry.color(context, attr);
     }
     
     // ==================== Cloud Account Methods ====================
@@ -1617,7 +1625,7 @@ public class RemoteFragment extends BaseFragment {
         
         if (isLinked) {
             // Linked - show green tint, hide unlinked dot, update status text
-            cloudIcon.setColorFilter(0xFF4CAF50); // Green
+            cloudIcon.setColorFilter(resolveThemeColor(R.attr.fadStatusSuccess));
             if (cloudUnlinkedDot != null) {
                 cloudUnlinkedDot.setVisibility(View.GONE);
             }
@@ -1625,21 +1633,21 @@ public class RemoteFragment extends BaseFragment {
                 String deviceName = cloudAuthManager.getDeviceName();
                 if (deviceName != null && !deviceName.isEmpty()) {
                     cloudStatusText.setText(deviceName);
-                    cloudStatusText.setTextColor(0xFF4CAF50); // Green
+                    cloudStatusText.setTextColor(resolveThemeColor(R.attr.fadStatusSuccess));
                 } else {
                     cloudStatusText.setText(R.string.cloud_account_linked);
-                    cloudStatusText.setTextColor(0xFF4CAF50); // Green
+                    cloudStatusText.setTextColor(resolveThemeColor(R.attr.fadStatusSuccess));
                 }
             }
         } else {
             // Not linked - show red tint (FadCam brand color), show unlinked dot
-            cloudIcon.setColorFilter(0xFFFF4444); // Red
+            cloudIcon.setColorFilter(resolveThemeColor(R.attr.fadStatusError));
             if (cloudUnlinkedDot != null) {
                 cloudUnlinkedDot.setVisibility(View.VISIBLE);
             }
             if (cloudStatusText != null) {
                 cloudStatusText.setText(R.string.cloud_account_not_linked);
-                cloudStatusText.setTextColor(0xFF888888); // Gray
+                cloudStatusText.setTextColor(resolveThemeColor(R.attr.fadForegroundSecondary));
             }
             // Disable cloud streaming and reset to local mode
             CloudStreamUploader uploader = CloudStreamUploader.getInstance(requireContext());
@@ -1762,6 +1770,7 @@ public class RemoteFragment extends BaseFragment {
             }
         });
         
+        picker.setDialogThemeRes(R.style.CustomBottomSheetDialogTheme_Remote);
         picker.show(getParentFragmentManager(), "streaming_mode_picker");
     }
     

@@ -28,6 +28,13 @@ import java.util.List;
  */
 public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
 
+    private int dialogThemeRes = R.style.CustomBottomSheetDialogTheme;
+
+    public void setDialogThemeRes(int themeRes) {
+        this.dialogThemeRes = themeRes;
+    }
+
+
     public static final String ARG_TITLE = "title";
     public static final String ARG_ITEMS = "items"; // ArrayList<OptionItem>
     public static final String ARG_SELECTED_ID = "selected_id";
@@ -1723,7 +1730,7 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
 
     @Override
     public int getTheme() {
-        return R.style.CustomBottomSheetDialogTheme;
+        return dialogThemeRes;
     }
 
     @Override

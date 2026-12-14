@@ -141,7 +141,7 @@ public class ModeSwitcherComponent {
             android.widget.TextView tvFadRec = (android.widget.TextView) segmentFadRec.getChildAt(0);
             android.widget.TextView tvFadMic = (android.widget.TextView) segmentFadMic.getChildAt(0);
             
-            int activeColor = android.graphics.Color.WHITE;
+            int activeColor = themeColor(R.attr.fadModeSwitcherSelectedText);
             int inactiveColor = themeColor(R.attr.fadForegroundSecondary);
             
             if (tvFadCam != null) {
@@ -415,7 +415,7 @@ public class ModeSwitcherComponent {
         if (tv == null) return;
         
         int currentColor = tv.getCurrentTextColor();
-        int targetColor = active ? android.graphics.Color.WHITE : themeColor(R.attr.fadForegroundSecondary);
+        int targetColor = active ? themeColor(R.attr.fadModeSwitcherSelectedText) : themeColor(R.attr.fadForegroundSecondary);
         tv.setTypeface(null, active ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
         
         // Only change color if it's actually different

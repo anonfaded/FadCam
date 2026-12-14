@@ -68,7 +68,7 @@
                     android:layout_height="22dp"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    app:tint="@android:color/white"
+                    app:tint="?attr/fadOnAccent"
                     android:scaleX="0"
                     android:scaleY="0"
                     android:alpha="0.0" />

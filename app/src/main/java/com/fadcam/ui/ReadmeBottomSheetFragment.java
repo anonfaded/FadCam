@@ -159,11 +159,7 @@ public class ReadmeBottomSheetFragment extends BottomSheetDialogFragment {
     }
 
     private int resolveThemeColor(int attr) {
-        TypedValue value = new TypedValue();
-        if (requireContext().getTheme().resolveAttribute(attr, value, true)) {
-            return value.data;
-        }
-        return ContextCompat.getColor(requireContext(), android.R.color.darker_gray);
+        return com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
     }
 
     private int dp(int value) {

@@ -2896,35 +2896,10 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
     <string name="streaming_mode_helper">Choisissez comment diffuser votre caméra</string>
 
-    <string name="fullscreen_preview_enter">Aperçu FadCam</string>
-
     <string name="fullscreen_preview_close">Fermer le plein écran</string>
 
     <string name="fullscreen_preview_not_recording">Démarrez d\'abord un enregistrement pour utiliser l\'aperçu plein écran</string>
-
-
-    <string name="fullscreen_focus_on">Mise au point : ACTIVÉE</string>
-
-    <string name="fullscreen_focus_off">Mise au point : DÉSACTIVÉE</string>
-
-    <string name="fullscreen_camera_switch">Changer de caméra</string>
-
-    <string name="fullscreen_torch">Lampe</string>
-
-    <string name="fullscreen_focus_toggle">Basculer la mise au point</string>
-
-    <string name="fullscreen_label_switch">Basculer</string>
-
-    <string name="fullscreen_label_mirror">Retourner la vidéo</string>
-
-    <string name="fullscreen_label_torch">Lampe</string>
-
-    <string name="fullscreen_label_shot">Photo</string>
-
-
-
-
-    <string name="front_video_mirror_enable">Activer le miroir vidéo avant</string>
+<string name="front_video_mirror_enable">Activer le miroir vidéo avant</string>
 
     <string name="front_video_mirror_disable">Désactiver le miroir vidéo avant</string>
 
@@ -4092,6 +4067,9 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="permissions_description">FadCam a besoin de quelques autorisations pour enregistrer et sauvegarder vos vidéos.</string>
     <string name="grant_permissions">Accorder les autorisations</string>
     <string name="permissions_note">Vous devez accorder toutes les autorisations pour continuer.</string>
+    <string name="recording_permissions_required_title">Autorisations requises</string>
+    <string name="recording_permissions_required_message">FadCam a besoin d\'accéder à la caméra et au microphone avant de pouvoir démarrer l\'enregistrement. Ouvrez les autorisations de l\'application, autorisez la caméra et le microphone, puis revenez et réessayez.</string>
+    <string name="recording_permissions_open_settings">Ouvrir les autorisations</string>
     <string name="permissions_granted">Toutes les autorisations sont accordées. Vous pouvez y aller !</string>
     <string name="disable_battery_optimization">Désactiver l\'optimisation de la batterie</string>
     <string name="battery_optimization_disabled">Optimisation de la batterie désactivée</string>

@@ -60,7 +60,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/forensics_export_subtitle"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="12sp" />
 
             <TextView
@@ -68,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="12sp" />
 
             <TextView
@@ -76,7 +76,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/forensics_export_source_warning"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/forensics_export_no_path"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -111,7 +111,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="12sp" />
         </LinearLayout>
     </ScrollView>

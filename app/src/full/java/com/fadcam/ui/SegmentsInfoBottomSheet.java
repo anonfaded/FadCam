@@ -65,7 +65,7 @@ public class SegmentsInfoBottomSheet extends BottomSheetDialogFragment {
 
     @Override
     public int getTheme() {
-        return R.style.CustomBottomSheetDialogTheme;
+        return R.style.CustomBottomSheetDialogTheme_Remote;
     }
 
     @Override

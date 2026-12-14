@@ -163,7 +163,7 @@ public class ForensicsInsightsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         embeddedMode = getArguments() != null && getArguments().getBoolean(ARG_EMBEDDED, false);
-        accentColor = resolveThemeColor(R.attr.colorButton);
+        accentColor = resolveThemeColor(R.attr.fadAccent);
 
         // Header
         View header = view.findViewById(R.id.header_bar);
@@ -551,7 +551,7 @@ public class ForensicsInsightsFragment extends Fragment {
         int cellColor;
         try {
             android.util.TypedValue tv = new android.util.TypedValue();
-            requireContext().getTheme().resolveAttribute(R.attr.colorTopBar, tv, true);
+            requireContext().getTheme().resolveAttribute(R.attr.fadHeader, tv, true);
             cellColor = tv.data;
         } catch (Exception e) {
             cellColor = 0xFF1A1A2E; // fallback
@@ -847,9 +847,7 @@ public class ForensicsInsightsFragment extends Fragment {
     }
 
     private int resolveThemeColor(int attr) {
-        TypedValue tv = new TypedValue();
-        requireContext().getTheme().resolveAttribute(attr, tv, true);
-        return tv.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
     }
 
     private int dpToPx(int dp) {

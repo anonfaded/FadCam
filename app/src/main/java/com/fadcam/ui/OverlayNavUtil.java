@@ -5,7 +5,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.widget.ViewPager2;
 import com.fadcam.R;
-import com.fadcam.MainActivity;
 
 /**
  * OverlayNavUtil
@@ -50,10 +49,8 @@ public final class OverlayNavUtil {
             if(sameInstance){
                 container.setVisibility(View.GONE);
                 container.setAlpha(1f);
-                if(activity instanceof MainActivity){
-                    if(activity.getSupportFragmentManager().getBackStackEntryCount()>0){
-                        activity.getSupportFragmentManager().popBackStack();
-                    }
+                if(activity.getSupportFragmentManager().getBackStackEntryCount()>0){
+                    activity.getSupportFragmentManager().popBackStack();
                 }
             } else {
                 // A new overlay was shown during animation; keep container visible and do not pop.

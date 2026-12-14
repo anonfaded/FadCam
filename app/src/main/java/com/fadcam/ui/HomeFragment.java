@@ -99,6 +99,7 @@ import com.fadcam.pro.ProReminderManager;
 import com.fadcam.pro.ProReminderNotification;
 import com.fadcam.ui.helpers.HomeFragmentHelper;
 import com.fadcam.ui.components.ModeSwitcherComponent;
+import com.fadcam.ui.widgets.PreviewAvatarController;
 import com.fadcam.utils.DebouncedRunnable;
 import com.fadcam.utils.DeviceHelper;
 import com.fadcam.utils.ServiceStartPolicy;
@@ -339,7 +340,7 @@ public class HomeFragment extends BaseFragment {
     private View btnQuickMuteAudio;
     private View btnQuickTimer;
     private TextView tvQuickTimerValue;
-    private TextView ivQuickMuteIcon;
+    private View ivQuickMuteIcon;
     private TextView tvQuickMuteLabel;
     private boolean quickAudioMuted = false;
 
@@ -380,6 +381,7 @@ public class HomeFragment extends BaseFragment {
     private Runnable homeBlinkRunnable;
     private final Random homeBlinkRandom = new Random();
     private boolean homeAvatarLastEnabled = false;
+    private PreviewAvatarController avatarController;
     /**
      * True while MainActivity's splash overlay owns the avatar view. The Home
      * avatar stays INVISIBLE and its idle animations are suppressed until the
@@ -4323,10 +4325,7 @@ public class HomeFragment extends BaseFragment {
                         if (tileExp != null) {
                             // Show orange tint if AE locked or exposure compensation is not at 0
                             if (aeLocked || currentEvIndex != 0) {
-                                int orange = getResources().getColor(
-                                    R.color.orange_accent,
-                                    requireContext().getTheme()
-                                );
+                                int orange = resolveThemeColor(R.attr.fadStatusWarning);
                                 tileExp.setTextColor(orange);
                             } else {
                                 tileExp.setTextColor(
@@ -4384,10 +4383,7 @@ public class HomeFragment extends BaseFragment {
                             // theme)-----------
                             // TextView Material Icons font handling with textColor
                             if (aeLocked || currentEvIndex != 0) {
-                                int orange = getResources().getColor(
-                                    R.color.orange_accent,
-                                    requireContext().getTheme()
-                                );
+                                int orange = resolveThemeColor(R.attr.fadStatusWarning);
                                 tileExp.setTextColor(orange);
                                 FLog.d(
                                     TAG,
@@ -4516,10 +4512,7 @@ public class HomeFragment extends BaseFragment {
                                     if (Math.abs(zoomRatio - 1.0f) > 0.01f) {
                                         // Not at 1.0x default
                                         tileZoom.setTextColor(
-                                            ContextCompat.getColor(
-                                                requireContext(),
-                                                R.color.orange_accent
-                                            )
+                                            resolveThemeColor(R.attr.fadStatusWarning)
                                         );
                                     } else {
                                         tileZoom.setTextColor(
@@ -4644,7 +4637,7 @@ public class HomeFragment extends BaseFragment {
         CardView cardPreview = view.findViewById(R.id.cardPreview);
 
         if (cardPreview != null) {
-            cardPreview.setCardBackgroundColor(android.graphics.Color.BLACK);
+            cardPreview.setCardBackgroundColor(resolveThemeColor(R.attr.fadCameraCanvas));
         }
 
         setupStatsCardNavigation(view);
@@ -4725,6 +4718,10 @@ public class HomeFragment extends BaseFragment {
 
         resetTimers();
         updateClock();
+        // Re-apply once after the re-attached landscape view has been laid out.
+        // Rotation detaches/re-attaches the fragment, which can cancel the first
+        // AnimatedTextView slot animation and leave the clock text empty.
+        view.post(this::updateClock);
         // Defer non-essential I/O/DB work until after the first frame so the
         // cold-start frame is not blocked (cache-hit paths make these no-ops
         // on subsequent launches).
@@ -4823,9 +4820,7 @@ public class HomeFragment extends BaseFragment {
     }
 
     private int resolveThemeColor(int attr) {
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        requireContext().getTheme().resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
     }
 
     /**
@@ -5373,6 +5368,14 @@ public class HomeFragment extends BaseFragment {
             isDualRecordingActive = false;
         }
 
+        // Do not flip the button to Stop before permission preflight: otherwise a
+        // missing camera/mic permission leaves the UI showing an active recording
+        // while the permission dialog is open.
+        if (recordingState.equals(RecordingState.NONE) && !hasRecordingPermissions()) {
+            showRecordingPermissionsDialog();
+            return;
+        }
+
         // Temporarily disable button to prevent rapid toggles
         buttonStartStop.setEnabled(false);
 
@@ -5656,9 +5659,25 @@ public class HomeFragment extends BaseFragment {
         }
     }
 
+    /** Camera and microphone are mandatory; storage is mandatory on pre-scoped-storage builds. */
+    private boolean hasRecordingPermissions() {
+        Context context = getContext();
+        return context != null && com.fadcam.util.RecordingPermissions.has(context);
+    }
+
+    private void showRecordingPermissionsDialog() {
+        if (!isAdded() || getActivity() == null) return;
+        com.fadcam.util.RecordingPermissions.showDialog(requireActivity());
+    }
+
     private void startRecording() {
         if (getContext() == null) {
             FLog.e(TAG, "Context is null, cannot start recording.");
+            return;
+        }
+        if (!hasRecordingPermissions()) {
+            FLog.w(TAG, "startRecording blocked: missing camera/audio permission");
+            showRecordingPermissionsDialog();
             return;
         }
         if (!ensureRecordingHardwareSupported()) {
@@ -5667,7 +5686,6 @@ public class HomeFragment extends BaseFragment {
         }
         // Start vibration is fired by the recording service / start receivers —
         // not here, to avoid a double vibration.
-        // Permission checks removed; handled by onboarding
 
         // ── Dual Camera path ──────────────────────────────────────────
         CameraType selectedCam = sharedPreferencesManager.getCameraSelection();
@@ -8474,8 +8492,8 @@ public class HomeFragment extends BaseFragment {
                         tileAfStatusIcon.setTextColor(
                             afMode ==
                                 android.hardware.camera2.CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO
-                                ? android.graphics.Color.WHITE
-                                : ContextCompat.getColor(requireContext(), R.color.orange_accent)
+                                ? resolveThemeColor(R.attr.fadForegroundSecondary)
+                                : resolveThemeColor(R.attr.fadStatusWarning)
                         );
                     }
 
@@ -8518,10 +8536,7 @@ public class HomeFragment extends BaseFragment {
                     // theme)-----------
                     // Apply orange tint if AE locked or exposure compensation is not at 0
                     if (savedAeLock || savedEvIndex != 0) {
-                        int orange = getResources().getColor(
-                            R.color.orange_accent,
-                            requireContext().getTheme()
-                        );
+                        int orange = resolveThemeColor(R.attr.fadStatusWarning);
                         tileExp.setTextColor(orange);
                         // subtle scale to indicate active
                         tileExp.setScaleX(savedAeLock ? 1.05f : 1f);
@@ -8579,10 +8594,7 @@ public class HomeFragment extends BaseFragment {
                     if (Math.abs(currentZoom - 1.0f) > 0.01f) {
                         // Not at 1.0x default
                         tileZoom.setTextColor(
-                            ContextCompat.getColor(
-                                requireContext(),
-                                R.color.orange_accent
-                            )
+                            resolveThemeColor(R.attr.fadStatusWarning)
                         );
                     } else {
                         tileZoom.setTextColor(
@@ -9139,7 +9151,7 @@ public class HomeFragment extends BaseFragment {
     /** Active → functional warning, otherwise the theme primary foreground. */
     private int tileLabelColor(boolean active) {
         if (active) {
-            return ContextCompat.getColor(requireContext(), R.color.orange_accent);
+            return resolveThemeColor(R.attr.fadStatusWarning);
         }
         return resolveThemeColor(R.attr.fadForegroundPrimary);
     }
@@ -9249,7 +9261,7 @@ public class HomeFragment extends BaseFragment {
 
         if (aeLocked || currentEvIndex != 0) {
             tileExp.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.orange_accent)
+                resolveThemeColor(R.attr.fadStatusWarning)
             );
         } else {
             tileExp.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
@@ -9269,7 +9281,7 @@ public class HomeFragment extends BaseFragment {
         float currentZoom = sharedPreferencesManager.getSpecificZoomRatio(currentCamera);
         if (Math.abs(currentZoom - 1.0f) > 0.01f) {
             tileZoom.setTextColor(
-                ContextCompat.getColor(requireContext(), R.color.orange_accent)
+                resolveThemeColor(R.attr.fadStatusWarning)
             );
         } else {
             tileZoom.setTextColor(resolveThemeColor(R.attr.fadForegroundPrimary));
@@ -10786,6 +10798,13 @@ public class HomeFragment extends BaseFragment {
         tvHomeZ1 = view.findViewById(R.id.tv_home_zzz_1);
         tvHomeZ2 = view.findViewById(R.id.tv_home_zzz_2);
         tvHomeZ3 = view.findViewById(R.id.tv_home_zzz_3);
+        avatarController = new PreviewAvatarController(
+                ivPreviewAvatar,
+                view.findViewById(R.id.iv_sleep_ambiance),
+                ivWakeSun,
+                zzzHomeBadgeGroup,
+                tvHomeZ1, tvHomeZ2, tvHomeZ3,
+                this::resolveHomeDrawable);
 
         // Compact overlay handling removed: we now use PickerBottomSheetFragment for
         // controls.
@@ -10942,186 +10961,18 @@ public class HomeFragment extends BaseFragment {
      * Keeps the visual state — animations resume on next startBubbleRotation().
      */
     private void stopBubbleRotation() {
-        stopHomeBlinkLoop();
-        if (ambianceTwinkleAnim != null) { ambianceTwinkleAnim.cancel(); ambianceTwinkleAnim = null; }
-        if (ivWakeSun != null) { ivWakeSun.animate().cancel(); }
-        if (homeBreathingAnimator != null) { homeBreathingAnimator.cancel(); homeBreathingAnimator = null; }
-        if (homeAvatarFloatAnim != null) { homeAvatarFloatAnim.cancel(); homeAvatarFloatAnim = null; }
-        if (ivPreviewAvatar != null) { ivPreviewAvatar.setScaleX(1f); ivPreviewAvatar.setScaleY(1f); ivPreviewAvatar.setTranslationY(0f); }
-        for (ObjectAnimator a : homeFloatingZAnims) a.cancel();
-        homeFloatingZAnims.clear();
+        if (avatarController != null) avatarController.stop();
     }
 
     // ── Preview Avatar Animation Logic ───────────────────────────────────────
 
     /**
-     * Applies awake (enabled=true) or sleeping (enabled=false) state to the home
-     * preview avatar, mirroring the sidebar toggle behaviour.
-     *
-     * @param enabled true = awake (toggle_on_idle + blink loop)
-     * @param animate true = play transition animations; false = instant state
+     * Delegates to the shared PreviewAvatarController so Home and fullscreen use
+     * exactly the same wake/sleep/idle animation.
      */
     private void applyHomeAvatarState(boolean enabled, boolean animate) {
-        if (ivPreviewAvatar == null) return;
+        if (avatarController != null) avatarController.applyState(enabled, animate);
         homeAvatarLastEnabled = enabled;
-
-        if (enabled) {
-            stopHomeBlinkLoop();
-            stopHomeBreathing();
-            ivPreviewAvatar.setAlpha(1.0f);
-            // Cancel twinkle + animate moon out, spin sun in
-            if (ambianceTwinkleAnim != null) { ambianceTwinkleAnim.cancel(); ambianceTwinkleAnim = null; }
-            if (getView() != null) {
-                View ivAmbiance = getView().findViewById(R.id.iv_sleep_ambiance);
-                if (ivAmbiance != null) {
-                    ivAmbiance.animate().cancel();
-                    ivAmbiance.animate().alpha(0f).scaleX(0.75f).scaleY(0.75f)
-                        .setDuration(280)
-                        .setInterpolator(new android.view.animation.AccelerateInterpolator())
-                        .start();
-                }
-                if (ivWakeSun != null) {
-                    ivWakeSun.animate().cancel();
-                    ivWakeSun.setAlpha(0f);
-                    ivWakeSun.setScaleX(0.2f);
-                    ivWakeSun.setScaleY(0.2f);
-                    ivWakeSun.setRotation(-30f);
-                    ivWakeSun.animate()
-                        .alpha(1f).scaleX(1f).scaleY(1f).rotation(0f)
-                        .setDuration(520)
-                        .setInterpolator(new android.view.animation.OvershootInterpolator(1.5f))
-                        .start();
-                }
-            }
-            // Hide zzz
-            if (zzzHomeBadgeGroup != null) {
-                if (animate && zzzHomeBadgeGroup.getVisibility() == View.VISIBLE) {
-                    zzzHomeBadgeGroup.animate().alpha(0f).setDuration(180).withEndAction(() -> {
-                        zzzHomeBadgeGroup.setVisibility(View.GONE);
-                        zzzHomeBadgeGroup.setAlpha(1f);
-                        resetHomeZLetters();
-                    }).start();
-                } else {
-                    zzzHomeBadgeGroup.setVisibility(View.GONE);
-                    resetHomeZLetters();
-                }
-            }
-            if (animate) {
-                // Wake-up AVD → idle + blink
-                ivPreviewAvatar.setImageResource(resolveHomeDrawable(RES_WAKE));
-                // Post-delay ensures drawable is fully loaded before animation starts
-                ivPreviewAvatar.post(() -> {
-                    android.graphics.drawable.Drawable d = ivPreviewAvatar.getDrawable();
-                    if (d instanceof android.graphics.drawable.Animatable2) {
-                        ((android.graphics.drawable.Animatable2) d).clearAnimationCallbacks();
-                        ((android.graphics.drawable.Animatable2) d).registerAnimationCallback(
-                            new android.graphics.drawable.Animatable2.AnimationCallback() {
-                                @Override public void onAnimationEnd(android.graphics.drawable.Drawable drawable) {
-                                    if (ivPreviewAvatar != null && ivPreviewAvatar.isAttachedToWindow()) {
-                                        ivPreviewAvatar.setImageResource(resolveHomeDrawable(RES_IDLE));
-                                        startHomeBlinkLoop();
-                                    }
-                                }
-                            });
-                        ((android.graphics.drawable.Animatable2) d).start();
-                    } else if (d instanceof android.graphics.drawable.Animatable) {
-                        ((android.graphics.drawable.Animatable) d).start();
-                        ivPreviewAvatar.postDelayed(() -> {
-                            if (ivPreviewAvatar != null && ivPreviewAvatar.isAttachedToWindow()) {
-                                ivPreviewAvatar.setImageResource(resolveHomeDrawable(RES_IDLE));
-                                startHomeBlinkLoop();
-                            }
-                        }, 480);
-                    }
-                });
-            } else {
-                ivPreviewAvatar.setImageResource(resolveHomeDrawable(RES_IDLE));
-                startHomeBlinkLoop();
-            }
-
-        } else {
-            stopHomeBlinkLoop();
-            // NOTE: startHomeBreathing() is intentionally NOT called here.
-            // It is called inside afterOff (after the sleep AVD finishes) so the breathing
-            // alpha-pulse does not immediately dim the avatar and mask the sleep animation.
-            // Sun fades out (if visible), moon rises back in with slow twinkle
-            if (getView() != null) {
-                View ivAmbiance = getView().findViewById(R.id.iv_sleep_ambiance);
-                // Dismiss sun
-                if (ivWakeSun != null && ivWakeSun.getAlpha() > 0.02f) {
-                    ivWakeSun.animate().cancel();
-                    ivWakeSun.animate().alpha(0f).scaleX(0.4f).scaleY(0.4f).rotation(20f)
-                        .setDuration(220)
-                        .setInterpolator(new android.view.animation.AccelerateInterpolator())
-                        .start();
-                }
-                // Moon rises back in (or starts twinkle directly if already visible)
-                if (ivAmbiance != null) {
-                    ivAmbiance.animate().cancel();
-                    if (ivAmbiance.getAlpha() < 0.1f) {
-                        // Was hidden by wake animation — animate back in
-                        ivAmbiance.setScaleX(0.8f);
-                        ivAmbiance.setScaleY(0.8f);
-                        ivAmbiance.animate().alpha(0.55f).scaleX(1f).scaleY(1f)
-                            .setDuration(380)
-                            .setInterpolator(new android.view.animation.DecelerateInterpolator(1.2f))
-                            .withEndAction(() -> {
-                                if (!isAdded() || getView() == null || ivAmbiance.getAlpha() < 0.1f) return;
-                                if (ambianceTwinkleAnim != null) ambianceTwinkleAnim.cancel();
-                                ambianceTwinkleAnim = ObjectAnimator.ofFloat(ivAmbiance, "alpha", 0.55f, 1.0f);
-                                ambianceTwinkleAnim.setDuration(3500);
-                                ambianceTwinkleAnim.setRepeatCount(ObjectAnimator.INFINITE);
-                                ambianceTwinkleAnim.setRepeatMode(ObjectAnimator.REVERSE);
-                                ambianceTwinkleAnim.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-                                ambianceTwinkleAnim.start();
-                            }).start();
-                    } else {
-                        // Already visible — reset scale and just start twinkle
-                        ivAmbiance.setScaleX(1f);
-                        ivAmbiance.setScaleY(1f);
-                        if (ambianceTwinkleAnim != null) ambianceTwinkleAnim.cancel();
-                        ambianceTwinkleAnim = ObjectAnimator.ofFloat(ivAmbiance, "alpha", 0.55f, 1.0f);
-                        ambianceTwinkleAnim.setDuration(3500);
-                        ambianceTwinkleAnim.setRepeatCount(ObjectAnimator.INFINITE);
-                        ambianceTwinkleAnim.setRepeatMode(ObjectAnimator.REVERSE);
-                        ambianceTwinkleAnim.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-                        ambianceTwinkleAnim.start();
-                    }
-                }
-            }
-
-            if (animate) {
-                ivPreviewAvatar.setAlpha(1f); // ensure full brightness before sleep AVD plays
-                ivPreviewAvatar.setImageResource(resolveHomeDrawable(RES_SLEEP));
-                // Post-delay ensures drawable is fully loaded before animation starts
-                ivPreviewAvatar.post(() -> {
-                    android.graphics.drawable.Drawable d = ivPreviewAvatar.getDrawable();
-                    Runnable afterOff = () -> {
-                        if (ivPreviewAvatar == null || !ivPreviewAvatar.isAttachedToWindow()) return;
-                        ivPreviewAvatar.setImageResource(R.drawable.toggle_off);
-                        startHomeBreathing(); // start breathing AFTER animation completes
-                        showHomeZzzLetters(true);
-                    };
-                    if (d instanceof android.graphics.drawable.Animatable2) {
-                        ((android.graphics.drawable.Animatable2) d).clearAnimationCallbacks();
-                        ((android.graphics.drawable.Animatable2) d).registerAnimationCallback(
-                            new android.graphics.drawable.Animatable2.AnimationCallback() {
-                                @Override public void onAnimationEnd(android.graphics.drawable.Drawable drawable) { afterOff.run(); }
-                            });
-                        ((android.graphics.drawable.Animatable2) d).start();
-                    } else if (d instanceof android.graphics.drawable.Animatable) {
-                        ((android.graphics.drawable.Animatable) d).start();
-                        ivPreviewAvatar.postDelayed(afterOff, 480);
-                    } else {
-                        afterOff.run();
-                    }
-                });
-            } else {
-                ivPreviewAvatar.setImageResource(R.drawable.toggle_off);
-                startHomeBreathing();
-                showHomeZzzLetters(false);
-            }
-        }
     }
 
     private void showHomeZzzLetters(boolean animate) {
@@ -11523,7 +11374,18 @@ public class HomeFragment extends BaseFragment {
     private void updateQuickMuteUi() {
         if (btnQuickMuteAudio == null) return;
         if (ivQuickMuteIcon != null) {
-            ivQuickMuteIcon.setText(quickAudioMuted ? "mic_off" : "mic");
+            int plateInk = resolveThemeColor(quickAudioMuted
+                    ? R.attr.fadStatusError : R.attr.fadStatusSuccess);
+            if (ivQuickMuteIcon instanceof TextView) {
+                TextView muteText = (TextView) ivQuickMuteIcon;
+                muteText.setText(quickAudioMuted ? "mic_off" : "mic");
+                muteText.setTextColor(plateInk);
+            } else if (ivQuickMuteIcon instanceof ImageView) {
+                ImageView muteImage = (ImageView) ivQuickMuteIcon;
+                muteImage.setImageResource(quickAudioMuted
+                        ? R.drawable.ic_mic_off : R.drawable.ic_mic_on);
+                muteImage.setColorFilter(plateInk);
+            }
             ivQuickMuteIcon.setBackgroundResource(quickAudioMuted
                     ? R.drawable.quick_action_plate_red
                     : R.drawable.quick_action_plate_green);
@@ -12423,7 +12285,7 @@ public class HomeFragment extends BaseFragment {
         if (followTheme) {
             backgroundColor = resolveThemeColor(R.attr.fadClockBackground);
             clockColor = resolveThemeColor(R.attr.fadClockForeground);
-            supportingColor = resolveThemeColor(R.attr.fadForegroundSecondary);
+            supportingColor = resolveThemeColor(R.attr.fadClockSecondary);
         } else {
             try {
                 backgroundColor = Color.parseColor(colorHex);
@@ -12865,14 +12727,19 @@ public class HomeFragment extends BaseFragment {
             }
             applyLandscapeFoldConstraints(folded);
             if (ivCardRailToggleLandscape != null) {
+                // Landscape uses the portrait single chevron, but its axis is
+                // horizontal: rotated 90deg the down-chevron points left (folded,
+                // inviting the rail back in), and 270deg points right (unfolded,
+                // like the old double chevron used by this rail).
+                float landscapeRotation = folded ? 90f : 270f;
                 ivCardRailToggleLandscape.animate().cancel();
                 if (animate) {
                     ivCardRailToggleLandscape.animate()
-                            .rotation(folded ? 0f : 180f)
+                            .rotation(landscapeRotation)
                             .setDuration(220)
                             .start();
                 } else {
-                    ivCardRailToggleLandscape.setRotation(folded ? 0f : 180f);
+                    ivCardRailToggleLandscape.setRotation(landscapeRotation);
                 }
             }
             if (cardRailToggleLandscape != null) {

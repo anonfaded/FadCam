@@ -138,7 +138,7 @@
                     android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    app:tint="@android:color/white"
+                    app:tint="?attr/fadOnAccent"
                     android:visibility="invisible" />
             </FrameLayout>
         </FrameLayout>
@@ -355,8 +355,8 @@
                 android:layout_weight="1"
                 android:text="@string/universal_delete"
                 app:cornerRadius="@dimen/fad_corner_radius"
-                android:textColor="@color/colorError"
-                app:strokeColor="@color/colorError"
+                android:textColor="?attr/fadStatusError"
+                app:strokeColor="?attr/fadStatusError"
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"/>
 
@@ -368,7 +368,7 @@
                 android:layout_weight="1"
                 android:text="@string/trash_button_empty_all_action"
                 app:cornerRadius="@dimen/fad_corner_radius"
-                android:textColor="@color/colorError"
+                android:textColor="?attr/fadStatusError"
                 android:layout_marginStart="4dp"/>
         </LinearLayout>
     </LinearLayout>

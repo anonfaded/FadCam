@@ -1586,19 +1586,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="streaming_mode_link_required">Συνδέστε τη συσκευή για ενεργοποίηση</string>
     <string name="streaming_mode_helper">Επιλέξτε πώς θέλετε να κάνετε ροή της κάμεράς σας</string>
     <!-- Fullscreen Preview -->
-    <string name="fullscreen_preview_enter">Προεπισκόπηση FadCam</string>
     <string name="fullscreen_preview_close">Κλείσιμο πλήρους οθόνης</string>
     <string name="fullscreen_preview_not_recording">Ξεκινήστε πρώτα εγγραφή για χρήση προεπισκόπησης πλήρους οθόνης</string>
-    <string name="fullscreen_focus_on">Εστίαση: ON</string>
-    <string name="fullscreen_focus_off">Εστίαση: OFF</string>
-    <string name="fullscreen_camera_switch">Εναλλαγή κάμερας</string>
-    <string name="fullscreen_torch">Φακός</string>
-    <string name="fullscreen_focus_toggle">Εναλλαγή εστίασης</string>
-    <string name="fullscreen_label_switch">Εναλλαγή</string>
-    <string name="fullscreen_label_mirror">Αναστροφή Βίντεο</string>
-    <string name="fullscreen_label_torch">Φακός</string>
-    <string name="fullscreen_label_shot">Λήψη</string>
-    <string name="front_video_mirror_enable">Ενεργοποίηση αναστροφής μπροστινού βίντεο</string>
+<string name="front_video_mirror_enable">Ενεργοποίηση αναστροφής μπροστινού βίντεο</string>
     <string name="front_video_mirror_disable">Απενεργοποίηση αναστροφής μπροστινού βίντεο</string>
     <string name="preview_dual_not_supported">Η προεπισκόπηση λειτουργεί μόνο σε μπροστινές/πίσω κάμερες</string>
     <string name="preview_enable_hint">Κρατήστε για ενεργοποίηση κάμερας</string>
@@ -2515,6 +2505,9 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="permissions_description">Το FadCam χρειάζεται λίγες άδειες για να εγγράφει και να αποθηκεύει τα βίντεό σας.</string>
     <string name="grant_permissions">Χορήγηση αδειών</string>
     <string name="permissions_note">Πρέπει να χορηγήσετε όλες τις άδειες για να συνεχίσετε.</string>
+    <string name="recording_permissions_required_title">Απαιτούνται άδειες</string>
+    <string name="recording_permissions_required_message">Το FadCam χρειάζεται πρόσβαση στην κάμερα και το μικρόφωνο για να ξεκινήσει την εγγραφή. Ανοίξτε τις άδειες της εφαρμογής, επιτρέψτε την Κάμερα και το Μικρόφωνο και, στη συνέχεια, επιστρέψτε και δοκιμάστε ξανά.</string>
+    <string name="recording_permissions_open_settings">Άνοιγμα αδειών</string>
     <string name="permissions_granted">Όλες οι άδειες χορηγήθηκαν. Είστε έτοιμοι!</string>
     <string name="disable_battery_optimization">Απενεργοποίηση βελτιστοποίησης μπαταρίας</string>
     <string name="battery_optimization_disabled">Η βελτιστοποίηση μπαταρίας απενεργοποιήθηκε</string>

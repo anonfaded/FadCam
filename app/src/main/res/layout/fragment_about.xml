@@ -109,9 +109,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            app:cardBackgroundColor="?attr/colorDialog"
-            app:cardCornerRadius="8dp"
-            app:strokeColor="?attr/fadAccent" >
+            app:cardBackgroundColor="?attr/fadSurfaceElevated"
+            app:cardCornerRadius="8dp">
 
             <TextView
                 android:id="@+id/fadsec_info_text"
@@ -134,11 +133,9 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            app:cardBackgroundColor="?attr/colorDialog"
+            app:cardBackgroundColor="?attr/fadSurfaceElevated"
             app:cardCornerRadius="@dimen/fad_corner_radius"
-            app:cardElevation="0dp"
-            app:strokeColor="?attr/fadAccent"
-            app:strokeWidth="1dp">
+            app:cardElevation="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -201,9 +198,9 @@
             android:layout_marginTop="32dp"
             android:text="@string/view_source_code"
             app:icon="@drawable/ic_github"
-            app:backgroundTint="?attr/colorDialog"
+            app:backgroundTint="?attr/fadSurfaceElevated"
             android:textColor="?attr/fadForegroundPrimary"
-            app:strokeColor="?attr/fadAccent"
+            app:strokeColor="?attr/fadBorder"
             app:iconTint="?attr/fadForegroundPrimary"/>
 
         <com.google.android.material.button.MaterialButton
@@ -214,10 +211,10 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:text="@string/support_on_patreon"
-            android:textColor="?attr/fadForegroundPrimary"
-            app:backgroundTint="?attr/colorButton"
+            android:textColor="?attr/fadOnAccent"
+            app:backgroundTint="?attr/fadAccent"
             app:icon="@drawable/ic_patreon"
-            app:iconTint="?attr/fadForegroundPrimary"/>
+            app:iconTint="?attr/fadOnAccent"/>
 
         <TextView
             android:layout_width="wrap_content"
@@ -262,10 +259,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            app:cardBackgroundColor="?attr/colorDialog"
+            app:cardBackgroundColor="?attr/fadSurfaceElevated"
             app:cardCornerRadius="8dp"
-            android:paddingBottom="1dp"
-            app:strokeColor="?attr/fadAccent">
+            android:paddingBottom="1dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -292,7 +288,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_arrow_down"
-                        app:tint="?attr/colorButton" />
+                        app:tint="?attr/fadForegroundSecondary" />
                 </LinearLayout>
                 <TextView
                     android:id="@+id/privacy_info_content"

@@ -86,7 +86,7 @@
         android:layout_height="15dp"
         android:layout_marginStart="5dp"
         android:src="@drawable/ic_check"
-        app:tint="@color/green"
+        app:tint="?attr/fadStatusSuccess"
         android:visibility="gone"
         android:importantForAccessibility="no" />
 

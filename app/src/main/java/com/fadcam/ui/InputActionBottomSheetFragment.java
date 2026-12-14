@@ -26,6 +26,13 @@ import org.json.JSONObject;
  */
 public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
 
+    private int dialogThemeRes = R.style.CustomBottomSheetDialogTheme;
+
+    public void setDialogThemeRes(int themeRes) {
+        this.dialogThemeRes = themeRes;
+    }
+
+
     private static final String ARG_MODE = "mode";
     private static final String ARG_TITLE = "title";
     private static final String ARG_JSON = "json";
@@ -575,7 +582,7 @@ public class InputActionBottomSheetFragment extends BottomSheetDialogFragment {
 
     @Override
     public int getTheme() {
-        return R.style.CustomBottomSheetDialogTheme;
+        return dialogThemeRes;
     }
 
     @Override

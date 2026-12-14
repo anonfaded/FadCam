@@ -1337,6 +1337,9 @@
     <string name="permissions_description">FadCam needs a few permissions to record and save your videos.</string>
     <string name="grant_permissions">Grant Permissions</string>
     <string name="permissions_note">You must grant all permissions to continue.</string>
+    <string name="recording_permissions_required_title">Permissions required</string>
+    <string name="recording_permissions_required_message">FadCam needs camera and microphone access before it can start recording. Open app permissions, allow Camera and Microphone, then return and try again.</string>
+    <string name="recording_permissions_open_settings">Open permissions</string>
     <string name="permissions_granted">All permissions granted. You\'re good to go!</string>
 
 
@@ -1982,21 +1985,19 @@
     <string name="streaming_mode_helper">Choose how you want to stream your camera</string>
 
     <!-- Fullscreen Preview -->
-    <string name="fullscreen_preview_enter">FadCam Preview</string>
     <string name="fullscreen_preview_close">Close fullscreen</string>
     <string name="fullscreen_preview_not_recording">Start recording first to use fullscreen preview</string>
-    <string name="fullscreen_focus_on">Focus: ON</string>
-    <string name="fullscreen_focus_off">Focus: OFF</string>
-    <string name="fullscreen_camera_switch">Switch camera</string>
-    <string name="fullscreen_torch">Torch</string>
-    <string name="fullscreen_focus_toggle">Tap focus toggle</string>
-    <string name="fullscreen_label_switch">Switch</string>
-    <string name="fullscreen_label_mirror">Flip Video</string>
-    <string name="fullscreen_label_torch">Torch</string>
-    <string name="fullscreen_label_shot">Shot</string>
-    <string name="fullscreen_label_af" translatable="false">AF</string>
-    <string name="fullscreen_label_exposure" translatable="false">EV</string>
-    <string name="fullscreen_label_zoom" translatable="false">Zoom</string>
+<string name="fullscreen_label_exposure" translatable="false">EV</string>
+<string name="fullscreen_label_mirror">Mirror</string>
+<string name="fullscreen_immersive_enter">Enter immersive preview</string>
+    <string name="fullscreen_immersive_exit">Exit immersive preview</string>
+    <string name="fullscreen_tap_to_show_controls">Tap to show controls</string>
+    <string name="fullscreen_record_badge">Recording</string>
+    <string name="fullscreen_paused_badge">Paused</string>
+    <string name="fullscreen_label_focus">Focus</string>
+    <string name="fullscreen_audio_unavailable">Audio recording is disabled in settings</string>
+    <string name="fullscreen_feature_unavailable">Not supported by this camera</string>
+    <string name="fullscreen_camera_details">Camera setting: %1$s</string>
     <string name="front_video_mirror_enable">Enable front video flip</string>
     <string name="front_video_mirror_disable">Disable front video flip</string>
     <string name="preview_dual_not_supported">Preview-only works on front/back cameras only</string>

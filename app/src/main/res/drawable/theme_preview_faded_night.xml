@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Static miniature palette preview used by Appearance. No live layouts are inflated. -->
+<!-- Static miniature palette preview used by Appearance. Generated from the canonical
+     palette values; keep in sync with colors_semantic.xml (validated by ThemePreviewTest). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
@@ -10,7 +11,7 @@
     </item>
     <item android:left="4dp" android:top="5dp" android:right="16dp" android:bottom="5dp">
         <shape android:shape="rectangle">
-            <solid android:color="#121212" />
+            <solid android:color="#101010" />
             <corners android:radius="4dp" />
         </shape>
     </item>

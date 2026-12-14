@@ -1879,33 +1879,21 @@
 <!-- front_video_mirror_enable -->
 <string name="front_video_mirror_enable">启用前置视频翻转</string>
 
-<!-- fullscreen_camera_switch -->
-<string name="fullscreen_camera_switch">切换摄像头</string>
-
 <!-- fullscreen_focus_off -->
-<string name="fullscreen_focus_off">对焦：关</string>
 
 <!-- fullscreen_focus_on -->
-<string name="fullscreen_focus_on">对焦：开</string>
 
 <!-- fullscreen_focus_toggle -->
-<string name="fullscreen_focus_toggle">点击切换对焦</string>
 
 <!-- fullscreen_label_af -->
 
 <!-- fullscreen_label_exposure -->
 
 <!-- fullscreen_label_mirror -->
-<string name="fullscreen_label_mirror">翻转视频</string>
 
 <!-- fullscreen_label_shot -->
-<string name="fullscreen_label_shot">拍摄</string>
 
-<!-- fullscreen_label_switch -->
-<string name="fullscreen_label_switch">切换</string>
 
-<!-- fullscreen_label_torch -->
-<string name="fullscreen_label_torch">手电筒</string>
 
 <!-- fullscreen_label_zoom -->
 
@@ -1913,14 +1901,10 @@
 <string name="fullscreen_preview_close">关闭全屏</string>
 
 <!-- fullscreen_preview_enter -->
-<string name="fullscreen_preview_enter">FadCam预览</string>
 
 <!-- fullscreen_preview_not_recording -->
 <string name="fullscreen_preview_not_recording">请先开始录制以使用全屏预览</string>
 
-
-<!-- fullscreen_torch -->
-<string name="fullscreen_torch">手电筒</string>
 
 <!-- helper_location_format -->
 <string name="helper_location_format">选择位置在水印中的显示方式：精确坐标，或通过逆地理编码（缩放级别18，建筑物级精度）获取完整地址。</string>
@@ -4258,6 +4242,9 @@
     <string name="permissions_description">FadCam 需要几项权限来录制并保存你的视频。</string>
     <string name="grant_permissions">授予权限</string>
     <string name="permissions_note">你必须授予所有权限才能继续。</string>
+    <string name="recording_permissions_required_title">需要权限</string>
+    <string name="recording_permissions_required_message">FadCam 需要相机和麦克风权限才能开始录制。请打开应用权限，允许相机和麦克风，然后返回并重试。</string>
+    <string name="recording_permissions_open_settings">打开权限</string>
     <string name="permissions_granted">已授予所有权限。你可以开始了！</string>
     <string name="disable_battery_optimization">关闭电池优化</string>
     <string name="battery_optimization_disabled">电池优化已关闭</string>

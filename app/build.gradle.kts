@@ -448,6 +448,12 @@ android {
             getByName(flavor).java.srcDir("src/full/java")
             getByName(flavor).assets.srcDir("src/full/assets")
         }
+        // Full-only JVM tests. Classes such as AssetManifest and Asset live in
+        // src/full/java, so their tests must not be compiled by Lite test variants.
+        fullOnlyDirs.forEach { flavor ->
+            getByName("test" + flavor.replaceFirstChar { it.uppercase() })
+                .java.srcDir("src/testFull/java")
+        }
     }
 
     configurations.configureEach {

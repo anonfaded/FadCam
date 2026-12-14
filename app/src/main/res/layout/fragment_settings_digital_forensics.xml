@@ -89,7 +89,7 @@
                     android:layout_height="20dp"
                     android:layout_marginEnd="10dp"
                     android:src="@drawable/ic_notifications"
-                    app:tint="#FFE082" />
+                    app:tint="?attr/fadStatusWarning" />
 
                 <TextView
                     android:id="@+id/text_motion_lab_dependency"

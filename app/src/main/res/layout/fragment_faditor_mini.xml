@@ -47,7 +47,7 @@
                 android:text="@string/nav_faditor_mini"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:textColor="?attr/fadForegroundPrimary"
+                android:textColor="@android:color/white"
                 android:gravity="start|center_vertical"
                 android:textAlignment="viewStart" />
 
@@ -59,7 +59,7 @@
                 android:contentDescription="@string/video_menu_info"
                 android:padding="2dp"
                 android:src="@drawable/ic_info"
-                app:tint="?attr/fadForegroundPrimary" />
+                app:tint="@android:color/white" />
         </LinearLayout>
 
         <!-- Host for the missing-engine notice. Sits inside the header, directly under the

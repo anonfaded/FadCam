@@ -72,7 +72,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/materialicons"
             android:text="shield"
-            android:textColor="#80FFFFFF"
+            android:textColor="?attr/fadForegroundTertiary"
             android:textSize="48sp" />
 
         <TextView
@@ -81,7 +81,7 @@
             android:layout_marginTop="12dp"
             android:gravity="center"
             android:text="@string/intel_no_data"
-            android:textColor="@android:color/darker_gray"
+            android:textColor="?attr/fadForegroundTertiary"
             android:textSize="14sp" />
     </LinearLayout>
 
@@ -112,7 +112,7 @@
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.12"
                 android:textAllCaps="true"
-                android:textColor="@android:color/darker_gray"
+                android:textColor="?attr/fadForegroundTertiary"
                 android:textSize="11sp" />
 
             <!-- Time range selector — chip dock -->
@@ -204,7 +204,7 @@
                     android:letterSpacing="0.15"
                     android:text="@string/intel_total_detections"
                     android:textAllCaps="true"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundTertiary"
                     android:textSize="11sp" />
 
                 <TextView
@@ -212,7 +212,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textColor="#66FFFFFF"
+                    android:textColor="?attr/fadForegroundTertiary"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -270,7 +270,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -317,7 +317,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/materialicons"
                             android:text="person"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="24sp" />
 
                         <TextView
@@ -336,7 +336,7 @@
                             android:letterSpacing="0.1"
                             android:text="@string/intel_personnel"
                             android:textAllCaps="true"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="9sp" />
                     </LinearLayout>
 
@@ -355,7 +355,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/materialicons"
                             android:text="directions_car"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="24sp" />
 
                         <TextView
@@ -374,7 +374,7 @@
                             android:letterSpacing="0.1"
                             android:text="@string/intel_vehicles"
                             android:textAllCaps="true"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="9sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -400,7 +400,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/materialicons"
                             android:text="pets"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="24sp" />
 
                         <TextView
@@ -419,7 +419,7 @@
                             android:letterSpacing="0.1"
                             android:text="@string/intel_animals"
                             android:textAllCaps="true"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="9sp" />
                     </LinearLayout>
 
@@ -438,7 +438,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/materialicons"
                             android:text="category"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="24sp" />
 
                         <TextView
@@ -457,7 +457,7 @@
                             android:letterSpacing="0.1"
                             android:text="@string/intel_objects"
                             android:textAllCaps="true"
-                            android:textColor="@android:color/darker_gray"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="9sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -489,7 +489,7 @@
                     android:id="@+id/text_peak_info"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundTertiary"
                     android:textSize="11sp"
                     android:textStyle="italic" />
 
@@ -514,7 +514,7 @@
                         android:layout_weight="1"
                         android:text="12a"
                         android:textAlignment="viewStart"
-                        android:textColor="#66FFFFFF"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="9sp" />
 
                     <TextView
@@ -523,7 +523,7 @@
                         android:layout_weight="1"
                         android:text="6a"
                         android:textAlignment="center"
-                        android:textColor="#66FFFFFF"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="9sp" />
 
                     <TextView
@@ -532,7 +532,7 @@
                         android:layout_weight="1"
                         android:text="12p"
                         android:textAlignment="center"
-                        android:textColor="#66FFFFFF"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="9sp" />
 
                     <TextView
@@ -541,7 +541,7 @@
                         android:layout_weight="1"
                         android:text="6p"
                         android:textAlignment="center"
-                        android:textColor="#66FFFFFF"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="9sp" />
 
                     <TextView
@@ -550,7 +550,7 @@
                         android:layout_weight="1"
                         android:text="11p"
                         android:textAlignment="viewEnd"
-                        android:textColor="#66FFFFFF"
+                        android:textColor="?attr/fadForegroundTertiary"
                         android:textSize="9sp" />
                 </LinearLayout>
 
@@ -569,7 +569,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="@string/intel_tap_bar_hint"
-                    android:textColor="#66FFFFFF"
+                    android:textColor="?attr/fadForegroundTertiary"
                     android:textSize="10sp"
                     android:textStyle="italic" />
             </LinearLayout>
@@ -601,7 +601,7 @@
                     android:paddingStart="4dp"
                     android:paddingBottom="6dp"
                     android:text="@string/intel_zone_desc_v2"
-                    android:textColor="@android:color/darker_gray"
+                    android:textColor="?attr/fadForegroundTertiary"
                     android:textSize="10sp" />
 
                 <!-- Row 1: NW  N  NE -->
@@ -622,7 +622,7 @@
                             android:layout_gravity="top|start"
                             android:padding="4dp"
                             android:text="↖"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_nw"
@@ -646,7 +646,7 @@
                             android:layout_gravity="top|center_horizontal"
                             android:padding="4dp"
                             android:text="↑"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_n"
@@ -670,7 +670,7 @@
                             android:layout_gravity="top|end"
                             android:padding="4dp"
                             android:text="↗"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_ne"
@@ -701,7 +701,7 @@
                             android:layout_gravity="center_vertical|start"
                             android:padding="4dp"
                             android:text="←"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_w"
@@ -725,7 +725,7 @@
                             android:layout_gravity="top|center_horizontal"
                             android:padding="4dp"
                             android:text="●"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_c"
@@ -749,7 +749,7 @@
                             android:layout_gravity="center_vertical|end"
                             android:padding="4dp"
                             android:text="→"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_e"
@@ -780,7 +780,7 @@
                             android:layout_gravity="bottom|start"
                             android:padding="4dp"
                             android:text="↙"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_sw"
@@ -804,7 +804,7 @@
                             android:layout_gravity="bottom|center_horizontal"
                             android:padding="4dp"
                             android:text="↓"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_s"
@@ -828,7 +828,7 @@
                             android:layout_gravity="bottom|end"
                             android:padding="4dp"
                             android:text="↘"
-                            android:textColor="#66FFFFFF"
+                            android:textColor="?attr/fadForegroundTertiary"
                             android:textSize="8sp" />
                         <TextView
                             android:id="@+id/zone_count_se"

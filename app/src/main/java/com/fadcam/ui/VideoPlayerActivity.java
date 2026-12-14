@@ -317,7 +317,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
         // Ensure the system status bar matches the header/back-button area color for
         // this activity
         try {
-            int statusBarColor = resolveThemeColor(R.attr.colorTopBar);
+            int statusBarColor = resolveThemeColor(R.attr.fadHeader);
             getWindow().clearFlags(
                 WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
             );
@@ -3079,9 +3079,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
     // method(showPlaybackSpeedPickerSheet)-----------
 
     private int resolveThemeColor(int attr) {
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        getTheme().resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(this, attr);
     }
 
 

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/danger_red_ripple">
+    android:color="?attr/fadPressedOverlay">
     <!-- Transparent item so ripple draws over content but uses the mask for clipping -->
     <item android:drawable="@android:color/transparent" />
     <mask>
         <shape android:shape="rectangle">
             <solid android:color="#FFFFFFFF" />
-            <corners android:radius="8dp" />
+            <corners android:radius="24dp" />
         </shape>
     </mask>
 </ripple>

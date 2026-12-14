@@ -834,7 +834,7 @@ public class ForensicsGalleryFragment extends Fragment {
 
     private android.text.SpannableString makeChipLabel(String label, int count) {
         android.text.SpannableString ss = new android.text.SpannableString(label + "  " + count);
-        int accent = resolveThemeColor(R.attr.colorButton);
+        int accent = resolveThemeColor(R.attr.fadAccent);
         int shade = android.graphics.Color.rgb(
                 android.graphics.Color.red(accent) + (255 - android.graphics.Color.red(accent)) / 8,
                 android.graphics.Color.green(accent) + (255 - android.graphics.Color.green(accent)) / 8,
@@ -1117,10 +1117,10 @@ public class ForensicsGalleryFragment extends Fragment {
 
     private void styleFilterChip(@Nullable Chip chip) {
         if (chip == null || getContext() == null) return;
-        int checkedBg = resolveThemeColor(R.attr.colorButton);
-        int uncheckedBg = androidx.core.graphics.ColorUtils.setAlphaComponent(checkedBg, 77);
-        int checkedText = isDarkColor(checkedBg) ? Color.WHITE : Color.BLACK;
-        int uncheckedText = Color.WHITE;
+        int checkedBg = resolveThemeColor(R.attr.fadAccent);
+        int uncheckedBg = resolveThemeColor(R.attr.fadSurfaceElevated);
+        int checkedText = resolveThemeColor(R.attr.fadOnAccent);
+        int uncheckedText = resolveThemeColor(R.attr.fadForegroundSecondary);
         int[][] states = new int[][]{ new int[]{android.R.attr.state_checked}, new int[]{} };
         chip.setChipBackgroundColor(new ColorStateList(states, new int[]{checkedBg, uncheckedBg}));
         chip.setTextColor(new ColorStateList(states, new int[]{checkedText, uncheckedText}));
@@ -1130,9 +1130,7 @@ public class ForensicsGalleryFragment extends Fragment {
     }
 
     private int resolveThemeColor(int attr) {
-        TypedValue tv = new TypedValue();
-        requireContext().getTheme().resolveAttribute(attr, tv, true);
-        return tv.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
     }
 
     private boolean isDarkColor(int color) {

@@ -13,6 +13,9 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import com.fadcam.R;
+import com.fadcam.theme.FadCamThemeRegistry;
+
 /**
  * Compact circular storage ring used in the Home storage card.
  * Progress represents AVAILABLE / TOTAL storage.
@@ -40,11 +43,11 @@ public class StorageProgressRingView extends View {
     private boolean invertColors = false;
     private float strokeWidthPx;
     private float barCornerRadiusPx;
-    private int trackColor = Color.parseColor("#66D7E4F2");
+    private int trackColor;
+    private int textColor;
     private int gradientStartColor = Color.parseColor("#7BED9F");
     private int gradientMidColor = Color.parseColor("#F7DC6F");
     private int gradientEndColor = Color.parseColor("#FF6B6B");
-    private int textColor = Color.parseColor("#EAF4FF");
     private LinearGradient barGradient;
     private LinearGradient verticalGradient;
     private int indicatorStyle = STYLE_RING;
@@ -67,6 +70,12 @@ public class StorageProgressRingView extends View {
     private void init() {
         strokeWidthPx = dpToPx(2.6f);
         barCornerRadiusPx = dpToPx(4f);
+
+        // The ring sits on themed cards. Resolve its neutral ink and track from the
+        // active theme so Snow Veil does not inherit light-on-white artwork.
+        textColor = FadCamThemeRegistry.color(getContext(), R.attr.fadForegroundPrimary);
+        int outline = FadCamThemeRegistry.color(getContext(), R.attr.fadOutline);
+        trackColor = (outline & 0x00FFFFFF) | 0x55000000;
 
         trackPaint.setStyle(Paint.Style.STROKE);
         trackPaint.setStrokeCap(Paint.Cap.BUTT);
@@ -201,11 +210,11 @@ public class StorageProgressRingView extends View {
     private void drawMicroPillBar(Canvas canvas) {
         trackPaint.setShader(null);
         trackPaint.setStyle(Paint.Style.FILL);
-        trackPaint.setColor(Color.parseColor("#7AA9B9C4"));
+        trackPaint.setColor(trackColor);
         canvas.drawRoundRect(barTrackBounds, barCornerRadiusPx, barCornerRadiusPx, trackPaint);
 
         if (progress <= 0f) {
-            drawCenterText(canvas, Color.parseColor("#F5FBFF"), dpToPx(5.1f));
+            drawCenterText(canvas, textColor, dpToPx(5.1f));
             progressPaint.setStyle(Paint.Style.STROKE);
             trackPaint.setStyle(Paint.Style.STROKE);
             return;
@@ -244,7 +253,7 @@ public class StorageProgressRingView extends View {
     private void drawVerticalBar(Canvas canvas) {
         trackPaint.setShader(null);
         trackPaint.setStyle(Paint.Style.FILL);
-        trackPaint.setColor(Color.parseColor("#7AA9B9C4"));
+        trackPaint.setColor(trackColor);
         canvas.drawRoundRect(verticalTrackBounds, barCornerRadiusPx, barCornerRadiusPx, trackPaint);
 
         if (progress > 0f) {
@@ -276,7 +285,7 @@ public class StorageProgressRingView extends View {
         progressPaint.setShader(null);
         progressPaint.setStyle(Paint.Style.STROKE);
         trackPaint.setStyle(Paint.Style.STROKE);
-        drawCenterText(canvas, progress > 0f ? resolveOverlayTextColor(gradientMidColor) : Color.parseColor("#F5FBFF"), dpToPx(4.9f));
+        drawCenterText(canvas, progress > 0f ? resolveOverlayTextColor(gradientMidColor) : textColor, dpToPx(4.9f));
     }
 
     private void drawCenterText(Canvas canvas, int color, float sizePx) {

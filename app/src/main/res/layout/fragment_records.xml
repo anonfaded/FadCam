@@ -167,7 +167,7 @@
                     android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:src="@drawable/avd_check_draw"
-                    app:tint="@android:color/white"
+                    app:tint="?attr/fadOnAccent"
                     android:importantForAccessibility="no" />
             </FrameLayout>
         </LinearLayout>
@@ -854,7 +854,7 @@
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:src="@drawable/ic_no_videos"
-            app:tint="#80FFFFFF"
+            app:tint="?attr/fadForegroundTertiary"
             android:contentDescription="@string/no_videos_found"
             android:layout_marginBottom="16dp"/>
         <TextView
@@ -863,7 +863,7 @@
             android:layout_height="wrap_content"
             android:text="@string/no_recordings_yet"
             android:textSize="18sp"
-            android:textColor="#80FFFFFF"
+            android:textColor="?attr/fadForegroundSecondary"
             android:gravity="center"/>
     </LinearLayout>
 

@@ -43,7 +43,7 @@
     <dimen name="home_controls_bottom_margin">2dp</dimen>
     <dimen name="home_avatar_size">120dp</dimen>
     <dimen name="splash_avatar_hero_size">248dp</dimen>
-    <dimen name="home_preview_stroke_width">15dp</dimen>
+    <dimen name="home_preview_stroke_width">3dp</dimen>
     <dimen name="home_preview_hint_margin_bottom">48dp</dimen>
     <dimen name="home_fold_toggle_w">48dp</dimen>
     <dimen name="home_fold_toggle_h">22dp</dimen>

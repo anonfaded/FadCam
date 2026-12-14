@@ -68,6 +68,63 @@ public final class ZoomCapabilities {
         return ratios;
     }
 
+    /**
+     * Quick-preset values for the viewfinder. Only values inside the camera's real
+     * zoom range are returned; a compact host (landscape rail) keeps at most three.
+     */
+    public static List<Float> buildQuickZoomPresets(float minZoom, float maxZoom, boolean compact) {
+        List<Float> presets = new ArrayList<>();
+        if (minZoom < 0.95f) {
+            addPreset(presets, Math.round(Math.max(0.5f, minZoom) * 10f) / 10f);
+        } else if (minZoom > 1.01f) {
+            addPreset(presets, Math.round(minZoom * 10f) / 10f);
+        }
+        if (minZoom <= 1.01f && maxZoom >= 0.99f) {
+            addPreset(presets, 1.0f);
+        }
+        if (maxZoom >= 1.95f) {
+            addPreset(presets, 2.0f);
+        }
+        if (!compact && maxZoom >= 4.95f) {
+            addPreset(presets, 5.0f);
+        }
+        if (presets.isEmpty()) {
+            addPreset(presets,
+                    Math.round(Math.max(minZoom, Math.min(maxZoom, 1.0f)) * 10f) / 10f);
+        }
+        if (compact && presets.size() > 3) {
+            return new ArrayList<>(presets.subList(0, 3));
+        }
+        return presets;
+    }
+
+    /**
+     * Adds a preset only once. A fixed 2x lens, for example, would otherwise get
+     * two identical 2x chips from the generic lens ladder.
+     */
+    private static void addPreset(List<Float> presets, float value) {
+        float rounded = Math.round(value * 100f) / 100f;
+        for (float existing : presets) {
+            if (Math.abs(existing - rounded) < 0.001f) return;
+        }
+        presets.add(rounded);
+    }
+
+    /**
+     * Widest value the viewfinder ruler should show. This intentionally follows the
+     * app's established zoom options: a back camera that supports zoom-out displays
+     * 0.5x even when the current physical lens reports a slightly higher lower bound.
+     */
+    public static float quickZoomMin(Context context, CameraType type) {
+        float hardwareMin = minZoom(context, type);
+        if (type != CameraType.FRONT
+                && hardwareMin > 0.5f
+                && hardwareMin < 1.0f) {
+            return 0.5f;
+        }
+        return hardwareMin;
+    }
+
     /** Hardware minimum for the currently selected camera, or 1.0 when unknown. */
     public static float minZoom(Context context, CameraType type) {
         CameraManager manager = manager(context);

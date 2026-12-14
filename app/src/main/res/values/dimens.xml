@@ -62,7 +62,7 @@
     <!-- Size the splash avatar is first drawn at (in the starting window / system
          splash icon) and the size SplashAvatarOverlay's first frame starts from. -->
     <dimen name="splash_avatar_start_size">74dp</dimen>
-    <dimen name="home_preview_stroke_width">6dp</dimen>
+    <dimen name="home_preview_stroke_width">2dp</dimen>
     <dimen name="home_preview_hint_margin_bottom">32dp</dimen>
     <dimen name="home_fold_toggle_w">36dp</dimen>
     <dimen name="home_fold_toggle_h">16dp</dimen>
@@ -92,6 +92,7 @@
     <dimen name="home_controls_padding_v">2dp</dimen>
     <dimen name="home_controls_margin_top">2dp</dimen>
     <dimen name="home_hero_padding_h">2dp</dimen>
+    <dimen name="home_hero_flag_margin_end">4dp</dimen>
     <dimen name="home_zzz_size_1">7sp</dimen>
     <dimen name="home_zzz_size_2">10sp</dimen>
     <dimen name="home_zzz_size_3">13sp</dimen>
@@ -126,6 +127,7 @@
     <dimen name="home_paused_title_margin">6dp</dimen>
     <dimen name="home_preview_hint_text">11sp</dimen>
     <dimen name="home_controls_title_pad_b">6dp</dimen>
+    <dimen name="home_controls_pad_b">6dp</dimen>
     <dimen name="home_quick_slot_w">36dp</dimen>
     <dimen name="home_quick_slot_bar_w">22dp</dimen>
     <dimen name="home_quick_slot_bar_h">10dp</dimen>

@@ -2,12 +2,8 @@
 <ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/fadPressedOverlay">
     <item>
         <shape android:shape="rectangle">
+            <solid android:color="?attr/fadSurfaceElevated" />
             <corners android:radius="@dimen/home_control_corner" />
-            <gradient
-                android:angle="90"
-                android:startColor="?attr/fadSurfaceRecessed"
-                android:endColor="?attr/fadSurfaceElevated" />
-            <stroke android:width="1dp" android:color="?attr/fadBorder" />
         </shape>
     </item>
 </ripple>

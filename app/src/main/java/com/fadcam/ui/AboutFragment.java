@@ -556,9 +556,7 @@ public class AboutFragment extends BaseFragment {
 
 
     private int resolveThemeColor(int attr) {
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        requireContext().getTheme().resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
     }
 
     private MaterialAlertDialogBuilder themedDialogBuilder(Context context) {

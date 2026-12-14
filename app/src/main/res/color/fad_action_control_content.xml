@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recording actions keep pure white content while enabled; the content follows
+     the dimmed disabled plate instead of staying fully bright. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#66FFFFFF" android:state_enabled="false" />
+    <item android:color="#FFFFFFFF" />
+</selector>

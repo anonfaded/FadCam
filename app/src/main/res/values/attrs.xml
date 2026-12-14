@@ -64,6 +64,13 @@
     <attr name="fadNavigationFoundation" format="color" />
     <attr name="fadNavigationForeground" format="color" />
     <attr name="fadNavigationInactive" format="color" />
+    <attr name="fadNavigationPressed" format="color" />
+    <!-- Dedicated sidebar and bottom-sheet gradients. These are intentionally separate:
+         sidebars are more prominent than sheets and must not share a three-stop picker ramp. -->
+    <attr name="fadSidebarGradientStart" format="color" />
+    <attr name="fadSidebarGradientEnd" format="color" />
+    <attr name="fadSheetGradientStart" format="color" />
+    <attr name="fadSheetGradientEnd" format="color" />
     <attr name="fadPressedOverlay" format="color" />
     <attr name="fadFocus" format="color" />
     <attr name="fadScrim" format="color" />
@@ -86,6 +93,10 @@
     <attr name="fadStatusInformationSurface" format="color" />
     <attr name="fadClockBackground" format="color" />
     <attr name="fadClockForeground" format="color" />
+    <attr name="fadClockSecondary" format="color" />
+    <!-- Selected mode-switcher segment ink. Crimson Bloom intentionally uses white on its
+         brand red even though the general on-accent role is dark there. -->
+    <attr name="fadModeSwitcherSelectedText" format="color" />
     <attr name="fadAvatarMoon" format="color" />
     <attr name="fadAvatarStars" format="color" />
     <attr name="fadAvatarSleepText" format="color" />

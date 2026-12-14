@@ -175,4 +175,9 @@ public class ClientEventLogsBottomSheet extends BottomSheetDialogFragment {
                 return 0xFF9E9E9E; // Gray
         }
     }
+    @Override
+    public int getTheme() {
+        return R.style.CustomBottomSheetDialogTheme_Remote;
+    }
+
 }

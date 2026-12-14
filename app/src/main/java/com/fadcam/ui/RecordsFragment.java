@@ -2015,11 +2015,11 @@ public class RecordsFragment extends BaseFragment implements
         // ?attr/colorTopBar in XML
         // No need to set background color programmatically
         // Apply theme to FABs
-        int colorButton = resolveThemeColor(R.attr.colorToggle);
+        int colorButton = resolveThemeColor(R.attr.fadAccent);
         if (fabDeleteSelected != null) {
             fabDeleteSelected.setBackgroundTintList(android.content.res.ColorStateList.valueOf(colorButton));
-            fabDeleteSelected.setIconTint(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
-            fabDeleteSelected.setTextColor(android.graphics.Color.WHITE);
+            fabDeleteSelected.setIconTint(android.content.res.ColorStateList.valueOf(resolveThemeColor(R.attr.fadOnAccent)));
+            fabDeleteSelected.setTextColor(resolveThemeColor(R.attr.fadOnAccent));
         }
         // RecordsFragment -----
         registerRecordingCompleteReceiver();
@@ -3378,7 +3378,7 @@ public class RecordsFragment extends BaseFragment implements
             }
             showBatchFabAnimated();
             if (filterChecklistButton != null) {
-                filterChecklistButton.setTextColor(resolveThemeColor(R.attr.colorToggle));
+                filterChecklistButton.setTextColor(resolveThemeColor(R.attr.fadAccent));
             }
             // FAB removed
             // Show left-side close button and hide more-options
@@ -4003,7 +4003,7 @@ public class RecordsFragment extends BaseFragment implements
     private void styleFilterChip(@Nullable Chip chip) {
         if (chip == null || getContext() == null) return;
         int checkedBg = resolveThemeColor(R.attr.fadAccent);
-        int checkedText = android.graphics.Color.WHITE;
+        int checkedText = resolveThemeColor(R.attr.fadOnAccent);
         int uncheckedBg = resolveThemeColor(R.attr.fadSurfaceElevated);
         int uncheckedText = resolveThemeColor(R.attr.fadForegroundSecondary);
         int border = resolveThemeColor(R.attr.fadBorder);
@@ -5481,9 +5481,7 @@ public class RecordsFragment extends BaseFragment implements
     }
 
     private int resolveThemeColor(int attr) {
-        android.util.TypedValue typedValue = new android.util.TypedValue();
-        requireContext().getTheme().resolveAttribute(attr, typedValue, true);
-        return typedValue.data;
+        return com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
     }
 
     @Override
@@ -6542,8 +6540,10 @@ public class RecordsFragment extends BaseFragment implements
             fabScrollNavigation.setVisibility(View.VISIBLE);
             // Apply dark gray background color
             try {
-                int darkGrayColor = ContextCompat.getColor(requireContext(), R.color.gray_button_filled);
-                fabScrollNavigation.setBackgroundTintList(android.content.res.ColorStateList.valueOf(darkGrayColor));
+                int scrollFabColor = resolveThemeColor(R.attr.fadSurfaceElevated);
+                fabScrollNavigation.setBackgroundTintList(android.content.res.ColorStateList.valueOf(scrollFabColor));
+                fabScrollNavigation.setImageTintList(android.content.res.ColorStateList.valueOf(
+                        resolveThemeColor(R.attr.fadForegroundPrimary)));
             } catch (Exception ignored) {
             }
             fabScrollNavigation.animate().alpha(1f).setDuration(200).start();

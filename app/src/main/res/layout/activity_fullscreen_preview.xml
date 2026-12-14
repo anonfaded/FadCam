@@ -1,54 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fullscreen camera viewfinder. The camera canvas is pure black and all chrome is
+  drawn from the theme-independent media roles so the preview keeps one neutral
+  identity under every application theme.
+-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fullscreenRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fad_media_canvas"
     android:clickable="true"
-    android:focusable="true"
-    android:background="@android:color/black">
+    android:focusable="true">
 
-    <View
-        android:id="@+id/viewFullscreenIdleMask"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@android:color/black"
-        android:clickable="false"
-        android:focusable="false"
-        android:visibility="gone" />
-
-    <!-- Avatar container with sleep/wake ambiance and animations -->
+    <!-- Idle avatar. TextureView sits above it; the avatar is only visible while
+         the preview is off, exactly as before. -->
     <FrameLayout
         android:id="@+id/fl_fullscreen_preview_avatar"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center">
 
-        <!-- Crescent moon + stars: night/stealth mood behind the sleeping avatar.
-             Shown when avatar is sleeping. -->
         <ImageView
             android:id="@+id/iv_fullscreen_sleep_ambiance"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:src="@drawable/ic_sleep_ambiance"
-            android:scaleType="fitCenter"
             android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_sleep_ambiance"
             android:visibility="visible" />
 
-        <!-- Sun wake-up ambiance: shown when avatar wakes up before preview opens.
-             Starts alpha=0; animated in by Java on state changes. -->
         <ImageView
             android:id="@+id/iv_fullscreen_wake_sun"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:src="@drawable/ic_wake_sun"
-            android:scaleType="fitCenter"
             android:alpha="0"
             android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_wake_sun"
             android:visibility="visible" />
 
-        <!-- Inner wrap-content container: avatar + eye overlay + zzz badge positioned relative to each other,
-             then centered in the full match_parent fl_fullscreen_preview_avatar. -->
         <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -59,78 +49,123 @@
                 android:layout_width="140dp"
                 android:layout_height="140dp"
                 android:layout_gravity="center"
-                android:src="@drawable/toggle_off"
+                android:contentDescription="@string/ui_preview_area"
                 android:scaleType="fitCenter"
-                android:contentDescription="@string/ui_preview_area" />
+                android:src="@drawable/toggle_off" />
 
-            <!-- Eye-color overlay: same size, sits on top of avatar.
-                 Only the eye shapes are drawn (toggle_eyes_only), tinted via SRC_IN. -->
             <ImageView
                 android:id="@+id/iv_fullscreen_preview_eye_overlay"
                 android:layout_width="140dp"
                 android:layout_height="140dp"
                 android:layout_gravity="center"
-                android:src="@drawable/toggle_eyes_only"
-                android:scaleType="fitCenter"
                 android:alpha="0"
-                android:contentDescription="@null" />
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/toggle_eyes_only" />
 
-            <!-- zzz badge: shown when preview is disabled (sleeping).
-                 layout_gravity=top|end positions it at top-right of the avatar. -->
             <LinearLayout
                 android:id="@+id/zzz_fullscreen_badge_group"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|end"
                 android:layout_marginEnd="4dp"
-                android:orientation="horizontal"
                 android:gravity="bottom"
+                android:orientation="horizontal"
                 android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tv_fullscreen_zzz_1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
                     android:tag="preserve_color"
                     android:text="z"
-                    android:textSize="9sp"
                     android:textColor="#a8d8f0"
-                    android:fontFamily="sans-serif-black"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_fullscreen_zzz_2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
                     android:tag="preserve_color"
                     android:text="Z"
-                    android:textSize="13sp"
                     android:textColor="#ceecf8"
-                    android:fontFamily="sans-serif-black"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_fullscreen_zzz_3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
                     android:tag="preserve_color"
                     android:text="Z"
-                    android:textSize="17sp"
                     android:textColor="#e8f5fd"
-                    android:fontFamily="sans-serif-black"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </FrameLayout>
     </FrameLayout>
 
-    <!-- TextureView declared AFTER avatar container so it renders ON TOP (z-order).
-         Always VISIBLE (alpha=0 when idle) so its SurfaceTexture is always created,
-         ensuring camera can start on the very first long-press. -->
     <TextureView
         android:id="@+id/fullscreenTextureView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:alpha="0" />
+
+    <!-- Gradient scrims replace boxed docks. They fade out with the controls. -->
+    <View
+        android:id="@+id/topScrim"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_camera_scrim"
+        android:rotation="180" />
+
+    <View
+        android:id="@+id/bottomScrim"
+        android:layout_width="match_parent"
+        android:layout_height="380dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_camera_scrim" />
+
+    <!-- Single, centralized touch surface. Controls sit above it, so a control
+         tap can never reach the camera-focus gesture behind it. -->
+    <View
+        android:id="@+id/previewGestureLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:focusable="false" />
+
+    <include
+        android:id="@+id/fullscreenControls"
+        layout="@layout/view_fullscreen_controls" />
+
+    <!-- Shown briefly on entering immersive mode; deliberately outside the dock
+         so it can fade independently without moving camera controls. -->
+    <TextView
+        android:id="@+id/textImmersiveHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:layout_marginBottom="112dp"
+        android:background="@drawable/bg_fullscreen_hint"
+        android:paddingStart="14dp"
+        android:paddingTop="7dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="7dp"
+        android:shadowColor="#CC000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="8"
+        android:text="@string/fullscreen_tap_to_show_controls"
+        android:textColor="@color/fad_on_media"
+        android:textSize="12sp"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/textFullscreenPreviewHint"
@@ -138,526 +173,44 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="160dp"
-        android:text="@string/preview_enable_hint"
-        android:textColor="#E6FFFFFF"
-        android:textSize="13sp"
         android:alpha="0.75"
-        android:letterSpacing="0.05" />
+        android:letterSpacing="0.05"
+        android:text="@string/preview_enable_hint"
+        android:textColor="@color/fad_on_media_secondary"
+        android:textSize="13sp" />
 
-    <LinearLayout
-        android:id="@+id/containerZoomHud"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="88dp"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/fullscreen_icon_bg"
-        android:elevation="11dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="10dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="6dp"
-        android:paddingBottom="6dp"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/textZoomHud"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="1.0x"
-            android:textColor="@android:color/white"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <FrameLayout
-            android:id="@+id/containerZoomMap"
-            android:layout_width="42dp"
-            android:layout_height="56dp"
-            android:layout_marginStart="8dp"
-            android:clipChildren="true"
-            android:clipToPadding="true"
-            android:background="@drawable/fullscreen_icon_bg">
-
-            <View
-                android:id="@+id/viewZoomMapViewport"
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:layout_gravity="center"
-                android:background="@drawable/fadcam_zoom_viewport_indicator" />
-        </FrameLayout>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnZoomReset"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginStart="6dp"
-            android:contentDescription="@string/zoom_slider_title"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
-            android:padding="0dp"
-            app:backgroundTint="#5A0D1015"
-            app:cornerRadius="10dp"
-            app:icon="@drawable/ic_zoom_out_map"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
-            app:iconSize="18dp"
-            app:iconTint="@android:color/white"
-            app:rippleColor="#33FFFFFF"
-            app:strokeColor="#2AFFFFFF"
-            app:strokeWidth="1dp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/topBar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/fullscreen_dock_bg"
-        android:elevation="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="8dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="8dp">
-
-        <ImageView
-            android:id="@+id/btnClose"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="@string/fullscreen_preview_close"
-            android:focusable="true"
-            android:padding="12dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_close"
-            app:tint="@android:color/white" />
-
-        <TextView
-            android:id="@+id/tvFullscreenTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="@string/fullscreen_preview_enter"
-            android:textColor="@android:color/white"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnTapFocusToggle"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:contentDescription="@string/fullscreen_focus_toggle"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/fullscreen_focus_on"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:textSize="12sp"
-            app:backgroundTint="#66101418"
-            app:cornerRadius="14dp"
-            app:icon="@drawable/ic_focus_target"
-            app:iconGravity="textStart"
-            app:iconPadding="6dp"
-            app:iconSize="18dp"
-            app:iconTint="@android:color/white"
-            app:rippleColor="#33FFFFFF"
-            app:strokeColor="#33FFFFFF"
-            app:strokeWidth="1dp" />
-
-    </LinearLayout>
-
+    <!-- Reuses MainActivity's overlay-fragment container contract so tapping the
+         camera info opens the exact same Video settings screen as Home. -->
     <FrameLayout
-        android:id="@+id/bottomBar"
+        android:id="@+id/overlay_fragment_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="12dp">
+        android:layout_height="match_parent"
+        android:background="?attr/fadBackground"
+        android:clickable="true"
+        android:elevation="10dp"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:visibility="gone" />
 
-        <LinearLayout
-            android:id="@+id/bottomDock"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:background="@drawable/fullscreen_dock_bg"
-            android:elevation="10dp"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingStart="8dp"
-            android:paddingTop="10dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="10dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnFullscreenCamSwitch"
-                    style="@style/Widget.Material3.Button"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:contentDescription="@string/fullscreen_camera_switch"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:padding="0dp"
-                    app:backgroundTint="#5A0D1015"
-                    app:cornerRadius="14dp"
-                    app:icon="@drawable/cam_switch"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"
-                    app:iconSize="22dp"
-                    app:iconTint="@android:color/white"
-                    app:rippleColor="#33FFFFFF"
-                    app:strokeColor="#2AFFFFFF"
-                    app:strokeWidth="1dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/fullscreen_label_switch"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnFullscreenTorch"
-                    style="@style/Widget.Material3.Button"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:contentDescription="@string/fullscreen_torch"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:padding="0dp"
-                    app:backgroundTint="#5A0D1015"
-                    app:cornerRadius="14dp"
-                    app:icon="@drawable/ic_flashlight_on"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"
-                    app:iconSize="22dp"
-                    app:iconTint="@android:color/white"
-                    app:rippleColor="#33FFFFFF"
-                    app:strokeColor="#2AFFFFFF"
-                    app:strokeWidth="1dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/fullscreen_label_torch"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnFullscreenPauseResume"
-                    style="@style/Widget.Material3.Button"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:contentDescription="@string/button_pause"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:padding="0dp"
-                    app:backgroundTint="#5A0D1015"
-                    app:cornerRadius="14dp"
-                    app:icon="@drawable/pause_rounded"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"
-                    app:iconSize="18dp"
-                    app:iconTint="@android:color/white"
-                    app:rippleColor="#33FFFFFF"
-                    app:strokeColor="#2AFFFFFF"
-                    app:strokeWidth="1dp" />
-
-                <TextView
-                    android:id="@+id/labelPauseResume"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/button_pause"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <!-- Stop: ends the recording. Sits beside pause so the two record controls
-                 are adjacent; hidden until a recording is actually running. -->
-            <LinearLayout
-                android:id="@+id/wrapperFullscreenStop"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnFullscreenStop"
-                    style="@style/Widget.Material3.Button"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:contentDescription="@string/stop_recording"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:padding="0dp"
-                    app:backgroundTint="#5A0D1015"
-                    app:cornerRadius="14dp"
-                    app:icon="@drawable/stop_rounded"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"
-                    app:iconSize="18dp"
-                    app:iconTint="@android:color/white"
-                    app:rippleColor="#33FFFFFF"
-                    app:strokeColor="#66E43C3C"
-                    app:strokeWidth="1dp" />
-
-                <TextView
-                    android:id="@+id/labelFullscreenStop"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/stop_recording"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tile_af_toggle"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/fullscreen_control_chip_bg"
-                    android:clickable="true"
-                    android:contentDescription="@string/af_mode_title"
-                    android:focusable="true"
-                    android:fontFamily="@font/materialicons"
-                    android:gravity="center"
-                    android:padding="8dp"
-                    android:text="center_focus_strong"
-                    android:textColor="@android:color/white"
-                    android:textSize="22sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/fullscreen_label_af"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tile_exp"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/fullscreen_control_chip_bg"
-                    android:clickable="true"
-                    android:contentDescription="@string/exposure_title"
-                    android:focusable="true"
-                    android:fontFamily="@font/materialicons"
-                    android:gravity="center"
-                    android:padding="8dp"
-                    android:text="exposure"
-                    android:textColor="@android:color/white"
-                    android:textSize="22sp" />
-
-                <TextView
-                    android:id="@+id/labelExp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/fullscreen_label_exposure"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tile_zoom"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/fullscreen_control_chip_bg"
-                    android:clickable="true"
-                    android:contentDescription="@string/zoom_slider_title"
-                    android:focusable="true"
-                    android:fontFamily="@font/materialicons"
-                    android:gravity="center"
-                    android:padding="8dp"
-                    android:text="zoom_in"
-                    android:textColor="@android:color/white"
-                    android:textSize="22sp" />
-
-                <TextView
-                    android:id="@+id/labelZoom"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/fullscreen_label_zoom"
-                    android:textColor="#B3FFFFFF"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-    </FrameLayout>
-
-    <LinearLayout
-        android:id="@+id/containerFullscreenMirror"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|start"
-        android:layout_marginStart="24dp"
-        android:layout_marginBottom="122dp"
-        android:elevation="12dp"
+    <!-- Revealed by tapping while immersive. Hidden until then; auto-dismisses. -->
+    <TextView
+        android:id="@+id/btnImmersiveExit"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_pro_close"
+        android:clickable="true"
+        android:contentDescription="@string/fullscreen_immersive_exit"
+        android:elevation="10dp"
+        android:focusable="true"
+        android:fontFamily="@font/materialicons"
         android:gravity="center"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnFullscreenMirror"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/front_video_mirror_enable"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
-            android:padding="0dp"
-            app:backgroundTint="#5A0D1015"
-            app:cornerRadius="14dp"
-            app:icon="@drawable/ic_mirror_video"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
-            app:iconSize="22dp"
-            app:iconTint="@android:color/white"
-            app:rippleColor="#33FFFFFF"
-            app:strokeColor="#2AFFFFFF"
-            app:strokeWidth="1dp" />
-
-        <TextView
-            android:id="@+id/labelFullscreenMirror"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/fullscreen_label_mirror"
-            android:textColor="#B3FFFFFF"
-            android:textSize="10sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/containerFullscreenShot"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="122dp"
-        android:elevation="12dp"
-        android:gravity="center"
-        android:orientation="vertical">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnFullscreenCaptureShot"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:contentDescription="@string/shortcut_take_photo"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
-            android:minWidth="0dp"
-            android:padding="0dp"
-            app:backgroundTint="#7A0D1015"
-            app:cornerRadius="16dp"
-            app:icon="@drawable/ic_camera"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
-            app:iconSize="24dp"
-            app:iconTint="@android:color/white"
-            app:rippleColor="#33FFFFFF"
-            app:strokeColor="#2AFFFFFF"
-            app:strokeWidth="1dp" />
-
-        <TextView
-            android:id="@+id/labelFullscreenShot"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/fullscreen_label_shot"
-            android:textColor="#B3FFFFFF"
-            android:textSize="10sp" />
-    </LinearLayout>
+        android:includeFontPadding="false"
+        android:text="fullscreen_exit"
+        android:textColor="@color/fad_on_media"
+        android:textSize="20sp"
+        android:visibility="gone" />
 
 </FrameLayout>

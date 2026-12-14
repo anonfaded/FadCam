@@ -99,7 +99,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_cloud_account"
-                    app:tint="#FF4444"
+                    app:tint="?attr/fadStatusError"
                     android:contentDescription="@null" />
                 
                 <!-- Unlinked indicator dot (top-right of icon) -->
@@ -739,10 +739,10 @@
                             android:gravity="bottom"
                             android:padding="2dp"
                             android:layout_marginEnd="10dp">
-                            <View android:id="@+id/wifi_bar1" android:layout_width="3dp" android:layout_height="4dp" android:background="#444444" android:layout_marginEnd="2dp"/>
-                            <View android:id="@+id/wifi_bar2" android:layout_width="3dp" android:layout_height="7dp" android:background="#444444" android:layout_marginEnd="2dp"/>
-                            <View android:id="@+id/wifi_bar3" android:layout_width="3dp" android:layout_height="10dp" android:background="#444444" android:layout_marginEnd="2dp"/>
-                            <View android:id="@+id/wifi_bar4" android:layout_width="3dp" android:layout_height="13dp" android:background="#444444" />
+                            <View android:id="@+id/wifi_bar1" android:layout_width="3dp" android:layout_height="4dp" android:background="?attr/fadBorder" android:layout_marginEnd="2dp"/>
+                            <View android:id="@+id/wifi_bar2" android:layout_width="3dp" android:layout_height="7dp" android:background="?attr/fadBorder" android:layout_marginEnd="2dp"/>
+                            <View android:id="@+id/wifi_bar3" android:layout_width="3dp" android:layout_height="10dp" android:background="?attr/fadBorder" android:layout_marginEnd="2dp"/>
+                            <View android:id="@+id/wifi_bar4" android:layout_width="3dp" android:layout_height="13dp" android:background="?attr/fadBorder" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -1535,7 +1535,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/stream_notes_cellular"
                     android:textSize="12sp"
-                    android:textColor="#FF6B6B"
+                    android:textColor="?attr/fadStatusError"
                     android:layout_marginBottom="8dp" />
 
                 <TextView
@@ -1543,7 +1543,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/stream_notes_android14_screen"
                     android:textSize="12sp"
-                    android:textColor="#FF9800" />
+                    android:textColor="?attr/fadStatusWarning" />
             </LinearLayout>
 
             </LinearLayout> <!-- Close Server Room Section -->

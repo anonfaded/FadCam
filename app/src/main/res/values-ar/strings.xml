@@ -2965,35 +2965,10 @@
 
     <string name="streaming_mode_helper">اختر كيفية بث الكاميرا</string>
 
-    <string name="fullscreen_preview_enter">معاينة FadCam</string>
-
     <string name="fullscreen_preview_close">إغلاق الشاشة الكاملة</string>
 
     <string name="fullscreen_preview_not_recording">ابدأ التسجيل أولاً لاستخدام المعاينة بالشاشة الكاملة</string>
-
-
-    <string name="fullscreen_focus_on">التركيز: مفعّل</string>
-
-    <string name="fullscreen_focus_off">التركيز: معطّل</string>
-
-    <string name="fullscreen_camera_switch">تبديل الكاميرا</string>
-
-    <string name="fullscreen_torch">الفلاش</string>
-
-    <string name="fullscreen_focus_toggle">تبديل التركيز بالنقر</string>
-
-    <string name="fullscreen_label_switch">تبديل</string>
-
-    <string name="fullscreen_label_mirror">قلب الفيديو</string>
-
-    <string name="fullscreen_label_torch">الفلاش</string>
-
-    <string name="fullscreen_label_shot">لقطة</string>
-
-
-
-
-    <string name="front_video_mirror_enable">تمكين قلب الفيديو الأمامي</string>
+<string name="front_video_mirror_enable">تمكين قلب الفيديو الأمامي</string>
 
     <string name="front_video_mirror_disable">تعطيل قلب الفيديو الأمامي</string>
 
@@ -4147,6 +4122,9 @@
     <string name="permissions_description">يحتاج FadCam إلى بعض الأذونات لتسجيل مقاطع الفيديو وحفظها.</string>
     <string name="grant_permissions">منح الأذونات</string>
     <string name="permissions_note">يجب منح جميع الأذونات للمتابعة.</string>
+    <string name="recording_permissions_required_title">الأذونات مطلوبة</string>
+    <string name="recording_permissions_required_message">يحتاج FadCam إلى إذن الكاميرا والميكروفون قبل أن يبدأ التسجيل. افتح أذونات التطبيق، واسمح بالكاميرا والميكروفون، ثم عد وحاول مرة أخرى.</string>
+    <string name="recording_permissions_open_settings">فتح الأذونات</string>
     <string name="permissions_granted">تم منح جميع الأذونات. أنت جاهز للانطلاق!</string>
     <string name="disable_battery_optimization">تعطيل تحسين البطارية</string>
     <string name="battery_optimization_disabled">تم تعطيل تحسين البطارية</string>

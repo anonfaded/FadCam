@@ -299,7 +299,7 @@
         android:contentDescription="@string/scroll_to_top"
         android:rotation="-90"
         android:visibility="gone"
-        app:backgroundTint="@color/gray_button_filled"
+        app:backgroundTint="@color/fad_pro_surface_elevated"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_double_chevron"

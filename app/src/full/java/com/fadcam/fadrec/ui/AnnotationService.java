@@ -441,7 +441,7 @@ public class AnnotationService extends Service {
      * Show confirmation dialog for deleting all projects
      */
     private void showDeleteAllConfirmation(android.app.AlertDialog parentDialog) {
-        Context themedContext = new ContextThemeWrapper(this, R.style.Base_Theme_FadCam);
+        Context themedContext = new ContextThemeWrapper(this, R.style.Theme_FadCam_AnnotationDialog);
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(themedContext);
 
         androidx.appcompat.app.AlertDialog deleteAllDialog = builder
@@ -570,7 +570,7 @@ public class AnnotationService extends Service {
         }
 
         private void showDeleteProjectConfirmation(String displayName, String folderName) {
-            Context themedContext = new ContextThemeWrapper(AnnotationService.this, R.style.Base_Theme_FadCam);
+            Context themedContext = new ContextThemeWrapper(AnnotationService.this, R.style.Theme_FadCam_AnnotationDialog);
             MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(themedContext);
 
             androidx.appcompat.app.AlertDialog deleteDialog = builder
@@ -3572,7 +3572,7 @@ public class AnnotationService extends Service {
             @StringRes int messageRes,
             String currentName,
             RenameConfirmListener confirmListener) {
-        Context themedContext = new ContextThemeWrapper(this, R.style.Base_Theme_FadCam);
+        Context themedContext = new ContextThemeWrapper(this, R.style.Theme_FadCam_AnnotationDialog);
         View dialogView = LayoutInflater.from(themedContext).inflate(R.layout.dialog_material_rename, null);
 
         TextInputLayout inputLayout = dialogView.findViewById(R.id.inputLayout);

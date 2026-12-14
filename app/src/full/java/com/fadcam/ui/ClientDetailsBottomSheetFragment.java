@@ -159,4 +159,9 @@ public class ClientDetailsBottomSheetFragment extends BottomSheetDialogFragment 
 
         container.addView(row);
     }
+    @Override
+    public int getTheme() {
+        return R.style.CustomBottomSheetDialogTheme_Remote;
+    }
+
 }
