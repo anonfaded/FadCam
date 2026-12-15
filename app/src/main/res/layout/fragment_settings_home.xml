@@ -815,7 +815,9 @@ app:layout_constraintTop_toTopOf="parent"
                     app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
 
-            <View style="@style/SettingsDivider" />
+            <View
+                android:id="@+id/divider_thermal_guardian"
+                style="@style/SettingsDivider" />
 
             <LinearLayout
                 android:id="@+id/group_thermal_guardian"
@@ -870,7 +872,9 @@ app:layout_constraintTop_toTopOf="parent"
                     app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
 
-            <View style="@style/SettingsDivider" />
+            <View
+                android:id="@+id/divider_audio_vision"
+                style="@style/SettingsDivider" />
 
             <LinearLayout
                 android:id="@+id/group_audio_vision"
@@ -925,7 +929,9 @@ app:layout_constraintTop_toTopOf="parent"
                     app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
 
-            <View style="@style/SettingsDivider" />
+            <View
+                android:id="@+id/divider_scheduled_recording"
+                style="@style/SettingsDivider" />
 
             <LinearLayout
                 android:id="@+id/group_scheduled_recording"
@@ -980,7 +986,9 @@ app:layout_constraintTop_toTopOf="parent"
                     app:tint="?attr/fadForegroundSecondary"/>
             </LinearLayout>
 
-            <View style="@style/SettingsDivider" />
+            <View
+                android:id="@+id/divider_profiles"
+                style="@style/SettingsDivider" />
 
             <LinearLayout
                 android:id="@+id/group_profiles"

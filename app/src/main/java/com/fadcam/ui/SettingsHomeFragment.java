@@ -518,9 +518,8 @@ public class SettingsHomeFragment extends BaseFragment {
             }
         });
         if (com.fadcam.BuildConfig.LITE_EDITION) {
-            // Lite hides advanced features. Motion Lab + digital forensics depend
-            // on the Full-only OpenCV/AI stack, so both rows are hidden rather
-            // than exposing controls that cannot work.
+            // Motion Lab + Digital Forensics depend on the Full-only OpenCV/AI
+            // stack, so both rows are hidden. Haptics and Automation stay visible.
             android.view.View motionRow = root.findViewById(R.id.group_motion_lab);
             if (motionRow != null) motionRow.setVisibility(android.view.View.GONE);
             android.view.View motionDivider = root.findViewById(R.id.divider_motion_lab);
@@ -683,8 +682,19 @@ public class SettingsHomeFragment extends BaseFragment {
             android.view.View screenRec = root.findViewById(R.id.group_screen_recording);
             if (screenRec != null) screenRec.setVisibility(android.view.View.GONE);
         });
-        int[] ids = {R.id.mode_selector_btn, R.id.group_screen_recording, R.id.group_digital_forensics,
-                R.id.header_advanced, R.id.group_card_advanced_nav, R.id.header_mini_apps,
+        int[] ids = {R.id.mode_selector_btn, R.id.group_screen_recording,
+                // Downloadable assets manager is Full-only: hide its section header too,
+                // otherwise an empty "Download manager" heading is left behind.
+                R.id.header_downloads, R.id.group_card_downloads,
+                // Full-only advanced rows; Lite keeps Advanced for Haptics + Automation.
+                R.id.group_motion_lab, R.id.divider_motion_lab,
+                R.id.group_digital_forensics, R.id.divider_digital_forensics,
+                // Placeholder "Coming soon" rows and the dividers above them.
+                R.id.group_thermal_guardian, R.id.divider_thermal_guardian,
+                R.id.group_audio_vision, R.id.divider_audio_vision,
+                R.id.group_scheduled_recording, R.id.divider_scheduled_recording,
+                R.id.group_profiles, R.id.divider_profiles,
+                R.id.header_mini_apps,
                 R.id.group_mini_torch, R.id.group_mini_compass, R.id.group_mini_sound_meter,
                 R.id.group_mini_sensor, R.id.group_mini_speedometer, R.id.group_mini_clinometer,
                 R.id.group_mini_qr_scanner, R.id.group_mini_pedometer, R.id.group_mini_metal_detector,
