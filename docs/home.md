@@ -28,6 +28,9 @@ Central hub for FadCam documentation, guides and development resources.
 - [Streaming Testing](streaming/testing.md) — How to test streaming features.
 - [Cloud Streaming Usage and Limits](streaming/cloud-usage-and-limits.md) — Cloud upload, playback and limit requirements.
 
+### Design System
+- [Design System](design/system.md) — Theme registry, semantic tokens, component rules and navigation invariants.
+
 ### Faditor Mini
 - [Faditor Mini](architecture/faditor-mini.md) — High-level architecture of the Faditor Mini video editor.
 

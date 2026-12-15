@@ -13,6 +13,7 @@ file covers `docs/` only.
 - `development/fastlane/` — release metadata limits.
 - `features/` — feature behaviour and lifecycle.
 - `streaming/` — streaming usage, limits and testing.
+- `design/` — design-system architecture, tokens and component rules.
 
 New pages go in the matching folder and are added to `home.md`. A new top-level folder requires
 updating this file and `home.md`.
