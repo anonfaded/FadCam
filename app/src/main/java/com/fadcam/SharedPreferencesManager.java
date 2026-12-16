@@ -2592,6 +2592,9 @@ public class SharedPreferencesManager {
             Constants.APP_ICON_MINIMAL.equals(iconKey)
         ) return com.fadcam.R.mipmap.ic_launcher_minimal;
         if (
+            Constants.APP_ICON_NOSTALGIC.equals(iconKey)
+        ) return com.fadcam.R.mipmap.ic_launcher_nostalgic;
+        if (
             Constants.APP_ICON_ALTERNATIVE.equals(iconKey)
         ) return com.fadcam.R.mipmap.ic_launcher_2;
         if (
@@ -2652,6 +2655,7 @@ public class SharedPreferencesManager {
             if (Constants.APP_ICON_BLACK.equals(key)) return ""; // No name as requested
             if (Constants.APP_ICON_DEFAULT.equals(key)) return context.getString(R.string.app_icon_default);
             if (Constants.APP_ICON_MINIMAL.equals(key)) return context.getString(R.string.app_icon_minimal);
+            if (Constants.APP_ICON_NOSTALGIC.equals(key)) return context.getString(R.string.app_icon_nostalgic);
             if (Constants.APP_ICON_ALTERNATIVE.equals(key)) return context.getString(R.string.app_icon_alternative);
             if (Constants.APP_ICON_FADED.equals(key)) return context.getString(R.string.app_icon_faded);
             if (Constants.APP_ICON_PALESTINE.equals(key)) return context.getString(R.string.app_icon_palestine);

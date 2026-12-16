@@ -79,6 +79,7 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
                 getString(R.string.app_icon_weather),
                 getString(R.string.app_icon_notes),
         getString(R.string.app_icon_calculator),
+        getString(R.string.app_icon_nostalgic),
         "" // Black icon has no display name
         };
 
@@ -100,6 +101,7 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
                 R.mipmap.ic_launcher_weather,
                 R.mipmap.ic_launcher_notes,
         R.mipmap.ic_launcher_calculator,
+        R.mipmap.ic_launcher_nostalgic,
         R.mipmap.ic_launcher_black
         };
 
@@ -122,6 +124,7 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
                 Constants.APP_ICON_WEATHER,
                 Constants.APP_ICON_NOTES,
         Constants.APP_ICON_CALCULATOR,
+        Constants.APP_ICON_NOSTALGIC,
         Constants.APP_ICON_BLACK
         };
 

@@ -269,6 +269,14 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Nostalgic App Icon: the original v1 icon (Activity Alias) -->
+        <activity-alias android:name=".MainActivity.NostalgicIcon" android:enabled="false" android:label="FadCam" android:icon="@mipmap/ic_launcher_nostalgic" android:roundIcon="@mipmap/ic_launcher_nostalgic_round" android:targetActivity=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- Black App Icon (Activity Alias) -->
         <activity-alias android:name=".MainActivity.BlackIcon" android:enabled="false" android:label="@string/app_icon_black_alias_label" android:icon="@mipmap/ic_launcher_black" android:targetActivity=".MainActivity" android:exported="true">
             <intent-filter>

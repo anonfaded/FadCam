@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#1D1D1D</color>
+    <!-- Original v1 launcher icon background (FadCam Nostalgic / OG). -->
+    <color name="ic_launcher_nostalgic_background">#282626</color>
 </resources>

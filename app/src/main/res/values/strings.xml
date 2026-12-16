@@ -1635,6 +1635,7 @@
     <string name="storage_helper_current_custom_uri_prefix" translatable="false">URI:</string>
 
     <string name="app_icon_minimal" translatable="false">FadCam</string>
+    <string name="app_icon_nostalgic" translatable="false">FadCam Nostalgic</string>
 
     <!-- Onboarding Strings -->
 

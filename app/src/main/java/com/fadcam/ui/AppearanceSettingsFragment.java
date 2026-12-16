@@ -349,6 +349,7 @@ public class AppearanceSettingsFragment extends Fragment {
             getString(R.string.app_icon_default)
         );
         else if (key.equals(Constants.APP_ICON_MINIMAL)) button.setText(getString(R.string.app_icon_minimal));
+        else if (key.equals(Constants.APP_ICON_NOSTALGIC)) button.setText(getString(R.string.app_icon_nostalgic));
         else if (key.equals(Constants.APP_ICON_ALTERNATIVE)) button.setText(getString(R.string.app_icon_alternative));
         else if (key.equals(Constants.APP_ICON_FADED)) button.setText(getString(R.string.app_icon_faded));
         else if (key.equals(Constants.APP_ICON_PALESTINE)) button.setText(getString(R.string.app_icon_palestine));
@@ -400,6 +401,9 @@ public class AppearanceSettingsFragment extends Fragment {
         // Provide iconResId mapping to mipmap resources (assumes names exist)
         items.add(
             iconOption(Constants.APP_ICON_DEFAULT, getString(R.string.app_icon_default), "Original", R.mipmap.ic_launcher)
+        );
+        items.add(
+            iconOption(Constants.APP_ICON_NOSTALGIC, getString(R.string.app_icon_nostalgic), "OG", R.mipmap.ic_launcher_nostalgic)
         );
         items.add(
             iconOption(Constants.APP_ICON_MINIMAL, getString(R.string.app_icon_minimal), "Minimal", R.mipmap.ic_launcher_minimal)
@@ -682,6 +686,10 @@ public class AppearanceSettingsFragment extends Fragment {
             requireContext(),
             "com.fadcam.MainActivity.MinimalIcon"
         );
+        ComponentName nostalgicIcon = new ComponentName(
+            requireContext(),
+            "com.fadcam.MainActivity.NostalgicIcon"
+        );
         ComponentName blackIcon = new ComponentName(
             requireContext(),
             "com.fadcam.MainActivity.BlackIcon"
@@ -705,6 +713,7 @@ public class AppearanceSettingsFragment extends Fragment {
             carIcon,
             jetIcon,
             minimalIcon,
+            nostalgicIcon,
             blackIcon,
         };
         for (ComponentName cn : all) {
@@ -742,6 +751,8 @@ public class AppearanceSettingsFragment extends Fragment {
         else if (Constants.APP_ICON_JET.equals(iconKey)) enable = jetIcon;
         else if (Constants.APP_ICON_MINIMAL.equals(iconKey)) enable =
             minimalIcon;
+        else if (Constants.APP_ICON_NOSTALGIC.equals(iconKey)) enable =
+            nostalgicIcon;
         else if (Constants.APP_ICON_BLACK.equals(iconKey)) enable = blackIcon;
 
         pm.setComponentEnabledSetting(

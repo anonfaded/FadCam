@@ -695,6 +695,7 @@ public abstract class Constants {
     public static final String APP_ICON_CAR = "car"; // Car icon
     public static final String APP_ICON_JET = "jet"; // Jet fighter icon
     public static final String APP_ICON_MINIMAL = "minimal";
+    public static final String APP_ICON_NOSTALGIC = "nostalgic"; // Original v1 icon (OG)
     public static final String APP_ICON_BLACK = "black"; // Full black icon
     // Quick speed preference key for press-and-hold quick speed
     public static final String PREF_QUICK_SPEED = "pref_quick_speed";
