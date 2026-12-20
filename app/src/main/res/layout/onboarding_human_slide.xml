@@ -143,7 +143,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:fontFamily="monospace"
+                        android:fontFamily="@font/ubuntu_regular"
                         android:lineSpacingExtra="2dp"
                         android:text="@string/onboarding_human_agreement_responsible"
                         android:textColor="@color/dossier_ink"
@@ -189,7 +189,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:fontFamily="monospace"
+                        android:fontFamily="@font/ubuntu_regular"
                         android:lineSpacingExtra="2dp"
                         android:textColor="@color/dossier_ink"
                         android:textSize="13sp" />

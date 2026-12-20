@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/preview_picker_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/transparent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/preview_picker_header_pad_start"
+        android:paddingEnd="@dimen/preview_picker_header_pad_end"
+        android:paddingTop="@dimen/preview_picker_header_pad_top"
+        android:paddingBottom="@dimen/preview_picker_header_pad_bottom">
+
+        <ImageView
+            android:id="@+id/preview_picker_close_btn"
+            android:layout_width="@dimen/preview_picker_close_touch"
+            android:layout_height="@dimen/preview_picker_close_touch"
+            android:padding="@dimen/preview_picker_close_padding"
+            android:src="@drawable/ic_close"
+            android:scaleType="centerInside"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/close"
+            app:tint="?attr/fadOnMediaSecondary" />
+
+        <TextView
+            android:id="@+id/preview_picker_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_option_theme"
+            android:textColor="?attr/fadOnMedia"
+            android:textSize="@dimen/preview_picker_title_size"
+            android:textStyle="bold"
+            android:gravity="start"
+            android:textAlignment="viewStart" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/preview_picker_header_divider_inset"
+        android:layout_marginEnd="@dimen/preview_picker_header_divider_inset"
+        android:alpha="0.4"
+        android:background="@drawable/preview_picker_header_divider_bg" />
+
+    <HorizontalScrollView
+        android:id="@+id/preview_picker_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/preview_picker_cards_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/preview_picker_row_pad_h"
+            android:paddingEnd="@dimen/preview_picker_row_pad_h"
+            android:paddingTop="@dimen/preview_picker_row_pad_top"
+            android:paddingBottom="@dimen/preview_picker_row_pad_bottom" />
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/preview_picker_helper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/helper_theme_option"
+        android:textColor="?attr/fadForegroundSecondary"
+        android:textSize="@dimen/preview_picker_helper_size"
+        android:lineSpacingExtra="@dimen/preview_picker_helper_line_spacing"
+        android:gravity="center"
+        android:paddingStart="@dimen/preview_picker_helper_pad_h"
+        android:paddingEnd="@dimen/preview_picker_helper_pad_h"
+        android:paddingTop="@dimen/preview_picker_helper_pad_top"
+        android:paddingBottom="@dimen/preview_picker_helper_pad_bottom" />
+
+</LinearLayout>

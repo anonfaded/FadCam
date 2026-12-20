@@ -192,7 +192,7 @@ public class BundlePhoneSurfaceView extends View {
         this.side = side;
         fadePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         Typeface ubuntu = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.ubuntu_regular);
-        labelTypeface = ubuntu != null ? ubuntu : Typeface.create("sans-serif", Typeface.NORMAL);
+        labelTypeface = ubuntu != null ? ubuntu : Typeface.DEFAULT;
         labelBold = Typeface.create(labelTypeface, Typeface.BOLD);
         materialIcons = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.materialicons);
         flag = ContextCompat.getDrawable(context, R.drawable.fadseclab_flag);

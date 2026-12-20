@@ -62,9 +62,9 @@ Theme styles map them to semantic attributes and Material roles.
 | Faded Night | `#000000` | `#101010` | `#1D1D1D` | `#070707` |
 | Premium Gold | `#171410` | `#221E18` | `#2E2820` | `#110F0C` |
 | Silent Forest | `#0A1A17` | `#102723` | `#1A3A33` | `#071310` |
-| Shadow Alloy | `#14181D` | `#1E242B` | `#29323C` | `#0F1216` |
+| Shadow Alloy | `#1A1B1D` | `#232529` | `#2B2D30` | `#151618` |
 | Pookie Pink | `#191317` | `#241C23` | `#31252F` | `#130F12` |
-| Snow Veil | `#EEF2F7` | `#F7FAFC` | `#FFFFFF` | `#E3E9F0` |
+| Snow Veil | `#F1F7FC` | `#FAFEFF` | `#FFFFFF` | `#DFEDF8` |
 
 ### 3.2 Accent and foregrounds
 
@@ -75,9 +75,9 @@ Theme styles map them to semantic attributes and Material roles.
 | Faded Night | `#C4C4C4` | `#E0E0E0` | `#111111` | `#2A2A2A` | `#F5F5F5` | `#B0B0B0` | `#929292` |
 | Premium Gold | `#E3B960` | `#F2D18C` | `#1A150D` | `#3A2F1F` | `#F5F0E6` | `#B8AFA0` | `#A99E8C` |
 | Silent Forest | `#26A69A` | `#4DB6AC` | `#00110D` | `#1B463E` | `#FFFFFF` | `#80CBC4` | `#7FC9C1` |
-| Shadow Alloy | `#A8BED5` | `#C5D6E7` | `#0F171F` | `#2E3B49` | `#EDF2F7` | `#AAB8C6` | `#99A9B9` |
+| Shadow Alloy | `#A5A9AB` | `#D1D9E6` | `#000000` | `#33363A` | `#FFFFFF` | `#B8C0C4` | `#9A9EA2` |
 | Pookie Pink | `#E6A0BC` | `#F2B8D0` | `#24131D` | `#44303F` | `#F6EDF2` | `#C0AFBC` | `#AE9AA9` |
-| Snow Veil | `#4A6F99` | `#3D5F84` | `#FFFFFF` | `#DCE8F4` | `#17212D` | `#4F5F6E` | `#586878` |
+| Snow Veil | `#176C9E` | `#0F4C73` | `#FFFFFF` | `#D2E7F6` | `#10283B` | `#3B5C74` | `#425F78` |
 
 Borders, dividers, interactive outlines, disabled foregrounds, ambient moon/star/sleep colours
 and all remaining raw values are in `colors_semantic.xml`.
@@ -228,8 +228,10 @@ mode, and dark themes stay dark under Android light mode.
 
 ### Dialogs and sheets
 - Surface: a `pickerGradientStart` → `pickerGradientMid` → `pickerGradientEnd` gradient.
-  Dark themes start at pitch black at the bottom and rise through the themed header into the
-  selected surface; Snow Veil keeps a light surface → header gradient for legibility.
+  Every theme ramps from its ocean/accent-tinted gradient top down to pitch black at the
+  bottom; header and on-gradient text/icons use `fadOnMedia` and `fadOnMediaSecondary`.
+  Sidebars follow the same rule for dark themes; Snow Veil is the light theme exception and
+  ramps from ocean blue down to white (`#FFFFFF`) for both sidebars and bottom sheets.
 - Scrim: `#80000000`.
 - Title primary, body secondary, actions semantic.
 - Menu: elevated surface, primary text, secondary icons, error destructive action.

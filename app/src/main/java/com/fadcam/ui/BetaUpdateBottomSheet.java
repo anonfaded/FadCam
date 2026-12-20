@@ -38,7 +38,7 @@ public class BetaUpdateBottomSheet extends BottomSheetDialogFragment {
             View bottomSheet = ((com.google.android.material.bottomsheet.BottomSheetDialog) dialog)
                     .findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (bottomSheet != null) {
-                bottomSheet.setBackgroundResource(R.drawable.gradient_beta_bg);
+                bottomSheet.setBackgroundResource(R.drawable.update_sheet_transparent_gradient_bg);
             }
         });
         return dialog;
@@ -65,10 +65,10 @@ public class BetaUpdateBottomSheet extends BottomSheetDialogFragment {
             int curEnd = ("v" + cur).length();
             sp.setSpan(new android.text.style.ForegroundColorSpan(
                     com.fadcam.theme.FadCamThemeRegistry.color(
-                            requireContext(), R.attr.fadForegroundPrimary)), 0, curEnd, 0);
+                            requireContext(), R.attr.fadOnMediaSecondary)), 0, curEnd, 0);
             sp.setSpan(new android.text.style.ForegroundColorSpan(
                     com.fadcam.theme.FadCamThemeRegistry.color(
-                            requireContext(), R.attr.fadStatusInformation)), curEnd, text.length(), 0);
+                            requireContext(), R.attr.fadOnMedia)), curEnd, text.length(), 0);
             tvVer.setText(sp);
         }
 

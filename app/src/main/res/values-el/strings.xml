@@ -703,6 +703,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="location_watermark_switch_label">Επικάλυψη Τοποθεσίας</string>
     <string name="helper_location_overlay_short">Προσθέτει κατά προσέγγιση συντεταγμένες κάτω από το υδατογράφημα.</string>
     <string name="helper_theme_option">Επιλέξτε ένα θέμα. Εφαρμόζεται άμεσα.</string>
+    <string name="option_selected">Επιλεγμένο</string>
     <string name="helper_language_option">Επιλέξτε τη γλώσσα εφαρμογής.</string>
     <string name="watermark_custom_text_title">Προσαρμοσμένο Κείμενο Υδατογραφήματος</string>
     <string name="watermark_custom_text_hint">Εισαγάγετε προσαρμοσμένο κείμενο</string>
@@ -2030,6 +2031,10 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
     <string name="update_maybe_later">Ίσως Αργότερα</string>
 
+    <string name="update_pro_title">Ενημέρωση FadCam Pro</string>
+    <string name="update_pro_desc">Μια νέα έκδοση του FadCam Pro είναι διαθέσιμη.\n\nΓια τους δωρεάν χρήστες, η σταθερή έκδοση θα κυκλοφορήσει σε περίπου 60 ημέρες. Οι χρήστες Pro λαμβάνουν ενημερώσεις άμεσα.</string>
+    <string name="update_get_pro">Αποκτήστε το FadCam Pro</string>
+    <string name="update_release_destination">Ανοίγει τη σελίδα εκδόσεων του GitHub στον περιηγητή σας.</string>
     <string name="update_beta_title">Διαθέσιμη Beta Ενημέρωση</string>
 
     <string name="update_beta_desc">Η beta του FadCam είναι μια αυτόνομη εφαρμογή που μπορεί να εγκατασταθεί μαζί με τη σταθερή έκδοση. Δεν θα επηρεάσει τη σταθερή εφαρμογή ή τα δεδομένα σας.\n\nΕγκαταστήστε τη beta για να δοκιμάσετε νέες λειτουργίες πριν φτάσουν στη σταθερή έκδοση.</string>
@@ -2604,6 +2609,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="watermark_info_fadcam_body">Ισχύει για εγγραφές βίντεο με κάμερα και εγγραφές διπλής κάμερας. Οτιδήποτε αλλάξετε σε αυτή την καρτέλα επηρεάζει μόνο τις εγγραφές κάμερας.</string>
     <string name="watermark_info_fadrec_body">Ισχύει μόνο για εγγραφές οθόνης. Οτιδήποτε αλλάξετε σε αυτή την καρτέλα επηρεάζει μόνο τις εγγραφές οθόνης.</string>
     <string name="update_fdroid_note">Εγκατάσταση από F-Droid; Αγνόησέ το — η ενημέρωση θα φτάσει στο F-Droid σε λίγες ημέρες. Εγκατάσταση από GitHub; Χρησιμοποίησε το κουμπί GitHub για να ανοίξεις τη σελίδα εκδόσεων και να ενημερώσεις απευθείας.</string>
+    <string name="update_fdroid_note_beta">Εγκατάσταση από F-Droid; Αγνόησέ το — η ενημέρωση θα φτάσει στο F-Droid σε λίγες ημέρες. Εγκατάσταση από GitHub; Χρησιμοποίησε το κουμπί «Αποκτήστε τη Beta» για να ανοίξεις τη σελίδα εκδόσεων και να ενημερώσεις απευθείας.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">μόλις τώρα</string>
     <plurals name="time_ago_minutes">
@@ -2752,13 +2758,13 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="faditor_export_quality_low">Χαμηλή</string>
     <string name="open_source_licenses_title">Άδειες ανοιχτού κώδικα</string>
     <string name="open_source_licenses_row_title">Άδειες τρίτων</string>
-    <string name="open_source_licenses_row_subtitle">Βιβλιοθήκες από τις οποίες αποτελείται αυτή η έκδοση</string>
-    <string name="open_source_licenses_summary">%1$d βιβλιοθήκες σε %2$d τύπους αδειών. Πατήστε μια άδεια για να τη διαβάσετε.</string>
+    <string name="open_source_licenses_row_subtitle">Βιβλιοθήκες, γραμματοσειρές και πόροι που χρησιμοποιεί αυτή η έκδοση</string>
+    <string name="open_source_licenses_summary">%1$d καταχωρήσεις σε %2$d τύπους αδειών. Πατήστε μια άδεια για να τη διαβάσετε.</string>
     <string name="open_source_licenses_expand">Εμφάνιση κειμένου άδειας</string>
     <string name="open_source_licenses_unavailable">Οι πληροφορίες άδειας λείπουν από αυτήν την έκδοση.</string>
     <string name="open_source_licenses_external_terms">Αυτοί οι όροι δεν μπορούν να συμπεριληφθούν και είναι διαθέσιμοι online:</string>
     <string name="open_source_licenses_no_text">Αυτοί οι όροι δεν είναι αναδιανέμισιμοι και δεν υπάρχει καταγεγραμμένο αντίγραφο online.</string>
-    <string name="open_source_licenses_footer">Το ίδιο το FadCam διανέμεται με άδεια GPL-3.0. Οι παραπάνω σημειώσεις αφορούν τον κώδικα τρίτων στον οποίο βασίζεται.</string>
+    <string name="open_source_licenses_footer">Το ίδιο το FadCam διανέμεται με άδεια GPL-3.0. Οι παραπάνω σημειώσεις αφορούν κώδικα, γραμματοσειρές και πόρους τρίτων που χρησιμοποιούνται.</string>
     <string name="records_hide_details_title">Απόκρυψη λεπτομερειών</string>
     <string name="motion_lab_analysis_resolution">Ανάλυση ανιχνευτή</string>
     <string name="motion_lab_analysis_resolution_480_hint">Ελαφρύτερο φορτίο CPU. Εντοπίζει μεγάλες, κοντινές κινήσεις· η λεπτομέρεια σε απόσταση είναι πιο χονδρή.</string>

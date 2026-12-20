@@ -40,7 +40,7 @@
                 android:text="Update"
                 android:textSize="8sp"
                 android:textStyle="bold"
-                android:textColor="?attr/homeRailSegmentActiveText"
+                android:textColor="?attr/fadAccentForeground"
                 android:background="@drawable/badge_update_bg"
                 android:paddingHorizontal="4dp"
                 android:paddingVertical="1dp"
@@ -363,7 +363,7 @@
 
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false">
 
-            <com.google.android.material.card.MaterialCardView android:id="@+id/cardClock" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_rail_card_gap" android:clickable="true" android:focusable="true" app:cardBackgroundColor="?attr/homeRailCardSurface" app:cardCornerRadius="@dimen/fad_corner_radius" app:cardElevation="0dp" app:rippleColor="?attr/fadPressedOverlay"
+            <com.google.android.material.card.MaterialCardView android:id="@+id/cardClock" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_rail_card_gap" android:clickable="true" android:focusable="true" app:cardBackgroundColor="?attr/fadClockBackground" app:cardCornerRadius="@dimen/fad_corner_radius" app:cardElevation="0dp" app:rippleColor="?attr/fadPressedOverlay"
                 android:nextFocusUp="@+id/cardElapsedHero"
                 android:nextFocusDown="@+id/cardStats" android:stateListAnimator="@null">
 
@@ -505,16 +505,21 @@
 
     <androidx.cardview.widget.CardView android:id="@+id/cardPreview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginStart="@dimen/home_preview_margin_h" android:layout_marginEnd="@dimen/home_preview_margin_h" android:layout_marginTop="@dimen/home_preview_margin_top" android:layout_marginBottom="@dimen/home_controls_bottom_margin" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="@dimen/fad_corner_radius" app:cardElevation="0dp" app:layout_constraintBottom_toTopOf="@id/layoutControls" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/banner_gps_warning" app:strokeColor="?attr/fadOutline" app:strokeWidth="@dimen/home_preview_stroke_width" android:clipChildren="false" android:clipToPadding="false">
 
-        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false">
 
             <!-- Avatar toggle + sleep ambiance container. match_parent so ambiance fills the preview area.
                  Toggled GONE/VISIBLE as one unit when camera preview starts/stops. -->
             <FrameLayout
                 android:id="@+id/fl_preview_avatar"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="?attr/fadCameraCanvas"
-                android:clipChildren="false" android:clipToPadding="false">
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
 
                 <!-- Crescent moon + stars: night/stealth mood behind the sleeping avatar.
                      Hidden automatically when fl_preview_avatar is GONE. -->
@@ -585,7 +590,7 @@
                             android:text="z"
                             android:textSize="@dimen/home_zzz_size_1"
                             android:textColor="?attr/fadOnMediaSecondary"
-                            android:fontFamily="sans-serif-black"
+                            android:fontFamily="@font/ubuntu_regular"
                             android:textStyle="bold" />
 
                         <TextView
@@ -596,7 +601,7 @@
                             android:text="Z"
                             android:textSize="@dimen/home_zzz_size_2"
                             android:textColor="?attr/fadOnMediaSecondary"
-                            android:fontFamily="sans-serif-black"
+                            android:fontFamily="@font/ubuntu_regular"
                             android:textStyle="bold" />
 
                         <TextView
@@ -607,7 +612,7 @@
                             android:text="Z"
                             android:textSize="@dimen/home_zzz_size_3"
                             android:textColor="?attr/fadOnMediaSecondary"
-                            android:fontFamily="sans-serif-black"
+                            android:fontFamily="@font/ubuntu_regular"
                             android:textStyle="bold" />
 
                     </LinearLayout>
@@ -621,31 +626,45 @@
                  the camera preview is live; the idle avatar uses the theme surface. -->
             <View
                 android:id="@+id/camera_canvas"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:background="?attr/fadCameraCanvas"
                 android:visibility="gone"
-                android:importantForAccessibility="no" />
+                android:importantForAccessibility="no"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
 
             <!-- TextureView for live camera preview (shows on top when recording) -->
-            <TextureView android:id="@+id/textureView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" />
+            <TextureView android:id="@+id/textureView" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
 
             <!-- Rule-of-thirds grid overlay (shown only when Grid Lines setting is on) -->
             <com.fadcam.ui.GridOverlayView
                 android:id="@+id/grid_overlay"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="gone" />
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
 
             <!-- Paused recording overlay — shown on top of preview when recording is paused -->
             <LinearLayout
                 android:id="@+id/paused_preview_overlay"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:background="#CC1a1a1a"
-                android:visibility="gone" android:clipChildren="false" android:clipToPadding="false">
+                android:visibility="gone"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
 
                 <TextView
                     android:layout_width="@dimen/home_paused_icon_box"
@@ -670,16 +689,25 @@
             </LinearLayout>
 
             <!-- Hidden placeholder text (replaced by icons) -->
-            <TextView android:id="@+id/tvPreviewPlaceholder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="@string/ui_preview_area" android:textColor="?attr/fadOnMedia" android:textSize="24sp" android:visibility="gone" />
+            <TextView android:id="@+id/tvPreviewPlaceholder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_preview_area" android:textColor="?attr/fadOnMedia" android:textSize="24sp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
 
             <!-- Hint text for long press to enable preview (shown when recording with preview disabled) -->
-            <TextView android:id="@+id/tvPreviewHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center|bottom" android:layout_marginBottom="@dimen/home_preview_hint_margin_bottom" android:text="@string/preview_enable_hint" android:textColor="?attr/fadOnMediaSecondary" android:textSize="@dimen/home_preview_hint_text" android:alpha="0.75" android:letterSpacing="0.05" android:includeFontPadding="false" android:visibility="gone" />
+            <View
+                android:id="@+id/preview_avatar_anchor"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/home_avatar_size"
+                android:importantForAccessibility="no"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <TextView android:id="@+id/tvPreviewHint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/preview_enable_hint" android:textColor="?attr/fadOnMediaSecondary" android:textSize="@dimen/home_preview_hint_text" android:alpha="0.75" android:letterSpacing="0.05" android:includeFontPadding="false" android:visibility="gone" android:layout_marginTop="@dimen/home_preview_hint_gap" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/preview_avatar_anchor" app:layout_constraintBottom_toTopOf="@id/quick_actions_row" app:layout_constraintVertical_bias="0.42"/>
 
             <LinearLayout
                 android:id="@+id/containerPreviewZoomHud"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="top|end"
                 android:layout_marginTop="@dimen/home_zoom_hud_margin"
                 android:layout_marginEnd="@dimen/home_zoom_hud_margin"
                 android:background="@drawable/fullscreen_icon_bg"
@@ -690,7 +718,11 @@
                 android:paddingTop="6dp"
                 android:paddingEnd="6dp"
                 android:paddingBottom="6dp"
-                android:visibility="gone" android:clipChildren="false" android:clipToPadding="false">
+                android:visibility="gone"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
                 <TextView
                     android:id="@+id/textPreviewZoomHud"
@@ -746,17 +778,19 @@
 
                         <!-- Bottom-right controls container -->
             <FrameLayout
-                 android:id="@+id/quick_actions_row"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_gravity="bottom"
-                 android:layout_margin="@dimen/home_quick_row_margin"
-                 android:paddingStart="@dimen/home_quick_row_padding_h"
-                 android:paddingEnd="@dimen/home_quick_row_padding_h"
-                 android:paddingTop="@dimen/home_quick_row_padding_v"
-                 android:paddingBottom="@dimen/home_quick_row_padding_v"
-                 android:clipChildren="false"
-                 android:clipToPadding="false">
+                android:id="@+id/quick_actions_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/home_quick_row_margin"
+                android:paddingStart="@dimen/home_quick_row_padding_h"
+                android:paddingEnd="@dimen/home_quick_row_padding_h"
+                android:paddingTop="@dimen/home_quick_row_padding_v"
+                android:paddingBottom="@dimen/home_quick_row_padding_v"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
 
                 <!-- Maximum recording duration timer button with value line (leftmost).
                      Direct child of quick_actions_row — the drag-reorder math requires
@@ -940,7 +974,7 @@
             </FrameLayout>
 
 
-        </FrameLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.cardview.widget.CardView>
 
     <LinearLayout android:id="@+id/layoutControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/home_controls_margin_top" android:layout_marginBottom="@dimen/home_controls_bottom_margin" android:paddingTop="@dimen/home_controls_padding_v" android:paddingBottom="@dimen/home_controls_padding_v" android:gravity="center" android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">

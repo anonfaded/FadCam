@@ -25,7 +25,7 @@
             android:layout_marginEnd="12dp"
             android:src="@drawable/ic_close"
             android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="?attr/pickerIconTint"
+            app:tint="?attr/fadOnMediaSecondary"
             android:contentDescription="@string/close" />
 
         <TextView
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/tips_title"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadOnMedia"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -97,7 +97,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/previous"
-                android:textColor="?attr/pickerTextSecondary"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="12sp"
                 android:layout_marginTop="4dp" />
 
@@ -126,7 +126,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/next"
-                android:textColor="?attr/pickerTextSecondary"
+                android:textColor="?attr/fadForegroundSecondary"
                 android:textSize="12sp"
                 android:layout_marginTop="4dp" />
 

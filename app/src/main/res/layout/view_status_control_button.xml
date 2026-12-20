@@ -47,7 +47,7 @@
         android:layout_gravity="bottom|end"
         android:layout_marginBottom="@dimen/home_control_status_margin_b"
         android:layout_marginEnd="@dimen/home_control_status_margin_e"
-        android:fontFamily="monospace"
+        android:fontFamily="@font/ubuntu_regular"
         android:gravity="end"
         android:includeFontPadding="false"
         android:letterSpacing="0.08"

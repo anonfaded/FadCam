@@ -406,6 +406,7 @@
     <string name="location_watermark_switch_label">Наложение местоположения</string>
     <string name="helper_location_overlay_short">Добавляет приблизительные координаты под водяным знаком.</string>
     <string name="helper_theme_option">Выберите тему. Применяется мгновенно.</string>
+    <string name="option_selected">Выбрано</string>
     <string name="helper_language_option">Выберите язык приложения.</string>
     <string name="watermark_custom_text_title">Пользовательский текст водяного знака</string>
     <string name="watermark_custom_text_hint">Введите пользовательский текст</string>
@@ -764,10 +765,10 @@
     <string name="update_sarcastic_heading">📦 О, смотрите, ещё одно обновление...</string>
     <string name="update_visit_github">Посетить GitHub</string>
     <!-- Update variations -->
-    <string name="update_variation_1">Всё ещё на &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>? Это... ностальгично.&lt;br>Тем временем, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> создаёт волны. Пора догонять!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> вышел из моды.&lt;br>Тем временем, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> готов впечатлить новыми функциями и исправлениями ошибок. Обновитесь для лучшей поездки!</string>
-    <string name="update_variation_3">Ваше приложение живёт в прошлом с &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>.&lt;br>Тем временем, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> - это будущее — быстрее, умнее и ярче. Почему бы не присоединиться?</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> послужил вам хорошо, но &lt;font color=\'#77DD77\'>v%2$s&lt;/font> зовёт!&lt;br>Наслаждайтесь последними улучшениями и более плавным опытом — всего в одном касании.</string>
+    <string name="update_variation_1">Всё ещё на v%1$s? Это... ностальгично.&lt;br>Тем временем, v%2$s создаёт волны. Пора догонять!</string>
+    <string name="update_variation_2">v%1$s вышел из моды.&lt;br>Тем временем, v%2$s готов впечатлить новыми функциями и исправлениями ошибок. Обновитесь для лучшей поездки!</string>
+    <string name="update_variation_3">Ваше приложение живёт в прошлом с v%1$s.&lt;br>Тем временем, v%2$s - это будущее — быстрее, умнее и ярче. Почему бы не присоединиться?</string>
+    <string name="update_variation_4">v%1$s послужил вам хорошо, но v%2$s зовёт!&lt;br>Наслаждайтесь последними улучшениями и более плавным опытом — всего в одном касании.</string>
 
 
 
@@ -2623,6 +2624,10 @@
     <string name="sidebar_stable_release">Стабильный релиз</string>
     <string name="sidebar_beta_release">Бета-релиз</string>
     <string name="update_maybe_later">Может быть позже</string>
+    <string name="update_pro_title">Обновление FadCam Pro</string>
+    <string name="update_pro_desc">Доступна новая версия FadCam Pro.\n\nДля бесплатных пользователей стабильный релиз появится примерно через 60 дней. Пользователи Pro получают обновления сразу.</string>
+    <string name="update_get_pro">Получить FadCam Pro</string>
+    <string name="update_release_destination">Открывает страницу релизов GitHub в вашем браузере.</string>
     <string name="update_beta_title">Доступно бета-обновление</string>
     <string name="update_beta_desc">Бета-версия FadCam — это отдельное приложение, которое можно установить вместе со стабильной версией. Она не повлияет на ваше стабильное приложение или его данные.\n\nУстановите бета-версию, чтобы тестировать новые функции до их выхода в стабильном релизе.</string>
     <string name="update_get_beta">Получить бета-версию</string>
@@ -3177,6 +3182,7 @@
     <string name="watermark_info_fadcam_body">Применяется к видеозаписям с камеры и записям с двойной камеры. Любое изменение на этой вкладке влияет только на записи с камеры.</string>
     <string name="watermark_info_fadrec_body">Применяется только к записям экрана. Любое изменение на этой вкладке влияет только на записи экрана.</string>
     <string name="update_fdroid_note">Установлено из F-Droid? Игнорируйте это — обновление появится в F-Droid через несколько дней. Установлено из GitHub? Используйте кнопку GitHub, чтобы открыть страницу релизов и обновиться напрямую.</string>
+    <string name="update_fdroid_note_beta">Установлено из F-Droid? Игнорируйте это — обновление появится в F-Droid через несколько дней. Установлено из GitHub? Используйте кнопку «Получить бета-версию», чтобы открыть страницу релизов и обновиться напрямую.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">только что</string>
     <plurals name="time_ago_minutes">
@@ -3345,13 +3351,13 @@
 
     <string name="open_source_licenses_title">Лицензии открытого кода</string>
     <string name="open_source_licenses_row_title">Сторонние лицензии</string>
-    <string name="open_source_licenses_row_subtitle">Библиотеки, из которых собрана эта версия</string>
-    <string name="open_source_licenses_summary">Библиотек: %1$d · типов лицензий: %2$d. Нажмите на лицензию, чтобы прочитать.</string>
+    <string name="open_source_licenses_row_subtitle">Библиотеки, шрифты и ресурсы, используемые в этой версии</string>
+    <string name="open_source_licenses_summary">Записей: %1$d · типов лицензий: %2$d. Нажмите на лицензию, чтобы прочитать.</string>
     <string name="open_source_licenses_expand">Показать текст лицензии</string>
     <string name="open_source_licenses_unavailable">В этой сборке нет сведений о лицензиях.</string>
     <string name="open_source_licenses_external_terms">Эти условия нельзя включить в сборку, они доступны онлайн:</string>
     <string name="open_source_licenses_no_text">Эти условия нельзя распространять, и онлайн-копия не указана.</string>
-    <string name="open_source_licenses_footer">Сам FadCam распространяется по лицензии GPL-3.0. Уведомления выше относятся к стороннему коду, на котором он построен.</string>
+    <string name="open_source_licenses_footer">Сам FadCam распространяется по лицензии GPL-3.0. Уведомления выше относятся к стороннему коду, шрифтам и ресурсам.</string>
 
 
     <string name="records_hide_details_title">Скрыть подробности</string>

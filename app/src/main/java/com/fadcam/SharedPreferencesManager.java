@@ -101,9 +101,8 @@ public class SharedPreferencesManager {
     public static String DEFAULT_CLOCK_CARD_COLOR = "#1E2024";
 
     /**
-     * Returns the explicit clock-colour mode. Legacy data that contains a colour but no mode is
-     * treated as a custom choice: provenance is ambiguous, and preserving the visible choice is
-     * safer than silently replacing it.
+     * Returns the explicit clock-colour mode. Follow Theme is the default; a colour saved
+     * before the mode field existed is treated as an explicit custom choice.
      */
     public String getClockColorMode() {
         String mode = sharedPreferences.getString(PREF_KEY_CLOCK_COLOR_MODE, null);

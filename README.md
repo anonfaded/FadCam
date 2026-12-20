@@ -461,10 +461,13 @@ We look forward to your contributions!
 
 - 🖼️ App screenshots and banner design by [T010](https://ko-fi.com/t010nl)
 - The 3D text in icon is from <a href="https://www.textstudio.com/">Font generator</a>.
-- Icons used in app by <a target="_blank" href="https://icons8.com">Icons8</a> and <a target="_blank" href="https://www.flaticon.com/">Flaticon</a>.
-- Elapsed timer font option includes Doto by The Doto Project Authors (https://github.com/oliverlalan/Doto).
-- Location reverse geocoding powered by <a target="_blank" href="https://nominatim.org/">Nominatim</a> — free, open-source geocoding based on <a target="_blank" href="https://www.openstreetmap.org/">OpenStreetMap</a> data. Building-level precision (zoom=18) for accurate address watermarking.
+- Icons used in app by <a target="_blank" href="https://icons8.com">Icons8</a> and <a target="_blank" href="https://www.flaticon.com/">Flaticon</a> under their respective licenses (<a href="https://icons8.com/license">Icons8 License</a>, <a href="https://www.flaticon.com/license">Flaticon License</a>).
+- Fonts: Ubuntu Font Family © Canonical Ltd., <a href="https://ubuntu.com/legal/font-licence">Ubuntu Font Licence 1.0</a>; Material Icons © Google LLC, <a href="https://github.com/google/material-design-icons/blob/master/LICENSE">Apache License 2.0</a>; Doto by The Doto Project Authors (https://github.com/oliverlalan/Doto) under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.
+- Lottie animations are used under the <a href="https://lottiefiles.com/page/license">LottieFiles License</a>.
+- Location reverse geocoding powered by <a target="_blank" href="https://nominatim.org/">Nominatim</a> — free, open-source geocoding based on <a target="_blank" href="https://www.openstreetmap.org/">OpenStreetMap</a> data (<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors, ODbL</a>). Building-level precision (zoom=18) for accurate address watermarking.
 - QR codes generated using <a target="_blank" href="https://www.qrcodechimp.com">QRCodeChimp</a>.
+- FFmpegKit / FFmpeg build (Full flavors) uses GPL-3.0 and includes its bundled third-party notices in the in-app licenses screen; source offer: https://github.com/arthenica/ffmpeg-kit/wiki/Source.
+- Full third-party notices are also available inside the app under **About → Third-party licenses**.
 
 ## Star History
 

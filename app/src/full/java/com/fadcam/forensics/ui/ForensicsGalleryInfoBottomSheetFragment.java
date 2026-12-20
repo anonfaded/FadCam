@@ -56,7 +56,7 @@ public class ForensicsGalleryInfoBottomSheetFragment extends BottomSheetDialogFr
             ));
             int hPad = dp(14);
             body.setPadding(hPad, dp(6), hPad, dp(8));
-            body.setTextColor(Color.WHITE);
+            body.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), R.attr.fadForegroundPrimary));
             body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             body.setLineSpacing(dp(3), 1.0f);
             body.setText(getString(R.string.forensics_info_body));

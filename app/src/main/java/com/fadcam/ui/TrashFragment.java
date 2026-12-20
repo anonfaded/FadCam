@@ -1065,6 +1065,11 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
     }
 
     @Override
+    protected boolean onBackPressIsLocalState() {
+        return isInSelectionMode();
+    }
+
+    @Override
     protected boolean onBackPressed() {
         // If in selection mode, exit selection mode
         if (isInSelectionMode()) {

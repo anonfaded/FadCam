@@ -36,7 +36,7 @@
             android:layout_marginEnd="12dp"
             android:src="@drawable/ic_close"
             android:background="?attr/selectableItemBackgroundBorderless"
-            app:tint="?attr/pickerTextSecondary"
+            app:tint="?attr/fadOnMediaSecondary"
             android:clickable="true"
             android:focusable="true" />
 
@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/records_options_title"
-            android:textColor="?attr/pickerTextPrimary"
+            android:textColor="?attr/fadOnMedia"
             android:textStyle="bold"
             android:textSize="18sp"
             android:textAlignment="viewStart"/>
@@ -64,7 +64,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/sort_by"
-        android:textColor="?attr/colorHeading"
+        android:textColor="?attr/fadForegroundPrimary"
         android:paddingTop="16dp"
         android:paddingBottom="8dp"
         android:textStyle="bold"/>
@@ -181,7 +181,7 @@
         android:paddingTop="16dp"
         android:paddingBottom="8dp"
         android:text="@string/records_display_group_title"
-        android:textColor="?attr/colorHeading"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textStyle="bold"/>
 
     <LinearLayout
@@ -282,7 +282,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/universal_delete"
-        android:textColor="?attr/colorHeading"
+        android:textColor="?attr/fadForegroundPrimary"
         android:paddingTop="16dp"
         android:paddingBottom="8dp"
         android:textStyle="bold"/>

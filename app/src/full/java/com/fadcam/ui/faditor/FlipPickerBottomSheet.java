@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import com.fadcam.ui.faditor.util.FaditorPalette;
 
 import android.app.Dialog;
@@ -99,7 +101,7 @@ public class FlipPickerBottomSheet extends BottomSheetDialogFragment {
         // Title
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_flip_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding((int) (20 * dp), (int) (12 * dp),
@@ -147,7 +149,8 @@ public class FlipPickerBottomSheet extends BottomSheetDialogFragment {
         iconView.setTypeface(materialIcons);
         iconView.setText(icon);
         iconView.setTextSize(20);
-        iconView.setTextColor(isActive ? FaditorPalette.ACCENT : 0xFF888888);
+        iconView.setTextColor(isActive ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfaceSecondary(requireContext()));
         // Rotate 90 degrees for vertical flip icon
         if (!isHorizontal) {
             iconView.setRotation(90);
@@ -163,7 +166,8 @@ public class FlipPickerBottomSheet extends BottomSheetDialogFragment {
         TextView labelView = new TextView(requireContext());
         labelView.setText(label);
         labelView.setTextSize(15);
-        labelView.setTextColor(isActive ? FaditorPalette.ACCENT : 0xFFCCCCCC);
+        labelView.setTextColor(isActive ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfacePrimary(requireContext()));
         labelView.setTypeface(null, isActive ? Typeface.BOLD : Typeface.NORMAL);
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -176,7 +180,7 @@ public class FlipPickerBottomSheet extends BottomSheetDialogFragment {
             check.setTypeface(materialIcons);
             check.setText("check");
             check.setTextSize(20);
-            check.setTextColor(FaditorPalette.ACCENT);
+            check.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
             check.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams checkLp = new LinearLayout.LayoutParams(
                     (int) (24 * dp), (int) (24 * dp));
@@ -222,7 +226,7 @@ public class FlipPickerBottomSheet extends BottomSheetDialogFragment {
         iconView.setTypeface(materialIcons);
         iconView.setText("refresh");
         iconView.setTextSize(20);
-        iconView.setTextColor(0xFFF44336);
+        iconView.setTextColor(FaditorSheetColors.error(requireContext()));
         LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(
                 (int) (28 * dp), (int) (28 * dp));
         iconLp.setMarginEnd((int) (16 * dp));
@@ -234,7 +238,7 @@ public class FlipPickerBottomSheet extends BottomSheetDialogFragment {
         TextView labelView = new TextView(requireContext());
         labelView.setText("Reset");
         labelView.setTextSize(15);
-        labelView.setTextColor(0xFFF44336);
+        labelView.setTextColor(FaditorSheetColors.error(requireContext()));
         labelView.setTypeface(null, Typeface.BOLD);
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);

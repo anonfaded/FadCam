@@ -153,7 +153,7 @@
                     android:paddingTop="2dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
                     android:text="@string/nav_home"
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/home_dock_label_size" />
@@ -252,10 +252,46 @@
         </LinearLayout>
         </FrameLayout>
 
+    <!-- Swipe-back transition layer: snapshot of the parent screen for nested overlays.
+         Root overlays show the live tab underneath instead. -->
+    <FrameLayout
+        android:id="@+id/swipe_back_preview_layer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clickable="false"
+        android:focusable="false"
+        android:elevation="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/swipe_back_preview_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+    <com.fadcam.ui.widgets.SwipeBackShadowView
+        android:id="@+id/swipe_back_shadow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="invisible"
+        android:clickable="false"
+        android:focusable="false"
+        android:elevation="9dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <!-- ********************************************************** -->
     <!-- *** ADD THIS FRAMELAYOUT FOR OVERLAY FRAGMENTS (like TrashFragment) *** -->
     <!-- ********************************************************** -->
-    <FrameLayout
+    <com.fadcam.ui.widgets.SwipeBackFrameLayout
         android:id="@+id/overlay_fragment_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

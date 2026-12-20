@@ -156,7 +156,10 @@ public class AvatarToggleView extends FrameLayout {
 
         // ── ON/OFF status label — digital-clock style, bottom-end corner. ──────
         statusLabel = new TextView(context);
-        statusLabel.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        Typeface ubuntuLabel = androidx.core.content.res.ResourcesCompat.getFont(
+                context, com.fadcam.R.font.ubuntu_regular);
+        statusLabel.setTypeface(ubuntuLabel != null ? ubuntuLabel : Typeface.DEFAULT,
+                Typeface.BOLD);
         statusLabel.setTextSize(7f);
         statusLabel.setLetterSpacing(0.1f);
         statusLabel.setIncludeFontPadding(false);
@@ -212,7 +215,9 @@ public class AvatarToggleView extends FrameLayout {
         group.setOrientation(LinearLayout.HORIZONTAL);
         group.setGravity(Gravity.BOTTOM);
 
-        Typeface bold = Typeface.create("sans-serif-black", Typeface.BOLD);
+        Typeface ubuntu = androidx.core.content.res.ResourcesCompat.getFont(
+                context, com.fadcam.R.font.ubuntu_regular);
+        Typeface bold = Typeface.create(ubuntu != null ? ubuntu : Typeface.DEFAULT, Typeface.BOLD);
         group.addView(makeZLetter(context, "z",  7f,  0xFFa8d8f0, bold));
         group.addView(makeZLetter(context, "Z", 10f,  0xFFceecf8, bold));
         group.addView(makeZLetter(context, "Z", 13f,  0xFFffffff, bold));

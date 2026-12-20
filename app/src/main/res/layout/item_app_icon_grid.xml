@@ -26,6 +26,7 @@
         android:maxLines="2"
         android:minLines="2"
         android:ellipsize="end"
+        android:textColor="?attr/fadOnMedia"
         android:textAlignment="center"
         android:layout_marginTop="2dp"
         android:layout_marginStart="2dp"
@@ -38,6 +39,7 @@
         android:layout_marginTop="1dp"
         android:clickable="false"
         android:focusable="false"
+        android:buttonTint="?attr/fadForegroundSecondary"
         android:scaleX="0.8"
         android:scaleY="0.8" />
 </LinearLayout> 

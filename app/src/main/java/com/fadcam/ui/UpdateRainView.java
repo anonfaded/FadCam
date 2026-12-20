@@ -6,6 +6,8 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.Shader;
 import android.os.Handler;
@@ -13,6 +15,7 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
 import com.fadcam.R;
@@ -67,6 +70,12 @@ public class UpdateRainView extends View {
             updateBitmap = BitmapFactory.decodeResource(getContext().getResources(), resId);
             invalidate();
         }
+    }
+
+    /** Tints the falling icons with a semantic theme ink so they match the sheet ramp. */
+    public void setIconTint(@ColorInt int color) {
+        paint.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+        invalidate();
     }
 
     private void startAnimation() {

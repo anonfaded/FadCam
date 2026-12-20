@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import com.fadcam.ui.faditor.util.FaditorPalette;
 
 import android.app.Dialog;
@@ -101,7 +103,7 @@ public class CropPickerBottomSheet extends BottomSheetDialogFragment {
         // Title
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_crop_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding((int) (20 * dp), (int) (12 * dp),
@@ -133,7 +135,8 @@ public class CropPickerBottomSheet extends BottomSheetDialogFragment {
             iconView.setTypeface(materialIcons);
             iconView.setText(icon);
             iconView.setTextSize(20);
-            iconView.setTextColor(selected ? FaditorPalette.ACCENT : 0xFF888888);
+            iconView.setTextColor(selected ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfaceSecondary(requireContext()));
             LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(
                     (int) (28 * dp), (int) (28 * dp));
             iconLp.setMarginEnd((int) (16 * dp));
@@ -145,7 +148,8 @@ public class CropPickerBottomSheet extends BottomSheetDialogFragment {
             TextView labelView = new TextView(requireContext());
             labelView.setText(label);
             labelView.setTextSize(15);
-            labelView.setTextColor(selected ? FaditorPalette.ACCENT : 0xFFCCCCCC);
+            labelView.setTextColor(selected ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfacePrimary(requireContext()));
             labelView.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
             LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -158,7 +162,7 @@ public class CropPickerBottomSheet extends BottomSheetDialogFragment {
                 check.setTypeface(materialIcons);
                 check.setText("check");
                 check.setTextSize(20);
-                check.setTextColor(FaditorPalette.ACCENT);
+                check.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
                 check.setGravity(Gravity.CENTER);
                 LinearLayout.LayoutParams checkLp = new LinearLayout.LayoutParams(
                         (int) (24 * dp), (int) (24 * dp));

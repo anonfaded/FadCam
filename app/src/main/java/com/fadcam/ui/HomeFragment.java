@@ -73,7 +73,6 @@ import androidx.core.app.ActivityCompat;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.ColorUtils;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.DialogFragment;
@@ -1188,9 +1187,6 @@ public class HomeFragment extends BaseFragment {
      */
     private void setHintVisibilityAnimated(boolean show) {
         if (tvPreviewHint == null) return;
-        // Keep the hint above the quick-action icons and clear their space:
-        // raise the bottom margin when the icon row is visible.
-        updatePreviewHintPosition();
         if (show) {
             if (tvPreviewHint.getVisibility() == View.VISIBLE && tvPreviewHint.getAlpha() >= 0.99f) return;
             tvPreviewHint.animate().cancel();
@@ -1226,63 +1222,6 @@ public class HomeFragment extends BaseFragment {
      * Keeps the preview hint above the quick-action icon row: raises it in z-order
      * and lifts its bottom margin so the icon row keeps its own space.
      */
-    private void updatePreviewHintPosition() {
-        if (tvPreviewHint == null) return;
-        try {
-            tvPreviewHint.bringToFront();
-            boolean quickVisible = btnQuickMuteAudio != null
-                    && btnQuickMuteAudio.getVisibility() == View.VISIBLE;
-
-            // Derive the hint's position from the avatar's ACTUAL measured bounds rather than a
-            // fixed bottom margin. The avatar is centred in the preview card, so its position
-            // shifts with the card's height — and that height changes per locale because a
-            // script whose font falls back to a taller line box makes the cards above grow.
-            // A hardcoded margin therefore collided with the avatar in Arabic while looking
-            // right in English.
-            View parent = (View) tvPreviewHint.getParent();
-            if (parent == null || ivPreviewAvatar == null || parent.getHeight() == 0) {
-                return;
-            }
-
-            int[] avatarLoc = new int[2];
-            int[] parentLoc = new int[2];
-            ivPreviewAvatar.getLocationInWindow(avatarLoc);
-            parent.getLocationInWindow(parentLoc);
-            int avatarBottomInParent = avatarLoc[1] + ivPreviewAvatar.getHeight() - parentLoc[1];
-
-            int gapPx = dpToPxInt(8);
-            int hintHeight = tvPreviewHint.getHeight() > 0
-                    ? tvPreviewHint.getHeight()
-                    : dpToPxInt(18);
-            int desired = parent.getHeight() - avatarBottomInParent - gapPx - hintHeight;
-
-            // Keep the hint inside the card and clear of the quick-action row when it shows.
-            int minMargin = dpToPxInt(4);
-            int maxMargin = dpToPxInt(quickVisible ? 122 : 48);
-            int target = Math.max(minMargin, Math.min(desired, maxMargin));
-
-            // When the quick-action row is visible, its measured height is the hard lower
-            // bound for the hint's bottom margin. The avatar-derived target alone can clamp
-            // short and overlap the icons on compact screens.
-            if (quickVisible && getView() != null) {
-                View quick = getView().findViewById(R.id.quick_actions_row);
-                if (quick != null && quick.getHeight() > 0) {
-                    int quickLift = quick.getHeight() + dpToPxInt(12);
-                    target = Math.max(target, quickLift);
-                }
-            }
-
-            android.view.ViewGroup.MarginLayoutParams lp =
-                    (android.view.ViewGroup.MarginLayoutParams) tvPreviewHint.getLayoutParams();
-            if (lp != null && lp.bottomMargin != target) {
-                lp.bottomMargin = target;
-                tvPreviewHint.setLayoutParams(lp);
-            }
-        } catch (Exception e) {
-            FLog.w(TAG, "updatePreviewHintPosition failed: " + e.getMessage());
-        }
-    }
-
     /**
      * Clears the recording timeline (elapsed anchor + countdown latch) and repaints the
      * quick-action timer badge.
@@ -6409,8 +6348,14 @@ public class HomeFragment extends BaseFragment {
      * @return true if the color is light, false if dark
      */
     private boolean isLightColor(int color) {
-        return ColorUtils.calculateContrast(Color.BLACK, color)
-                > ColorUtils.calculateContrast(Color.WHITE, color);
+        // Perceived brightness formula (0.299R + 0.587G + 0.114B): keeps the historical
+        // readable ink for themed/custom fills (white on red/purple/green, dark on
+        // gold/silver) instead of flipping saturated mid-luminance colours by ratio.
+        double brightness =
+                (Color.red(color) * 0.299)
+                + (Color.green(color) * 0.587)
+                + (Color.blue(color) * 0.114);
+        return brightness > 160;
     }
 
     private int dpToPxInt(int dp) {
@@ -8492,7 +8437,7 @@ public class HomeFragment extends BaseFragment {
                         tileAfStatusIcon.setTextColor(
                             afMode ==
                                 android.hardware.camera2.CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO
-                                ? resolveThemeColor(R.attr.fadForegroundSecondary)
+                                ? resolveThemeColor(R.attr.fadForegroundPrimary)
                                 : resolveThemeColor(R.attr.fadStatusWarning)
                         );
                     }
@@ -12127,8 +12072,6 @@ public class HomeFragment extends BaseFragment {
             }
             btnQuickMuteAudio.setVisibility((show && audioEnabled) ? View.VISIBLE : View.GONE);
         }
-        // Keep the preview hint clear of the icon row whenever it appears/disappears.
-        updatePreviewHintPosition();
     }
 
     private boolean isRecordingOrPaused() {
@@ -12295,19 +12238,14 @@ public class HomeFragment extends BaseFragment {
                 applyClockCardColor(sharedPreferencesManager.getClockCardColor());
                 return;
             }
-            // Preserve the user's exact background. Choose the readable neutral by actual
-            // relative-luminance contrast instead of a brightness threshold.
-            double whiteContrast = ColorUtils.calculateContrast(Color.WHITE, backgroundColor);
-            double blackContrast = ColorUtils.calculateContrast(Color.BLACK, backgroundColor);
-            clockColor = whiteContrast >= blackContrast ? Color.WHITE : Color.BLACK;
-            int candidate = ColorUtils.setAlphaComponent(
-                    clockColor,
-                    Math.round(255f * (whiteContrast >= blackContrast ? 0.78f : 0.72f))
-            );
-            // Never let a decorative secondary alpha push date text below normal-text
-            // contrast on a user-selected colour.
-            supportingColor = ColorUtils.calculateContrast(candidate, backgroundColor) >= 4.5
-                    ? candidate : clockColor;
+            // Preserve the user's exact background. Use the app's established
+            // perceived-brightness rule for custom fills so saturated brand colours keep
+            // their historical readable ink (white on red/purple/green, dark on gold/silver)
+            // instead of flipping red to black just because black has a higher ratio.
+            clockColor = isLightColor(backgroundColor) ? Color.BLACK : Color.WHITE;
+            // Date text uses the same solid ink: alpha-lightened secondary ink drops below
+            // readable contrast on saturated custom fills such as brand red.
+            supportingColor = clockColor;
         }
 
         cardClock.setCardBackgroundColor(backgroundColor);
@@ -12728,10 +12666,10 @@ public class HomeFragment extends BaseFragment {
             applyLandscapeFoldConstraints(folded);
             if (ivCardRailToggleLandscape != null) {
                 // Landscape uses the portrait single chevron, but its axis is
-                // horizontal: rotated 90deg the down-chevron points left (folded,
-                // inviting the rail back in), and 270deg points right (unfolded,
-                // like the old double chevron used by this rail).
-                float landscapeRotation = folded ? 90f : 270f;
+                // horizontal: rotated 90deg the down-chevron points left (unfolded,
+                // collapsing the rail), and 270deg points right (folded, inviting
+                // the rail back in).
+                float landscapeRotation = folded ? 270f : 90f;
                 ivCardRailToggleLandscape.animate().cancel();
                 if (animate) {
                     ivCardRailToggleLandscape.animate()

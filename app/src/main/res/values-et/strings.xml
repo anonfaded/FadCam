@@ -734,6 +734,7 @@
     <string name="location_watermark_switch_label">Asukoha ülekate</string>
     <string name="helper_location_overlay_short">Lisab ligikaudsed koordinaadid vesimärgi alla.</string>
     <string name="helper_theme_option">Vali teema. Rakendub koheselt.</string>
+    <string name="option_selected">Valitud</string>
     <string name="helper_language_option">Vali rakenduse keel.</string>
     <string name="watermark_custom_text_title">Kohandatud vesimärgi tekst</string>
     <string name="watermark_custom_text_hint">Sisesta kohandatud tekst</string>
@@ -1159,10 +1160,10 @@
     <string name="remote_coming_soon_badge">Tulekul</string>
     <string name="update_sarcastic_heading">📦 Oh vaata, järjekordne uuendus...</string>
     <string name="update_visit_github">Külasta GitHubi</string>
-    <string name="update_variation_1">Ikka veel &lt;font color=\'#E43C3C\'>v%1$s&lt;/font> peal? See on... nostalgiline.&lt;br>Vahepeal on &lt;font color=\'#77DD77\'>v%2$s&lt;/font> väljas ja laineid löömas. Aeg järele jõuda!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> on nii eelmisel hooajal.&lt;br>Vahepeal on &lt;font color=\'#77DD77\'>v%2$s&lt;/font> valmis muljet avaldama uute funktsioonide ja veaparandustega. Uuenda parema kogemuse jaoks!</string>
-    <string name="update_variation_3">Sinu rakendus elab minevikus &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>-ga.&lt;br>Vahepeal on &lt;font color=\'#77DD77\'>v%2$s&lt;/font> tulevik — kiirem, targem ja läikivam. Miks mitte liituda?</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> on sind hästi teeninud, kuid &lt;font color=\'#77DD77\'>v%2$s&lt;/font> kutsub!&lt;br>Naudi viimaseid parendusi ja sujuvamat kogemust — vaid puudutuse kaugusel.</string>
+    <string name="update_variation_1">Ikka veel v%1$s peal? See on... nostalgiline.&lt;br>Vahepeal on v%2$s väljas ja laineid löömas. Aeg järele jõuda!</string>
+    <string name="update_variation_2">v%1$s on nii eelmisel hooajal.&lt;br>Vahepeal on v%2$s valmis muljet avaldama uute funktsioonide ja veaparandustega. Uuenda parema kogemuse jaoks!</string>
+    <string name="update_variation_3">Sinu rakendus elab minevikus v%1$s-ga.&lt;br>Vahepeal on v%2$s tulevik — kiirem, targem ja läikivam. Miks mitte liituda?</string>
+    <string name="update_variation_4">v%1$s on sind hästi teeninud, kuid v%2$s kutsub!&lt;br>Naudi viimaseid parendusi ja sujuvamat kogemust — vaid puudutuse kaugusel.</string>
     <string name="setting_app_icon_title">Rakenduse ikoon</string>
     <string name="setting_eye_color_title">Silmavärv</string>
     <string name="setting_eye_color_desc">Vali avatar silmade helenduse värv</string>
@@ -1949,6 +1950,10 @@
 
     <string name="update_maybe_later">Võib-olla hiljem</string>
 
+    <string name="update_pro_title">FadCam Pro uuendus</string>
+    <string name="update_pro_desc">Saadaval on uus FadCam Pro versioon.\n\nTasuta kasutajatele jõuab stabiilne versioon ligikaudu 60 päeva pärast. Pro kasutajad saavad uuendusi kohe.</string>
+    <string name="update_get_pro">Hangi FadCam Pro</string>
+    <string name="update_release_destination">Avab GitHubi väljaannete lehe sinu brauseris.</string>
     <string name="update_beta_title">Beetauuendus saadaval</string>
 
     <string name="update_beta_desc">FadCam beeta on eraldiseisev rakendus, mida saab installida koos stabiilse versiooniga. See ei sega sinu stabiilset rakendust ega selle andmeid.\n\nInstalli beeta, et testida uusi funktsioone enne nende jõudmist stabiilsesse versiooni.</string>
@@ -2522,6 +2527,7 @@ Igavesti sinu.</string>
     <string name="watermark_info_fadcam_body">Kehtib kaamera videote ja kahekamera salvestuste kohta. Sellel vahekaardil tehtud muudatused mõjutavad ainult kaamerasalvestusi.</string>
     <string name="watermark_info_fadrec_body">Kehtib ainult ekraanisalvestuste kohta. Sellel vahekaardil tehtud muudatused mõjutavad ainult ekraanisalvestusi.</string>
     <string name="update_fdroid_note">Paigaldasid F-Droidist? Eira seda — uuendus jõuab F-Droidi mõne päeva jooksul. Paigaldasid GitHubist? Kasuta GitHubi nuppu, et avada väljaannete leht ja uuendada otse.</string>
+    <string name="update_fdroid_note_beta">Paigaldasid F-Droidist? Eira seda — uuendus jõuab F-Droidi mõne päeva jooksul. Paigaldasid GitHubist? Kasuta nuppu „Hangi beetaversioon“, et avada väljaannete leht ja uuendada otse.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">just praegu</string>
     <plurals name="time_ago_minutes">
@@ -2680,13 +2686,13 @@ Igavesti sinu.</string>
     <!-- Open source licenses -->
     <string name="open_source_licenses_title">Avatud lähtekoodi litsentsid</string>
     <string name="open_source_licenses_row_title">Kolmandate osapoolte litsentsid</string>
-    <string name="open_source_licenses_row_subtitle">Teegid, millest see versioon on kokku pandud</string>
-    <string name="open_source_licenses_summary">%1$d teeki, %2$d litsentsitüüpi. Puuduta litsentsi, et seda lugeda.</string>
+    <string name="open_source_licenses_row_subtitle">Teegid, fondid ja ressursid, mida see versioon kasutab</string>
+    <string name="open_source_licenses_summary">%1$d kirjet, %2$d litsentsitüüpi. Puuduta litsentsi, et seda lugeda.</string>
     <string name="open_source_licenses_expand">Kuva litsentsi tekst</string>
     <string name="open_source_licenses_unavailable">Litsentsiteave puudub sellest versioonist.</string>
     <string name="open_source_licenses_external_terms">Neid tingimusi ei saa rakendusega kaasa panna ja need on saadaval veebis:</string>
     <string name="open_source_licenses_no_text">Neid tingimusi ei tohi edasi levitada ja veebikoopiat pole salvestatud.</string>
-    <string name="open_source_licenses_footer">FadCam ise on litsentsitud GPL-3.0 alusel. Ülaltoodud teatised hõlmavad kolmandate osapoolte koodi, millele see on ehitatud.</string>
+    <string name="open_source_licenses_footer">FadCam ise on litsentsitud GPL-3.0 alusel. Ülaltoodud teatised hõlmavad kolmandate osapoolte koodi, fonte ja ressursse.</string>
 
     <!-- Records list density -->
     <string name="records_hide_details_title">Peida üksikasjad</string>

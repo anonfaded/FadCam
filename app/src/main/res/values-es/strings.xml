@@ -737,6 +737,7 @@
     <string name="location_watermark_switch_label">Superposición de ubicación</string>
     <string name="helper_location_overlay_short">Agrega coordenadas aproximadas debajo de la marca de agua.</string>
     <string name="helper_theme_option">Selecciona un tema. Se aplica al instante.</string>
+    <string name="option_selected">Seleccionado</string>
     <string name="helper_language_option">Elige el idioma de la app.</string>
     <string name="watermark_custom_text_title">Texto personalizado de marca de agua</string>
     <string name="watermark_custom_text_hint">Ingresa texto personalizado</string>
@@ -1219,10 +1220,10 @@
     <!-- Update Bottom Sheet Strings -->
     <string name="update_sarcastic_heading">📦 Oh mira, otra actualización...</string>
     <string name="update_visit_github">Visitar GitHub</string>
-    <string name="update_variation_1">¿Sigues en &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>? Eso es... nostálgico.&lt;br>Mientras tanto, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> está ahí fuera causando olas. ¡Hora de ponerse al día!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> es de la temporada pasada.&lt;br>Mientras tanto, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> está listo para impresionar con nuevas funciones y correcciones de errores. ¡Actualiza para un mejor viaje!</string>
-    <string name="update_variation_3">Tu app está viviendo en el pasado con &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>.&lt;br>Mientras tanto, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> es el futuro — más rápido, más inteligente y más brillante. ¿Por qué no unirte?</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> te ha servido bien, pero &lt;font color=\'#77DD77\'>v%2$s&lt;/font> está llamando!&lt;br>Disfruta las últimas mejoras y una experiencia más fluida — solo un toque de distancia.</string>
+    <string name="update_variation_1">¿Sigues en v%1$s? Eso es... nostálgico.&lt;br>Mientras tanto, v%2$s está ahí fuera causando olas. ¡Hora de ponerse al día!</string>
+    <string name="update_variation_2">v%1$s es de la temporada pasada.&lt;br>Mientras tanto, v%2$s está listo para impresionar con nuevas funciones y correcciones de errores. ¡Actualiza para un mejor viaje!</string>
+    <string name="update_variation_3">Tu app está viviendo en el pasado con v%1$s.&lt;br>Mientras tanto, v%2$s es el futuro — más rápido, más inteligente y más brillante. ¿Por qué no unirte?</string>
+    <string name="update_variation_4">v%1$s te ha servido bien, pero v%2$s está llamando!&lt;br>Disfruta las últimas mejoras y una experiencia más fluida — solo un toque de distancia.</string>
 
     <!-- App Icon Strings -->
     <string name="setting_app_icon_title">Ícono de la app</string>
@@ -2052,6 +2053,10 @@
 
 
     <string name="update_maybe_later">Quizás después</string>
+    <string name="update_pro_title">Actualización de FadCam Pro</string>
+    <string name="update_pro_desc">Una nueva versión de FadCam Pro está disponible.\n\nPara los usuarios gratuitos, la versión estable llegará después de aproximadamente 60 días. Los usuarios Pro reciben actualizaciones de inmediato.</string>
+    <string name="update_get_pro">Obtener FadCam Pro</string>
+    <string name="update_release_destination">Abre la página de versiones de GitHub en tu navegador.</string>
     <string name="update_beta_title">Actualización beta disponible</string>
     <string name="update_beta_desc">La beta de FadCam es una aplicación independiente que se puede instalar junto con la versión estable. No interferirá con tu aplicación estable ni con sus datos.\n\nInstala la beta para probar nuevas funciones antes de que lleguen a la versión estable.</string>
     <string name="update_get_beta">Obtener beta</string>
@@ -2610,6 +2615,7 @@ Tuyas para siempre.</string>
     <string name="watermark_info_fadcam_body">Se aplica a grabaciones de vídeo con cámara y grabaciones con cámara doble. Cualquier cambio en esta pestaña afecta solo a las grabaciones de cámara.</string>
     <string name="watermark_info_fadrec_body">Se aplica solo a grabaciones de pantalla. Cualquier cambio en esta pestaña afecta solo a las grabaciones de pantalla.</string>
     <string name="update_fdroid_note">¿Instalado desde F-Droid? Ignora esto: la actualización llegará a F-Droid en unos días. ¿Instalado desde GitHub? Usa el botón de GitHub para abrir la página de versiones y actualizar directamente.</string>
+    <string name="update_fdroid_note_beta">¿Instalado desde F-Droid? Ignora esto: la actualización llegará a F-Droid en unos días. ¿Instalado desde GitHub? Usa el botón «Obtener beta» para abrir la página de versiones y actualizar directamente.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">justo ahora</string>
     <plurals name="time_ago_minutes">
@@ -2742,13 +2748,13 @@ Tuyas para siempre.</string>
     <string name="settings_search_coming_soon">La búsqueda llegará pronto.</string>
     <string name="open_source_licenses_title">Licencias de código abierto</string>
     <string name="open_source_licenses_row_title">Licencias de terceros</string>
-    <string name="open_source_licenses_row_subtitle">Bibliotecas que componen esta versión</string>
-    <string name="open_source_licenses_summary">%1$d bibliotecas en %2$d tipos de licencia. Toca una licencia para leerla.</string>
+    <string name="open_source_licenses_row_subtitle">Bibliotecas, fuentes y recursos que usa esta versión</string>
+    <string name="open_source_licenses_summary">%1$d entradas en %2$d tipos de licencia. Toca una licencia para leerla.</string>
     <string name="open_source_licenses_expand">Mostrar el texto de la licencia</string>
     <string name="open_source_licenses_unavailable">Falta la información de licencias en esta versión.</string>
     <string name="open_source_licenses_external_terms">Estos términos no se pueden incluir y están disponibles en línea:</string>
     <string name="open_source_licenses_no_text">Estos términos no son redistribuibles y no hay copia en línea registrada.</string>
-    <string name="open_source_licenses_footer">FadCam está licenciado bajo GPL-3.0. Los avisos anteriores cubren el código de terceros.</string>
+    <string name="open_source_licenses_footer">FadCam está licenciado bajo GPL-3.0. Los avisos anteriores cubren el código, las fuentes y los recursos de terceros.</string>
     <string name="duration_picker_reset_hours">Restablecer horas</string>
     <string name="duration_picker_reset_minutes">Restablecer minutos</string>
     <string name="duration_picker_reset_seconds">Restablecer segundos</string>

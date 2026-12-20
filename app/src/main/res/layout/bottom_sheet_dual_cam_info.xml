@@ -24,7 +24,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
-            app:tint="?attr/pickerTextSecondary"
+            app:tint="?attr/fadOnMediaSecondary"
             android:contentDescription="@string/close" />
 
         <TextView
@@ -34,7 +34,7 @@
             android:text="@string/dual_cam_info_title"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadOnMedia"
             android:textAlignment="viewStart" />
     </LinearLayout>
 

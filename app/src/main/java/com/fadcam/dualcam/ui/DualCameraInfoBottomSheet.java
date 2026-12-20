@@ -97,13 +97,16 @@ public class DualCameraInfoBottomSheet extends BottomSheetDialogFragment {
         if (statusText != null) {
             if (confirmed) {
                 statusText.setText(R.string.dual_cam_info_supported_status);
-                statusText.setTextColor(0xFF4CAF50); // green
+                statusText.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                        requireContext(), R.attr.fadStatusSuccess));
             } else if (supported) {
                 statusText.setText(R.string.dual_cam_info_supported_unconfirmed);
-                statusText.setTextColor(0xFFFF9800); // amber
+                statusText.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                        requireContext(), R.attr.fadStatusWarning));
             } else {
                 statusText.setText(R.string.dual_cam_info_unsupported_status);
-                statusText.setTextColor(0xFFFF5252); // red
+                statusText.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                        requireContext(), R.attr.fadStatusError));
             }
         }
 

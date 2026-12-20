@@ -884,6 +884,7 @@
             android:clipToPadding="false"
             android:paddingTop="16dp"
             android:paddingBottom="24dp"
+            android:paddingEnd="8dp"
             android:scrollbars="none"
             android:visibility="gone"/> <!-- Initially hidden -->
 

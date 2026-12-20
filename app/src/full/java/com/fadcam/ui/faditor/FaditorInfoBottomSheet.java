@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import com.fadcam.ui.faditor.util.FaditorPalette;
 
 import android.app.Dialog;
@@ -84,7 +86,7 @@ public class FaditorInfoBottomSheet extends BottomSheetDialogFragment {
 
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_info_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setLayoutParams(new LinearLayout.LayoutParams(
@@ -95,7 +97,7 @@ public class FaditorInfoBottomSheet extends BottomSheetDialogFragment {
         TextView closeBtn = new TextView(requireContext());
         closeBtn.setTypeface(materialIcons);
         closeBtn.setText("close");
-        closeBtn.setTextColor(0xFF999999);
+        closeBtn.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         closeBtn.setTextSize(22);
         closeBtn.setGravity(Gravity.CENTER);
         closeBtn.setPadding((int) (8 * dp), (int) (8 * dp),
@@ -106,7 +108,7 @@ public class FaditorInfoBottomSheet extends BottomSheetDialogFragment {
         // Subtitle
         TextView subtitle = new TextView(requireContext());
         subtitle.setText(R.string.faditor_info_subtitle);
-        subtitle.setTextColor(0xFF888888);
+        subtitle.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         subtitle.setTextSize(13);
         subtitle.setPadding((int) (20 * dp), 0, (int) (20 * dp), (int) (16 * dp));
         root.addView(subtitle);
@@ -125,27 +127,27 @@ public class FaditorInfoBottomSheet extends BottomSheetDialogFragment {
 
         // ── Info sections ───────────────────────────────────────
         addInfoSection(content, materialIcons, dp,
-                "movie_edit", FaditorPalette.ACCENT,
+                "movie_edit", FaditorSheetColors.surfaceAccent(requireContext()),
                 R.string.faditor_info_how_title,
                 R.string.faditor_info_how_desc);
 
         addInfoSection(content, materialIcons, dp,
-                "sync", FaditorPalette.ACCENT,
+                "sync", FaditorSheetColors.surfaceAccent(requireContext()),
                 R.string.faditor_info_convert_title,
                 R.string.faditor_info_convert_desc);
 
         addInfoSection(content, materialIcons, dp,
-                "save", FaditorPalette.ACCENT_DEEP,
+                "save", FaditorSheetColors.surfaceAccent(requireContext()),
                 R.string.faditor_info_export_title,
                 R.string.faditor_info_export_desc);
 
         addInfoSection(content, materialIcons, dp,
-                "cached", 0xFF9E9E9E,
+                "cached", FaditorSheetColors.surfaceSecondary(requireContext()),
                 R.string.faditor_info_temp_title,
                 R.string.faditor_info_temp_desc);
 
         addInfoSection(content, materialIcons, dp,
-                "history", FaditorPalette.ACCENT,
+                "history", FaditorSheetColors.surfaceAccent(requireContext()),
                 R.string.faditor_info_projects_title,
                 R.string.faditor_info_projects_desc);
 
@@ -195,7 +197,7 @@ public class FaditorInfoBottomSheet extends BottomSheetDialogFragment {
 
         TextView titleTv = new TextView(requireContext());
         titleTv.setText(titleRes);
-        titleTv.setTextColor(0xFFFFFFFF);
+        titleTv.setTextColor(FaditorSheetColors.surfacePrimary(requireContext()));
         titleTv.setTextSize(15);
         titleTv.setTypeface(null, Typeface.BOLD);
         titleRow.addView(titleTv);
@@ -205,7 +207,7 @@ public class FaditorInfoBottomSheet extends BottomSheetDialogFragment {
         // Description text
         TextView desc = new TextView(requireContext());
         desc.setText(descRes);
-        desc.setTextColor(0xFF999999);
+        desc.setTextColor(FaditorSheetColors.surfaceSecondary(requireContext()));
         desc.setTextSize(13);
         desc.setLineSpacing(0, 1.3f);
         LinearLayout.LayoutParams descLp = new LinearLayout.LayoutParams(

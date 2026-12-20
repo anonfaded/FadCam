@@ -73,7 +73,9 @@ public class MiniAppsMarqueeView extends View implements AnimationClock.FrameLis
         chipGap = 8f * density;
         edgeFade = 22f * density;
 
-        textPaint.setTypeface(Typeface.MONOSPACE);
+        android.graphics.Typeface ubuntu = androidx.core.content.res.ResourcesCompat.getFont(
+                context, com.fadcam.R.font.ubuntu_regular);
+        textPaint.setTypeface(ubuntu != null ? ubuntu : Typeface.DEFAULT);
         textPaint.setTextSize(11f * getResources().getDisplayMetrics().scaledDensity);
         textPaint.setColor(0xFFF3F0E8);
         textPaint.setTextAlign(Paint.Align.LEFT);

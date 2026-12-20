@@ -58,6 +58,9 @@
                 android:id="@+id/tvPatreonDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/settings_group_card_bg"
+                android:clipToOutline="true"
+                android:padding="16dp"
                 android:text="@string/patreon_description"
                 android:textSize="15sp"
                 android:gravity="start"
@@ -76,7 +79,7 @@
                 android:src="@drawable/ic_arrow_down"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="6dp"
-                app:tint="#FFFFFF" />
+                app:tint="?attr/fadForegroundSecondary" />
 
             <LinearLayout
                 android:id="@+id/layoutPatreonButtonRow"

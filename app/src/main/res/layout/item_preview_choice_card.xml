@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/preview_choice_card"
+    android:layout_width="@dimen/preview_picker_card_width"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/preview_picker_card_gap"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="@dimen/preview_picker_card_pad"
+    android:background="@drawable/preview_picker_card_bg"
+    android:foreground="@drawable/preview_picker_card_ripple"
+    android:clickable="true"
+    android:focusable="true">
+
+    <FrameLayout
+        android:id="@+id/preview_choice_frame"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/preview_picker_preview_height"
+        android:background="@drawable/preview_picker_frame_bg"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/preview_choice_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no" />
+
+        <FrameLayout
+            android:id="@+id/preview_choice_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+
+        <FrameLayout
+            android:id="@+id/preview_choice_check_badge"
+            android:layout_width="@dimen/preview_picker_check_size"
+            android:layout_height="@dimen/preview_picker_check_size"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/preview_picker_check_margin"
+            android:background="@drawable/preview_picker_check_badge_bg"
+            android:visibility="invisible">
+
+            <ImageView
+                android:layout_width="@dimen/preview_picker_check_icon_size"
+                android:layout_height="@dimen/preview_picker_check_icon_size"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_check"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:tint="?attr/fadOnAccent" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/preview_choice_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/preview_picker_name_margin_top"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="?attr/fadForegroundPrimary"
+        android:textSize="@dimen/preview_picker_name_size" />
+
+    <TextView
+        android:id="@+id/preview_choice_selected"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/preview_picker_selected_margin_top"
+        android:background="@drawable/preview_picker_selected_pill_bg"
+        android:includeFontPadding="false"
+        android:paddingStart="@dimen/preview_picker_selected_pad_h"
+        android:paddingEnd="@dimen/preview_picker_selected_pad_h"
+        android:paddingTop="@dimen/preview_picker_selected_pad_v"
+        android:paddingBottom="@dimen/preview_picker_selected_pad_v"
+        android:text="@string/option_selected"
+        android:textColor="?attr/fadOnAccent"
+        android:textSize="@dimen/preview_picker_selected_text_size"
+        android:textStyle="bold"
+        android:visibility="invisible" />
+
+</LinearLayout>

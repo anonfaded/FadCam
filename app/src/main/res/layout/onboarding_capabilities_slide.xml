@@ -715,7 +715,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:fontFamily="sans-serif-condensed"
+                    android:fontFamily="@font/ubuntu_regular"
                     android:gravity="center"
                     android:textColor="@color/dossier_ink"
                     android:textSize="@dimen/onboarding_payoff_title_size"

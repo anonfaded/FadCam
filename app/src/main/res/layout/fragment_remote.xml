@@ -73,7 +73,7 @@
                     android:text="@string/cloud_button_title"
                     android:textColor="?attr/fadOnMedia"
                     android:textSize="11sp"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
                     android:letterSpacing="0.02" />
                 
                 <TextView
@@ -83,7 +83,7 @@
                     android:text="@string/cloud_account_not_linked"
                     android:textColor="?attr/fadOnMediaSecondary"
                     android:textSize="9sp"
-                    android:fontFamily="sans-serif" />
+                    android:fontFamily="@font/ubuntu_regular" />
                     
             </LinearLayout>
             

@@ -128,25 +128,13 @@ public class AppearanceSettingsFragment extends Fragment {
                 Constants.DEFAULT_APP_THEME);
         com.fadcam.theme.FadCamTheme selected =
                 com.fadcam.theme.FadCamTheme.resolve(stored);
-        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items =
-                new java.util.ArrayList<>();
-        for (com.fadcam.theme.FadCamTheme theme : com.fadcam.theme.FadCamTheme.values()) {
-            items.add(new com.fadcam.ui.picker.OptionItem(
-                    theme.displayName(),
-                    theme.displayName(),
-                    null,
-                    null,
-                    theme.previewRes()
-            ));
-        }
-        com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
-            com.fadcam.ui.picker.PickerBottomSheetFragment.newInstanceGradient(
+        PreviewPickerBottomSheetFragment sheet =
+            PreviewPickerBottomSheetFragment.newInstance(
+                PreviewPickerBottomSheetFragment.MODE_THEME,
                 getString(R.string.settings_option_theme),
-                items,
                 selected.displayName(),
                 resultKey,
-                getString(R.string.helper_theme_option),
-                true
+                getString(R.string.helper_theme_option)
             );
         sheet.show(getParentFragmentManager(), "theme_picker_sheet");
     }
@@ -500,7 +488,7 @@ public class AppearanceSettingsFragment extends Fragment {
                 this,
                 (k, b) -> {
                     String id = b.getString(
-                        com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID
+                        PreviewPickerBottomSheetFragment.BUNDLE_SELECTED_ID
                     );
                     if (id != null) {
                         sharedPreferencesManager.sharedPreferences
@@ -511,31 +499,15 @@ public class AppearanceSettingsFragment extends Fragment {
                     }
                 }
             );
-        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items =
-            new java.util.ArrayList<>();
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                Constants.SPLASH_STYLE_AVATAR,
-                getString(R.string.splash_style_avatar),
-                getString(R.string.splash_style_avatar_desc)
-            )
-        );
-        items.add(
-            new com.fadcam.ui.picker.OptionItem(
-                Constants.SPLASH_STYLE_FLAG,
-                getString(R.string.splash_style_flag),
-                getString(R.string.splash_style_flag_desc)
-            )
-        );
         String current =
             sharedPreferencesManager.sharedPreferences.getString(
                 Constants.PREF_SPLASH_STYLE,
                 Constants.SPLASH_STYLE_DEFAULT
             );
-        com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
-            com.fadcam.ui.picker.PickerBottomSheetFragment.newInstance(
+        PreviewPickerBottomSheetFragment sheet =
+            PreviewPickerBottomSheetFragment.newInstance(
+                PreviewPickerBottomSheetFragment.MODE_SPLASH,
                 getString(R.string.splash_screen_dialog_title),
-                items,
                 current,
                 resultKey,
                 getString(R.string.splash_screen_helper)
@@ -788,7 +760,7 @@ public class AppearanceSettingsFragment extends Fragment {
         String current = sharedPreferencesManager.sharedPreferences.getString(
                 Constants.PREF_HEADER_LOGO_STYLE, Constants.HEADER_LOGO_DEFAULT);
         value.setText(current.equals(Constants.HEADER_LOGO_AVATAR)
-                ? getString(R.string.header_logo_avatar)
+                ? getString(R.string.splash_style_avatar)
                 : getString(R.string.header_logo_default));
 
         row.setOnClickListener(v -> showLogoPicker(value));
@@ -797,52 +769,32 @@ public class AppearanceSettingsFragment extends Fragment {
     private void showLogoPicker(TextView value) {
         final String resultKey = "picker_result_header_logo";
         getParentFragmentManager().setFragmentResultListener(
-                resultKey, this, (k, b) -> {
-                    if (b.containsKey(
-                            com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID)) {
-                        String id = b.getString(
-                                com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID);
-                        if (id != null) {
-                            sharedPreferencesManager.sharedPreferences.edit()
-                                    .putString(Constants.PREF_HEADER_LOGO_STYLE, id)
-                                    .apply();
-                            value.setText(id.equals(Constants.HEADER_LOGO_AVATAR)
-                                    ? getString(R.string.header_logo_avatar)
-                                    : getString(R.string.header_logo_default));
-                        }
+            resultKey, this, (k, b) -> {
+                if (b.containsKey(
+                        PreviewPickerBottomSheetFragment.BUNDLE_SELECTED_ID)) {
+                    String id = b.getString(
+                            PreviewPickerBottomSheetFragment.BUNDLE_SELECTED_ID);
+                    if (id != null) {
+                        sharedPreferencesManager.sharedPreferences.edit()
+                                .putString(Constants.PREF_HEADER_LOGO_STYLE, id)
+                                .apply();
+                        value.setText(id.equals(Constants.HEADER_LOGO_AVATAR)
+                                ? getString(R.string.splash_style_avatar)
+                                : getString(R.string.header_logo_default));
                     }
-                });
-
-        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items = new java.util.ArrayList<>();
-        items.add(new com.fadcam.ui.picker.OptionItem(
-                Constants.HEADER_LOGO_DEFAULT,
-                getString(R.string.header_logo_default),
-                null,
-                null,
-                com.fadcam.utils.BrandAssets.logo()));
-        items.add(new com.fadcam.ui.picker.OptionItem(
-                Constants.HEADER_LOGO_AVATAR,
-                getString(R.string.header_logo_avatar),
-                null,
-                null,
-                R.drawable.toggle_on_idle));
+                }
+            });
 
         String currentId = sharedPreferencesManager.sharedPreferences.getString(
                 Constants.PREF_HEADER_LOGO_STYLE, Constants.HEADER_LOGO_DEFAULT);
 
-        com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
-                com.fadcam.ui.picker.PickerBottomSheetFragment.newInstanceGradient(
+        PreviewPickerBottomSheetFragment sheet =
+                PreviewPickerBottomSheetFragment.newInstance(
+                        PreviewPickerBottomSheetFragment.MODE_HEADER_LOGO,
                         getString(R.string.setting_header_logo_title),
-                        items,
                         currentId,
                         resultKey,
-                        getString(R.string.setting_header_logo_desc),
-                        true);
-        // Enable avatar icon rendering; FadCam logo uses default static icon.
-        if (sheet.getArguments() != null) {
-            sheet.getArguments().putBoolean(
-                    com.fadcam.ui.picker.PickerBottomSheetFragment.ARG_BROWSE_MODE, true);
-        }
+                        getString(R.string.setting_header_logo_desc));
         sheet.show(getParentFragmentManager(), "header_logo_picker_sheet");
     }
 

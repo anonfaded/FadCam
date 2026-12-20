@@ -206,10 +206,10 @@
     <string name="update_sarcastic_heading">📦 哦，瞧，又有更新了...</string>
     <string name="update_visit_github">访问 GitHub</string>
     <!-- Update variations -->
-    <string name="update_variation_1">还在使用&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;？这很...怀旧。&lt;br&gt;与此同时，&lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt;已经引起了轰动。是时候更新了！</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;已经过时了。&lt;br&gt;而&lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt;带着新功能和错误修复等待您的体验。升级以获得更好的体验！</string>
-    <string name="update_variation_3">您的应用正在使用过去的&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;版本。&lt;br&gt;而&lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt;代表着未来——更快、更智能、更闪亮。何不加入呢？</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;已经很好地为您服务，但&lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt;正在召唤您！&lt;br&gt;享受最新的改进和更流畅的体验——只需点击一下。</string>
+    <string name="update_variation_1">还在使用v%1$s？这很...怀旧。&lt;br&gt;与此同时，v%2$s已经引起了轰动。是时候更新了！</string>
+    <string name="update_variation_2">v%1$s已经过时了。&lt;br&gt;而v%2$s带着新功能和错误修复等待您的体验。升级以获得更好的体验！</string>
+    <string name="update_variation_3">您的应用正在使用过去的v%1$s版本。&lt;br&gt;而v%2$s代表着未来——更快、更智能、更闪亮。何不加入呢？</string>
+    <string name="update_variation_4">v%1$s已经很好地为您服务，但v%2$s正在召唤您！&lt;br&gt;享受最新的改进和更流畅的体验——只需点击一下。</string>
     <!-- Records Options and Empty State Strings -->
     <string name="sort_by">排序方式</string>
     <string name="sort_latest_first">最新优先</string>
@@ -471,6 +471,7 @@
     <string name="location_watermark_switch_label">位置叠加</string>
     <string name="helper_location_overlay_short">在水印下方添加大致坐标。</string>
     <string name="helper_theme_option">选择主题 (即时生效)</string>
+    <string name="option_selected">已选择</string>
     <string name="helper_language_option">选择应用语言</string>
     <string name="torch_shortcut_short_label">手电筒</string>
     <string name="torch_shortcut_long_label">切换手电筒</string>
@@ -3790,6 +3791,10 @@
     <string name="sidebar_stable_release">稳定版</string>
     <string name="sidebar_beta_release">测试版</string>
     <string name="update_maybe_later">稍后再说</string>
+    <string name="update_pro_title">FadCam Pro 更新</string>
+    <string name="update_pro_desc">新版本的 FadCam Pro 已可用。\n\n对于免费用户，稳定版将在约 60 天后发布。Pro 用户可立即收到更新。</string>
+    <string name="update_get_pro">获取 FadCam Pro</string>
+    <string name="update_release_destination">在浏览器中打开 GitHub 发布页面。</string>
     <string name="update_beta_title">测试版更新可用</string>
     <string name="update_beta_desc">FadCam 测试版是一款独立应用，可与稳定版同时安装。它不会影响您的稳定版应用或其数据。\n\n安装测试版，在功能到达稳定版之前抢先体验。</string>
     <string name="update_get_beta">获取测试版</string>
@@ -4340,6 +4345,7 @@
     <string name="watermark_info_fadcam_body">适用于摄像头视频录制和双摄像头录制。在此标签页上的任何更改仅影响摄像头录制。</string>
     <string name="watermark_info_fadrec_body">仅适用于屏幕录制。在此标签页上的任何更改仅影响屏幕录制。</string>
     <string name="update_fdroid_note">从 F-Droid 安装？请忽略此项 — 更新将在几天内到达 F-Droid。从 GitHub 安装？使用 GitHub 按钮打开发布页面并直接更新。</string>
+    <string name="update_fdroid_note_beta">从 F-Droid 安装？请忽略此项 — 更新将在几天内到达 F-Droid。从 GitHub 安装？使用“获取测试版”按钮打开发布页面并直接更新。</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">刚刚</string>
     <plurals name="time_ago_minutes">
@@ -4488,13 +4494,13 @@
     <string name="faditor_export_quality_low">低</string>
     <string name="open_source_licenses_title">开源许可证</string>
     <string name="open_source_licenses_row_title">第三方许可证</string>
-    <string name="open_source_licenses_row_subtitle">此版本所用的库</string>
-    <string name="open_source_licenses_summary">%1$d 个库，涵盖 %2$d 种许可证。点按任一许可证可阅读全文。</string>
+    <string name="open_source_licenses_row_subtitle">此版本使用的库、字体和资源</string>
+    <string name="open_source_licenses_summary">共 %1$d 项，涵盖 %2$d 种许可证。点按许可证以阅读。</string>
     <string name="open_source_licenses_expand">显示许可证文本</string>
     <string name="open_source_licenses_unavailable">此版本缺少许可证信息。</string>
     <string name="open_source_licenses_external_terms">以下条款无法随应用一并分发，可在线查看：</string>
     <string name="open_source_licenses_no_text">这些条款不可再分发，且未记录在线副本。</string>
-    <string name="open_source_licenses_footer">FadCam 本身以 GPL-3.0 许可发布。以上声明涵盖其所依赖的第三方代码。</string>
+    <string name="open_source_licenses_footer">FadCam 本身基于 GPL-3.0 许可。以上声明涵盖所使用的第三方代码、字体和资源。</string>
     <string name="records_hide_details_title">隐藏详情</string>
     <string name="motion_lab_analysis_resolution">分析分辨率</string>
     <string name="motion_lab_analysis_resolution_480_hint">CPU 负载最低。可捕捉附近的大幅运动，远处细节较为粗糙。</string>

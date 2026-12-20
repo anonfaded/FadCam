@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Update sheets keep the legacy transparent top -> gradient bottom UX while the
+     ramp colors come from the active FadCam theme instead of fixed red/purple. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="@dimen/fad_corner_radius"
+                android:topRightRadius="@dimen/fad_corner_radius" />
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#00000000"
+                android:centerColor="?attr/fadSheetGradientStart"
+                android:endColor="?attr/fadSheetGradientEnd" />
+        </shape>
+    </item>
+</layer-list>

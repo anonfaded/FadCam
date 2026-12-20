@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Update" / "NEW" chip: follows the selected theme's accent. -->
+<!-- "Update" chip: semantic elevated surface + accent border/ink so the small label
+     keeps strong contrast on every theme header (including Crimson Bloom). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="?attr/homeRailSegmentActive" />
+    <solid android:color="?attr/fadSurfaceElevated" />
+    <stroke android:width="1dp" android:color="?attr/fadAccent" />
     <corners android:radius="4dp" />
 </shape>

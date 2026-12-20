@@ -16,17 +16,23 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewConfiguration;
+import android.view.VelocityTracker;
 import android.widget.Toast;
 import android.widget.ImageView;
 import com.fadcam.ui.OverlayNavUtil;
+import com.fadcam.ui.BaseFragment;
+import com.fadcam.ui.SwipeBackController;
 import com.fadcam.shortcuts.ShortcutsManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import androidx.activity.BackEventCompat;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.fadcam.pro.ProReminderManager;
 import com.fadcam.security.TabLock;
@@ -145,6 +151,18 @@ public class MainActivity extends AppCompatActivity {
     /** True while the mode-switcher pill is being dragged. */
     private boolean modePillDragActive = false;
     private float previewGestureZoomRatio = 1.0f;
+
+    // Live edge swipe-back over overlay screens: predictive back (system gesture) and a
+    // raw touch fallback for navigation modes where the OS does not own edge touches.
+    private SwipeBackController swipeBackController;
+    private OnBackPressedCallback backPressedCallback;
+    private boolean rawSwipeCandidate = false;
+    private boolean rawSwipeActive = false;
+    private int rawSwipeEdge = SwipeBackController.EDGE_LEFT;
+    private float rawSwipeStartX = 0f;
+    private float rawSwipeStartY = 0f;
+    private int rawSwipePointerId = -1;
+    private VelocityTracker rawSwipeVelocity;
 
     /**
      * Public method to be called from fragments that need to disable the
@@ -395,14 +413,62 @@ public class MainActivity extends AppCompatActivity {
         View overlayContainer = findViewById(R.id.overlay_fragment_container);
         if (overlayContainer == null)
             return;
+        FragmentManager fm = getSupportFragmentManager();
+        boolean nested = overlayContainer.getVisibility() == View.VISIBLE
+                && fm.getBackStackEntryCount() > 0;
+        if (nested) {
+            if (prepareNestedOverlayShow(
+                    () -> performOverlayFragmentShow(fragment, tag, true))) {
+                return;
+            }
+        } else {
+            clearOverlaySnapshotsForRootShow();
+        }
+        performOverlayFragmentShow(fragment, tag, nested);
+    }
+
+    private void performOverlayFragmentShow(Fragment fragment, String tag, boolean nested) {
+        if (isFinishing() || isDestroyed()) return;
+        View overlayContainer = findViewById(R.id.overlay_fragment_container);
+        if (overlayContainer == null)
+            return;
         overlayContainer.setVisibility(View.VISIBLE);
-        overlayContainer.setAlpha(0f);
+        overlayContainer.setAlpha(nested ? 1f : 0f);
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.overlay_fragment_container, fragment, tag)
                 .addToBackStack(tag)
                 .commitAllowingStateLoss();
-        overlayContainer.animate().alpha(1f).setDuration(120).start();
+        if (!nested) {
+            overlayContainer.animate().alpha(1f).setDuration(120).start();
+        }
+    }
+
+    private boolean overlayShowPending;
+
+    /**
+     * Defers a nested overlay show until the current overlay page has been captured for
+     * swipe-back. Returns true when the show is deferred (or already pending); returns
+     * false when the caller should commit the transaction synchronously.
+     */
+    public boolean prepareNestedOverlayShow(Runnable proceed) {
+        if (swipeBackController == null) return false;
+        if (overlayShowPending) return true;
+        overlayShowPending = true;
+        boolean async = swipeBackController.captureSnapshotForNestedOverlayAsync(() -> {
+            overlayShowPending = false;
+            if (!isFinishing() && !isDestroyed()) {
+                proceed.run();
+            }
+        });
+        if (!async) overlayShowPending = false;
+        return async;
+    }
+
+    public void clearOverlaySnapshotsForRootShow() {
+        if (swipeBackController != null) {
+            swipeBackController.clearSnapshotsForRootShow();
+        }
     }
 
     @Override
@@ -532,6 +598,7 @@ public class MainActivity extends AppCompatActivity {
         // Enable edge-to-edge display for Android 15 compatibility
         enableEdgeToEdge();
 
+        swipeBackController = new SwipeBackController(this);
         setupBackPressedHandler();
 
         // startup)-----------
@@ -850,15 +917,19 @@ public class MainActivity extends AppCompatActivity {
         // activity-level tab swipe handler so it cannot open the Home sidebar
         // or navigate behind the lock.
         if (tabLockOverlay != null && tabLockOverlay.getVisibility() == View.VISIBLE) {
+            cancelRawSwipeForNonOverlay();
             return super.dispatchTouchEvent(ev);
         }
 
-        // Disable tab swipe when overlay fragment is visible.
+        // Overlay screens own their touches: edge swipe-back is handled live here,
+        // while tab swipe stays disabled until the overlay closes.
         View overlayContainer = findViewById(R.id.overlay_fragment_container);
         boolean overlayVisible = overlayContainer != null && overlayContainer.getVisibility() == View.VISIBLE;
         if (overlayVisible) {
+            if (handleOverlaySwipeBackTouch(ev)) return true;
             return super.dispatchTouchEvent(ev);
         }
+        cancelRawSwipeForNonOverlay();
 
         final int action = ev.getActionMasked();
         switch (action) {
@@ -867,7 +938,7 @@ public class MainActivity extends AppCompatActivity {
                 swipeDownY = ev.getRawY();
                 swipeHandled = false;
                 View touched = findDeepestViewAt(getWindow().getDecorView(), ev.getRawX(), ev.getRawY());
-                swipeCandidate = !isSwipeExcludedTarget(touched);
+                swipeCandidate = !isSwipeExcludedTarget(touched, ev.getRawX(), ev.getRawY());
                 if (previewGestureInProgress && Math.abs(previewGestureZoomRatio - 0.5f) >= 0.01f) {
                     swipeCandidate = false;
                 }
@@ -956,6 +1027,147 @@ public class MainActivity extends AppCompatActivity {
                 break;
         }
         return super.dispatchTouchEvent(ev);
+    }
+
+    /**
+     * Raw left/right-edge swipe-back for overlay screens. Returns true when this handler
+     * consumed the event (active drag or claiming the gesture); otherwise the event flows
+     * normally through {@link #dispatchTouchEvent}.
+     */
+    private boolean handleOverlaySwipeBackTouch(MotionEvent ev) {
+        final int action = ev.getActionMasked();
+
+        if (rawSwipeActive) {
+            if (rawSwipeVelocity != null) rawSwipeVelocity.addMovement(ev);
+            switch (action) {
+                case MotionEvent.ACTION_MOVE: {
+                    if (ev.getPointerCount() > 1) {
+                        resetRawSwipeTracking();
+                        swipeBackController.cancelRawSwipe();
+                        return true;
+                    }
+                    swipeBackController.updateRawSwipe(ev.getRawX());
+                    return true;
+                }
+                case MotionEvent.ACTION_UP: {
+                    float velocityX = 0f;
+                    if (rawSwipeVelocity != null) {
+                        rawSwipeVelocity.computeCurrentVelocity(1000);
+                        velocityX = rawSwipeVelocity.getXVelocity(rawSwipePointerId);
+                        if (Float.isNaN(velocityX)) velocityX = 0f;
+                    }
+                    resetRawSwipeTracking();
+                    swipeBackController.finishRawSwipe(
+                            velocityX, this::finishOverlaySwipeBack);
+                    return true;
+                }
+                case MotionEvent.ACTION_CANCEL: {
+                    resetRawSwipeTracking();
+                    swipeBackController.cancelRawSwipe();
+                    return true;
+                }
+                default:
+                    return true;
+            }
+        }
+
+        if (action == MotionEvent.ACTION_DOWN) {
+            resetRawSwipeCandidateOnly();
+            if (swipeBackController != null && !swipeBackController.isBusy()
+                    && canSwipeBackByGesture()) {
+                View touched = findDeepestViewAt(
+                        getWindow().getDecorView(), ev.getRawX(), ev.getRawY());
+                if (!isOverlaySwipeExcludedTarget(touched, ev.getRawX(), ev.getRawY())) {
+                    rawSwipeCandidate = true;
+                    rawSwipeStartX = ev.getRawX();
+                    rawSwipeStartY = ev.getRawY();
+                    rawSwipePointerId = ev.getPointerId(0);
+                    rawSwipeVelocity = VelocityTracker.obtain();
+                    rawSwipeVelocity.addMovement(ev);
+                }
+            }
+            return false;
+        }
+
+        if (rawSwipeCandidate) {
+            switch (action) {
+                case MotionEvent.ACTION_MOVE: {
+                    if (rawSwipeVelocity != null) rawSwipeVelocity.addMovement(ev);
+                    if (!canSwipeBackByGesture() || ev.getPointerCount() > 1) {
+                        resetRawSwipeCandidateOnly();
+                        return false;
+                    }
+                    float x = ev.getRawX();
+                    float y = ev.getRawY();
+                    float dx = x - rawSwipeStartX;
+                    float dy = y - rawSwipeStartY;
+                    if (Math.abs(dy) > swipeTouchSlop && Math.abs(dy) > Math.abs(dx)) {
+                        resetRawSwipeCandidateOnly();
+                        return false;
+                    }
+                    // Works from any point on the subscreen: a clearly horizontal drag
+                    // takes ownership and follows the finger (left→right or right→left).
+                    if (Math.abs(dx) > swipeTouchSlop * 1.15f
+                            && Math.abs(dx) > Math.abs(dy) * 1.25f) {
+                        rawSwipeEdge = dx > 0f
+                                ? SwipeBackController.EDGE_LEFT
+                                : SwipeBackController.EDGE_RIGHT;
+                        // The child already received DOWN/early MOVEs: cancel its gesture
+                        // before taking ownership of the live transition.
+                        sendCancelToCurrentGesture(ev);
+                        rawSwipeCandidate = false;
+                        if (swipeBackController.startRawSwipe(rawSwipeEdge, rawSwipeStartX)) {
+                            rawSwipeActive = true;
+                            swipeBackController.updateRawSwipe(x);
+                            return true;
+                        }
+                        resetRawSwipeTracking();
+                        return true;
+                    }
+                    return false;
+                }
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL: {
+                    resetRawSwipeCandidateOnly();
+                    return false;
+                }
+                default:
+                    return false;
+            }
+        }
+        return false;
+    }
+
+    private void sendCancelToCurrentGesture(MotionEvent source) {
+        MotionEvent cancel = MotionEvent.obtain(source);
+        cancel.setAction(MotionEvent.ACTION_CANCEL);
+        super.dispatchTouchEvent(cancel);
+        cancel.recycle();
+    }
+
+    private void resetRawSwipeCandidateOnly() {
+        rawSwipeCandidate = false;
+        rawSwipePointerId = -1;
+        if (rawSwipeVelocity != null) {
+            rawSwipeVelocity.recycle();
+            rawSwipeVelocity = null;
+        }
+    }
+
+    private void resetRawSwipeTracking() {
+        resetRawSwipeCandidateOnly();
+        rawSwipeActive = false;
+        rawSwipeStartX = 0f;
+        rawSwipeStartY = 0f;
+    }
+
+    private void cancelRawSwipeForNonOverlay() {
+        if (rawSwipeActive) {
+            resetRawSwipeTracking();
+            if (swipeBackController != null) swipeBackController.cancelRawSwipe();
+        } else if (rawSwipeCandidate) {
+            resetRawSwipeCandidateOnly();
+        }
     }
 
     /** Wires a compact-dock button to the hidden nav engine. */
@@ -1062,7 +1274,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private boolean isSwipeExcludedTarget(View touchedView) {
+    private boolean isSwipeExcludedTarget(View touchedView, float rawX, float rawY) {
         if (touchedView == null) return false;
 
         View navContainer = findViewById(R.id.nav_container);
@@ -1082,7 +1294,16 @@ public class MainActivity extends AppCompatActivity {
             if (current instanceof HorizontalScrollView) return true;
             if (current.getId() == R.id.tutorial_scroll) return true;
             if (current.getId() == R.id.mode_switcher || current.getId() == R.id.mode_switcher_root) return true;
-            if (current instanceof com.fadcam.ui.GalleryFastScroller) return true;
+            if (current instanceof com.fadcam.ui.GalleryFastScroller) {
+                // The fast scroller is a full-size, always-VISIBLE overlay (alpha 0 when
+                // idle), so findDeepestViewAt resolves almost every list-body touch to it.
+                // Only exclude the actual thumb grab strip; elsewhere let tab swipes pass.
+                com.fadcam.ui.GalleryFastScroller scroller =
+                        (com.fadcam.ui.GalleryFastScroller) current;
+                int[] loc = new int[2];
+                scroller.getLocationOnScreen(loc);
+                if (scroller.isThumbTouchTarget(rawX - loc[0], rawY - loc[1])) return true;
+            }
             if (current instanceof com.google.android.material.chip.Chip) return true;
             if (current instanceof com.google.android.material.chip.ChipGroup) return true;
             if (current instanceof com.google.android.material.bottomnavigation.BottomNavigationView) return true;
@@ -1100,6 +1321,43 @@ public class MainActivity extends AppCompatActivity {
             if (!(parent instanceof View)) break;
             current = (View) parent;
             parent = current.getParent();
+        }
+        return false;
+    }
+
+    /**
+     * Controls inside overlay subscreens that own horizontal drags (sliders, text
+     * selection, horizontal carousels) keep their gesture; everything else allows
+     * swipe-back from any point.
+     */
+    private boolean isOverlaySwipeExcludedTarget(View touchedView, float rawX, float rawY) {
+        if (touchedView == null) return false;
+        View current = touchedView;
+        while (current != null) {
+            if (current instanceof com.fadcam.ui.GalleryFastScroller) {
+                com.fadcam.ui.GalleryFastScroller scroller =
+                        (com.fadcam.ui.GalleryFastScroller) current;
+                int[] loc = new int[2];
+                scroller.getLocationOnScreen(loc);
+                if (scroller.isThumbTouchTarget(rawX - loc[0], rawY - loc[1])) return true;
+            }
+            if (current instanceof android.widget.AbsSeekBar
+                    || current instanceof com.google.android.material.slider.Slider
+                    || current instanceof com.google.android.material.slider.RangeSlider
+                    || current instanceof android.widget.EditText
+                    || current instanceof HorizontalScrollView
+                    || current instanceof androidx.viewpager2.widget.ViewPager2
+                    || current instanceof androidx.viewpager.widget.ViewPager
+                    || current instanceof android.webkit.WebView) {
+                return true;
+            }
+            if (current instanceof RecyclerView) {
+                RecyclerView rv = (RecyclerView) current;
+                if (rv.canScrollHorizontally(-1) || rv.canScrollHorizontally(1)) return true;
+            }
+            ViewParent parent = current.getParent();
+            if (!(parent instanceof View)) break;
+            current = (View) parent;
         }
         return false;
     }
@@ -1374,58 +1632,152 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupBackPressedHandler() {
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+        backPressedCallback = new OnBackPressedCallback(true) {
             @Override
-            public void handleOnBackPressed() {
-                // A locked current tab owns the whole screen. Back returns Home,
-                // or closes the app when Home itself is the locked tab.
-                if (tabLockOverlay != null && tabLockOverlay.getVisibility() == View.VISIBLE) {
-                    handleTabLockScreenBack();
-                    return;
-                }
-
-                // Back during the launch avatar animation finishes the animation
-                // instead of leaving the app.
-                if (splashAvatarOverlay != null && splashAvatarOverlay.isShowing()) {
-                    splashAvatarOverlay.skip();
-                    return;
-                }
-
-                // Unified: handle any visible overlay fragment (trash or settings)
-                if (handleOverlayBack()) {
-                    return;
-                }
-
-                // If we're not on the home tab, go to home tab first before exiting
-                if (getCurrentFragmentPosition() != 0) {
-                    switchFragment(0, true); // Enable animation
-                } else {
-                    // Check if we should skip this back handling
-                    if (skipNextBackHandling) {
-                        skipNextBackHandling = false;
-                        setEnabled(false);
-                        getOnBackPressedDispatcher().onBackPressed();
-                        return;
-                    }
-
-                    // We're on the home tab, implement double back press to exit
-                    if (doubleBackToExitPressedOnce) {
-                        // Remove the callback to prevent it from executing after app close
-                        backPressHandler.removeCallbacks(backPressRunnable);
-                        setEnabled(false);
-                        getOnBackPressedDispatcher().onBackPressed();
-                        return;
-                    }
-
-                    // First back press - show toast and set flag
-                    doubleBackToExitPressedOnce = true;
-                    Toast.makeText(MainActivity.this, getString(R.string.press_back_again_exit), Toast.LENGTH_SHORT).show();
-
-                    // Reset the flag after a delay
-                    backPressHandler.postDelayed(backPressRunnable, BACK_PRESS_DELAY);
+            public void handleOnBackStarted(@NonNull BackEventCompat backEvent) {
+                if (swipeBackController != null) {
+                    swipeBackController.onPredictiveStarted(backEvent, canSwipeBackByGesture());
                 }
             }
-        });
+
+            @Override
+            public void handleOnBackProgressed(@NonNull BackEventCompat backEvent) {
+                if (swipeBackController != null) {
+                    swipeBackController.onPredictiveProgressed(backEvent);
+                }
+            }
+
+            @Override
+            public void handleOnBackCancelled() {
+                if (swipeBackController != null) {
+                    swipeBackController.onPredictiveCancelled();
+                }
+            }
+
+            @Override
+            public void handleOnBackPressed() {
+                if (rawSwipeActive) {
+                    resetRawSwipeTracking();
+                    if (swipeBackController != null) swipeBackController.cancelRawSwipe();
+                    return;
+                }
+                if (swipeBackController != null
+                        && swipeBackController.consumePredictiveCommit(
+                                MainActivity.this::finishOverlaySwipeBack)) {
+                    return;
+                }
+                if (swipeBackController != null && swipeBackController.isBusy()) {
+                    return;
+                }
+                dispatchBackNavigation();
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, backPressedCallback);
+    }
+
+    /** Completes an edge swipe-back after its slide-out animation reaches the edge. */
+    private void finishOverlaySwipeBack() {
+        OverlayNavUtil.completeSwipeBack(this);
+    }
+
+    /**
+     * True when the visible screen is an overlay fragment that can leave via swipe-back.
+     * Root settings screens and nested sub-screens qualify; dialogs and local back states
+     * (selection mode) do not.
+     */
+    private boolean canSwipeBackByGesture() {
+        if (swipeBackController == null || isFinishing() || isDestroyed()) return false;
+        if (tabLockOverlay != null && tabLockOverlay.getVisibility() == View.VISIBLE) {
+            return false;
+        }
+        if (splashAvatarOverlay != null && splashAvatarOverlay.isShowing()) return false;
+        View overlayContainer = findViewById(R.id.overlay_fragment_container);
+        if (overlayContainer == null || overlayContainer.getVisibility() != View.VISIBLE) {
+            return false;
+        }
+        FragmentManager fm = getSupportFragmentManager();
+        Fragment top = fm.findFragmentById(R.id.overlay_fragment_container);
+        if (top == null) return false;
+        if (top instanceof BaseFragment && ((BaseFragment) top).isBackPressLocalOnly()) {
+            return false;
+        }
+        return !hasShowingDialogFragment(fm);
+    }
+
+    private boolean hasShowingDialogFragment(FragmentManager fm) {
+        if (fm == null) return false;
+        for (Fragment fragment : fm.getFragments()) {
+            if (fragment == null) continue;
+            if (fragment instanceof DialogFragment && fragment.isAdded()
+                    && !fragment.isRemoving()) {
+                android.app.Dialog dialog = ((DialogFragment) fragment).getDialog();
+                if (dialog != null && dialog.isShowing()) return true;
+            }
+            if (fragment.isAdded() && hasShowingDialogFragment(fragment.getChildFragmentManager())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Single owner of physical/system back navigation for the activity. */
+    private void dispatchBackNavigation() {
+        // A locked current tab owns the whole screen. Back returns Home,
+        // or closes the app when Home itself is the locked tab.
+        if (tabLockOverlay != null && tabLockOverlay.getVisibility() == View.VISIBLE) {
+            handleTabLockScreenBack();
+            return;
+        }
+
+        // Back during the launch avatar animation finishes the animation
+        // instead of leaving the app.
+        if (splashAvatarOverlay != null && splashAvatarOverlay.isShowing()) {
+            splashAvatarOverlay.skip();
+            return;
+        }
+
+        // Unified: handle any visible overlay fragment (trash or settings)
+        if (handleOverlayBack()) {
+            return;
+        }
+
+        // Give the visible tab fragment first crack at back (search, selection, etc.).
+        Fragment visible = getCurrentFragment();
+        if (visible instanceof BaseFragment && ((BaseFragment) visible).handleBackPressed()) {
+            return;
+        }
+
+        // If we're not on the home tab, go to home tab first before exiting
+        if (getCurrentFragmentPosition() != 0) {
+            switchFragment(0, true); // Enable animation
+        } else {
+            // Check if we should skip this back handling
+            if (skipNextBackHandling) {
+                skipNextBackHandling = false;
+                disableBackCallbackAndFinish();
+                return;
+            }
+
+            // We're on the home tab, implement double back press to exit
+            if (doubleBackToExitPressedOnce) {
+                // Remove the callback to prevent it from executing after app close
+                backPressHandler.removeCallbacks(backPressRunnable);
+                disableBackCallbackAndFinish();
+                return;
+            }
+
+            // First back press - show toast and set flag
+            doubleBackToExitPressedOnce = true;
+            Toast.makeText(MainActivity.this, getString(R.string.press_back_again_exit), Toast.LENGTH_SHORT).show();
+
+            // Reset the flag after a delay
+            backPressHandler.postDelayed(backPressRunnable, BACK_PRESS_DELAY);
+        }
+    }
+
+    private void disableBackCallbackAndFinish() {
+        if (backPressedCallback != null) backPressedCallback.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
     }
 
     /**
@@ -2068,6 +2420,9 @@ public class MainActivity extends AppCompatActivity {
         Fragment top = getSupportFragmentManager().findFragmentById(R.id.overlay_fragment_container);
         if (top == null)
             return false;
+        if (top instanceof BaseFragment && ((BaseFragment) top).handleBackPressed()) {
+            return true;
+        }
         // Use popLevel: pops one sub-fragment if stacked, dismisses overlay if only one
         OverlayNavUtil.popLevel(this);
         return true;
@@ -2076,6 +2431,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        resetRawSwipeTracking();
+        if (swipeBackController != null) {
+            swipeBackController.release();
+        }
         // Clean up handler callbacks to prevent memory leaks
         backPressHandler.removeCallbacks(backPressRunnable);
         splashAborted = true;

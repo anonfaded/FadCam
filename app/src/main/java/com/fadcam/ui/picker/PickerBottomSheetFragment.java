@@ -1168,12 +1168,14 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
                     checkIcon.setScaleY(0f);
                     checkIcon.setAlpha(0f);
                 }
-                // Apply disabled visual state
+                // Apply disabled visual state: keep full opacity and use the readable
+                // secondary role so the label, icon and Coming Soon badge remain legible
+                // (row-wide alpha previously washed out the badge in light themes).
                 if (item.disabled != null && item.disabled) {
                     row.setEnabled(false);
-                    row.setAlpha(0.5f);
+                    row.setAlpha(1f);
                     int disabled = com.fadcam.theme.FadCamThemeRegistry.color(
-                            getContext(), R.attr.fadForegroundDisabled);
+                            getContext(), R.attr.fadForegroundSecondary);
                     tvTitle.setTextColor(disabled);
                     tvSubtitle.setTextColor(disabled);
                     if (leadingSymbol != null) {

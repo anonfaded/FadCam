@@ -27,7 +27,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/close"
             android:src="@drawable/ic_close"
-            app:tint="?attr/pickerTextSecondary" />
+            app:tint="?attr/fadOnMediaSecondary" />
 
         <TextView
             android:id="@+id/picker_title"
@@ -36,7 +36,7 @@
             android:layout_weight="1"
             android:text="@string/forensics_evidence_details"
             android:textAlignment="viewStart"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadOnMedia"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>

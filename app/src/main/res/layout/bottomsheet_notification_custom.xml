@@ -12,7 +12,7 @@
         android:textStyle="bold"
         android:gravity="center"
         android:textSize="16sp"
-        android:textColor="?attr/colorHeading"/>
+        android:textColor="?attr/fadOnMedia"/>
     <TextView
         android:id="@+id/custom_sheet_subtitle"
         android:layout_width="match_parent"
@@ -21,7 +21,7 @@
         android:text="@string/notification_custom_editor_helper"
         android:gravity="center"
         android:textSize="12sp"
-        android:textColor="?attr/fadForegroundSecondary"/>
+        android:textColor="?attr/fadOnMedia"/>
     <EditText
         android:id="@+id/input_custom_title"
         android:layout_width="match_parent"
@@ -33,7 +33,7 @@
         android:padding="10dp"
         android:background="@drawable/settings_group_card_bg"
             android:clipToOutline="true"
-        android:textColor="@android:color/white"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textColorHint="?attr/fadForegroundSecondary"/>
     <EditText
         android:id="@+id/input_custom_text"
@@ -45,7 +45,7 @@
         android:padding="10dp"
         android:background="@drawable/settings_group_card_bg"
             android:clipToOutline="true"
-        android:textColor="@android:color/white"
+        android:textColor="?attr/fadForegroundPrimary"
         android:textColorHint="?attr/fadForegroundSecondary"/>
     <!-- Removed hide stop switch here; it lives in main screen -->
 

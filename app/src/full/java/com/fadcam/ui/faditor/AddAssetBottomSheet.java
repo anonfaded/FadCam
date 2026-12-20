@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import android.app.Dialog;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -89,7 +91,7 @@ public class AddAssetBottomSheet extends BottomSheetDialogFragment {
         // Title
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_add_asset_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding((int) (20 * dp), (int) (12 * dp),
@@ -141,7 +143,7 @@ public class AddAssetBottomSheet extends BottomSheetDialogFragment {
         iconView.setTypeface(materialIcons);
         iconView.setText(icon);
         iconView.setTextSize(20);
-        iconView.setTextColor(0xFF888888);
+        iconView.setTextColor(FaditorSheetColors.surfaceSecondary(requireContext()));
         LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(
                 (int) (28 * dp), (int) (28 * dp));
         iconLp.setMarginEnd((int) (16 * dp));
@@ -153,7 +155,7 @@ public class AddAssetBottomSheet extends BottomSheetDialogFragment {
         TextView labelView = new TextView(requireContext());
         labelView.setText(label);
         labelView.setTextSize(15);
-        labelView.setTextColor(0xFFCCCCCC);
+        labelView.setTextColor(FaditorSheetColors.surfacePrimary(requireContext()));
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         labelView.setLayoutParams(labelLp);
@@ -164,7 +166,7 @@ public class AddAssetBottomSheet extends BottomSheetDialogFragment {
         arrow.setTypeface(materialIcons);
         arrow.setText("chevron_right");
         arrow.setTextSize(18);
-        arrow.setTextColor(0xFF666666);
+        arrow.setTextColor(FaditorSheetColors.surfaceSecondary(requireContext()));
         arrow.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams arrowLp = new LinearLayout.LayoutParams(
                 (int) (24 * dp), (int) (24 * dp));

@@ -64,10 +64,16 @@ public class LicenseCatalogTest {
         assertNotNull(LicenseCatalog.assetFor("BSD 3-Clause"));
         assertNotNull(LicenseCatalog.assetFor("BSD 2-Clause"));
         assertNotNull(LicenseCatalog.assetFor("GPL-3.0"));
+        assertNotNull(LicenseCatalog.assetFor("Ubuntu Font Licence 1.0"));
+        assertNotNull(LicenseCatalog.assetFor("SIL Open Font License 1.1"));
+        assertNotNull(LicenseCatalog.assetFor("Open Database License 1.0"));
+        assertNotNull(LicenseCatalog.assetFor("FFmpegKit / FFmpeg Notices"));
 
         // Terms we may link to but not redistribute.
         assertNull(LicenseCatalog.assetFor("Play Core SDK Terms"));
         assertNull(LicenseCatalog.assetFor("Android SDK License"));
+        assertNull(LicenseCatalog.assetFor("Icons8 License"));
+        assertNull(LicenseCatalog.assetFor("Flaticon License"));
     }
 
     @Test
@@ -103,7 +109,14 @@ public class LicenseCatalogTest {
 
     @Test
     public void bundledLicenseTextsArePresentAndNonTrivial() {
-        for (String name : new String[]{"Apache License 2.0", "BSD 3-Clause", "BSD 2-Clause", "GPL-3.0"}) {
+        java.util.List<String> names = new java.util.ArrayList<>(java.util.Arrays.asList(
+                "Apache License 2.0", "BSD 3-Clause", "BSD 2-Clause", "GPL-3.0",
+                "Ubuntu Font Licence 1.0", "SIL Open Font License 1.1",
+                "Open Database License 1.0"));
+        if (!com.fadcam.BuildConfig.LITE_EDITION) {
+            names.add("FFmpegKit / FFmpeg Notices");
+        }
+        for (String name : names) {
             String asset = LicenseCatalog.assetFor(name);
             assertNotNull(asset);
             String text = LicenseCatalog.readAsset(RuntimeEnvironment.getApplication(), asset);
@@ -112,5 +125,32 @@ public class LicenseCatalogTest {
             assertTrue(name + " is HTML, not plain text",
                     !text.toLowerCase().contains("<!doctype html"));
         }
+    }
+
+    @Test
+    public void manuallyCuratedFontsIconsAndAssetsAreListed() {
+        Map<String, List<String[]>> grouped =
+                LicenseCatalog.load(RuntimeEnvironment.getApplication());
+        assertTrue(grouped.containsKey("Ubuntu Font Licence 1.0"));
+        assertTrue(grouped.containsKey("SIL Open Font License 1.1"));
+        assertTrue(grouped.containsKey("Open Database License 1.0"));
+        assertTrue(grouped.containsKey("Icons8 License"));
+        assertTrue(grouped.containsKey("Flaticon License"));
+        assertTrue(grouped.containsKey("LottieFiles License"));
+        assertTrue(grouped.containsKey("TextStudio Terms"));
+        assertTrue(grouped.containsKey("QRCodeChimp Terms"));
+
+        boolean materialIcons = false;
+        for (String[] row : grouped.get("Apache License 2.0")) {
+            if ("Material Icons Font".equals(row[0])) materialIcons = true;
+        }
+        assertTrue("Material Icons font attribution missing", materialIcons);
+        if (!com.fadcam.BuildConfig.LITE_EDITION) {
+            assertTrue(grouped.containsKey("FFmpegKit / FFmpeg Notices"));
+            assertNotNull("FFmpeg notices should point at an online source",
+                    LicenseCatalog.termsUrl(grouped, "FFmpegKit / FFmpeg Notices"));
+        }
+        assertTrue("Icons8 terms URL missing",
+                LicenseCatalog.termsUrl(grouped, "Icons8 License").startsWith("https://"));
     }
 }

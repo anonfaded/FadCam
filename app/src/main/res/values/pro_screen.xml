@@ -71,7 +71,7 @@
     <style name="ProShowcaseFeatureLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textColor">@color/pro_showcase_label</item>
         <item name="android:textSize">11sp</item>
         <item name="android:lineSpacingExtra">2dp</item>
@@ -92,9 +92,10 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginStart">8dp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textColor">@color/pro_gold</item>
         <item name="android:textSize">14sp</item>
+    <item name="android:textStyle">bold</item>
     </style>
     <style name="ProCommunityActionArrow">
         <item name="android:layout_width">wrap_content</item>
@@ -144,15 +145,16 @@
     <style name="ProSupportRowTitle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textColor">@color/pro_text</item>
         <item name="android:textSize">14sp</item>
+    <item name="android:textStyle">bold</item>
     </style>
     <style name="ProSupportRowDesc">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">2dp</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textColor">@color/pro_text_secondary</item>
         <item name="android:textSize">12sp</item>
         <item name="android:lineSpacingExtra">2dp</item>
@@ -177,14 +179,15 @@
     <style name="ProSectionTitle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textColor">@color/pro_text</item>
         <item name="android:textSize">19sp</item>
+    <item name="android:textStyle">bold</item>
     </style>
     <style name="ProBody">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textColor">@color/pro_text_secondary</item>
         <item name="android:textSize">14sp</item>
         <item name="android:lineSpacingExtra">3dp</item>
@@ -195,7 +198,8 @@
         <item name="android:gravity">center</item>
         <item name="android:textColor">@color/pro_text</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:layout_marginTop">10dp</item>
+    <item name="android:textStyle">bold</item>
     </style>
 </resources>

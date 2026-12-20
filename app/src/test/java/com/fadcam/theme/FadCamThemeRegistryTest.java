@@ -13,7 +13,6 @@ import android.graphics.Color;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
 import android.util.TypedValue;
 
 import androidx.appcompat.view.ContextThemeWrapper;
@@ -230,6 +229,9 @@ public class FadCamThemeRegistryTest {
             assertContrast(theme, "accentForeground/surface", accentForeground, surface, 4.5);
             assertContrast(theme, "accentForeground/elevated", accentForeground, elevated, 4.5);
             assertContrast(theme, "onAccent/accent", onAccent, accent, 4.5);
+            int selected = color(context, R.attr.fadSurfaceSelected);
+            assertContrast(theme, "primary/selected", primary, selected, 4.5);
+            assertContrast(theme, "secondary/selected", secondary, selected, 4.5);
         }
     }
 
@@ -292,9 +294,12 @@ public class FadCamThemeRegistryTest {
             assertEquals(theme.id() + " mode-switcher ink",
                     color(context, R.attr.fadOnAccent),
                     color(context, R.attr.fadModeSwitcherSelectedText));
-            assertEquals(theme.id() + " clock supporting ink",
-                    color(context, R.attr.fadForegroundSecondary),
-                    color(context, R.attr.fadClockSecondary));
+            // The clock card is a solid theme-filled surface (like the original v1
+            // clock colour), so both clock inks must contrast with that fill rather
+            // than reusing the page-level secondary role.
+            assertContrast(theme, "clock supporting ink/background",
+                    color(context, R.attr.fadClockSecondary),
+                    color(context, R.attr.fadClockBackground), 4.5);
             assertContrast(theme, "clock foreground/background",
                     color(context, R.attr.fadClockForeground),
                     color(context, R.attr.fadClockBackground), 4.5);
@@ -407,6 +412,48 @@ public class FadCamThemeRegistryTest {
         for (int[] pair : expected) {
             assertEquals("Silent Forest teal token", pair[1], app.getColor(pair[0]));
         }
+    }
+
+    @Test
+    public void shadowAlloyRestoresOriginalNeutralSilverPalette() {
+        Application app = RuntimeEnvironment.getApplication();
+        int[][] expected = {
+                {R.color.fad_alloy_background, 0xFF1A1B1D},
+                {R.color.fad_alloy_surface, 0xFF232529},
+                {R.color.fad_alloy_surface_elevated, 0xFF2B2D30},
+                {R.color.fad_alloy_accent, 0xFFA5A9AB},
+                {R.color.fad_alloy_on_accent, 0xFF000000},
+                {R.color.fad_alloy_clock_background, 0xFFA5A9AB}
+        };
+        for (int[] pair : expected) {
+            assertEquals("Shadow Alloy neutral palette", pair[1], app.getColor(pair[0]));
+        }
+        Context alloy = new ContextThemeWrapper(app, FadCamTheme.SHADOW_ALLOY.styleRes());
+        int accent = color(alloy, R.attr.fadAccent);
+        assertEquals("Shadow Alloy accent stays neutral gray",
+                Color.red(accent), Color.blue(accent), 16);
+    }
+
+    @Test
+    public void snowVeilRestoresBlueAndWhitePalette() {
+        Application app = RuntimeEnvironment.getApplication();
+        int[][] expected = {
+                {R.color.fad_snow_background, 0xFFF1F7FC},
+                {R.color.fad_snow_surface, 0xFFFAFEFF},
+                {R.color.fad_snow_surface_elevated, 0xFFFFFFFF},
+                {R.color.fad_snow_accent, 0xFF176C9E},
+                {R.color.fad_snow_on_accent, 0xFFFFFFFF},
+                {R.color.fad_snow_clock_background, 0xFF176C9E},
+                {R.color.fad_snow_sidebar_bottom, 0xFFFFFFFF},
+                {R.color.fad_snow_sheet_bottom, 0xFFFFFFFF}
+        };
+        for (int[] pair : expected) {
+            assertEquals("Snow Veil blue/white palette", pair[1], app.getColor(pair[0]));
+        }
+        Context snow = new ContextThemeWrapper(app, FadCamTheme.SNOW_VEIL.styleRes());
+        int accent = color(snow, R.attr.fadAccent);
+        assertTrue("Snow Veil accent stays visibly blue",
+                Color.blue(accent) > Color.red(accent) + 60);
     }
 
     @Test
@@ -542,11 +589,11 @@ public class FadCamThemeRegistryTest {
 
             assertNotEquals(theme.id() + " sidebar/sheet starts must differ",
                     sidebarStart, sheetStart);
-            if (!theme.isLightTheme()) {
-                assertEquals(theme.id() + " sidebar bottom must be black", Color.BLACK, sidebarEnd);
-            } else {
-                assertNotEquals("Snow sidebar must not end in black", Color.BLACK, sidebarEnd);
-            }
+            int expectedBottom = theme.isLightTheme() ? Color.WHITE : Color.BLACK;
+            assertEquals(theme.id() + " sidebar bottom must match theme ramp",
+                    expectedBottom, sidebarEnd);
+            assertEquals(theme.id() + " sheet bottom must match theme ramp",
+                    expectedBottom, sheetEnd);
 
             assertGradient(context, theme, R.drawable.home_sidesheet_gradient_bg_dynamic,
                     sidebarStart, sidebarEnd);
@@ -557,11 +604,27 @@ public class FadCamThemeRegistryTest {
             assertGradient(context, theme, R.drawable.picker_bottom_sheet_dark_gradient_bg,
                     sheetStart, sheetEnd);
 
-            int primary = color(context, R.attr.fadForegroundPrimary);
-            int secondary = color(context, R.attr.fadForegroundSecondary);
-            for (int bg : new int[]{sidebarStart, sidebarEnd, sheetStart, sheetEnd}) {
-                assertContrast(theme, "primary/gradient", primary, bg, 4.5);
-                assertContrast(theme, "secondary/gradient", secondary, bg, 4.5);
+            // Headers sit on the dark top of the ramp, so on-media ink must read there.
+            int headerPrimary = color(context, R.attr.fadOnMedia);
+            int headerSecondary = color(context, R.attr.fadOnMediaSecondary);
+            for (int bg : new int[]{sidebarStart, sheetStart}) {
+                assertContrast(theme, "sidebar header/gradient start", headerPrimary, bg, 4.5);
+                assertContrast(theme, "sidebar header secondary/gradient start", headerSecondary, bg, 4.5);
+                assertContrast(theme, "sheet header/gradient start", headerPrimary, bg, 4.5);
+                assertContrast(theme, "sheet header secondary/gradient start", headerSecondary, bg, 4.5);
+            }
+            // Body/footer ink sits on the ramp end: light ink on dark themes, surface ink on Snow Veil.
+            int endPrimary = theme.isLightTheme()
+                    ? color(context, R.attr.fadForegroundPrimary)
+                    : headerPrimary;
+            int endSecondary = theme.isLightTheme()
+                    ? color(context, R.attr.fadForegroundSecondary)
+                    : headerSecondary;
+            for (int bg : new int[]{sidebarEnd, sheetEnd}) {
+                assertContrast(theme, "sidebar body/gradient end", endPrimary, bg, 4.5);
+                assertContrast(theme, "sidebar secondary/gradient end", endSecondary, bg, 4.5);
+                assertContrast(theme, "sheet body/gradient end", endPrimary, bg, 4.5);
+                assertContrast(theme, "sheet secondary/gradient end", endSecondary, bg, 4.5);
             }
         }
     }
@@ -595,28 +658,76 @@ public class FadCamThemeRegistryTest {
     }
 
     @Test
-    public void themePreviewsMatchCanonicalPalette() {
+    public void themePreviewsAreDistinctBundledHomeScreenshots() throws Exception {
+        Application app = RuntimeEnvironment.getApplication();
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        for (FadCamTheme theme : FadCamTheme.values()) {
+            int previewRes = theme.previewRes();
+            assertTrue(theme.id() + " preview resource must be unique", seen.add(previewRes));
+            byte[] bytes;
+            try (java.io.InputStream in = app.getResources().openRawResource(previewRes)) {
+                bytes = readAllBytes(in);
+            }
+            assertTrue(theme.id() + " preview must be a WebP",
+                    bytes.length > 30
+                            && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
+                            && bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P');
+            assertTrue(theme.id() + " preview uses VP8", bytes[12] == 'V' && bytes[13] == 'P' && bytes[14] == '8');
+            assertEquals(theme.id() + " preview start code", 0x9d, bytes[23] & 0xFF);
+            assertEquals(theme.id() + " preview start code", 0x01, bytes[24] & 0xFF);
+            assertEquals(theme.id() + " preview start code", 0x2a, bytes[25] & 0xFF);
+            int width = ((bytes[26] & 0xFF) | ((bytes[27] & 0xFF) << 8)) & 0x3fff;
+            int height = ((bytes[28] & 0xFF) | ((bytes[29] & 0xFF) << 8)) & 0x3fff;
+            assertEquals(theme.id() + " preview width", 480, width);
+            assertEquals(theme.id() + " preview height", 1067, height);
+            assertTrue(theme.id() + " preview should stay compressed under 32 KB, was "
+                    + bytes.length + " bytes", bytes.length < 32 * 1024);
+        }
+    }
+
+    private static byte[] readAllBytes(java.io.InputStream in) throws java.io.IOException {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        byte[] buffer = new byte[4096];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            out.write(buffer, 0, read);
+        }
+        return out.toByteArray();
+    }
+
+    @Test
+    public void themePreviewSwatchesMatchCanonicalPalette() {
         Application app = RuntimeEnvironment.getApplication();
         for (FadCamTheme theme : FadCamTheme.values()) {
             Context context = new ContextThemeWrapper(app, theme.styleRes());
-            Drawable drawable = context.getDrawable(theme.previewRes());
-            assertNotNull(theme.id() + " preview", drawable);
-            assertTrue(theme.id() + " preview layers", drawable instanceof LayerDrawable);
-            LayerDrawable layers = (LayerDrawable) drawable;
-            assertEquals(theme.id() + " preview layer count", 3, layers.getNumberOfLayers());
-            assertEquals(theme.id() + " preview background",
-                    color(context, R.attr.fadBackground), solidColor(layers.getDrawable(0)));
-            assertEquals(theme.id() + " preview surface",
-                    color(context, R.attr.fadSurface), solidColor(layers.getDrawable(1)));
-            assertEquals(theme.id() + " preview accent",
-                    color(context, R.attr.fadAccent), solidColor(layers.getDrawable(2)));
             int[] swatches = FadCamThemeRegistry.previewSwatches(app, theme);
             assertEquals(theme.id() + " preview swatch background",
-                    swatches[0], color(context, R.attr.fadBackground));
+                    color(context, R.attr.fadBackground), swatches[0]);
             assertEquals(theme.id() + " preview swatch surface",
-                    swatches[1], color(context, R.attr.fadSurface));
+                    color(context, R.attr.fadSurface), swatches[1]);
             assertEquals(theme.id() + " preview swatch accent",
-                    swatches[2], color(context, R.attr.fadAccent));
+                    color(context, R.attr.fadAccent), swatches[2]);
+        }
+    }
+
+    @Test
+    public void headerLogoPreviewsAreBundledWebpCrops() throws Exception {
+        Application app = RuntimeEnvironment.getApplication();
+        int[] previews = {
+                R.drawable.header_preview_default,
+                R.drawable.header_preview_avatar
+        };
+        for (int previewRes : previews) {
+            byte[] bytes;
+            try (java.io.InputStream in = app.getResources().openRawResource(previewRes)) {
+                bytes = readAllBytes(in);
+            }
+            assertTrue("header preview must be a WebP",
+                    bytes.length > 30
+                            && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
+                            && bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P');
+            assertTrue("header preview should stay compressed under 40 KB, was "
+                    + bytes.length + " bytes", bytes.length < 40 * 1024);
         }
     }
 
@@ -634,13 +745,6 @@ public class FadCamThemeRegistryTest {
         assertNotNull(theme.id() + " gradient colors", colors);
         assertEquals(theme.id() + " gradient start", expectedStart, colors[0]);
         assertEquals(theme.id() + " gradient end", expectedEnd, colors[colors.length - 1]);
-    }
-
-    private static int solidColor(Drawable drawable) {
-        assertTrue("expected GradientDrawable", drawable instanceof GradientDrawable);
-        ColorStateList fill = ((GradientDrawable) drawable).getColor();
-        assertNotNull("missing solid fill", fill);
-        return fill.getDefaultColor();
     }
 
     private static void assertContrast(
@@ -665,5 +769,32 @@ public class FadCamThemeRegistryTest {
         TypedValue value = new TypedValue();
         assertTrue(context.getTheme().resolveAttribute(attr, value, true));
         return value.data != 0;
+    }
+
+    @Test
+    public void updateBadgeUsesAHighContrastSemanticPairOnEveryHeader() {
+        Application app = RuntimeEnvironment.getApplication();
+        for (FadCamTheme theme : FadCamTheme.values()) {
+            Context context = new ContextThemeWrapper(app, theme.styleRes());
+            int badgeSurface = color(context, R.attr.fadSurfaceElevated);
+            int badgeInk = color(context, R.attr.fadAccentForeground);
+            assertContrast(theme, "update badge ink/surface", badgeInk, badgeSurface, 4.5);
+        }
+    }
+
+    @Test
+    public void updateSheetStatusAndActionColorsStayReadableInEveryTheme() {
+        Application app = RuntimeEnvironment.getApplication();
+        for (FadCamTheme theme : FadCamTheme.values()) {
+            Context context = new ContextThemeWrapper(app, theme.styleRes());
+            int card = color(context, R.attr.fadSurfaceElevated);
+            int oldInk = color(context, R.attr.fadStatusError);
+            int newInk = color(context, R.attr.fadStatusSuccess);
+            int actionFill = color(context, R.attr.fadAccentForeground);
+            int actionInk = color(context, R.attr.fadOnAccent);
+            assertContrast(theme, "old-version ink/card", oldInk, card, 4.5);
+            assertContrast(theme, "new-version ink/card", newInk, card, 4.5);
+            assertContrast(theme, "update action ink/fill", actionInk, actionFill, 4.5);
+        }
     }
 }

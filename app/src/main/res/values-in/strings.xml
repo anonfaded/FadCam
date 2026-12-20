@@ -739,6 +739,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="location_watermark_switch_label">Overlay Lokasi</string>
     <string name="helper_location_overlay_short">Menambahkan koordinat perkiraan di bawah tanda air.</string>
     <string name="helper_theme_option">Pilih tema. Diterapkan secara langsung.</string>
+    <string name="option_selected">Dipilih</string>
     <string name="helper_language_option">Pilih bahasa aplikasi.</string>
     <string name="watermark_custom_text_title">Teks Tanda Air Kustom</string>
     <string name="watermark_custom_text_hint">Masukkan teks kustom</string>
@@ -1245,10 +1246,10 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="update_sarcastic_heading">📦 Oh lihat, ada pembaruan lagi...</string>
     <string name="update_visit_github">Kunjungi GitHub</string>
     <!-- Update variations -->
-    <string name="update_variation_1">Masih di &lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;? Itu... nostalgia.&lt;br&gt;Sementara itu, &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; sudah hadir membuat gebrakan. Saatnya ikut!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; sudah ketinggalan zaman.&lt;br&gt;Sementara itu, &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; siap memukau dengan fitur baru dan perbaikan bug. Upgrade untuk pengalaman lebih baik!</string>
-    <string name="update_variation_3">Aplikasi Anda hidup di masa lalu dengan &lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;.&lt;br&gt;Sementara itu, &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; adalah masa depan—lebih cepat, lebih pintar, dan lebih keren. Bergabunglah?</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; telah melayani Anda dengan baik, tapi &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; sudah memanggil!&lt;br&gt;Nikmati peningkatan terbaru dan pengalaman lebih lancar—tinggal satu ketukan.</string>
+    <string name="update_variation_1">Masih di v%1$s? Itu... nostalgia.&lt;br&gt;Sementara itu, v%2$s sudah hadir membuat gebrakan. Saatnya ikut!</string>
+    <string name="update_variation_2">v%1$s sudah ketinggalan zaman.&lt;br&gt;Sementara itu, v%2$s siap memukau dengan fitur baru dan perbaikan bug. Upgrade untuk pengalaman lebih baik!</string>
+    <string name="update_variation_3">Aplikasi Anda hidup di masa lalu dengan v%1$s.&lt;br&gt;Sementara itu, v%2$s adalah masa depan—lebih cepat, lebih pintar, dan lebih keren. Bergabunglah?</string>
+    <string name="update_variation_4">v%1$s telah melayani Anda dengan baik, tapi v%2$s sudah memanggil!&lt;br&gt;Nikmati peningkatan terbaru dan pengalaman lebih lancar—tinggal satu ketukan.</string>
 
 
 
@@ -2187,6 +2188,10 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <string name="update_maybe_later">Nanti Saja</string>
 
+    <string name="update_pro_title">Pembaruan FadCam Pro</string>
+    <string name="update_pro_desc">Versi baru FadCam Pro tersedia.\n\nUntuk pengguna gratis, rilis stabil akan tiba setelah sekitar 60 hari. Pengguna Pro menerima pembaruan segera.</string>
+    <string name="update_get_pro">Dapatkan FadCam Pro</string>
+    <string name="update_release_destination">Membuka halaman rilis GitHub di browser Anda.</string>
     <string name="update_beta_title">Pembaruan Beta Tersedia</string>
     <string name="update_beta_desc">Beta FadCam adalah aplikasi mandiri yang dapat diinstal berdampingan dengan versi stabil. Ini tidak akan mengganggu aplikasi stabil Anda atau datanya.\n\nInstal beta untuk menguji fitur baru sebelum mencapai rilis stabil.</string>
 
@@ -2758,6 +2763,7 @@ Milikmu selamanya.</string>
     <string name="watermark_info_fadcam_body">Berlaku untuk rekaman video kamera dan rekaman kamera ganda. Perubahan apa pun di tab ini hanya memengaruhi rekaman kamera.</string>
     <string name="watermark_info_fadrec_body">Hanya berlaku untuk rekaman layar. Perubahan apa pun di tab ini hanya memengaruhi rekaman layar.</string>
     <string name="update_fdroid_note">Dipasang dari F-Droid? Abaikan ini — pembaruan akan tiba di F-Droid dalam beberapa hari. Dipasang dari GitHub? Gunakan tombol GitHub untuk membuka halaman rilis dan memperbarui langsung.</string>
+    <string name="update_fdroid_note_beta">Dipasang dari F-Droid? Abaikan ini — pembaruan akan tiba di F-Droid dalam beberapa hari. Dipasang dari GitHub? Gunakan tombol «Dapatkan Beta» untuk membuka halaman rilis dan memperbarui langsung.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">baru saja</string>
     <plurals name="time_ago_minutes">
@@ -2922,13 +2928,13 @@ Milikmu selamanya.</string>
     <!-- Open source licenses -->
     <string name="open_source_licenses_title">Lisensi sumber terbuka</string>
     <string name="open_source_licenses_row_title">Lisensi pihak ketiga</string>
-    <string name="open_source_licenses_row_subtitle">Pustaka yang membangun versi ini</string>
-    <string name="open_source_licenses_summary">%1$d pustaka dalam %2$d jenis lisensi. Ketuk lisensi untuk membacanya.</string>
+    <string name="open_source_licenses_row_subtitle">Pustaka, font, dan aset yang digunakan versi ini</string>
+    <string name="open_source_licenses_summary">%1$d entri dalam %2$d jenis lisensi. Ketuk lisensi untuk membacanya.</string>
     <string name="open_source_licenses_expand">Tampilkan teks lisensi</string>
     <string name="open_source_licenses_unavailable">Informasi lisensi tidak ada di versi ini.</string>
     <string name="open_source_licenses_external_terms">Ketentuan ini tidak dapat disertakan dan tersedia secara online:</string>
     <string name="open_source_licenses_no_text">Ketentuan ini tidak dapat didistribusikan ulang dan tidak ada salinan online yang tercatat.</string>
-    <string name="open_source_licenses_footer">FadCam sendiri dilisensikan di bawah GPL-3.0. Pemberitahuan di atas mencakup kode pihak ketiga yang menjadi dasarnya.</string>
+    <string name="open_source_licenses_footer">FadCam sendiri dilisensikan di bawah GPL-3.0. Pemberitahuan di atas mencakup kode, font, dan aset pihak ketiga.</string>
 
 
     <!-- Records: hide details -->

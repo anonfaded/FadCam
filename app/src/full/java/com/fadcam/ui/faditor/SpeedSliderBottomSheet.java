@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import com.fadcam.ui.faditor.util.FaditorPalette;
 
 import android.app.Dialog;
@@ -105,7 +107,7 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
 
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_speed_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
@@ -132,7 +134,7 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
         speedIcon.setTypeface(materialIcons);
         speedIcon.setText("speed");
         speedIcon.setTextSize(24);
-        speedIcon.setTextColor(FaditorPalette.ACCENT);
+        speedIcon.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         speedIcon.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(
                 (int) (36 * dp), (int) (36 * dp));
@@ -147,13 +149,16 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
         slider.setStepSize(5f);    // 0.05x increments
         slider.setValue(Math.max(25f, Math.min(currentSpeed * 100f, 1000f)));
 
-        int trackColor = Math.abs(currentSpeed - 1f) < 0.01f ? 0xFF888888 : FaditorPalette.ACCENT;
+        int trackColor = Math.abs(currentSpeed - 1f) < 0.01f
+                ? FaditorSheetColors.onGradientSecondary(requireContext())
+                : FaditorSheetColors.onGradient(requireContext());
         slider.setTrackActiveTintList(
                 android.content.res.ColorStateList.valueOf(trackColor));
         slider.setThumbTintList(
                 android.content.res.ColorStateList.valueOf(trackColor));
         slider.setTrackInactiveTintList(
-                android.content.res.ColorStateList.valueOf(0xFF333333));
+                android.content.res.ColorStateList.valueOf(
+                        FaditorSheetColors.onGradientSecondary(requireContext())));
 
         LinearLayout.LayoutParams sliderLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -187,7 +192,8 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
             chip.setBackgroundResource(R.drawable.settings_home_row_bg);
 
             boolean selected = Math.abs(presetSpeed - currentSpeed) < 0.01f;
-            chip.setTextColor(selected ? FaditorPalette.ACCENT : 0xFFAAAAAA);
+            chip.setTextColor(selected ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfacePrimary(requireContext()));
             chip.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
 
             LinearLayout.LayoutParams chipLp = new LinearLayout.LayoutParams(
@@ -230,7 +236,7 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
         resetIcon.setTypeface(materialIcons);
         resetIcon.setText("refresh");
         resetIcon.setTextSize(20);
-        resetIcon.setTextColor(0xFFF44336);
+        resetIcon.setTextColor(FaditorSheetColors.error(requireContext()));
         resetIcon.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams resetIconLp = new LinearLayout.LayoutParams(
                 (int) (28 * dp), (int) (28 * dp));
@@ -241,7 +247,7 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
         TextView resetLabel = new TextView(requireContext());
         resetLabel.setText("Reset");
         resetLabel.setTextSize(15);
-        resetLabel.setTextColor(0xFFF44336);
+        resetLabel.setTextColor(FaditorSheetColors.error(requireContext()));
         resetLabel.setTypeface(null, Typeface.BOLD);
         LinearLayout.LayoutParams resetLabelLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -280,11 +286,15 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
 
     private void updateSpeedDisplay(TextView tv, float speed) {
         tv.setText(formatSpeed(speed));
-        tv.setTextColor(Math.abs(speed - 1f) < 0.01f ? 0xFF888888 : FaditorPalette.ACCENT);
+        tv.setTextColor(Math.abs(speed - 1f) < 0.01f
+                ? FaditorSheetColors.onGradientSecondary(requireContext())
+                : FaditorSheetColors.onGradient(requireContext()));
     }
 
     private void updateSliderColor(Slider slider, float speed) {
-        int color = Math.abs(speed - 1f) < 0.01f ? 0xFF888888 : FaditorPalette.ACCENT;
+        int color = Math.abs(speed - 1f) < 0.01f
+                ? FaditorSheetColors.onGradientSecondary(requireContext())
+                : FaditorSheetColors.onGradient(requireContext());
         slider.setTrackActiveTintList(
                 android.content.res.ColorStateList.valueOf(color));
         slider.setThumbTintList(
@@ -294,7 +304,8 @@ public class SpeedSliderBottomSheet extends BottomSheetDialogFragment {
     private void updateChipSelection(java.util.List<TextView> chips, float speed) {
         for (int i = 0; i < chips.size(); i++) {
             boolean selected = Math.abs(PRESETS[i] - speed) < 0.01f;
-            chips.get(i).setTextColor(selected ? FaditorPalette.ACCENT : 0xFFAAAAAA);
+            chips.get(i).setTextColor(selected ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfacePrimary(requireContext()));
             chips.get(i).setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
         }
     }

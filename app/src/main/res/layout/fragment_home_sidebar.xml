@@ -35,14 +35,14 @@
                 android:layout_marginEnd="0dp"
                 android:src="@drawable/ic_close"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                app:tint="?attr/pickerTextSecondary"
+                app:tint="?attr/fadOnMediaSecondary"
                 android:clickable="true" android:focusable="true"/>
 
             <TextView
                 android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:layout_marginStart="4dp"
                 android:text="@string/home_options_title"
-                android:textColor="?attr/pickerTextPrimary"
+                android:textColor="?attr/fadOnMedia"
                 android:textStyle="bold" android:textSize="17sp"/>
         </LinearLayout>
 
@@ -306,7 +306,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/display_settings_title"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadForegroundPrimary"
             android:paddingTop="16dp"
             android:paddingBottom="8dp"
             android:textStyle="bold"
@@ -385,7 +385,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"/>
+                android:layout_marginEnd="0dp" android:background="?attr/fadDivider" />
 
             <LinearLayout
                 android:id="@+id/row_preview_quick_actions_toggle"
@@ -446,7 +446,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"/>
+                android:layout_marginEnd="0dp" android:background="?attr/fadDivider" />
 
             <!-- Grid lines (rule of thirds) row -->
             <LinearLayout
@@ -521,7 +521,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/mini_apps_title"
-                android:textColor="?attr/colorHeading"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textStyle="bold"
                 android:textAlignment="viewStart"/>
 
@@ -531,7 +531,7 @@
                 android:layout_height="20dp"
                 android:padding="2dp"
                 android:src="@drawable/ic_info"
-                app:tint="?attr/colorHeading"
+                app:tint="?attr/fadForegroundPrimary"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:focusable="true"
@@ -545,7 +545,7 @@
                 android:padding="2dp"
                 android:fontFamily="@font/materialicons"
                 android:text="edit"
-                android:textColor="?attr/colorHeading"
+                android:textColor="?attr/fadForegroundPrimary"
                 android:textSize="16sp"
                 android:gravity="center"
                 android:background="?attr/selectableItemBackgroundBorderless"
@@ -631,7 +631,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"/>
+                android:layout_marginEnd="0dp" android:background="?attr/fadDivider" />
 
             <!-- QR Scanner Mini App (READY) -->
             <LinearLayout
@@ -695,7 +695,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"/>
+                android:layout_marginEnd="0dp" android:background="?attr/fadDivider" />
 
             <!-- Compass Mini App - Coming Soon -->
             <LinearLayout
@@ -787,7 +787,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"/>
+                android:layout_marginEnd="0dp" android:background="?attr/fadDivider" />
 
             <!-- Sound Meter Mini App - Coming Soon -->
             <LinearLayout
@@ -879,7 +879,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"/>
+                android:layout_marginEnd="0dp" android:background="?attr/fadDivider" />
 
             <!-- Sensor Dashboard Mini App - Coming Soon -->
             <LinearLayout
@@ -1349,7 +1349,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/help_section"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadForegroundPrimary"
             android:paddingTop="20dp"
             android:paddingBottom="8dp"
             android:textStyle="bold"
@@ -1436,7 +1436,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"/>
+                android:layout_marginEnd="0dp" android:background="?attr/fadDivider" />
 
             <!-- Tips row -->
             <LinearLayout
@@ -1560,7 +1560,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/sidebar_usage_icon_gap"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
                             android:gravity="center"
                             android:textColor="?attr/pickerTextSecondary"
                             android:textSize="@dimen/sidebar_usage_title_size" />
@@ -1604,7 +1604,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="?attr/pickerTextSecondary"
+                    android:textColor="?attr/fadForegroundSecondary"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -1644,7 +1644,7 @@
                         android:layout_marginTop="2dp"
                         android:gravity="start"
                         android:text="fadseclab.com"
-                        android:textColor="#E53935"
+                        android:textColor="?attr/fadForegroundPrimary"
                         android:textSize="13sp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
@@ -1675,13 +1675,14 @@
                             android:layout_width="16dp"
                             android:layout_height="16dp"
                             android:layout_marginEnd="4dp"
-                            android:src="@drawable/ic_x" />
+                            android:src="@drawable/ic_x"
+                            app:tint="?attr/fadForegroundPrimary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/follow_on_x"
-                            android:textColor="?attr/pickerTextPrimary"
+                            android:textColor="?attr/fadForegroundPrimary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -1708,7 +1709,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/home_sidebar_discord"
-                            android:textColor="?attr/pickerTextPrimary"
+                            android:textColor="?attr/fadForegroundPrimary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>

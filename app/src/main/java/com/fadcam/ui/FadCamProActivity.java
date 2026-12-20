@@ -19,7 +19,6 @@ import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
-import android.text.style.TypefaceSpan;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -806,7 +805,7 @@ public class FadCamProActivity extends AppCompatActivity {
         if (marker != null) {
             styled.setSpan(new ForegroundColorSpan(color(R.color.pro_check_gold)),
                     marker[0], marker[1], Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-            styled.setSpan(new TypefaceSpan("sans-serif-black"),
+            styled.setSpan(new android.text.style.StyleSpan(Typeface.BOLD),
                     marker[0], marker[1], Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
             styled.setSpan(new RelativeSizeSpan(1.08f),
                     marker[0], marker[1], Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -1062,12 +1061,16 @@ public class FadCamProActivity extends AppCompatActivity {
         heading.setTextColor(color(R.color.pro_text_secondary));
         heading.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         headerRow.addView(heading);
+        Typeface tierTypeface = androidx.core.content.res.ResourcesCompat.getFont(
+                this, R.font.ubuntu_regular);
+        if (tierTypeface == null) tierTypeface = Typeface.DEFAULT;
+        Typeface tierBold = Typeface.create(tierTypeface, Typeface.BOLD);
         for (Tier tier : tiers) {
             TextView label = new TextView(this);
             label.setText(tier.owned ? tier.label + "\n" + getString(R.string.pro_screen_active) : tier.label);
             label.setTextSize(12);
             if (!tier.owned) label.setSingleLine(true);
-            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setTypeface(tierBold);
             label.setGravity(Gravity.CENTER);
             label.setTextColor(color(tier.highlighted ? R.color.pro_gold : R.color.pro_text_secondary));
             if (tier.comingSoon && !tier.owned) label.setAlpha(0.45f);

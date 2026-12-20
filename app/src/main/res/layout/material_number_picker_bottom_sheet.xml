@@ -44,7 +44,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
-            app:tint="?attr/pickerTextSecondary"
+            app:tint="?attr/fadOnMediaSecondary"
             android:contentDescription="@string/close"/>
 
         <TextView
@@ -55,7 +55,7 @@
             android:textStyle="bold"
             android:textSize="20sp"
             android:gravity="start"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadOnMedia"
             android:text="Title"/>
     </LinearLayout>
 
@@ -407,7 +407,7 @@
                 android:textColor="?attr/colorHeading"
                 android:paddingTop="2dp"
                 android:paddingBottom="2dp"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="@font/ubuntu_regular"
                 android:letterSpacing="0.02"/>
 
             <TextView

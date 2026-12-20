@@ -815,6 +815,7 @@
     <string name="location_watermark_switch_label">Location Overlay</string>
     <string name="helper_location_overlay_short">Adds approximate coordinates under the watermark.</string>
     <string name="helper_theme_option">Select a theme to apply it.</string>
+    <string name="option_selected">Selected</string>
     <string name="helper_language_option">Choose the app language.</string>
     <string name="watermark_disabled_message">Watermark disabled (no watermark will appear in recordings).</string>
     <string name="watermark_custom_text_title">Custom Watermark Text</string>
@@ -1413,11 +1414,12 @@
          both simpler and honest. Position-neutral: the button sits above this note, and the
          beta sheet orders its buttons differently. -->
     <string name="update_fdroid_note">Installed from F-Droid? You can ignore this — the update reaches F-Droid in a few days. Installed from GitHub? Use the GitHub button to open the release page and update directly.</string>
+    <string name="update_fdroid_note_beta">Installed from F-Droid? You can ignore this — the update reaches F-Droid in a few days. Installed from GitHub? Use the Get Beta button to open the release page and update directly.</string>
     <!-- Update variations -->
-    <string name="update_variation_1">Still on &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>? That\'s... nostalgic.&lt;br>Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is out there making waves. Time to catch up!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> is so last season.&lt;br>Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is ready to impress with new features and bug fixes. Upgrade for a better ride!</string>
-    <string name="update_variation_3">Your app is living in the past with &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>.&lt;br>Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is the future—faster, smarter, and shinier. Why not join in?</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> has served you well, but &lt;font color=\'#77DD77\'>v%2$s&lt;/font> is calling!&lt;br>Enjoy the latest improvements and a smoother experience—just a tap away.</string>
+    <string name="update_variation_1">Still on v%1$s? That\'s... nostalgic.&lt;br>Meanwhile, v%2$s is out there making waves. Time to catch up!</string>
+    <string name="update_variation_2">v%1$s is so last season.&lt;br>Meanwhile, v%2$s is ready to impress with new features and bug fixes. Upgrade for a better ride!</string>
+    <string name="update_variation_3">Your app is living in the past with v%1$s.&lt;br>Meanwhile, v%2$s is the future—faster, smarter, and shinier. Why not join in?</string>
+    <string name="update_variation_4">v%1$s has served you well, but v%2$s is calling!&lt;br>Enjoy the latest improvements and a smoother experience—just a tap away.</string>
 
 
 
@@ -1432,7 +1434,6 @@
     <string name="setting_header_logo_title">Header Logo</string>
     <string name="setting_header_logo_desc">Choose the header logo style</string>
     <string name="header_logo_default" translatable="false">FadCam</string>
-    <string name="header_logo_avatar" translatable="false">Avatar</string>
 
     <string name="app_icon_dialog_title">Choose App Icon</string>
     <string name="app_icon_default" translatable="false">FadCam</string>
@@ -1606,13 +1607,13 @@
     <!-- Open source licenses screen -->
     <string name="open_source_licenses_title">Open source licenses</string>
     <string name="open_source_licenses_row_title">Third-party licenses</string>
-    <string name="open_source_licenses_row_subtitle">Libraries this build is made of</string>
-    <string name="open_source_licenses_summary">%1$d libraries across %2$d license types. Tap a license to read it.</string>
+    <string name="open_source_licenses_row_subtitle">Libraries, fonts &amp; assets used by this build</string>
+    <string name="open_source_licenses_summary">%1$d entries across %2$d license types. Tap a license to read it.</string>
     <string name="open_source_licenses_expand">Show license text</string>
     <string name="open_source_licenses_unavailable">License information is missing from this build.</string>
     <string name="open_source_licenses_external_terms">These terms cannot be bundled and are available online:</string>
     <string name="open_source_licenses_no_text">These terms are not redistributable and no online copy is recorded.</string>
-    <string name="open_source_licenses_footer">FadCam itself is licensed under GPL-3.0. The notices above cover the third-party code it is built on.</string>
+    <string name="open_source_licenses_footer">FadCam itself is licensed under GPL-3.0. The notices above cover the third-party code, fonts, and assets it uses.</string>
     <string name="share_feedback">Share feedback</string>
     <string name="button_setting_report">Report a Bug / Request a Feature</string>
     <string name="report_subtitle">Opens the issue tracker</string>
@@ -2463,6 +2464,10 @@
     <string name="badge_new" translatable="false">NEW</string>
 
     <string name="update_maybe_later">Maybe Later</string>
+    <string name="update_pro_title">FadCam Pro Update</string>
+    <string name="update_pro_desc">A new version of FadCam Pro is available.\n\nFor free users, the stable release will arrive after approximately 60 days. Pro users receive updates immediately.</string>
+    <string name="update_get_pro">Get FadCam Pro</string>
+    <string name="update_release_destination">Opens the GitHub releases page in your browser.</string>
     <string name="update_beta_title">Beta Update Available</string>
     <string name="update_beta_desc">The FadCam beta is a standalone app that can be installed alongside the stable version. It will not interfere with your stable app or its data.\n\nInstall the beta to test new features before they reach the stable release.</string>
     <string name="update_get_beta">Get Beta</string>

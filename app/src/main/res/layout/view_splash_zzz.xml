@@ -17,7 +17,7 @@
         android:text="z"
         android:textSize="@dimen/home_zzz_size_1"
         android:textColor="#a8d8f0"
-        android:fontFamily="sans-serif-black"
+        android:fontFamily="@font/ubuntu_regular"
         android:textStyle="bold" />
 
     <TextView
@@ -27,7 +27,7 @@
         android:text="Z"
         android:textSize="@dimen/home_zzz_size_2"
         android:textColor="#ceecf8"
-        android:fontFamily="sans-serif-black"
+        android:fontFamily="@font/ubuntu_regular"
         android:textStyle="bold" />
 
     <TextView
@@ -37,7 +37,7 @@
         android:text="Z"
         android:textSize="@dimen/home_zzz_size_3"
         android:textColor="#e8f5fd"
-        android:fontFamily="sans-serif-black"
+        android:fontFamily="@font/ubuntu_regular"
         android:textStyle="bold" />
 
 </LinearLayout>

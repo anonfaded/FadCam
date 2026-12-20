@@ -1406,6 +1406,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="helper_location_overlay_short">Ajoute des coordonnées approximatives sous le filigrane.</string>
 
     <string name="helper_theme_option">Choisissez un thème. Appliqué instantanément.</string>
+    <string name="option_selected">Sélectionné</string>
 
     <string name="helper_language_option">Choisissez la langue de l\'application.</string>
 
@@ -2130,13 +2131,13 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="update_visit_github">Voir sur GitHub</string>
 
 
-    <string name="update_variation_1">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> ? C\'est… nostalgique.&lt;br>Pendant ce temps, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> est déjà sortie.</string>
+    <string name="update_variation_1">v%1$s ? C\'est… nostalgique.&lt;br>Pendant ce temps, v%2$s est déjà sortie.</string>
 
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font>, c\'est tellement la saison dernière.&lt;br>Pendant ce temps, &lt;font color=\'#77DD77\'>v%2$s&lt;/font> vous attend.</string>
+    <string name="update_variation_2">v%1$s, c\'est tellement la saison dernière.&lt;br>Pendant ce temps, v%2$s vous attend.</string>
 
-    <string name="update_variation_3">Votre application vit dans le passé avec &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>.&lt;br>&lt;font color=\'#77DD77\'>v%2$s&lt;/font> est là, avec ses correctifs.</string>
+    <string name="update_variation_3">Votre application vit dans le passé avec v%1$s.&lt;br>v%2$s est là, avec ses correctifs.</string>
 
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> vous a bien servi, mais &lt;font color=\'#77DD77\'>v%2$s&lt;/font> fait mieux. Et sans les bugs.</string>
+    <string name="update_variation_4">v%1$s vous a bien servi, mais v%2$s fait mieux. Et sans les bugs.</string>
 
     <string name="setting_eye_color_title">Couleur des yeux</string>
 
@@ -3594,6 +3595,10 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
 <string name="update_maybe_later">Peut-être plus tard</string>
 
+<string name="update_pro_title">Mise à jour FadCam Pro</string>
+<string name="update_pro_desc">Une nouvelle version de FadCam Pro est disponible.\n\nPour les utilisateurs gratuits, la version stable arrivera dans environ 60 jours. Les utilisateurs Pro reçoivent les mises à jour immédiatement.</string>
+<string name="update_get_pro">Obtenir FadCam Pro</string>
+<string name="update_release_destination">Ouvre la page des versions GitHub dans votre navigateur.</string>
 <string name="update_beta_title">Mise à jour bêta disponible</string>
 <string name="update_beta_desc">La version bêta de FadCam est une application indépendante qui peut être installée en parallèle de la version stable. Elle n\'interférera pas avec votre application stable ni ses données.\n\nInstallez la bêta pour tester les nouvelles fonctionnalités avant leur sortie dans la version stable.</string>
 
@@ -4165,6 +4170,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="watermark_info_fadcam_body">S\'applique aux enregistrements vidéo par caméra et aux enregistrements à double caméra. Toute modification dans cet onglet n\'affecte que les enregistrements par caméra.</string>
     <string name="watermark_info_fadrec_body">S\'applique uniquement aux enregistrements d\'écran. Toute modification dans cet onglet n\'affecte que les enregistrements d\'écran.</string>
     <string name="update_fdroid_note">Installé depuis F-Droid ? Ignorez ceci — la mise à jour arrivera sur F-Droid dans quelques jours. Installé depuis GitHub ? Utilisez le bouton GitHub pour ouvrir la page des versions et mettre à jour directement.</string>
+    <string name="update_fdroid_note_beta">Installé depuis F-Droid ? Ignorez ceci — la mise à jour arrivera sur F-Droid dans quelques jours. Installé depuis GitHub ? Utilisez le bouton « Obtenir la bêta » pour ouvrir la page des versions et mettre à jour directement.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">à l\'instant</string>
     <plurals name="time_ago_minutes">
@@ -4299,13 +4305,13 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="motion_lab_ai_interval_auto">Automatique</string>
     <string name="open_source_licenses_title">Licences open source</string>
     <string name="open_source_licenses_row_title">Licences tierces</string>
-    <string name="open_source_licenses_row_subtitle">Bibliothèques qui composent cette version</string>
-    <string name="open_source_licenses_summary">%1$d bibliothèques réparties sur %2$d types de licences. Touchez une licence pour la lire.</string>
+    <string name="open_source_licenses_row_subtitle">Bibliothèques, polices et ressources utilisées par cette version</string>
+    <string name="open_source_licenses_summary">%1$d entrées réparties sur %2$d types de licences. Touchez une licence pour la lire.</string>
     <string name="open_source_licenses_expand">Afficher le texte de la licence</string>
     <string name="open_source_licenses_unavailable">Les informations de licence sont absentes de cette version.</string>
     <string name="open_source_licenses_external_terms">Ces conditions ne peuvent pas être intégrées et sont disponibles en ligne :</string>
     <string name="open_source_licenses_no_text">Ces conditions ne sont pas redistribuables et aucune copie en ligne n\'est enregistrée.</string>
-    <string name="open_source_licenses_footer">FadCam est lui-même sous licence GPL-3.0. Les mentions ci-dessus couvrent le code tiers sur lequel il repose.</string>
+    <string name="open_source_licenses_footer">FadCam est lui-même sous licence GPL-3.0. Les mentions ci-dessus couvrent le code, les polices et les ressources tiers.</string>
     <string name="records_hide_details_title">Masquer les détails</string>
     <string name="fadcam_pro_owned_subtitle">Cette application est déjà débloquée. Voici ce qui est actif — et ce que les autres niveaux ajoutent.</string>
     <string name="fadcam_pro_owned_note">Merci de soutenir le projet. Une question ou un problème ? Contactez-nous sur Discord à tout moment.</string>

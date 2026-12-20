@@ -449,7 +449,7 @@
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
         <item name="fadClockBackground">@color/fad_midnight_clock_background</item>
-        <item name="fadClockForeground">@color/fad_midnight_accent_foreground</item>
+        <item name="fadClockForeground">@color/fad_midnight_fg_primary</item>
         <item name="fadAvatarMoon">@color/fad_midnight_moon</item>
         <item name="fadAvatarStars">@color/fad_midnight_stars</item>
         <item name="fadAvatarSleepText">@color/fad_midnight_sleep_text</item>
@@ -592,7 +592,7 @@
     <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
     <item name="fadSheetGradientStart">@color/fad_midnight_sheet_top</item>
     <item name="fadSheetGradientEnd">@color/fad_midnight_sheet_bottom</item>
-    <item name="fadClockSecondary">@color/fad_midnight_fg_secondary</item>
+    <item name="fadClockSecondary">@color/fad_midnight_fg_primary</item>
     <item name="fadModeSwitcherSelectedText">@color/fad_midnight_on_accent</item>
     </style>
 
@@ -785,7 +785,7 @@
     <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
     <item name="fadSheetGradientStart">@color/fad_faded_sheet_top</item>
     <item name="fadSheetGradientEnd">@color/fad_faded_sheet_bottom</item>
-    <item name="fadClockSecondary">@color/fad_faded_fg_secondary</item>
+    <item name="fadClockSecondary">@color/fad_faded_accent_foreground</item>
     <item name="fadModeSwitcherSelectedText">@color/fad_faded_on_accent</item>
     </style>
 
@@ -835,7 +835,7 @@
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
         <item name="fadClockBackground">@color/fad_gold_clock_background</item>
-        <item name="fadClockForeground">@color/fad_gold_accent_foreground</item>
+        <item name="fadClockForeground">@color/fad_gold_on_accent</item>
         <item name="fadAvatarMoon">@color/fad_gold_moon</item>
         <item name="fadAvatarStars">@color/fad_gold_stars</item>
         <item name="fadAvatarSleepText">@color/fad_gold_sleep_text</item>
@@ -978,7 +978,7 @@
     <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
     <item name="fadSheetGradientStart">@color/fad_gold_sheet_top</item>
     <item name="fadSheetGradientEnd">@color/fad_gold_sheet_bottom</item>
-    <item name="fadClockSecondary">@color/fad_gold_fg_secondary</item>
+    <item name="fadClockSecondary">@color/fad_gold_on_accent</item>
     <item name="fadModeSwitcherSelectedText">@color/fad_gold_on_accent</item>
     </style>
 
@@ -1028,7 +1028,7 @@
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
         <item name="fadClockBackground">@color/fad_forest_clock_background</item>
-        <item name="fadClockForeground">@color/fad_forest_accent_foreground</item>
+        <item name="fadClockForeground">@color/fad_forest_on_accent</item>
         <item name="fadAvatarMoon">@color/fad_forest_moon</item>
         <item name="fadAvatarStars">@color/fad_forest_stars</item>
         <item name="fadAvatarSleepText">@color/fad_forest_sleep_text</item>
@@ -1171,7 +1171,7 @@
     <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
     <item name="fadSheetGradientStart">@color/fad_forest_sheet_top</item>
     <item name="fadSheetGradientEnd">@color/fad_forest_sheet_bottom</item>
-    <item name="fadClockSecondary">@color/fad_forest_fg_secondary</item>
+    <item name="fadClockSecondary">@color/fad_forest_on_accent</item>
     <item name="fadModeSwitcherSelectedText">@color/fad_forest_on_accent</item>
     </style>
 
@@ -1221,7 +1221,7 @@
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
         <item name="fadClockBackground">@color/fad_alloy_clock_background</item>
-        <item name="fadClockForeground">@color/fad_alloy_accent_foreground</item>
+        <item name="fadClockForeground">@color/fad_alloy_on_accent</item>
         <item name="fadAvatarMoon">@color/fad_alloy_moon</item>
         <item name="fadAvatarStars">@color/fad_alloy_stars</item>
         <item name="fadAvatarSleepText">@color/fad_alloy_sleep_text</item>
@@ -1364,7 +1364,7 @@
     <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
     <item name="fadSheetGradientStart">@color/fad_alloy_sheet_top</item>
     <item name="fadSheetGradientEnd">@color/fad_alloy_sheet_bottom</item>
-    <item name="fadClockSecondary">@color/fad_alloy_fg_secondary</item>
+    <item name="fadClockSecondary">@color/fad_alloy_on_accent</item>
     <item name="fadModeSwitcherSelectedText">@color/fad_alloy_on_accent</item>
     </style>
 
@@ -1414,7 +1414,7 @@
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_dark</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_dark</item>
         <item name="fadClockBackground">@color/fad_pink_clock_background</item>
-        <item name="fadClockForeground">@color/fad_pink_accent_foreground</item>
+        <item name="fadClockForeground">@color/fad_pink_on_accent</item>
         <item name="fadAvatarMoon">@color/fad_pink_moon</item>
         <item name="fadAvatarStars">@color/fad_pink_stars</item>
         <item name="fadAvatarSleepText">@color/fad_pink_sleep_text</item>
@@ -1557,7 +1557,7 @@
     <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_dark</item>
     <item name="fadSheetGradientStart">@color/fad_pink_sheet_top</item>
     <item name="fadSheetGradientEnd">@color/fad_pink_sheet_bottom</item>
-    <item name="fadClockSecondary">@color/fad_pink_fg_secondary</item>
+    <item name="fadClockSecondary">@color/fad_pink_on_accent</item>
     <item name="fadModeSwitcherSelectedText">@color/fad_pink_on_accent</item>
     </style>
 
@@ -1607,7 +1607,7 @@
         <item name="fadStatusWarningSurface">@color/fad_status_warning_surface_light</item>
         <item name="fadStatusInformationSurface">@color/fad_status_information_surface_light</item>
         <item name="fadClockBackground">@color/fad_snow_clock_background</item>
-        <item name="fadClockForeground">@color/fad_snow_accent_foreground</item>
+        <item name="fadClockForeground">@color/fad_snow_clock_foreground</item>
         <item name="fadAvatarMoon">@color/fad_snow_moon</item>
         <item name="fadAvatarStars">@color/fad_snow_stars</item>
         <item name="fadAvatarSleepText">@color/fad_snow_sleep_text</item>
@@ -1747,10 +1747,10 @@
         <item name="colorOnPrimarySurface">@color/fad_snow_on_accent</item>
     <item name="fadNavigationPressed">@color/fad_nav_pressed</item>
     <item name="fadSidebarGradientStart">@color/fad_snow_sidebar_top</item>
-    <item name="fadSidebarGradientEnd">@color/fad_sidebar_bottom_light</item>
+    <item name="fadSidebarGradientEnd">@color/fad_snow_sidebar_bottom</item>
     <item name="fadSheetGradientStart">@color/fad_snow_sheet_top</item>
     <item name="fadSheetGradientEnd">@color/fad_snow_sheet_bottom</item>
-    <item name="fadClockSecondary">@color/fad_snow_fg_secondary</item>
+    <item name="fadClockSecondary">@color/fad_snow_clock_secondary</item>
     <item name="fadModeSwitcherSelectedText">@color/fad_snow_on_accent</item>
     </style>
 
@@ -1922,13 +1922,13 @@
 
     <style name="TextAppearance.FadCam.BottomNav.Active" parent="TextAppearance.Material3.LabelMedium">
         <item name="android:textColor">@color/fad_nav_foreground</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textSize">10sp</item>
         <item name="android:letterSpacing">0.02</item>
     </style>
     <style name="TextAppearance.FadCam.BottomNav.Inactive" parent="TextAppearance.Material3.LabelMedium">
         <item name="android:textColor">@color/fad_nav_inactive</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textSize">10sp</item>
         <item name="android:letterSpacing">0.02</item>
     </style>

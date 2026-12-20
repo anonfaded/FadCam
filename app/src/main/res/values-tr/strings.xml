@@ -440,6 +440,7 @@
     <string name="helper_location_format">Konumun filigranda nasıl görüneceğini seçin: tam koordinatlar veya ters coğrafi kodlama ile tam adres (zoom=18, bina seviyesinde hassasiyet).</string>
     <string name="helper_location_overlay_short">Filigranın altına yaklaşık koordinatlar ekler.</string>
     <string name="helper_theme_option">Bir tema seçin. Anında uygulanır.</string>
+    <string name="option_selected">Seçildi</string>
     <string name="helper_language_option">Uygulama dilini seçin.</string>
     <string name="watermark_custom_text_title">Özel Filigran Metni</string>
     <string name="watermark_custom_text_hint">Özel metin girin</string>
@@ -549,10 +550,10 @@
     <string name="setting_cloak_recents_switch">Önizlemeyi gizle</string>
     <string name="setting_cloak_recents_helper">Uygulama önizlemesini son kullanılanlar uygulamalarında gizler ve uygulama içinde ekran görüntüsünü engeller. Bu, hassas içeriğin yakalanmasını veya uygulama değiştiricide görünmesini önler.\n(Varsayılan: Devre Dışı)</string>
     <string name="update_sarcastic_heading">📦 Bakın hele, yine bir güncelleme...</string>
-    <string name="update_variation_1">Hâlâ &lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;\'de misiniz? Bu... nostaljik.&lt;br&gt;Bu arada, &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; dalgalar yaratıyor. Yetişin!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; geçen sezonda kaldı.&lt;br&gt;&lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; yeni özellikler ve hata düzeltmeleriyle etkilemeye hazır. Daha iyi bir sürüş için yükseltin!</string>
-    <string name="update_variation_3">Uygulamanız &lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; ile geçmişte yaşıyor.&lt;br&gt;&lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; ise gelecek—daha hızlı, daha akıllı ve daha parlak. Neden katılmıyorsunuz?</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; size iyi hizmet etti ama &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; sizi çağırıyor!&lt;br&gt;En son iyileştirmelerin ve daha akıcı bir deneyimin tadını çıkarın—sadece bir tık uzakta.</string>
+    <string name="update_variation_1">Hâlâ v%1$s\'de misiniz? Bu... nostaljik.&lt;br&gt;Bu arada, v%2$s dalgalar yaratıyor. Yetişin!</string>
+    <string name="update_variation_2">v%1$s geçen sezonda kaldı.&lt;br&gt;v%2$s yeni özellikler ve hata düzeltmeleriyle etkilemeye hazır. Daha iyi bir sürüş için yükseltin!</string>
+    <string name="update_variation_3">Uygulamanız v%1$s ile geçmişte yaşıyor.&lt;br&gt;v%2$s ise gelecek—daha hızlı, daha akıllı ve daha parlak. Neden katılmıyorsunuz?</string>
+    <string name="update_variation_4">v%1$s size iyi hizmet etti ama v%2$s sizi çağırıyor!&lt;br&gt;En son iyileştirmelerin ve daha akıcı bir deneyimin tadını çıkarın—sadece bir tık uzakta.</string>
     <string name="setting_eye_color_title">Göz Rengi</string>
     <string name="setting_eye_color_desc">Avatar gözü parlaklık rengini seçin</string>
     <string name="setting_header_logo_title">Üst Başlık Logosu</string>
@@ -1858,6 +1859,10 @@
     <string name="sidebar_stable_release">Kararlı Sürüm</string>
     <string name="sidebar_beta_release">Beta Sürümü</string>
     <string name="update_maybe_later">Belki Sonra</string>
+    <string name="update_pro_title">FadCam Pro Güncellemesi</string>
+    <string name="update_pro_desc">Yeni bir FadCam Pro sürümü mevcut.\n\nÜcretsiz kullanıcılar için kararlı sürüm yaklaşık 60 gün sonra gelecek. Pro kullanıcıları güncellemeleri hemen alır.</string>
+    <string name="update_get_pro">FadCam Pro\'yu Al</string>
+    <string name="update_release_destination">GitHub sürümler sayfasını tarayıcınızda açar.</string>
     <string name="update_beta_title">Beta Güncellemesi Mevcut</string>
     <string name="update_beta_desc">FadCam beta, kararlı sürümün yanına kurulabilen bağımsız bir uygulamadır. Kararlı uygulamanızı veya verilerini etkilemez.\n\nYeni özellikleri kararlı sürüme çıkmadan önce test etmek için beta sürümünü yükleyin.</string>
     <string name="update_get_beta">Beta\'yı Al</string>
@@ -2410,6 +2415,7 @@ Sonsuza dek senin.</string>
     <string name="watermark_info_fadcam_body">Kamera video kayıtları ve çift kamera kayıtları için geçerlidir. Bu sekmede yaptığınız değişiklikler yalnızca kamera kayıtlarını etkiler.</string>
     <string name="watermark_info_fadrec_body">Yalnızca ekran kayıtları için geçerlidir. Bu sekmede yaptığınız değişiklikler yalnızca ekran kayıtlarını etkiler.</string>
     <string name="update_fdroid_note">F-Droid\'den mi yüklediniz? Bunu yok sayın — güncelleme birkaç gün içinde F-Droid\'e ulaşacak. GitHub\'dan mı yüklediniz? Doğrudan güncellemek için GitHub düğmesiyle sürümler sayfasını açın.</string>
+    <string name="update_fdroid_note_beta">F-Droid\'den mi yüklediniz? Bunu yok sayın — güncelleme birkaç gün içinde F-Droid\'e ulaşacak. GitHub\'dan mı yüklediniz? Doğrudan güncellemek için «Beta\'yı Al» düğmesiyle sürümler sayfasını açın.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">az önce</string>
     <plurals name="time_ago_minutes">
@@ -2575,13 +2581,13 @@ Sonsuza dek senin.</string>
     <!-- Open source licenses -->
     <string name="open_source_licenses_title">Açık kaynak lisansları</string>
     <string name="open_source_licenses_row_title">Üçüncü taraf lisansları</string>
-    <string name="open_source_licenses_row_subtitle">Bu sürümü oluşturan kütüphaneler</string>
-    <string name="open_source_licenses_summary">%2$d lisans türünde %1$d kütüphane. Okumak için bir lisansa dokunun.</string>
+    <string name="open_source_licenses_row_subtitle">Bu sürümün kullandığı kitaplıklar, yazı tipleri ve varlıklar</string>
+    <string name="open_source_licenses_summary">%1$d girdi, %2$d lisans türü. Bir lisansı okumak için dokunun.</string>
     <string name="open_source_licenses_expand">Lisans metnini göster</string>
     <string name="open_source_licenses_unavailable">Bu sürümde lisans bilgileri eksik.</string>
     <string name="open_source_licenses_external_terms">Bu koşullar paketlenemez ve çevrimiçi olarak sunulur:</string>
     <string name="open_source_licenses_no_text">Bu koşullar yeniden dağıtılamaz ve kayıtlı bir çevrimiçi kopya yok.</string>
-    <string name="open_source_licenses_footer">FadCam\'in kendisi GPL-3.0 ile lisanslanmıştır. Yukarıdaki bildirimler, üzerine inşa edildiği üçüncü taraf kodu kapsar.</string>
+    <string name="open_source_licenses_footer">FadCam\'in kendisi GPL-3.0 ile lisanslanmıştır. Yukarıdaki bildirimler kullanılan üçüncü taraf kodu, yazı tiplerini ve varlıkları kapsar.</string>
 
 
     <!-- Records list density -->

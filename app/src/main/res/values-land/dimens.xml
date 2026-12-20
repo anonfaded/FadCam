@@ -13,7 +13,7 @@
     <dimen name="home_land_header_padding_bottom">0dp</dimen>
     <dimen name="home_land_header_padding_h">12dp</dimen>
     <dimen name="home_land_panel_margin">6dp</dimen>
-    <dimen name="home_land_panel_margin_top">2dp</dimen>
+    <dimen name="home_land_panel_margin_top">6dp</dimen>
     <dimen name="home_land_card_padding">3dp</dimen>
     <dimen name="home_land_scroll_padding_bottom">4dp</dimen>
     <dimen name="home_land_controls_bottom">12dp</dimen>

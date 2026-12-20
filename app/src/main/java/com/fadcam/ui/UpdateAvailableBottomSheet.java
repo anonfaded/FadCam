@@ -4,7 +4,6 @@ import com.fadcam.Log;
 import com.fadcam.FLog;
 import android.app.Dialog;
 import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -92,6 +91,8 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
         UpdateRainView updateRainView = view.findViewById(R.id.updateRainView);
         if (updateRainView != null) {
             updateRainView.setIconResource(R.drawable.unknown_icon3);
+            updateRainView.setIconTint(com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadOnMedia));
             updateRainView.invalidate(); // ensure redraw/animation
         }
 
@@ -107,7 +108,7 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
         if (tvSarcastic != null) {
             tvSarcastic.setText(getString(R.string.update_sarcastic_heading));
             tvSarcastic.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
-                requireContext(), R.attr.fadForegroundSecondary));
+                requireContext(), R.attr.fadForegroundPrimary));
             tvSarcastic.setAlpha(0f);
             tvSarcastic.animate().alpha(1f).setDuration(900).start();
         }
@@ -129,7 +130,7 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
             };
             Random rand = new Random();
             int idx = rand.nextInt(variations.length);
-            originalVariationHtml = variations[idx]; // Store the original HTML
+            originalVariationHtml = markVersionTokens(variations[idx], currentV, latestV);
             tvUpdateDescription.setText(fromHtml(originalVariationHtml));
             tvUpdateDescription.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
                 requireContext(), R.attr.fadForegroundPrimary));
@@ -145,7 +146,8 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
         String currentVersion = getCurrentAppVersion();
         if (tvCurrentVersion != null) {
             tvCurrentVersion.setText(getString(R.string.update_version_prefix) + currentVersion);
-            tvCurrentVersion.setTextColor(Color.parseColor("#E43C3C"));
+            tvCurrentVersion.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusError));
         }
         if (tvArrow != null) {
             tvArrow.setText(getString(R.string.update_version_arrow));
@@ -154,7 +156,8 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
         }
         if (tvNewVersion != null) {
             tvNewVersion.setText(getString(R.string.update_version_prefix) + version);
-            tvNewVersion.setTextColor(Color.parseColor("#77DD77"));
+            tvNewVersion.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
+                requireContext(), R.attr.fadStatusSuccess));
         }
 
         // Use the Lottie animation for update icon
@@ -192,10 +195,10 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
                     // Parse for TextView - strips CSS since Html.fromHtml doesn't support it
                     String cleanChangelogHtml = ChangelogParser.parseChangelogForTextView(changelogHtml);
                     // Use the original HTML string we stored earlier
-                    String updatedText = originalVariationHtml + 
-                        "<br><br><font color='#E43C3C'><b>" + 
-                        getString(R.string.changelog_label) + 
-                        ":</b></font><br>" + cleanChangelogHtml;
+                    String updatedText = originalVariationHtml +
+                        "<br><br><b>" +
+                        getString(R.string.changelog_label) +
+                        ":</b><br>" + cleanChangelogHtml;
                     tvUpdateDescription.setText(fromHtml(updatedText));
                 }
             });
@@ -210,12 +213,44 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
      * @param html HTML string to format
      * @return Formatted CharSequence
      */
-    private CharSequence fromHtml(String html) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            return android.text.Html.fromHtml(html, android.text.Html.FROM_HTML_MODE_LEGACY);
-        } else {
-            return android.text.Html.fromHtml(html, android.text.Html.FROM_HTML_MODE_LEGACY);
+    private static final String OLD_VERSION_START = "@@FAD_OLD_START@@";
+    private static final String OLD_VERSION_END = "@@FAD_OLD_END@@";
+    private static final String NEW_VERSION_START = "@@FAD_NEW_START@@";
+    private static final String NEW_VERSION_END = "@@FAD_NEW_END@@";
+
+    private static String markVersionTokens(String html, String currentV, String latestV) {
+        if (html == null) return "";
+        String oldToken = "v" + (currentV == null ? "" : currentV);
+        String newToken = "v" + (latestV == null ? "" : latestV);
+        String out = html;
+        if (!oldToken.equals(newToken) && oldToken.length() > 1 && newToken.length() > 1) {
+            // Protect current first so a newer major token inside it cannot double-match.
+            out = out.replace(oldToken, "@@FAD_OLD_TOKEN@@");
+            out = out.replace(newToken, "@@FAD_NEW_TOKEN@@");
+            out = out.replace("@@FAD_OLD_TOKEN@@",
+                    OLD_VERSION_START + oldToken + OLD_VERSION_END);
+            out = out.replace("@@FAD_NEW_TOKEN@@",
+                    NEW_VERSION_START + newToken + NEW_VERSION_END);
         }
+        return out;
+    }
+
+    private String colorHex(int attr) {
+        int color = com.fadcam.theme.FadCamThemeRegistry.color(requireContext(), attr);
+        return String.format("#%06X", 0xFFFFFF & color);
+    }
+
+    private CharSequence fromHtml(String html) {
+        // Variation copy and remote changelog HTML carry legacy hardcoded font colors.
+        // Strip those wrappers, then highlight old/new versions with the theme's own
+        // high-contrast status error/success roles.
+        String themed = html == null ? "" : html.replaceAll("(?i)</?font[^>]*>", "");
+        themed = themed
+                .replace(OLD_VERSION_START, "<font color='" + colorHex(R.attr.fadStatusError) + "'>")
+                .replace(OLD_VERSION_END, "</font>")
+                .replace(NEW_VERSION_START, "<font color='" + colorHex(R.attr.fadStatusSuccess) + "'>")
+                .replace(NEW_VERSION_END, "</font>");
+        return android.text.Html.fromHtml(themed, android.text.Html.FROM_HTML_MODE_LEGACY);
     }
 
     // Helper to get the current app version for the version row
@@ -241,7 +276,7 @@ public class UpdateAvailableBottomSheet extends BottomSheetDialogFragment {
         dialog.setOnShowListener(d -> {
             View bottomSheet = ((BottomSheetDialog) dialog).findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (bottomSheet != null) {
-                bottomSheet.setBackgroundResource(R.drawable.gradient_background);
+                bottomSheet.setBackgroundResource(R.drawable.update_sheet_transparent_gradient_bg);
             }
         });
         return dialog;

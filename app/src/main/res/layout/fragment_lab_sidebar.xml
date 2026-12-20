@@ -33,7 +33,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:src="@drawable/ic_close"
-                app:tint="?attr/pickerTextSecondary" />
+                app:tint="?attr/fadOnMediaSecondary" />
 
             <TextView
                 android:layout_width="0dp"
@@ -41,7 +41,7 @@
                 android:layout_weight="1"
                 android:text="@string/forensic_intelligence_title"
                 android:textAlignment="viewStart"
-                android:textColor="?attr/pickerTextPrimary"
+                android:textColor="?attr/fadOnMedia"
                 android:textSize="18sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -59,7 +59,7 @@
             android:paddingTop="16dp"
             android:paddingBottom="8dp"
             android:text="@string/lab_section_about"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadForegroundPrimary"
             android:textStyle="bold" />
 
         <!-- Evidence Info — standalone top item -->
@@ -95,7 +95,7 @@
             android:paddingTop="16dp"
             android:paddingBottom="8dp"
             android:text="@string/forensics_section_actions"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadForegroundPrimary"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -177,7 +177,7 @@
             android:paddingTop="16dp"
             android:paddingBottom="8dp"
             android:text="@string/forensics_section_appearance"
-            android:textColor="?attr/colorHeading"
+            android:textColor="?attr/fadForegroundPrimary"
             android:textStyle="bold" />
 
         <LinearLayout

@@ -20,7 +20,7 @@
             android:id="@+id/minimizedButtonLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
             android:gravity="center"
             android:text="Label"
             android:textColor="#FFFFFF"

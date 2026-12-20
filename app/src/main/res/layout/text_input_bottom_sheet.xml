@@ -11,7 +11,7 @@
         android:textStyle="bold"
         android:textSize="18sp"
         android:gravity="center"
-        android:textColor="?attr/colorHeading"
+        android:textColor="?attr/fadOnMedia"
         android:text="Title"/>
 
     <LinearLayout

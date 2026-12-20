@@ -213,6 +213,7 @@
                     android:background="@android:color/transparent"
                     android:clipToPadding="false"
                     android:paddingBottom="88dp"
+                    android:paddingEnd="8dp"
                     android:scrollbars="none" />
             </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

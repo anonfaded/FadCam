@@ -72,12 +72,14 @@ public class OpenSourceLicensesFragment extends Fragment {
 
         LayoutInflater inflater = LayoutInflater.from(requireContext());
         for (Map.Entry<String, List<String[]>> entry : grouped.entrySet()) {
-            addGroup(inflater, list, entry.getKey(), entry.getValue());
+            String license = entry.getKey();
+            addGroup(inflater, list, license, entry.getValue(),
+                    LicenseCatalog.termsUrl(grouped, license));
         }
     }
 
     private void addGroup(LayoutInflater inflater, LinearLayout parent,
-                          String license, List<String[]> libraries) {
+                          String license, List<String[]> libraries, String termsUrl) {
         View header = inflater.inflate(R.layout.item_license_group_header, parent, false);
         TextView name = header.findViewById(R.id.license_name);
         TextView count = header.findViewById(R.id.license_count);
@@ -89,6 +91,28 @@ public class OpenSourceLicensesFragment extends Fragment {
         body.setOrientation(LinearLayout.VERTICAL);
         body.setVisibility(View.GONE);
 
+        header.setOnClickListener(v -> {
+            // Build each group lazily on first expand: eagerly inflating all library
+            // names and reading multi-hundred-KB license notices blocked the screen
+            // transaction for 1-2 seconds before the first frame.
+            if (body.getChildCount() == 0) {
+                populateBody(inflater, body, license, libraries, termsUrl);
+            }
+            boolean show = body.getVisibility() != View.VISIBLE;
+            body.setVisibility(show ? View.VISIBLE : View.GONE);
+            View chevron = header.findViewById(R.id.license_chevron);
+            if (chevron != null) {
+                chevron.animate().rotation(show ? 180f : 0f).setDuration(150L).start();
+            }
+        });
+
+        // Header first so the expanded notice renders beneath its own heading.
+        parent.addView(header);
+        parent.addView(body);
+    }
+
+    private void populateBody(LayoutInflater inflater, LinearLayout body,
+                              String license, List<String[]> libraries, String termsUrl) {
         // Library names are plain text: a 142-row clickable list that only leads to a
         // URL would be noise, and every dependency already appears by name.
         StringBuilder sb = new StringBuilder();
@@ -115,41 +139,27 @@ public class OpenSourceLicensesFragment extends Fragment {
         } else {
             // Terms that cannot be redistributed still need somewhere to point, or the
             // group expands to nothing at all.
-            String url = LicenseCatalog.termsUrl(LicenseCatalog.load(requireContext()), license);
             View note = inflater.inflate(R.layout.item_license_link_row, body, false);
             TextView message = note.findViewById(R.id.license_link_message);
             TextView link = note.findViewById(R.id.license_link);
-            if (url.isEmpty()) {
+            if (termsUrl.isEmpty()) {
                 message.setText(R.string.open_source_licenses_no_text);
                 link.setVisibility(View.GONE);
             } else {
                 message.setText(R.string.open_source_licenses_external_terms);
-                link.setText(url);
+                link.setText(termsUrl);
                 link.setOnClickListener(v -> {
                     try {
                         startActivity(new android.content.Intent(
                                 android.content.Intent.ACTION_VIEW,
-                                android.net.Uri.parse(url)));
+                                android.net.Uri.parse(termsUrl)));
                     } catch (Exception e) {
-                        com.fadcam.FLog.w("OpenSourceLicenses", "Could not open " + url, e);
+                        com.fadcam.FLog.w("OpenSourceLicenses", "Could not open " + termsUrl, e);
                     }
                 });
             }
             body.addView(note);
         }
-
-        header.setOnClickListener(v -> {
-            boolean show = body.getVisibility() != View.VISIBLE;
-            body.setVisibility(show ? View.VISIBLE : View.GONE);
-            View chevron = header.findViewById(R.id.license_chevron);
-            if (chevron != null) {
-                chevron.animate().rotation(show ? 180f : 0f).setDuration(150L).start();
-            }
-        });
-
-        // Header first so the expanded notice renders beneath its own heading.
-        parent.addView(header);
-        parent.addView(body);
     }
 
     private int dp(int value) {

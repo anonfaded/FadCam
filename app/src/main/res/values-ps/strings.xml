@@ -739,6 +739,7 @@ Da video-linked items dapara, photo viewer ke evidence details istemal ka che so
     <string name="helper_location_overlay_short">Watermark landi taqriban coordinates zaheer kawi.</string>
     <string name="helper_raw_audio">Da microphone kham ghag rekawdawi, da tilipon da automatic shor kamawalo aw da ghag dawa parasto. Warosta audio khpil edit kawol lapara behtar day. Da noe recordingo lapara qayada keegi.</string>
     <string name="helper_theme_option">Intikhab Ka a theme. Applies instantly.</string>
+    <string name="option_selected">Intikhab Shuda</string>
     <string name="helper_watermark_custom_text">Custom text line zaat ka che timestamp aw location landi (ke faal wi) sta watermark ki zaher shi.
 
 Misaluna: ABC-1234 (dashcam), Camera #3, Conference Hall A</string>
@@ -1491,10 +1492,10 @@ Yadona: La na yao exit method faal pati shi che bended na shi!</string>
     <string name="universal_reset">Byarta Ka</string>
     <string name="universal_stop">Band</string>
     <string name="untitled_project">Be-nawma project</string>
-    <string name="update_variation_1">Still on &lt;font color=\'#E43C3C\'>v%1$s&lt;/font&gt;? Nostalgic da.&lt;br&gt;Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font&gt; is out there making waves. Time to catch up!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font&gt; is so last season.&lt;br&gt;Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font&gt; is ready to impress with new features and bug fixes. Upgrade for a better ride!</string>
-    <string name="update_variation_3">Sta app da ter shwi wakht ke &lt;font color=\'#E43C3C\'>v%1$s&lt;/font&gt; sara de.&lt;br&gt;Meanwhile, &lt;font color=\'#77DD77\'>v%2$s&lt;/font&gt; is the future — faster, smarter, and shinier. Why not join in?</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font&gt; has served you well, but &lt;font color=\'#77DD77\'>v%2$s&lt;/font&gt; is calling!&lt;br&gt;Enjoy the latest improvements and a smoother experience — just a tap away.</string>
+    <string name="update_variation_1">Still on v%1$s? Nostalgic da.&lt;br&gt;Meanwhile, v%2$s is out there making waves. Time to catch up!</string>
+    <string name="update_variation_2">v%1$s is so last season.&lt;br&gt;Meanwhile, v%2$s is ready to impress with new features and bug fixes. Upgrade for a better ride!</string>
+    <string name="update_variation_3">Sta app da ter shwi wakht ke v%1$s sara de.&lt;br&gt;Meanwhile, v%2$s is the future — faster, smarter, and shinier. Why not join in?</string>
+    <string name="update_variation_4">v%1$s has served you well, but v%2$s is calling!&lt;br&gt;Enjoy the latest improvements and a smoother experience — just a tap away.</string>
     <string name="update_visit_github">GitHub Kolao Ka</string>
     <string name="video_info_bitrate">Da Video Bitrate</string>
     <string name="video_info_codec">Da Video Codec</string>
@@ -1800,6 +1801,10 @@ How to read: "Zone 42N — 372,684m E, 3,512,334m N" = Zone 42 pa Northern hemis
 
     <string name="update_maybe_later">Shaied wrasta</string>
 
+    <string name="update_pro_title">FadCam Pro Update</string>
+    <string name="update_pro_desc">Da FadCam Pro yo nawai version mojood sho.\n\nDa free karkono dapara, stable release ba taqriban 60 wruro ke kigi. Pro karkono updates fauren wala kige.</string>
+    <string name="update_get_pro">FadCam Pro wala ka</string>
+    <string name="update_release_destination">Pa GitHub releases page pa khpal browser kholi.</string>
     <string name="update_beta_title">Beta Update Mojood</string>
     <string name="update_beta_desc">Da FadCam beta yao separata app de che da stable version pa neben instala kedale shi. Da ba sta stable app ya da data se nalara kai.\n\nBeta install ka da nawi khasiatono test kolo dapara che stable release ta ra sawlao.</string>
 
@@ -2384,6 +2389,7 @@ Da tase da hamisha paara.</string>
     <string name="watermark_info_fadcam_body">Da camera video recording aw dual camera recording lapara de. Pa de tab ke har badal yawazi da camera recording asar kawi.</string>
     <string name="watermark_info_fadrec_body">Yawazi da screen recording lapara de. Pa de tab ke har badal yawazi da screen recording asar kawi.</string>
     <string name="update_fdroid_note">Pa F-Droid install karay? Da la na kara — update ba pa chand wro sa F-Droid ta rasi. Pa GitHub install karay? GitHub button istemal ka che release page pranazhe aw pa makhzam update kara.</string>
+    <string name="update_fdroid_note_beta">Pa F-Droid install karay? Da la na kara — update ba pa chand wro sa F-Droid ta rasi. Pa GitHub install karay? «Beta wala ka» button istemal ka che release page pranazhe aw pa makhzam update kara.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">Hamda os</string>
     <plurals name="time_ago_minutes">
@@ -2738,13 +2744,13 @@ Da tase da hamisha paara.</string>
     <string name="update_sarcastic_heading">📦 O wogora, yaw bela update...</string>
     <string name="open_source_licenses_title">Khalas Sarchina laisansuna</string>
     <string name="open_source_licenses_row_title">Da dreyam larey laisansuna</string>
-    <string name="open_source_licenses_row_subtitle">Hagh laiberi che de build pura kigi</string>
-    <string name="open_source_licenses_summary">%1$d laiberi pa %2$d laisans qismuno ki. Da lwastolo lapara yaw laisans bandi tap ka.</string>
+    <string name="open_source_licenses_row_subtitle">Hagh laiberi, fonts aw resources che de build yaw kawi</string>
+    <string name="open_source_licenses_summary">%1$d entries pa %2$d laisans qismuno ki. Da lwastolo lapara yaw laisans bandi tap ka.</string>
     <string name="open_source_licenses_expand">Da laisans matn woyai</string>
     <string name="open_source_licenses_unavailable">Da laisans maloomat pa de build ki nishta.</string>
     <string name="open_source_licenses_external_terms">Da sharte pa build ki shamil nedai shi aw online dastiyab di:</string>
     <string name="open_source_licenses_no_text">Da sharte bia wesh kawalai nedai shi aw online copy nishta.</string>
-    <string name="open_source_licenses_footer">FadCam khpal da GPL-3.0 laisans landi de. Porta yadawane da hagh dreyam-lar code pura kigi che FadCam pa bandi jor shwe de.</string>
+    <string name="open_source_licenses_footer">FadCam khpal da GPL-3.0 laisans landi de. Porta yadawane da hagh dreyam-lar code, fonts aw resources pura kigi.</string>
     <string name="storage_helper_current_custom_prefix">Osany khoso folder:</string>
     <string name="stream_bitrate">Bitreyt: %1$s</string>
     <string name="follow_on_x_sub">Khabaruna aw updates da FadSec Lab na</string>

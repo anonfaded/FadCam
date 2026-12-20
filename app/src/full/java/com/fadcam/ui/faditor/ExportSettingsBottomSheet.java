@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import android.app.Dialog;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -116,7 +118,7 @@ public class ExportSettingsBottomSheet extends BottomSheetDialogFragment {
 
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_export_settings_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding((int) (20 * dp), (int) (12 * dp),
@@ -125,7 +127,7 @@ public class ExportSettingsBottomSheet extends BottomSheetDialogFragment {
 
         TextView subtitle = new TextView(requireContext());
         subtitle.setText(R.string.faditor_export_confirm_subtitle);
-        subtitle.setTextColor(0xFF999999);
+        subtitle.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         subtitle.setTextSize(13);
         subtitle.setPadding((int) (20 * dp), 0, (int) (20 * dp), (int) (8 * dp));
         root.addView(subtitle);
@@ -144,7 +146,7 @@ public class ExportSettingsBottomSheet extends BottomSheetDialogFragment {
 
         TextView export = new TextView(requireContext());
         export.setText(R.string.faditor_export_confirm_action);
-        export.setTextColor(0xFFFFFFFF);
+        export.setTextColor(FaditorSheetColors.surfacePrimary(requireContext()));
         export.setTextSize(15);
         export.setTypeface(null, Typeface.BOLD);
         export.setGravity(Gravity.CENTER);
@@ -168,7 +170,7 @@ public class ExportSettingsBottomSheet extends BottomSheetDialogFragment {
     private TextView sectionLabel(@NonNull String text, float dp) {
         TextView label = new TextView(requireContext());
         label.setText(text);
-        label.setTextColor(FaditorPalette.ACCENT);
+        label.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         label.setTextSize(13);
         label.setTypeface(null, Typeface.BOLD);
         label.setPadding((int) (20 * dp), (int) (16 * dp), (int) (20 * dp), (int) (6 * dp));
@@ -221,7 +223,8 @@ public class ExportSettingsBottomSheet extends BottomSheetDialogFragment {
         TextView text = new TextView(requireContext());
         text.setText(label);
         text.setTextSize(15);
-        text.setTextColor(selected ? FaditorPalette.ACCENT : 0xFFCCCCCC);
+        text.setTextColor(selected ? FaditorSheetColors.surfaceAccent(requireContext())
+                : FaditorSheetColors.surfacePrimary(requireContext()));
         text.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
         LinearLayout.LayoutParams textLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -233,7 +236,7 @@ public class ExportSettingsBottomSheet extends BottomSheetDialogFragment {
             check.setTypeface(materialIcons);
             check.setText("check");
             check.setTextSize(20);
-            check.setTextColor(FaditorPalette.ACCENT);
+            check.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
             check.setGravity(Gravity.CENTER);
             check.setLayoutParams(new LinearLayout.LayoutParams(
                     (int) (24 * dp), (int) (24 * dp)));

@@ -157,7 +157,7 @@ public enum FadCamTheme {
         return amoled;
     }
 
-    /** Static miniature palette preview used by the Appearance picker. */
+    /** Compressed Home-screen preview used by the Appearance theme picker. */
     @DrawableRes
     public int previewRes() {
         switch (this) {

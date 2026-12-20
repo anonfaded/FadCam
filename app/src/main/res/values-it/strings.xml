@@ -735,6 +735,7 @@
     <string name="location_watermark_switch_label">Overlay posizione</string>
     <string name="helper_location_overlay_short">Aggiunge coordinate approssimative sotto la filigrana.</string>
     <string name="helper_theme_option">Seleziona un tema. Si applica immediatamente.</string>
+    <string name="option_selected">Selezionato</string>
     <string name="helper_language_option">Scegli la lingua dell\'app.</string>
     <string name="watermark_custom_text_title">Testo filigrana personalizzato</string>
     <string name="watermark_custom_text_hint">Inserisci testo personalizzato</string>
@@ -1955,6 +1956,10 @@
 
     <string name="update_maybe_later">Forse più tardi</string>
 
+    <string name="update_pro_title">Aggiornamento FadCam Pro</string>
+    <string name="update_pro_desc">Una nuova versione di FadCam Pro è disponibile.\n\nPer gli utenti gratuiti, la versione stabile arriverà dopo circa 60 giorni. Gli utenti Pro ricevono gli aggiornamenti immediatamente.</string>
+    <string name="update_get_pro">Ottieni FadCam Pro</string>
+    <string name="update_release_destination">Apre la pagina delle release di GitHub nel browser.</string>
     <string name="update_beta_title">Aggiornamento beta disponibile</string>
     <string name="update_beta_desc">La beta di FadCam è un\'app standalone che può essere installata insieme alla versione stabile. Non interferirà con la tua app stabile o i suoi dati.\n\nInstalla la beta per testare le nuove funzionalità prima che raggiungano la versione stabile.</string>
 
@@ -2527,6 +2532,7 @@ Tue per sempre.</string>
     <string name="watermark_info_fadcam_body">Si applica alle registrazioni video con fotocamera e alle registrazioni con doppia fotocamera. Qualsiasi modifica in questa scheda influisce solo sulle registrazioni con fotocamera.</string>
     <string name="watermark_info_fadrec_body">Si applica solo alle registrazioni dello schermo. Qualsiasi modifica in questa scheda influisce solo sulle registrazioni dello schermo.</string>
     <string name="update_fdroid_note">Installato da F-Droid? Ignora questo — l\'aggiornamento arriverà su F-Droid tra qualche giorno. Installato da GitHub? Usa il pulsante GitHub per aprire la pagina delle release e aggiornare direttamente.</string>
+    <string name="update_fdroid_note_beta">Installato da F-Droid? Ignora questo — l\'aggiornamento arriverà su F-Droid tra qualche giorno. Installato da GitHub? Usa il pulsante «Ottieni beta» per aprire la pagina delle release e aggiornare direttamente.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">adesso</string>
     <plurals name="time_ago_minutes">
@@ -2659,13 +2665,13 @@ Tue per sempre.</string>
     <string name="settings_search_coming_soon">La ricerca arriverà presto.</string>
     <string name="open_source_licenses_title">Licenze open source</string>
     <string name="open_source_licenses_row_title">Licenze di terze parti</string>
-    <string name="open_source_licenses_row_subtitle">Librerie di cui è composta questa build</string>
-    <string name="open_source_licenses_summary">%1$d librerie in %2$d tipi di licenza. Tocca una licenza per leggerla.</string>
+    <string name="open_source_licenses_row_subtitle">Librerie, font e risorse usate da questa build</string>
+    <string name="open_source_licenses_summary">%1$d voci in %2$d tipi di licenza. Tocca una licenza per leggerla.</string>
     <string name="open_source_licenses_expand">Mostra il testo della licenza</string>
     <string name="open_source_licenses_unavailable">Le informazioni sulle licenze mancano in questa build.</string>
     <string name="open_source_licenses_external_terms">Questi termini non possono essere inclusi e sono disponibili online:</string>
     <string name="open_source_licenses_no_text">Questi termini non sono ridistribuibili e non esiste una copia online registrata.</string>
-    <string name="open_source_licenses_footer">FadCam è distribuito con licenza GPL-3.0. Le note sopra riguardano il codice di terze parti.</string>
+    <string name="open_source_licenses_footer">FadCam è distribuito con licenza GPL-3.0. Le note sopra riguardano codice, font e risorse di terze parti.</string>
     <string name="duration_picker_reset_hours">Azzera ore</string>
     <string name="duration_picker_reset_minutes">Azzera minuti</string>
     <string name="duration_picker_reset_seconds">Azzera secondi</string>

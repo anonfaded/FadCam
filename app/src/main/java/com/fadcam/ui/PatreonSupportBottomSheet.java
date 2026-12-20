@@ -162,7 +162,7 @@ public class PatreonSupportBottomSheet extends BottomSheetDialogFragment {
             }
             tvPatreonDescription.setText(spannable);
             tvPatreonDescription.setTextColor(com.fadcam.theme.FadCamThemeRegistry.color(
-                requireContext(), R.attr.fadForegroundSecondary));
+                requireContext(), R.attr.fadForegroundPrimary));
             tvPatreonDescription.setMovementMethod(LinkMovementMethod.getInstance());
             tvPatreonDescription.setGravity(android.view.Gravity.START);
         }
@@ -233,7 +233,7 @@ public class PatreonSupportBottomSheet extends BottomSheetDialogFragment {
         dialog.setOnShowListener(d -> {
             View bottomSheet = ((BottomSheetDialog) dialog).findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (bottomSheet != null) {
-                bottomSheet.setBackgroundResource(R.drawable.gradient_background);
+                bottomSheet.setBackgroundResource(R.drawable.picker_bottom_sheet_gradient_bg_dynamic);
             }
         });
         return dialog;

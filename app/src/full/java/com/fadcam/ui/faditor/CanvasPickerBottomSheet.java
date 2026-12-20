@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import com.fadcam.ui.faditor.util.FaditorPalette;
 
 import android.app.Dialog;
@@ -116,7 +118,7 @@ public class CanvasPickerBottomSheet extends BottomSheetDialogFragment {
         // Title
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_canvas_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding((int) (20 * dp), (int) (12 * dp),
@@ -162,7 +164,8 @@ public class CanvasPickerBottomSheet extends BottomSheetDialogFragment {
             TextView labelView = new TextView(requireContext());
             labelView.setText(label);
             labelView.setTextSize(15);
-            labelView.setTextColor(selected ? FaditorPalette.ACCENT : 0xFFCCCCCC);
+            labelView.setTextColor(selected ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfacePrimary(requireContext()));
             labelView.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
             LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -175,7 +178,7 @@ public class CanvasPickerBottomSheet extends BottomSheetDialogFragment {
                 check.setTypeface(materialIcons);
                 check.setText("check");
                 check.setTextSize(20);
-                check.setTextColor(FaditorPalette.ACCENT);
+                check.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
                 check.setGravity(Gravity.CENTER);
                 LinearLayout.LayoutParams checkLp = new LinearLayout.LayoutParams(
                         (int) (24 * dp), (int) (24 * dp));
@@ -210,7 +213,8 @@ public class CanvasPickerBottomSheet extends BottomSheetDialogFragment {
             {
                 borderPaint.setStyle(Paint.Style.STROKE);
                 borderPaint.setStrokeWidth(1.5f * dp);
-                borderPaint.setColor(selected ? FaditorPalette.ACCENT : 0xFF666666);
+                borderPaint.setColor(selected ? FaditorSheetColors.surfaceAccent(requireContext())
+                        : FaditorSheetColors.surfaceSecondary(requireContext()));
 
                 fillPaint.setStyle(Paint.Style.FILL);
                 fillPaint.setColor(selected ? FaditorPalette.ACCENT_SOFT : 0x22FFFFFF);

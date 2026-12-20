@@ -480,7 +480,11 @@ public class ChangelogParser {
      */
     public static String parseChangelogForTextView(String rawContent) {
         String fullHtml = parseChangelogInternal(rawContent);
-        return stripCssFromHtml(fullHtml);
+        String stripped = stripCssFromHtml(fullHtml);
+        // Native TextView changelogs inherit the sheet's semantic foreground ink instead of
+        // the WebView's fixed Pro/dark palette colors.
+        stripped = stripped.replaceAll("(?i)<font[^>]*>", "");
+        return stripped.replaceAll("(?i)</font>", "");
     }
 
     /**

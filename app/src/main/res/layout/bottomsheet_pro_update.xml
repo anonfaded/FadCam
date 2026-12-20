@@ -1,177 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:overScrollMode="never"
-    android:scrollbars="none"
-    android:fillViewport="false">
+    android:orientation="vertical"
+    android:paddingStart="@dimen/update_sheet_pad_h"
+    android:paddingEnd="@dimen/update_sheet_pad_h"
+    android:paddingTop="@dimen/update_sheet_pad_top"
+    android:paddingBottom="@dimen/update_sheet_pad_bottom"
+    android:background="@android:color/transparent">
+
+    <ImageView
+        android:layout_width="@dimen/update_sheet_icon_box"
+        android:layout_height="@dimen/update_sheet_icon_box"
+        android:layout_gravity="center"
+        android:layout_marginBottom="@dimen/update_sheet_icon_margin_bottom"
+        android:src="@drawable/ic_crown"
+        android:scaleType="centerInside"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        app:tint="?attr/fadOnMedia" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/update_pro_title"
+        android:textColor="?attr/fadOnMedia"
+        android:textSize="@dimen/update_sheet_title_size"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/update_sheet_title_margin_bottom" />
+
+    <TextView
+        android:id="@+id/tv_pro_sheet_version"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="v4.0.0  >>  v5.0.0"
+        android:textColor="?attr/fadOnMedia"
+        android:textSize="@dimen/update_sheet_version_size"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/update_sheet_version_margin_bottom" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:paddingBottom="24dp">
-
-        <View
-            android:id="@+id/picker_drag_handle"
-            android:layout_width="32dp"
-            android:layout_height="4dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_pro_update_handle"
-            android:importantForAccessibility="no" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_crown"
-                android:contentDescription="@null"
-                android:importantForAccessibility="no"
-                app:tint="@color/pro_gold" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:text="@string/pro_update_eyebrow"
-                android:textColor="@color/pro_gold"
-                android:textSize="12sp"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.08" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/picker_close_btn"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="-12dp"
-                android:background="@drawable/bg_pro_update_close"
-                android:padding="12dp"
-                android:src="@drawable/ic_cross"
-                android:contentDescription="@string/close"
-                app:tint="@color/pro_text_secondary" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/pro_update_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/pro_text"
-            android:textSize="24sp"
-            android:fontFamily="sans-serif-medium"
-            android:lineSpacingExtra="2dp" />
-
-        <TextView
-            android:id="@+id/pro_update_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textColor="@color/pro_text_secondary"
-            android:textSize="15sp"
-            android:lineSpacingExtra="4dp" />
-
-        <LinearLayout
-            android:id="@+id/pro_update_versions"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_pro_update_versions"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <LinearLayout
-                android:id="@+id/pro_update_current_row"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/pro_update_installed"
-                    android:textColor="@color/pro_text_secondary"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/pro_update_current_version"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:textColor="@color/pro_text"
-                    android:textSize="16sp"
-                    android:fontFamily="sans-serif-medium" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/pro_update_latest_row"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/pro_update_available"
-                    android:textColor="@color/pro_text_secondary"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/tv_pro_sheet_version"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:textColor="@color/pro_gold"
-                    android:textSize="18sp"
-                    android:fontFamily="sans-serif-medium" />
-            </LinearLayout>
-        </LinearLayout>
+        android:background="@drawable/settings_group_card_bg"
+        android:clipToOutline="true"
+        android:padding="@dimen/update_sheet_card_pad">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/pro_update_browser_hint"
-            android:textColor="@color/pro_text_secondary"
-            android:textSize="13sp"
-            android:lineSpacingExtra="2dp" />
-
-        <TextView
-            android:id="@+id/pro_update_error"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textColor="@color/pro_gold"
-            android:textSize="14sp"
-            android:lineSpacingExtra="2dp"
-            android:accessibilityLiveRegion="polite"
-            android:visibility="gone" />
+            android:text="@string/update_pro_desc"
+            android:textColor="?attr/fadForegroundSecondary"
+            android:textSize="@dimen/update_sheet_body_size"
+            android:gravity="center"
+            android:lineSpacingExtra="@dimen/update_sheet_body_line_spacing"
+            android:layout_marginBottom="@dimen/update_sheet_body_margin_bottom" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_pro_get"
-            style="@style/ProUpdatePrimaryButton"
+            style="@style/UpdateSheetPrimaryButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/pro_update_open_release" />
+            android:text="@string/update_get_pro"
+            android:layout_marginBottom="@dimen/update_sheet_button_gap" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_pro_dismiss"
-            style="@style/ProUpdateSecondaryButton"
+            style="@style/UpdateSheetSecondaryButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/pro_update_not_now" />
+            android:text="@string/update_maybe_later" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/update_sheet_note_margin_top"
+            android:text="@string/update_release_destination"
+            android:textColor="?attr/fadForegroundSecondary"
+            android:textSize="@dimen/update_sheet_note_size"
+            android:gravity="center"
+            android:lineSpacingExtra="@dimen/update_sheet_note_line_spacing" />
     </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

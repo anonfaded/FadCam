@@ -41,8 +41,8 @@ libraries, and a disguised Pro build does not either. Currently:
 
 | Variant | Libraries listed |
 |---|---|
-| `defaultDebug` | 142 |
-| `liteDebug` | 131 |
+| `defaultDebug` | 136 dependencies (+ curated fonts/assets) |
+| `liteDebug` | 133 dependencies (+ curated fonts/assets) |
 
 The difference is the Full-only stack (motion detection, forensics, FadRec). Any
 new flavor is picked up automatically because the source directory is registered
@@ -112,8 +112,22 @@ is the reliable source; `opensource.org/license/...` returns HTML.
 | Added to APK | ~15–25 KB compressed |
 | Build cost | resolves the same configurations the app already resolves |
 
-## Not covered
+## Curated non-Gradle entries
 
-The list covers Gradle dependencies only. Native libraries shipped outside Gradle,
-fonts, icons, images and any vendored source are not included and would need manual
-entries; the plugin has an API for extra libraries if that becomes necessary.
+`LicenseCatalog.load` also adds manually curated entries for assets that the Gradle
+report cannot see. These are appended to the same grouped list, and license texts are
+bundled under `assets/licenses/`:
+
+| Entry | License | Text asset |
+|---|---|---|
+| Ubuntu Font Family (`res/font/ubuntu_regular.ttf`) | Ubuntu Font Licence 1.0 | `ubuntu-font-licence-1.0.txt` |
+| Material Icons Font (`res/font/materialicons.ttf`) | Apache License 2.0 | `apache-2.0.txt` |
+| Doto Font (`assets/doto.ttf`) | SIL Open Font License 1.1 | `ofl-1.1.txt` |
+| Nominatim / OpenStreetMap data | ODbL 1.0 | `odbl-1.0.txt` |
+| FFmpegKit Full / FFmpeg (Full flavors only) | GPL-3.0 + bundled native notices | `src/full/assets/licenses/ffmpeg-kit-notices.txt` |
+| RF-DETR Nano model (Full flavors only) | Apache License 2.0 | `apache-2.0.txt` |
+
+Non-redistributable or online terms (Icons8, Flaticon, LottieFiles, TextStudio,
+QRCodeChimp) are listed as external links in the same screen. Native `.so` libraries
+that are downloaded later are still described in the asset manifest and the bundled
+Flavors' notices file; Gradle-only dependencies are still generated automatically.

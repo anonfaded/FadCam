@@ -30,6 +30,12 @@ public final class LicenseCatalog {
     private static final String TAG = "LicenseCatalog";
     public static final String ASSET = "open_source_licenses.json";
 
+    /** Parsed attribution catalog; assets are immutable for the process lifetime. */
+    private static volatile Map<String, List<String[]>> cachedGroups;
+    /** Bundled license/notice text cache keyed by asset path. */
+    private static final java.util.concurrent.ConcurrentHashMap<String, String> TEXT_CACHE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
     /**
      * Display order: the licenses that actually dominate this app first, then the
      * long tail, with unknowns last so they are easy to spot.
@@ -39,11 +45,20 @@ public final class LicenseCatalog {
             "BSD 3-Clause",
             "BSD 2-Clause",
             "MIT",
+            "Ubuntu Font Licence 1.0",
+            "SIL Open Font License 1.1",
+            "Open Database License 1.0",
+            "FFmpegKit / FFmpeg Notices",
             "The Unlicense",
             "Android SDK License",
             "Play Core SDK Terms",
             "GPL-3.0",
             "LGPL-3.0",
+            "Icons8 License",
+            "Flaticon License",
+            "LottieFiles License",
+            "TextStudio Terms",
+            "QRCodeChimp Terms",
             "Unknown",
     };
 
@@ -59,7 +74,15 @@ public final class LicenseCatalog {
         if (raw == null) {
             return "Unknown";
         }
-        String k = raw.toLowerCase(Locale.US).replaceAll("[^a-z0-9]", "");
+        String lower = raw.toLowerCase(Locale.US);
+        StringBuilder normalized = new StringBuilder(lower.length());
+        for (int i = 0; i < lower.length(); i++) {
+            char c = lower.charAt(i);
+            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) {
+                normalized.append(c);
+            }
+        }
+        String k = normalized.toString();
         if (k.isEmpty()) {
             return "Unknown";
         }
@@ -78,6 +101,11 @@ public final class LicenseCatalog {
             return "Android SDK License";
         }
         if (k.contains("unlicense")) return "The Unlicense";
+        if (k.contains("ubuntufont") || k.contains("ubuntu")) return "Ubuntu Font Licence 1.0";
+        if (k.contains("openfont") || k.contains("silopenfont") || k.equals("ofl")) {
+            return "SIL Open Font License 1.1";
+        }
+        if (k.contains("opendatabase") || k.contains("odbl")) return "Open Database License 1.0";
         return raw.trim();
     }
 
@@ -92,6 +120,14 @@ public final class LicenseCatalog {
                 return "licenses/bsd-2-clause.txt";
             case "GPL-3.0":
                 return "licenses/gpl-3.0.txt";
+            case "Ubuntu Font Licence 1.0":
+                return "licenses/ubuntu-font-licence-1.0.txt";
+            case "SIL Open Font License 1.1":
+                return "licenses/ofl-1.1.txt";
+            case "Open Database License 1.0":
+                return "licenses/odbl-1.0.txt";
+            case "FFmpegKit / FFmpeg Notices":
+                return "licenses/ffmpeg-kit-notices.txt";
             default:
                 return null;
         }
@@ -103,6 +139,22 @@ public final class LicenseCatalog {
      *         did not run the license report.
      */
     public static Map<String, List<String[]>> load(Context context) {
+        Map<String, List<String[]>> cached = cachedGroups;
+        if (cached != null) {
+            return cached;
+        }
+        synchronized (LicenseCatalog.class) {
+            cached = cachedGroups;
+            if (cached != null) {
+                return cached;
+            }
+            Map<String, List<String[]>> parsed = loadUncached(context);
+            cachedGroups = parsed;
+            return parsed;
+        }
+    }
+
+    private static Map<String, List<String[]>> loadUncached(Context context) {
         Map<String, List<String[]>> byLicense = new TreeMap<>();
         try (InputStream in = context.getAssets().open(ASSET)) {
             JSONArray libs = new JSONArray(readAll(in));
@@ -141,12 +193,58 @@ public final class LicenseCatalog {
                 if (hasAppLock) break;
             }
             if (!hasAppLock) {
-                byLicense.computeIfAbsent("Apache License 2.0", k -> new ArrayList<>())
-                        .add(new String[]{
-                                "AppLock (Guardanis)",
-                                "com.guardanis:applock:3.0.2 · Copyright 2016 Matthew Silber",
-                                "http://www.apache.org/licenses/LICENSE-2.0"
-                        });
+                addManual(byLicense, "Apache License 2.0",
+                        "AppLock (Guardanis)",
+                        "com.guardanis:applock:3.0.2 · Copyright 2016 Matthew Silber",
+                        "http://www.apache.org/licenses/LICENSE-2.0");
+            }
+            addManual(byLicense, "Apache License 2.0",
+                    "Material Icons Font",
+                    "Google LLC · materialicons.ttf",
+                    "https://github.com/google/material-design-icons/blob/master/LICENSE");
+            addManual(byLicense, "Ubuntu Font Licence 1.0",
+                    "Ubuntu Font Family",
+                    "Copyright 2010, 2011 Canonical Ltd. · ubuntu_regular.ttf",
+                    "https://ubuntu.com/legal/font-licence");
+            addManual(byLicense, "SIL Open Font License 1.1",
+                    "Doto Font",
+                    "Copyright 2024 The Doto Project Authors · doto.ttf",
+                    "https://github.com/oliverlalan/Doto");
+            addManual(byLicense, "Open Database License 1.0",
+                    "Nominatim / OpenStreetMap data",
+                    "Reverse geocoding · © OpenStreetMap contributors · Nominatim (https://nominatim.org)",
+                    "https://www.openstreetmap.org/copyright");
+            addManual(byLicense, "Icons8 License",
+                    "Icons8 Icons",
+                    "Various icons used in app · https://icons8.com",
+                    "https://icons8.com/license");
+            addManual(byLicense, "Flaticon License",
+                    "Flaticon Icons",
+                    "Various icons used in app · https://www.flaticon.com",
+                    "https://www.flaticon.com/license");
+            addManual(byLicense, "LottieFiles License",
+                    "Lottie animations",
+                    "Onboarding, update and arrow animations · LottieFiles",
+                    "https://lottiefiles.com/page/license");
+            addManual(byLicense, "TextStudio Terms",
+                    "App icon 3D lettering",
+                    "Generated with TextStudio Font generator · https://www.textstudio.com",
+                    "https://www.textstudio.com");
+            addManual(byLicense, "QRCodeChimp Terms",
+                    "QR assets",
+                    "QR codes generated with QRCodeChimp · https://www.qrcodechimp.com",
+                    "https://www.qrcodechimp.com");
+            // Full builds use FFmpegKit (GPL-3.0 build with bundled native libraries) and
+            // download the Apache-2.0 RF-DETR Nano detection graphs. Lite has neither.
+            if (!com.fadcam.BuildConfig.LITE_EDITION) {
+                addManual(byLicense, "FFmpegKit / FFmpeg Notices",
+                        "FFmpegKit Full 6.0-2.LTS",
+                        "FFmpeg and bundled native libraries · GPL-3.0 · third-party notices included",
+                        "https://github.com/arthenica/ffmpeg-kit");
+                addManual(byLicense, "Apache License 2.0",
+                        "RF-DETR Nano detection model",
+                        "RF-DETR Nano v1.0 · LiteRT community · Apache License 2.0",
+                        "https://huggingface.co/litert-community/RF-DETR-Nano-LiteRT");
             }
         }
 
@@ -159,6 +257,12 @@ public final class LicenseCatalog {
         }
         ordered.putAll(byLicense);
         return ordered;
+    }
+
+    private static void addManual(Map<String, List<String[]>> byLicense,
+                                  String license, String name, String detail, String url) {
+        byLicense.computeIfAbsent(license, k -> new ArrayList<>())
+                .add(new String[]{name, detail, url});
     }
 
     /**
@@ -200,12 +304,19 @@ public final class LicenseCatalog {
     }
 
     public static String readAsset(Context context, String path) {
+        String cached = TEXT_CACHE.get(path);
+        if (cached != null) {
+            return cached;
+        }
+        String text;
         try (InputStream in = context.getAssets().open(path)) {
-            return readAll(in);
+            text = readAll(in);
         } catch (Exception e) {
             FLog.w(TAG, "Could not read " + path, e);
-            return "";
+            text = "";
         }
+        TEXT_CACHE.put(path, text);
+        return text;
     }
 
     private static String readAll(InputStream in) throws Exception {

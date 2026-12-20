@@ -22,17 +22,17 @@
                 </FrameLayout>
                 <TextView android:id="@+id/tvProTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="@string/pro_screen_title" android:textColor="@color/pro_text" android:textSize="@dimen/pro_hero_title_size"
-                    android:fontFamily="sans-serif-medium" android:gravity="center" android:accessibilityHeading="true" />
+                    android:fontFamily="@font/ubuntu_regular" android:textStyle="bold" android:gravity="center" android:accessibilityHeading="true" />
                 <TextView android:id="@+id/tvOwnedBadge" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" android:text="@string/pro_screen_active" android:textColor="@color/pro_gold"
-                    android:textSize="12sp" android:fontFamily="sans-serif-medium" android:background="@drawable/bg_pro_chip"
+                    android:textSize="12sp" android:fontFamily="@font/ubuntu_regular" android:textStyle="bold" android:background="@drawable/bg_pro_chip"
                     android:paddingHorizontal="12dp" android:paddingVertical="6dp" android:visibility="gone" />
                 <TextView android:id="@+id/tvProSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="8dp" android:text="@string/pro_screen_claim_title" android:textColor="@color/pro_text"
-                    android:textSize="@dimen/pro_claim_title_size" android:fontFamily="sans-serif-medium" android:gravity="center" />
+                    android:textSize="@dimen/pro_claim_title_size" android:fontFamily="@font/ubuntu_regular" android:textStyle="bold" android:gravity="center" />
                 <TextView android:id="@+id/tvProClaimBody" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="6dp" android:text="@string/pro_screen_claim_body" android:textColor="@color/pro_text_secondary"
-                    android:textSize="@dimen/pro_claim_body_size" android:fontFamily="sans-serif" android:lineSpacingExtra="3dp"
+                    android:textSize="@dimen/pro_claim_body_size" android:fontFamily="@font/ubuntu_regular" android:lineSpacingExtra="3dp"
                     android:gravity="center" />
             </LinearLayout>
             <com.fadcam.ui.widgets.ProBundleShowcaseView android:id="@+id/bundleShowcase"
@@ -152,7 +152,7 @@
                         android:layout_gravity="top" android:importantForAccessibility="no" />
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                         android:text="@string/pro_screen_stay_connected_title" android:textColor="@color/pro_text"
-                        android:textSize="15sp" android:fontFamily="sans-serif-medium"
+                        android:textSize="15sp" android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
                         android:accessibilityHeading="true" />
                 </LinearLayout>
                 <TextView android:id="@+id/tvStayConnectedBody" style="@style/ProBody" android:layout_marginTop="8dp"
@@ -246,7 +246,7 @@
             android:textSize="20sp" android:importantForAccessibility="no" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="4dp" android:text="@string/pro_screen_scroll_hint"
-            android:textColor="@color/pro_text_secondary" android:textSize="12sp" android:fontFamily="sans-serif-medium"
+            android:textColor="@color/pro_text_secondary" android:textSize="12sp" android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
             android:importantForAccessibility="no" />
     </LinearLayout>
 
@@ -266,11 +266,11 @@
         <LinearLayout android:id="@+id/priceRow" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
             <TextView android:id="@+id/tvPrice" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/fadcam_pro_price_amount" android:textColor="@color/pro_text" android:textSize="@dimen/pro_price_size" android:fontFamily="sans-serif-medium" />
+                android:text="@string/fadcam_pro_price_amount" android:textColor="@color/pro_text" android:textSize="@dimen/pro_price_size" android:fontFamily="@font/ubuntu_regular" android:textStyle="bold" />
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                 android:layout_marginStart="16dp" android:orientation="vertical">
                 <TextView android:id="@+id/tvPricePill" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="@string/pro_screen_price_terms" android:textColor="@color/pro_text" android:textSize="14sp" android:fontFamily="sans-serif-medium" />
+                    android:text="@string/pro_screen_price_terms" android:textColor="@color/pro_text" android:textSize="14sp" android:fontFamily="@font/ubuntu_regular" android:textStyle="bold" />
                 <TextView android:id="@+id/tvPriceNote" style="@style/ProBody" android:layout_marginTop="2dp"
                     android:text="@string/pro_screen_price_detail" android:textSize="12sp" />
             </LinearLayout>
@@ -281,7 +281,7 @@
             android:paddingEnd="@dimen/pro_footer_pad_h"
             android:maxLines="2" android:singleLine="false" android:gravity="center"
             android:text="@string/pro_screen_purchase" android:textSize="@dimen/pro_cta_text"
-            android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:letterSpacing="0"
+            android:fontFamily="@font/ubuntu_regular" android:textStyle="bold" android:textAllCaps="false" android:letterSpacing="0"
             android:textColor="@color/pro_background" android:elevation="0dp" android:stateListAnimator="@null"
             android:insetTop="0dp" android:insetBottom="0dp" app:backgroundTint="@color/pro_gold" app:cornerRadius="@dimen/pro_cta_corner"
             app:icon="@drawable/ic_crown" app:iconGravity="textStart" app:iconTint="@color/pro_background" app:iconPadding="10dp"
@@ -290,7 +290,7 @@
             android:textSize="12sp" android:gravity="center" android:layout_marginTop="8dp" />
         <TextView android:id="@+id/ownedStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="48dp" android:gravity="center" android:padding="12dp" android:background="@drawable/bg_pro_cta_owned"
-            android:textColor="@color/pro_gold" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:visibility="gone" />
+            android:textColor="@color/pro_gold" android:textSize="14sp" android:fontFamily="@font/ubuntu_regular" android:textStyle="bold" android:visibility="gone" />
         </LinearLayout>
     </FrameLayout>
 
@@ -327,7 +327,7 @@
             android:clickable="false" android:focusable="false">
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/pro_showcase_label" android:fontFamily="monospace"
+                android:text="@string/pro_showcase_label" android:fontFamily="@font/ubuntu_regular"
                 android:textColor="@color/dossier_olive_bright" android:textSize="9sp"
                 android:letterSpacing="0.18" android:textAllCaps="true" />
 
@@ -336,7 +336,7 @@
 
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="8dp" android:text="@string/pro_screen_bundle"
-                android:fontFamily="sans-serif-condensed" android:textStyle="bold"
+                android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
                 android:textAllCaps="true" android:letterSpacing="0.02"
                 android:lineSpacingExtra="1dp" android:textColor="@color/dossier_ink"
                 android:textSize="14sp" />
@@ -353,7 +353,7 @@
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:layout_marginStart="8dp"
                     android:text="@string/pro_showcase_chip_installs"
-                    android:fontFamily="monospace" android:textColor="@color/dossier_muted"
+                    android:fontFamily="@font/ubuntu_regular" android:textColor="@color/dossier_muted"
                     android:textSize="10sp" />
             </LinearLayout>
 
@@ -369,7 +369,7 @@
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:layout_marginStart="8dp"
                     android:text="@string/pro_showcase_chip_updates"
-                    android:fontFamily="monospace" android:textColor="@color/dossier_muted"
+                    android:fontFamily="@font/ubuntu_regular" android:textColor="@color/dossier_muted"
                     android:textSize="10sp" />
             </LinearLayout>
 
@@ -384,13 +384,13 @@
 
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginStart="8dp" android:text="@string/pro_showcase_chip_entry"
-                    android:fontFamily="monospace" android:textColor="@color/dossier_muted"
+                    android:fontFamily="@font/ubuntu_regular" android:textColor="@color/dossier_muted"
                     android:textSize="10sp" />
 
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginStart="6dp" android:background="@drawable/bg_pro_dossier_tag"
                     android:paddingHorizontal="5dp" android:paddingVertical="1dp"
-                    android:fontFamily="monospace" android:letterSpacing="0.14"
+                    android:fontFamily="@font/ubuntu_regular" android:letterSpacing="0.14"
                     android:text="@string/pro_showcase_soon"
                     android:textColor="@color/dossier_olive_bright" android:textSize="7.5sp" />
             </LinearLayout>

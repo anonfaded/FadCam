@@ -63,7 +63,7 @@
          splash icon) and the size SplashAvatarOverlay's first frame starts from. -->
     <dimen name="splash_avatar_start_size">74dp</dimen>
     <dimen name="home_preview_stroke_width">2dp</dimen>
-    <dimen name="home_preview_hint_margin_bottom">32dp</dimen>
+    <dimen name="home_preview_hint_gap">8dp</dimen>
     <dimen name="home_fold_toggle_w">36dp</dimen>
     <dimen name="home_fold_toggle_h">16dp</dimen>
     <dimen name="home_text_paused_icon">34sp</dimen>
@@ -168,7 +168,7 @@
     <dimen name="home_land_header_padding_top">0dp</dimen>
     <dimen name="home_land_header_padding_bottom">0dp</dimen>
     <dimen name="home_land_panel_margin">6dp</dimen>
-    <dimen name="home_land_panel_margin_top">2dp</dimen>
+    <dimen name="home_land_panel_margin_top">6dp</dimen>
     <dimen name="home_land_card_padding">3dp</dimen>
     <dimen name="home_land_scroll_padding_bottom">4dp</dimen>
     <dimen name="home_land_controls_bottom">12dp</dimen>
@@ -427,4 +427,141 @@
     <dimen name="fad_corner_radius">24dp</dimen>
     <!-- Compact width for the Settings mode filter menu. -->
     <dimen name="settings_mode_popup_width">200dp</dimen>
+
+    <!-- Update sheets (stable / beta / pro): shared compact spacing and type tokens.
+         Keeps the update dialogs from consuming most of a short screen while preserving
+         the existing layouts and hierarchy. -->
+    <dimen name="update_sheet_pad_h">20dp</dimen>
+    <dimen name="update_sheet_pad_top">14dp</dimen>
+    <dimen name="update_sheet_pad_bottom">14dp</dimen>
+    <dimen name="update_sheet_icon_box">32dp</dimen>
+    <dimen name="update_sheet_icon_glyph">24sp</dimen>
+    <dimen name="update_sheet_icon_margin_bottom">6dp</dimen>
+    <dimen name="update_sheet_title_size">16sp</dimen>
+    <dimen name="update_sheet_title_margin_bottom">4dp</dimen>
+    <dimen name="update_sheet_version_size">12sp</dimen>
+    <dimen name="update_sheet_version_margin_bottom">10dp</dimen>
+    <dimen name="update_sheet_body_size">12sp</dimen>
+    <dimen name="update_sheet_body_line_spacing">1.5sp</dimen>
+    <dimen name="update_sheet_body_margin_bottom">12dp</dimen>
+    <dimen name="update_sheet_button_height">44dp</dimen>
+    <dimen name="update_sheet_button_gap">4dp</dimen>
+    <dimen name="update_sheet_dismiss_height">40dp</dimen>
+    <dimen name="update_sheet_note_size">11sp</dimen>
+    <dimen name="update_sheet_note_line_spacing">1.5sp</dimen>
+    <dimen name="update_sheet_note_margin_top">8dp</dimen>
+    <dimen name="update_sheet_note_margin_h">16dp</dimen>
+    <dimen name="update_sheet_card_pad">14dp</dimen>
+
+    <!-- Stable update sheet -->
+    <dimen name="update_stable_close_touch">48dp</dimen>
+    <dimen name="update_stable_close_inset">4dp</dimen>
+    <dimen name="update_stable_close_icon">28dp</dimen>
+    <dimen name="update_stable_close_padding">5dp</dimen>
+    <dimen name="update_stable_scroll_pad_bottom">24dp</dimen>
+    <dimen name="update_stable_lottie_height">150dp</dimen>
+    <dimen name="update_stable_card_pad">14dp</dimen>
+    <dimen name="update_stable_card_margin_h">12dp</dimen>
+    <dimen name="update_stable_card_margin_top">8dp</dimen>
+    <dimen name="update_stable_card_margin_bottom">12dp</dimen>
+    <dimen name="update_stable_heading_size">15sp</dimen>
+    <dimen name="update_stable_heading_margin_bottom">6dp</dimen>
+    <dimen name="update_stable_body_size">13sp</dimen>
+    <dimen name="update_stable_body_margin_bottom">10dp</dimen>
+    <dimen name="update_stable_version_size">14sp</dimen>
+    <dimen name="update_stable_version_row_margin_bottom">8dp</dimen>
+    <dimen name="update_stable_arrow_min_width">32dp</dimen>
+    <dimen name="update_stable_action_height">40dp</dimen>
+    <dimen name="update_stable_action_margin_top">2dp</dimen>
+    <dimen name="update_stable_action_pad_h">14dp</dimen>
+    <dimen name="update_stable_action_icon">22dp</dimen>
+    <dimen name="update_stable_action_icon_margin_start">3dp</dimen>
+    <dimen name="update_stable_action_icon_margin_end">6dp</dimen>
+    <dimen name="update_stable_action_text_size">13sp</dimen>
+
+    <!-- Pro update sheet -->
+    <dimen name="update_pro_pad_bottom">16dp</dimen>
+    <dimen name="update_pro_handle_w">44dp</dimen>
+    <dimen name="update_pro_handle_h">6dp</dimen>
+    <dimen name="update_pro_handle_margin_top">8dp</dimen>
+    <dimen name="update_pro_handle_margin_bottom">8dp</dimen>
+    <dimen name="update_pro_icon">20dp</dimen>
+    <dimen name="update_pro_eyebrow_margin_start">10dp</dimen>
+    <dimen name="update_pro_eyebrow_size">12sp</dimen>
+    <dimen name="update_pro_close_touch">31dp</dimen>
+    <dimen name="update_pro_close_end_margin">0dp</dimen>
+    <dimen name="update_pro_close_padding">8dp</dimen>
+    <dimen name="update_pro_title_margin_top">4dp</dimen>
+    <dimen name="update_pro_title_size">20sp</dimen>
+    <dimen name="update_pro_title_line_spacing">2sp</dimen>
+    <dimen name="update_pro_desc_margin_top">8dp</dimen>
+    <dimen name="update_pro_desc_size">14sp</dimen>
+    <dimen name="update_pro_desc_line_spacing">3sp</dimen>
+    <dimen name="update_pro_versions_margin_top">12dp</dimen>
+    <dimen name="update_pro_versions_pad">12dp</dimen>
+    <dimen name="update_pro_version_label_size">11sp</dimen>
+    <dimen name="update_pro_version_value_margin_top">2dp</dimen>
+    <dimen name="update_pro_version_value_size">15sp</dimen>
+    <dimen name="update_pro_version_latest_size">17sp</dimen>
+    <dimen name="update_pro_version_row_margin_top">12dp</dimen>
+    <dimen name="update_pro_hint_margin_top">10dp</dimen>
+    <dimen name="update_pro_hint_size">12sp</dimen>
+    <dimen name="update_pro_hint_line_spacing">1.5sp</dimen>
+    <dimen name="update_pro_error_margin_top">8dp</dimen>
+    <dimen name="update_pro_error_size">13sp</dimen>
+    <dimen name="update_pro_error_line_spacing">1.5sp</dimen>
+    <dimen name="update_pro_action_margin_top">12dp</dimen>
+    <dimen name="update_pro_dismiss_margin_top">4dp</dimen>
+    <dimen name="update_pro_button_min_height">48dp</dimen>
+    <dimen name="update_pro_button_pad_v">10dp</dimen>
+    <dimen name="update_pro_button_text_size">14sp</dimen>
+    <dimen name="update_pro_dismiss_min_height">44dp</dimen>
+    <dimen name="update_pro_button_corner">16dp</dimen>
+    <dimen name="update_pro_card_margin_top">8dp</dimen>
+    <dimen name="update_pro_versions_corner">16dp</dimen>
+    <dimen name="update_pro_versions_divider_margin">10dp</dimen>
+
+    <!-- Theme picker sheet (Appearance → Theme). -->
+    <dimen name="preview_picker_header_pad_start">12dp</dimen>
+    <dimen name="preview_picker_header_divider_inset">16dp</dimen>
+    <dimen name="preview_picker_header_pad_end">16dp</dimen>
+    <dimen name="preview_picker_header_pad_top">12dp</dimen>
+    <dimen name="preview_picker_header_pad_bottom">4dp</dimen>
+    <dimen name="preview_picker_title_size">20sp</dimen>
+    <dimen name="preview_picker_close_touch">31dp</dimen>
+    <dimen name="preview_picker_close_padding">8dp</dimen>
+    <dimen name="preview_picker_row_pad_h">20dp</dimen>
+    <dimen name="preview_picker_row_pad_top">8dp</dimen>
+    <dimen name="preview_picker_row_pad_bottom">8dp</dimen>
+    <dimen name="preview_picker_card_width">152dp</dimen>
+    <dimen name="preview_picker_card_pad">7dp</dimen>
+    <dimen name="preview_picker_card_gap">12dp</dimen>
+    <dimen name="preview_picker_card_radius">22dp</dimen>
+    <dimen name="preview_picker_preview_height">307dp</dimen>
+    <dimen name="preview_picker_preview_radius">14dp</dimen>
+    <dimen name="preview_picker_header_card_width">300dp</dimen>
+    <dimen name="preview_picker_header_preview_height">170dp</dimen>
+    <dimen name="preview_picker_check_size">24dp</dimen>
+    <dimen name="preview_picker_check_margin">6dp</dimen>
+    <dimen name="preview_picker_check_icon_size">14dp</dimen>
+    <dimen name="preview_picker_name_margin_top">10dp</dimen>
+    <dimen name="preview_picker_name_size">13sp</dimen>
+    <dimen name="preview_picker_selected_margin_top">6dp</dimen>
+    <dimen name="preview_picker_selected_pad_h">8dp</dimen>
+    <dimen name="preview_picker_selected_pad_v">2dp</dimen>
+    <dimen name="preview_picker_selected_text_size">10sp</dimen>
+    <dimen name="preview_picker_helper_size">12sp</dimen>
+    <dimen name="preview_picker_helper_line_spacing">1.5sp</dimen>
+    <dimen name="preview_picker_helper_pad_h">24dp</dimen>
+    <dimen name="preview_picker_helper_pad_top">4dp</dimen>
+    <dimen name="preview_picker_helper_pad_bottom">16dp</dimen>
+
+    <!-- Visual picker previews (splash avatar/flag + header logo) -->
+    <dimen name="preview_picker_splash_avatar_size">68dp</dimen>
+    <dimen name="preview_picker_splash_landing_offset">22dp</dimen>
+    <dimen name="preview_picker_splash_flag_pad">12dp</dimen>
+    <dimen name="preview_picker_zzz_inset">2dp</dimen>
+    <dimen name="preview_picker_zzz_size_1">5sp</dimen>
+    <dimen name="preview_picker_zzz_size_2">7sp</dimen>
+    <dimen name="preview_picker_zzz_size_3">9sp</dimen>
 </resources>

@@ -203,10 +203,10 @@
     <string name="update_sarcastic_heading">📦 أوه انظر، تحديث جديد...</string>
     <string name="update_visit_github">زيارة GitHub</string>
     <!-- Update variations -->
-    <string name="update_variation_1">ما زلت تستخدم &lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;؟ هذا... يبعث على الحنين.&lt;br&gt;بينما &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; يثير ضجة. حان وقت اللحاق!</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; أصبح قديمًا.&lt;br&gt;بينما &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; جاهز للإعجاب بميزات جديدة وإصلاحات للأخطاء. قم بالترقية للحصول على تجربة أفضل!</string>
-    <string name="update_variation_3">تطبيقك يعيش في الماضي مع &lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt;.&lt;br&gt;بينما &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; هو المستقبل - أسرع، أذكى، وأكثر لمعانًا. لماذا لا تنضم؟</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'&gt;v%1$s&lt;/font&gt; قدم لك خدمة جيدة، لكن &lt;font color=\'#77DD77\'&gt;v%2$s&lt;/font&gt; يناديك!&lt;br&gt;استمتع بأحدث التحسينات وتجربة أكثر سلاسة - بنقرة واحدة.</string>
+    <string name="update_variation_1">ما زلت تستخدم v%1$s؟ هذا... يبعث على الحنين.&lt;br&gt;بينما v%2$s يثير ضجة. حان وقت اللحاق!</string>
+    <string name="update_variation_2">v%1$s أصبح قديمًا.&lt;br&gt;بينما v%2$s جاهز للإعجاب بميزات جديدة وإصلاحات للأخطاء. قم بالترقية للحصول على تجربة أفضل!</string>
+    <string name="update_variation_3">تطبيقك يعيش في الماضي مع v%1$s.&lt;br&gt;بينما v%2$s هو المستقبل - أسرع، أذكى، وأكثر لمعانًا. لماذا لا تنضم؟</string>
+    <string name="update_variation_4">v%1$s قدم لك خدمة جيدة، لكن v%2$s يناديك!&lt;br&gt;استمتع بأحدث التحسينات وتجربة أكثر سلاسة - بنقرة واحدة.</string>
     <!-- Records Options and Empty State Strings -->
     <string name="sort_by">ترتيب حسب</string>
     <string name="sort_latest_first">الأحدث أولاً</string>
@@ -1455,6 +1455,7 @@
     <string name="helper_location_overlay_short">يضيف إحداثيات تقريبية تحت العلامة المائية.</string>
 
     <string name="helper_theme_option">اختر سمة. يتم التطبيق فورًا.</string>
+    <string name="option_selected">محدد</string>
 
     <string name="helper_language_option">اختر لغة التطبيق.</string>
 
@@ -3642,6 +3643,10 @@
 
     <string name="update_maybe_later">ربما لاحقًا</string>
 
+    <string name="update_pro_title">تحديث FadCam Pro</string>
+    <string name="update_pro_desc">يتوفر إصدار جديد من FadCam Pro.\n\nللمستخدمين المجانيين، سيصل الإصدار المستقر بعد حوالي 60 يومًا. يتلقى مستخدمو Pro التحديثات فورًا.</string>
+    <string name="update_get_pro">احصل على FadCam Pro</string>
+    <string name="update_release_destination">يفتح صفحة إصدارات GitHub في المتصفح.</string>
     <string name="update_beta_title">تحديث تجريبي متاح</string>
 
     <string name="update_beta_desc">الإصدار التجريبي من FadCam هو تطبيق مستقل يمكن تثبيته بجانب الإصدار المستقر. لن يتعارض مع تطبيقك المستقر أو بياناته.\n\nقم بتثبيت الإصدار التجريبي لاختبار الميزات الجديدة قبل وصولها إلى الإصدار المستقر.</string>
@@ -4220,6 +4225,7 @@
     <string name="watermark_info_fadcam_body">ينطبق على تسجيلات الفيديو بالكاميرا وتسجيلات الكاميرا المزدوجة. أي تغيير تجريه في هذا التبويب يؤثر على تسجيلات الكاميرا فقط.</string>
     <string name="watermark_info_fadrec_body">ينطبق على تسجيلات الشاشة فقط. أي تغيير تجريه في هذا التبويب يؤثر على تسجيلات الشاشة فقط.</string>
     <string name="update_fdroid_note">ثبّت التطبيق من F-Droid؟ تجاهل هذا — سيصل التحديث إلى F-Droid خلال أيام قليلة. ثبّته من GitHub؟ استخدم زر GitHub لفتح صفحة الإصدارات والتحديث مباشرة.</string>
+    <string name="update_fdroid_note_beta">ثبّت التطبيق من F-Droid؟ تجاهل هذا — سيصل التحديث إلى F-Droid خلال أيام قليلة. ثبّته من GitHub؟ استخدم زر «احصل على الإصدار التجريبي» لفتح صفحة الإصدارات والتحديث مباشرة.</string>
     <!-- Relative "time ago" labels for record cards. -->
     <string name="time_ago_just_now">الآن</string>
     <plurals name="time_ago_minutes">
@@ -4397,13 +4403,13 @@
     <string name="settings_search_coming_soon">البحث قريبًا.</string>
     <string name="open_source_licenses_title">تراخيص مفتوحة المصدر</string>
     <string name="open_source_licenses_row_title">تراخيص الجهات الخارجية</string>
-    <string name="open_source_licenses_row_subtitle">المكتبات التي تتكون منها هذه النسخة</string>
-    <string name="open_source_licenses_summary">%1$d مكتبة عبر %2$d نوع من التراخيص. اضغط على ترخيص لقراءته.</string>
+    <string name="open_source_licenses_row_subtitle">المكتبات والخطوط والموارد المستخدمة في هذه النسخة</string>
+    <string name="open_source_licenses_summary">%1$d عنصرًا عبر %2$d نوع من التراخيص. اضغط على ترخيص لقراءته.</string>
     <string name="open_source_licenses_expand">عرض نص الترخيص</string>
     <string name="open_source_licenses_unavailable">معلومات الترخيص مفقودة من هذه النسخة.</string>
     <string name="open_source_licenses_external_terms">لا يمكن تضمين هذه الشروط وهي متاحة على الإنترنت:</string>
     <string name="open_source_licenses_no_text">هذه الشروط غير قابلة لإعادة التوزيع ولا توجد نسخة على الإنترنت.</string>
-    <string name="open_source_licenses_footer">FadCam نفسه مرخّص بموجب GPL-3.0. تغطي الإشعارات أعلاه الشيفرة الخارجية التي بُني عليها.</string>
+    <string name="open_source_licenses_footer">FadCam نفسه مرخّص بموجب GPL-3.0. تغطي الإشعارات أعلاه الشيفرة والخطوط والموارد الخارجية المستخدمة.</string>
     <string name="duration_picker_reset_hours">إعادة تعيين الساعات</string>
     <string name="duration_picker_reset_minutes">إعادة تعيين الدقائق</string>
     <string name="duration_picker_reset_seconds">إعادة تعيين الثواني</string>

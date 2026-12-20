@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/license_text_bg"
-        android:fontFamily="monospace"
+        android:fontFamily="@font/ubuntu_regular"
         android:lineSpacingMultiplier="1.1"
         android:padding="12dp"
         android:textIsSelectable="true"

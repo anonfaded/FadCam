@@ -1004,7 +1004,7 @@ public class OnboardingActivity extends AppIntro
 
         TextView scrollLabel = new TextView(this);
         scrollLabel.setText(R.string.onboarding_scroll_short);
-        scrollLabel.setTypeface(Typeface.MONOSPACE);
+        scrollLabel.setTypeface(ResourcesCompat.getFont(this, R.font.ubuntu_regular));
         scrollLabel.setTextSize(TypedValue.COMPLEX_UNIT_PX, hintTextSize);
         scrollLabel.setTextColor(ContextCompat.getColor(this, R.color.pro_gold));
         scrollLabel.setAllCaps(true);

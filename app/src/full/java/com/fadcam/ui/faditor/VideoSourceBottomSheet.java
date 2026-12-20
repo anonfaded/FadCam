@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import com.fadcam.ui.faditor.util.FaditorPalette;
 
 import com.fadcam.Log;
@@ -133,7 +135,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         // ── Title ───────────────────────────────────────────────
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_start_project);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding((int) (20 * dp), (int) (12 * dp),
@@ -143,7 +145,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         // Subtitle / helper text
         TextView subtitle = new TextView(requireContext());
         subtitle.setText(R.string.faditor_source_chooser_desc);
-        subtitle.setTextColor(0xFF888888);
+        subtitle.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         subtitle.setTextSize(13);
         subtitle.setPadding((int) (20 * dp), 0, (int) (20 * dp), (int) (16 * dp));
         root.addView(subtitle);
@@ -170,7 +172,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         // ── Section: FadCam Recordings ──────────────────────────
         TextView recordingsHeader = new TextView(requireContext());
         recordingsHeader.setText(R.string.faditor_your_recordings);
-        recordingsHeader.setTextColor(0xFFBBBBBB);
+        recordingsHeader.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         recordingsHeader.setTextSize(12);
         recordingsHeader.setTypeface(null, Typeface.BOLD);
         recordingsHeader.setAllCaps(true);
@@ -182,7 +184,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         // Helper subtitle for recordings
         TextView recordingsHelp = new TextView(requireContext());
         recordingsHelp.setText(R.string.faditor_recordings_helper);
-        recordingsHelp.setTextColor(0xFF666666);
+        recordingsHelp.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         recordingsHelp.setTextSize(12);
         recordingsHelp.setPadding((int) (20 * dp), 0, (int) (20 * dp), (int) (10 * dp));
         root.addView(recordingsHelp);
@@ -239,7 +241,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         // Browse Device opens the system picker, so the row keeps the external/open
         // glyph rather than a thematic gallery icon.
         icon.setText("open_in_new");
-        icon.setTextColor(FaditorPalette.ACCENT);
+        icon.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
         icon.setTextSize(24);
         icon.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(
@@ -256,14 +258,14 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
 
         TextView label = new TextView(requireContext());
         label.setText(R.string.faditor_browse_device);
-        label.setTextColor(0xFFFFFFFF);
+        label.setTextColor(FaditorSheetColors.surfacePrimary(requireContext()));
         label.setTextSize(15);
         label.setTypeface(null, Typeface.BOLD);
         textSection.addView(label);
 
         TextView desc = new TextView(requireContext());
         desc.setText(R.string.faditor_browse_device_desc);
-        desc.setTextColor(0xFF888888);
+        desc.setTextColor(FaditorSheetColors.surfaceSecondary(requireContext()));
         desc.setTextSize(12);
         textSection.addView(desc);
 
@@ -274,7 +276,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         arrow.setTypeface(iconFont);
         // "Open in editor", not a generic next-chevron.
         arrow.setText("open_in_new");
-        arrow.setTextColor(FaditorPalette.ACCENT_DEEP);
+        arrow.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
         arrow.setTextSize(18);
         row.addView(arrow);
 
@@ -642,7 +644,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
             displayName = displayName.substring(0, displayName.length() - 4);
         }
         nameView.setText(displayName);
-        nameView.setTextColor(0xFFFFFFFF);
+        nameView.setTextColor(FaditorSheetColors.surfacePrimary(requireContext()));
         nameView.setTextSize(13);
         nameView.setTypeface(null, Typeface.BOLD);
         nameView.setMaxLines(1);
@@ -653,7 +655,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         TextView metaView = new TextView(ctx);
         String meta = formatSize(item.size) + " · " + item.source;
         metaView.setText(meta);
-        metaView.setTextColor(0xFF777777);
+        metaView.setTextColor(FaditorSheetColors.surfaceSecondary(requireContext()));
         metaView.setTextSize(11);
         metaView.setMaxLines(1);
         textSection.addView(metaView);
@@ -675,7 +677,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         editIcon.setTypeface(iconFont);
         // Opening a recording in the editor, not editing/renaming it.
         editIcon.setText("open_in_new");
-        editIcon.setTextColor(FaditorPalette.ACCENT);
+        editIcon.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
         editIcon.setTextSize(18);
         editIcon.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams editLp = new LinearLayout.LayoutParams(
@@ -698,7 +700,7 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
     private View createLoadingView(float dp) {
         TextView tv = new TextView(requireContext());
         tv.setText(R.string.faditor_scanning);
-        tv.setTextColor(0xFF777777);
+        tv.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         tv.setTextSize(13);
         tv.setGravity(Gravity.CENTER);
         tv.setPadding(0, (int) (24 * dp), 0, (int) (24 * dp));
@@ -716,14 +718,14 @@ public class VideoSourceBottomSheet extends BottomSheetDialogFragment {
         TextView icon = new TextView(requireContext());
         icon.setTypeface(iconFont);
         icon.setText("videocam_off");
-        icon.setTextColor(0xFF555555);
+        icon.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         icon.setTextSize(32);
         icon.setGravity(Gravity.CENTER);
         layout.addView(icon);
 
         TextView msg = new TextView(requireContext());
         msg.setText(R.string.faditor_no_recordings);
-        msg.setTextColor(0xFF777777);
+        msg.setTextColor(FaditorSheetColors.onGradientSecondary(requireContext()));
         msg.setTextSize(13);
         msg.setGravity(Gravity.CENTER);
         msg.setPadding(0, (int) (8 * dp), 0, 0);

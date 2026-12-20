@@ -1,5 +1,7 @@
 package com.fadcam.ui.faditor;
 
+import com.fadcam.ui.faditor.util.FaditorSheetColors;
+
 import com.fadcam.ui.faditor.util.FaditorPalette;
 
 import android.app.Dialog;
@@ -108,7 +110,7 @@ public class SpeedPickerBottomSheet extends BottomSheetDialogFragment {
         // ── Title ───────────────────────────────────────────────
         TextView title = new TextView(requireContext());
         title.setText(R.string.faditor_speed_title);
-        title.setTextColor(0xFFFFFFFF);
+        title.setTextColor(FaditorSheetColors.onGradient(requireContext()));
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
         title.setPadding((int) (20 * dp), (int) (12 * dp),
@@ -170,7 +172,8 @@ public class SpeedPickerBottomSheet extends BottomSheetDialogFragment {
             icon.setText("fast_forward");
         }
         icon.setTextSize(20);
-        icon.setTextColor(isSelected ? FaditorPalette.ACCENT : 0xFF888888);
+        icon.setTextColor(isSelected ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfaceSecondary(requireContext()));
         LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(
                 (int) (28 * dp), (int) (28 * dp));
         iconLp.setMarginEnd((int) (16 * dp));
@@ -182,7 +185,8 @@ public class SpeedPickerBottomSheet extends BottomSheetDialogFragment {
         TextView label = new TextView(requireContext());
         label.setText(formatSpeed(speed));
         label.setTextSize(15);
-        label.setTextColor(isSelected ? FaditorPalette.ACCENT : 0xFFCCCCCC);
+        label.setTextColor(isSelected ? FaditorSheetColors.surfaceAccent(requireContext())
+                    : FaditorSheetColors.surfacePrimary(requireContext()));
         label.setTypeface(null, isSelected ? Typeface.BOLD : Typeface.NORMAL);
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -200,7 +204,7 @@ public class SpeedPickerBottomSheet extends BottomSheetDialogFragment {
             check.setTypeface(materialIcons);
             check.setText("check");
             check.setTextSize(20);
-            check.setTextColor(FaditorPalette.ACCENT);
+            check.setTextColor(FaditorSheetColors.surfaceAccent(requireContext()));
             check.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams checkLp = new LinearLayout.LayoutParams(
                     (int) (24 * dp), (int) (24 * dp));

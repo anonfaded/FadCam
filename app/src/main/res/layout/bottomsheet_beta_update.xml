@@ -3,60 +3,86 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="24dp"
+    android:paddingStart="@dimen/update_sheet_pad_h"
+    android:paddingEnd="@dimen/update_sheet_pad_h"
+    android:paddingTop="@dimen/update_sheet_pad_top"
+    android:paddingBottom="@dimen/update_sheet_pad_bottom"
     android:background="@android:color/transparent">
 
      <TextView
-         android:layout_width="40dp"
-         android:layout_height="40dp"
+         android:layout_width="@dimen/update_sheet_icon_box"
+         android:layout_height="@dimen/update_sheet_icon_box"
          android:layout_gravity="center"
          android:fontFamily="@font/materialicons"
          android:text="science"
-         android:textColor="?attr/fadStatusInformation"
-         android:textSize="28sp"
+         android:textColor="?attr/fadOnMedia"
+         android:textSize="@dimen/update_sheet_icon_glyph"
          android:gravity="center"
-         android:layout_marginBottom="12dp"/>
+         android:layout_marginBottom="@dimen/update_sheet_icon_margin_bottom"/>
 
     <TextView
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/update_beta_title" android:textColor="?attr/fadForegroundPrimary"
-        android:textSize="18sp" android:textStyle="bold" android:gravity="center"
-        android:layout_marginBottom="6dp"/>
+        android:text="@string/update_beta_title" android:textColor="?attr/fadOnMedia"
+        android:textSize="@dimen/update_sheet_title_size" android:textStyle="bold" android:gravity="center"
+        android:layout_marginBottom="@dimen/update_sheet_title_margin_bottom"/>
 
      <TextView
          android:id="@+id/tv_beta_sheet_version"
          android:layout_width="match_parent" android:layout_height="wrap_content"
-         android:text="v4.0.0  >>  v4.0.0-beta9" android:textColor="?attr/fadStatusInformation"
-         android:textSize="14sp" android:textStyle="bold" android:gravity="center"
-         android:layout_marginBottom="14dp"/>
+         android:text="v4.0.0  >>  v4.0.0-beta9" android:textColor="?attr/fadOnMedia"
+         android:textSize="@dimen/update_sheet_version_size" android:textStyle="bold" android:gravity="center"
+         android:layout_marginBottom="@dimen/update_sheet_version_margin_bottom"/>
 
-    <TextView
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/update_beta_desc"
-        android:textColor="?attr/fadForegroundSecondary" android:textSize="13sp" android:gravity="center"
-        android:lineSpacingExtra="3dp" android:layout_marginBottom="20dp"/>
-
-     <Button
-         android:id="@+id/btn_beta_get" android:layout_width="match_parent"
-         android:layout_height="48dp" android:text="@string/update_get_beta" android:textColor="?attr/fadForegroundPrimary"
-         android:backgroundTint="#4527A0" android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btn_beta_dismiss" style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="match_parent" android:layout_height="40dp"
-        android:text="@string/update_maybe_later" android:textColor="?attr/fadForegroundTertiary"/>
-
-    <!-- Same F-Droid hint as the stable sheet: Lite ships as beta, so this is the
-         sheet its users actually see. -->
-    <TextView
-        android:id="@+id/tvFdroidNoteBeta"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="@string/update_fdroid_note"
-        android:textColor="?attr/fadForegroundTertiary"
-        android:textSize="12sp"
-        android:gravity="center"
-        android:lineSpacingExtra="2dp" />
+        android:orientation="vertical"
+        android:background="@drawable/settings_group_card_bg"
+        android:clipToOutline="true"
+        android:padding="@dimen/update_sheet_card_pad">
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/update_beta_desc"
+            android:textColor="?attr/fadForegroundSecondary" android:textSize="@dimen/update_sheet_body_size" android:gravity="center"
+            android:lineSpacingExtra="@dimen/update_sheet_body_line_spacing" android:layout_marginBottom="@dimen/update_sheet_body_margin_bottom"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_beta_get"
+            style="@style/UpdateSheetPrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/update_get_beta"
+            android:layout_marginBottom="@dimen/update_sheet_button_gap" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_beta_dismiss"
+            style="@style/UpdateSheetSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/update_maybe_later" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/update_sheet_note_margin_top"
+            android:text="@string/update_release_destination"
+            android:textColor="?attr/fadForegroundSecondary"
+            android:textSize="@dimen/update_sheet_note_size"
+            android:gravity="center"
+            android:lineSpacingExtra="@dimen/update_sheet_note_line_spacing" />
+
+        <!-- Same F-Droid hint as the stable sheet, but the button here is Get Beta. -->
+        <TextView
+            android:id="@+id/tvFdroidNoteBeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/update_sheet_note_margin_top"
+            android:text="@string/update_fdroid_note_beta"
+            android:textColor="?attr/fadForegroundSecondary"
+            android:textSize="@dimen/update_sheet_note_size"
+            android:gravity="center"
+            android:lineSpacingExtra="@dimen/update_sheet_note_line_spacing" />
+    </LinearLayout>
 
 </LinearLayout>

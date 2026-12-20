@@ -45,7 +45,6 @@ import android.widget.CheckBox;
 import android.widget.TextView; // Import TextView
 import android.view.animation.DecelerateInterpolator;
 
-import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog; // Import AlertDialog
@@ -1766,20 +1765,6 @@ public class RecordsFragment extends BaseFragment implements
                     });
         }
 
-        // --- Back Press Handling ---
-        requireActivity().getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (isInSelectionMode)
-                    exitSelectionMode();
-                else {
-                    if (isEnabled()) {
-                        setEnabled(false);
-                        requireActivity().getOnBackPressedDispatcher().onBackPressed();
-                    }
-                }
-            }
-        });
         // *** Other initialization code specific to the fragment's creation ***
         // (like setting arguments, retaining instance, etc., if applicable)
     }
@@ -5214,6 +5199,11 @@ public class RecordsFragment extends BaseFragment implements
     }
 
     // Override the onBackPressed method from BaseFragment
+    @Override
+    protected boolean onBackPressIsLocalState() {
+        return isSearchActive() || isInSelectionMode();
+    }
+
     @Override
     protected boolean onBackPressed() {
         // If search is active, clear it instead of navigating back

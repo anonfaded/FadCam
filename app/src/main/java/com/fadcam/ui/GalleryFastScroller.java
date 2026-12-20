@@ -1,7 +1,5 @@
 package com.fadcam.ui;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -14,6 +12,8 @@ import android.os.Looper;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewParent;
+import android.view.animation.DecelerateInterpolator;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -44,10 +44,10 @@ public class GalleryFastScroller extends View {
     }
 
     // ── Dimensions (dp → px at init) ──
+    private float density;
     private float thumbWidth;
     private float thumbWidthExpanded;
     private float thumbHeight;
-    private float thumbRadius;
     private float trackWidth;
 
     private float bubblePaddingH;
@@ -66,6 +66,7 @@ public class GalleryFastScroller extends View {
     // ── State ──
     private float thumbCenterY;
     private float currentThumbWidth;
+    private float dragOffsetY;
     private boolean isDragging;
     private boolean isVisible;
     private String currentSectionText = "";
@@ -88,7 +89,23 @@ public class GalleryFastScroller extends View {
         public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
             if (!isDragging) {
                 updateThumbPositionFromRecyclerView();
+                if (dx != 0 || dy != 0) {
+                    animateThumbWidth(rv.getScrollState() == RecyclerView.SCROLL_STATE_IDLE
+                            ? thumbWidth : thumbWidthExpanded);
+                } else if (!isVisible) {
+                    animateThumbWidth(thumbWidth);
+                }
                 showAndScheduleHide();
+            }
+        }
+
+        @Override
+        public void onScrollStateChanged(@NonNull RecyclerView rv, int newState) {
+            if (isDragging) return;
+            if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                animateThumbWidth(thumbWidth);
+            } else {
+                animateThumbWidth(thumbWidthExpanded);
             }
         }
     };
@@ -109,19 +126,19 @@ public class GalleryFastScroller extends View {
     }
 
     private void init() {
-        float density = getResources().getDisplayMetrics().density;
+        density = getResources().getDisplayMetrics().density;
 
-        thumbWidth = 6 * density;
-        thumbWidthExpanded = 14 * density;
-        thumbHeight = 52 * density;
-        thumbRadius = 8 * density;
-        trackWidth = 4 * density;
-        thumbMarginEnd = 4 * density;
+        // Thin idle pill hugging the screen edge; grows inward while scrolling/holding.
+        thumbWidth = 3 * density;
+        thumbWidthExpanded = 7 * density;
+        thumbHeight = 48 * density;
+        trackWidth = 2 * density;
+        thumbMarginEnd = 2 * density;
 
         bubblePaddingH = 16 * density;
         bubblePaddingV = 10 * density;
         bubbleRadius = 12 * density;
-        bubbleMarginEnd = 24 * density;
+        bubbleMarginEnd = 16 * density;
         bubbleTextSize = 14 * density;
 
         currentThumbWidth = thumbWidth;
@@ -175,6 +192,38 @@ public class GalleryFastScroller extends View {
         }
     }
 
+    private float getTrackTop() {
+        return thumbHeight / 2f;
+    }
+
+    private float getTrackBottom(int h) {
+        return Math.max(getTrackTop(), h - thumbHeight / 2f);
+    }
+
+    private float getLaneCenterX(int w) {
+        // Fixed lane so the thumb grows inward while its right edge hugs the screen edge.
+        return w - thumbMarginEnd - thumbWidthExpanded / 2f;
+    }
+
+    private float clampThumbCenterY(float y, int h) {
+        return Math.max(getTrackTop(), Math.min(y, getTrackBottom(h)));
+    }
+
+    /** Recomputes the live thumb bounds from current width/position state. */
+    private boolean updateThumbRect() {
+        int w = getWidth();
+        int h = getHeight();
+        if (w <= 0 || h <= 0) return false;
+        float centerX = getLaneCenterX(w);
+        float clampedY = clampThumbCenterY(thumbCenterY, h);
+        thumbRect.set(
+                centerX - currentThumbWidth / 2f,
+                clampedY - thumbHeight / 2f,
+                centerX + currentThumbWidth / 2f,
+                clampedY + thumbHeight / 2f);
+        return true;
+    }
+
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
@@ -182,29 +231,26 @@ public class GalleryFastScroller extends View {
 
         int w = getWidth();
         int h = getHeight();
-        if (h <= 0) return;
+        if (h <= 0 || w <= 0) return;
 
         // ── Track ──
-        float trackX = w - thumbMarginEnd - currentThumbWidth / 2f;
-        float trackTop = thumbHeight / 2f;
-        float trackBottom = h - thumbHeight / 2f;
+        float centerX = getLaneCenterX(w);
+        float trackTop = getTrackTop();
+        float trackBottom = getTrackBottom(h);
         canvas.drawRoundRect(
-                trackX - trackWidth / 2f, trackTop,
-                trackX + trackWidth / 2f, trackBottom,
+                centerX - trackWidth / 2f, trackTop,
+                centerX + trackWidth / 2f, trackBottom,
                 trackWidth / 2f, trackWidth / 2f,
                 trackPaint);
 
-        // ── Thumb ──
-        float clampedY = Math.max(trackTop, Math.min(thumbCenterY, trackBottom));
-        thumbRect.set(
-                trackX - currentThumbWidth / 2f,
-                clampedY - thumbHeight / 2f,
-                trackX + currentThumbWidth / 2f,
-                clampedY + thumbHeight / 2f);
-        canvas.drawRoundRect(thumbRect, thumbRadius, thumbRadius, thumbPaint);
+        // ── Thumb (pill radius tracks its animated width) ──
+        if (!updateThumbRect()) return;
+        float radius = currentThumbWidth / 2f;
+        canvas.drawRoundRect(thumbRect, radius, radius, thumbPaint);
 
         // ── Bubble (only while dragging) ──
         if (isDragging && currentSectionText != null && !currentSectionText.isEmpty()) {
+            float clampedY = clampThumbCenterY(thumbCenterY, h);
             float textWidth = bubbleTextPaint.measureText(currentSectionText);
             Paint.FontMetrics fm = bubbleTextPaint.getFontMetrics();
             float textHeight = fm.descent - fm.ascent;
@@ -235,39 +281,52 @@ public class GalleryFastScroller extends View {
         }
     }
 
+    /**
+     * True only when a touch lands on the visible thumb itself (with a small grab slop).
+     * Empty track taps and the rest of the right lane pass through to the list.
+     */
+    public boolean isThumbTouchTarget(float localX, float localY) {
+        if (recyclerView == null || !isVisible || getAlpha() < 0.1f) return false;
+        if (!updateThumbRect()) return false;
+        float slop = 12 * density;
+        return localX >= thumbRect.left - slop
+                && localX <= thumbRect.right + slop
+                && localY >= thumbRect.top - slop
+                && localY <= thumbRect.bottom + slop;
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         if (recyclerView == null) return false;
-        // ── FIX: Don't intercept touches when the scroller is invisible ──
-        if (getAlpha() < 0.1f) return false;
+        // Don't intercept touches while hidden or while fading out.
+        if (!isVisible || getAlpha() < 0.1f) return false;
 
         int h = getHeight();
-        float trackTop = thumbHeight / 2f;
-        float trackBottom = h - thumbHeight / 2f;
+        float trackTop = getTrackTop();
+        float trackBottom = getTrackBottom(h);
 
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN: {
                 float x = event.getX();
                 float y = event.getY();
-                // Expand touch target area for easier grabbing
-                float touchLeft = thumbRect.left - 24 * getResources().getDisplayMetrics().density;
-                if (x < touchLeft) return false;
+                if (!isThumbTouchTarget(x, y)) return false;
 
                 isDragging = true;
+                dragOffsetY = y - clampThumbCenterY(thumbCenterY, h);
                 handler.removeCallbacks(hideRunnable);
                 animateThumbWidth(thumbWidthExpanded);
-                thumbCenterY = Math.max(trackTop, Math.min(y, trackBottom));
-                scrollRecyclerViewToThumb(trackTop, trackBottom);
                 updateSectionText();
                 invalidate();
                 // Request parent not to intercept touch (e.g., SwipeRefreshLayout)
-                getParent().requestDisallowInterceptTouchEvent(true);
+                ViewParent parent = getParent();
+                if (parent != null) parent.requestDisallowInterceptTouchEvent(true);
                 return true;
             }
             case MotionEvent.ACTION_MOVE: {
                 if (!isDragging) return false;
-                thumbCenterY = Math.max(trackTop, Math.min(event.getY(), trackBottom));
+                float target = event.getY() - dragOffsetY;
+                thumbCenterY = Math.max(trackTop, Math.min(target, trackBottom));
                 scrollRecyclerViewToThumb(trackTop, trackBottom);
                 updateSectionText();
                 invalidate();
@@ -277,10 +336,12 @@ public class GalleryFastScroller extends View {
             case MotionEvent.ACTION_CANCEL: {
                 if (!isDragging) return false;
                 isDragging = false;
+                dragOffsetY = 0f;
                 animateThumbWidth(thumbWidth);
                 scheduleHide();
                 invalidate();
-                getParent().requestDisallowInterceptTouchEvent(false);
+                ViewParent parent = getParent();
+                if (parent != null) parent.requestDisallowInterceptTouchEvent(false);
                 return true;
             }
         }
@@ -360,7 +421,8 @@ public class GalleryFastScroller extends View {
             thumbWidthAnimator.cancel();
         }
         thumbWidthAnimator = ValueAnimator.ofFloat(currentThumbWidth, targetWidth);
-        thumbWidthAnimator.setDuration(150);
+        thumbWidthAnimator.setDuration(180);
+        thumbWidthAnimator.setInterpolator(new DecelerateInterpolator(1.6f));
         thumbWidthAnimator.addUpdateListener(animation -> {
             currentThumbWidth = (float) animation.getAnimatedValue();
             invalidate();
@@ -371,6 +433,9 @@ public class GalleryFastScroller extends View {
     private void animateVisibility(boolean show) {
         if (show == isVisible) return;
         isVisible = show;
+        if (!show) {
+            animateThumbWidth(thumbWidth);
+        }
         animate().cancel();
         animate()
                 .alpha(show ? 1f : 0f)

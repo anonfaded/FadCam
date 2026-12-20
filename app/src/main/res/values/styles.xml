@@ -13,7 +13,7 @@
     </style>
 
     <style name="ProDossierHeader">
-        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textSize">9sp</item>
         <item name="android:textColor">@color/dossier_olive_bright</item>
         <item name="android:letterSpacing">0.18</item>
@@ -21,7 +21,7 @@
     </style>
 
     <style name="ProDossierLabel">
-        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textSize">9sp</item>
         <item name="android:textColor">@color/dossier_muted</item>
         <item name="android:letterSpacing">0.12</item>
@@ -29,7 +29,7 @@
     </style>
 
     <style name="ProDossierValue">
-        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textSize">11.5sp</item>
         <item name="android:textColor">@color/dossier_ink</item>
         <item name="android:letterSpacing">0.04</item>
@@ -51,7 +51,7 @@
     </style>
 
     <style name="ProDossierStamp">
-        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textSize">8.5sp</item>
         <item name="android:textColor">@color/dossier_red</item>
         <item name="android:letterSpacing">0.14</item>
@@ -64,7 +64,7 @@
     </style>
 
     <style name="ProDossierTitle">
-        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">25sp</item>
         <item name="android:textColor">@color/dossier_ink</item>
@@ -74,7 +74,7 @@
     </style>
 
     <style name="ProDossierBody">
-        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/dossier_muted</item>
         <item name="android:lineSpacingExtra">3dp</item>
@@ -84,7 +84,7 @@
         <item name="backgroundTint">@color/dossier_olive_bright</item>
         <item name="cornerRadius">2dp</item>
         <item name="android:textColor">@color/dossier_paper</item>
-        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">14sp</item>
         <item name="android:letterSpacing">0.08</item>
@@ -103,6 +103,8 @@
 
     <style name="CustomBottomSheetDialogTheme" parent="Theme.MaterialComponents.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/CustomBottomSheetStyle</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
+        <item name="fontFamily">@font/ubuntu_regular</item>
         <item name="colorPrimary">?attr/fadAccent</item>
         <item name="colorPrimaryVariant">?attr/fadAccent</item>
         <item name="colorSecondary">?attr/fadAccentForeground</item>
@@ -290,7 +292,6 @@
         <item name="chipSurfaceColor">@android:color/transparent</item>
         <item name="android:elevation">0dp</item>
         <item name="android:textColor">@color/records_filter_text_color</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="RecordsActionPill" parent="">
@@ -305,13 +306,11 @@
         <item name="android:textColor">?attr/pickerTextPrimary</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
     <style name="PatreonButtonStyle" parent="Widget.AppCompat.Button">
         <item name="android:background">@drawable/patreon_button_bg</item>
         <item name="android:textColor">#222222</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textStyle">bold</item>
         <item name="android:singleLine">true</item>
         <item name="android:gravity">center_vertical</item>
@@ -403,7 +402,7 @@
 
     <!-- Isolated Pro palette: native feedback must not inherit Material's purple defaults. -->
     <style name="FadCamProTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
         <item name="android:windowBackground">@color/pro_background</item>
         <item name="android:colorAccent">@color/pro_gold</item>
         <item name="colorAccent">@color/pro_gold</item>
@@ -569,6 +568,24 @@
         <item name="android:textColor">?attr/fadForegroundSecondary</item>
     </style>
 
+    <!-- Theme-aware primary/secondary actions shared by the update sheets. -->
+    <style name="UpdateSheetPrimaryButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">?attr/fadAccentForeground</item>
+        <item name="android:textColor">?attr/fadOnAccent</item>
+        <item name="android:minHeight">@dimen/update_sheet_button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="UpdateSheetSecondaryButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">?attr/fadForegroundSecondary</item>
+        <item name="android:minHeight">@dimen/update_sheet_dismiss_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
 
     <!-- ── Pro screen: privacy bullet rows ────────────────────────────── -->
     <style name="ProPrivacyPoint">
@@ -583,6 +600,8 @@
     <!-- Dark, edge-to-edge intro. A light DayNight theme makes some OEMs paint the
          three-button navigation bar white when it peeks in. -->
     <style name="Theme.FadCam.Onboarding" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:fontFamily">@font/ubuntu_regular</item>
+        <item name="fontFamily">@font/ubuntu_regular</item>
         <!-- Keep the Material 3 dialog, but tint every M3 accent to the dossier
              palette so ripples and surfaces never fall back to the purple baseline. -->
         <item name="colorPrimary">@color/dossier_olive_bright</item>

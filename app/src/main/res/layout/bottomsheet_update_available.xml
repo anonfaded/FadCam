@@ -20,25 +20,25 @@
     <!-- Close button container with larger touch area -->
     <FrameLayout
         android:id="@+id/closeButtonContainer"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:layout_margin="4dp"
+        android:layout_width="@dimen/update_stable_close_touch"
+        android:layout_height="@dimen/update_stable_close_touch"
+        android:layout_margin="@dimen/update_stable_close_inset"
         android:elevation="20dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-        
+
         <ImageButton
             android:id="@+id/btnCloseSheet"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:padding="6dp"
+            android:layout_width="@dimen/update_stable_close_icon"
+            android:layout_height="@dimen/update_stable_close_icon"
+            android:padding="@dimen/update_stable_close_padding"
             android:scaleType="fitCenter"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:src="@drawable/ic_cross"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_close"
             android:elevation="20dp"
             android:layout_gravity="center"
-            app:tint="?attr/fadForegroundSecondary" />
+            app:tint="?attr/fadOnMediaSecondary" />
     </FrameLayout>
 
     <ScrollView
@@ -58,33 +58,34 @@
             android:paddingLeft="0dp"
             android:paddingRight="0dp"
             android:paddingTop="0dp"
-            android:paddingBottom="62dp"
+            android:paddingBottom="@dimen/update_stable_scroll_pad_bottom"
             android:gravity="center_horizontal"
             android:background="@android:color/transparent">
 
             <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/ivUpdateIcon"
                 android:layout_width="match_parent"
-                android:layout_height="220dp"
+                android:layout_height="@dimen/update_stable_lottie_height"
                 android:contentDescription="@string/update_available_title"
                 android:layout_gravity="center_horizontal"
                 android:scaleType="fitCenter"
                 app:lottie_fileName="update_available_rocket_animation.json"
                 app:lottie_autoPlay="true"
-                app:lottie_loop="true" />
+                app:lottie_loop="true"
+                app:lottie_colorFilter="@color/fad_on_media" />
 
-            <!-- Dark container for text content -->
+            <!-- Semantic card for update details and changelog -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp"
+                android:padding="@dimen/update_sheet_card_pad"
                 android:background="@drawable/settings_group_card_bg"
-            android:clipToOutline="true"
-                android:layout_marginTop="16dp"
-                android:layout_marginLeft="16dp"
-                android:layout_marginRight="16dp"
-                android:layout_marginBottom="16dp"
+                android:clipToOutline="true"
+                android:layout_marginTop="@dimen/update_stable_card_margin_top"
+                android:layout_marginLeft="@dimen/update_stable_card_margin_h"
+                android:layout_marginRight="@dimen/update_stable_card_margin_h"
+                android:layout_marginBottom="@dimen/update_stable_card_margin_bottom"
                 android:gravity="center_horizontal">
 
                 <TextView
@@ -92,46 +93,46 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/update_sarcastic_heading"
-                    android:textSize="16sp"
+                    android:textSize="@dimen/update_stable_heading_size"
                     android:textStyle="bold"
                     android:textColor="?attr/fadForegroundPrimary"
                     android:gravity="center"
-                    android:layout_marginBottom="8dp"
-                    android:fontFamily="sans-serif-medium" />
+                    android:layout_marginBottom="@dimen/update_stable_heading_margin_bottom"
+                    />
 
                 <TextView
                     android:id="@+id/tvUpdateDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text=""
-                    android:textSize="14sp"
+                    android:textSize="@dimen/update_stable_body_size"
                     android:gravity="start"
                     android:textAlignment="viewStart"
-                    android:layout_marginBottom="12dp"
-                    android:lineSpacingExtra="2dp"
+                    android:layout_marginBottom="@dimen/update_stable_body_margin_bottom"
+                    android:lineSpacingExtra="@dimen/update_sheet_body_line_spacing"
                     android:textColor="?attr/fadForegroundPrimary"
                     android:lineSpacingMultiplier="1.2"
                     android:autoLink="web"
                     android:linksClickable="true" />
 
-                <!-- Version row: current version (green), arrow, new version (green) -->
+                <!-- Version row: current version, arrow, new version -->
                 <LinearLayout
                     android:id="@+id/versionRow"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center"
-                    android:layout_marginBottom="10dp">
+                    android:layout_marginBottom="@dimen/update_stable_version_row_margin_bottom">
 
                     <TextView
                         android:id="@+id/tvCurrentVersion"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="v1.0.0"
-                        android:textColor="?attr/fadForegroundSecondary"
+                        android:textColor="?attr/fadStatusError"
                         android:textStyle="bold"
-                        android:textSize="16sp"
-                        android:fontFamily="monospace" />
+                        android:textSize="@dimen/update_stable_version_size"
+                        />
 
                     <TextView
                         android:id="@+id/tvArrow"
@@ -139,12 +140,12 @@
                         android:layout_height="wrap_content"
                         android:text="@string/update_version_arrow"
                         android:textColor="?attr/fadForegroundPrimary"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/update_stable_version_size"
                         android:textStyle="bold"
                         android:includeFontPadding="true"
                         android:ellipsize="none"
                         android:singleLine="true"
-                        android:minWidth="40dp"
+                        android:minWidth="@dimen/update_stable_arrow_min_width"
                         android:gravity="center" />
 
                     <TextView
@@ -152,10 +153,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="v2.0.0"
-                        android:textColor="?attr/colorHeading"
+                        android:textColor="?attr/fadStatusSuccess"
                         android:textStyle="bold"
-                        android:textSize="16sp"
-                        android:fontFamily="monospace" />
+                        android:textSize="@dimen/update_stable_version_size"
+                        />
                 </LinearLayout>
 
             </LinearLayout>
@@ -163,35 +164,36 @@
             <LinearLayout
                 android:id="@+id/layoutUpdateButtonRow"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:background="@drawable/patreon_button_bg"
+                android:layout_height="@dimen/update_stable_action_height"
+                android:background="@drawable/update_action_button_bg"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="4dp"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
+                android:layout_marginTop="@dimen/update_stable_action_margin_top"
+                android:paddingStart="@dimen/update_stable_action_pad_h"
+                android:paddingEnd="@dimen/update_stable_action_pad_h"
                 android:clickable="true"
                 android:focusable="true">
 
                 <ImageView
                     android:id="@+id/ivGithubIcon"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="@dimen/update_stable_action_icon"
+                    android:layout_height="@dimen/update_stable_action_icon"
                     android:src="@drawable/ic_github"
                     android:contentDescription="@string/visit_github"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="8dp"
-                    android:scaleType="centerInside" />
+                    android:layout_marginStart="@dimen/update_stable_action_icon_margin_start"
+                    android:layout_marginEnd="@dimen/update_stable_action_icon_margin_end"
+                    android:scaleType="centerInside"
+                    app:tint="?attr/fadOnAccent" />
 
                 <TextView
                     android:id="@+id/tvUpdateButtonText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/visit_github"
-                    android:textColor="#222222"
+                    android:textColor="?attr/fadOnAccent"
                     android:textStyle="bold"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/update_stable_action_text_size"
                     android:gravity="center_vertical"
                     android:singleLine="true"
                     android:maxLines="1"
@@ -200,20 +202,34 @@
                     android:paddingEnd="0dp" />
             </LinearLayout>
 
+            <!-- Destination hint: where the action button takes the user -->
+            <TextView
+                android:id="@+id/tvReleaseDestination"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/update_sheet_note_margin_top"
+                android:layout_marginStart="@dimen/update_sheet_note_margin_h"
+                android:layout_marginEnd="@dimen/update_sheet_note_margin_h"
+                android:text="@string/update_release_destination"
+                android:textColor="?attr/fadForegroundSecondary"
+                android:textSize="@dimen/update_sheet_note_size"
+                android:gravity="center"
+                android:lineSpacingExtra="@dimen/update_sheet_note_line_spacing" />
+
             <!-- F-Droid hint: plain text, sits under the GitHub button -->
             <TextView
                 android:id="@+id/tvFdroidNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="24dp"
+                android:layout_marginTop="@dimen/update_sheet_note_margin_top"
+                android:layout_marginStart="@dimen/update_sheet_note_margin_h"
+                android:layout_marginEnd="@dimen/update_sheet_note_margin_h"
                 android:text="@string/update_fdroid_note"
-                android:textColor="?attr/fadForegroundTertiary"
-                android:textSize="12sp"
+                android:textColor="?attr/fadForegroundSecondary"
+                android:textSize="@dimen/update_sheet_note_size"
                 android:gravity="center"
-                android:lineSpacingExtra="2dp" />
+                android:lineSpacingExtra="@dimen/update_sheet_note_line_spacing" />
         </LinearLayout>
     </ScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout> 
+</androidx.constraintlayout.widget.ConstraintLayout>
