@@ -317,6 +317,7 @@
     <dimen name="pro_scroll_top_icon">20sp</dimen>
     <dimen name="pro_scroll_hint_margin">16dp</dimen>
     <dimen name="pro_footer_fade_h">40dp</dimen>
+    <dimen name="pro_top_scrim_h">44dp</dimen>
     <dimen name="pro_close_size">36dp</dimen>
     <dimen name="pro_close_margin">8dp</dimen>
     <dimen name="pro_close_padding">10dp</dimen>

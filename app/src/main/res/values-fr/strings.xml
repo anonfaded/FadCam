@@ -4085,8 +4085,8 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="onboarding_battery_section">Batterie</string>
     <string name="onboarding_permission_granted">Accordée</string>
     <string name="onboarding_permission_required">Requise</string>
-    <string name="onboarding_human_agreement_responsible">J\'utiliserai FadCam de manière responsable et je respecterai la vie privée des autres.</string>
-    <string name="onboarding_human_agreement_legal">J\'accepte les %1$s et je reconnais la %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">J\'accepte d\'utiliser FadCam de manière responsable, de me conformer aux lois applicables, de respecter la vie privée et les droits d\'autrui et d\'assumer l\'entière responsabilité de mon utilisation de l\'application.</string>
+    <string name="onboarding_human_agreement_legal">J\'accepte les %1$s de FadSec Lab et je reconnais la %2$s.</string>
     <string name="onboarding_terms_of_use">Conditions d\'utilisation</string>
     <string name="onboarding_privacy_policy">Politique de confidentialité</string>
     <string name="onboarding_cred_open">Open source</string>

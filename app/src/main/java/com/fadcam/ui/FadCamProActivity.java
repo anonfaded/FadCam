@@ -116,6 +116,7 @@ public class FadCamProActivity extends AppCompatActivity {
     private View.OnLayoutChangeListener comparisonLayoutListener;
     private View scrollHint;
     private View scrollHintArrow;
+    private View topScrim;
     /** The hero's crown rain, reused as the sticky bar's backdrop once the page scrolls. */
     private View footerCrownRain;
     private View footerContent;
@@ -216,6 +217,7 @@ public class FadCamProActivity extends AppCompatActivity {
         setContentView(R.layout.activity_fadcam_pro);
         View root = findViewById(R.id.rootContainer);
         View closeButton = findViewById(R.id.btnBack);
+        topScrim = findViewById(R.id.proTopScrim);
         // The layered glass background has no intrinsic outline; keep the drop shadow round.
         closeButton.setOutlineProvider(new ViewOutlineProvider() {
             @Override
@@ -266,7 +268,11 @@ public class FadCamProActivity extends AppCompatActivity {
         });
         ViewCompat.requestApplyInsets(root);
         // Reconcile after any layout shift so the avatar can never sit on stale coordinates.
-        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or2, ob) -> syncAvatarState());
+        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or2, ob) -> {
+            syncAvatarState();
+            android.widget.ScrollView sc = findViewById(R.id.proScroll);
+            if (sc != null) updateTopScrim(sc.getScrollY());
+        });
         // Keep the normal first frame stable, then hide the transparent status bar on the next frame.
         root.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
@@ -319,10 +325,12 @@ public class FadCamProActivity extends AppCompatActivity {
                 if (y != inspectorScrollY) v.scrollTo(0, inspectorScrollY);
                 return;
             }
+            updateTopScrim(y);
             updateScrollHint(y, proScroll.getHeight(), proScroll.getChildAt(0).getHeight());
             updateStickyHeaderVisibility();
         });
         proScroll.post(() -> {
+            updateTopScrim(proScroll.getScrollY());
             updateScrollHint(proScroll.getScrollY(), proScroll.getHeight(), proScroll.getChildAt(0).getHeight());
             updateStickyHeaderVisibility();
         });
@@ -425,7 +433,7 @@ public class FadCamProActivity extends AppCompatActivity {
     private void setCinematicChrome(boolean active) {
         // The overlay's own visibility is owned by the showcase (it fades out on landing);
         // here only the page chrome is hidden so it cannot peek around the phone.
-        int[] ids = {R.id.btnBack, R.id.footerBar, R.id.footerFade,
+        int[] ids = {R.id.btnBack, R.id.proTopScrim, R.id.footerBar, R.id.footerFade,
                 R.id.stickyHeaderWrap, R.id.scrollHint, R.id.btnScrollTop};
         if (active) {
             cinematicChromeState.clear();
@@ -469,7 +477,7 @@ public class FadCamProActivity extends AppCompatActivity {
         ViewGroup root = findViewById(R.id.rootContainer);
         ViewGroup content = findViewById(R.id.proScrollContent);
         ViewGroup scroll = findViewById(R.id.proScroll);
-        int[] chromeIds = {R.id.btnBack, R.id.footerBar, R.id.footerFade,
+        int[] chromeIds = {R.id.btnBack, R.id.proTopScrim, R.id.footerBar, R.id.footerFade,
                 R.id.stickyHeaderWrap, R.id.scrollHint, R.id.btnScrollTop};
         if (active) {
             android.widget.ScrollView sc = findViewById(R.id.proScroll);
@@ -727,6 +735,33 @@ public class FadCamProActivity extends AppCompatActivity {
                         if (scrollTopButton != null) scrollTopButton.setVisibility(View.GONE);
                     }).start();
         }
+    }
+
+    /**
+     * Top black-to-transparent scrim. Stays completely absent while the hero headline and
+     * description are still visible; starts fading in only after the top description has
+     * scrolled fully off the screen, and reaches full strength gradually over the next ~180dp
+     * of scroll. That leaves the header avatar's hand-off to the CTA unobscured while still
+     * giving the close button a solid backdrop once the page is deep enough to need one.
+     */
+    private void updateTopScrim(int scrollY) {
+        if (topScrim == null) return;
+        View hero = findViewById(R.id.heroSection);
+        View desc = findViewById(R.id.tvProClaimBody);
+        int startY = (hero != null && desc != null) ? hero.getTop() + desc.getBottom() : 0;
+        float passed = scrollY - startY;
+        if (passed <= 0f) {
+            topScrim.animate().cancel();
+            topScrim.setAlpha(0f);
+            topScrim.setVisibility(View.INVISIBLE);
+            return;
+        }
+        float progress = Math.min(1f, passed / (float) dp(180));
+        float eased = progress * progress * (3f - 2f * progress);
+        if (topScrim.getVisibility() != View.VISIBLE) {
+            topScrim.setVisibility(View.VISIBLE);
+        }
+        topScrim.setAlpha(eased);
     }
 
     private void updateScrollHint(int scrollY, int viewportHeight, int contentHeight) {

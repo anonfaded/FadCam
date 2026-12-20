@@ -2330,8 +2330,8 @@ Sonsuza dek senin.</string>
     <string name="onboarding_battery_section">Pil</string>
     <string name="onboarding_permission_granted">Verildi</string>
     <string name="onboarding_permission_required">Gerekli</string>
-    <string name="onboarding_human_agreement_responsible">FadCam\'i sorumlu şekilde kullanacak ve başkalarının gizliliğine saygı duyacağım.</string>
-    <string name="onboarding_human_agreement_legal">%1$s belgesini kabul ediyor ve %2$s belgesini tanıyorum.</string>
+    <string name="onboarding_human_agreement_responsible">FadCam\'i sorumlu şekilde kullanmayı, geçerli yasalara uymayı, başkalarının gizliliğine ve haklarına saygı duymayı ve uygulamayı kullanımımın tüm sorumluluğunu üstlenmeyi kabul ediyorum.</string>
+    <string name="onboarding_human_agreement_legal">FadSec Lab\'ın %1$s belgesini kabul ediyorum ve %2$s belgesini tanıyorum.</string>
     <string name="onboarding_terms_of_use">Kullanım Koşulları</string>
     <string name="onboarding_privacy_policy">Gizlilik Politikası</string>
     <string name="onboarding_cred_open">Açık kaynak</string>

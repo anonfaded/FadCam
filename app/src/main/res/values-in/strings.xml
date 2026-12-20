@@ -2678,8 +2678,8 @@ Milikmu selamanya.</string>
     <string name="onboarding_battery_section">Baterai</string>
     <string name="onboarding_permission_granted">Diberikan</string>
     <string name="onboarding_permission_required">Diperlukan</string>
-    <string name="onboarding_human_agreement_responsible">Saya akan menggunakan FadCam secara bertanggung jawab dan menghormati privasi orang lain.</string>
-    <string name="onboarding_human_agreement_legal">Saya menyetujui %1$s dan mengakui %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">Saya setuju untuk menggunakan FadCam secara bertanggung jawab, mematuhi hukum yang berlaku, menghormati privasi dan hak orang lain, serta menerima tanggung jawab penuh atas penggunaan aplikasi ini.</string>
+    <string name="onboarding_human_agreement_legal">Saya menyetujui %1$s dari FadSec Lab dan mengakui %2$s.</string>
     <string name="onboarding_terms_of_use">Ketentuan Penggunaan</string>
     <string name="onboarding_privacy_policy">Kebijakan Privasi</string>
     <string name="onboarding_cred_open">Sumber terbuka</string>

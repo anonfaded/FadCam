@@ -2530,8 +2530,8 @@ Tuyas para siempre.</string>
     <string name="onboarding_battery_section">Batería</string>
     <string name="onboarding_permission_granted">Concedido</string>
     <string name="onboarding_permission_required">Requerido</string>
-    <string name="onboarding_human_agreement_responsible">Usaré FadCam de forma responsable y respetaré la privacidad de los demás.</string>
-    <string name="onboarding_human_agreement_legal">Acepto los %1$s y reconozco la %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">Acepto usar FadCam de forma responsable, cumplir con las leyes aplicables, respetar la privacidad y los derechos de los demás y asumir toda la responsabilidad por mi uso de la aplicación.</string>
+    <string name="onboarding_human_agreement_legal">Acepto los %1$s de FadSec Lab y reconozco la %2$s.</string>
     <string name="onboarding_terms_of_use">Términos de uso</string>
     <string name="onboarding_privacy_policy">Política de privacidad</string>
     <string name="onboarding_cred_open">Código abierto</string>

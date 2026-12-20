@@ -2366,8 +2366,8 @@ Für immer dein.</string>
     <string name="onboarding_battery_section">Akku</string>
     <string name="onboarding_permission_granted">Erteilt</string>
     <string name="onboarding_permission_required">Erforderlich</string>
-    <string name="onboarding_human_agreement_responsible">Ich nutze FadCam verantwortungsvoll und respektiere die Privatsphäre anderer.</string>
-    <string name="onboarding_human_agreement_legal">Ich stimme den %1$s zu und erkenne die %2$s an.</string>
+    <string name="onboarding_human_agreement_responsible">Ich stimme zu, FadCam verantwortungsvoll zu nutzen, geltende Gesetze einzuhalten, die Privatsphäre und die Rechte anderer zu respektieren und die volle Verantwortung für meine Nutzung der App zu übernehmen.</string>
+    <string name="onboarding_human_agreement_legal">Ich stimme den %1$s von FadSec Lab zu und erkenne die %2$s an.</string>
     <string name="onboarding_terms_of_use">Nutzungsbedingungen</string>
     <string name="onboarding_privacy_policy">Datenschutzerklärung</string>
     <string name="onboarding_cred_open">Open Source</string>

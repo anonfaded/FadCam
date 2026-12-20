@@ -2447,8 +2447,8 @@ Tue per sempre.</string>
     <string name="onboarding_battery_section">Batteria</string>
     <string name="onboarding_permission_granted">Concesso</string>
     <string name="onboarding_permission_required">Richiesto</string>
-    <string name="onboarding_human_agreement_responsible">Userò FadCam in modo responsabile e rispetterò la privacy degli altri.</string>
-    <string name="onboarding_human_agreement_legal">Accetto i %1$s e riconosco la %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">Accetto di usare FadCam in modo responsabile, di conformarmi alle leggi applicabili, di rispettare la privacy e i diritti altrui e di assumermi la piena responsabilità per il mio utilizzo dell\'app.</string>
+    <string name="onboarding_human_agreement_legal">Accetto i %1$s di FadSec Lab e riconosco la %2$s.</string>
     <string name="onboarding_terms_of_use">Termini di utilizzo</string>
     <string name="onboarding_privacy_policy">Informativa sulla privacy</string>
     <string name="onboarding_cred_open">Open source</string>

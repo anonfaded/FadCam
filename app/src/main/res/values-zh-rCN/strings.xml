@@ -4260,8 +4260,8 @@
     <string name="onboarding_battery_section">电池</string>
     <string name="onboarding_permission_granted">已授予</string>
     <string name="onboarding_permission_required">必需</string>
-    <string name="onboarding_human_agreement_responsible">我会负责任地使用 FadCam，并尊重他人的隐私。</string>
-    <string name="onboarding_human_agreement_legal">我同意%1$s，并确认%2$s。</string>
+    <string name="onboarding_human_agreement_responsible">我同意负责任地使用 FadCam，遵守适用法律，尊重他人的隐私和权利，并对本人使用本应用承担全部责任。</string>
+    <string name="onboarding_human_agreement_legal">我同意接受 FadSec Lab 的%1$s，并确认已了解%2$s。</string>
     <string name="onboarding_terms_of_use">使用条款</string>
     <string name="onboarding_privacy_policy">隐私政策</string>
     <string name="onboarding_cred_open">开源</string>

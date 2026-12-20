@@ -2523,8 +2523,8 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="onboarding_battery_section">Μπαταρία</string>
     <string name="onboarding_permission_granted">Χορηγήθηκε</string>
     <string name="onboarding_permission_required">Απαιτείται</string>
-    <string name="onboarding_human_agreement_responsible">Θα χρησιμοποιώ το FadCam υπεύθυνα και θα σέβομαι την ιδιωτικότητα των άλλων.</string>
-    <string name="onboarding_human_agreement_legal">Αποδέχομαι τους %1$s και αναγνωρίζω την %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">Συμφωνώ να χρησιμοποιώ το FadCam υπεύθυνα, να συμμορφώνομαι με τους ισχύοντες νόμους, να σέβομαι την ιδιωτικότητα και τα δικαιώματα των άλλων και να αναλαμβάνω πλήρη ευθύνη για τη χρήση της εφαρμογής από εμένα.</string>
+    <string name="onboarding_human_agreement_legal">Συμφωνώ με τους %1$s του FadSec Lab και αναγνωρίζω την %2$s.</string>
     <string name="onboarding_terms_of_use">Όροι Χρήσης</string>
     <string name="onboarding_privacy_policy">Πολιτική Απορρήτου</string>
     <string name="onboarding_cred_open">Ανοιχτός κώδικας</string>

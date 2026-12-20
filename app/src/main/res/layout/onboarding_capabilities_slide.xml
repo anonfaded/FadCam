@@ -671,20 +671,19 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/materialicons"
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:background="@android:color/transparent"
                         android:importantForAccessibility="no"
-                        android:text="add"
-                        android:textColor="@color/pro_gold"
-                        android:textSize="13sp" />
+                        android:src="@drawable/ic_pro_plus"
+                        app:tint="@color/pro_gold" />
 
                     <TextView
                         style="@style/ProDossierHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
+                        android:layout_marginStart="6dp"
                         android:text="@string/onboarding_mini_more" />
                 </LinearLayout>
 

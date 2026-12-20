@@ -2310,8 +2310,8 @@ Da tase da hamisha paara.</string>
     <string name="onboarding_battery_section">Batri</string>
     <string name="onboarding_permission_granted">Warkel shwe</string>
     <string name="onboarding_permission_required">Zaroori</string>
-    <string name="onboarding_human_agreement_responsible">Za ba FadCam pa masulyat sara karawam aw da noro privacy ba manam.</string>
-    <string name="onboarding_human_agreement_legal">Za %1$s ta razee yam aw %2$s manam.</string>
+    <string name="onboarding_human_agreement_responsible">Za razee yam chi FadCam pa masulyat sara wakaram, da shwe qawaneed ta ghun wakaram, da noro khalko privacy aw haqqona ba manam, aw da app da khpal estefada tamam masulyat ba wakaram.</string>
+    <string name="onboarding_human_agreement_legal">Za da FadSec Lab %1$s ta razee yam aw %2$s manam.</string>
     <string name="onboarding_terms_of_use">Da Estefada Sharte</string>
     <string name="onboarding_privacy_policy">Da Privacy Palisi</string>
     <string name="onboarding_cred_open">Open Source</string>

@@ -2442,8 +2442,8 @@ Igavesti sinu.</string>
     <string name="onboarding_battery_section">Aku</string>
     <string name="onboarding_permission_granted">Antud</string>
     <string name="onboarding_permission_required">Nõutav</string>
-    <string name="onboarding_human_agreement_responsible">Kasutan FadCami vastutustundlikult ja austan teiste privaatsust.</string>
-    <string name="onboarding_human_agreement_legal">Nõustun: %1$s. Kinnitan: %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">Nõustun FadCami vastutustundlikult kasutama, järgima kohaldatavaid seadusi, austama teiste privaatsust ja õigusi ning võtma täieliku vastutuse rakenduse kasutamise eest.</string>
+    <string name="onboarding_human_agreement_legal">Nõustun FadSec Labi dokumendiga „%1$s” ja kinnitan, et olen tutvunud dokumendiga „%2$s”.</string>
     <string name="onboarding_terms_of_use">Kasutustingimused</string>
     <string name="onboarding_privacy_policy">Privaatsuspoliitika</string>
     <string name="onboarding_cred_open">Avatud lähtekood</string>

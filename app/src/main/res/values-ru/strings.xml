@@ -3097,8 +3097,8 @@
     <string name="onboarding_battery_section">Батарея</string>
     <string name="onboarding_permission_granted">Предоставлено</string>
     <string name="onboarding_permission_required">Требуется</string>
-    <string name="onboarding_human_agreement_responsible">Я буду использовать FadCam ответственно и уважать чужую приватность.</string>
-    <string name="onboarding_human_agreement_legal">Я принимаю «%1$s» и подтверждаю ознакомление с документом «%2$s».</string>
+    <string name="onboarding_human_agreement_responsible">Я обязуюсь использовать FadCam ответственно, соблюдать применимые законы, уважать конфиденциальность и права других лиц и нести полную ответственность за использование мной приложения.</string>
+    <string name="onboarding_human_agreement_legal">Я принимаю «%1$s» от FadSec Lab и подтверждаю ознакомление с документом «%2$s».</string>
     <string name="onboarding_terms_of_use">Условия использования</string>
     <string name="onboarding_privacy_policy">Политика конфиденциальности</string>
     <string name="onboarding_cred_open">Открытый код</string>

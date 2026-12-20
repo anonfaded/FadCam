@@ -1,6 +1,6 @@
 # Privacy Policy for FadCam
 
-**Last Edited:** December 16, 2025
+**Last Edited:** December 20, 2026
 
 ## Data Collection
 
@@ -17,6 +17,10 @@ Internet access is used only for checking app updates. No personal data is trans
 ## Third-Party Services
 
 We do not use analytics, advertising, or any tracking services.
+
+## User Responsibility and Lawful Use
+
+Users are solely responsible for their use of FadCam. Users must comply with all applicable laws and regulations, respect the privacy and rights of others, and obtain any legally required consent or authorization before recording. FadCam must not be used for unlawful surveillance, unauthorized recording, harassment, or other activities that violate applicable laws or the rights of others.
 
 ## Legal Notice
 

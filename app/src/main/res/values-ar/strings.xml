@@ -4140,8 +4140,8 @@
     <string name="onboarding_battery_section">البطارية</string>
     <string name="onboarding_permission_granted">ممنوح</string>
     <string name="onboarding_permission_required">مطلوب</string>
-    <string name="onboarding_human_agreement_responsible">سأستخدم FadCam بمسؤولية وسأحترم خصوصية الآخرين.</string>
-    <string name="onboarding_human_agreement_legal">أوافق على %1$s وأقرّ بأنني اطلعت على %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">أوافق على استخدام FadCam بمسؤولية، والالتزام بالقوانين المعمول بها، واحترام خصوصية الآخرين وحقوقهم، وأتحمل المسؤولية الكاملة عن استخدامي للتطبيق.</string>
+    <string name="onboarding_human_agreement_legal">أوافق على %1$s الخاصة بـ FadSec Lab وأقرّ بالاطلاع على %2$s.</string>
     <string name="onboarding_terms_of_use">شروط الاستخدام</string>
     <string name="onboarding_privacy_policy">سياسة الخصوصية</string>
     <string name="onboarding_cred_open">مفتوح المصدر</string>

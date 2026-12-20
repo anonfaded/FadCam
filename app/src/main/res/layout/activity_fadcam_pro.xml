@@ -216,6 +216,15 @@
             </HorizontalScrollView>
         </LinearLayout>
     </LinearLayout>
+    <View android:id="@+id/proTopScrim" android:layout_width="0dp"
+        android:layout_height="@dimen/pro_top_scrim_h"
+        android:background="@drawable/bg_pro_top_scrim"
+        android:alpha="0" android:visibility="invisible"
+        android:clickable="false" android:focusable="false"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnBack"
         android:layout_width="@dimen/pro_close_size" android:layout_height="@dimen/pro_close_size"
         android:layout_marginStart="@dimen/pro_close_margin" android:padding="@dimen/pro_close_padding"

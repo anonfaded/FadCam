@@ -1354,8 +1354,8 @@
     <string name="onboarding_battery_section">Battery</string>
     <string name="onboarding_permission_granted">Granted</string>
     <string name="onboarding_permission_required">Required</string>
-    <string name="onboarding_human_agreement_responsible">I\'ll use FadCam responsibly and respect others\' privacy.</string>
-    <string name="onboarding_human_agreement_legal">I agree to the %1$s and acknowledge the %2$s.</string>
+    <string name="onboarding_human_agreement_responsible">I agree to use FadCam responsibly, comply with applicable laws, respect the privacy and rights of others, and accept full responsibility for my use of the app.</string>
+    <string name="onboarding_human_agreement_legal">I agree to FadSec Lab\'s %1$s and acknowledge the %2$s.</string>
     <string name="onboarding_terms_of_use">Terms of Use</string>
     <string name="onboarding_privacy_policy">Privacy Policy</string>
 
