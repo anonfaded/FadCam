@@ -50,13 +50,34 @@ public class BottomRoundedFrameLayout extends FrameLayout {
         invalidate();
     }
 
+    /** Sets all four corner radii (clockwise from top-left) in pixels. */
+    public void setAllCornerRadii(float topLeft, float topRight,
+                                  float bottomRight, float bottomLeft) {
+        cornerRadii[0] = Math.max(0f, topLeft);
+        cornerRadii[1] = Math.max(0f, topLeft);
+        cornerRadii[2] = Math.max(0f, topRight);
+        cornerRadii[3] = Math.max(0f, topRight);
+        cornerRadii[4] = Math.max(0f, bottomRight);
+        cornerRadii[5] = Math.max(0f, bottomRight);
+        cornerRadii[6] = Math.max(0f, bottomLeft);
+        cornerRadii[7] = Math.max(0f, bottomLeft);
+        invalidate();
+    }
+
     public float getBottomCornerRadius() {
         return bottomCornerRadius;
     }
 
+    private boolean hasAnyCorner() {
+        for (float r : cornerRadii) {
+            if (r > 0.01f) return true;
+        }
+        return false;
+    }
+
     @Override
     public void draw(Canvas canvas) {
-        if (bottomCornerRadius <= 0f || getWidth() <= 0 || getHeight() <= 0) {
+        if (!hasAnyCorner() || getWidth() <= 0 || getHeight() <= 0) {
             super.draw(canvas);
             return;
         }

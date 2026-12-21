@@ -32,6 +32,10 @@ public final class HeaderContentMask {
         View overlay;
         if (tagged instanceof View) {
             overlay = (View) tagged;
+            if (overlay.getBackground() instanceof HeaderContentMaskDrawable) {
+                ((HeaderContentMaskDrawable) overlay.getBackground())
+                        .setColorFor(root.getContext(), fixedColor);
+            }
         } else {
             overlay = new View(root.getContext());
             overlay.setBackground(new HeaderContentMaskDrawable(root.getContext(), fixedColor));

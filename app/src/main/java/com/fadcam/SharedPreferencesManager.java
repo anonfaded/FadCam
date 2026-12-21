@@ -2848,7 +2848,7 @@ public class SharedPreferencesManager {
     }
 
     public int getHapticTorchPulse1Ms() {
-        return safeGetInt(PREF_KEY_HAPTIC_TORCH_PULSE1_MS, 90);
+        return safeGetInt(PREF_KEY_HAPTIC_TORCH_PULSE1_MS, 55);
     }
 
     public void setHapticTorchPulse1Ms(int ms) {
@@ -2859,7 +2859,7 @@ public class SharedPreferencesManager {
     }
 
     public int getHapticTorchPulse2Ms() {
-        return safeGetInt(PREF_KEY_HAPTIC_TORCH_PULSE2_MS, 70);
+        return safeGetInt(PREF_KEY_HAPTIC_TORCH_PULSE2_MS, 35);
     }
 
     public void setHapticTorchPulse2Ms(int ms) {
@@ -2902,8 +2902,8 @@ public class SharedPreferencesManager {
             .putBoolean(PREF_KEY_HAPTIC_UI_ENABLED, true)
             .putBoolean(PREF_KEY_HAPTIC_PICKER_ENABLED, true)
             .putString(PREF_KEY_HAPTIC_TORCH_PRESET, HAPTIC_PRESET_DEFAULT)
-            .putInt(PREF_KEY_HAPTIC_TORCH_PULSE1_MS, 90)
-            .putInt(PREF_KEY_HAPTIC_TORCH_PULSE2_MS, 70)
+            .putInt(PREF_KEY_HAPTIC_TORCH_PULSE1_MS, 55)
+            .putInt(PREF_KEY_HAPTIC_TORCH_PULSE2_MS, 35)
             .apply();
     }
 

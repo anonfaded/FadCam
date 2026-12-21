@@ -38,6 +38,12 @@ public class HeaderContentMaskDrawable extends Drawable {
 
     public HeaderContentMaskDrawable(@NonNull Context context, int fixedColor) {
         paint.setStyle(Paint.Style.FILL);
+        setColorFor(context, fixedColor);
+        radius = RADIUS_DP * context.getResources().getDisplayMetrics().density;
+    }
+
+    /** Updates the wedge fill, e.g. when a tab uses fixed chrome instead of the theme header. */
+    public void setColorFor(@NonNull Context context, int fixedColor) {
         if (fixedColor != 0) {
             paint.setColor(fixedColor);
         } else {
@@ -48,7 +54,7 @@ public class HeaderContentMaskDrawable extends Drawable {
                 paint.setColor(android.graphics.Color.BLACK);
             }
         }
-        radius = RADIUS_DP * context.getResources().getDisplayMetrics().density;
+        invalidateSelf();
     }
 
     @Override

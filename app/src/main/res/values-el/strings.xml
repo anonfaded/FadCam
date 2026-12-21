@@ -597,7 +597,7 @@
     <string name="settings_haptics_no_vibrator">Αυτή η συσκευή δεν έχει μοτέρ δόνησης, οπότε η απτική ανάδραση δεν είναι διαθέσιμη.</string>
     <string name="settings_haptics_reset_confirm_title">Επαναφορά απτικής;</string>
     <string name="settings_haptics_torch_preset_helper">Διπλός παλμός όταν ανάβει/σβήνει ο φακός — πρώτα δυνατά όταν ανάβει, πρώτα απαλά όταν σβήνει. Ή επιλέξτε δική σας διάρκεια παλμού.</string>
-    <string name="settings_haptics_torch_custom_footer">Μήκος κάθε παλμού. Προεπιλογή: 90 και 70 ms.</string>
+    <string name="settings_haptics_torch_custom_footer">Μήκος κάθε παλμού. Προεπιλογή: 55 και 35 ms.</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d ms</string>
     <string name="settings_haptics_torch_beat2">2ος παλμός (ms)</string>
     <string name="settings_haptics_torch_beat1">1ος παλμός (ms)</string>
@@ -864,6 +864,31 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="screenshot_accessibility_service_desc">Λαμβάνει στιγμιότυπο οθόνης για τη συντόμευση FadRec.</string>
     <string name="shortcuts_video_category">Εγγραφή Βίντεο</string>
     <string name="shortcuts_picture_category">Φωτογραφία</string>
+    <string name="quick_tiles_section_title">Πλακίδια Γρήγορων Ρυθμίσεων</string>
+    <string name="quick_tiles_section_desc">Προσθέστε στοιχεία ελέγχου του FadCam στη γραμμή ειδοποιήσεων. Πατήστε ένα πλακίδιο για προσθήκη ή προσαρμογή ονόματος και εικονιδίου.</string>
+    <string name="quick_tile_video_title">Εγγραφή βίντεο</string>
+    <string name="quick_tile_video_desc">Έναρξη ή διακοπή εγγραφής βίντεο από τη γραμμή ειδοποιήσεων. Διπλό πάτημα στο πλακίδιο αλλάζει κάμερα.</string>
+    <string name="quick_tile_screen_title">Εγγραφή οθόνης</string>
+    <string name="quick_tile_screen_desc">Έναρξη ή διακοπή εγγραφής οθόνης FadRec από τη γραμμή ειδοποιήσεων.</string>
+    <string name="quick_tile_add_action">Προσθήκη στις Γρήγορες ρυθμίσεις</string>
+    <string name="quick_tile_add_action_subtitle">Εμφάνιση στη γραμμή ειδοποιήσεων</string>
+    <string name="quick_tile_sheet_helper">Το Android θα ρωτήσει πριν την προσθήκη στις Γρήγορες ρυθμίσεις.</string>
+    <string name="quick_tile_customize_sheet_desc">Ορίστε προσαρμοσμένο όνομα και εικονίδιο για αυτό το πλακίδιο Γρήγορων ρυθμίσεων.</string>
+    <string name="quick_tile_rename_dialog_title">Μετονομασία πλακιδίου</string>
+    <string name="quick_tile_rename_helper">Συμβουλή: Αφήστε κενό για να χρησιμοποιηθεί το προεπιλεγμένο όνομα.</string>
+    <string name="quick_tile_choose_icon_title">Αλλαγή εικονιδίου πλακιδίου</string>
+    <string name="quick_tile_choose_icon_desc">Επιλέξτε εικονίδιο για αυτό το πλακίδιο Γρήγορων ρυθμίσεων. Το Android χρωματίζει τα εικονίδια πλακιδίων με ένα χρώμα, οπότε χρησιμοποιήστε PNG με διαφανές φόντο για καθαρότερο αποτέλεσμα. Μπορείτε να επιλέξετε από τα εικονίδια της εφαρμογής ή μια εικόνα από τη συλλογή.</string>
+    <string name="quick_tile_customize_action_subtitle">Αλλαγή υποτίτλου</string>
+    <string name="quick_tile_subtitle_dialog_title">Αλλαγή υποτίτλου πλακιδίου</string>
+    <string name="quick_tile_subtitle_action_title">Υπότιτλος</string>
+    <string name="quick_tile_subtitle_action_subtitle">Εμφανίζεται κάτω από το όνομα του πλακιδίου</string>
+    <string name="quick_tile_subtitle_helper">Συμβουλή: Αφήστε κενό για να κρύψετε τον υπότιτλο από το πλακίδιο.</string>
+    <string name="quick_tile_subtitle_none">Χωρίς υπότιτλο</string>
+    <string name="quick_tile_add_legacy_instructions">Σύρετε προς τα κάτω από την κορυφή δύο φορές, πατήστε Επεξεργασία και σύρετε το πλακίδιο FadCam στις Γρήγορες ρυθμίσεις.</string>
+    <string name="quick_tile_add_legacy_opened">Οι Γρήγορες ρυθμίσεις άνοιξαν. Πατήστε Επεξεργασία και σύρετε το πλακίδιο FadCam στη θέση του.</string>
+    <string name="quick_tile_added">Το πλακίδιο προστέθηκε στις Γρήγορες ρυθμίσεις</string>
+    <string name="quick_tile_already_added">Το πλακίδιο υπάρχει ήδη στις Γρήγορες ρυθμίσεις</string>
+    <string name="quick_tile_add_failed">Δεν ήταν δυνατή η προσθήκη του πλακιδίου. Επεξεργαστείτε χειροκίνητα τις Γρήγορες ρυθμίσεις.</string>
     <string name="preview_quick_actions_title">Γρήγορες ενέργειες προεπισκόπησης</string>
     <string name="preview_quick_actions_sub">Εμφάνιση εικονιδίων FadShot και Πλήρους οθόνης.</string>
     <string name="grid_lines_title">Γραμμές πλέγματος</string>
@@ -2049,6 +2074,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
 
     <string name="screen_recording_title">Εγγραφή Οθόνης</string>
     <string name="qs_tile_fadrec_subtitle">Εγγραφή οθόνης</string>
+    <string name="qs_tile_recording_subtitle">Εγγραφή βίντεο</string>
     <string name="qs_tile_fadrec_recording">Εγγραφή</string>
     <string name="qs_tile_fadrec_paused">Σε παύση</string>
 

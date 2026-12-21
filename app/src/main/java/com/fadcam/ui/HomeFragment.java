@@ -32,8 +32,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.provider.Settings;
 import android.transition.AutoTransition;
 import android.transition.TransitionManager;
@@ -364,13 +362,13 @@ public class HomeFragment extends BaseFragment {
     private View quickActionsScrim = null;
     private final android.graphics.RectF quickScrimWindow = new android.graphics.RectF();
     private boolean isLaunchingPhotoCapture = false;
-    private Vibrator vibrator;
     private ImageView ivBubbleBackground; // Rotating bubble shape behind camera icon (legacy, null after layout update)
     private android.view.animation.Animation bubbleRotationAnimation; // Animation instance to preserve state across tab switches
 
     // ── Preview Avatar (replaces bubble + CCTV icon) ──────────────────────────
     private ImageView ivPreviewAvatar;
     private ImageView ivPreviewEyeOverlay;
+    private boolean splashBeginFailureLogged;
     private View zzzHomeBadgeGroup;
     private View tvHomeZ1, tvHomeZ2, tvHomeZ3;
     private ValueAnimator homeBreathingAnimator;
@@ -655,13 +653,74 @@ public class HomeFragment extends BaseFragment {
 
     // deleted acquireWakeLock and releaseWakeLock methods
 
+    /** Pending long-press from the preview card itself (avatar/idle surface). */
+    private Runnable pendingCardPreviewLongPressRunnable;
+    private float cardPreviewDownRawX;
+    private float cardPreviewDownRawY;
+
+    /**
+     * Cancels any preview long-press that is still waiting for its timeout. Called by
+     * MainActivity as soon as a horizontal drawer/tab swipe starts so sliding right to
+     * open the Home sidebar can never toggle the preview half-way through the drag.
+     */
+    public void cancelPreviewLongPress() {
+        if (pendingPreviewLongPressRunnable != null) {
+            previewLongPressHandler.removeCallbacks(pendingPreviewLongPressRunnable);
+            pendingPreviewLongPressRunnable = null;
+        }
+        if (pendingCardPreviewLongPressRunnable != null) {
+            previewLongPressHandler.removeCallbacks(pendingCardPreviewLongPressRunnable);
+            pendingCardPreviewLongPressRunnable = null;
+        }
+        previewLongPressTriggered = false;
+    }
+
+    private void cancelPendingCardPreviewLongPress() {
+        if (pendingCardPreviewLongPressRunnable != null) {
+            previewLongPressHandler.removeCallbacks(pendingCardPreviewLongPressRunnable);
+            pendingCardPreviewLongPressRunnable = null;
+        }
+    }
+
     private void setupLongPressListener() {
-        // Attach long-press to the preview card to preserve original behavior
-        cardPreview.setOnLongClickListener(v -> {
-            performHapticFeedback();
-            // Reuse the extracted handler for toggling preview
-            handlePreviewLongPress();
-            return true;
+        if (cardPreview == null) return;
+        // Do not use View's built-in long-click: it fires even when the finger has
+        // dragged well inside the card, which made a drawer swipe show the preview.
+        cardPreview.setOnLongClickListener(null);
+        cardPreview.setLongClickable(false);
+        final int slop = android.view.ViewConfiguration.get(requireContext()).getScaledTouchSlop();
+        cardPreview.setOnTouchListener((v, event) -> {
+            final int action = event.getActionMasked();
+            switch (action) {
+                case MotionEvent.ACTION_DOWN:
+                    cancelPendingCardPreviewLongPress();
+                    if (previewUiScale > 1.001f) return false;
+                    cardPreviewDownRawX = event.getRawX();
+                    cardPreviewDownRawY = event.getRawY();
+                    pendingCardPreviewLongPressRunnable = () -> {
+                        pendingCardPreviewLongPressRunnable = null;
+                        if (previewUiScale > 1.001f) return;
+                        previewLongPressTriggered = true;
+                        performHapticFeedback();
+                        handlePreviewLongPress();
+                    };
+                    previewLongPressHandler.postDelayed(pendingCardPreviewLongPressRunnable, 420L);
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    if (pendingCardPreviewLongPressRunnable != null
+                            && (Math.abs(event.getRawX() - cardPreviewDownRawX) > slop
+                            || Math.abs(event.getRawY() - cardPreviewDownRawY) > slop)) {
+                        cancelPendingCardPreviewLongPress();
+                    }
+                    break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    cancelPendingCardPreviewLongPress();
+                    break;
+                default:
+                    break;
+            }
+            return false;
         });
     }
 
@@ -3986,23 +4045,14 @@ public class HomeFragment extends BaseFragment {
         FLog.d(TAG, "======== END DEBUG INFO ========");
     }
 
+    /**
+     * Home card/long-press feedback. Routes through the shared gated CLOCK_TICK so
+     * it respects the device's haptic intensity and the master / Buttons & controls
+     * toggles instead of firing a fixed 50 ms buzz.
+     */
     private void performHapticFeedback() {
-        if (vibrator != null && vibrator.hasVibrator()
-                && sharedPreferencesManager != null
-                && sharedPreferencesManager.isHapticFeedbackEnabled()
-                && sharedPreferencesManager.isHapticUiEnabled()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator.vibrate(
-                    VibrationEffect.createOneShot(
-                        50,
-                        VibrationEffect.DEFAULT_AMPLITUDE
-                    )
-                );
-            } else {
-                // VibrationEffect is API 26+. The whole point of this branch is to serve
-                // older devices, so it must use the legacy vibrate(ms) overload.
-                vibrator.vibrate(50);
-            }
+        if (isAdded()) {
+            Utils.pressTick(requireContext());
         }
     }
 
@@ -4012,37 +4062,10 @@ public class HomeFragment extends BaseFragment {
         FLog.d(TAG, "Preview preference saved: enabled=" + isPreviewEnabled);
     }
 
-    // function to use haptic feedbacks
+    /** Shared subtle UI tick for Home control actions (gated by Buttons &amp; controls). */
     private void vibrateTouch() {
-        if (sharedPreferencesManager != null
-                && (!sharedPreferencesManager.isHapticFeedbackEnabled()
-                    || !sharedPreferencesManager.isHapticUiEnabled())) {
-            return;
-        }
-        // Haptic Feedback
-        Vibrator vibrator = androidx.core.content.ContextCompat.getSystemService(requireContext(), Vibrator.class);
-        if (vibrator != null && vibrator.hasVibrator()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                VibrationEffect effect = null;
-                if (
-                    android.os.Build.VERSION.SDK_INT >=
-                    android.os.Build.VERSION_CODES.Q
-                ) {
-                    effect = VibrationEffect.createPredefined(
-                        VibrationEffect.EFFECT_CLICK
-                    );
-                } else {
-                    effect = VibrationEffect.createOneShot(
-                        50,
-                        VibrationEffect.DEFAULT_AMPLITUDE
-                    );
-                }
-                vibrator.vibrate(effect);
-            } else {
-                // VibrationEffect is API 26+. The whole point of this branch is to serve
-                // older devices, so it must use the legacy vibrate(ms) overload.
-                vibrator.vibrate(50);
-            }
+        if (isAdded()) {
+            Utils.pressTick(requireContext());
         }
     }
 
@@ -4600,7 +4623,6 @@ public class HomeFragment extends BaseFragment {
         );
         // styling -----
 
-        vibrator = androidx.core.content.ContextCompat.getSystemService(requireActivity(), Vibrator.class);
         TorchService.setHomeFragment(this);
 
         // Add this debug code
@@ -4941,6 +4963,7 @@ public class HomeFragment extends BaseFragment {
                 }
                 switch (action) {
                     case MotionEvent.ACTION_DOWN:
+                        cancelPreviewLongPress();
                         isPanningPreview = false;
                         previewPinchGestureActive = false;
                         previewLongPressTriggered = false;
@@ -4962,6 +4985,7 @@ public class HomeFragment extends BaseFragment {
                         if (Math.abs(travelDx) > touchSlop || Math.abs(travelDy) > touchSlop) {
                             if (pendingPreviewLongPressRunnable != null) {
                                 previewLongPressHandler.removeCallbacks(pendingPreviewLongPressRunnable);
+                                pendingPreviewLongPressRunnable = null;
                             }
                         }
                         if (previewUiScale > 1.001f) {
@@ -4999,6 +5023,7 @@ public class HomeFragment extends BaseFragment {
                     case MotionEvent.ACTION_CANCEL:
                         if (pendingPreviewLongPressRunnable != null) {
                             previewLongPressHandler.removeCallbacks(pendingPreviewLongPressRunnable);
+                            pendingPreviewLongPressRunnable = null;
                         }
                         updateMainSwipeGestureGate(false);
                         requestPreviewParentIntercept(v, false);
@@ -5233,7 +5258,9 @@ public class HomeFragment extends BaseFragment {
         // Pill-style tap animations for the main camera controls.
         Utils.attachPressScale(buttonStartStop);
         Utils.attachPressScale(buttonPauseResume);
-        Utils.attachPressScale(buttonCamSwitch);
+        // Camera-switch's click path owns its single tick (also covers volume-shutter
+        // double-tap), so the touch-down tick is suppressed to avoid a double pulse.
+        Utils.attachPressScaleNoHaptic(buttonCamSwitch);
         // Mirror switch: its status label scales in sync with the button.
         Utils.attachPressScaleWithCompanions(buttonMirrorSwitch, 1.06f, mirrorStatusLabel);
 
@@ -5258,11 +5285,10 @@ public class HomeFragment extends BaseFragment {
         buttonStartStop.setOnClickListener(v -> performStartStopToggle());
 
         buttonPauseResume.setOnClickListener(v -> {
+            // attachPressScale already emitted the single soft press tick.
             if (isPaused()) {
-                vibrateTouch();
                 resumeRecording();
             } else {
-                vibrateTouch();
                 pauseRecording();
             }
         });
@@ -6011,7 +6037,7 @@ public class HomeFragment extends BaseFragment {
             cardClock.setFocusable(true);
             cardClock.setOnLongClickListener(null);
             cardClock.setOnClickListener(v -> {
-                performHapticFeedback();
+                // attachPressScale on cardClock already emits the press tick.
                 showClockAppearanceDialog();
             });
         }
@@ -6075,7 +6101,6 @@ public class HomeFragment extends BaseFragment {
                 public void onAnimationEnd(Animator animation) {
                     // Start scaling up animation after scaling down
                     scaleUpSet.start();
-                    performHapticFeedback();
                 }
             }
         );
@@ -9376,7 +9401,6 @@ public class HomeFragment extends BaseFragment {
             resetUIButtonsToIdleState();
             FLog.d(TAG, "stopIntent fail: UI Reset.");
         }
-        vibrateTouch();
     }
 
     public void switchCamera() {
@@ -9696,7 +9720,9 @@ public class HomeFragment extends BaseFragment {
 
         // Pill-style tap animation for the torch control.
         // Torch: its status label scales in sync with the button.
-        Utils.attachPressScaleWithCompanions(buttonTorchSwitch, 1.06f, torchStatusLabel);
+        // Torch owns its signature two-tick heartbeat on click; skip the generic
+        // touch-down tick so pressing it never fires three haptics.
+        Utils.attachPressScaleWithCompanionsNoHaptic(buttonTorchSwitch, 1.06f, torchStatusLabel);
 
         // Initial state update
         // updateTorchButtonState(isTorchOn); // This might be called too early,
@@ -10486,7 +10512,7 @@ public class HomeFragment extends BaseFragment {
             stats.setClickable(true);
             stats.setFocusable(true);
             stats.setOnClickListener(v -> {
-                performHapticFeedback();
+                // attachPressScale on cardStats already emits the press tick.
                 try {
                     if (getActivity() instanceof com.fadcam.MainActivity) {
                         com.fadcam.MainActivity act = (com.fadcam.MainActivity) getActivity();
@@ -10559,6 +10585,7 @@ public class HomeFragment extends BaseFragment {
         // Tiny arrow (38x16dp): bigger press scale so the animation is visible.
         Utils.attachPressScale(cardRailTogglePortrait, 1.15f);
         cardRailToggleLandscape = view.findViewById(R.id.cardRailToggleLandscape);
+        Utils.attachPressScale(cardRailToggleLandscape, 1.15f);
         ivCardRailTogglePortrait = view.findViewById(R.id.ivCardRailTogglePortrait);
         ivCardRailToggleLandscape = view.findViewById(R.id.ivCardRailToggleLandscape);
         tvRemainingTitle = null;
@@ -10592,6 +10619,9 @@ public class HomeFragment extends BaseFragment {
         // Set up hamburger menu click handler
         if (btnHamburgerMenu != null) {
             btnHamburgerMenu.setOnClickListener(v -> {
+                // attachPressScale already emitted the button's soft tick on touch-down;
+                // mark it so the side sheet's opening haptic does not double up.
+                com.fadcam.Utils.suppressNextSidebarHaptic();
                 HomeSidebarFragment sidebar = HomeSidebarFragment.newInstance();
                 sidebar.show(getParentFragmentManager(), "HomeSidebar");
             });
@@ -10695,7 +10725,6 @@ public class HomeFragment extends BaseFragment {
         // ACTION_DOWN (handleQuickActionGesture) — attaching a second
         // OnTouchListener here would REPLACE the reorder gesture listener and
         // kill long-press rearrange mode entirely (S20 FE report).
-        vibrator = androidx.core.content.ContextCompat.getSystemService(requireActivity(), Vibrator.class);
 
         // Initialize pause button to be visibly disabled from the start
         if (buttonPauseResume != null) {
@@ -10771,21 +10800,31 @@ public class HomeFragment extends BaseFragment {
      */
     public View beginSplashTransition() {
         if (ivPreviewAvatar == null || getView() == null || isHidden()) {
-            com.fadcam.FLog.d("SplashAvatar", "begin: unavailable avatar="
-                    + (ivPreviewAvatar != null) + " view=" + (getView() != null)
-                    + " hidden=" + isHidden());
+            if (!splashBeginFailureLogged) {
+                splashBeginFailureLogged = true;
+                com.fadcam.FLog.d("SplashAvatar", "begin: unavailable avatar="
+                        + (ivPreviewAvatar != null) + " view=" + (getView() != null)
+                        + " hidden=" + isHidden());
+            }
             return null;
         }
         View avatarArea = getView().findViewById(R.id.fl_preview_avatar);
         if (avatarArea == null) {
-            com.fadcam.FLog.d("SplashAvatar", "begin: no avatar container");
+            if (!splashBeginFailureLogged) {
+                splashBeginFailureLogged = true;
+                com.fadcam.FLog.d("SplashAvatar", "begin: no avatar container");
+            }
             return null;
         }
         if (ivPreviewAvatar.getWidth() <= 0 || ivPreviewAvatar.getHeight() <= 0) {
-            com.fadcam.FLog.d("SplashAvatar", "begin: avatar not laid out "
-                    + ivPreviewAvatar.getWidth() + "x" + ivPreviewAvatar.getHeight());
+            if (!splashBeginFailureLogged) {
+                splashBeginFailureLogged = true;
+                com.fadcam.FLog.d("SplashAvatar", "begin: avatar not laid out "
+                        + ivPreviewAvatar.getWidth() + "x" + ivPreviewAvatar.getHeight());
+            }
             return null;
         }
+        splashBeginFailureLogged = false;
         // The avatar container may still be GONE on a cold start (it flips visible
         // only after the service reports its preview state). It must be visible for
         // the landing measurement, so show it here.
@@ -12549,14 +12588,13 @@ public class HomeFragment extends BaseFragment {
 
         if (rowStorageAvailable != null) {
             rowStorageAvailable.setOnClickListener(v -> {
-                performHapticFeedback();
+                // attachPressScale already emits the single press tick.
                 showStorageCustomizeSheet();
             });
         }
 
         if (rowEstimateTime != null) {
             rowEstimateTime.setOnClickListener(v -> {
-                performHapticFeedback();
                 showTimeLeftColorSheet();
             });
         }
@@ -12564,7 +12602,6 @@ public class HomeFragment extends BaseFragment {
         if (rowCamera != null) {
             rowCamera.setOnClickListener(v -> {
                 animatePressBounce(v, () -> {
-                    performHapticFeedback();
                     if (getActivity() != null) {
                         OverlayNavUtil.show(
                                 getActivity(),
@@ -12579,7 +12616,7 @@ public class HomeFragment extends BaseFragment {
 
     private void setupCardRailToggle() {
         View.OnClickListener listener = v -> {
-            performHapticFeedback();
+            // attachPressScale on both arrow views already emits the press tick.
             boolean folded = sharedPreferencesManager != null
                     && sharedPreferencesManager.sharedPreferences.getBoolean(
                     Constants.PREF_HOME_CARD_RAIL_FOLDED,

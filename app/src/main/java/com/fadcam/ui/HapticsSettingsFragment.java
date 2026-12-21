@@ -155,7 +155,10 @@ public class HapticsSettingsFragment extends Fragment {
         final com.fadcam.ui.AvatarToggleView uiToggle = view.findViewById(R.id.toggle_haptics_ui);
         if (uiToggle != null) {
             uiToggle.setChecked(prefs.isHapticUiEnabled());
-            uiToggle.setOnCheckedChangeListener((b, checked) -> prefs.setHapticUiEnabled(checked));
+            uiToggle.setOnCheckedChangeListener((b, checked) -> {
+                prefs.setHapticUiEnabled(checked);
+                applyTorchRowState(view, prefs.isHapticFeedbackEnabled() && checked);
+            });
         }
         View uiRow = view.findViewById(R.id.row_haptics_ui);
         if (uiRow != null && uiToggle != null) {
@@ -204,7 +207,7 @@ public class HapticsSettingsFragment extends Fragment {
                     }
                 });
         view.findViewById(R.id.row_haptics_torch).setOnClickListener(v -> {
-            if (!prefs.isHapticFeedbackEnabled()) return;
+            if (!com.fadcam.Utils.hapticsAllowedForUi(requireContext())) return;
             openTorchPresetSheet();
         });
         View previewTorchBtn = view.findViewById(R.id.btn_preview_torch);
@@ -251,6 +254,31 @@ public class HapticsSettingsFragment extends Fragment {
         if (reset != null) {
             reset.setEnabled(enabled);
             reset.setAlpha(enabled ? 1.0f : 0.45f);
+        }
+        // Child switches and preview buttons must not remain tappable while the
+        // master switch is off (a disabled parent does not disable its children).
+        View uiToggle = view.findViewById(R.id.toggle_haptics_ui);
+        if (uiToggle != null) uiToggle.setEnabled(enabled);
+        View pickerToggle = view.findViewById(R.id.toggle_haptics_picker);
+        if (pickerToggle != null) pickerToggle.setEnabled(enabled);
+        View previewStart = view.findViewById(R.id.btn_preview_start);
+        if (previewStart != null) previewStart.setEnabled(enabled);
+        View previewStop = view.findViewById(R.id.btn_preview_stop);
+        if (previewStop != null) previewStop.setEnabled(enabled);
+        applyTorchRowState(view, enabled && prefs.isHapticUiEnabled());
+    }
+
+    /** Torch shortcut lives under Buttons & controls, so its row/preview follows that toggle. */
+    private void applyTorchRowState(View view, boolean enabled) {
+        View torchRow = view.findViewById(R.id.row_haptics_torch);
+        if (torchRow != null) {
+            torchRow.setEnabled(enabled);
+            torchRow.setAlpha(enabled ? 1.0f : 0.45f);
+        }
+        View torchPreview = view.findViewById(R.id.btn_preview_torch);
+        if (torchPreview != null) {
+            torchPreview.setEnabled(enabled);
+            torchPreview.setAlpha(enabled ? 1.0f : 0.45f);
         }
     }
 
@@ -394,6 +422,7 @@ public class HapticsSettingsFragment extends Fragment {
 
     /** Replays the current torch double-pulse so the user feels the selection. */
     private void previewTorch() {
+        if (!com.fadcam.Utils.hapticsAllowedForUi(requireContext())) return;
         com.fadcam.Utils.vibrateTorchShortcut(requireContext(), true);
     }
 
@@ -415,9 +444,9 @@ public class HapticsSettingsFragment extends Fragment {
             sheet.getArguments().putBoolean(
                     com.fadcam.ui.picker.MaterialNumberPickerBottomSheetFragment.ARG_SHOW_RESET, true);
             sheet.getArguments().putInt(
-                    com.fadcam.ui.picker.MaterialNumberPickerBottomSheetFragment.ARG_DEFAULT_VALUE, 90);
+                    com.fadcam.ui.picker.MaterialNumberPickerBottomSheetFragment.ARG_DEFAULT_VALUE, 55);
             sheet.getArguments().putInt(
-                    com.fadcam.ui.picker.MaterialNumberPickerBottomSheetFragment.ARG_DEFAULT_VALUE_2, 70);
+                    com.fadcam.ui.picker.MaterialNumberPickerBottomSheetFragment.ARG_DEFAULT_VALUE_2, 35);
             sheet.getArguments().putString(
                     com.fadcam.ui.picker.MaterialNumberPickerBottomSheetFragment.ARG_FOOTER,
                     getString(R.string.settings_haptics_torch_custom_footer));

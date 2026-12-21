@@ -635,7 +635,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="settings_haptics_no_vibrator">Perangkat ini tidak memiliki motor getaran, jadi umpan balik haptik tidak tersedia.</string>
     <string name="settings_haptics_reset_confirm_title">Atur ulang haptik?</string>
     <string name="settings_haptics_torch_preset_helper">Denyut ganda saat senter menyala/mati — kuat dulu saat menyala, lembut dulu saat mati. Atau pilih panjang denyut kustom.</string>
-    <string name="settings_haptics_torch_custom_footer">Panjang setiap denyut. Default: 90 dan 70 ms.</string>
+    <string name="settings_haptics_torch_custom_footer">Panjang setiap denyut. Default: 55 dan 35 ms.</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d ms</string>
     <string name="settings_haptics_torch_beat2">Detak ke-2 (ms)</string>
     <string name="settings_haptics_torch_beat1">Detak ke-1 (ms)</string>
@@ -903,6 +903,31 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="screenshot_accessibility_service_desc">Mengambil tangkapan layar untuk pintasan FadRec dan menyimpannya di FadCam/FadShot.</string>
     <string name="shortcuts_video_category">Perekaman Video</string>
     <string name="shortcuts_picture_category">Foto</string>
+    <string name="quick_tiles_section_title">Ubin Pengaturan Cepat</string>
+    <string name="quick_tiles_section_desc">Tambahkan kontrol FadCam ke panel notifikasi Anda. Ketuk ubin untuk menambahkannya atau menyesuaikan nama dan ikonnya.</string>
+    <string name="quick_tile_video_title">Rekaman Video</string>
+    <string name="quick_tile_video_desc">Mulai atau hentikan rekaman video dari panel notifikasi. Ketuk dua kali ubin untuk mengganti kamera.</string>
+    <string name="quick_tile_screen_title">Perekam Layar</string>
+    <string name="quick_tile_screen_desc">Mulai atau hentikan rekaman layar FadRec dari panel notifikasi.</string>
+    <string name="quick_tile_add_action">Tambahkan ke Pengaturan Cepat</string>
+    <string name="quick_tile_add_action_subtitle">Tampilkan di panel notifikasi</string>
+    <string name="quick_tile_sheet_helper">Android akan meminta konfirmasi sebelum menambahkannya ke Pengaturan Cepat.</string>
+    <string name="quick_tile_customize_sheet_desc">Atur nama dan ikon khusus untuk ubin Pengaturan Cepat ini.</string>
+    <string name="quick_tile_rename_dialog_title">Ganti nama ubin</string>
+    <string name="quick_tile_rename_helper">Tips: Biarkan kosong untuk menggunakan nama bawaan ubin.</string>
+    <string name="quick_tile_choose_icon_title">Ganti ikon ubin</string>
+    <string name="quick_tile_choose_icon_desc">Pilih ikon untuk ubin Pengaturan Cepat ini. Android mewarnai ikon ubin menjadi satu warna, jadi gunakan PNG dengan latar transparan untuk hasil terbaik. Anda dapat memilih dari kumpulan ikon aplikasi atau gambar dari galeri.</string>
+    <string name="quick_tile_customize_action_subtitle">Ubah subjudul</string>
+    <string name="quick_tile_subtitle_dialog_title">Ubah subjudul ubin</string>
+    <string name="quick_tile_subtitle_action_title">Subjudul</string>
+    <string name="quick_tile_subtitle_action_subtitle">Ditampilkan di bawah nama ubin</string>
+    <string name="quick_tile_subtitle_helper">Tips: Biarkan kosong untuk menyembunyikan subjudul pada ubin.</string>
+    <string name="quick_tile_subtitle_none">Tanpa subjudul</string>
+    <string name="quick_tile_add_legacy_instructions">Geser ke bawah dua kali dari bagian atas layar, ketuk Edit, lalu seret ubin FadCam ke Pengaturan Cepat Anda.</string>
+    <string name="quick_tile_add_legacy_opened">Pengaturan Cepat dibuka. Ketuk Edit, lalu seret ubin FadCam ke tempatnya.</string>
+    <string name="quick_tile_added">Ubin ditambahkan ke Pengaturan Cepat</string>
+    <string name="quick_tile_already_added">Ubin sudah ada di Pengaturan Cepat</string>
+    <string name="quick_tile_add_failed">Tidak dapat menambahkan ubin. Coba edit Pengaturan Cepat secara manual.</string>
     <string name="preview_quick_actions_title">Aksi cepat pratinjau</string>
     <string name="preview_quick_actions_sub">Tampilkan ikon FadShot dan Layar Penuh bahkan saat perekaman menganggur.</string>
     <string name="grid_lines_title">Garis kisi</string>
@@ -2205,6 +2230,7 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
     <string name="screen_recording_title">Rekaman Layar</string>
     <string name="qs_tile_fadrec_subtitle">Rekam layar</string>
+    <string name="qs_tile_recording_subtitle">Rekam video</string>
     <string name="qs_tile_fadrec_recording">Merekam</string>
     <string name="qs_tile_fadrec_paused">Dijeda</string>
 

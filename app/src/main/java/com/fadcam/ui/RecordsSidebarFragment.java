@@ -14,7 +14,6 @@ import com.fadcam.R;
 import com.fadcam.ui.picker.OptionItem;
 import com.fadcam.ui.picker.PickerBottomSheetFragment;
 import androidx.fragment.app.DialogFragment;
-import com.google.android.material.sidesheet.SideSheetDialog;
 import com.fadcam.SharedPreferencesManager;
 
 import java.util.ArrayList;
@@ -29,6 +28,8 @@ public class RecordsSidebarFragment extends DialogFragment {
     private String resultKey = "records_sidebar_result";
     private String selectedSortId;
     private int currentGridSpan = 2;
+    private boolean sidebarOpenHapticSent;
+    private boolean sidebarMotionStarted;
 
     public static RecordsSidebarFragment newInstance(String selectedSortId){
         RecordsSidebarFragment f = new RecordsSidebarFragment();
@@ -52,29 +53,9 @@ public class RecordsSidebarFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        // Create a Material SideSheetDialog to host the sidebar content
-        SideSheetDialog dialog = new SideSheetDialog(requireContext());
-        // Make window background fully transparent so our gradient shape shows without gray corners
-        if (dialog.getWindow() != null) {
-            android.view.Window window = dialog.getWindow();
-            window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
-            // Remove decor view padding/insets that can cause gray strips
-            android.view.View decor = window.getDecorView();
-            if (decor instanceof android.view.ViewGroup) {
-                ((android.view.ViewGroup) decor).setPadding(0, 0, 0, 0);
-                decor.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-            }
-        }
-        
-        // Use setOnShowListener to clear any Material Components backgrounds after dialog is shown
-        dialog.setOnShowListener(d -> {
-            android.view.View container = dialog.findViewById(android.R.id.content);
-            if (container != null && container instanceof android.view.ViewGroup) {
-                android.view.ViewGroup group = (android.view.ViewGroup) container;
-                clearMaterialBackgrounds(group);
-            }
-        });
-    // No-op: window background already transparent; layout clips to outline.
+        SideSheet.DrawerSideSheetDialog dialog =
+                SideSheet.createDrawerDialog(requireContext(), false);
+        dialog.setCloseRequest(this::dismiss);
         return dialog;
     }
     
@@ -99,6 +80,10 @@ public class RecordsSidebarFragment extends DialogFragment {
 
     @Override public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        View sidebarScroll = view.findViewById(R.id.records_sidebar_root_scroll);
+        if (sidebarScroll != null) {
+            SideSheet.configureSidebarContent(sidebarScroll);
+        }
         if(getArguments()!=null){
             selectedSortId = getArguments().getString(ARG_SELECTED_SORT_ID, "latest");
             currentGridSpan = getArguments().getInt("grid_span", 2);
@@ -271,6 +256,14 @@ public class RecordsSidebarFragment extends DialogFragment {
     @Override
     public void onStart() {
         super.onStart();
+        if (!sidebarOpenHapticSent) {
+            sidebarOpenHapticSent = true;
+            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+        }
+        if (!sidebarMotionStarted) {
+            sidebarMotionStarted = true;
+            SideSheet.openDrawer(getActivity(), getDialog());
+        }
         // Clear any default container backgrounds from the SideSheet host views to avoid gray edges around rounded corners
         View root = getView();
         if(root != null){
@@ -298,7 +291,38 @@ public class RecordsSidebarFragment extends DialogFragment {
     }
 
     @Override
+    public void onDismiss(@NonNull android.content.DialogInterface dialog) {
+        super.onDismiss(dialog);
+        SideSheet.onDrawerDismissed(
+                dialog instanceof android.app.Dialog ? (android.app.Dialog) dialog : getDialog());
+        try {
+            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void dismiss() {
+        if (SideSheet.closeDrawerAnimated(getDialog(), this::finishDismiss)) return;
+        super.dismiss();
+    }
+
+    @Override
+    public void dismissAllowingStateLoss() {
+        if (SideSheet.closeDrawerAnimated(getDialog(), this::finishDismissAllowingStateLoss)) return;
+        super.dismissAllowingStateLoss();
+    }
+
+    private void finishDismiss() {
+        super.dismiss();
+    }
+
+    private void finishDismissAllowingStateLoss() {
+        super.dismissAllowingStateLoss();
+    }
+
+    @Override
     public int getTheme() {
-        return R.style.CustomSideSheetDialogTheme;
+        return R.style.FadCamDrawerDialogTheme;
     }
 }

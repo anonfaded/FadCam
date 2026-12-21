@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Faditor Mini header. Intentionally independent of the app theme: the original
-     dark-grey chrome from the Faditor suite, using the Faded Night card surface. -->
+<!-- Faditor Mini header chrome. Intentionally theme-independent (#23272B). The header
+     itself is a solid rectangle; HeaderContentMask paints the 24dp inverted corner wedges
+     below it so the themed content starts with a rounded top edge. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/amoled_card" />
-    <corners
-        android:bottomLeftRadius="24dp"
-        android:bottomRightRadius="24dp" />
+    <solid android:color="@color/faditor_header_surface" />
 </shape>

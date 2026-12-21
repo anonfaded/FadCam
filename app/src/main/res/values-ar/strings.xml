@@ -1315,7 +1315,7 @@
     <string name="settings_haptics_no_vibrator">هذا الجهاز لا يحتوي على محرك اهتزاز، لذا التغذية اللمسية غير متاحة.</string>
     <string name="settings_haptics_reset_confirm_title">إعادة ضبط الاهتزازات؟</string>
     <string name="settings_haptics_torch_preset_helper">نبضتان عند تشغيل الفلاش أو إيقافه — قوية أولاً عند التشغيل، ناعمة أولاً عند الإيقاف. أو اختر طول نبضة مخصصاً.</string>
-    <string name="settings_haptics_torch_custom_footer">طول كل نبضة. الافتراضي: 90 و 70 مللي ثانية.</string>
+    <string name="settings_haptics_torch_custom_footer">طول كل نبضة. الافتراضي: 55 و 35 مللي ثانية.</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d مللي ثانية</string>
     <string name="settings_haptics_torch_beat2">النبضة الثانية (مللي ثانية)</string>
     <string name="settings_haptics_torch_beat1">النبضة الأولى (مللي ثانية)</string>
@@ -1767,6 +1767,31 @@
     <string name="shortcuts_video_category">تسجيل الفيديو</string>
 
     <string name="shortcuts_picture_category">صورة</string>
+    <string name="quick_tiles_section_title">بلاطات الإعدادات السريعة</string>
+    <string name="quick_tiles_section_desc">أضف أدوات FadCam إلى شريط الإشعارات. اضغط على بلاطة لإضافتها أو لتخصيص اسمها وأيقونتها.</string>
+    <string name="quick_tile_video_title">تسجيل الفيديو</string>
+    <string name="quick_tile_video_desc">ابدأ تسجيل الفيديو أو أوقفه من شريط الإشعارات. اضغط مرتين على البلاطة لتبديل الكاميرا.</string>
+    <string name="quick_tile_screen_title">مسجل الشاشة</string>
+    <string name="quick_tile_screen_desc">ابدأ تسجيل الشاشة عبر FadRec أو أوقفه من شريط الإشعارات.</string>
+    <string name="quick_tile_add_action">إضافة إلى الإعدادات السريعة</string>
+    <string name="quick_tile_add_action_subtitle">إظهار في شريط الإشعارات</string>
+    <string name="quick_tile_sheet_helper">سيسألك Android قبل إضافتها إلى الإعدادات السريعة.</string>
+    <string name="quick_tile_customize_sheet_desc">عيّن اسمًا وأيقونة مخصصين لبلاطة الإعدادات السريعة هذه.</string>
+    <string name="quick_tile_rename_dialog_title">إعادة تسمية البلاطة</string>
+    <string name="quick_tile_rename_helper">نصيحة: اترك الحقل فارغًا لاستخدام اسم البلاطة الافتراضي.</string>
+    <string name="quick_tile_choose_icon_title">تغيير أيقونة البلاطة</string>
+    <string name="quick_tile_choose_icon_desc">اختر أيقونة لبلاطة الإعدادات السريعة هذه. يقوم Android بتلوين أيقونات البلاطات بلون واحد، لذا استخدم ملف PNG بخلفية شفافة للحصول على أوضح نتيجة. يمكنك الاختيار من مجموعة أيقونات التطبيق أو اختيار صورة من المعرض.</string>
+    <string name="quick_tile_customize_action_subtitle">تغيير النص الفرعي</string>
+    <string name="quick_tile_subtitle_dialog_title">تغيير النص الفرعي للبلاطة</string>
+    <string name="quick_tile_subtitle_action_title">النص الفرعي</string>
+    <string name="quick_tile_subtitle_action_subtitle">يظهر أسفل اسم البلاطة</string>
+    <string name="quick_tile_subtitle_helper">نصيحة: اترك الحقل فارغًا لإخفاء النص الفرعي من البلاطة.</string>
+    <string name="quick_tile_subtitle_none">بلا نص فرعي</string>
+    <string name="quick_tile_add_legacy_instructions">اسحب لأسفل من أعلى الشاشة مرتين، واضغط على تعديل، ثم اسحب بلاطة FadCam إلى الإعدادات السريعة.</string>
+    <string name="quick_tile_add_legacy_opened">فُتحت الإعدادات السريعة. اضغط على تعديل، ثم اسحب بلاطة FadCam إلى مكانها.</string>
+    <string name="quick_tile_added">تمت إضافة البلاطة إلى الإعدادات السريعة</string>
+    <string name="quick_tile_already_added">البلاطة موجودة بالفعل في الإعدادات السريعة</string>
+    <string name="quick_tile_add_failed">تعذّرت إضافة البلاطة. حاول تعديل الإعدادات السريعة يدويًا.</string>
 
     <string name="preview_quick_actions_title">إجراءات المعاينة السريعة</string>
 
@@ -3661,6 +3686,7 @@
 
     <string name="screen_recording_title">تسجيل الشاشة</string>
     <string name="qs_tile_fadrec_subtitle">سجّل الشاشة</string>
+    <string name="qs_tile_recording_subtitle">تسجيل فيديو</string>
     <string name="qs_tile_fadrec_recording">جارٍ التسجيل</string>
     <string name="qs_tile_fadrec_paused">متوقف مؤقتًا</string>
 

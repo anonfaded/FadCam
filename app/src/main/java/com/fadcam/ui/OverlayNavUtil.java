@@ -102,10 +102,10 @@ public final class OverlayNavUtil {
         }).start();
     }
 
-    /** Light haptic for an in-header back button. */
+    /** Light, settings-gated haptic for an in-header back button. */
     public static void backFeedback(View source) {
         if (source != null) {
-            source.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+            com.fadcam.Utils.pressTick(source);
         }
     }
 

@@ -632,7 +632,7 @@
     <string name="settings_haptics_no_vibrator">Questo dispositivo non ha un motore di vibrazione, quindi il feedback tattile non è disponibile.</string>
     <string name="settings_haptics_reset_confirm_title">Reimpostare gli haptics?</string>
     <string name="settings_haptics_torch_preset_helper">Doppio impulso all\'accensione/spegnimento della torcia — prima forte all\'accensione, prima morbido allo spegnimento. Oppure scegli una durata personalizzata.</string>
-    <string name="settings_haptics_torch_custom_footer">Lunghezza di ogni impulso. Predefinito: 90 e 70 ms.</string>
+    <string name="settings_haptics_torch_custom_footer">Lunghezza di ogni impulso. Predefinito: 55 e 35 ms.</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d ms</string>
     <string name="settings_haptics_torch_beat2">2° battito (ms)</string>
     <string name="settings_haptics_torch_beat1">1° battito (ms)</string>
@@ -885,6 +885,31 @@
     <string name="screenshot_accessibility_service_desc">FadCam ha bisogno del servizio di accessibilità per catturare screenshot dello schermo. I dati di accessibilità non vengono raccolti o memorizzati.</string>
     <string name="shortcuts_video_category">Video</string>
     <string name="shortcuts_picture_category">Foto</string>
+    <string name="quick_tiles_section_title">Riquadri Impostazioni rapide</string>
+    <string name="quick_tiles_section_desc">Aggiungi i controlli di FadCam al pannello delle notifiche. Tocca un riquadro per aggiungerlo o personalizzarne nome e icona.</string>
+    <string name="quick_tile_video_title">Registrazione video</string>
+    <string name="quick_tile_video_desc">Avvia o arresta la registrazione video dal pannello. Tocca due volte il riquadro per cambiare fotocamera.</string>
+    <string name="quick_tile_screen_title">Registrazione schermo</string>
+    <string name="quick_tile_screen_desc">Avvia o arresta la registrazione dello schermo FadRec dal pannello.</string>
+    <string name="quick_tile_add_action">Aggiungi a Impostazioni rapide</string>
+    <string name="quick_tile_add_action_subtitle">Mostra nel pannello delle notifiche</string>
+    <string name="quick_tile_sheet_helper">Android chiederà conferma prima di aggiungerlo a Impostazioni rapide.</string>
+    <string name="quick_tile_customize_sheet_desc">Imposta nome e icona personalizzati per questo riquadro di Impostazioni rapide.</string>
+    <string name="quick_tile_rename_dialog_title">Rinomina riquadro</string>
+    <string name="quick_tile_rename_helper">Suggerimento: lascia vuoto per usare il nome predefinito del riquadro.</string>
+    <string name="quick_tile_choose_icon_title">Cambia icona del riquadro</string>
+    <string name="quick_tile_choose_icon_desc">Scegli un\'icona per questo riquadro di Impostazioni rapide. Android colora le icone dei riquadri con un solo colore, quindi usa un PNG con sfondo trasparente per un risultato più nitido. Puoi scegliere dal set di icone dell\'app o un\'immagine dalla galleria.</string>
+    <string name="quick_tile_customize_action_subtitle">Cambia sottotitolo</string>
+    <string name="quick_tile_subtitle_dialog_title">Cambia sottotitolo del riquadro</string>
+    <string name="quick_tile_subtitle_action_title">Sottotitolo</string>
+    <string name="quick_tile_subtitle_action_subtitle">Mostrato sotto il nome del riquadro</string>
+    <string name="quick_tile_subtitle_helper">Suggerimento: lascia vuoto per nascondere il sottotitolo nel riquadro.</string>
+    <string name="quick_tile_subtitle_none">Nessun sottotitolo</string>
+    <string name="quick_tile_add_legacy_instructions">Scorri due volte verso il basso dall\'alto dello schermo, tocca Modifica e trascina il riquadro FadCam in Impostazioni rapide.</string>
+    <string name="quick_tile_add_legacy_opened">Impostazioni rapide aperte. Tocca Modifica e trascina il riquadro FadCam al suo posto.</string>
+    <string name="quick_tile_added">Riquadro aggiunto a Impostazioni rapide</string>
+    <string name="quick_tile_already_added">Il riquadro è già in Impostazioni rapide</string>
+    <string name="quick_tile_add_failed">Impossibile aggiungere il riquadro. Modifica manualmente Impostazioni rapide.</string>
     <string name="preview_quick_actions_title">Azioni rapide anteprima</string>
     <string name="preview_quick_actions_sub">Scegli quando mostrare le azioni rapide nell\'anteprima live</string>
     <string name="grid_lines_title">Linee della griglia</string>
@@ -1973,6 +1998,7 @@
 
     <string name="screen_recording_title">Registrazione schermo</string>
     <string name="qs_tile_fadrec_subtitle">Registra schermo</string>
+    <string name="qs_tile_recording_subtitle">Registra video</string>
     <string name="qs_tile_fadrec_recording">Registrazione</string>
     <string name="qs_tile_fadrec_paused">In pausa</string>
 

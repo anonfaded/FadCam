@@ -478,8 +478,8 @@ public class Utils {
         try {
             com.fadcam.SharedPreferencesManager prefs =
                     com.fadcam.SharedPreferencesManager.getInstance(context);
-            if (!prefs.isHapticFeedbackEnabled()) {
-                com.fadcam.FLog.d("Haptics", "asset installed: skipped, master toggle off");
+            if (!hapticsAllowedForUi(context)) {
+                com.fadcam.FLog.d("Haptics", "asset installed: skipped, UI haptics off");
                 return;
             }
             com.fadcam.FLog.d("Haptics", "asset installed: pulse");
@@ -501,8 +501,8 @@ public class Utils {
         try {
             com.fadcam.SharedPreferencesManager prefs =
                     com.fadcam.SharedPreferencesManager.getInstance(context);
-            if (!prefs.isHapticFeedbackEnabled()) {
-                com.fadcam.FLog.d("Haptics", "all assets ready: skipped, master toggle off");
+            if (!hapticsAllowedForUi(context)) {
+                com.fadcam.FLog.d("Haptics", "all assets ready: skipped, UI haptics off");
                 return;
             }
             com.fadcam.FLog.d("Haptics", "all assets ready: flourish");
@@ -527,8 +527,8 @@ public class Utils {
         try {
             com.fadcam.SharedPreferencesManager prefs =
                     com.fadcam.SharedPreferencesManager.getInstance(context);
-            if (!prefs.isHapticFeedbackEnabled()) {
-                com.fadcam.FLog.d("Haptics", "asset removed: skipped, master toggle off");
+            if (!hapticsAllowedForUi(context)) {
+                com.fadcam.FLog.d("Haptics", "asset removed: skipped, UI haptics off");
                 return;
             }
             com.fadcam.FLog.d("Haptics", "asset removed: double pulse");
@@ -581,64 +581,151 @@ public class Utils {
         }
     }
 
-    /**
-     * Double-pulse ("heartbeat") vibration for the TORCH — deliberately
-     * different from the single recording pulses, and ASYMMETRIC so on/off is
-     * memorable: turning ON beats strong-then-soft, turning OFF beats
-     * soft-then-strong. Intensity comes from the user's preset; "custom" uses
-     * the user's pulse length. Gated by the master toggle + torch preset.
-     */
-    public static void vibrateTorchShortcut(android.content.Context context, boolean turningOn) {
+    /** Whether number-picker wheel/confirm haptics are allowed: master + picker group. */
+    public static boolean hapticsAllowedForPicker(android.content.Context context) {
         try {
             com.fadcam.SharedPreferencesManager prefs =
                     com.fadcam.SharedPreferencesManager.getInstance(context);
-            if (!prefs.isHapticFeedbackEnabled()) {
+            return prefs.isHapticFeedbackEnabled() && prefs.isHapticPickerEnabled();
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    @androidx.annotation.Nullable
+    private static android.app.Activity findActivity(android.content.Context context) {
+        android.content.Context c = context;
+        while (c instanceof android.content.ContextWrapper) {
+            if (c instanceof android.app.Activity) return (android.app.Activity) c;
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        return null;
+    }
+
+    private static volatile long lastPressTickUptimeMs;
+    private static volatile long lastSidebarHapticUptimeMs;
+    private static volatile long suppressSidebarHapticUntilUptimeMs;
+
+    /**
+     * Call right before showing a sidebar from a button that already emitted its own
+     * press tick, so the sheet's onStart does not fire a second haptic.
+     */
+    public static void suppressNextSidebarHaptic() {
+        suppressSidebarHapticUntilUptimeMs =
+                android.os.SystemClock.uptimeMillis() + 1500L;
+    }
+
+    /**
+     * Subtle system-tuned haptic for side-sheet open/close (Home, Records, Lab).
+     * Uses the same CLOCK_TICK feedback as button press ticks instead of a raw
+     * vibrator pulse, so it respects device haptic intensity and feels light.
+     * Debounced against a just-fired press tick so clicking a hamburger produces
+     * one haptic (the button tick), not two stacked pulses.
+     */
+    public static void vibrateSidebarOpenClose(android.content.Context context) {
+        try {
+            if (!hapticsAllowedForUi(context)) return;
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now <= suppressSidebarHapticUntilUptimeMs) {
+                suppressSidebarHapticUntilUptimeMs = 0L;
                 return;
             }
-            String preset = prefs.getHapticTorchPreset();
-            if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_OFF.equals(preset)) {
-                return;
-            }
-            int strong;
-            int soft;
-            if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_SOFT.equals(preset)) {
-                strong = 96;
-                soft = 48;
-            } else if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_STRONG.equals(preset)) {
-                strong = 255;
-                soft = 128;
-            } else {
-                strong = 192;
-                soft = 96;
-            }
-            long p1 = 90L;
-            long p2 = 70L;
-            if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_CUSTOM.equals(preset)) {
-                p1 = Math.max(10L, Math.min(10_000L, prefs.getHapticTorchPulse1Ms()));
-                p2 = Math.max(10L, Math.min(10_000L, prefs.getHapticTorchPulse2Ms()));
-            }
-            vibrateTorchPulses(context, p1, p2, turningOn, strong, soft);
+            if (now - lastPressTickUptimeMs < 260L) return;
+            if (now - lastSidebarHapticUptimeMs < 160L) return;
+            android.app.Activity activity = findActivity(context);
+            if (activity == null || activity.getWindow() == null) return;
+            android.view.View decor = activity.getWindow().getDecorView();
+            if (decor == null) return;
+            lastSidebarHapticUptimeMs = now;
+            decor.performHapticFeedback(
+                    android.view.HapticFeedbackConstants.CLOCK_TICK);
         } catch (Exception ignored) {
         }
     }
 
     /**
-     * Heartbeat vibration with EXPLICIT pulse lengths (used by the torch pulse
-     * picker preview). Amplitudes follow the user's preset; gated by the master
-     * toggle + torch preset (OFF suppresses the pattern).
+     * Double-pulse ("heartbeat") vibration for the TORCH — deliberately
+     * different from the single recording pulses, and ASYMMETRIC so on/off is
+     * memorable: turning ON beats firm-then-soft, turning OFF beats
+     * soft-then-firm. Durations are short (55 / 35 ms by default) and amplitudes
+     * are modest so the two ticks feel light rather than like two strong buzzes.
+     * Gated by the master toggle, Buttons &amp; controls toggle, and torch preset.
      */
-    @SuppressWarnings("deprecation") // pre-O vibrate(pattern, repeat) fallback
-    public static void vibrateTorchPulses(android.content.Context context,
-            long pulse1Ms, long pulse2Ms, boolean turningOn, int strong, int soft) {
+    public static void vibrateTorchShortcut(android.content.Context context, boolean turningOn) {
         try {
             com.fadcam.SharedPreferencesManager prefs =
                     com.fadcam.SharedPreferencesManager.getInstance(context);
-            if (!prefs.isHapticFeedbackEnabled()) {
+            if (!hapticsAllowedForUi(context)) {
                 return;
             }
             String preset = prefs.getHapticTorchPreset();
             if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_OFF.equals(preset)) {
                 return;
+            }
+            long p1 = 55L;
+            long p2 = 35L;
+            if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_CUSTOM.equals(preset)) {
+                p1 = Math.max(10L, Math.min(10_000L, prefs.getHapticTorchPulse1Ms()));
+                p2 = Math.max(10L, Math.min(10_000L, prefs.getHapticTorchPulse2Ms()));
+            }
+            vibrateTorchPulses(context, p1, p2, turningOn);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * Preview the torch heartbeat with explicit beat lengths (used by the pulse
+     * length picker). Unlike {@link #vibrateTorchShortcut}, this still plays when
+     * the saved torch preset is Off, because the user is auditioning a custom
+     * choice before saving it. Amplitudes still follow Soft/Default/Strong.
+     */
+    public static void vibrateTorchPulsePreview(android.content.Context context,
+            long pulse1Ms, long pulse2Ms, boolean turningOn) {
+        try {
+            if (!hapticsAllowedForUi(context)) {
+                return;
+            }
+            vibrateTorchPulses(context, pulse1Ms, pulse2Ms, turningOn, true);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void vibrateTorchPulses(android.content.Context context,
+            long pulse1Ms, long pulse2Ms, boolean turningOn) {
+        vibrateTorchPulses(context, pulse1Ms, pulse2Ms, turningOn, false);
+    }
+
+    /**
+     * Gentle heartbeat vibration for the torch: two short light ticks instead of a
+     * heavy buzz. Amplitude presets are centralised here so every torch entry point
+     * (Home button, mini-app, shortcut, tile, settings preview) stays in sync:
+     * Soft 55/28, Default 110/55, Strong 192/96 (out of 255).
+     */
+    @SuppressWarnings("deprecation") // pre-O vibrate(pattern, repeat) fallback
+    private static void vibrateTorchPulses(android.content.Context context,
+            long pulse1Ms, long pulse2Ms, boolean turningOn, boolean previewOverride) {
+        try {
+            com.fadcam.SharedPreferencesManager prefs =
+                    com.fadcam.SharedPreferencesManager.getInstance(context);
+            if (!hapticsAllowedForUi(context)) {
+                return;
+            }
+            String preset = prefs.getHapticTorchPreset();
+            if (!previewOverride
+                    && com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_OFF.equals(preset)) {
+                return;
+            }
+            int strong;
+            int soft;
+            if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_SOFT.equals(preset)) {
+                strong = 55;
+                soft = 28;
+            } else if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_STRONG.equals(preset)) {
+                strong = 192;
+                soft = 96;
+            } else {
+                strong = 110;
+                soft = 55;
             }
             long p1 = Math.max(10L, Math.min(10_000L, pulse1Ms));
             long p2 = Math.max(10L, Math.min(10_000L, pulse2Ms));
@@ -648,13 +735,30 @@ public class Utils {
             if (vibrator == null || !vibrator.hasVibrator()) {
                 return;
             }
-            // Two pulses: [gap, p1, gap, p2] — the leading beat is the louder one.
-            long[] pattern = new long[]{0L, p1, 130L, p2};
+            // Two soft ticks: [start, p1, gap, p2] — close enough to read as one gesture.
+            long[] pattern = new long[]{0L, p1, 70L, p2};
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                 vibrator.vibrate(android.os.VibrationEffect.createWaveform(
                         pattern, new int[]{0, amp1, 0, amp2}, /* repeat= */ -1));
             } else {
                 vibrator.vibrate(pattern, /* repeat= */ -1);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Preview an explicit one-shot duration (custom start/stop pulse picker). */
+    @SuppressWarnings("deprecation") // pre-O vibrate(long) fallback
+    public static void vibratePulsePreview(android.content.Context context, long durationMs) {
+        try {
+            com.fadcam.SharedPreferencesManager prefs =
+                    com.fadcam.SharedPreferencesManager.getInstance(context);
+            if (!prefs.isHapticFeedbackEnabled()) {
+                return;
+            }
+            long ms = Math.max(0L, Math.min(10_000L, durationMs));
+            if (ms > 0L) {
+                vibrateEvent(context, ms);
             }
         } catch (Exception ignored) {
         }
@@ -851,6 +955,23 @@ public class Utils {
     public static void attachPressScaleWithCompanions(
             final android.view.View touchTarget, final float scale,
             final android.view.View... companions) {
+        attachPressScaleWithCompanionsInternal(touchTarget, scale, true, companions);
+    }
+
+    /**
+     * Companion-synced press-scale without the touch-down tick. Used by controls
+     * that own a richer semantic haptic on click (e.g. the torch double-pulse),
+     * so a press does not add an extra tick on top of that event.
+     */
+    public static void attachPressScaleWithCompanionsNoHaptic(
+            final android.view.View touchTarget, final float scale,
+            final android.view.View... companions) {
+        attachPressScaleWithCompanionsInternal(touchTarget, scale, false, companions);
+    }
+
+    private static void attachPressScaleWithCompanionsInternal(
+            final android.view.View touchTarget, final float scale,
+            final boolean haptic, final android.view.View... companions) {
         if (touchTarget == null) {
             return;
         }
@@ -858,7 +979,7 @@ public class Utils {
         touchTarget.setOnTouchListener((view, event) -> {
             switch (event.getActionMasked()) {
                 case android.view.MotionEvent.ACTION_DOWN:
-                    pressTick(view); // central gated press haptic for all controls
+                    if (haptic) pressTick(view);
                     animateScaleSync(view, scale, companions);
                     break;
                 case android.view.MotionEvent.ACTION_UP:
@@ -875,9 +996,23 @@ public class Utils {
     /** Gated press tick for buttons/controls (master + Buttons & controls). */
     public static void pressTick(android.view.View view) {
         try {
+            if (view == null) return;
             if (hapticsAllowedForUi(view.getContext())) {
+                lastPressTickUptimeMs = android.os.SystemClock.uptimeMillis();
                 view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
             }
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Context-only press tick for haptics that are not tied to one control view. */
+    public static void pressTick(android.content.Context context) {
+        try {
+            if (context == null || !hapticsAllowedForUi(context)) return;
+            android.app.Activity activity = findActivity(context);
+            if (activity == null || activity.getWindow() == null) return;
+            android.view.View decor = activity.getWindow().getDecorView();
+            if (decor != null) pressTick(decor);
         } catch (Exception ignored) {
         }
     }
@@ -926,6 +1061,16 @@ public class Utils {
     }
 
     public static void attachPressScale(final android.view.View v, final float scale, final boolean spring) {
+        attachPressScaleInternal(v, scale, spring, true);
+    }
+
+    /** Press-scale for buttons whose click listener emits the single semantic haptic itself. */
+    public static void attachPressScaleNoHaptic(final android.view.View v) {
+        attachPressScaleInternal(v, 1.06f, true, false);
+    }
+
+    private static void attachPressScaleInternal(final android.view.View v,
+            final float scale, final boolean spring, final boolean haptic) {
         if (v == null) return;
         unclipAncestorsForScale(v);
         v.setOnTouchListener((view, event) -> {
@@ -933,7 +1078,7 @@ public class Utils {
                 case android.view.MotionEvent.ACTION_DOWN:
                     // Central press haptic: every button/tile using the press-scale
                     // helper gets the same gated tick (master + Buttons & controls).
-                    pressTick(view);
+                    if (haptic) pressTick(view);
                     view.animate().scaleX(scale).scaleY(scale)
                             .setDuration(90)
                             .setInterpolator(new android.view.animation.DecelerateInterpolator())

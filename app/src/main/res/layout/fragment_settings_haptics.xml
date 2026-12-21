@@ -244,7 +244,51 @@
                 android:orientation="vertical"
                 android:background="@drawable/settings_group_card_bg"
             android:clipToOutline="true">
-<LinearLayout
+
+                <LinearLayout
+                    android:id="@+id/row_haptics_ui"
+                    style="@style/SettingsGroupRow"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+                    <TextView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="16dp"
+                        android:fontFamily="@font/materialicons"
+                        android:gravity="center"
+                        android:text="vibration"
+                        android:textColor="?attr/fadForegroundSecondary"
+                        android:textSize="22sp"/>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_haptics_ui_title"
+                            android:textStyle="bold"
+                            android:textSize="15sp"
+                            android:textColor="?attr/colorHeading"
+                            android:textAlignment="viewStart"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_haptics_ui_subtitle"
+                            android:textColor="?attr/fadForegroundSecondary"
+                            android:textSize="12sp"
+                            android:textAlignment="viewStart"/>
+                    </LinearLayout>
+                    <com.fadcam.ui.AvatarToggleView
+                        android:id="@+id/toggle_haptics_ui"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"/>
+                </LinearLayout>
+
+                <View style="@style/SettingsDivider" />
+
+                <LinearLayout
                     android:id="@+id/row_haptics_torch"
                     style="@style/SettingsGroupRow"
                     android:paddingStart="16dp"
@@ -297,52 +341,8 @@
                         android:src="@drawable/ic_arrow_right"
                         app:tint="?attr/fadForegroundSecondary"/>
                 </LinearLayout>
-                <View style="@style/SettingsDivider" />
-
-                <LinearLayout
-                    android:id="@+id/row_haptics_ui"
-                    style="@style/SettingsGroupRow"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp">
-                    <TextView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginEnd="16dp"
-                        android:fontFamily="@font/materialicons"
-                        android:gravity="center"
-                        android:text="vibration"
-                        android:textColor="?attr/fadForegroundSecondary"
-                        android:textSize="22sp"/>
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/settings_haptics_ui_title"
-                            android:textStyle="bold"
-                            android:textSize="15sp"
-                            android:textColor="?attr/colorHeading"
-                            android:textAlignment="viewStart"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/settings_haptics_ui_subtitle"
-                            android:textColor="?attr/fadForegroundSecondary"
-                            android:textSize="12sp"
-                            android:textAlignment="viewStart"/>
-                    </LinearLayout>
-                    <com.fadcam.ui.AvatarToggleView
-                        android:id="@+id/toggle_haptics_ui"
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"/>
-                </LinearLayout>
 
                 <View style="@style/SettingsDivider" />
-
-                
 
                 <LinearLayout
                     android:id="@+id/row_haptics_picker"

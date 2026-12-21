@@ -116,8 +116,17 @@ public class ScanInfoBottomSheet extends BottomSheetDialogFragment {
             addRow(grid, "insert_drive_file", "Path", getReadablePath());
         }
 
-        // Copy button
+        // Copy button: force the Material Icons typeface just like VideoInfoBottomSheet,
+        // otherwise some ROMs/AppCompat paths leave the XML fontFamily unshaped and the
+        // "content_copy" ligature renders as clipped letters instead of the copy glyph.
+        if (materialIconsTypeface == null) {
+            materialIconsTypeface = ResourcesCompat.getFont(requireContext(), R.font.materialicons);
+        }
         LinearLayout copyAction = view.findViewById(R.id.copy_action_row);
+        TextView copyIcon = view.findViewById(R.id.copy_icon);
+        if (copyIcon != null && materialIconsTypeface != null) {
+            copyIcon.setTypeface(materialIconsTypeface);
+        }
         if (copyAction != null) {
             copyAction.setOnClickListener(v -> {
                 String text = "Format: " + format + "\nValue: " + rawValue + "\nSaved: " + getFormattedDate() + "\nFile: " + displayName;

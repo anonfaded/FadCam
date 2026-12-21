@@ -139,6 +139,8 @@ public class MainActivity extends AppCompatActivity {
 
     // Tab swipe navigation state (fragment-based navigation, not ViewPager)
     private float swipeDownX = 0f;
+    /** Set once per gesture so a drag cancels the preview long-press only once. */
+    private boolean homePreviewLongPressCancelled = false;
     private float swipeDownY = 0f;
     private boolean swipeCandidate = false;
     private boolean swipeHandled = false;
@@ -163,6 +165,8 @@ public class MainActivity extends AppCompatActivity {
     private float rawSwipeStartY = 0f;
     private int rawSwipePointerId = -1;
     private VelocityTracker rawSwipeVelocity;
+    /** True when a predictive gesture began from the wrong edge for the layout direction. */
+    private boolean rejectPredictiveBack;
 
     /**
      * Public method to be called from fragments that need to disable the
@@ -485,6 +489,7 @@ public class MainActivity extends AppCompatActivity {
         // Install the splash before super.onCreate so the platform/compat splash
         // view is ours to animate; keep it on screen until Home is ready.
         SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
+        com.fadcam.ui.MediaTransition.requestActivityTransitions(this);
         super.onCreate(savedInstanceState);
         if (RuntimeCompat.shouldUseWatchUi(this)) {
             startActivity(new Intent(this, com.fadcam.ui.WatchMainActivity.class));
@@ -499,6 +504,7 @@ public class MainActivity extends AppCompatActivity {
         // Apply user-selected theme AFTER splash so postSplashScreenTheme replaced by
         // dynamic choice
         applyTheme();
+        com.fadcam.ui.MediaTransition.configureCallerActivity(this);
 
         // possible)-----------
         try {
@@ -937,6 +943,9 @@ public class MainActivity extends AppCompatActivity {
                 swipeDownX = ev.getRawX();
                 swipeDownY = ev.getRawY();
                 swipeHandled = false;
+                homePreviewLongPressCancelled = false;
+                // A fresh touch must never inherit a pending preview long-press timer.
+                cancelHomePreviewLongPress();
                 View touched = findDeepestViewAt(getWindow().getDecorView(), ev.getRawX(), ev.getRawY());
                 swipeCandidate = !isSwipeExcludedTarget(touched, ev.getRawX(), ev.getRawY());
                 if (previewGestureInProgress && Math.abs(previewGestureZoomRatio - 0.5f) >= 0.01f) {
@@ -950,6 +959,15 @@ public class MainActivity extends AppCompatActivity {
                 break;
             }
             case MotionEvent.ACTION_MOVE: {
+                if (!homePreviewLongPressCancelled) {
+                    float previewDx = ev.getRawX() - swipeDownX;
+                    float previewDy = ev.getRawY() - swipeDownY;
+                    if (Math.abs(previewDx) > swipeTouchSlop
+                            || Math.abs(previewDy) > swipeTouchSlop) {
+                        homePreviewLongPressCancelled = true;
+                        cancelHomePreviewLongPress();
+                    }
+                }
                 if (!swipeCandidate || swipeHandled) break;
                 // Rearrange mode may start mid-gesture (long-press) — kill the swipe.
                 if (quickActionsRearrangeActive || modePillDragActive) {
@@ -1105,13 +1123,21 @@ public class MainActivity extends AppCompatActivity {
                         resetRawSwipeCandidateOnly();
                         return false;
                     }
-                    // Works from any point on the subscreen: a clearly horizontal drag
-                    // takes ownership and follows the finger (left→right or right→left).
+                    // Works from any point on the subscreen, but only in the back
+                    // direction for the current layout: left→right in LTR, right→left
+                    // in RTL. A wrong-way horizontal drag is left to the child.
                     if (Math.abs(dx) > swipeTouchSlop * 1.15f
                             && Math.abs(dx) > Math.abs(dy) * 1.25f) {
-                        rawSwipeEdge = dx > 0f
-                                ? SwipeBackController.EDGE_LEFT
-                                : SwipeBackController.EDGE_RIGHT;
+                        boolean rtl = getWindow().getDecorView().getLayoutDirection()
+                                == View.LAYOUT_DIRECTION_RTL;
+                        boolean backDirection = rtl ? (dx < 0f) : (dx > 0f);
+                        if (!backDirection) {
+                            resetRawSwipeCandidateOnly();
+                            return false;
+                        }
+                        rawSwipeEdge = rtl
+                                ? SwipeBackController.EDGE_RIGHT
+                                : SwipeBackController.EDGE_LEFT;
                         // The child already received DOWN/early MOVEs: cancel its gesture
                         // before taking ownership of the live transition.
                         sendCancelToCurrentGesture(ev);
@@ -1261,8 +1287,24 @@ public class MainActivity extends AppCompatActivity {
         return -1;
     }
 
-    /** Opens the home sidebar when the user swipes left from the home tab. */
+    /** Cancels the Home preview's pending long-press when a drag owns the gesture. */
+    private void cancelHomePreviewLongPress() {
+        try {
+            for (androidx.fragment.app.Fragment fragment
+                    : getSupportFragmentManager().getFragments()) {
+                if (fragment instanceof com.fadcam.ui.HomeFragment
+                        && fragment.isAdded()
+                        && fragment.getView() != null) {
+                    ((com.fadcam.ui.HomeFragment) fragment).cancelPreviewLongPress();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Opens the home sidebar when the user swipes back from the home tab. */
     private void openHomeSidebarFromSwipe() {
+        cancelHomePreviewLongPress();
         if (currentFragmentPosition == 0) {
             androidx.fragment.app.FragmentManager fm = getSupportFragmentManager();
             String tag = getFragmentTagForPosition(0);
@@ -1635,8 +1677,17 @@ public class MainActivity extends AppCompatActivity {
         backPressedCallback = new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackStarted(@NonNull BackEventCompat backEvent) {
+                boolean canSwipe = canSwipeBackByGesture();
+                boolean rtl = getWindow().getDecorView().getLayoutDirection()
+                        == View.LAYOUT_DIRECTION_RTL;
+                int expectedEdge = rtl
+                        ? SwipeBackController.EDGE_RIGHT
+                        : SwipeBackController.EDGE_LEFT;
+                rejectPredictiveBack = canSwipe
+                        && backEvent.getSwipeEdge() != expectedEdge;
                 if (swipeBackController != null) {
-                    swipeBackController.onPredictiveStarted(backEvent, canSwipeBackByGesture());
+                    swipeBackController.onPredictiveStarted(
+                            backEvent, canSwipe && !rejectPredictiveBack);
                 }
             }
 
@@ -1649,6 +1700,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void handleOnBackCancelled() {
+                rejectPredictiveBack = false;
                 if (swipeBackController != null) {
                     swipeBackController.onPredictiveCancelled();
                 }
@@ -1656,6 +1708,14 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void handleOnBackPressed() {
+                if (rejectPredictiveBack) {
+                    rejectPredictiveBack = false;
+                    if (rawSwipeActive) {
+                        resetRawSwipeTracking();
+                        if (swipeBackController != null) swipeBackController.cancelRawSwipe();
+                    }
+                    return;
+                }
                 if (rawSwipeActive) {
                     resetRawSwipeTracking();
                     if (swipeBackController != null) swipeBackController.cancelRawSwipe();
@@ -1827,7 +1887,9 @@ public class MainActivity extends AppCompatActivity {
         }
         Fragment fragment = getSupportFragmentManager()
                 .findFragmentById(R.id.fragment_container);
-        if (!(fragment instanceof HomeFragment)) {
+        if (!(fragment instanceof HomeFragment) || fragment.isHidden()) {
+            // A restored/non-Home tab has no landing slot for the avatar intro;
+            // skipping avoids the overlay waiting for a hidden Home fragment forever.
             splashReady = true;
             return;
         }
@@ -2227,7 +2289,12 @@ public class MainActivity extends AppCompatActivity {
             com.fadcam.ui.utils.HeaderInset.applyBand(header, topBandPx);
             // Round the top of the content beneath the solid header, using the reference
             // construction (header colour fills the corner wedges around the content curve).
-            com.fadcam.ui.utils.HeaderContentMask.install(root, header);
+            // Faditor Mini keeps a fixed dark chrome independent of the theme, so its
+            // inverted-corner wedges must use that chrome colour too rather than ?fadHeader.
+            int maskColor = "FaditorMiniFragment".equals(fragment.getClass().getSimpleName())
+                    ? getResources().getColor(R.color.faditor_header_surface, getTheme())
+                    : 0;
+            com.fadcam.ui.utils.HeaderContentMask.install(root, header, maskColor);
             return;
         }
         View scroll = root.findViewById(R.id.screen_scroll);
@@ -2586,9 +2653,9 @@ public class MainActivity extends AppCompatActivity {
             setStatusBarColor(0xFF000000);
             setNavigationBarColor(0xFF000000);
         } else if (currentFragmentPosition == 3) {
-            // Faditor Mini keeps its original dark-grey chrome; the status band matches it.
+            // Faditor Mini keeps its fixed dark editor chrome; the status band matches it.
             setBottomNavColor(0xFF000000);
-            setStatusBarColor(getResources().getColor(R.color.amoled_card, getTheme()));
+            setStatusBarColor(getResources().getColor(R.color.faditor_header_surface, getTheme()));
             setNavigationBarColor(0xFF000000);
         } else {
             setBottomNavColor(0);
@@ -2751,7 +2818,7 @@ public class MainActivity extends AppCompatActivity {
      * landscape height goes to the camera UI instead of a bottom bar.
      */
     private void applyResponsiveNavLayout() {
-        View rootView = findViewById(R.id.main_root_layout);
+        View rootView = findViewById(R.id.app_surface);
         View navContainer = findViewById(R.id.nav_container);
         View fragmentContainer = findViewById(R.id.fragment_container);
         View rail = findViewById(R.id.rail_navigation);

@@ -285,6 +285,8 @@
     <color name="fad_brand_red">#E43C3C</color>
     <color name="fad_pro_background">#101112</color>
     <color name="fad_pro_surface">#1B1C1E</color>
+    <!-- Theme-independent dark editor chrome for Faditor Mini; kept distinct from every themed body colour. -->
+    <color name="faditor_header_surface">#FF23272B</color>
     <color name="fad_pro_surface_elevated">#1E1F22</color>
     <color name="fad_pro_gold">#E8C77B</color>
     <color name="fad_pro_champagne">#C6A66A</color>

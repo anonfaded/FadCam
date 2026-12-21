@@ -208,7 +208,11 @@ public final class SwipeBackController {
 
     public void onPredictiveStarted(@NonNull BackEventCompat event, boolean eligible) {
         if (committing) return;
-        if (!eligible) {
+        // Back is directional: in LTR it comes from the left edge dragging right; in
+        // RTL it is mirrored. Ignore the opposite edge so a swipe from the wrong side
+        // cannot dismiss an overlay.
+        boolean allowedEdge = eligible && event.getSwipeEdge() == allowedBackEdge();
+        if (!allowedEdge) {
             if (!active && settling) {
                 stopAnimator();
                 settling = false;
@@ -218,8 +222,16 @@ public final class SwipeBackController {
             predictiveActive = false;
             return;
         }
-        int edge = event.getSwipeEdge() == EDGE_RIGHT ? EDGE_RIGHT : EDGE_LEFT;
-        beginSwipe(edge, event.getTouchX(), true);
+        beginSwipe(allowedBackEdge(), event.getTouchX(), true);
+    }
+
+    /** The single edge from which a back swipe may start for the current layout direction. */
+    private int allowedBackEdge() {
+        android.view.View decor = activity.getWindow() != null
+                ? activity.getWindow().peekDecorView() : null;
+        boolean rtl = decor != null
+                && decor.getLayoutDirection() == android.view.View.LAYOUT_DIRECTION_RTL;
+        return rtl ? EDGE_RIGHT : EDGE_LEFT;
     }
 
     public void onPredictiveProgressed(@NonNull BackEventCompat event) {
@@ -250,6 +262,7 @@ public final class SwipeBackController {
 
     public boolean startRawSwipe(int edge, float startTouchX) {
         if (committing || settling || active) return false;
+        if (edge != allowedBackEdge()) return false;
         if (overlayContainer == null || overlayContainer.getVisibility() != View.VISIBLE) {
             return false;
         }

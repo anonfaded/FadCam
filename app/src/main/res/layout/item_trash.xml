@@ -6,12 +6,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
+    android:layout_margin="@dimen/records_item_margin"
     android:clickable="true"
     android:focusable="true"
     android:foreground="@drawable/ripple_black_rounded"
     app:cardElevation="2dp"
-    app:cardCornerRadius="8dp"
+    app:cardCornerRadius="@dimen/records_corner"
     app:cardBackgroundColor="?attr/homeRailCardSurface"
     app:strokeColor="?attr/homeRailCardBorder"
     app:strokeWidth="1dp"
@@ -31,7 +31,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/image_view_trash_thumbnail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

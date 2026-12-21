@@ -25,232 +25,248 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <com.fadcam.ui.widgets.BottomRoundedFrameLayout
-        android:id="@+id/fragment_container"
+    <!-- Main app surface: content + dock animate together as one rounded card when a
+         side drawer opens. Overlay/lock layers stay outside so they never scale. -->
+    <com.fadcam.ui.widgets.AppSurfaceLayout
+        android:id="@+id/app_surface"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?attr/fadBackground"
-        android:focusable="false"
-        android:clipToPadding="false"
-        android:clipChildren="false"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/nav_container"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- No floating layer here: the content surface itself is the only rounded
-         piece, and the black root shows through the two bottom corners. -->
-
-    <FrameLayout
-        android:id="@+id/nav_container"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="?attr/fadNavigationFoundation"
-        android:paddingStart="0dp"
-        android:paddingEnd="0dp"
-        android:paddingBottom="0dp"
+        android:background="@android:color/transparent"
         android:clipChildren="false"
         android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottom_navigation"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/home_dock_height"
-            android:layout_gravity="bottom"
-            android:background="?attr/fadNavigationFoundation"
-            android:elevation="0dp"
-            android:minHeight="@dimen/home_dock_height"
-            android:focusable="true"
-            android:focusableInTouchMode="false"
-            android:nextFocusUp="@+id/fragment_container"
-            android:nextFocusDown="@+id/bottom_navigation"
-            app:itemIconSize="@dimen/home_dock_icon_art"
-            app:itemIconTint="@null"
-            app:itemTextColor="@color/bottom_nav_item_color"
-            app:itemRippleColor="@color/bottom_nav_ripple"
-            app:itemActiveIndicatorStyle="@null"
-            app:labelVisibilityMode="selected"
-            app:menu="@menu/bottom_nav_menu" />
+        <com.fadcam.ui.widgets.BottomRoundedFrameLayout
+            android:id="@+id/fragment_container"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="?attr/fadBackground"
+            android:focusable="false"
+            android:clipToPadding="false"
+            android:clipChildren="false"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/nav_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Landscape: the same menu as a vertical rail on the leading edge.
-             Portrait keeps the flat full-width bottom bar; MainActivity swaps the two. -->
-        <com.google.android.material.navigationrail.NavigationRailView
-            android:id="@+id/rail_navigation"
-            android:layout_width="match_parent"
+        <!-- No floating layer here: the content surface itself is the only rounded
+             piece, and the black root shows through the two bottom corners. -->
+
+        <FrameLayout
+            android:id="@+id/nav_container"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:minWidth="0dp"
-            android:padding="0dp"
             android:background="?attr/fadNavigationFoundation"
-            android:elevation="0dp"
-            android:focusable="true"
-            android:focusableInTouchMode="false"
-            android:nextFocusUp="@+id/fragment_container"
-            android:nextFocusDown="@+id/rail_navigation"
-            android:visibility="gone"
-            app:itemActiveIndicatorStyle="@null"
-            app:itemIconSize="@dimen/home_rail_dock_icon_art"
-            app:itemIconTint="@null"
-            app:itemRippleColor="@color/bottom_nav_ripple"
-            app:itemMinHeight="@dimen/home_rail_dock_item_height"
-            app:itemPaddingBottom="@dimen/home_rail_dock_item_padding"
-            app:itemPaddingTop="@dimen/home_rail_dock_item_padding"
-            app:itemTextColor="@color/bottom_nav_item_color"
-            app:labelVisibilityMode="selected"
-            app:menu="@menu/bottom_nav_menu"
-            app:menuGravity="center" />
-        <!-- Lite compact dock (enhanced duplicate; drives the hidden nav above) -->
-        <LinearLayout
-            android:id="@+id/lite_dock"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/home_dock_height"
-            android:layout_gravity="bottom|center_horizontal"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="@dimen/home_dock_padding"
-            android:paddingEnd="@dimen/home_dock_padding"
-            android:elevation="12dp"
-            android:visibility="gone">
-
-<LinearLayout
-                android:id="@+id/lite_dock_item_records"
-                android:layout_width="@dimen/home_dock_side_width_wide"
-                android:layout_height="@dimen/home_dock_side_height"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:animateLayoutChanges="true"
-                android:paddingEnd="@dimen/home_dock_side_inset"
-                android:layout_marginEnd="-34dp"
-                android:clickable="true"
-                android:focusable="true">
-                <ImageView
-                    android:id="@+id/lite_dock_icon_records"
-                    android:layout_width="@dimen/home_dock_icon"
-                    android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_tab_records"
-                    android:contentDescription="@string/nav_records" />
-            </LinearLayout>
-
-<LinearLayout
-                android:id="@+id/lite_dock_item_home"
-                android:layout_width="@dimen/home_dock_height"
-                android:layout_height="@dimen/home_dock_height"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:animateLayoutChanges="true"
-                android:clickable="true"
-                android:focusable="true">
-                <ImageView
-                    android:id="@+id/lite_dock_icon_home"
-                    android:layout_width="@dimen/home_dock_icon"
-                    android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_tab_home_pilot"
-                    android:contentDescription="@string/nav_home" />
-                <TextView
-                    android:id="@+id/lite_dock_label_home"
-                    android:paddingTop="2dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
-                    android:text="@string/nav_home"
-                    android:textColor="#FFFFFF"
-                    android:textSize="@dimen/home_dock_label_size" />
-            </LinearLayout>
-
-<LinearLayout
-                android:id="@+id/lite_dock_item_settings"
-                android:layout_width="@dimen/home_dock_side_width_wide"
-                android:layout_height="@dimen/home_dock_side_height"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:animateLayoutChanges="true"
-                android:paddingStart="@dimen/home_dock_side_inset"
-                android:layout_marginStart="-34dp"
-                android:clickable="true"
-                android:focusable="true">
-                <ImageView
-                    android:id="@+id/lite_dock_icon_settings"
-                    android:layout_width="@dimen/home_dock_icon"
-                    android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_tab_settings"
-                    android:contentDescription="@string/nav_settings" />
-            </LinearLayout>        </LinearLayout>
-
-        <!-- Lite landscape dock: the portrait pill rotated 90 degrees. Home keeps the
-             big 56dp circle; Records and Settings are the long tuck-under bars, with
-             their icons inset away from the circle exactly like portrait. -->
-        <LinearLayout
-            android:id="@+id/lite_dock_land"
-            android:layout_width="@dimen/home_land_dock_width"
-            android:layout_height="wrap_content"
-            android:layout_gravity="start|center_vertical"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:paddingTop="@dimen/home_dock_padding"
-            android:paddingBottom="@dimen/home_dock_padding"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:paddingBottom="0dp"
             android:clipChildren="false"
             android:clipToPadding="false"
-            android:elevation="12dp"
-            android:visibility="gone">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
-            <LinearLayout
-                android:id="@+id/lite_dock_land_item_records"
-                android:layout_width="@dimen/home_land_dock_side_width"
-                android:layout_height="@dimen/home_land_dock_side_height"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:animateLayoutChanges="true"
-                android:paddingBottom="@dimen/home_land_dock_side_inset"
-                android:layout_marginBottom="-34dp"
-                android:clickable="true"
-                android:focusable="true">
-                <ImageView
-                    android:id="@+id/lite_dock_land_icon_records"
-                    android:layout_width="@dimen/home_dock_icon"
-                    android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_tab_records"
-                    android:contentDescription="@string/nav_records" />
-            </LinearLayout>
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottom_navigation"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/home_dock_height"
+                android:layout_gravity="bottom"
+                android:background="?attr/fadNavigationFoundation"
+                android:elevation="0dp"
+                android:minHeight="@dimen/home_dock_height"
+                android:focusable="true"
+                android:focusableInTouchMode="false"
+                android:nextFocusUp="@+id/fragment_container"
+                android:nextFocusDown="@+id/bottom_navigation"
+                app:itemIconSize="@dimen/home_dock_icon_art"
+                app:itemIconTint="@null"
+                app:itemTextColor="@color/bottom_nav_item_color"
+                app:itemRippleColor="@color/bottom_nav_ripple"
+                app:itemActiveIndicatorStyle="@null"
+                app:labelVisibilityMode="selected"
+                app:menu="@menu/bottom_nav_menu" />
 
+            <!-- Landscape: the same menu as a vertical rail on the leading edge.
+                 Portrait keeps the flat full-width bottom bar; MainActivity swaps the two. -->
+            <com.google.android.material.navigationrail.NavigationRailView
+                android:id="@+id/rail_navigation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:background="?attr/fadNavigationFoundation"
+                android:elevation="0dp"
+                android:focusable="true"
+                android:focusableInTouchMode="false"
+                android:nextFocusUp="@+id/fragment_container"
+                android:nextFocusDown="@+id/rail_navigation"
+                android:visibility="gone"
+                app:itemActiveIndicatorStyle="@null"
+                app:itemIconSize="@dimen/home_rail_dock_icon_art"
+                app:itemIconTint="@null"
+                app:itemRippleColor="@color/bottom_nav_ripple"
+                app:itemMinHeight="@dimen/home_rail_dock_item_height"
+                app:itemPaddingBottom="@dimen/home_rail_dock_item_padding"
+                app:itemPaddingTop="@dimen/home_rail_dock_item_padding"
+                app:itemTextColor="@color/bottom_nav_item_color"
+                app:labelVisibilityMode="selected"
+                app:menu="@menu/bottom_nav_menu"
+                app:menuGravity="center" />
+            <!-- Lite compact dock (enhanced duplicate; drives the hidden nav above) -->
             <LinearLayout
-                android:id="@+id/lite_dock_land_item_home"
+                android:id="@+id/lite_dock"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/home_dock_height"
+                android:layout_gravity="bottom|center_horizontal"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/home_dock_padding"
+                android:paddingEnd="@dimen/home_dock_padding"
+                android:elevation="12dp"
+                android:visibility="gone">
+
+    <LinearLayout
+                    android:id="@+id/lite_dock_item_records"
+                    android:layout_width="@dimen/home_dock_side_width_wide"
+                    android:layout_height="@dimen/home_dock_side_height"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:animateLayoutChanges="true"
+                    android:paddingEnd="@dimen/home_dock_side_inset"
+                    android:layout_marginEnd="-34dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:id="@+id/lite_dock_icon_records"
+                        android:layout_width="@dimen/home_dock_icon"
+                        android:layout_height="@dimen/home_dock_icon"
+                        android:src="@drawable/ic_tab_records"
+                        android:contentDescription="@string/nav_records" />
+                </LinearLayout>
+
+    <LinearLayout
+                    android:id="@+id/lite_dock_item_home"
+                    android:layout_width="@dimen/home_dock_height"
+                    android:layout_height="@dimen/home_dock_height"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:animateLayoutChanges="true"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:id="@+id/lite_dock_icon_home"
+                        android:layout_width="@dimen/home_dock_icon"
+                        android:layout_height="@dimen/home_dock_icon"
+                        android:src="@drawable/ic_tab_home_pilot"
+                        android:contentDescription="@string/nav_home" />
+                    <TextView
+                        android:id="@+id/lite_dock_label_home"
+                        android:paddingTop="2dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/ubuntu_regular" android:textStyle="bold"
+                        android:text="@string/nav_home"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/home_dock_label_size" />
+                </LinearLayout>
+
+    <LinearLayout
+                    android:id="@+id/lite_dock_item_settings"
+                    android:layout_width="@dimen/home_dock_side_width_wide"
+                    android:layout_height="@dimen/home_dock_side_height"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:animateLayoutChanges="true"
+                    android:paddingStart="@dimen/home_dock_side_inset"
+                    android:layout_marginStart="-34dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:id="@+id/lite_dock_icon_settings"
+                        android:layout_width="@dimen/home_dock_icon"
+                        android:layout_height="@dimen/home_dock_icon"
+                        android:src="@drawable/ic_tab_settings"
+                        android:contentDescription="@string/nav_settings" />
+                </LinearLayout>        </LinearLayout>
+
+            <!-- Lite landscape dock: the portrait pill rotated 90 degrees. Home keeps the
+                 big 56dp circle; Records and Settings are the long tuck-under bars, with
+                 their icons inset away from the circle exactly like portrait. -->
+            <LinearLayout
+                android:id="@+id/lite_dock_land"
                 android:layout_width="@dimen/home_land_dock_width"
-                android:layout_height="@dimen/home_land_dock_width"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:animateLayoutChanges="true"
-                android:clickable="true"
-                android:focusable="true">
-                <ImageView
-                    android:id="@+id/lite_dock_land_icon_home"
-                    android:layout_width="@dimen/home_dock_icon"
-                    android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_tab_home_pilot"
-                    android:contentDescription="@string/nav_home" />
-            </LinearLayout>
+                android:paddingTop="@dimen/home_dock_padding"
+                android:paddingBottom="@dimen/home_dock_padding"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:elevation="12dp"
+                android:visibility="gone">
 
-            <LinearLayout
-                android:id="@+id/lite_dock_land_item_settings"
-                android:layout_width="@dimen/home_land_dock_side_width"
-                android:layout_height="@dimen/home_land_dock_side_height"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:animateLayoutChanges="true"
-                android:paddingTop="@dimen/home_land_dock_side_inset"
-                android:layout_marginTop="-34dp"
-                android:clickable="true"
-                android:focusable="true">
-                <ImageView
-                    android:id="@+id/lite_dock_land_icon_settings"
-                    android:layout_width="@dimen/home_dock_icon"
-                    android:layout_height="@dimen/home_dock_icon"
-                    android:src="@drawable/ic_tab_settings"
-                    android:contentDescription="@string/nav_settings" />
+                <LinearLayout
+                    android:id="@+id/lite_dock_land_item_records"
+                    android:layout_width="@dimen/home_land_dock_side_width"
+                    android:layout_height="@dimen/home_land_dock_side_height"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:animateLayoutChanges="true"
+                    android:paddingBottom="@dimen/home_land_dock_side_inset"
+                    android:layout_marginBottom="-34dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:id="@+id/lite_dock_land_icon_records"
+                        android:layout_width="@dimen/home_dock_icon"
+                        android:layout_height="@dimen/home_dock_icon"
+                        android:src="@drawable/ic_tab_records"
+                        android:contentDescription="@string/nav_records" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lite_dock_land_item_home"
+                    android:layout_width="@dimen/home_land_dock_width"
+                    android:layout_height="@dimen/home_land_dock_width"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:animateLayoutChanges="true"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:id="@+id/lite_dock_land_icon_home"
+                        android:layout_width="@dimen/home_dock_icon"
+                        android:layout_height="@dimen/home_dock_icon"
+                        android:src="@drawable/ic_tab_home_pilot"
+                        android:contentDescription="@string/nav_home" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/lite_dock_land_item_settings"
+                    android:layout_width="@dimen/home_land_dock_side_width"
+                    android:layout_height="@dimen/home_land_dock_side_height"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:animateLayoutChanges="true"
+                    android:paddingTop="@dimen/home_land_dock_side_inset"
+                    android:layout_marginTop="-34dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:id="@+id/lite_dock_land_icon_settings"
+                        android:layout_width="@dimen/home_dock_icon"
+                        android:layout_height="@dimen/home_dock_icon"
+                        android:src="@drawable/ic_tab_settings"
+                        android:contentDescription="@string/nav_settings" />
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
-        </FrameLayout>
+            </FrameLayout>
+    </com.fadcam.ui.widgets.AppSurfaceLayout>
+
 
     <!-- Swipe-back transition layer: snapshot of the parent screen for nested overlays.
          Root overlays show the live tab underneath instead. -->

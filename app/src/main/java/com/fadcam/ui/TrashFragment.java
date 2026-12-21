@@ -710,7 +710,7 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
     }
 
     @Override
-    public void onPlayVideoRequested(TrashItem item) {
+    public void onPlayVideoRequested(TrashItem item, @androidx.annotation.Nullable View sourceView) {
         if (getContext() == null || item == null || item.getTrashFileName() == null) {
             Toast.makeText(getContext(), getString(R.string.trash_cannot_open), Toast.LENGTH_SHORT).show();
             return;
@@ -736,7 +736,11 @@ public class TrashFragment extends BaseFragment implements TrashAdapter.OnTrashI
                     ? new Intent(getContext(), ImageViewerActivity.class)
                     : new Intent(getContext(), VideoPlayerActivity.class);
             intent.setData(Uri.fromFile(trashedFile));
-            startActivity(intent);
+            if (getActivity() != null) {
+                com.fadcam.ui.MediaTransition.launch(getActivity(), intent, sourceView);
+            } else {
+                startActivity(intent);
+            }
         } catch (Exception e) {
             FLog.e(TAG, "Error opening trash item: " + trashedFile.getAbsolutePath(), e);
             Toast.makeText(getContext(), getString(R.string.trash_error_opening), Toast.LENGTH_SHORT).show();

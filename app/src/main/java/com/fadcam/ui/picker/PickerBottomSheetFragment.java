@@ -1063,7 +1063,14 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
                 } else if (leadingIcon != null) {
                     if (item.iconResId != null) {
                         leadingIcon.setImageResource(item.iconResId);
-                        leadingIcon.setImageTintList(null);
+                        if (Boolean.TRUE.equals(item.tintLeadingIcon)) {
+                            leadingIcon.setImageTintList(
+                                    android.content.res.ColorStateList.valueOf(
+                                            com.fadcam.theme.FadCamThemeRegistry.color(
+                                                    requireContext(), R.attr.fadForegroundPrimary)));
+                        } else {
+                            leadingIcon.setImageTintList(null);
+                        }
                         leadingIcon.setVisibility(View.VISIBLE);
                     } else {
                         leadingIcon.setVisibility(View.GONE);
@@ -1417,7 +1424,13 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
             }
             if (item.iconResId != null) {
                 icon.setImageResource(item.iconResId);
-                icon.setImageTintList(null);
+                if (Boolean.TRUE.equals(item.tintLeadingIcon)) {
+                    icon.setImageTintList(android.content.res.ColorStateList.valueOf(
+                            com.fadcam.theme.FadCamThemeRegistry.color(
+                                    requireContext(), R.attr.fadForegroundPrimary)));
+                } else {
+                    icon.setImageTintList(null);
+                }
             }
             boolean isSel = item.id != null && item.id.equals(selectedId);
             if (checkContainer != null) {

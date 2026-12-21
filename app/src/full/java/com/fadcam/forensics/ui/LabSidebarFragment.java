@@ -14,11 +14,12 @@ import androidx.fragment.app.DialogFragment;
 
 import com.fadcam.R;
 import com.fadcam.SharedPreferencesManager;
-import com.google.android.material.sidesheet.SideSheetDialog;
 
 public class LabSidebarFragment extends DialogFragment {
 
     private static final String ARG_RESULT_KEY = "result_key";
+    private boolean sidebarOpenHapticSent;
+    private boolean sidebarMotionStarted;
 
     public static LabSidebarFragment newInstance(String resultKey) {
         LabSidebarFragment fragment = new LabSidebarFragment();
@@ -31,26 +32,9 @@ public class LabSidebarFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        SideSheetDialog dialog = new SideSheetDialog(requireContext());
-        if (dialog.getWindow() != null) {
-            android.view.Window window = dialog.getWindow();
-            window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
-            View decor = window.getDecorView();
-            if (decor instanceof ViewGroup) {
-                ((ViewGroup) decor).setPadding(0, 0, 0, 0);
-                decor.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-            }
-        }
-        
-        // Use setOnShowListener to clear any Material Components backgrounds after dialog is shown
-        dialog.setOnShowListener(d -> {
-            android.view.View container = dialog.findViewById(android.R.id.content);
-            if (container != null && container instanceof ViewGroup) {
-                ViewGroup group = (ViewGroup) container;
-                clearMaterialBackgrounds(group);
-            }
-        });
-        
+        com.fadcam.ui.SideSheet.DrawerSideSheetDialog dialog =
+                com.fadcam.ui.SideSheet.createDrawerDialog(requireContext(), false);
+        dialog.setCloseRequest(this::dismiss);
         return dialog;
     }
     
@@ -76,6 +60,10 @@ public class LabSidebarFragment extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        View sidebarScroll = view.findViewById(R.id.lab_sidebar_root_scroll);
+        if (sidebarScroll != null) {
+            com.fadcam.ui.SideSheet.configureSidebarContent(sidebarScroll);
+        }
         String resultKey = getArguments() != null ? getArguments().getString(ARG_RESULT_KEY, "lab_sidebar_result") : "lab_sidebar_result";
 
         View close = view.findViewById(R.id.lab_sidebar_close_btn);
@@ -130,7 +118,52 @@ public class LabSidebarFragment extends DialogFragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        if (!sidebarOpenHapticSent) {
+            sidebarOpenHapticSent = true;
+            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+        }
+        if (!sidebarMotionStarted) {
+            sidebarMotionStarted = true;
+            com.fadcam.ui.SideSheet.openDrawer(getActivity(), getDialog());
+        }
+    }
+
+    @Override
+    public void onDismiss(@NonNull android.content.DialogInterface dialog) {
+        super.onDismiss(dialog);
+        com.fadcam.ui.SideSheet.onDrawerDismissed(
+                dialog instanceof android.app.Dialog ? (android.app.Dialog) dialog : getDialog());
+        try {
+            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void dismiss() {
+        if (com.fadcam.ui.SideSheet.closeDrawerAnimated(getDialog(), this::finishDismiss)) return;
+        super.dismiss();
+    }
+
+    @Override
+    public void dismissAllowingStateLoss() {
+        if (com.fadcam.ui.SideSheet.closeDrawerAnimated(
+                getDialog(), this::finishDismissAllowingStateLoss)) return;
+        super.dismissAllowingStateLoss();
+    }
+
+    private void finishDismiss() {
+        super.dismiss();
+    }
+
+    private void finishDismissAllowingStateLoss() {
+        super.dismissAllowingStateLoss();
+    }
+
+    @Override
     public int getTheme() {
-        return R.style.CustomSideSheetDialogTheme;
+        return R.style.FadCamDrawerDialogTheme;
     }
 }

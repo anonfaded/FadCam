@@ -258,6 +258,20 @@
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
+    <style name="FadCamDrawerDialogTheme" parent="ThemeOverlay.Material3.SideSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@style/FadCamSideSheetAnimation</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
     <style name="Widget.FadCam.BottomSheetSlider" parent="Widget.Material3.Slider">
         <item name="trackColorActive">?attr/pickerSliderActive</item>
         <item name="trackColorInactive">?attr/pickerSliderInactive</item>

@@ -12,6 +12,9 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
@@ -36,6 +39,9 @@ import android.provider.Settings;
 public class VideoPlayerActivity extends AppCompatActivity {
 
     private static final String TAG = "VideoPlayerActivity";
+    private boolean transitionPostponed;
+    private boolean transitionStarted;
+    @Nullable private ViewerSwipeBack viewerSwipeBack;
 
     private ExoPlayer player;
     private PlayerView playerView;
@@ -229,17 +235,37 @@ public class VideoPlayerActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Central registry: every supported theme must reach the player, not just two.
         com.fadcam.theme.FadCamThemeRegistry.apply(this);
+        MediaTransition.requestActivityTransitions(this);
 
         super.onCreate(savedInstanceState);
+        MediaTransition.installViewerTransitions(this);
         // Sheets opened from the player are separate windows and would otherwise bring the
         // status/navigation bars back over the fullscreen video.
         com.fadcam.ui.utils.ImmersiveDialogs.install(this);
         setContentView(com.fadcam.R.layout.activity_video_player);
+        MediaTransition.applyTransitionName(this);
         
         // Ensure hardware volume buttons control media (STREAM_MUSIC) volume
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
         playerView = findViewById(com.fadcam.R.id.player_view);
+        viewerSwipeBack = new ViewerSwipeBack(this, new ViewerSwipeBack.Host() {
+            @Override
+            public boolean canSwipeBack() {
+                return !isFinishing() && !isDestroyed()
+                        && !isPinching && currentScale <= 1.1f;
+            }
+
+            @Override
+            public boolean shouldIgnoreSwipe(@NonNull android.view.MotionEvent event) {
+                return timeSlider != null && isTouchOnView(timeSlider, event);
+            }
+
+            @Override
+            public void onSwipeBack() {
+                finishViewerWithReturnTransition();
+            }
+        });
         backButton = findViewById(com.fadcam.R.id.back_button);
         infoButton = findViewById(com.fadcam.R.id.info_button);
         moreButton = findViewById(com.fadcam.R.id.more_button);
@@ -274,6 +300,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
 
         if (videoUri != null) {
             FLog.i(TAG, "Received video URI: " + videoUri.toString());
+            postponeEnterForSharedMedia();
             spm = SharedPreferencesManager.getInstance(this);
             // Read default playback speed from prefs (if set) and adjust currentSpeedIndex
             float defSpd = spm.sharedPreferences.getFloat(
@@ -1397,6 +1424,9 @@ public class VideoPlayerActivity extends AppCompatActivity {
                                 lastSeekPositionMs = -1; // Clear to use actual player position
                             }
                             // When ready, log player audio state and validate resume position
+                            if (state == Player.STATE_READY) {
+                                startPostponedTransitionNow();
+                            }
                             if (state == Player.STATE_READY && player != null) {
                                 FLog.i(TAG, "  Player READY - volume=" + player.getVolume() + 
                                            ", audioSessionId=" + player.getAudioSessionId() +
@@ -1437,6 +1467,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
                         @Override
                         public void onRenderedFirstFrame() {
                             FLog.i(TAG, "onRenderedFirstFrame() - first video frame visible");
+                            startPostponedTransitionNow();
                         }
                     }
                 );
@@ -1710,7 +1741,39 @@ public class VideoPlayerActivity extends AppCompatActivity {
     }
 
     private void setupBackButton() {
-        backButton.setOnClickListener(v -> finish());
+        backButton.setOnClickListener(v -> finishViewerWithReturnTransition());
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finishViewerWithReturnTransition();
+            }
+        });
+    }
+
+    /** Delays the enter transform until the first video frame is ready when possible. */
+    private void postponeEnterForSharedMedia() {
+        if (!MediaTransition.hasSharedTransition(getIntent())) return;
+        try {
+            transitionPostponed = true;
+            supportPostponeEnterTransition();
+            View decor = getWindow() != null ? getWindow().getDecorView() : null;
+            if (decor != null) decor.postDelayed(this::startPostponedTransitionNow, 1100L);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void startPostponedTransitionNow() {
+        if (!transitionPostponed || transitionStarted) return;
+        transitionStarted = true;
+        try {
+            supportStartPostponedEnterTransition();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void finishViewerWithReturnTransition() {
+        startPostponedTransitionNow();
+        MediaTransition.finishWithReturnTransition(this);
     }
 
     private void setupInfoButton() {
@@ -3105,9 +3168,17 @@ public class VideoPlayerActivity extends AppCompatActivity {
                 },
                 () -> {
                     tabLockPromptShowing = false;
-                    finish();
+                    finishViewerWithReturnTransition();
                 })
                 .show();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+        if (viewerSwipeBack != null && viewerSwipeBack.handle(ev)) {
+            return true;
+        }
+        return super.dispatchTouchEvent(ev);
     }
 
     @Override
@@ -3168,19 +3239,9 @@ public class VideoPlayerActivity extends AppCompatActivity {
             }
         } catch (Exception ignored) {}
 
-        // Enter immersive fullscreen (hide status and navigation bars)
-        try {
-            if (android.os.Build.VERSION.SDK_INT >= 30) {
-                final android.view.WindowInsetsController wic = getWindow().getInsetsController();
-                if (wic != null) {
-                    wic.hide(android.view.WindowInsets.Type.statusBars() | android.view.WindowInsets.Type.navigationBars());
-                    wic.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                }
-            } else {
-                final View decor = getWindow().getDecorView();
-                com.fadcam.util.SystemBarUtil.hideSystemBars(decor);
-            }
-        } catch (Exception ignored) {}
+        // Enter immersive fullscreen (hide status and navigation bars), same chrome and
+        // edge-back behaviour as the photo viewer via the shared ImmersiveMode helper.
+        com.fadcam.ui.utils.ImmersiveMode.applyViewer(this);
 
         // Do not start the background service while activity is in foreground; handoff
         // occurs onPause only.

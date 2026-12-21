@@ -308,7 +308,7 @@
     <string name="settings_haptics_no_vibrator">На этом устройстве нет вибромотора, поэтому тактильная обратная связь недоступна.</string>
     <string name="settings_haptics_reset_confirm_title">Сбросить тактильные настройки?</string>
     <string name="settings_haptics_torch_preset_helper">Двойной импульс при включении/выключении фонарика — сначала сильный при включении, сначала мягкий при выключении. Или выберите свою длину импульса.</string>
-    <string name="settings_haptics_torch_custom_footer">Длина каждого импульса. По умолчанию: 90 и 70 мс.</string>
+    <string name="settings_haptics_torch_custom_footer">Длина каждого импульса. По умолчанию: 55 и 35 мс.</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d мс</string>
     <string name="settings_haptics_torch_beat2">2-й импульс (мс)</string>
     <string name="settings_haptics_torch_beat1">1-й импульс (мс)</string>
@@ -1715,6 +1715,31 @@
     <string name="shortcuts_video_category">Запись видео</string>
 
     <string name="shortcuts_picture_category">Изображение</string>
+    <string name="quick_tiles_section_title">Плитки быстрых настроек</string>
+    <string name="quick_tiles_section_desc">Добавьте элементы управления FadCam на панель уведомлений. Нажмите на плитку, чтобы добавить её или настроить название и значок.</string>
+    <string name="quick_tile_video_title">Видеозапись</string>
+    <string name="quick_tile_video_desc">Начните или остановите видеозапись с панели уведомлений. Дважды нажмите на плитку, чтобы переключить камеру.</string>
+    <string name="quick_tile_screen_title">Запись экрана</string>
+    <string name="quick_tile_screen_desc">Начните или остановите запись экрана FadRec с панели уведомлений.</string>
+    <string name="quick_tile_add_action">Добавить в быстрые настройки</string>
+    <string name="quick_tile_add_action_subtitle">Показать на панели уведомлений</string>
+    <string name="quick_tile_sheet_helper">Android запросит подтверждение перед добавлением в быстрые настройки.</string>
+    <string name="quick_tile_customize_sheet_desc">Задайте собственное название и значок для этой плитки быстрых настроек.</string>
+    <string name="quick_tile_rename_dialog_title">Переименовать плитку</string>
+    <string name="quick_tile_rename_helper">Совет: Оставьте пустым, чтобы использовать название плитки по умолчанию.</string>
+    <string name="quick_tile_choose_icon_title">Изменить значок плитки</string>
+    <string name="quick_tile_choose_icon_desc">Выберите значок для этой плитки быстрых настроек. Android окрашивает значки плиток в один цвет, поэтому для лучшего результата используйте PNG с прозрачным фоном. Можно выбрать из набора значков приложения или изображение из галереи.</string>
+    <string name="quick_tile_customize_action_subtitle">Изменить подзаголовок</string>
+    <string name="quick_tile_subtitle_dialog_title">Изменить подзаголовок плитки</string>
+    <string name="quick_tile_subtitle_action_title">Подзаголовок</string>
+    <string name="quick_tile_subtitle_action_subtitle">Отображается под названием плитки</string>
+    <string name="quick_tile_subtitle_helper">Совет: Оставьте пустым, чтобы скрыть подзаголовок на плитке.</string>
+    <string name="quick_tile_subtitle_none">Без подзаголовка</string>
+    <string name="quick_tile_add_legacy_instructions">Проведите пальцем вниз от верхнего края экрана дважды, нажмите «Изменить» и перетащите плитку FadCam в быстрые настройки.</string>
+    <string name="quick_tile_add_legacy_opened">Быстрые настройки открыты. Нажмите «Изменить» и перетащите плитку FadCam на место.</string>
+    <string name="quick_tile_added">Плитка добавлена в быстрые настройки</string>
+    <string name="quick_tile_already_added">Плитка уже есть в быстрых настройках</string>
+    <string name="quick_tile_add_failed">Не удалось добавить плитку. Попробуйте изменить быстрые настройки вручную.</string>
 
     <string name="preview_quick_actions_title">Быстрые действия предпросмотра</string>
 
@@ -2636,6 +2661,7 @@
     <string name="mini_apps_qr_scanner_reference">Справочник QR-сканера</string>
     <string name="screen_recording_title">Запись экрана</string>
     <string name="qs_tile_fadrec_subtitle">Записать экран</string>
+    <string name="qs_tile_recording_subtitle">Записать видео</string>
     <string name="qs_tile_fadrec_recording">Запись</string>
     <string name="qs_tile_fadrec_paused">Приостановлено</string>
     <string name="screen_recording_notif_title">FadRec - Запись экрана</string>

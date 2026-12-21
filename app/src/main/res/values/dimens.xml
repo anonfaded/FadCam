@@ -412,14 +412,17 @@
          Keep the KEY SET in sync with values-sw320dp and values-sw400dp. -->
     <dimen name="shortcut_cell_pad">6dp</dimen>
     <dimen name="shortcut_cell_icon">44dp</dimen>
+    <dimen name="shortcut_icon_corner">12dp</dimen>
     <dimen name="shortcut_cell_title_size">11sp</dimen>
-    <dimen name="shortcut_cell_title_margin_top">6dp</dimen>
+    <dimen name="shortcut_cell_title_margin_top">4dp</dimen>
     <dimen name="shortcut_cell_badge_size">10sp</dimen>
     <dimen name="shortcut_cell_badge_margin_top">3dp</dimen>
-    <!-- Fixed cell height: pad + icon + gap + two title lines + gap + badge + pad
-         (6+44+6+30+3+20+6). A fixed height is what keeps every badge on the same
-         baseline when one label wraps and its neighbour does not. -->
-    <dimen name="shortcut_cell_height">116dp</dimen>
+    <dimen name="shortcut_cell_badge_pad_h">6dp</dimen>
+    <dimen name="shortcut_cell_badge_pad_v">1dp</dimen>
+    <!-- Fixed cell height keeps badges aligned across rows. Cells use horizontal
+         padding only and centre their compact stack vertically, so single-line titles
+         no longer get pulled away from their icon/badge by a weight-based gap. -->
+    <dimen name="shortcut_cell_height">108dp</dimen>
     <dimen name="shortcut_cell_width">86dp</dimen>
     <dimen name="shortcut_badge_min_size">8sp</dimen>
     <dimen name="shortcut_grid_row_gap">2dp</dimen>

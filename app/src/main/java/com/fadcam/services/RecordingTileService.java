@@ -5,7 +5,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,6 +18,7 @@ import com.fadcam.R;
 import com.fadcam.RecordingStartActivity;
 import com.fadcam.RecordingStopActivity;
 import com.fadcam.SharedPreferencesManager;
+import com.fadcam.shortcuts.QuickTilesManager;
 
 /**
  * RecordingTileService: Quick Settings Tile for start/stop recording control.
@@ -36,7 +36,9 @@ import com.fadcam.SharedPreferencesManager;
 public class RecordingTileService extends TileService {
 
     private static final String TAG = "RecordingTileService";
-    private static final long DOUBLE_TAP_WINDOW_MS = 450L;
+    // Comfortable double-tap window: a single tap waits this long before starting/stopping,
+    // giving the user enough time to complete the camera-switch double tap reliably.
+    private static final long DOUBLE_TAP_WINDOW_MS = 700L;
 
     // Handler on main looper for processing double-tap gesture delays
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -50,6 +52,12 @@ public class RecordingTileService extends TileService {
         super.onStartListening();
         FLog.d(TAG, "onStartListening");
         registerStateReceiver();
+        refreshTile();
+    }
+
+    @Override
+    public void onTileAdded() {
+        super.onTileAdded();
         refreshTile();
     }
 
@@ -111,6 +119,9 @@ public class RecordingTileService extends TileService {
         clickRunnable = new Runnable() {
             @Override
             public void run() {
+                // The first tap has expired as a standalone action; never let it pair with
+                // a later tap and turn into a stale double-tap camera switch.
+                lastClickAt = 0L;
                 boolean currentRecording = SharedPreferencesManager.getInstance(RecordingTileService.this).isRecordingInProgress();
                 FLog.i(TAG, "Executing single tap action. Recording state: " + currentRecording);
                 if (currentRecording) {
@@ -225,13 +236,14 @@ public class RecordingTileService extends TileService {
 
         FLog.d(TAG, "Displaying temporary switching visual feedback for: " + target);
         tile.setState(Tile.STATE_INACTIVE);
-        if (target == CameraType.FRONT) {
-            tile.setLabel(getString(R.string.front));
-            tile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_tile_videocam_front));
-        } else {
-            tile.setLabel(getString(R.string.back));
-            tile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_tile_videocam_back));
-        }
+        tile.setLabel(target == CameraType.FRONT
+                ? getString(R.string.front) : getString(R.string.back));
+        // Keep the same unmirrored tile icon as the in-app preview in every default
+        // state; custom icons still come from QuickTilesManager.
+        QuickTilesManager.applyTileIcon(this, tile, QuickTilesManager.ID_RECORDING_TILE,
+                R.drawable.ic_qs_tile_videocam_back);
+        QuickTilesManager.applyTileSubtitle(this, tile, QuickTilesManager.ID_RECORDING_TILE,
+                getString(R.string.qs_tile_recording_subtitle));
         tile.updateTile();
 
         cancelRestoreRunnable();
@@ -297,20 +309,32 @@ private void registerStateReceiver() {
         tile.setState(active ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         if (active) {
             tile.setLabel(getString(R.string.stop_recording));
-            tile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_tile_stop));
+            QuickTilesManager.applyTileIcon(this, tile, QuickTilesManager.ID_RECORDING_TILE,
+                    R.drawable.ic_qs_tile_stop);
         } else {
             CameraType camera = SharedPreferencesManager.getInstance(this).getCameraSelection();
             if (camera == CameraType.FRONT) {
-                tile.setLabel(getString(R.string.shortcut_start_front));
-                tile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_tile_videocam_front));
+                QuickTilesManager.applyTileAppearance(this, tile,
+                        QuickTilesManager.ID_RECORDING_TILE,
+                        getString(R.string.shortcut_start_front),
+                        R.drawable.ic_qs_tile_videocam_back);
             } else if (camera == CameraType.DUAL_PIP) {
-                tile.setLabel(getString(R.string.shortcut_start_dual));
-                tile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_tile_videocam_dual));
+                QuickTilesManager.applyTileAppearance(this, tile,
+                        QuickTilesManager.ID_RECORDING_TILE,
+                        getString(R.string.shortcut_start_dual),
+                        R.drawable.ic_qs_tile_videocam_back);
             } else {
-                tile.setLabel(getString(R.string.shortcut_start_back));
-                tile.setIcon(Icon.createWithResource(this, R.drawable.ic_qs_tile_videocam_back));
+                QuickTilesManager.applyTileAppearance(this, tile,
+                        QuickTilesManager.ID_RECORDING_TILE,
+                        getString(R.string.shortcut_start_back),
+                        R.drawable.ic_qs_tile_videocam_back);
             }
         }
+        // User subtitle (when set) wins; otherwise "Recording" while active and
+        // "Record video" when idle. Hidden subtitles are cleared with null.
+        QuickTilesManager.applyTileSubtitle(this, tile, QuickTilesManager.ID_RECORDING_TILE,
+                getString(active ? R.string.qs_tile_fadrec_recording
+                        : R.string.qs_tile_recording_subtitle));
         tile.updateTile();
     }
 

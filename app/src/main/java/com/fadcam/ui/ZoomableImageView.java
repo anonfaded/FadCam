@@ -100,6 +100,11 @@ public class ZoomableImageView extends AppCompatImageView {
         return true;
     }
 
+    /** True when the user has pinched in beyond the fit-to-screen scale. */
+    public boolean isZoomed() {
+        return currentScale > baseScale + 0.001f;
+    }
+
     private void fitToCenter() {
         if (getDrawable() == null || getWidth() <= 0 || getHeight() <= 0) {
             return;

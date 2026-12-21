@@ -89,10 +89,7 @@ public class GalleryFastScroller extends View {
         public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
             if (!isDragging) {
                 updateThumbPositionFromRecyclerView();
-                if (dx != 0 || dy != 0) {
-                    animateThumbWidth(rv.getScrollState() == RecyclerView.SCROLL_STATE_IDLE
-                            ? thumbWidth : thumbWidthExpanded);
-                } else if (!isVisible) {
+                if (!isVisible) {
                     animateThumbWidth(thumbWidth);
                 }
                 showAndScheduleHide();
@@ -101,12 +98,8 @@ public class GalleryFastScroller extends View {
 
         @Override
         public void onScrollStateChanged(@NonNull RecyclerView rv, int newState) {
-            if (isDragging) return;
-            if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                animateThumbWidth(thumbWidth);
-            } else {
-                animateThumbWidth(thumbWidthExpanded);
-            }
+            // Scrolling never resizes the thumb: it stays the thin idle pill. Only
+            // holding/dragging the thumb itself expands it (handled in onTouchEvent).
         }
     };
 

@@ -211,7 +211,8 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     // --- Interfaces Updated ---
     public interface OnVideoClickListener {
-        void onVideoClick(VideoItem videoItem); // Pass VideoItem
+        /** @param sourceView the thumbnail view that should morph into the full-screen viewer */
+        void onVideoClick(VideoItem videoItem, @Nullable View sourceView);
     }
 
     public interface OnVideoLongClickListener {
@@ -376,6 +377,10 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         // Tag the holder with its current URI so async callbacks can detect stale ViewHolder reuse.
         holder.currentUri = uriString;
+        if (holder.imageViewThumbnail != null) {
+            androidx.core.view.ViewCompat.setTransitionName(holder.imageViewThumbnail,
+                    com.fadcam.ui.MediaTransition.stableTransitionName(uriString));
+        }
 
         // --- 2. Determine Item States ---
         final boolean isCurrentlySelected = this.currentSelectedUris.contains(videoUri);
@@ -680,7 +685,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         holder.itemView.setOnClickListener(v -> {
             if (allowGeneralInteractions && clickListener != null) {
-                clickListener.onVideoClick(videoItem);
+                clickListener.onVideoClick(videoItem, holder.imageViewThumbnail);
             }
         });
         holder.itemView.setOnLongClickListener(v -> {
@@ -695,7 +700,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder.imageViewThumbnail != null) {
             holder.imageViewThumbnail.setOnClickListener(v -> {
                 if (allowGeneralInteractions && clickListener != null) {
-                    clickListener.onVideoClick(videoItem);
+                    clickListener.onVideoClick(videoItem, holder.imageViewThumbnail);
                 }
             });
             holder.imageViewThumbnail.setOnLongClickListener(v -> {
@@ -711,7 +716,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder.thumbnailContainer != null) {
             holder.thumbnailContainer.setOnClickListener(v -> {
                 if (allowGeneralInteractions && clickListener != null) {
-                    clickListener.onVideoClick(videoItem);
+                    clickListener.onVideoClick(videoItem, holder.imageViewThumbnail);
                 }
             });
             holder.thumbnailContainer.setOnLongClickListener(v -> {
@@ -726,7 +731,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder.menuButtonContainer != null) {
             holder.menuButtonContainer.setOnClickListener(v -> {
                 if (isSelectionModeActive) {
-                    if (clickListener != null) clickListener.onVideoClick(videoItem);
+                    if (clickListener != null) clickListener.onVideoClick(videoItem, holder.imageViewThumbnail);
                     return;
                 }
                 boolean isStillAllowMenuClick =
@@ -741,7 +746,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder.menuThumbButton != null) {
             holder.menuThumbButton.setOnClickListener(v -> {
                 if (isSelectionModeActive) {
-                    if (clickListener != null) clickListener.onVideoClick(videoItem);
+                    if (clickListener != null) clickListener.onVideoClick(videoItem, holder.imageViewThumbnail);
                     return;
                 }
                 boolean isStillAllowMenuClick =
@@ -757,7 +762,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder.menuCompactContainer != null) {
             holder.menuCompactContainer.setOnClickListener(v -> {
                 if (isSelectionModeActive) {
-                    if (clickListener != null) clickListener.onVideoClick(videoItem);
+                    if (clickListener != null) clickListener.onVideoClick(videoItem, holder.imageViewThumbnail);
                     return;
                 }
                 boolean isStillAllowMenuClick =
@@ -1169,6 +1174,9 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         super.onViewRecycled(viewHolder);
         if (!(viewHolder instanceof RecordViewHolder)) return;
         RecordViewHolder holder = (RecordViewHolder) viewHolder;
+        if (holder.imageViewThumbnail != null) {
+            androidx.core.view.ViewCompat.setTransitionName(holder.imageViewThumbnail, null);
+        }
 
         // Cancel any pending image loads when view is recycled
         if (holder.imageViewThumbnail != null && context != null) {
@@ -1269,6 +1277,21 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             FLog.w(TAG, "Could not find position for URI: " + videoUri + " during toggle. List size: " + records.size());
             // Maybe list was updated concurrently? Do a full refresh as fallback.
             // notifyDataSetChanged(); // Use this cautiously
+        }
+    }
+
+    /**
+     * Hides the NEW badge on the currently visible holder for this URI without rebinding
+     * the row (a change animation would replace the live shared-element source view).
+     */
+    public void markOpenedVisible(@Nullable Uri uri) {
+        if (uri == null || recyclerView == null) return;
+        int position = findPositionByUri(uri);
+        if (position < 0) return;
+        RecyclerView.ViewHolder vh = recyclerView.findViewHolderForAdapterPosition(position);
+        if (vh instanceof RecordViewHolder) {
+            RecordViewHolder rh = (RecordViewHolder) vh;
+            if (rh.textViewNewBadge != null) rh.textViewNewBadge.setVisibility(View.GONE);
         }
     }
 
@@ -3031,7 +3054,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     static class RecordViewHolder extends RecyclerView.ViewHolder {
         /** The URI of the item currently bound to this holder — used to detect stale async callbacks. */
         String currentUri;
-        ImageView imageViewThumbnail;
+        com.google.android.material.imageview.ShapeableImageView imageViewThumbnail;
         FrameLayout thumbnailContainer;
         TextView textViewRecord;
         TextView textViewFileSize;
@@ -3079,6 +3102,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             super(itemView);
             thumbnailContainer = itemView.findViewById(R.id.thumbnail_container);
             imageViewThumbnail = itemView.findViewById(R.id.image_view_thumbnail);
+            MediaThumbnailShape.apply(imageViewThumbnail, itemView.getContext(), false);
             textViewRecord = itemView.findViewById(R.id.text_view_record);
             textViewFileSize = itemView.findViewById(R.id.text_view_file_size);
             textViewFileTime = itemView.findViewById(R.id.text_view_file_time);
@@ -3326,6 +3350,7 @@ public class RecordsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                         : R.dimen.records_content_margin_h_compact));
 
         boolean thumbOnly = hideMetadata;
+        MediaThumbnailShape.apply(holder.imageViewThumbnail, context, thumbOnly);
         setTitleVisible(holder, !thumbOnly);
         setContentVisible(holder, !thumbOnly);
         if (mode == CARD_FULL) {

@@ -51,6 +51,27 @@ public final class ImmersiveMode {
     }
 
     /**
+     * Full-screen viewer variant: hides both bars like {@link #apply(Activity)} but uses
+     * {@link WindowInsetsControllerCompat#BEHAVIOR_DEFAULT} so an edge swipe reaches the
+     * back navigation pipeline directly instead of being consumed to peek transient bars.
+     * Used by the photo and video viewers so system back / edge swipe runs the native
+     * reverse shared-element transition.
+     */
+    public static void applyViewer(@NonNull Activity activity) {
+        apply(activity);
+        try {
+            Window window = activity.getWindow();
+            WindowInsetsControllerCompat controller =
+                    WindowCompat.getInsetsController(window, window.getDecorView());
+            if (controller != null) {
+                controller.setSystemBarsBehavior(
+                        WindowInsetsControllerCompat.BEHAVIOR_DEFAULT);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
      * Applies the immersive state to the activity window.
      *
      * <p>Safe to call from {@code onResume}; it must not be called from

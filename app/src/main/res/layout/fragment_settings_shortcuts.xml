@@ -85,7 +85,7 @@
                 android:padding="12dp"
                 android:layout_marginTop="8dp"
             >
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <com.fadcam.ui.widgets.ShortcutGridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                 >
@@ -97,9 +97,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_toggle"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -109,9 +109,10 @@
                         <TextView
                             android:id="@+id/title_toggle"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -129,10 +130,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -144,9 +145,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_start"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -156,9 +157,10 @@
                         <TextView
                             android:id="@+id/title_start"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -176,10 +178,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -191,9 +193,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_stop"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -203,9 +205,10 @@
                         <TextView
                             android:id="@+id/title_stop"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -223,10 +226,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -238,9 +241,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_torch"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -250,9 +253,10 @@
                         <TextView
                             android:id="@+id/title_torch"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -270,10 +274,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -285,9 +289,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_start_front"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -297,9 +301,10 @@
                         <TextView
                             android:id="@+id/title_start_front"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -317,10 +322,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -332,9 +337,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_start_current"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -344,9 +349,10 @@
                         <TextView
                             android:id="@+id/title_start_current"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -364,10 +370,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -379,9 +385,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_start_dual"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -391,9 +397,10 @@
                         <TextView
                             android:id="@+id/title_start_dual"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -411,10 +418,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -426,9 +433,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_camera_switch"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -438,9 +445,10 @@
                         <TextView
                             android:id="@+id/title_camera_switch"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -458,10 +466,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -479,7 +487,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                     />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.fadcam.ui.widgets.ShortcutGridLayout>
             </LinearLayout>
             <TextView
                 android:id="@+id/heading_shortcuts_picture"
@@ -500,7 +508,7 @@
                 android:background="@drawable/settings_group_card_bg"
             android:clipToOutline="true"
             >
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <com.fadcam.ui.widgets.ShortcutGridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="12dp"
@@ -513,9 +521,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_photo"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -525,9 +533,10 @@
                         <TextView
                             android:id="@+id/title_photo"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -545,10 +554,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -560,9 +569,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_photo_front"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -572,9 +581,10 @@
                         <TextView
                             android:id="@+id/title_photo_front"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -592,10 +602,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -607,9 +617,9 @@
                         android:layout_width="@dimen/shortcut_cell_width"
                         android:layout_height="@dimen/shortcut_cell_height"
                         android:orientation="vertical"
-                        android:gravity="center_horizontal"
-                        android:padding="@dimen/shortcut_cell_pad"
-                    >
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
                         <ImageView
                             android:id="@+id/icon_screenshot"
                             android:layout_width="@dimen/shortcut_cell_icon"
@@ -619,9 +629,10 @@
                         <TextView
                             android:id="@+id/title_screenshot"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:maxLines="2"
+                            android:ellipsize="end"
                             android:textColor="?attr/fadForegroundPrimary"
                             android:gravity="center"
                             android:textSize="@dimen/shortcut_cell_title_size"
@@ -639,10 +650,10 @@
                             app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
                             android:textSize="@dimen/shortcut_cell_badge_size"
                             android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="8dp"
-                            android:paddingTop="2dp"
-                            android:paddingBottom="2dp"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
                             android:visibility="gone"
                         />
                     </LinearLayout>
@@ -660,7 +671,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                     />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.fadcam.ui.widgets.ShortcutGridLayout>
 
                 <com.fadcam.ui.SettingsFooterView
                     android:id="@+id/shortcuts_helper"
@@ -668,6 +679,146 @@
                     android:layout_height="wrap_content"
                     android:text="@string/shortcuts_helper_text"
                 />
+            </LinearLayout>
+
+            <!-- Quick Settings Tiles Section -->
+            <TextView
+                android:id="@+id/heading_quick_tiles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/quick_tiles_section_title"
+                android:textColor="?attr/colorHeading"
+                android:textStyle="bold"
+            />
+            <LinearLayout
+                android:id="@+id/quick_tiles_group_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/settings_group_card_bg"
+                android:clipToOutline="true"
+                android:orientation="vertical">
+                <com.fadcam.ui.widgets.ShortcutGridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="12dp">
+                    <LinearLayout
+                        android:id="@+id/cell_tile_record"
+                        android:foreground="@drawable/shortcut_cell_feedback"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:layout_width="@dimen/shortcut_cell_width"
+                        android:layout_height="@dimen/shortcut_cell_height"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
+                        <ImageView
+                            android:id="@+id/icon_tile_record"
+                            android:layout_width="@dimen/shortcut_cell_icon"
+                            android:layout_height="@dimen/shortcut_cell_icon"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_qs_tile_videocam_back"
+                            app:tint="?attr/fadForegroundPrimary" />
+                        <TextView
+                            android:id="@+id/title_tile_record"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:ellipsize="end"
+                            android:gravity="center"
+                            android:maxLines="2"
+                            android:text="@string/quick_tile_video_title"
+                            android:textColor="?attr/fadForegroundPrimary"
+                            android:textSize="@dimen/shortcut_cell_title_size" />
+                        <TextView
+                            android:id="@+id/badge_tile_record"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
+                            android:background="@drawable/badge_white"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
+                            android:text="@string/quick_tile_badge_video"
+                            android:textColor="@android:color/black"
+                            android:textSize="@dimen/shortcut_cell_badge_size"
+                            app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
+                            app:autoSizeMinTextSize="@dimen/shortcut_badge_min_size"
+                            app:autoSizeTextType="uniform" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/cell_tile_screen"
+                        android:foreground="@drawable/shortcut_cell_feedback"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:layout_width="@dimen/shortcut_cell_width"
+                        android:layout_height="@dimen/shortcut_cell_height"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal|center_vertical"
+                        android:paddingStart="@dimen/shortcut_cell_pad"
+                        android:paddingEnd="@dimen/shortcut_cell_pad">
+                        <ImageView
+                            android:id="@+id/icon_tile_screen"
+                            android:layout_width="@dimen/shortcut_cell_icon"
+                            android:layout_height="@dimen/shortcut_cell_icon"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/screen_recorder"
+                            app:tint="?attr/fadForegroundPrimary" />
+                        <TextView
+                            android:id="@+id/title_tile_screen"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/shortcut_cell_title_margin_top"
+                            android:ellipsize="end"
+                            android:gravity="center"
+                            android:maxLines="2"
+                            android:text="@string/quick_tile_screen_title"
+                            android:textColor="?attr/fadForegroundPrimary"
+                            android:textSize="@dimen/shortcut_cell_title_size" />
+                        <TextView
+                            android:id="@+id/badge_tile_screen"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/shortcut_cell_badge_margin_top"
+                            android:background="@drawable/badge_orange"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingStart="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingEnd="@dimen/shortcut_cell_badge_pad_h"
+                            android:paddingTop="@dimen/shortcut_cell_badge_pad_v"
+                            android:paddingBottom="@dimen/shortcut_cell_badge_pad_v"
+                            android:text="@string/quick_tile_badge_screen"
+                            android:textColor="@android:color/black"
+                            android:textSize="@dimen/shortcut_cell_badge_size"
+                            app:autoSizeMaxTextSize="@dimen/shortcut_cell_badge_size"
+                            app:autoSizeMinTextSize="@dimen/shortcut_badge_min_size"
+                            app:autoSizeTextType="uniform" />
+                    </LinearLayout>
+                    <androidx.constraintlayout.helper.widget.Flow
+                        android:id="@+id/quick_tile_flow"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="cell_tile_record,cell_tile_screen"
+                        app:flow_maxElementsWrap="@integer/shortcut_grid_columns"
+                        app:flow_wrapMode="chain"
+                        app:flow_horizontalStyle="packed"
+                        app:flow_horizontalAlign="center"
+                        app:flow_verticalGap="@dimen/shortcut_grid_row_gap"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </com.fadcam.ui.widgets.ShortcutGridLayout>
+                <com.fadcam.ui.SettingsFooterView
+                    android:id="@+id/quick_tiles_helper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quick_tiles_section_desc" />
             </LinearLayout>
 
             <!-- Widgets Section Title -->

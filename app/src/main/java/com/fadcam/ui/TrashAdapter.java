@@ -60,7 +60,7 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         void onItemSelectedStateChanged(boolean anySelected);
         void onRestoreStarted(int itemCount);
         void onRestoreFinished(boolean success, String message);
-        void onPlayVideoRequested(TrashItem item);
+        void onPlayVideoRequested(TrashItem item, @androidx.annotation.Nullable View sourceView);
     }
 
     public interface OnTrashItemLongClickListener {
@@ -218,13 +218,14 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         TextView tvFileSize;
         View iconCheckContainer;
         ImageView iconCheck;
-        ImageView imageViewThumbnail;
+        com.google.android.material.imageview.ShapeableImageView imageViewThumbnail;
         TextView tvRemainingTime;
         View selectionDimOverlay;
 
         TrashViewHolder(@NonNull View itemView) {
             super(itemView);
             imageViewThumbnail = itemView.findViewById(R.id.image_view_trash_thumbnail);
+            MediaThumbnailShape.apply(imageViewThumbnail, itemView.getContext(), false);
             tvOriginalName = itemView.findViewById(R.id.tv_trash_item_original_name);
             tvDateTrashed = itemView.findViewById(R.id.tv_trash_item_date_trashed);
             tvFileSize = itemView.findViewById(R.id.tv_trash_item_file_size);
@@ -301,6 +302,9 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             }
 
             if (imageViewThumbnail != null && context != null) {
+                androidx.core.view.ViewCompat.setTransitionName(imageViewThumbnail,
+                        com.fadcam.ui.MediaTransition.stableTransitionName(
+                                "trash:" + item.getTrashFileName()));
                 File trashDirectory = TrashManager.getTrashDirectory(context);
                 if (trashDirectory != null && item.getTrashFileName() != null) {
                     File trashedVideoFile = new File(trashDirectory, item.getTrashFileName());
@@ -361,7 +365,7 @@ public class TrashAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                         if (trashDirectory != null && item.getTrashFileName() != null) {
                             File trashedFile = new File(trashDirectory, item.getTrashFileName());
                             if (trashedFile.exists()) {
-                                interactionListener.onPlayVideoRequested(item);
+                                interactionListener.onPlayVideoRequested(item, imageViewThumbnail);
                             } else {
                                 Toast.makeText(context, context.getString(R.string.trash_file_not_in_trash), Toast.LENGTH_SHORT).show();
                             }

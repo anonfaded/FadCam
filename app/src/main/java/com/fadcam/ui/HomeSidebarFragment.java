@@ -24,7 +24,6 @@ import com.fadcam.SharedPreferencesManager;
 import com.fadcam.ui.picker.OptionItem;
 import com.fadcam.ui.picker.PickerBottomSheetFragment;
 import com.fadcam.ui.OverlayNavUtil;
-import com.google.android.material.sidesheet.SideSheetDialog;
 
 /**
  * HomeSidebarFragment
@@ -37,6 +36,8 @@ public class HomeSidebarFragment extends DialogFragment {
     private boolean usageShowsInstallDate;
 
     private String resultKey = "home_sidebar_result";
+    private boolean sidebarOpenHapticSent;
+    private boolean sidebarMotionStarted;
 
     /** Currently open sidebar instance, so the reorder sheet can refresh it directly. */
     private static HomeSidebarFragment sActiveInstance;
@@ -78,35 +79,9 @@ public class HomeSidebarFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        // Create a Material SideSheetDialog to host the sidebar content
-        SideSheetDialog dialog = new SideSheetDialog(requireContext());
-
-        // Make window background fully transparent so our gradient shape shows without gray corners
-        if (dialog.getWindow() != null) {
-            android.view.Window window = dialog.getWindow();
-            window.setBackgroundDrawable(
-                new android.graphics.drawable.ColorDrawable(
-                    android.graphics.Color.TRANSPARENT
-                )
-            );
-            // Remove decor view padding/insets that can cause gray strips
-            android.view.View decor = window.getDecorView();
-            if (decor instanceof android.view.ViewGroup) {
-                ((android.view.ViewGroup) decor).setPadding(0, 0, 0, 0);
-                decor.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-            }
-        }
-        
-        // Use setOnShowListener to clear any Material Components backgrounds after dialog is shown
-        dialog.setOnShowListener(d -> {
-            android.view.View container = dialog.findViewById(android.R.id.content);
-            if (container != null && container instanceof android.view.ViewGroup) {
-                android.view.ViewGroup group = (android.view.ViewGroup) container;
-                // Recursively clear backgrounds from all child views that Material added
-                clearMaterialBackgrounds(group);
-            }
-        });
-        
+        SideSheet.DrawerSideSheetDialog dialog =
+                SideSheet.createDrawerDialog(requireContext(), true);
+        dialog.setCloseRequest(this::dismiss);
         return dialog;
     }
     
@@ -262,6 +237,10 @@ public class HomeSidebarFragment extends DialogFragment {
     ) {
         super.onViewCreated(view, savedInstanceState);
         sActiveInstance = this;
+        View sidebarScroll = view.findViewById(R.id.home_sidebar_root_scroll);
+        if (sidebarScroll != null) {
+            SideSheet.configureSidebarContent(sidebarScroll);
+        }
 
         // Handle close button
         ImageView closeButton = view.findViewById(R.id.home_sidebar_close_btn);
@@ -819,17 +798,13 @@ public class HomeSidebarFragment extends DialogFragment {
     @Override
     public void onStart() {
         super.onStart();
-
-        // Set the sheet edge to START (left side) after the view is created
-        Dialog dialog = getDialog();
-        if (dialog instanceof SideSheetDialog) {
-            try {
-                ((SideSheetDialog) dialog).setSheetEdge(
-                    android.view.Gravity.START
-                );
-            } catch (Exception ignored) {
-                // Fallback if setSheetEdge fails
-            }
+        if (!sidebarOpenHapticSent) {
+            sidebarOpenHapticSent = true;
+            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+        }
+        if (!sidebarMotionStarted) {
+            sidebarMotionStarted = true;
+            SideSheet.openDrawer(getActivity(), getDialog());
         }
 
         // Clear any default container backgrounds from the SideSheet host views to avoid gray edges around rounded corners
@@ -869,8 +844,39 @@ public class HomeSidebarFragment extends DialogFragment {
     }
 
     @Override
+    public void onDismiss(@NonNull android.content.DialogInterface dialog) {
+        super.onDismiss(dialog);
+        SideSheet.onDrawerDismissed(
+                dialog instanceof android.app.Dialog ? (android.app.Dialog) dialog : getDialog());
+        try {
+            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void dismiss() {
+        if (SideSheet.closeDrawerAnimated(getDialog(), this::finishDismiss)) return;
+        super.dismiss();
+    }
+
+    @Override
+    public void dismissAllowingStateLoss() {
+        if (SideSheet.closeDrawerAnimated(getDialog(), this::finishDismissAllowingStateLoss)) return;
+        super.dismissAllowingStateLoss();
+    }
+
+    private void finishDismiss() {
+        super.dismiss();
+    }
+
+    private void finishDismissAllowingStateLoss() {
+        super.dismissAllowingStateLoss();
+    }
+
+    @Override
     public int getTheme() {
-        return R.style.CustomSideSheetDialogTheme;
+        return R.style.FadCamDrawerDialogTheme;
     }
 
     private void setupUpdateCards(@NonNull View view) {

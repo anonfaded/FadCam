@@ -23,8 +23,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.provider.DocumentsContract;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -3116,7 +3114,7 @@ public class RecordsFragment extends BaseFragment implements
     // In RecordsFragment.java
 
     @Override
-    public void onVideoClick(VideoItem videoItem) {
+    public void onVideoClick(VideoItem videoItem, @androidx.annotation.Nullable View sourceView) {
         if (videoItem == null || videoItem.uri == null)
             return;
 
@@ -3130,9 +3128,9 @@ public class RecordsFragment extends BaseFragment implements
             String uriString = videoItem.uri.toString();
             sharedPreferencesManager.addOpenedVideoUri(uriString);
             if (recordsAdapter != null) {
-                int pos = recordsAdapter.findPositionByUri(videoItem.uri);
-                if (pos != -1)
-                    recordsAdapter.notifyItemChanged(pos);
+                // Update the visible badge in place: notifyItemChanged would trigger a
+                // change animation and replace the thumbnail that is the transition source.
+                recordsAdapter.markOpenedVisible(videoItem.uri);
             }
             Intent intent = videoItem.mediaType == VideoItem.MediaType.IMAGE
                     ? new Intent(getActivity(), ImageViewerActivity.class)
@@ -3142,7 +3140,11 @@ public class RecordsFragment extends BaseFragment implements
             intent.putExtra("item_category", videoItem.category.name());
             intent.putExtra("item_display_name", videoItem.displayName);
             try {
-                startActivity(intent);
+                if (getActivity() != null) {
+                    com.fadcam.ui.MediaTransition.launch(getActivity(), intent, sourceView);
+                } else {
+                    startActivity(intent);
+                }
             } catch (Exception e) {
                 FLog.e(TAG, "Failed to start player", e);
                 Toast.makeText(getContext(), getString(R.string.records_error_opening_media), Toast.LENGTH_SHORT).show();
@@ -5095,18 +5097,9 @@ public class RecordsFragment extends BaseFragment implements
         Context context = getContext();
         if (context == null)
             return;
-        if (!com.fadcam.Utils.hapticsAllowedForUi(context))
-            return;
-        Vibrator vibrator = androidx.core.content.ContextCompat.getSystemService(context, Vibrator.class);
-        if (vibrator != null && vibrator.hasVibrator()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator.vibrate(VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE));
-            } else {
-                // noinspection deprecation
-                // VibrationEffect needs API 26; this branch exists precisely for older devices.
-                vibrator.vibrate(50);
-            }
-        }
+        // Subtle system-tuned CLOCK_TICK via the shared gated helper, instead of a
+        // fixed 50 ms buzz; respects master + Buttons & controls.
+        com.fadcam.Utils.pressTick(context);
     }
 
     // -----

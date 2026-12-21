@@ -24,6 +24,7 @@ import androidx.core.graphics.drawable.IconCompat;
 import androidx.fragment.app.Fragment;
 
 import com.fadcam.R;
+import com.fadcam.shortcuts.QuickTilesManager;
 import com.fadcam.shortcuts.ShortcutsManager;
 import com.fadcam.shortcuts.ShortcutsPreferences;
 
@@ -40,6 +41,36 @@ public class ShortcutsSettingsFragment extends Fragment {
     private View widgetPreviewContainer;
     private Handler previewUpdateHandler = new Handler(Looper.getMainLooper());
     private Runnable previewUpdateRunnable;
+
+    private static final class TileSpec {
+        final String id;
+        final int titleRes;
+        final int descRes;
+        final int iconRes;
+        /** 0 when the tile has no default subtitle (video recording). */
+        final int defaultSubtitleRes;
+
+        TileSpec(String id, int titleRes, int descRes, int iconRes, int defaultSubtitleRes) {
+            this.id = id;
+            this.titleRes = titleRes;
+            this.descRes = descRes;
+            this.iconRes = iconRes;
+            this.defaultSubtitleRes = defaultSubtitleRes;
+        }
+    }
+
+    private final TileSpec recordingTileSpec = new TileSpec(
+            com.fadcam.shortcuts.QuickTilesManager.ID_RECORDING_TILE,
+            R.string.quick_tile_video_title,
+            R.string.quick_tile_video_desc,
+            R.drawable.ic_qs_tile_videocam_back,
+            R.string.qs_tile_recording_subtitle);
+    private final TileSpec screenRecordingTileSpec = new TileSpec(
+            com.fadcam.shortcuts.QuickTilesManager.ID_SCREEN_RECORDING_TILE,
+            R.string.quick_tile_screen_title,
+            R.string.quick_tile_screen_desc,
+            R.drawable.screen_recorder,
+            R.string.qs_tile_fadrec_subtitle);
 
     @Nullable
     @Override
@@ -139,6 +170,9 @@ public class ShortcutsSettingsFragment extends Fragment {
                 getString(R.string.shortcut_take_screenshot),
                 new Intent(Intent.ACTION_VIEW).setClassName(requireContext(), "com.fadcam.ScreenShotCaptureActivity"),
                 ShortcutsManager.ID_SCREENSHOT);
+
+        // Quick Settings tiles share the same customization model as shortcuts.
+        bindTileRows(view);
 
         // Unify ripple/click: handle click on parent container only
         View widgetCell = view.findViewById(R.id.cell_widget_clock);
@@ -375,6 +409,7 @@ public class ShortcutsSettingsFragment extends Fragment {
                     sheet.show(getParentFragmentManager(), "shortcut_icon_grid_" + shortcutId);
                 } else if ("from_gallery".equals(sel)) {
                     pendingIconShortcutId = shortcutId;
+                    pendingIconIsTile = false;
                     if (imagePickerLauncher != null) {
                         imagePickerLauncher.launch(new String[] { "image/*" });
                     }
@@ -491,6 +526,325 @@ public class ShortcutsSettingsFragment extends Fragment {
         }
     }
 
+    // ── Quick Settings tiles ─────────────────────────────────────────────
+
+    private void bindTileRows(@Nullable View root) {
+        if (root == null) root = getView();
+        if (root == null) return;
+
+        wireTileRow(root, R.id.cell_tile_record, R.id.icon_tile_record,
+                R.id.title_tile_record, recordingTileSpec);
+
+        boolean screenAvailable = QuickTilesManager.isAvailable(
+                requireContext(), QuickTilesManager.ID_SCREEN_RECORDING_TILE);
+        View screenRow = root.findViewById(R.id.cell_tile_screen);
+        if (screenRow != null) {
+            screenRow.setVisibility(screenAvailable ? View.VISIBLE : View.GONE);
+        }
+        if (screenAvailable) {
+            wireTileRow(root, R.id.cell_tile_screen, R.id.icon_tile_screen,
+                    R.id.title_tile_screen, screenRecordingTileSpec);
+        }
+    }
+
+    private void wireTileRow(View root, int rowId, int iconId, int titleId, TileSpec spec) {
+        LinearLayout row = root.findViewById(rowId);
+        ImageView icon = root.findViewById(iconId);
+        TextView title = root.findViewById(titleId);
+        if (row == null) return;
+
+        String custom = QuickTilesManager.getCustomLabel(requireContext(), spec.id);
+        String titleText = custom != null && !custom.trim().isEmpty()
+                ? custom : getString(spec.titleRes);
+        if (title != null) {
+            title.setText(titleText);
+        }
+        row.setContentDescription(titleText + ". " + getString(spec.descRes));
+        if (icon != null) {
+            loadTileIconInto(icon, spec);
+        }
+        row.setOnClickListener(v -> showTileSheet(spec));
+    }
+
+    private void loadTileIconInto(ImageView imageView, TileSpec spec) {
+        ShortcutsPreferences prefs = new ShortcutsPreferences(requireContext());
+        boolean custom = prefs.getCustomIconRes(spec.id) != 0
+                || prefs.getCustomIconPath(spec.id) != null;
+        if (custom) {
+            loadShortcutIconInto(imageView, spec.id, spec.iconRes);
+        } else {
+            int tint = com.fadcam.theme.FadCamThemeRegistry.color(
+                    requireContext(), R.attr.fadForegroundPrimary);
+            ShortcutIconUtils.setRoundedIcon(requireContext(), imageView, spec.iconRes, tint);
+        }
+    }
+
+    private void showTileSheet(TileSpec spec) {
+        final String resultKey = "picker_result_tile_" + spec.id;
+        getParentFragmentManager().setFragmentResultListener(resultKey, this, (k, b) -> {
+            if (b.containsKey(com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID)) {
+                String selected = b.getString(
+                        com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID);
+                if ("add".equals(selected)) {
+                    addTileToQuickSettings(spec);
+                } else if ("customize".equals(selected)) {
+                    showCustomizeTileSheet(spec);
+                }
+            }
+        });
+
+        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items = new java.util.ArrayList<>();
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "add",
+                getString(R.string.quick_tile_add_action),
+                getString(R.string.quick_tile_add_action_subtitle),
+                null,
+                spec.iconRes,
+                R.drawable.ic_open_in_new,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                true));
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "customize",
+                getString(R.string.shortcuts_customize_title),
+                getString(R.string.shortcuts_customize_subtitle),
+                null,
+                R.drawable.ic_settings,
+                R.drawable.ic_arrow_right));
+
+        String title = QuickTilesManager.resolveLabel(
+                requireContext(), spec.id, getString(spec.titleRes)).toString();
+        com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
+                com.fadcam.ui.picker.PickerBottomSheetFragment.newInstance(
+                        title, items, null, resultKey,
+                        getString(R.string.quick_tile_sheet_helper) + "\n" + getString(spec.descRes));
+        if (sheet.getArguments() != null) {
+            sheet.getArguments().putBoolean(
+                    com.fadcam.ui.picker.PickerBottomSheetFragment.ARG_HIDE_CHECK, true);
+        }
+        sheet.show(getParentFragmentManager(), "tile_sheet_" + spec.id);
+    }
+
+    private void addTileToQuickSettings(TileSpec spec) {
+        Context ctx = requireContext();
+        if (!QuickTilesManager.isAvailable(ctx, spec.id)) return;
+        if (!QuickTilesManager.canRequestAddTile()) {
+            if (QuickTilesManager.openQuickSettingsPanel(ctx)) {
+                // Let the shade finish expanding, then show the short next step over it.
+                Context app = ctx.getApplicationContext();
+                new Handler(Looper.getMainLooper()).postDelayed(() ->
+                        android.widget.Toast.makeText(app,
+                                R.string.quick_tile_add_legacy_opened,
+                                android.widget.Toast.LENGTH_LONG).show(), 350);
+            } else {
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(ctx)
+                        .setTitle(R.string.quick_tile_add_action)
+                        .setMessage(R.string.quick_tile_add_legacy_instructions)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+            }
+            return;
+        }
+        CharSequence label = QuickTilesManager.resolveLabel(
+                ctx, spec.id, getString(spec.titleRes));
+        QuickTilesManager.requestAddTile(requireActivity(), spec.id, label, spec.iconRes, result -> {
+            if (!isAdded()) return;
+            int messageRes = 0;
+            if (result == QuickTilesManager.RESULT_TILE_ADDED) {
+                messageRes = R.string.quick_tile_added;
+            } else if (result == QuickTilesManager.RESULT_TILE_ALREADY_ADDED) {
+                messageRes = R.string.quick_tile_already_added;
+            } else if (result >= QuickTilesManager.ERROR_BASE) {
+                messageRes = R.string.quick_tile_add_failed;
+            }
+            if (messageRes != 0) {
+                android.widget.Toast.makeText(requireContext(), messageRes,
+                        android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void showCustomizeTileSheet(TileSpec spec) {
+        final String resultKey = "picker_result_customize_tile_" + spec.id;
+        getParentFragmentManager().setFragmentResultListener(resultKey, this, (k, b) -> {
+            if (b.containsKey(com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID)) {
+                String selected = b.getString(
+                        com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID);
+                if ("rename".equals(selected)) {
+                    promptRenameTile(spec);
+                } else if ("subtitle".equals(selected)) {
+                    promptRenameTileSubtitle(spec);
+                } else if ("change_icon".equals(selected)) {
+                    showChangeTileIconSourceSheet(spec);
+                } else if ("reset".equals(selected)) {
+                    QuickTilesManager.reset(requireContext(), spec.id);
+                    refreshTileRows();
+                }
+            }
+        });
+
+        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items = new java.util.ArrayList<>();
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "rename", getString(R.string.shortcuts_customize_action_rename),
+                null, null, null, R.drawable.ic_arrow_right));
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "subtitle", getString(R.string.quick_tile_customize_action_subtitle),
+                tileSubtitleSummary(spec), null, null, R.drawable.ic_arrow_right));
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "change_icon", getString(R.string.shortcuts_customize_action_change_icon),
+                null, null, null, R.drawable.ic_arrow_right));
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "reset", getString(R.string.shortcuts_customize_action_reset),
+                null, null, null, null));
+
+        com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
+                com.fadcam.ui.picker.PickerBottomSheetFragment.newInstance(
+                        getString(R.string.shortcuts_customize_title), items, null, resultKey,
+                        getString(R.string.quick_tile_customize_sheet_desc));
+        if (sheet.getArguments() != null) {
+            sheet.getArguments().putBoolean(
+                    com.fadcam.ui.picker.PickerBottomSheetFragment.ARG_HIDE_CHECK, true);
+        }
+        sheet.show(getParentFragmentManager(), "customize_tile_" + spec.id);
+    }
+
+    private void promptRenameTile(TileSpec spec) {
+        String current = QuickTilesManager.getCustomLabel(requireContext(), spec.id);
+        String defaultLabel = getString(spec.titleRes);
+        InputActionBottomSheetFragment sheet = InputActionBottomSheetFragment.newInput(
+                getString(R.string.quick_tile_rename_dialog_title),
+                current != null ? current : defaultLabel,
+                defaultLabel,
+                getString(R.string.shortcuts_rename_action_title),
+                getString(R.string.shortcuts_rename_action_subtitle),
+                R.drawable.ic_edit_cut,
+                getString(R.string.quick_tile_rename_helper) + "\n" + getString(spec.descRes));
+
+        sheet.setCallbacks(new InputActionBottomSheetFragment.Callbacks() {
+            @Override
+            public void onInputConfirmed(String input) {
+                QuickTilesManager.setCustomLabel(requireContext(), spec.id,
+                        (input != null && !input.trim().isEmpty()) ? input.trim() : null);
+                refreshTileRows();
+                sheet.dismiss();
+            }
+
+            @Override
+            public void onResetConfirmed() {
+            }
+
+            @Override
+            public void onImportConfirmed(JSONObject json) {
+            }
+        });
+        sheet.show(getParentFragmentManager(), "rename_tile_" + spec.id);
+    }
+
+    private String tileSubtitleSummary(TileSpec spec) {
+        String custom = QuickTilesManager.getCustomSubtitle(requireContext(), spec.id);
+        if (custom != null) {
+            return custom.isEmpty()
+                    ? getString(R.string.quick_tile_subtitle_none) : custom;
+        }
+        if (spec.defaultSubtitleRes != 0) {
+            return getString(spec.defaultSubtitleRes);
+        }
+        return getString(R.string.quick_tile_subtitle_none);
+    }
+
+    private void promptRenameTileSubtitle(TileSpec spec) {
+        String defaultText = spec.defaultSubtitleRes != 0
+                ? getString(spec.defaultSubtitleRes) : "";
+        String custom = QuickTilesManager.getCustomSubtitle(requireContext(), spec.id);
+        String initial = custom != null ? custom : defaultText;
+        InputActionBottomSheetFragment sheet = InputActionBottomSheetFragment.newInput(
+                getString(R.string.quick_tile_subtitle_dialog_title),
+                initial,
+                defaultText,
+                getString(R.string.quick_tile_subtitle_action_title),
+                getString(R.string.quick_tile_subtitle_action_subtitle),
+                R.drawable.ic_edit_cut,
+                getString(R.string.quick_tile_subtitle_helper) + "\n" + getString(spec.descRes));
+
+        sheet.setCallbacks(new InputActionBottomSheetFragment.Callbacks() {
+            @Override
+            public void onInputConfirmed(String input) {
+                String trimmed = input != null ? input.trim() : "";
+                if (trimmed.isEmpty()) {
+                    // Stored empty marker = explicitly hide the SystemUI subtitle row.
+                    QuickTilesManager.setCustomSubtitle(requireContext(), spec.id, "");
+                } else if (!defaultText.isEmpty() && trimmed.equals(defaultText)) {
+                    // Typing the default back restores the service's own default subtitle.
+                    QuickTilesManager.clearCustomSubtitle(requireContext(), spec.id);
+                } else {
+                    QuickTilesManager.setCustomSubtitle(requireContext(), spec.id, trimmed);
+                }
+                refreshTileRows();
+                sheet.dismiss();
+            }
+
+            @Override
+            public void onResetConfirmed() {
+            }
+
+            @Override
+            public void onImportConfirmed(JSONObject json) {
+            }
+        });
+        sheet.show(getParentFragmentManager(), "subtitle_tile_" + spec.id);
+    }
+
+    private void showChangeTileIconSourceSheet(TileSpec spec) {
+        final String resultKey = "picker_result_tile_icon_source_" + spec.id;
+        getParentFragmentManager().setFragmentResultListener(resultKey, this, (k, b) -> {
+            if (b.containsKey(com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID)) {
+                String sel = b.getString(
+                        com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID);
+                if ("from_app_icons".equals(sel)) {
+                    ShortcutIconGridBottomSheet sheet = new ShortcutIconGridBottomSheet(iconResId -> {
+                        if (QuickTilesManager.setCustomIconFromResId(
+                                requireContext(), spec.id, iconResId)) {
+                            refreshTileRows();
+                        }
+                    }, R.string.quick_tile_choose_icon_title, R.string.quick_tile_choose_icon_desc);
+                    sheet.show(getParentFragmentManager(), "tile_icon_grid_" + spec.id);
+                } else if ("from_gallery".equals(sel)) {
+                    pendingIconShortcutId = spec.id;
+                    pendingIconIsTile = true;
+                    if (imagePickerLauncher != null) {
+                        // Tiles are monochrome masks, so offer only PNG (transparent icons).
+                        imagePickerLauncher.launch(new String[] { "image/png" });
+                    }
+                }
+            }
+        });
+
+        java.util.ArrayList<com.fadcam.ui.picker.OptionItem> items = new java.util.ArrayList<>();
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "from_app_icons", getString(R.string.shortcuts_choose_from_app_icons),
+                null, null, R.drawable.ic_theme, null));
+        items.add(new com.fadcam.ui.picker.OptionItem(
+                "from_gallery", getString(R.string.shortcuts_choose_from_gallery),
+                null, null, R.drawable.ic_open_in_new, null));
+        com.fadcam.ui.picker.PickerBottomSheetFragment sheet =
+                com.fadcam.ui.picker.PickerBottomSheetFragment.newInstance(
+                        getString(R.string.quick_tile_choose_icon_title), items, null, resultKey,
+                        getString(R.string.quick_tile_choose_icon_desc));
+        if (sheet.getArguments() != null) {
+            sheet.getArguments().putBoolean(
+                    com.fadcam.ui.picker.PickerBottomSheetFragment.ARG_HIDE_CHECK, true);
+        }
+        sheet.show(getParentFragmentManager(), "tile_icon_source_" + spec.id);
+    }
+
+    private void refreshTileRows() {
+        bindTileRows(getView());
+    }
+
     private void refreshShortcutRows() {
         View view = getView();
         if (view == null)
@@ -567,31 +921,41 @@ public class ShortcutsSettingsFragment extends Fragment {
         ShortcutsPreferences sp = new ShortcutsPreferences(requireContext());
         int res = sp.getCustomIconRes(shortcutId);
         if (res != 0) {
-            imageView.setImageResource(res);
+            ShortcutIconUtils.setRoundedIcon(requireContext(), imageView, res, null);
             return;
         }
         String path = sp.getCustomIconPath(shortcutId);
         if (path != null) {
             android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeFile(path);
             if (bmp != null) {
-                imageView.setImageBitmap(bmp);
+                ShortcutIconUtils.setRoundedBitmap(requireContext(), imageView, bmp);
                 return;
             }
         }
-        imageView.setImageResource(defaultIconRes);
+        ShortcutIconUtils.setRoundedIcon(requireContext(), imageView, defaultIconRes, null);
     }
 
     private ActivityResultLauncher<String[]> imagePickerLauncher;
     private String pendingIconShortcutId;
+    private boolean pendingIconIsTile;
 
     private void initImagePicker() {
         imagePickerLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
             if (uri == null || pendingIconShortcutId == null)
                 return;
+            String targetId = pendingIconShortcutId;
+            boolean isTile = pendingIconIsTile;
+            pendingIconShortcutId = null;
+            pendingIconIsTile = false;
+            if (isTile) {
+                boolean ok = com.fadcam.shortcuts.QuickTilesManager
+                        .setCustomIconFromUri(requireContext(), targetId, uri);
+                if (ok) refreshTileRows();
+                return;
+            }
             // Persist a copy into app storage via ShortcutsPreferences
             ShortcutsManager sm = new ShortcutsManager(requireContext());
-            boolean ok = sm.setCustomIconFromUri(pendingIconShortcutId, uri);
-            pendingIconShortcutId = null;
+            boolean ok = sm.setCustomIconFromUri(targetId, uri);
             if (ok) {
                 sm.publishAllDynamic();
                 refreshShortcutRows();

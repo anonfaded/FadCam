@@ -35,9 +35,18 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
 
     private OnShortcutIconSelectedListener listener;
     private SharedPreferencesManager spm;
+    private final int titleRes;
+    private final int descriptionRes;
 
     public ShortcutIconGridBottomSheet(OnShortcutIconSelectedListener listener) {
+        this(listener, 0, 0);
+    }
+
+    public ShortcutIconGridBottomSheet(OnShortcutIconSelectedListener listener,
+                                       int titleRes, int descriptionRes) {
         this.listener = listener;
+        this.titleRes = titleRes;
+        this.descriptionRes = descriptionRes;
     }
 
     @Nullable
@@ -56,9 +65,13 @@ public class ShortcutIconGridBottomSheet extends BottomSheetDialogFragment {
 
         // Title and description for shortcut icon selection
         TextView titleTextView = view.findViewById(R.id.bottom_sheet_title);
-        if (titleTextView != null) titleTextView.setText(R.string.shortcuts_choose_icon_title);
+        if (titleTextView != null) {
+            titleTextView.setText(titleRes != 0 ? titleRes : R.string.shortcuts_choose_icon_title);
+        }
         TextView desc = view.findViewById(R.id.tv_icon_description);
-        if (desc != null) desc.setText(R.string.shortcuts_choose_icon_desc);
+        if (desc != null) {
+            desc.setText(descriptionRes != 0 ? descriptionRes : R.string.shortcuts_choose_icon_desc);
+        }
 
         // We reuse AppIconAdapter but ignore names and radio checks, just handle click
     String[] iconNames = {

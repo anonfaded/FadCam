@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/viewer_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/fadMediaCanvas">
@@ -10,6 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:controller_layout_id="@layout/exo_styled_player_control_view"
+        app:surface_type="texture_view"
         app:use_controller="true"
         app:show_timeout="3000"
         app:show_buffering="when_playing"

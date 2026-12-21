@@ -4,6 +4,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.animation.AccelerateInterpolator;
@@ -13,6 +14,7 @@ import android.widget.ImageView;
 import android.widget.Toast;
 import android.graphics.Color;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -70,10 +72,23 @@ public class ImageViewerActivity extends AppCompatActivity {
 
     /** De-duplicates the Tab Lock prompt while the image is resumed. */
     private boolean tabLockPromptShowing;
+    private boolean transitionPostponed;
+    private boolean transitionStarted;
+    @Nullable private ZoomableImageView imageView;
+    @Nullable private ViewerSwipeBack viewerSwipeBack;
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (viewerSwipeBack != null && viewerSwipeBack.handle(ev)) {
+            return true;
+        }
+        return super.dispatchTouchEvent(ev);
+    }
 
     @Override
     protected void onResume() {
         super.onResume();
+        com.fadcam.ui.utils.ImmersiveMode.applyViewer(this);
         // Photos and extracted frames belong to the Records area. If the viewer
         // survived in the task while the app session re-locked, hide it until the
         // credential is verified. Cancelling closes the viewer.
@@ -87,7 +102,7 @@ public class ImageViewerActivity extends AppCompatActivity {
                 },
                 () -> {
                     tabLockPromptShowing = false;
-                    finish();
+                    finishViewerWithReturnTransition();
                 })
                 .show();
     }
@@ -95,24 +110,46 @@ public class ImageViewerActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         com.fadcam.theme.FadCamThemeRegistry.apply(this);
+        MediaTransition.requestActivityTransitions(this);
         super.onCreate(savedInstanceState);
+        com.fadcam.ui.utils.ImmersiveDialogs.install(this);
+        MediaTransition.installViewerTransitions(this);
         enableEdgeToEdge();
         setContentView(R.layout.activity_image_viewer);
+        MediaTransition.applyTransitionName(this);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finishViewerWithReturnTransition();
+            }
+        });
 
         ImageView back = findViewById(R.id.imageViewerBack);
         ImageView more = findViewById(R.id.imageViewerMore);
         ImageView actions = findViewById(R.id.imageViewerActions);
-        ZoomableImageView imageView = findViewById(R.id.imageViewerImage);
+        imageView = findViewById(R.id.imageViewerImage);
         TextView metaView = findViewById(R.id.imageViewerMeta);
         topDock = findViewById(R.id.imageViewerTopDock);
         bottomDock = findViewById(R.id.imageViewerBottomDock);
         applySystemInsets();
         if (back != null) {
-            back.setOnClickListener(v -> finish());
+            back.setOnClickListener(v -> finishViewerWithReturnTransition());
         }
         if (imageView != null) {
             imageView.setOnSingleTapListener(this::toggleOverlay);
         }
+        viewerSwipeBack = new ViewerSwipeBack(this, new ViewerSwipeBack.Host() {
+            @Override
+            public boolean canSwipeBack() {
+                return !isFinishing() && !isDestroyed()
+                        && (imageView == null || !imageView.isZoomed());
+            }
+
+            @Override
+            public void onSwipeBack() {
+                finishViewerWithReturnTransition();
+            }
+        });
 
         Uri uri = getIntent() != null ? getIntent().getData() : null;
         if (uri == null) {
@@ -140,6 +177,7 @@ public class ImageViewerActivity extends AppCompatActivity {
             actions.setOnClickListener(v -> showContentActions(v, uri));
         }
 
+        postponeEnterForSharedMedia();
         Glide.with(this)
                 .load(uri)
                 .error(R.drawable.ic_video_placeholder)
@@ -147,15 +185,56 @@ public class ImageViewerActivity extends AppCompatActivity {
                     @Override
                     public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<android.graphics.drawable.Drawable> target, boolean isFirstResource) {
                         Toast.makeText(ImageViewerActivity.this, R.string.photo_capture_failed, Toast.LENGTH_SHORT).show();
+                        scheduleStartPostponedTransition();
                         return false;
                     }
 
                     @Override
                     public boolean onResourceReady(android.graphics.drawable.Drawable resource, Object model, Target<android.graphics.drawable.Drawable> target, com.bumptech.glide.load.DataSource dataSource, boolean isFirstResource) {
+                        // Let Glide apply the decoded drawable first so the first transition
+                        // frame already has the photo instead of an empty canvas.
+                        scheduleStartPostponedTransition();
                         return false;
                     }
                 })
                 .into(imageView);
+    }
+
+    /** Delays the enter transform until the photo is decoded so the morph never lands on a blank canvas. */
+    private void postponeEnterForSharedMedia() {
+        if (!MediaTransition.hasSharedTransition(getIntent())) return;
+        try {
+            transitionPostponed = true;
+            supportPostponeEnterTransition();
+            View decor = getWindow() != null ? getWindow().getDecorView() : null;
+            if (decor != null) {
+                decor.postDelayed(this::startPostponedTransitionNow, 1000L);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void scheduleStartPostponedTransition() {
+        android.view.View decor = getWindow() != null ? getWindow().getDecorView() : null;
+        if (decor != null) {
+            decor.post(this::startPostponedTransitionNow);
+        } else {
+            startPostponedTransitionNow();
+        }
+    }
+
+    private void startPostponedTransitionNow() {
+        if (!transitionPostponed || transitionStarted) return;
+        transitionStarted = true;
+        try {
+            supportStartPostponedEnterTransition();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void finishViewerWithReturnTransition() {
+        startPostponedTransitionNow();
+        MediaTransition.finishWithReturnTransition(this);
     }
 
     /**
@@ -332,7 +411,7 @@ public class ImageViewerActivity extends AppCompatActivity {
                         this,
                         actionItem,
                         actionId,
-                        () -> finish(),
+                        () -> finishViewerWithReturnTransition(),
                         () -> showInfoSheet(uri)));
     }
 

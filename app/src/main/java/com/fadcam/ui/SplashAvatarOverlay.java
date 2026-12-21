@@ -109,7 +109,9 @@ public final class SplashAvatarOverlay {
             applyFrame((frameTimeNanos - startNanos) / 1_000_000L);
             if (finished) {
                 motionRunning = false;
-                applyFinalPose();
+                // If Home never became available (e.g. the user switched tabs mid-launch),
+                // never strand the launch scrim: drop it cleanly instead of looping forever.
+                if (target != null) applyFinalPose();
                 land();
             } else {
                 Choreographer.getInstance().postFrameCallback(this);
@@ -188,6 +190,9 @@ public final class SplashAvatarOverlay {
         layer.setLayoutParams(new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+        // Swallow touches while the launch overlay is playing so taps cannot switch
+        // tabs underneath it (which used to hide Home mid-animation and strand the zzz).
+        layer.setClickable(true);
 
         // Flat black scrim as its own view: changing a view's alpha is free,
         // whereas animating a background drawable's alpha invalidates the whole
@@ -379,6 +384,15 @@ public final class SplashAvatarOverlay {
                 + (android.os.SystemClock.uptimeMillis() - attachAtMs)
                 + "ms startScale=" + startScale);
         Choreographer.getInstance().postFrameCallback(frameCallback);
+        // Belt-and-braces: if Choreographer/frames stall for any reason (OEM bug,
+        // backgrounding race), land and remove the overlay instead of leaving the
+        // black scrim and static zzz on screen forever.
+        handler.postDelayed(() -> {
+            if (showing && !landed) {
+                com.fadcam.FLog.d("SplashAvatar", "land: fail-safe timeout");
+                land();
+            }
+        }, 4500L);
     }
 
     private void applyFrame(long elapsedMs) {
@@ -419,6 +433,10 @@ public final class SplashAvatarOverlay {
             avatarRoot.setTranslationX(baseTx);
             avatarRoot.setTranslationY(baseTy);
             setBackgroundAlpha(1f);
+            if (elapsedMs >= GLIDE_END_MS) {
+                // End the frame loop so frameCallback can land and drop the overlay.
+                finished = true;
+            }
             return;
         }
 

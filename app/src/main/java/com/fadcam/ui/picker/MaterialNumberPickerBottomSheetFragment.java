@@ -467,28 +467,11 @@ public class MaterialNumberPickerBottomSheetFragment extends BottomSheetDialogFr
                 if (showPreview) {
                     previewBtn.setVisibility(View.VISIBLE);
                     previewBtn.setOnClickListener(v -> {
-                        int strong;
-                        int soft;
-                        try {
-                            com.fadcam.SharedPreferencesManager prefs =
-                                    com.fadcam.SharedPreferencesManager.getInstance(requireContext());
-                            String preset = prefs.getHapticTorchPreset();
-                            if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_SOFT.equals(preset)) {
-                                strong = 96;
-                                soft = 48;
-                            } else if (com.fadcam.SharedPreferencesManager.HAPTIC_PRESET_STRONG.equals(preset)) {
-                                strong = 255;
-                                soft = 128;
-                            } else {
-                                strong = 192;
-                                soft = 96;
-                            }
-                        } catch (Exception e) {
-                            strong = 192;
-                            soft = 96;
-                        }
-                        com.fadcam.Utils.vibrateTorchPulses(
-                                requireContext(), npMb.getValue(), npGb.getValue(), true, strong, soft);
+                        // Use the shared torch heartbeat amplitudes/durations policy
+                        // and respect master + Buttons & controls (even if the saved
+                        // torch preset is Off while auditioning Custom).
+                        com.fadcam.Utils.vibrateTorchPulsePreview(
+                                requireContext(), npMb.getValue(), npGb.getValue(), true);
                     });
                 } else {
                     previewBtn.setVisibility(View.GONE);
@@ -569,27 +552,8 @@ public class MaterialNumberPickerBottomSheetFragment extends BottomSheetDialogFr
             if (previewBtn != null) {
                 if (showPreview) {
                     previewBtn.setVisibility(View.VISIBLE);
-                    previewBtn.setOnClickListener(v -> {
-                        try {
-                            android.os.Vibrator vibrator = androidx.core.content.ContextCompat.getSystemService(
-                                    requireContext(), android.os.Vibrator.class);
-                            if (vibrator == null || !vibrator.hasVibrator()) {
-                                return;
-                            }
-                            long ms = Math.max(0L, npSingle.getValue());
-                            if (ms > 0L) {
-                                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                                    vibrator.vibrate(android.os.VibrationEffect.createOneShot(
-                                            ms, android.os.VibrationEffect.DEFAULT_AMPLITUDE));
-                                } else {
-                                    @SuppressWarnings("deprecation")
-                                    long msFinal = ms;
-                                    vibrator.vibrate(msFinal);
-                                }
-                            }
-                        } catch (Exception ignored) {
-                        }
-                    });
+                    previewBtn.setOnClickListener(v -> com.fadcam.Utils.vibratePulsePreview(
+                            requireContext(), Math.max(0L, npSingle.getValue())));
                 } else {
                     previewBtn.setVisibility(View.GONE);
                 }
@@ -636,7 +600,8 @@ public class MaterialNumberPickerBottomSheetFragment extends BottomSheetDialogFr
 
     private void tickHaptic() {
         try {
-            if (getView() != null && hapticsEnabled()) {
+            if (getView() != null
+                    && com.fadcam.Utils.hapticsAllowedForPicker(requireContext())) {
                 getView().performHapticFeedback(
                         android.view.HapticFeedbackConstants.CLOCK_TICK);
             }
@@ -646,22 +611,12 @@ public class MaterialNumberPickerBottomSheetFragment extends BottomSheetDialogFr
 
     private void confirmHaptic() {
         try {
-            if (getView() != null && hapticsEnabled()) {
+            if (getView() != null
+                    && com.fadcam.Utils.hapticsAllowedForPicker(requireContext())) {
                 getView().performHapticFeedback(
                         android.view.HapticFeedbackConstants.CONFIRM);
             }
         } catch (Exception ignored) {
-        }
-    }
-
-    /** Whether the app's Haptic feedback + picker haptics toggles are on (default ON). */
-    private boolean hapticsEnabled() {
-        try {
-            com.fadcam.SharedPreferencesManager prefs =
-                    com.fadcam.SharedPreferencesManager.getInstance(requireContext());
-            return prefs.isHapticFeedbackEnabled() && prefs.isHapticPickerEnabled();
-        } catch (Exception e) {
-            return true;
         }
     }
 

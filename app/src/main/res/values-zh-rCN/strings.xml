@@ -386,7 +386,7 @@
     <string name="settings_haptics_no_vibrator">此设备没有振动马达，因此触觉反馈不可用。</string>
     <string name="settings_haptics_reset_confirm_title">重置触觉反馈？</string>
     <string name="settings_haptics_torch_preset_helper">手电筒开启/关闭时的双脉冲——开启时先强后弱，关闭时先弱后强。也可选择自定义脉冲长度。</string>
-    <string name="settings_haptics_torch_custom_footer">每个脉冲的长度。默认：90 和 70 毫秒。</string>
+    <string name="settings_haptics_torch_custom_footer">每个脉冲的长度。默认：55 和 35 毫秒。</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d 毫秒</string>
     <string name="settings_haptics_torch_beat2">第 2 拍（毫秒）</string>
     <string name="settings_haptics_torch_beat1">第 1 拍（毫秒）</string>
@@ -3267,6 +3267,31 @@
 
 <!-- shortcuts_picture_category -->
 <string name="shortcuts_picture_category">拍照</string>
+    <string name="quick_tiles_section_title">快捷设置图块</string>
+    <string name="quick_tiles_section_desc">将 FadCam 控件添加到通知栏。点按图块即可添加，或自定义其名称和图标。</string>
+    <string name="quick_tile_video_title">视频录制</string>
+    <string name="quick_tile_video_desc">从通知栏开始或停止视频录制。双击图块可切换摄像头。</string>
+    <string name="quick_tile_screen_title">屏幕录制</string>
+    <string name="quick_tile_screen_desc">从通知栏开始或停止 FadRec 屏幕录制。</string>
+    <string name="quick_tile_add_action">添加到快捷设置</string>
+    <string name="quick_tile_add_action_subtitle">显示在通知栏中</string>
+    <string name="quick_tile_sheet_helper">Android 会在添加到快捷设置前请求确认。</string>
+    <string name="quick_tile_customize_sheet_desc">为此快捷设置图块设置自定义名称和图标。</string>
+    <string name="quick_tile_rename_dialog_title">重命名图块</string>
+    <string name="quick_tile_rename_helper">提示：留空即可使用图块的默认名称。</string>
+    <string name="quick_tile_choose_icon_title">更改图块图标</string>
+    <string name="quick_tile_choose_icon_desc">为此快捷设置图块选择图标。Android 会将图块图标着色为单色，因此请使用透明背景的 PNG 以获得最清晰的效果。可以从应用图标集中选择，也可以从相册选择图片。</string>
+    <string name="quick_tile_customize_action_subtitle">更改副标题</string>
+    <string name="quick_tile_subtitle_dialog_title">更改图块副标题</string>
+    <string name="quick_tile_subtitle_action_title">副标题</string>
+    <string name="quick_tile_subtitle_action_subtitle">显示在图块名称下方</string>
+    <string name="quick_tile_subtitle_helper">提示：留空以在图块上隐藏副标题。</string>
+    <string name="quick_tile_subtitle_none">无副标题</string>
+    <string name="quick_tile_add_legacy_instructions">从屏幕顶部向下滑动两次，点按“编辑”，然后将 FadCam 图块拖动到快捷设置中。</string>
+    <string name="quick_tile_add_legacy_opened">已打开快捷设置。点按“编辑”，然后将 FadCam 图块拖到合适的位置。</string>
+    <string name="quick_tile_added">图块已添加到快捷设置</string>
+    <string name="quick_tile_already_added">图块已在快捷设置中</string>
+    <string name="quick_tile_add_failed">无法添加图块。请尝试手动编辑快捷设置。</string>
 
 <!-- shortcuts_video_category -->
 <string name="shortcuts_video_category">视频录制</string>
@@ -3803,6 +3828,7 @@
     <string name="mini_apps_qr_scanner_reference">二维码扫描器参考</string>
     <string name="screen_recording_title">屏幕录制</string>
     <string name="qs_tile_fadrec_subtitle">录制屏幕</string>
+    <string name="qs_tile_recording_subtitle">录制视频</string>
     <string name="qs_tile_fadrec_recording">录制中</string>
     <string name="qs_tile_fadrec_paused">已暂停</string>
     <string name="screen_recording_notif_title">FadRec - 屏幕录制</string>

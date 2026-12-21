@@ -1281,7 +1281,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="settings_haptics_no_vibrator">Cet appareil n\'a pas de moteur de vibration, le retour haptique n\'est donc pas disponible.</string>
     <string name="settings_haptics_reset_confirm_title">Réinitialiser les haptiques ?</string>
     <string name="settings_haptics_torch_preset_helper">Double impulsion à l\'allumage/extinction de la lampe — forte d\'abord à l\'allumage, douce d\'abord à l\'extinction. Ou choisissez une durée personnalisée.</string>
-    <string name="settings_haptics_torch_custom_footer">Longueur de chaque impulsion. Par défaut : 90 et 70 ms.</string>
+    <string name="settings_haptics_torch_custom_footer">Longueur de chaque impulsion. Par défaut : 55 et 35 ms.</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d ms</string>
     <string name="settings_haptics_torch_beat2">2e battement (ms)</string>
     <string name="settings_haptics_torch_beat1">1er battement (ms)</string>
@@ -1714,6 +1714,31 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="shortcuts_video_category">Enregistrement vidéo</string>
 
     <string name="shortcuts_picture_category">Image</string>
+    <string name="quick_tiles_section_title">Vignettes Paramètres rapides</string>
+    <string name="quick_tiles_section_desc">Ajoutez des contrôles FadCam à votre volet de notifications. Touchez une vignette pour l\'ajouter ou personnaliser son nom et son icône.</string>
+    <string name="quick_tile_video_title">Enregistrement vidéo</string>
+    <string name="quick_tile_video_desc">Démarrez ou arrêtez l\'enregistrement vidéo depuis le volet. Touchez deux fois la vignette pour changer de caméra.</string>
+    <string name="quick_tile_screen_title">Enregistreur d\'écran</string>
+    <string name="quick_tile_screen_desc">Démarrez ou arrêtez l\'enregistrement d\'écran FadRec depuis le volet.</string>
+    <string name="quick_tile_add_action">Ajouter aux Paramètres rapides</string>
+    <string name="quick_tile_add_action_subtitle">Afficher dans le volet de notifications</string>
+    <string name="quick_tile_sheet_helper">Android demandera confirmation avant de l\'ajouter aux Paramètres rapides.</string>
+    <string name="quick_tile_customize_sheet_desc">Définissez un nom et une icône personnalisés pour cette vignette des Paramètres rapides.</string>
+    <string name="quick_tile_rename_dialog_title">Renommer la vignette</string>
+    <string name="quick_tile_rename_helper">Astuce : Laissez vide pour utiliser le nom par défaut de la vignette.</string>
+    <string name="quick_tile_choose_icon_title">Changer l\'icône de la vignette</string>
+    <string name="quick_tile_choose_icon_desc">Choisissez une icône pour cette vignette des Paramètres rapides. Android teinte les icônes des vignettes d\'une seule couleur : utilisez un PNG à fond transparent pour un rendu plus net. Vous pouvez choisir dans le jeu d\'icônes de l\'application ou une image de votre galerie.</string>
+    <string name="quick_tile_customize_action_subtitle">Modifier le sous-titre</string>
+    <string name="quick_tile_subtitle_dialog_title">Modifier le sous-titre de la vignette</string>
+    <string name="quick_tile_subtitle_action_title">Sous-titre</string>
+    <string name="quick_tile_subtitle_action_subtitle">Affiché sous le nom de la vignette</string>
+    <string name="quick_tile_subtitle_helper">Astuce : Laissez vide pour masquer le sous-titre de la vignette.</string>
+    <string name="quick_tile_subtitle_none">Aucun sous-titre</string>
+    <string name="quick_tile_add_legacy_instructions">Balayez deux fois vers le bas depuis le haut de l\'écran, touchez Modifier, puis faites glisser la vignette FadCam dans vos Paramètres rapides.</string>
+    <string name="quick_tile_add_legacy_opened">Paramètres rapides ouverts. Touchez Modifier, puis faites glisser la vignette FadCam à sa place.</string>
+    <string name="quick_tile_added">Vignette ajoutée aux Paramètres rapides</string>
+    <string name="quick_tile_already_added">La vignette est déjà dans les Paramètres rapides</string>
+    <string name="quick_tile_add_failed">Impossible d\'ajouter la vignette. Modifiez manuellement les Paramètres rapides.</string>
 
     <string name="preview_quick_actions_title">Actions rapides de l\'aperçu</string>
 
@@ -3612,6 +3637,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
 <string name="screen_recording_title">Enregistrement d\'écran</string>
 <string name="qs_tile_fadrec_subtitle">Enregistrer l\'écran</string>
+    <string name="qs_tile_recording_subtitle">Enregistrer une vidéo</string>
 <string name="qs_tile_fadrec_recording">Enregistrement</string>
 <string name="qs_tile_fadrec_paused">En pause</string>
 

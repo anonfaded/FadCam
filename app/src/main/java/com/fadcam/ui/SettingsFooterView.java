@@ -67,7 +67,16 @@ public class SettingsFooterView extends AppCompatTextView {
         int surface = variant == VARIANT_BOTTOM_SHEET
                 ? FadCamThemeRegistry.bottomSheetFooterSurface(getContext())
                 : FadCamThemeRegistry.settingsCardFooterSurface(getContext());
-        setBackgroundColor(surface);
+        // Draw the bottom rounding on the footer itself instead of relying only on the
+        // parent card's clipToOutline: some OEM renderers (notably TECNO/Unisoc Android 11)
+        // ignore outline clipping and otherwise leave this band as a square rectangle.
+        float radius = getResources().getDimension(R.dimen.fad_corner_radius);
+        android.graphics.drawable.GradientDrawable footerBg =
+                new android.graphics.drawable.GradientDrawable();
+        footerBg.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        footerBg.setColor(surface);
+        footerBg.setCornerRadii(new float[] { 0f, 0f, 0f, 0f, radius, radius, radius, radius });
+        setBackground(footerBg);
         setPaddingRelative(dp(16), dp(12), dp(16), dp(12));
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         // 12sp text with 3dp of extra leading lands at roughly 17.5sp per line.

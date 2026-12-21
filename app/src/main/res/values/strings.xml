@@ -691,7 +691,7 @@
     <string name="settings_haptics_no_vibrator">This device does not have a vibration motor, so haptic feedback is not available.</string>
     <string name="settings_haptics_reset_confirm_title">Reset haptics?</string>
     <string name="settings_haptics_torch_preset_helper">Double pulse when the torch turns on or off — strong first when turning on, soft first when turning off. Or pick a custom pulse length.</string>
-    <string name="settings_haptics_torch_custom_footer">Length of each beat. Defaults: 90 ms and 70 ms.</string>
+    <string name="settings_haptics_torch_custom_footer">Length of each beat. Defaults: 55 ms and 35 ms.</string>
     <string name="settings_haptics_torch_custom_value">%1$d ms · %2$d ms</string>
     <string name="settings_haptics_torch_beat2">2nd beat (ms)</string>
     <string name="settings_haptics_torch_beat1">1st beat (ms)</string>
@@ -995,6 +995,33 @@
     <string name="screenshot_accessibility_service_desc">Captures a screenshot for the FadRec shortcut and saves it in FadCam/FadShot.</string>
     <string name="shortcuts_video_category">Video Recording</string>
     <string name="shortcuts_picture_category">Picture</string>
+    <string name="quick_tiles_section_title">Quick Settings tiles</string>
+    <string name="quick_tiles_section_desc">Add FadCam controls to your notification shade. Tap a tile to add it or customize its name and icon.</string>
+    <string name="quick_tile_video_title">Video Recording</string>
+    <string name="quick_tile_video_desc">Start or stop video recording from the shade. Double-tap the tile to switch cameras.</string>
+    <string name="quick_tile_screen_title">Screen Recorder</string>
+    <string name="quick_tile_screen_desc">Start or stop FadRec screen recording from the shade.</string>
+    <string name="quick_tile_badge_video" translatable="false">Rec</string>
+    <string name="quick_tile_badge_screen" translatable="false">FadRec</string>
+    <string name="quick_tile_add_action">Add to Quick Settings</string>
+    <string name="quick_tile_add_action_subtitle">Show in the notification shade</string>
+    <string name="quick_tile_sheet_helper">Android will ask before adding it to Quick Settings.</string>
+    <string name="quick_tile_customize_sheet_desc">Set a custom name and icon for this Quick Settings tile.</string>
+    <string name="quick_tile_rename_dialog_title">Rename tile</string>
+    <string name="quick_tile_rename_helper">Tip: Leave empty to use the default tile name.</string>
+    <string name="quick_tile_choose_icon_title">Change tile icon</string>
+    <string name="quick_tile_choose_icon_desc">Pick an icon for this Quick Settings tile. Android tints tile icons to one color, so use a PNG with a transparent background for the clearest result. You can choose from the app\'s icon set or select an image from your gallery.</string>
+    <string name="quick_tile_customize_action_subtitle">Change subtitle</string>
+    <string name="quick_tile_subtitle_dialog_title">Change tile subtitle</string>
+    <string name="quick_tile_subtitle_action_title">Subtitle</string>
+    <string name="quick_tile_subtitle_action_subtitle">Shown below the tile name</string>
+    <string name="quick_tile_subtitle_helper">Tip: Leave empty to hide the subtitle on the tile.</string>
+    <string name="quick_tile_subtitle_none">No subtitle</string>
+    <string name="quick_tile_add_legacy_instructions">Swipe down from the top of the screen twice, tap Edit, then drag the FadCam tile into your Quick Settings.</string>
+    <string name="quick_tile_add_legacy_opened">Quick Settings opened. Tap Edit, then drag the FadCam tile into place.</string>
+    <string name="quick_tile_added">Tile added to Quick Settings</string>
+    <string name="quick_tile_already_added">Tile is already in Quick Settings</string>
+    <string name="quick_tile_add_failed">Couldn\'t add the tile. Try editing Quick Settings manually.</string>
     <string name="preview_quick_actions_title">Preview quick actions</string>
     <string name="preview_quick_actions_sub">Show FadShot and Fullscreen icons even when recording is idle.</string>
     <string name="grid_lines_title">Grid Lines</string>
@@ -2480,6 +2507,7 @@
     <!-- Screen Recording -->
     <string name="screen_recording_title">Screen Recording</string>
     <string name="qs_tile_fadrec_subtitle">Record screen</string>
+    <string name="qs_tile_recording_subtitle">Record video</string>
     <string name="qs_tile_fadrec_recording">Recording</string>
     <string name="qs_tile_fadrec_paused">Paused</string>
     <string name="qs_tile_fadrec_label" translatable="false">FadRec</string>

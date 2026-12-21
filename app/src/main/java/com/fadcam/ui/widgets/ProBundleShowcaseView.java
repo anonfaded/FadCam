@@ -908,16 +908,25 @@ public class ProBundleShowcaseView extends FrameLayout {
         return Character.isLetterOrDigit(c) || c == '\'';
     }
 
+    private void gatedHaptic(int constant) {
+        try {
+            if (com.fadcam.Utils.hapticsAllowedForUi(getContext())) {
+                performHapticFeedback(constant);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
     private void hapticKey() {
-        performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+        gatedHaptic(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
     }
 
     private void hapticTap() {
-        performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
+        gatedHaptic(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
     }
 
     private void hapticLong() {
-        performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+        gatedHaptic(android.view.HapticFeedbackConstants.LONG_PRESS);
     }
 
     private void openAppPreview(int app) {

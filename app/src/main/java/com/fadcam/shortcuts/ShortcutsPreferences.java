@@ -117,7 +117,26 @@ public class ShortcutsPreferences {
     public void reset(@NonNull String shortcutId) {
         clearCustomLabel(shortcutId);
         clearCustomIcon(shortcutId);
-    clearCustomIconRes(shortcutId);
+        clearCustomIconRes(shortcutId);
+        clearCustomSubtitle(shortcutId);
+    }
+
+    /**
+     * Tile subtitle customization tri-state:
+     * absent key = service default, empty string = subtitle explicitly hidden, otherwise text.
+     */
+    public void setCustomSubtitle(@NonNull String shortcutId, @NonNull String subtitle) {
+        sp.edit().putString(keySubtitle(shortcutId), subtitle).apply();
+    }
+
+    @Nullable
+    public String getCustomSubtitle(@NonNull String shortcutId) {
+        String key = keySubtitle(shortcutId);
+        return sp.contains(key) ? sp.getString(key, "") : null;
+    }
+
+    public void clearCustomSubtitle(@NonNull String shortcutId) {
+        sp.edit().remove(keySubtitle(shortcutId)).apply();
     }
 
     private File getIconsDir() {
@@ -130,6 +149,7 @@ public class ShortcutsPreferences {
     private static String keyLabel(String id) { return "label_" + id; }
     private static String keyIcon(String id) { return "icon_" + id; }
     private static String keyIconRes(String id) { return "iconRes_" + id; }
+    private static String keySubtitle(String id) { return "subtitle_" + id; }
     private static String fileName(String id) { return id + ".png"; }
 
     private static Bitmap toSquare(Bitmap src) {

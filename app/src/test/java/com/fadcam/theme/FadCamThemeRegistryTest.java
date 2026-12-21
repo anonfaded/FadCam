@@ -345,7 +345,7 @@ public class FadCamThemeRegistryTest {
     }
 
     @Test
-    public void faditorHeaderKeepsOriginalDarkGreyForEveryTheme() {
+    public void faditorHeaderKeepsIntentionalDarkEditorSurfaceForEveryTheme() {
         Application app = RuntimeEnvironment.getApplication();
         for (FadCamTheme theme : FadCamTheme.values()) {
             Context context = new ContextThemeWrapper(app, theme.styleRes());
@@ -355,7 +355,7 @@ public class FadCamThemeRegistryTest {
             ColorStateList fill = ((GradientDrawable) header).getColor();
             assertNotNull(fill);
             assertEquals(theme.id() + " faditor header fill",
-                    0xFF181A1B, fill.getDefaultColor());
+                    context.getColor(R.color.faditor_header_surface), fill.getDefaultColor());
         }
     }
 

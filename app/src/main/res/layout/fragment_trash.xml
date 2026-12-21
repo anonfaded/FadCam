@@ -9,16 +9,17 @@
     tools:context=".ui.TrashFragment">
 
     <!-- Fixed Header -->
-    <LinearLayout
+    <com.fadcam.ui.widgets.TabHeaderLayout
         android:id="@+id/header_bar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:minHeight="@dimen/app_header_content_height"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="12dp"
+        android:paddingTop="0dp"
+        android:paddingBottom="0dp"
         android:background="@drawable/header_bar_solid_bg"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -142,7 +143,7 @@
                     android:visibility="invisible" />
             </FrameLayout>
         </FrameLayout>
-    </LinearLayout>
+    </com.fadcam.ui.widgets.TabHeaderLayout>
 
     <LinearLayout
         android:id="@+id/trash_filter_scroll"

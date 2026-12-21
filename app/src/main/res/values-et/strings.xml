@@ -631,7 +631,7 @@
     <string name="settings_haptics_no_vibrator">Sellel seadmel puudub vibratsioonimootor, seega haptiline tagasiside pole saadaval.</string>
     <string name="settings_haptics_reset_confirm_title">Lähtestada haptika?</string>
     <string name="settings_haptics_torch_preset_helper">Topeltimpulss taskulambi sisse-/väljalülitamisel — sisselülitamisel esmalt tugev, väljalülitamisel esmalt pehme. Või valige oma impulsi pikkus.</string>
-    <string name="settings_haptics_torch_custom_footer">Iga impulsi pikkus. Vaikimisi: 90 ja 70 ms.</string>
+    <string name="settings_haptics_torch_custom_footer">Iga impulsi pikkus. Vaikimisi: 55 ja 35 ms.</string>
     <string name="settings_haptics_torch_custom_value">%1$d · %2$d ms</string>
     <string name="settings_haptics_torch_beat2">2. impulss (ms)</string>
     <string name="settings_haptics_torch_beat1">1. impulss (ms)</string>
@@ -880,6 +880,31 @@
     <string name="screenshot_accessibility_service_desc">Jäädvustab ekraanipildi FadRec otsetee jaoks ja salvestab selle FadCam/FadShot kausta.</string>
     <string name="shortcuts_video_category">Video salvestamine</string>
     <string name="shortcuts_picture_category">Pilt</string>
+    <string name="quick_tiles_section_title">Kiirvalikute paanid</string>
+    <string name="quick_tiles_section_desc">Lisa FadCami juhtnupud teavitusalale. Puuduta paani lisamiseks või nime ja ikooni kohandamiseks.</string>
+    <string name="quick_tile_video_title">Video salvestamine</string>
+    <string name="quick_tile_video_desc">Alusta või lõpeta video salvestamine teavitusala kaudu. Topeltpuuduta paani kaamera vahetamiseks.</string>
+    <string name="quick_tile_screen_title">Ekraanilindistaja</string>
+    <string name="quick_tile_screen_desc">Alusta või lõpeta FadReci ekraanisalvestus teavitusala kaudu.</string>
+    <string name="quick_tile_add_action">Lisa kiirvalikutesse</string>
+    <string name="quick_tile_add_action_subtitle">Näita teavitusalal</string>
+    <string name="quick_tile_sheet_helper">Android küsib enne kiirvalikutesse lisamist kinnitust.</string>
+    <string name="quick_tile_customize_sheet_desc">Määra sellele kiirvalikute paanile kohandatud nimi ja ikoon.</string>
+    <string name="quick_tile_rename_dialog_title">Nimeta paan ümber</string>
+    <string name="quick_tile_rename_helper">Vihje: jäta tühjaks, et kasutada paani vaikenime.</string>
+    <string name="quick_tile_choose_icon_title">Muuda paani ikooni</string>
+    <string name="quick_tile_choose_icon_desc">Vali sellele kiirvalikute paanile ikoon. Android värvib paanide ikoonid ühevärviliseks, seega kasuta selgeima tulemuse jaoks läbipaistva taustaga PNG-d. Vali rakenduse ikoonikogumikust või galeriist.</string>
+    <string name="quick_tile_customize_action_subtitle">Muuda alapealkirja</string>
+    <string name="quick_tile_subtitle_dialog_title">Muuda paani alapealkirja</string>
+    <string name="quick_tile_subtitle_action_title">Alapealkiri</string>
+    <string name="quick_tile_subtitle_action_subtitle">Kuvatakse paani nime all</string>
+    <string name="quick_tile_subtitle_helper">Vihje: jäta tühjaks, et paani alapealkiri peita.</string>
+    <string name="quick_tile_subtitle_none">Alapealkirja pole</string>
+    <string name="quick_tile_add_legacy_instructions">Pühki ekraani ülaosast kaks korda alla, puuduta Muuda ja lohista FadCami paan kiirvalikutesse.</string>
+    <string name="quick_tile_add_legacy_opened">Kiirvalikud avati. Puuduta Muuda ja lohista FadCami paan oma kohale.</string>
+    <string name="quick_tile_added">Paan lisati kiirvalikutesse</string>
+    <string name="quick_tile_already_added">Paan on juba kiirvalikutes</string>
+    <string name="quick_tile_add_failed">Paan ei saanud lisada. Proovi kiirvalikuid käsitsi muuta.</string>
     <string name="preview_quick_actions_title">Eelvaate kiirtoimingud</string>
     <string name="preview_quick_actions_sub">Kuva FadShot ja täisekraani ikoonid isegi siis, kui salvestamine on ootel.</string>
     <string name="grid_lines_title">Ruudustiku jooned</string>
@@ -1968,6 +1993,7 @@
 
     <string name="screen_recording_title">Ekraanisalvestus</string>
     <string name="qs_tile_fadrec_subtitle">Salvesta ekraan</string>
+    <string name="qs_tile_recording_subtitle">Salvesta video</string>
     <string name="qs_tile_fadrec_recording">Salvestamine</string>
     <string name="qs_tile_fadrec_paused">Peatatud</string>
 

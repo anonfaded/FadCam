@@ -5,7 +5,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -18,6 +17,7 @@ import com.fadcam.R;
 import com.fadcam.SharedPreferencesManager;
 import com.fadcam.fadrec.ScreenRecordingState;
 import com.fadcam.fadrec.ui.TransparentPermissionActivity;
+import com.fadcam.shortcuts.QuickTilesManager;
 import com.fadcam.utils.ServiceUtils;
 
 /**
@@ -233,35 +233,38 @@ private void registerStateReceiver() {
         boolean paused = active && state == ScreenRecordingState.PAUSED;
         FLog.d(TAG, "refreshTile - screen recording active: " + active + ", state: " + state);
 
+        // Apply the user's custom tile name/icon (or FadRec defaults) in every state.
+        QuickTilesManager.applyTileAppearance(this, tile,
+                QuickTilesManager.ID_SCREEN_RECORDING_TILE,
+                getString(R.string.qs_tile_fadrec_label),
+                R.drawable.screen_recorder);
+
+        CharSequence defaultSubtitle;
         if (active) {
             tile.setState(Tile.STATE_ACTIVE);
             // Brand title plus a state subtitle: "FadRec / Recording"
-            tile.setLabel(getString(R.string.qs_tile_fadrec_label));
             tile.setContentDescription(getString(R.string.fadrec_stop_screen_recording));
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                tile.setSubtitle(getString(paused
-                        ? R.string.qs_tile_fadrec_paused
-                        : R.string.qs_tile_fadrec_recording));
-            }
+            defaultSubtitle = getString(paused
+                    ? R.string.qs_tile_fadrec_paused
+                    : R.string.qs_tile_fadrec_recording);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 tile.setStateDescription(getString(paused
                         ? R.string.fadrec_screen_recording_paused
                         : R.string.fadrec_screen_recording_started));
             }
-            tile.setIcon(Icon.createWithResource(this, R.drawable.screen_recorder));
         } else {
             tile.setState(Tile.STATE_INACTIVE);
             // Brand title plus the action, so the tile reads "FadRec / Record screen".
-            tile.setLabel(getString(R.string.qs_tile_fadrec_label));
             tile.setContentDescription(getString(R.string.qs_tile_fadrec_subtitle));
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                tile.setSubtitle(getString(R.string.qs_tile_fadrec_subtitle));
-            }
+            defaultSubtitle = getString(R.string.qs_tile_fadrec_subtitle);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 tile.setStateDescription(getString(R.string.fadrec_ready_to_record));
             }
-            tile.setIcon(Icon.createWithResource(this, R.drawable.screen_recorder));
         }
+        // User subtitle (if any) wins; an explicitly cleared subtitle is passed as null
+        // rather than an empty string so SystemUI removes the subtitle row entirely.
+        QuickTilesManager.applyTileSubtitle(this, tile,
+                QuickTilesManager.ID_SCREEN_RECORDING_TILE, defaultSubtitle);
         tile.updateTile();
     }
 
