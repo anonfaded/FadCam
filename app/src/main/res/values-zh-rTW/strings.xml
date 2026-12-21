@@ -2,7 +2,7 @@
     <string name="app_icon_description">為 App 選擇圖示與名稱，這會改變它在主畫面上的顯示方式。</string>
     <string name="check_for_updates">檢查更新</string>
     <string name="accessibility_thumbnail_progress">已觀看 %1$d%%</string>
-    <string name="fadsec_info">FadCam 是 FadSec Lab 系列的一員。如需更多資訊，請點選下方的「檢視原始碼」。</string>
+    <string name="fadsec_info">FadCam 是 FadSec Lab 系列的一員。如需更多資訊，請輕觸下方的「檢視原始碼」。</string>
     <string name="app_description">
         <![CDATA[
     FadCam 是一款無廣告、開放原始碼的錄影 App，重視隱私，不追蹤也不蒐集任何資料。僅透過 GitHub 及 README 中列出的官方連結提供。
@@ -205,23 +205,23 @@
     <string name="home_clock_display_islamic_desc">顯示時間與西曆及伊斯蘭曆日期列</string>
     <string name="home_clock_color_option">時鐘顏色</string>
     <string name="home_clock_color_option_desc">選擇時鐘卡片使用的強調色／背景色</string>
-    <string name="home_clock_color_helper">從主畫面調色盤中選擇時鐘卡片顏色。</string>
+    <string name="home_clock_color_helper">從首頁調色盤中選擇時鐘卡片顏色。</string>
     <string name="home_clock_color_choice_desc">時鐘顏色 %1$s</string>
     <string name="home_clock_hour_format_option">小時制</string>
     <string name="home_clock_hour_format_option_desc">選擇時鐘使用 12 小時制或 24 小時制</string>
-    <string name="home_clock_hour_format_helper">選擇主畫面時鐘使用的小時制。</string>
+    <string name="home_clock_hour_format_helper">選擇首頁時鐘使用的小時制。</string>
     <string name="home_clock_hour_format_12">12 小時制（預設）</string>
     <string name="home_clock_hour_format_12_desc">以上午／下午顯示時間</string>
     <string name="home_clock_hour_format_24">24 小時制</string>
     <string name="home_clock_hour_format_24_desc">以 24 小時制顯示時間，不顯示上午／下午</string>
-    <string name="home_cards_fold_toggle">展開／收合主畫面卡片</string>
+    <string name="home_cards_fold_toggle">展開／收合首頁卡片</string>
     <string name="tips_title">小提示</string>
     <string name="tips_subtitle">實用的使用技巧</string>
     <string name="whats_new_title">新功能</string>
     <string name="whats_new_no_browser">找不到可開啟此連結的 App</string>
     <string name="whats_new_subtitle">查看最新功能與更新</string>
-    <string name="home_menu">主畫面選單</string>
-    <string name="home_options_title">主畫面選項</string>
+    <string name="home_menu">首頁選單</string>
+    <string name="home_options_title">首頁選項</string>
     <string name="help_section">說明</string>
     <string name="display_settings_title">顯示</string>
     <string name="back">後</string>
@@ -241,7 +241,7 @@
     <string name="watch_perm_delete_msg">「%s」將會永久刪除且無法復原。</string>
     <string name="watch_perm_delete_action">永久刪除</string>
     <string name="watch_perm_delete_all_title">要全部刪除嗎？</string>
-    <string name="watch_perm_delete_all_msg">垃圾桶中的 %d 個項目將會永久刪除且無法復原。</string>
+    <string name="watch_perm_delete_all_msg">垃圾桶中的全部 %d 個項目將會永久刪除且無法復原。</string>
 
     <!-- File Operation Completion Messages -->
     <string name="file_operation_copied_to_gallery">%1$s 已複製至相簿</string>
@@ -406,7 +406,7 @@
     <string name="records_batch_select_items_first">請先選取一部或多部影片。</string>
     <string name="records_batch_actions_title">批次動作</string>
     <string name="records_batch_fab_label">批次</string>
-    <string name="records_batch_select_all_desc">選取或清除目前篩選條件中的所有影片。</string>
+    <string name="records_batch_select_all_desc">全選或取消選取目前篩選條件中的所有影片。</string>
     <string name="records_batch_save_desc">將選取的影片複製、移動或匯出至其他資料夾。</string>
     <string name="records_batch_faditor_desc">不必開啟 Faditor 分頁即可在背景執行自動化作業。</string>
     <string name="records_batch_delete_desc">將選取的影片移至垃圾桶。</string>
@@ -794,8 +794,8 @@
     <string name="widget_show_date_title">顯示日期</string>
     <string name="widget_date_format_title">日期格式</string>
     <string name="widget_black_background_title">黑色背景</string>
-    <string name="widget_arabic_date_title">阿拉伯曆日期</string>
-    <string name="widget_arabic_date_format_title">阿拉伯曆日期格式</string>
+    <string name="widget_arabic_date_title">伊斯蘭曆日期</string>
+    <string name="widget_arabic_date_format_title">伊斯蘭曆日期格式</string>
     <string name="widget_branding_title">FadSecLab 品牌標誌</string>
 
     <!-- Widget Option Descriptions -->
@@ -807,7 +807,7 @@
     <string name="widget_branding_disabled">已停用</string>
 
     <!-- Arabic Date Format Options -->
-    <string name="arabic_date_format_title">阿拉伯曆日期格式</string>
+    <string name="arabic_date_format_title">伊斯蘭曆日期格式</string>
     <string name="arabic_date_format_description">選擇伊斯蘭曆日期的顯示方式</string>
     <string name="arabic_date_full_arabic">全阿拉伯文</string>
     <string name="arabic_date_month_arabic_numbers_english">阿拉伯文月份、英文數字</string>
@@ -909,7 +909,7 @@
     <string name="shortcuts_customize_sheet_desc">為此捷徑設定自訂名稱和圖示。</string>
     <string name="shortcuts_rename_helper">提示：留空即使用預設名稱。</string>
     <string name="shortcuts_rename_action_title">重新命名</string>
-    <string name="shortcuts_rename_action_subtitle">點選以重新命名</string>
+    <string name="shortcuts_rename_action_subtitle">輕觸以重新命名</string>
     <string name="shortcut_purpose_start">此捷徑會使用後鏡頭開始錄影。</string>
     <string name="shortcut_purpose_start_front">此捷徑會使用前鏡頭開始錄影。</string>
     <string name="shortcut_purpose_start_current">此捷徑會使用目前選取的相機模式開始錄影。</string>
@@ -948,7 +948,7 @@
     <string name="preview_quick_actions_title">預覽快速動作</string>
     <string name="preview_quick_actions_sub">即使未在錄影，也顯示 FadShot 和全螢幕圖示。</string>
     <string name="grid_lines_title">格線</string>
-    <string name="home_icon_picker_title">主頁圖示</string>
+    <string name="home_icon_picker_title">首頁圖示</string>
     <string name="home_icon_home">首頁</string>
     <string name="home_icon_jet">戰鬥機</string>
     <string name="quick_mute_label">靜音</string>
@@ -959,7 +959,7 @@
     <string name="preview_quick_actions_state_always">一律顯示（待機＋錄影中）</string>
     <string name="preview_quick_actions_state_recording_only">僅在錄影時顯示</string>
     <string name="recording_already_active">錄影已在進行中或已暫停。</string>
-    <string name="setting_back_lens_title">後鏡頭鏡頭</string>
+    <string name="setting_back_lens_title">後置相機鏡頭</string>
     <string name="setting_back_lens_info_single_v2">僅偵測到一顆後鏡頭。請使用縮放（0.5x/2x/5x）存取其他鏡頭。</string>
 
     <string name="stream_view_all_endpoints_desc">檢視所有 API 端點（GET/POST）</string>
@@ -1194,14 +1194,14 @@
     <string name="trash_fragment_title_text">最近刪除</string>
 
     <!-- Fix Start: Cloak Recents strings -->
-    <string name="setting_cloak_recents_title">封鎖截圖並在最近使用中隱藏</string>
+    <string name="setting_cloak_recents_title">封鎖截圖並在最近使用的應用程式中隱藏</string>
     <string name="setting_cloak_recents_switch">隱藏預覽</string>
     <string name="setting_cloak_recents_helper">在最近使用的應用程式中隱藏應用程式預覽，並封鎖應用程式內的截圖。可防止敏感內容被擷取或在應用程式切換畫面中顯示。\n（預設：停用）</string>
     <string name="setting_enabled_msg">已啟用</string>
     <string name="setting_disabled_msg">已停用</string>
     <!-- Fix End: Cloak Recents strings -->
     <string name="universal_restore">還原</string>
-    <string name="trash_empty_icon_description">垃圾桶空白圖示</string>
+    <string name="trash_empty_icon_description">垃圾桶為空圖示</string>
     <string name="trash_empty_text">垃圾桶是空的。</string>
 
     <!-- Strings for Trash Auto-Delete Feature -->
@@ -1365,7 +1365,7 @@
     <string name="recording_quick_access">錄影快速存取</string>
     <string name="settings_section_app">應用程式</string>
     <string name="settings_notifications_title">通知</string>
-    <string name="settings_notifications_subtitle">錄影與預設集</string>
+    <string name="settings_notifications_subtitle">錄影與預設組合</string>
     <string name="settings_security_title">安全性</string>
     <string name="fadcrypt_row_subtitle">加密並保護你的錄影</string>
     <string name="digital_forensics_title">數位鑑識</string>
@@ -1422,7 +1422,7 @@
     <string name="intel_range_summary_24h">過去 24 小時</string>
     <string name="intel_range_summary_7d">過去 7 天</string>
     <string name="intel_range_summary_30d">過去 30 天</string>
-    <string name="intel_range_summary_all">所有錄得資料</string>
+    <string name="intel_range_summary_all">所有已記錄的資料</string>
     <string name="intel_tap_bar_hint">輕觸任一長條以查看每小時細目</string>
     <string name="intel_zone_desc_v2">你的相機畫面分為 9 個區域。越亮代表該區域偵測到的活動越多。</string>
     <string name="forensics_event_proof_frame">事件證據畫面</string>
@@ -1532,7 +1532,7 @@
     <string name="onboarding_cred_ads">無廣告</string>
     <string name="onboarding_cred_track">無追蹤器</string>
     <string name="onboarding_mini_torch">手電筒</string>
-    <string name="onboarding_mini_torch_desc">手電筒、閃爍和 SOS 模式。</string>
+    <string name="onboarding_mini_torch_desc">手電筒、頻閃和 SOS 模式。</string>
     <string name="onboarding_mini_qr">QR 掃描器</string>
     <string name="onboarding_mini_qr_desc">掃描 QR 碼並將結果儲存至「錄影檔」。</string>
     <string name="onboarding_permissions_kicker">存取 // 必要</string>
@@ -1546,7 +1546,7 @@
     <!-- Slide 02: multimedia suite -->
     <string name="onboarding_capabilities_kicker">FADCAM // 多媒體套件</string>
     <string name="onboarding_capabilities_title">是時候解除安裝\n幾個 App 了。</string>
-    <string name="onboarding_capabilities_lede">這些 App 的工作 FadCam 也能做。沒錯，全部都行。而且沒有任何追蹤器或陰暗設計。</string>
+    <string name="onboarding_capabilities_lede">這些 App 的工作 FadCam 也能做。沒錯，全部都行。而且沒有任何追蹤器或誘導式設計。</string>
 
     <string name="onboarding_feature_background_title">背景錄影</string>
     <string name="onboarding_feature_background_desc">即使螢幕關閉也能錄影，採用防當機的 Hybrid MP4 技術。</string>
@@ -1882,7 +1882,7 @@
     <string name="automation_row_subtitle">按鍵對應、藍牙遙控器、音量鍵</string>
     <string name="setting_volume_shutter_title">音量鍵快門</string>
     <string name="setting_volume_shutter_summary">在首頁分頁中，音量鍵可作為相機快門</string>
-    <string name="setting_volume_shutter_footer">在首頁分頁中，音量鍵會變成快門：\n• 輕觸：拍照\n• 輕觸兩下：切換鏡頭\n• 長按：開始或停止錄影\n\n藍牙遙控快門同樣適用，會觸發相同的動作。按鍵在 FadCam 首頁分頁開啟時才有作用；未來版本將讓任何按鍵都能觸發 FadCam 意圖，即使在背景中也可以。\n\n目前請使用 MacroDroid 對應 FadCam 的捷徑，可在「設定 → 捷徑與小工具」中找到。</string>
+    <string name="setting_volume_shutter_footer">在首頁分頁中，音量鍵會變成快門：\n• 輕觸：拍照\n• 輕觸兩下：切換鏡頭\n• 長按：開始或停止錄影\n\n藍牙遙控快門同樣適用，會觸發相同的動作。按鍵在 FadCam 首頁分頁開啟時才有作用；未來版本將讓任何按鍵都能觸發 FadCam 的 Intent，即使在背景中也可以。\n\n目前請使用 MacroDroid 對應 FadCam 的捷徑，可在「設定 → 捷徑與小工具」中找到。</string>
 
     <!-- Thermal Guardian - coming soon -->
     <string name="thermal_guardian_title">溫度守護</string>
@@ -1921,7 +1921,7 @@
     <string name="trash_settings_info">此功能其實早已存在，只是隱藏在首頁頂端列的 FadCam 標誌長按操作中。我們將它移到這裡，讓你更容易找到。</string>
     <string name="trash_settings_hide_button">隱藏此區塊</string>
     <string name="trash_settings_hide_dialog_title">要隱藏垃圾桶區塊嗎？</string>
-    <string name="trash_settings_hide_dialog_message">垃圾桶區塊將從設定中消失。若要恢復，請長按首頁頂端列的 FadCam 標誌開啟垃圾桶，然後在其中開啟\"在設定中顯示垃圾桶\"。</string>
+    <string name="trash_settings_hide_dialog_message">垃圾桶區塊將從設定中消失。若要恢復，請長按首頁頂端列的 FadCam 標誌開啟垃圾桶，然後在其中開啟「在設定中顯示」。</string>
     <string name="trash_settings_hide_dialog_confirm">隱藏</string>
 
     <!-- Trash: Show in Settings toggle -->
@@ -1938,7 +1938,7 @@
     <string name="motion_lab_trigger_person_confirmed">確認為人物</string>
     <string name="motion_lab_trigger_person_confirmed_desc">僅在移動看起來像人時才開始。有助於減少電扇或陰影造成的誤報。</string>
     <string name="motion_lab_sensitivity">靈敏度</string>
-    <string name="motion_lab_sensitivity_hint">可以把它想成動態的\"聽力\"旋鈕。數值越高，越能反應細微的移動（例如畫面邊緣的手）；數值越低，則會忽略微小的移動。大多數房間保留預設值 80 即可。</string>
+    <string name="motion_lab_sensitivity_hint">可以把它想成動態的「聽力」旋鈕。數值越高，越能反應細微的移動（例如畫面邊緣的手）；數值越低，則會忽略微小的移動。大多數房間保留預設值 80 即可。</string>
     <string name="motion_lab_analysis_fps">分析 FPS</string>
     <string name="motion_lab_analysis_helper">動態偵測器每秒分析畫面的次數。數值越高，對快速移動反應越快，但會更耗電，也可能讓手機發熱。預設為 10 fps。在較慢的手機上，數值過高可能導致預覽卡頓；建議從 5–10 開始。</string>
     <string name="motion_lab_debounce">防彈跳</string>
@@ -1955,7 +1955,7 @@
     <string name="motion_lab_set_value_row_title">設定數值</string>
     <string name="motion_lab_set_value_row_subtitle">目前數值：%1$d</string>
     <string name="motion_lab_auto_torch">偵測到動態時自動開啟手電筒</string>
-    <string name="motion_lab_auto_torch_helper">因動態開始錄影時開啟閃光燈，錄影暫停時關閉。適合在昏暗的房間使用。</string>
+    <string name="motion_lab_auto_torch_helper">因動態開始錄影時開啟手電筒，錄影暫停時關閉。適合在昏暗的房間使用。</string>
     <string name="motion_lab_debug_title">即時動態監看</string>
     <string name="motion_lab_debug_state_placeholder">狀態：-</string>
     <string name="motion_lab_debug_score_placeholder">分數 原始／平滑：-</string>
@@ -1977,7 +1977,7 @@
     <string name="motion_lab_debug_metrics_value">Area %1$.3f，Strong %2$.3f，Mean %3$.3f，BG %4$.3f，Max %5$.3f，Global %6$s</string>
     <string name="motion_lab_info_cd">動態實驗室資訊</string>
     <string name="motion_lab_info_title">動態自動錄影</string>
-    <string name="motion_lab_info_body">這是 FadCam 的「動態自動錄影」功能。\n\n簡單來說，運作方式如下：\n- 相機保持啟用，並在裝置端即時分析畫面。\n- 裝置端的機器學習模型與動態邏輯會偵測移動。\n- 偵測到有效動態時，開始／繼續錄影。\n- 只要動態持續，錄影就會持續。\n- 動態停止後，「後錄」會依你選擇的額外秒數繼續錄影。\n- 接著錄影暫停，等待下一次動態事件。\n\n錄影暫停時，App 仍會在記憶體中分析畫面，但在再次偵測到動態之前，不會寫入新的影片資料。\n\n使用方式（適用大多數使用者）：\n- 所有選項保留預設值。\n- 在此畫面開啟動態感應器。\n- 前往首頁分頁，照常開始錄影。\n- 動態自動錄影就會自動運作。\n\n遠距離簡易測試：\n- 在此畫面開啟「自動手電筒」。\n- 從首頁分頁開始錄影。\n- 將手機斜放在桌上或架子上，對著房間。\n- 離開房間，再走進來。\n- 手電筒亮起，可讓你從遠處立即知道已開始錄影。\n- 動態停止後，錄影會依你選擇的「後錄」時間繼續。\n\n提示：此功能會持續運作，因此將進階數值設得非常高可能會增加發熱，長期下來也可能影響裝置健康。長時間使用時，除非有特殊理由，否則請保留預設值。</string>
+    <string name="motion_lab_info_body">這是 FadCam 的「動態自動錄影」功能。\n\n簡單來說，運作方式如下：\n- 相機保持啟用，並在裝置端即時分析畫面。\n- 裝置端的機器學習模型與動態邏輯會偵測移動。\n- 偵測到有效動態時，開始／繼續錄影。\n- 只要動態持續，錄影就會持續。\n- 動態停止後，「後錄」會依你選擇的額外秒數繼續錄影。\n- 接著錄影暫停，等待下一次動態事件。\n\n錄影暫停時，App 仍會在記憶體中分析畫面，但在再次偵測到動態之前，不會寫入新的影片資料。\n\n使用方式（適用大多數使用者）：\n- 所有選項保留預設值。\n- 在此畫面開啟動態感應器。\n- 前往首頁分頁，照常開始錄影。\n- 動態自動錄影就會自動運作。\n\n遠距離簡易測試：\n- 在此畫面開啟「偵測到動態時自動開啟手電筒」。\n- 從首頁分頁開始錄影。\n- 將手機斜放在桌上或架子上，對著房間。\n- 離開房間，再走進來。\n- 手電筒亮起，可讓你從遠處立即知道已開始錄影。\n- 動態停止後，錄影會依你選擇的「後錄」時間繼續。\n\n提示：此功能會持續運作，因此將進階數值設得非常高可能會增加發熱，長期下來也可能影響裝置健康。長時間使用時，除非有特殊理由，否則請保留預設值。</string>
     <string name="motion_lab_footer">只有在需要特殊行為時才自訂上方的控制項。對大多數情況來說，預設值是最安全、最可靠的選擇。</string>
 
     <!-- Lab sidebar – Hide Thumbnails -->
@@ -2219,7 +2219,7 @@
 
     <!-- Mini Apps Info Sheet -->
     <string name="mini_apps_planned_shortcuts_title">規劃中：捷徑與自動化</string>
-    <string name="mini_apps_planned_shortcuts_desc">主畫面捷徑，無需先開啟 FadCam 即可立即使用任何迷你 App。\n\n支援以意圖為基礎的自動化（Tasker、MacroDroid 等），能以程式方式觸發迷你 App，讓你在自動化流程中使用 QR 掃描、手電筒等功能。</string>
+    <string name="mini_apps_planned_shortcuts_desc">主畫面捷徑，無需先開啟 FadCam 即可立即使用任何迷你 App。\n\n支援以 Intent 為基礎的自動化（Tasker、MacroDroid 等），能以程式方式觸發迷你 App，讓你在自動化流程中使用 QR 掃描、手電筒等功能。</string>
 
     <!-- Lab Tab -->
     <string name="export_center">匯出中心</string>
@@ -2380,7 +2380,7 @@
     <string name="tab_transition_very_slow">非常慢</string>
     <string name="splash_screen_dialog_title">選擇啟動畫面</string>
     <string name="splash_screen_helper">選擇 FadCam 啟動時顯示的畫面。</string>
-    <string name="splash_style_avatar_desc">清醒的頭像入睡後回到首頁</string>
+    <string name="splash_style_avatar_desc">清醒的頭像入睡後，畫面進入首頁</string>
     <string name="splash_style_flag">FadSec Lab 旗幟</string>
     <string name="splash_style_flag_desc">經典旗幟啟動畫面</string>
 
@@ -2393,7 +2393,7 @@
     <string name="settings_behavior_title">行為</string>
     <string name="settings_onboarding_title">新手導覽</string>
     <string name="settings_auto_update_check">自動檢查更新</string>
-    <string name="settings_location_privacy_title">位置 &amp; 隱私</string>
+    <string name="settings_location_privacy_title">位置與隱私</string>
     <string name="settings_embed_location_metadata">嵌入位置中繼資料</string>
 
     <!-- Settings values -->
@@ -2506,7 +2506,7 @@
     <string name="desc_increase">增加</string>
     <string name="desc_italic">斜體</string>
     <string name="desc_memory_used">記憶體用量進度</string>
-    <string name="desc_mini_apps_info">迷你 App資訊</string>
+    <string name="desc_mini_apps_info">迷你 App 資訊</string>
     <string name="desc_open_settings">開啟設定</string>
     <string name="desc_open_video_stats">開啟影片統計資料</string>
     <string name="desc_reset">重設</string>
@@ -2680,7 +2680,7 @@
     <string name="pro_showcase_weather_row1">濕度</string>
     <string name="pro_showcase_weather_row2">風速</string>
     <string name="pro_showcase_restart">重新啟動</string>
-    <string name="pro_showcase_access_title">相機 &amp; 麥克風</string>
+    <string name="pro_showcase_access_title">相機與麥克風</string>
     <string name="pro_showcase_access_body">在此預覽中，天氣應用程式正在使用你的相機和麥克風。這是 FadCam 低調通知的產品示範，實際上並不會錄下任何內容。</string>
     <string name="pro_showcase_access_ok">知道了</string>
     <string name="pro_showcase_shutting_down">正在關機…</string>
@@ -2857,7 +2857,7 @@
     <string name="assets_banner_paused">%1$s 下載已暫停</string>
     <string name="assets_banner_failed">%1$s 下載失敗</string>
     <string name="assets_banner_failed_reason">%1$s 下載失敗：%2$s</string>
-    <string name="assets_banner_failed_detail">%1$s MB。請檢查網路連線並點選「重新下載」，或從儲存空間安裝檔案。</string>
+    <string name="assets_banner_failed_detail">%1$s MB。請檢查網路連線並輕觸「重新下載」，或從儲存空間安裝檔案。</string>
     <string name="assets_dismiss_title">要隱藏 %1$s 的通知嗎？</string>
     <string name="assets_dismiss_confirm">隱藏至下次更新</string>
     <string name="assets_dismiss_body">你隨時可以從「設定 &gt; 下載管理員」新增 %1$s。</string>
@@ -2872,7 +2872,7 @@
     <!-- Why each surface needs the component, shown in the in-feature notice. Specific to
          the surface: a generic "is needed for this" told the user nothing about what would
          stop working. -->
-    <string name="assets_reason_faditor">新增前無法使用修剪、剪下和匯出功能。你的錄影不受影響。</string>
+    <string name="assets_reason_faditor">新增前無法使用修剪、剪輯和匯出功能。你的錄影不受影響。</string>
     <string name="assets_reason_records">合併片段和讀取影片中繼資料需要它。播放、錄影和自動修復損壞影片仍可正常運作。</string>
     <string name="assets_reason_opencv">動態偵測需要用它比對影格。沒有它，偵測器無法分辨移動與雜訊。</string>
     <string name="assets_reason_models">辨識人物、車輛和動物需要它。動態偵測不需要它也能運作。</string>
@@ -2888,12 +2888,12 @@
     <string name="asset_download_cancel">取消</string>
     <string name="asset_download_pause">暫停</string>
     <string name="asset_download_resume">繼續</string>
-    <string name="asset_download_paused">已暫停 \u00b7 點選「繼續」以繼續下載</string>
+    <string name="asset_download_paused">已暫停 \u00b7 輕觸「繼續」以繼續下載</string>
     <string name="asset_download_summary_many">正在下載 %1$d 個元件</string>
     <string name="asset_download_summary_body">開啟 FadCam 以管理這些下載</string>
     <string name="settings_section_downloads">下載管理員</string>
     <string name="assets_subtitle">可新增或移除的引擎與模型</string>
-    <string name="assets_intro">部分 FadCam 功能需要在此新增元件後才會啟用。在你點選「下載」之前不會下載任何內容。所有內容皆為開放原始碼，連同建置方式發佈於 [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets)。</string>
+    <string name="assets_intro">部分 FadCam 功能需要在此新增元件後才會啟用。在你輕觸「下載」之前不會下載任何內容。所有內容皆為開放原始碼，連同建置方式發佈於 [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets)。</string>
     <string name="assets_source_row_title">原始碼與授權</string>
     <string name="assets_source_row_subtitle">在 GitHub 上開啟</string>
     <string name="assets_resume_hint">從中斷處繼續，不會重複下載。</string>
@@ -2925,7 +2925,7 @@
     <string name="mini_app_info_key_features">主要功能</string>
     <string name="mini_app_info_stay_tuned">敬請期待更新</string>
     <string name="mini_app_info_discord">在 Discord 上追蹤我們，取得最新消息與功能發佈資訊。</string>
-    <string name="mini_apps_info_intro">迷你 App是 FadCam 內建的小型工具，提供實用的工具與功能，方便快速存取。</string>
+    <string name="mini_apps_info_intro">迷你 App 是 FadCam 內建的小型工具，提供實用的工具與功能，方便快速存取。</string>
     <string name="mini_apps_info_features">\u2022 手電筒：具備自訂閃爍模式的現代化手電筒工具。\n\u2022 QR 掃描器：立即掃描 QR 碼和條碼。</string>
     <string name="mini_apps_info_qr_details">掃描條碼時，FadCam 會自動將擷取的畫面影像及其原始資料中繼資料儲存到你的記錄中，讓你擁有永久的參考，絕不遺失掃描資訊。</string>
 
@@ -2982,7 +2982,7 @@
     <string name="home_recording_failed_title">錄影失敗</string>
     <string name="home_error_copied">錯誤已複製到剪貼簿</string>
     <string name="home_error_stop_service">停止服務時發生錯誤</string>
-    <string name="home_error_no_activity_context">錯誤：無法存取 Activity 內容</string>
+    <string name="home_error_no_activity_context">錯誤：無法存取 Activity Context</string>
     <string name="home_error_trash_container">開啟垃圾桶時發生錯誤（找不到容器）。</string>
     <string name="home_error_trash">開啟垃圾桶時發生錯誤。</string>
     <string name="home_preview_failed">無法啟動預覽，請再長按一次。</string>
