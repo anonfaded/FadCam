@@ -336,7 +336,7 @@
     <string name="video_info_geotag">位置</string>
     <string name="video_info_copy_clipboard">複製到剪貼簿</string>
     <string name="video_info_copy_subtitle">複製影片資訊</string>
-    <string name="video_info_unknown">不明</string>
+    <string name="video_info_unknown">未知</string>
     <string name="video_info_no_location">無位置資料</string>
     <string name="video_menu_upload_youtube">上傳至 YouTube</string>
     <string name="video_menu_upload_drive">上傳至 Google 雲端硬碟</string>
@@ -579,7 +579,7 @@
     <string name="settings_title">設定</string>
     <string name="settings_search_label">搜尋</string>
     <string name="settings_search_coming_soon">搜尋功能即將推出。</string>
-    <string name="array_watermark_time_fadcam">時間與 Fadcam</string>
+    <string name="array_watermark_time_fadcam">時間與 FadCam</string>
     <string name="array_watermark_timeonly">時間戳記</string>
     <string name="array_watermark_nomark">無浮水印</string>
     <string name="toast_video_not_found">錯誤：找不到影片</string>
@@ -894,7 +894,7 @@
     <string name="timer_custom_high_hint">計時器過長可能會持續作用很久。上限為 24 小時。</string>
     <string name="timer_custom_description">請輸入分鐘數。例如：5 = 5 分鐘（300 秒）。計時器會在指定分鐘數後停止播放。</string>
     <string name="timer_custom_placeholder">例如 5（分鐘）</string>
-    <string name="timer_disabled_hint">背景播放已停用 — 請啟用「背景播放」才能使用計時器。</string>
+    <string name="timer_disabled_hint">背景播放已停用，請啟用「背景播放」才能使用計時器。</string>
     <!-- Shortcuts customization UI -->
     <string name="shortcuts_customize_title">自訂</string>
     <string name="shortcuts_customize_subtitle">名稱與圖示</string>
@@ -914,9 +914,9 @@
     <string name="shortcut_purpose_start_front">此捷徑會使用前鏡頭開始錄影。</string>
     <string name="shortcut_purpose_start_current">此捷徑會使用目前選取的相機模式開始錄影。</string>
     <string name="shortcut_purpose_start_dual">此捷徑會開始雙鏡頭錄影（子母畫面）。</string>
-    <string name="shortcut_purpose_camera_switch">此捷徑會切換前、後鏡頭 — 錄影中會即時切換，未錄影時則設為下次錄影所用的鏡頭。</string>
+    <string name="shortcut_purpose_camera_switch">此捷徑會切換前、後鏡頭，錄影中會即時切換，未錄影時則設為下次錄影所用的鏡頭。</string>
     <string name="shortcut_purpose_stop">此捷徑會停止目前的錄影。</string>
-    <string name="shortcut_purpose_toggle">單一動態捷徑，使用預設相機開始或停止錄影 — 如需手動控制，請使用個別的「開始」和「停止」捷徑。</string>
+    <string name="shortcut_purpose_toggle">單一動態捷徑，使用預設相機開始或停止錄影，如需手動控制，請使用個別的「開始」和「停止」捷徑。</string>
     <string name="shortcut_purpose_torch">此捷徑會開啟或關閉手電筒。</string>
     <string name="shortcut_purpose_photo">此捷徑會用後鏡頭拍照，並儲存至 FadCam/FadShot 位置。</string>
     <string name="shortcut_purpose_photo_front">此捷徑會用前鏡頭拍照，並儲存至 FadCam/FadShot 位置。</string>
@@ -949,7 +949,7 @@
     <string name="preview_quick_actions_sub">即使未在錄影，也顯示 FadShot 和全螢幕圖示。</string>
     <string name="grid_lines_title">格線</string>
     <string name="home_icon_picker_title">主頁圖示</string>
-    <string name="home_icon_home">主頁</string>
+    <string name="home_icon_home">首頁</string>
     <string name="home_icon_jet">戰鬥機</string>
     <string name="quick_mute_label">靜音</string>
     <string name="quick_timer_label">計時器</string>
@@ -1027,7 +1027,7 @@
     <string name="faditor_asset_added">素材已加入時間軸</string>
     <string name="faditor_asset_error">無法新增素材</string>
     <string name="faditor_split_success">片段已一分為二</string>
-    <string name="faditor_split_error">無法在此分割 — 太靠近邊緣</string>
+    <string name="faditor_split_error">無法在此分割，太靠近邊緣</string>
     <string name="faditor_delete_last_segment">無法刪除唯一的片段</string>
     <string name="faditor_segment_deleted">片段已刪除</string>
     <string name="faditor_segment_duplicated">片段已複製</string>
@@ -1092,15 +1092,15 @@
     <string name="faditor_info_title">關於 Faditor Mini</string>
     <string name="faditor_info_subtitle">關於內建編輯器的一切須知</string>
     <string name="faditor_info_how_title">運作方式</string>
-    <string name="faditor_info_how_desc">從裝置或 FadCam 錄影中挑選任一影片，使用時間軸逐格修剪後再匯出。所有處理都在你的裝置上本機進行 — 不會上傳任何內容。\n\n編輯進度每隔幾秒以及每次離開編輯器時都會自動儲存，即使應用程式意外關閉也不會遺失任何工作。</string>
+    <string name="faditor_info_how_desc">從裝置或 FadCam 錄影中挑選任一影片，使用時間軸逐格修剪後再匯出。所有處理都在你的裝置上本機進行，不會上傳任何內容。\n\n編輯進度每隔幾秒以及每次離開編輯器時都會自動儲存，即使應用程式意外關閉也不會遺失任何工作。</string>
     <string name="faditor_info_convert_title">智慧轉換</string>
-    <string name="faditor_info_convert_desc">FadCam 以一種稱為 fragmented MP4（fMP4）的防當機格式錄影。標準 MP4 只有一個完成封裝的容器，而 fMP4 則是將影片寫成許多獨立的小區塊。這表示即使應用程式當機或錄影突然中斷，你的影片仍能保持完整。\n\n不過，外部影片播放器、相簿應用程式和檔案管理器將無法對這些檔案進行跳轉、拖曳或顯示正確的長度。這不是錯誤 — 而是為了可靠性刻意做出的設計取捨。\n\n如果你打算將影片存放在 FadCam 以外的地方 — 例如 Google 雲端硬碟、電腦或其他任何位置 — 必須先進行轉換，否則這些檔案將無法正常播放。\n\n轉換方式：只要在 Faditor Mini 中開啟影片並輕觸「匯出」即可。轉換後的標準 MP4 會出現在「錄影檔」分頁中，可直接儲存到相簿或分享到任何地方。此過程瞬間完成且無損 — 不會重新編碼，也不會降低品質。</string>
+    <string name="faditor_info_convert_desc">FadCam 以一種稱為 fragmented MP4（fMP4）的防當機格式錄影。標準 MP4 只有一個完成封裝的容器，而 fMP4 則是將影片寫成許多獨立的小區塊。這表示即使應用程式當機或錄影突然中斷，你的影片仍能保持完整。\n\n不過，外部影片播放器、相簿應用程式和檔案管理器將無法對這些檔案進行跳轉、拖曳或顯示正確的長度。這不是錯誤，而是為了可靠性刻意做出的設計取捨。\n\n如果你打算將影片存放在 FadCam 以外的地方，例如 Google 雲端硬碟、電腦或其他任何位置，必須先進行轉換，否則這些檔案將無法正常播放。\n\n轉換方式：只要在 Faditor Mini 中開啟影片並輕觸「匯出」即可。轉換後的標準 MP4 會出現在「錄影檔」分頁中，可直接儲存到相簿或分享到任何地方。此過程瞬間完成且無損，不會重新編碼，也不會降低品質。</string>
     <string name="faditor_info_export_title">匯出的檔案</string>
     <string name="faditor_info_export_desc">匯出的影片會儲存至目前使用中的儲存位置（即「設定」中所設定的位置），檔名以 \"Faditor_\" 開頭並接上時間戳記。這些影片會與原始錄影一同顯示在「錄影檔」分頁中。</string>
     <string name="faditor_info_temp_title">暫存檔案與快取</string>
     <string name="faditor_info_temp_desc">載入 fMP4 影片進行編輯時，Faditor 會偵測檔案是否需要 \"remuxing\"（重新封裝）— 這是一種無須重新編碼、僅加入跳轉標記的快速轉換。重新封裝後的檔案會快取在你的裝置上，再次編輯同一部影片時可重複使用，節省時間與處理資源。\n\n每個專案的快取大小會顯示在其修改日期旁。若裝置儲存空間不足，可刪除不再使用的專案以清除其重新封裝的快取檔案。\n\n從此分頁刪除專案時，這些暫存快取檔案會自動清除。</string>
     <string name="faditor_info_projects_title">最近的專案</string>
-    <string name="faditor_info_projects_desc">所有編輯工作階段都會列出以便快速存取。每個專案在裝置上以一個小型 JSON 檔案儲存，內含影片 URI、修剪點和時間戳記 — 不會複製你的影片。專案每隔幾秒自動儲存，進度永遠不會遺失。\n\n你可以使用多選清單圖示刪除不再需要的專案。刪除專案只會移除編輯工作階段的資料，你的原始影片檔案不受影響。</string>
+    <string name="faditor_info_projects_desc">所有編輯工作階段都會列出以便快速存取。每個專案在裝置上以一個小型 JSON 檔案儲存，內含影片 URI、修剪點和時間戳記，不會複製你的影片。專案每隔幾秒自動儲存，進度永遠不會遺失。\n\n你可以使用多選清單圖示刪除不再需要的專案。刪除專案只會移除編輯工作階段的資料，你的原始影片檔案不受影響。</string>
     <string name="faditor_your_recordings">你的錄影</string>
     <string name="faditor_browse_device">瀏覽裝置</string>
     <string name="faditor_no_recordings">尚未找到任何錄影。開始使用 FadCam 錄影後，影片就會顯示在這裡。</string>
@@ -1323,11 +1323,11 @@
          An F-Droid build cannot install a GitHub-signed APK, so telling the user to wait is
          both simpler and honest. Position-neutral: the button sits above this note, and the
          beta sheet orders its buttons differently. -->
-    <string name="update_fdroid_note">從 F-Droid 安裝的嗎？可以忽略此訊息 — 更新會在幾天內上架 F-Droid。從 GitHub 安裝的嗎？請使用 GitHub 按鈕開啟發行頁面並直接更新。</string>
+    <string name="update_fdroid_note">從 F-Droid 安裝的嗎？可以忽略此訊息，更新會在幾天內上架 F-Droid。從 GitHub 安裝的嗎？請使用 GitHub 按鈕開啟發行頁面並直接更新。</string>
     <!-- Update variations -->
     <string name="update_variation_1">還在用 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>？真是……懷舊。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 早已掀起熱潮。該跟上了！</string>
     <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> 已經過時了。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 帶著新功能與錯誤修正準備驚豔你。升級享受更好的體驗吧！</string>
-    <string name="update_variation_3">你的應用程式還活在過去，停留在 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 就是未來 — 更快、更聰明、更亮眼。何不一起加入？</string>
+    <string name="update_variation_3">你的應用程式還活在過去，停留在 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 就是未來，更快、更聰明、更亮眼。何不一起加入？</string>
     <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> 功成身退，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 正在召喚你！&lt;br>只要輕觸一下，就能享受最新改進與更流暢的體驗。</string>
 
 
@@ -1353,7 +1353,7 @@
 
     <!-- Fix Start: Add auto update check toggle strings -->
     <string name="setting_auto_update_check_title">自動檢查更新</string>
-    <string name="note_auto_update_check">開啟後，FadCam 會到 GitHub 檢查是否有較新的版本。只會在你開啟應用程式時執行，且每小時最多一次 — 絕不在背景執行。\n\n檢查只是向此應用程式的公開發行資訊來源發出一個單純的 GET 請求，不會傳送任何關於你的資訊：沒有帳號、沒有識別碼、沒有分析資料。輕觸即可查看應用程式讀取的確切資訊來源：\n[github.com/anonfaded/%1$s/releases.atom](https://github.com/anonfaded/%1$s/releases.atom)\n\n該請求會傳送至 GitHub，因此適用的是 GitHub 的隱私權政策 — 而非 FadCam 的。\n（預設：開啟）</string>
+    <string name="note_auto_update_check">開啟後，FadCam 會到 GitHub 檢查是否有較新的版本。只會在你開啟應用程式時執行，且每小時最多一次，絕不在背景執行。\n\n檢查只是向此應用程式的公開發行資訊來源發出一個單純的 GET 請求，不會傳送任何關於你的資訊：沒有帳號、沒有識別碼、沒有分析資料。輕觸即可查看應用程式讀取的確切資訊來源：\n[github.com/anonfaded/%1$s/releases.atom](https://github.com/anonfaded/%1$s/releases.atom)\n\n該請求會傳送至 GitHub，因此適用的是 GitHub 的隱私權政策，而非 FadCam 的。\n（預設：開啟）</string>
     <!-- Fix End: Add auto update check toggle strings -->
 
     <!-- Storage Location Settings -->
@@ -1556,7 +1556,7 @@
     <string name="onboarding_feature_editor_desc">修剪、分割、裁切、複製或將片段靜音。</string>
     <string name="onboarding_feature_motion_title">動態偵測</string>
     <string name="onboarding_feature_motion_desc">只在偵測到移動時錄影，移動停止時暫停。</string>
-    <string name="onboarding_feature_forensic_title">鑑識智慧</string>
+    <string name="onboarding_feature_forensic_title">鑑識情報</string>
     <string name="onboarding_feature_forensic_desc">裝置端 AI 偵測人物與物體，並儲存為證據。</string>
     <string name="onboarding_feature_remote_title">遠端監視器</string>
     <string name="onboarding_feature_remote_desc">把手機變成閉路電視（CCTV）監視器。可遠端即時串流與控制。</string>
@@ -2327,7 +2327,7 @@
     <string name="remote_recording_mode">錄影模式</string>
     <string name="remote_mode_stream_only">僅串流</string>
     <string name="remote_mode_stream_only_desc">串流但不儲存到儲存空間</string>
-    <string name="remote_mode_stream_save">串流 &amp; 儲存</string>
+    <string name="remote_mode_stream_save">串流並儲存</string>
     <string name="remote_mode_stream_save_desc">串流並將錄影儲存到儲存空間</string>
     <string name="remote_not_started">尚未開始</string>
     <string name="remote_uptime_seconds_label">秒</string>
@@ -2359,9 +2359,9 @@
     <!-- Home screen camera info -->
     <string name="home_orientation_auto_value">自動（%1$s）</string>
     <string name="home_orientation_portrait">直向</string>
-    <string name="home_orientation_portrait_inverted">直向（反轉）</string>
+    <string name="home_orientation_portrait_inverted">直向（倒置）</string>
     <string name="home_orientation_landscape">橫向</string>
-    <string name="home_orientation_landscape_inverted">橫向（反轉）</string>
+    <string name="home_orientation_landscape_inverted">橫向（倒置）</string>
 
     <!-- HTTP methods -->
 
@@ -2958,7 +2958,7 @@
     <string name="recording_shortcut_failed_stop">無法停止錄影</string>
     <!-- recording service -->
     <string name="service_motion_unavailable">無法使用動態偵測：OpenCV 後端初始化失敗。</string>
-    <string name="service_stream_preset_invalid">串流預設組合無效 - 請檢查品質設定</string>
+    <string name="service_stream_preset_invalid">串流預設組合無效，請檢查品質設定</string>
     <string name="service_start_too_soon">請稍候再重新開始錄影</string>
     <!-- remote e2e + client toasts -->
     <string name="remote_password_required">密碼不得為空白</string>
@@ -3051,13 +3051,13 @@
     <string name="annotation_text_deleted">\ud83d\uddd1\ufe0f 已刪除文字！</string>
     <string name="annotation_pages_reordered">頁面已重新排序</string>
     <string name="annotation_rename_dialog_error">顯示重新命名對話框時發生錯誤</string>
-    <string name="annotation_enabled_hint">\u270f\ufe0f 標註已啟用 - 自由繪圖</string>
-    <string name="annotation_disabled_hint">\ud83d\udcf1 標註已停用 - 正常使用手機</string>
+    <string name="annotation_enabled_hint">\u270f\ufe0f 標註已啟用，自由繪圖</string>
+    <string name="annotation_disabled_hint">\ud83d\udcf1 標註已停用，正常使用手機</string>
     <string name="annotation_enable_tools_hint">啟用後即可使用標註工具</string>
     <string name="annotation_canvas_visible">\ud83d\udc41\ufe0f 畫布已顯示</string>
     <string name="annotation_show_canvas">顯示畫布</string>
     <string name="annotation_pinned_layers_visible">釘選的圖層仍會顯示</string>
-    <string name="annotation_canvas_hidden_pinned">畫布已隱藏 - 釘選的圖層仍會顯示</string>
+    <string name="annotation_canvas_hidden_pinned">畫布已隱藏，釘選的圖層仍會顯示</string>
     <string name="annotation_canvas_hidden_warning">\u26a0\ufe0f 畫布已隱藏！請顯示畫布或切換至釘選的圖層以繪圖</string>
     <string name="annotation_current_project_title">目前：%1$s</string>
     <string name="annotation_loaded_project">\u2705 已載入：%1$s</string>
