@@ -263,8 +263,9 @@ public class AppearanceSettingsFragment extends Fragment {
         String[] languages = getResources().getStringArray(
             R.array.languages_array
         );
-        String savedLanguageCode = sharedPreferencesManager.getLanguage();
-        int selectedIndex = getLanguageIndex(savedLanguageCode);
+        String currentLanguageCode = getEffectiveLanguageCode();
+        int selectedIndex = getLanguageIndex(currentLanguageCode);
+        if (selectedIndex < 0 || selectedIndex >= languages.length) selectedIndex = 0;
         valueView.setText(languages[selectedIndex]);
         View row = requireView().findViewById(R.id.row_language);
         if (row == null) return;
@@ -286,15 +287,16 @@ public class AppearanceSettingsFragment extends Fragment {
                             com.fadcam.ui.picker.PickerBottomSheetFragment.BUNDLE_SELECTED_ID
                         );
                         if (code != null) {
+                            String normalizedCode = normalizeLanguageCode(code);
+                            String currentCode = getEffectiveLanguageCode();
                             if (
-                                !code.equals(
-                                    sharedPreferencesManager.getLanguage()
-                                )
+                                normalizedCode != null &&
+                                !normalizedCode.equals(currentCode)
                             ) {
-                                saveLanguagePreference(code);
+                                saveLanguagePreference(normalizedCode);
                                 if (getActivity() instanceof MainActivity) {
                                     ((MainActivity) requireActivity()).applyLanguage(
-                                        code
+                                        normalizedCode
                                     );
                                     // applyLanguage recreates the activity, so this row's
                                     // view and resources are about to be replaced. Writing
@@ -305,8 +307,10 @@ public class AppearanceSettingsFragment extends Fragment {
                             String[] langs = getResources().getStringArray(
                                 R.array.languages_array
                             );
-                            int idx = getLanguageIndex(code);
-                            valueView.setText(langs[idx]);
+                            int idx = getLanguageIndex(
+                                normalizedCode != null ? normalizedCode : currentCode
+                            );
+                            if (idx >= 0 && idx < langs.length) valueView.setText(langs[idx]);
                         }
                     }
                 }
@@ -320,6 +324,7 @@ public class AppearanceSettingsFragment extends Fragment {
         String[] codes = {
             "en",
             "zh",
+            "zh-TW",
             "ar",
             "fr",
             "tr",
@@ -346,7 +351,7 @@ public class AppearanceSettingsFragment extends Fragment {
             com.fadcam.ui.picker.PickerBottomSheetFragment.newInstanceGradient(
                 getString(R.string.setting_language_title),
                 items,
-                sharedPreferencesManager.getLanguage(),
+                getEffectiveLanguageCode(),
                 resultKey,
                 getString(R.string.helper_language_option),
                 true
@@ -354,34 +359,91 @@ public class AppearanceSettingsFragment extends Fragment {
         sheet.show(getParentFragmentManager(), "language_picker_sheet");
     }
 
+    /**
+     * Normalizes stored/device language codes to the picker's canonical codes. Kept
+     * compatible with older saved values (zh aliases, legacy Indonesian "in"/"id").
+     */
+    @Nullable
+    private String normalizeLanguageCode(@Nullable String languageCode) {
+        if (languageCode == null || languageCode.trim().isEmpty()) return null;
+        String lower = languageCode.trim().replace('_', '-')
+                .toLowerCase(java.util.Locale.ROOT);
+        if ("zh".equals(lower) || "zh-cn".equals(lower) || "zh-sg".equals(lower)
+                || "zh-hans".equals(lower) || lower.startsWith("zh-hans-")) {
+            return "zh";
+        }
+        if ("zh-tw".equals(lower) || "zh-hk".equals(lower) || "zh-mo".equals(lower)
+                || "zh-hant".equals(lower) || lower.startsWith("zh-hant-")
+                || "zh-rtw".equals(lower)) {
+            return "zh-TW";
+        }
+        if ("id".equals(lower) || "in".equals(lower)) return "in";
+        return lower;
+    }
+
+    /**
+     * Language shown as selected in the picker: the user's saved choice when present,
+     * otherwise the current device/resource locale (so a Taiwanese device selects
+     * Traditional Chinese instead of plain "zh" / Simplified Chinese).
+     */
+    @NonNull
+    private String getEffectiveLanguageCode() {
+        String saved = sharedPreferencesManager.sharedPreferences.getString(
+                Constants.LANGUAGE_KEY, null);
+        if (saved != null && !saved.trim().isEmpty()) {
+            String normalized = normalizeLanguageCode(saved);
+            if (normalized != null) return normalized;
+        }
+        android.os.LocaleList locales = getResources().getConfiguration().getLocales();
+        java.util.Locale locale = !locales.isEmpty()
+                ? locales.get(0) : java.util.Locale.getDefault();
+        String lang = locale.getLanguage();
+        if ("zh".equalsIgnoreCase(lang)) {
+            String country = locale.getCountry();
+            String script = locale.getScript();
+            if ("TW".equalsIgnoreCase(country) || "HK".equalsIgnoreCase(country)
+                    || "MO".equalsIgnoreCase(country)
+                    || "Hant".equalsIgnoreCase(script)) {
+                return "zh-TW";
+            }
+            return "zh";
+        }
+        String normalized = normalizeLanguageCode(lang);
+        return normalized != null ? normalized : "en";
+    }
+
     private int getLanguageIndex(String languageCode) {
-        switch (languageCode) {
+        String normalized = normalizeLanguageCode(languageCode);
+        if (normalized == null) return 0;
+        switch (normalized) {
             case "en":
                 return 0;
             case "zh":
                 return 1;
-            case "ar":
+            case "zh-TW":
                 return 2;
-            case "fr":
+            case "ar":
                 return 3;
-            case "tr":
+            case "fr":
                 return 4;
-            case "ps":
+            case "tr":
                 return 5;
-            case "in":
+            case "ps":
                 return 6;
-            case "it":
+            case "in":
                 return 7;
-            case "el":
+            case "it":
                 return 8;
-            case "de":
+            case "el":
                 return 9;
+            case "de":
+                return 10;
             case "es":
-                return 10; // Added for Spanish
+                return 11;
             case "et":
-                return 11; // Added for Estonian
+                return 12;
             case "ru":
-                return 12; // Added for Russian
+                return 13;
             default:
                 return 0;
         }
@@ -394,27 +456,29 @@ public class AppearanceSettingsFragment extends Fragment {
             case 1:
                 return "zh";
             case 2:
-                return "ar";
+                return "zh-TW";
             case 3:
-                return "fr";
+                return "ar";
             case 4:
-                return "tr";
+                return "fr";
             case 5:
-                return "ps";
+                return "tr";
             case 6:
-                return "in";
+                return "ps";
             case 7:
-                return "it";
+                return "in";
             case 8:
-                return "el";
+                return "it";
             case 9:
-                return "de";
+                return "el";
             case 10:
-                return "es"; // Added for Spanish
+                return "de";
             case 11:
-                return "et"; // Added for Estonian
+                return "es";
             case 12:
-                return "ru"; // Added for Russian
+                return "et";
+            case 13:
+                return "ru";
             default:
                 return "en";
         }
