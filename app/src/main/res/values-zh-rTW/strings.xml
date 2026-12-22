@@ -434,7 +434,7 @@
     <string name="records_batch_export_done_title">標準 MP4 匯出完成</string>
     <string name="records_batch_merge_done_title">批次合併完成</string>
     <string name="nav_home">首頁</string>
-    <string name="nav_records">錄影</string>
+    <string name="nav_records">錄影檔</string>
     <string name="nav_settings">設定</string>
     <string name="nav_about">關於</string>
     <string name="nav_remote">遠端</string>
