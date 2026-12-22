@@ -3018,4 +3018,7 @@ Milikmu selamanya.</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Default)</string>
     <string name="motion_lab_preview_title">Pratinjau Gerakan Langsung</string>
     <string name="motion_lab_preview_description">Motion Lab memantau kamera secara langsung dan menganalisis setiap frame untuk mendeteksi gerakan. Pratinjaunya sendiri tidak disimpan atau ditulis ke file video. Jika gerakan cukup terdeteksi, FadCam dapat memulai perekaman secara otomatis dan menjeda saat gerakan berhenti. Tidak ada yang disimpan kecuali pemicu itu aktif.</string>
+    <string name="stream_clients_label">Klien</string>
+    <string name="video_menu_info">Info</string>
+    <string name="button_info">Info</string>
 </resources>

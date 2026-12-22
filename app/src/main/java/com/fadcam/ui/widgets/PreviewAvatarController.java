@@ -141,6 +141,7 @@ public final class PreviewAvatarController {
             twinkleAnimator.cancel();
             twinkleAnimator = null;
         }
+        if (sleepAmbiance != null) sleepAmbiance.animate().cancel();
         if (wakeSun != null) wakeSun.animate().cancel();
         avatar.animate().cancel();
         avatar.setAlpha(1f);

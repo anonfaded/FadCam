@@ -2746,4 +2746,7 @@ Tue per sempre.</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (predefinito)</string>
     <string name="motion_lab_preview_title">Anteprima movimento in tempo reale</string>
     <string name="motion_lab_preview_description">Motion Lab osserva la fotocamera in tempo reale e analizza ogni fotogramma alla ricerca di movimento. L’anteprima stessa non viene salvata né scritta in un file video. Se viene rilevato movimento sufficiente, FadCam può avviare automaticamente una registrazione e metterla in pausa quando il movimento si ferma. Nulla viene salvato finché quel trigger non scatta.</string>
+    <string name="stream_clients_label">Client</string>
+    <string name="video_menu_info">Info</string>
+    <string name="button_info">Info</string>
 </resources>

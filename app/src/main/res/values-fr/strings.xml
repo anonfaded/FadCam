@@ -4388,4 +4388,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="home_elapsed_font_ubuntu">Ubuntu (par défaut)</string>
     <string name="motion_lab_preview_title">Aperçu du mouvement en direct</string>
     <string name="motion_lab_preview_description">Motion Lab surveille la caméra en direct et analyse chaque image à la recherche de mouvement. L’aperçu lui-même n’est ni enregistré ni écrit dans un fichier vidéo. Si le mouvement est suffisant, FadCam peut lancer automatiquement un enregistrement et le mettre en pause lorsque le mouvement s’arrête. Rien n’est stocké tant que ce déclencheur ne s’active pas.</string>
+    <string name="stream_clients_label">Clients</string>
+    <string name="video_menu_info">Infos</string>
+    <string name="button_info">Infos</string>
 </resources>

@@ -2661,4 +2661,7 @@ Sonsuza dek senin.</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Varsayılan)</string>
     <string name="motion_lab_preview_title">Canlı Hareket Önizlemesi</string>
     <string name="motion_lab_preview_description">Motion Lab kamerayı canlı izler ve her kareyi hareket için analiz eder. Önizlemenin kendisi kaydedilmez veya bir video dosyasına yazılmaz. Yeterli hareket algılandığında FadCam otomatik olarak kayda başlayabilir ve hareket durduğunda duraklatabilir. Bu tetikleyici çalışmadıkça hiçbir şey kaydedilmez.</string>
+    <string name="stream_clients_label">İstemciler</string>
+    <string name="video_menu_info">Bilgi</string>
+    <string name="button_info">Bilgi</string>
 </resources>

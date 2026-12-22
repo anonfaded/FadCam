@@ -2666,4 +2666,7 @@ Für immer dein.</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (Standard)</string>
     <string name="motion_lab_preview_title">Live-Bewegungsvorschau</string>
     <string name="motion_lab_preview_description">Motion Lab beobachtet die Kamera live und analysiert jedes Bild auf Bewegung. Die Vorschau selbst wird nicht gespeichert oder in eine Videodatei geschrieben. Bei ausreichender Bewegung kann FadCam automatisch mit der Aufnahme beginnen und pausieren, wenn die Bewegung endet. Gespeichert wird nur dann etwas, wenn dieser Auslöser greift.</string>
+    <string name="stream_clients_label">Clients</string>
+    <string name="video_menu_info">Info</string>
+    <string name="button_info">Info</string>
 </resources>

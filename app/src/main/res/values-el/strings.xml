@@ -2827,4 +2827,7 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="home_elapsed_font_ubuntu">Ubuntu (Προεπιλογή)</string>
     <string name="motion_lab_preview_title">Ζωντανή προεπισκόπηση κίνησης</string>
     <string name="motion_lab_preview_description">Το Motion Lab παρακολουθεί την κάμερα ζωντανά και αναλύει κάθε καρέ για κίνηση. Η ίδια η προεπισκόπηση δεν αποθηκεύεται ούτε γράφεται σε αρχείο βίντεο. Όταν ανιχνευθεί αρκετή κίνηση, το FadCam μπορεί να ξεκινήσει αυτόματα εγγραφή και να κάνει παύση όταν σταματήσει η κίνηση. Τίποτα δεν αποθηκεύεται αν δεν ενεργοποιηθεί αυτό το σημείο.</string>
+    <string name="stream_clients_label">Πελάτες</string>
+    <string name="video_menu_info">Πληροφορίες</string>
+    <string name="button_info">Πληροφορίες</string>
 </resources>

@@ -1720,8 +1720,8 @@ public class RemoteFragment extends BaseFragment {
                 null, // no colour swatch
                 R.drawable.ic_tab_remote, // full-colour FadSec mark, not a glyph
                 null, null, null, null,        // no trailing icon, switch or ligature
-                getString(R.string.streaming_mode_cloud_featured),
-                R.drawable.featured_badge_bg,
+                getString(R.string.remote_coming_soon_badge),
+                R.drawable.badge_background_coming_soon,
                 false // not disabled
             ));
         } else {
@@ -1733,8 +1733,8 @@ public class RemoteFragment extends BaseFragment {
                 null, // no colour swatch
                 R.drawable.ic_tab_remote, // full-colour FadSec mark, not a glyph
                 null, null, null, null,        // no trailing icon, switch or ligature
-                getString(R.string.streaming_mode_cloud_featured),
-                R.drawable.featured_badge_bg,
+                getString(R.string.remote_coming_soon_badge),
+                R.drawable.badge_background_coming_soon,
                 true // disabled
             ));
         }

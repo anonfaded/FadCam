@@ -919,7 +919,7 @@
                         android:id="@+id/tvQuickFullscreenLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Full"
+                        android:text="@string/watch_fullscreen_desc"
                         android:textColor="?attr/fadOnMedia"
                         android:textSize="@dimen/home_quick_label_size"
                         android:textStyle="bold"

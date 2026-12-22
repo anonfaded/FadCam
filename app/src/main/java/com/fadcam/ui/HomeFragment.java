@@ -10850,9 +10850,11 @@ public class HomeFragment extends BaseFragment {
         }
 
         // Establish a still, sleeping Home state WITHOUT starting any animator.
-        // Calling applyHomeAvatarState() here started the moon twinkle and the
-        // avatar breathing while the overlay was still fading, which is what made
-        // the moon flash brighter than normal as Home was revealed.
+        // The live sleep loops (moon/stars twinkle, breathing, floating zzz) are owned
+        // by PreviewAvatarController; stop them here too so they cannot keep changing
+        // the ambiance brightness while the splash scrim fades and then restart at a
+        // different value on landing (the moon/stars contrast flash).
+        if (avatarController != null) avatarController.stop();
         stopHomeBlinkLoop();
         stopHomeBreathing();
         stopHomeFloatingZAnims();

@@ -3072,4 +3072,7 @@
     <string name="webview_more_options">更多選項</string>
     <string name="webview_open_in_browser">在瀏覽器中開啟</string>
     <string name="webview_no_browser">找不到可開啟此連結的應用程式</string>
+    <string name="stream_clients_label">用戶端</string>
+    <string name="video_menu_info">資訊</string>
+    <string name="button_info">資訊</string>
 </resources>

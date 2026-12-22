@@ -338,7 +338,7 @@
         <item quantity="other">Deleting %d items in background.</item>
     </plurals>
     <string name="video_menu_rename">Rename</string>
-    <string name="video_menu_info" translatable="false">Info</string>
+    <string name="video_menu_info">Info</string>
 
     <!-- Video Info Strings -->
     <string name="video_info_file_name">File Name</string>
@@ -1057,7 +1057,7 @@
     <string name="theme_snowveil" translatable="false">Snow Veil</string>
     <string name="stream_view_all_endpoints_desc">View all API endpoints (GET/POST)</string>
     <string name="stream_uptime_label">Uptime</string>
-    <string name="stream_clients_label" translatable="false">Clients</string>
+    <string name="stream_clients_label">Clients</string>
     <string name="stream_battery_label">Battery</string>
     <string name="stream_segments_label">Segments</string>
     <string name="stream_network_label">Network</string>
@@ -2327,7 +2327,7 @@
 
     <!-- Generic Buttons -->
     <string name="button_close">Close</string>
-    <string name="button_info" translatable="false">Info</string>
+    <string name="button_info">Info</string>
     <string name="button_copy">Copy</string>
     <string name="button_scan_again">Scan Again</string>
     <string name="button_torch">Torch</string>

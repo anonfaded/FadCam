@@ -882,6 +882,7 @@
 <string name="button_gallery">浏览相册</string>
 
 <!-- button_info -->
+<string name="button_info">信息</string>
 
 <!-- button_scan_again -->
 <string name="button_scan_again">重新扫描</string>
@@ -3312,6 +3313,7 @@
 <string name="stream_battery_label">电池</string>
 
 <!-- stream_clients_label -->
+<string name="stream_clients_label">客户端</string>
 
 <!-- stream_data_sent_label -->
 <string name="stream_data_sent_label">已发送数据</string>
@@ -4563,4 +4565,5 @@
     <string name="helper_app_icon_option">标题是每个应用图标的名称；徽章是它下方的简短标签。</string>
     <string name="motion_lab_preview_title">实时运动预览</string>
     <string name="motion_lab_preview_description">Motion Lab 会实时观察相机，并分析每一帧是否有运动。预览画面本身不会被保存，也不会写入视频文件。当检测到足够的运动时，FadCam 可以自动开始录制，并在运动停止时暂停。如果该触发条件未生效，则不会保存任何内容。</string>
+    <string name="video_menu_info">信息</string>
 </resources>

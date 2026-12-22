@@ -3427,4 +3427,7 @@
     <string name="home_elapsed_font_ubuntu">Ubuntu (По умолчанию)</string>
     <string name="motion_lab_preview_title">Предпросмотр движения в реальном времени</string>
     <string name="motion_lab_preview_description">Motion Lab смотрит за камерой в реальном времени и анализирует каждый кадр на наличие движения. Сама трансляция не сохраняется и не записывается в видеофайл. Если движение достаточно сильное, FadCam может автоматически начать запись и поставить её на паузу, когда движение прекратится. Ничего не сохраняется, пока этот триггер не сработает.</string>
+    <string name="stream_clients_label">Клиенты</string>
+    <string name="video_menu_info">Информация</string>
+    <string name="button_info">Информация</string>
 </resources>

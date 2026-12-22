@@ -2765,4 +2765,7 @@ Igavesti sinu.</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (vaikimisi)</string>
     <string name="motion_lab_preview_title">Liikumise reaalajas eelvaade</string>
     <string name="motion_lab_preview_description">Motion Lab jälgib kaamerat reaalajas ja analüüsib liikumise leidmiseks igat kaadrit. Eelvaadet ennast ei salvestata ega kirjutata videofaili. Piisava liikumise tuvastamisel võib FadCam automaatselt salvestama hakata ja liikumise lakkamisel pausile minna. Midagi ei salvestata, kui see käivitaja ei rakendu.</string>
+    <string name="stream_clients_label">Kliendid</string>
+    <string name="video_menu_info">Teave</string>
+    <string name="button_info">Teave</string>
 </resources>

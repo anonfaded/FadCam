@@ -4484,4 +4484,7 @@
     <string name="home_elapsed_font_ubuntu">Ubuntu (افتراضي)</string>
     <string name="motion_lab_preview_title">معاينة الحركة المباشرة</string>
     <string name="motion_lab_preview_description">يراقب Motion Lab الكاميرا مباشرة ويحلل كل إطار بحثًا عن الحركة. لا يتم حفظ المعاينة نفسها أو كتابتها في ملف فيديو. وعند اكتشاف حركة كافية، يمكن لـ FadCam بدء التسجيل تلقائيًا، ويمكنه الإيقاف المؤقت عند توقف الحركة. لا يتم تخزين أي شيء ما لم يتم تفعيل هذا الشرط.</string>
+    <string name="stream_clients_label">العملاء</string>
+    <string name="video_menu_info">معلومات</string>
+    <string name="button_info">معلومات</string>
 </resources>

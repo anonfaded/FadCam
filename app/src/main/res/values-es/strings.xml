@@ -2829,4 +2829,7 @@ Tuyas para siempre.</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (predeterminada)</string>
     <string name="motion_lab_preview_title">Vista previa de movimiento en vivo</string>
     <string name="motion_lab_preview_description">Motion Lab observa la cámara en directo y analiza cada fotograma en busca de movimiento. La vista previa no se guarda ni se escribe en un archivo de vídeo. Si se detecta movimiento suficiente, FadCam puede iniciar una grabación automáticamente y pausarla cuando el movimiento se detiene. No se guarda nada salvo que se active ese disparador.</string>
+    <string name="stream_clients_label">Clientes</string>
+    <string name="video_menu_info">Información</string>
+    <string name="button_info">Información</string>
 </resources>

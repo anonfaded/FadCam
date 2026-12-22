@@ -2790,4 +2790,7 @@ Da tase da hamisha paara.</string>
     <string name="duration_unit_seconds">sn</string>
     <string name="motion_lab_preview_title">Live Harkat Preview</string>
     <string name="motion_lab_preview_description">Motion Lab camera live nazara kawi aw har frame da harkat da para analysis kawi. Preview khpala save na kigi aw na pa video file ke likal kigi. Kala peya harkat wa-pohegi, FadCam khpal aap recording startolai shi aw kala harkat band shi, pause kawolai shi. Ta che agh trigger active na shi, hich sa store na kigi.</string>
+    <string name="stream_clients_label">Clients</string>
+    <string name="video_menu_info">Maloomat</string>
+    <string name="button_info">Maloomat</string>
 </resources>

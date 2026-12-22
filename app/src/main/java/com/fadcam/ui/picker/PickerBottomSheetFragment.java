@@ -1188,7 +1188,11 @@ public class PickerBottomSheetFragment extends BottomSheetDialogFragment {
                     if (leadingSymbol != null) {
                         leadingSymbol.setTextColor(disabled);
                     }
-                    if (leadingIcon != null) {
+                    if (leadingIcon != null
+                            && Boolean.TRUE.equals(item.tintLeadingIcon)) {
+                        // Only tint explicitly monochrome leading icons; full-colour
+                        // artwork such as the FadSec Remote mark keeps its colours even
+                        // on a disabled/Coming Soon row.
                         leadingIcon.setColorFilter(disabled);
                     }
                 }
