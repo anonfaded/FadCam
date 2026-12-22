@@ -1,96 +1,69 @@
 package com.fadcam.ui;
 
 import android.app.Activity;
-import android.app.ActivityOptions;
 import android.content.Intent;
-import android.graphics.Color;
-import android.os.SystemClock;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.Window;
-import android.view.animation.Interpolator;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.app.ActivityCompat;
 import androidx.core.view.ViewCompat;
 
 import com.fadcam.FLog;
-import com.google.android.material.transition.platform.MaterialContainerTransform;
-import com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback;
-import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
+import com.fadcam.R;
+import com.google.android.material.imageview.ShapeableImageView;
+import com.google.android.material.shape.ShapeAppearanceModel;
 
-import java.util.concurrent.atomic.AtomicLong;
+import java.lang.ref.WeakReference;
 
 /**
- * Native Material container-transform transition between a media thumbnail and its
- * full-screen viewer (Activity enter/return transitions + platform shared elements).
- *
- * <p>Opening expands the tapped thumbnail into the viewer; any back/close runs the exact
- * reverse transform so the media shrinks back into the originating grid thumbnail. No
- * bitmap snapshots or custom cross-activity slide animations are used.</p>
+ * Hands a media thumbnail's exact screen geometry and appearance to the full-screen
+ * viewer. The viewer runs a native shared-thumbnail transform from/to those bounds:
+ * the same media image starts as the exact centered-crop thumbnail (including the
+ * source shape's rounded corners), morphs to fit-center full screen and back without
+ * fading or disappearing, and the underlying source view is hidden only while the
+ * matching overlay bitmap is travelling.
  */
 public final class MediaTransition {
 
     public static final String EXTRA_TRANSITION_NAME =
             "com.fadcam.media.TRANSITION_NAME";
+    public static final String EXTRA_SOURCE_BOUNDS =
+            "com.fadcam.media.SOURCE_BOUNDS";
+    /** Source corner radii in pixels: [topLeft, topRight, bottomRight, bottomLeft]. */
+    public static final String EXTRA_SOURCE_RADII =
+            "com.fadcam.media.SOURCE_RADII";
+    /**
+     * Aspect ratio of the intermediate source thumbnail bitmap. Records loads square
+     * (center-cropped) thumbnails into the ImageView, so reproducing that two-stage
+     * centered crop makes the viewer's first/last frame pixel-match the card.
+     */
+    public static final String EXTRA_SOURCE_THUMB_ASPECT =
+            "com.fadcam.media.SOURCE_THUMB_ASPECT";
 
-    private static final long ENTER_DURATION_MS = 420L;
-    private static final long RETURN_DURATION_MS = 360L;
-    private static final AtomicLong FALLBACK_COUNTER = new AtomicLong();
+    private static WeakReference<View> sSourceView;
+    private static Bitmap sSourceBitmap;
+    private static boolean sSourceWasVisible;
+    private static boolean sSourceHidden;
 
     private MediaTransition() {
     }
 
-    /** Must be called before super.onCreate() to enable platform activity transitions. */
+    /** No-op retained for callers; activity transitions are not used by the viewer. */
     public static void requestActivityTransitions(@NonNull Activity activity) {
-        try {
-            Window window = activity.getWindow();
-            if (window != null) window.requestFeature(Window.FEATURE_ACTIVITY_TRANSITIONS);
-        } catch (Throwable ignored) {
-        }
     }
 
-    /** Installs the exit shared-element callback on the caller activity (MainActivity). */
+    /** No-op retained for callers; activity transitions are not used by the viewer. */
     public static void configureCallerActivity(@NonNull Activity activity) {
-        try {
-            Window window = activity.getWindow();
-            if (window == null) return;
-            activity.setExitSharedElementCallback(
-                    new MaterialContainerTransformSharedElementCallback());
-            window.setSharedElementsUseOverlay(false);
-        } catch (Throwable t) {
-            FLog.w("MediaTransition", "caller transition setup failed: " + t.getMessage());
-        }
     }
 
-    /** Installs enter/return container transforms on the destination viewer window. */
+    /** No-op retained for callers; activity transitions are not used by the viewer. */
     public static void installViewerTransitions(@NonNull Activity activity) {
-        try {
-            Window window = activity.getWindow();
-            if (window == null) return;
-            activity.setEnterSharedElementCallback(
-                    new MaterialContainerTransformSharedElementCallback());
-            MaterialContainerTransform enter = new MaterialContainerTransform();
-            enter.addTarget(android.R.id.content);
-            enter.setDuration(ENTER_DURATION_MS);
-            enter.setScrimColor(Color.TRANSPARENT);
-            MaterialContainerTransform ret = new MaterialContainerTransform();
-            ret.addTarget(android.R.id.content);
-            ret.setDuration(RETURN_DURATION_MS);
-            ret.setScrimColor(Color.TRANSPARENT);
-            final Interpolator curve = new FastOutSlowInInterpolator();
-            enter.setInterpolator(curve);
-            ret.setInterpolator(curve);
-            enter.setElevationShadowEnabled(false);
-            ret.setElevationShadowEnabled(false);
-            window.setSharedElementsUseOverlay(false);
-            window.setSharedElementEnterTransition(enter);
-            window.setSharedElementReturnTransition(ret);
-            window.setAllowEnterTransitionOverlap(true);
-            window.setAllowReturnTransitionOverlap(true);
-        } catch (Throwable t) {
-            FLog.w("MediaTransition", "viewer transition setup failed: " + t.getMessage());
-        }
     }
 
     /** Stable per-item transition name so a rebound/recycled thumbnail keeps the same name. */
@@ -101,38 +74,41 @@ public final class MediaTransition {
     }
 
     /**
-     * Starts the viewer from {@code caller} with the native shared-element container
-     * transform when the tapped thumbnail is live and has a transition name.
+     * Starts the viewer from {@code caller}, passing the tapped thumbnail's screen
+     * bounds and shape so the viewer can run its native shared-thumbnail transform.
      */
     public static void launch(@NonNull Activity caller, @NonNull Intent intent,
                               @Nullable View sourceView) {
         if (caller.isFinishing() || caller.isDestroyed()) return;
+        releaseSource();
         boolean attached = sourceView != null
                 && ViewCompat.isAttachedToWindow(sourceView)
                 && sourceView.getWidth() > 0
                 && sourceView.getHeight() > 0;
-        String name = attached ? ViewCompat.getTransitionName(sourceView) : null;
-        if (attached && (name == null || name.isEmpty())) {
-            name = "fadcam_media_" + SystemClock.uptimeMillis() + "_"
-                    + FALLBACK_COUNTER.incrementAndGet();
-            ViewCompat.setTransitionName(sourceView, name);
-        }
-        final boolean canTransform = attached && name != null && !name.isEmpty();
-        try {
-            if (canTransform) {
-                intent.putExtra(EXTRA_TRANSITION_NAME, name);
-                ActivityOptions options = ActivityOptions.makeSceneTransitionAnimation(
-                        caller, sourceView, name);
-                caller.startActivity(intent, options.toBundle());
-            } else {
-                caller.startActivity(intent);
+        if (attached) {
+            int[] loc = new int[2];
+            sourceView.getLocationOnScreen(loc);
+            Rect bounds = new Rect(loc[0], loc[1],
+                    loc[0] + sourceView.getWidth(), loc[1] + sourceView.getHeight());
+            intent.putExtra(EXTRA_SOURCE_BOUNDS, bounds);
+            intent.putExtra(EXTRA_SOURCE_RADII, extractCornerRadii(sourceView));
+            float thumbAspect = extractThumbnailAspect(sourceView);
+            if (thumbAspect > 0f) {
+                intent.putExtra(EXTRA_SOURCE_THUMB_ASPECT, thumbAspect);
             }
-        } catch (Throwable t) {
-            FLog.w("MediaTransition", "shared-element launch failed: " + t.getMessage());
+            sSourceView = new WeakReference<>(sourceView);
+            sSourceBitmap = extractBitmap(sourceView);
+        }
+        try {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            caller.startActivity(intent);
             try {
-                caller.startActivity(intent);
+                caller.overridePendingTransition(0, 0);
             } catch (Throwable ignored) {
             }
+        } catch (Throwable t) {
+            releaseSource();
+            FLog.w("MediaTransition", "viewer launch failed: " + t.getMessage());
         }
     }
 
@@ -141,24 +117,116 @@ public final class MediaTransition {
     }
 
     @Nullable
-    public static String transitionName(@Nullable Intent intent) {
-        return intent != null ? intent.getStringExtra(EXTRA_TRANSITION_NAME) : null;
-    }
-
-    /** Matches the destination root's transition name to the caller's source thumbnail. */
-    public static void applyTransitionName(@NonNull Activity activity) {
-        String name = transitionName(activity.getIntent());
-        if (name == null) return;
-        View content = activity.findViewById(android.R.id.content);
-        if (content != null) {
-            ViewCompat.setTransitionName(content, name);
+    public static Rect sourceBounds(@Nullable Intent intent) {
+        if (intent == null) return null;
+        try {
+            return intent.getParcelableExtra(EXTRA_SOURCE_BOUNDS);
+        } catch (Throwable t) {
+            return null;
         }
     }
 
-    /** Runs the native reverse container transform back to the originating thumbnail. */
-    public static void finishWithReturnTransition(@NonNull Activity activity) {
-        if (activity.isFinishing() || activity.isDestroyed()) return;
-        ActivityCompat.finishAfterTransition(activity);
+    /** Corner radii in pixels keyed topLeft / topRight / bottomRight / bottomLeft. */
+    @Nullable
+    public static float[] sourceRadii(@Nullable Intent intent) {
+        if (intent == null) return null;
+        try {
+            float[] radii = intent.getFloatArrayExtra(EXTRA_SOURCE_RADII);
+            if (radii != null && radii.length == 4) return radii;
+        } catch (Throwable ignored) {
+        }
+        return null;
     }
 
+    public static float sourceThumbAspect(@Nullable Intent intent) {
+        if (intent == null) return 0f;
+        try {
+            return intent.getFloatExtra(EXTRA_SOURCE_THUMB_ASPECT, 0f);
+        } catch (Throwable ignored) {
+            return 0f;
+        }
+    }
+
+    /** Fallback thumbnail bitmap of the tapped card, used if a live frame is unavailable. */
+    @Nullable
+    public static Bitmap sourceBitmap() {
+        return sSourceBitmap != null && !sSourceBitmap.isRecycled() ? sSourceBitmap : null;
+    }
+
+    /** Hides/restores the source card thumbnail while the viewer owns its visuals. */
+    public static void setSourceHidden(boolean hidden) {
+        View view = sSourceView != null ? sSourceView.get() : null;
+        if (hidden) {
+            if (view == null) return;
+            if (!sSourceHidden) {
+                sSourceWasVisible = view.getVisibility() == View.VISIBLE;
+                if (sSourceWasVisible) view.setVisibility(View.INVISIBLE);
+                sSourceHidden = sSourceWasVisible;
+            }
+            return;
+        }
+        if (sSourceHidden && view != null && sSourceWasVisible) {
+            view.setVisibility(View.VISIBLE);
+        }
+        sSourceHidden = false;
+        sSourceWasVisible = false;
+    }
+
+    /** Restores the source view (if hidden) and drops the transition references. */
+    public static void releaseSource() {
+        setSourceHidden(false);
+        sSourceView = null;
+        sSourceBitmap = null;
+    }
+
+    private static float[] extractCornerRadii(@NonNull View view) {
+        float fallback = view.getContext().getResources().getDimension(R.dimen.fad_corner_radius);
+        float[] radii = new float[]{fallback, fallback, fallback, fallback};
+        if (view instanceof ShapeableImageView) {
+            try {
+                ShapeAppearanceModel model = ((ShapeableImageView) view).getShapeAppearanceModel();
+                if (model != null) {
+                    RectF bounds = new RectF(0, 0,
+                            Math.max(1, view.getWidth()), Math.max(1, view.getHeight()));
+                    radii[0] = Math.max(0f, model.getTopLeftCornerSize().getCornerSize(bounds));
+                    radii[1] = Math.max(0f, model.getTopRightCornerSize().getCornerSize(bounds));
+                    radii[2] = Math.max(0f, model.getBottomRightCornerSize().getCornerSize(bounds));
+                    radii[3] = Math.max(0f, model.getBottomLeftCornerSize().getCornerSize(bounds));
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return radii;
+    }
+
+    private static float extractThumbnailAspect(@NonNull View view) {
+        if (view instanceof ImageView) {
+            Drawable d = ((ImageView) view).getDrawable();
+            if (d != null && d.getIntrinsicWidth() > 0 && d.getIntrinsicHeight() > 0) {
+                return d.getIntrinsicWidth() / (float) d.getIntrinsicHeight();
+            }
+        }
+        return 0f;
+    }
+
+    @Nullable
+    private static Bitmap extractBitmap(@NonNull View view) {
+        if (view instanceof ImageView) {
+            Drawable d = ((ImageView) view).getDrawable();
+            if (d instanceof BitmapDrawable) {
+                return ((BitmapDrawable) d).getBitmap();
+            }
+        }
+        return null;
+    }
+
+    /** No-op retained for callers. */
+    public static void applyTransitionName(@NonNull Activity activity) {
+    }
+
+    /** No-op retained for callers; the viewer finishes with its own already-played transform. */
+    public static void finishWithReturnTransition(@NonNull Activity activity) {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        activity.finish();
+    }
 }

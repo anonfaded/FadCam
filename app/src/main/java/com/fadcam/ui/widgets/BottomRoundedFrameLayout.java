@@ -64,6 +64,24 @@ public class BottomRoundedFrameLayout extends FrameLayout {
         invalidate();
     }
 
+    /** Sets separate x/y radii for the top and bottom corner pairs (for scaled cards). */
+    public void setCornerRadiiXY(float topRx, float topRy,
+                                 float bottomRx, float bottomRy) {
+        float tx = Math.max(0f, topRx);
+        float ty = Math.max(0f, topRy);
+        float bx = Math.max(0f, bottomRx);
+        float by = Math.max(0f, bottomRy);
+        cornerRadii[0] = tx;
+        cornerRadii[1] = ty;
+        cornerRadii[2] = tx;
+        cornerRadii[3] = ty;
+        cornerRadii[4] = bx;
+        cornerRadii[5] = by;
+        cornerRadii[6] = bx;
+        cornerRadii[7] = by;
+        invalidate();
+    }
+
     public float getBottomCornerRadius() {
         return bottomCornerRadius;
     }

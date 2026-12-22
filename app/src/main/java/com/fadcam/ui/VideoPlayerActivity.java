@@ -42,6 +42,8 @@ public class VideoPlayerActivity extends AppCompatActivity {
     private boolean transitionPostponed;
     private boolean transitionStarted;
     @Nullable private ViewerSwipeBack viewerSwipeBack;
+    @Nullable private ViewerInteractiveBack viewerInteractiveBack;
+    private boolean viewerClosing;
 
     private ExoPlayer player;
     private PlayerView playerView;
@@ -235,24 +237,37 @@ public class VideoPlayerActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Central registry: every supported theme must reach the player, not just two.
         com.fadcam.theme.FadCamThemeRegistry.apply(this);
-        MediaTransition.requestActivityTransitions(this);
+        getTheme().applyStyle(com.fadcam.R.style.ThemeOverlay_FadCam_ViewerTranslucent, true);
 
         super.onCreate(savedInstanceState);
-        MediaTransition.installViewerTransitions(this);
+        try {
+            android.view.Window window = getWindow();
+            window.setFormat(android.graphics.PixelFormat.TRANSLUCENT);
+            window.setBackgroundDrawable(
+                    new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        } catch (Throwable ignored) {
+        }
         // Sheets opened from the player are separate windows and would otherwise bring the
         // status/navigation bars back over the fullscreen video.
         com.fadcam.ui.utils.ImmersiveDialogs.install(this);
         setContentView(com.fadcam.R.layout.activity_video_player);
-        MediaTransition.applyTransitionName(this);
+        android.view.View viewerRoot = findViewById(com.fadcam.R.id.viewer_root);
+        viewerInteractiveBack = viewerRoot != null
+                ? new ViewerInteractiveBack(this, viewerRoot) : null;
+        if (viewerInteractiveBack != null) viewerInteractiveBack.prepareEnter();
         
         // Ensure hardware volume buttons control media (STREAM_MUSIC) volume
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
 
         playerView = findViewById(com.fadcam.R.id.player_view);
+        if (viewerInteractiveBack != null) viewerInteractiveBack.setMediaContent(playerView);
         viewerSwipeBack = new ViewerSwipeBack(this, new ViewerSwipeBack.Host() {
             @Override
             public boolean canSwipeBack() {
-                return !isFinishing() && !isDestroyed()
+                return !isFinishing() && !isDestroyed() && !viewerClosing
+                        && viewerInteractiveBack != null
+                        && viewerInteractiveBack.hasTarget()
+                        && !viewerInteractiveBack.isBusy()
                         && !isPinching && currentScale <= 1.1f;
             }
 
@@ -262,8 +277,25 @@ public class VideoPlayerActivity extends AppCompatActivity {
             }
 
             @Override
+            public void onSwipeStart() {
+                if (viewerInteractiveBack != null) viewerInteractiveBack.beginSwipe();
+            }
+
+            @Override
+            public void onSwipeProgress(float progress) {
+                if (viewerInteractiveBack != null) {
+                    viewerInteractiveBack.updateProgress(progress);
+                }
+            }
+
+            @Override
+            public void onSwipeCancel() {
+                if (viewerInteractiveBack != null) viewerInteractiveBack.cancelSwipe();
+            }
+
+            @Override
             public void onSwipeBack() {
-                finishViewerWithReturnTransition();
+                finishPlayerAfterInteractiveSwipe();
             }
         });
         backButton = findViewById(com.fadcam.R.id.back_button);
@@ -1423,10 +1455,9 @@ public class VideoPlayerActivity extends AppCompatActivity {
                                            "ms, actual=" + actualPos + "ms (keyframe alignment)");
                                 lastSeekPositionMs = -1; // Clear to use actual player position
                             }
-                            // When ready, log player audio state and validate resume position
-                            if (state == Player.STATE_READY) {
-                                startPostponedTransitionNow();
-                            }
+                            // The enter transform waits for the first rendered frame
+                            // (or the safety timeout) so the moving bitmap is the actual
+                            // video frame instead of a blank/placeholder surface.
                             if (state == Player.STATE_READY && player != null) {
                                 FLog.i(TAG, "  Player READY - volume=" + player.getVolume() + 
                                            ", audioSessionId=" + player.getAudioSessionId() +
@@ -1752,10 +1783,8 @@ public class VideoPlayerActivity extends AppCompatActivity {
 
     /** Delays the enter transform until the first video frame is ready when possible. */
     private void postponeEnterForSharedMedia() {
-        if (!MediaTransition.hasSharedTransition(getIntent())) return;
         try {
             transitionPostponed = true;
-            supportPostponeEnterTransition();
             View decor = getWindow() != null ? getWindow().getDecorView() : null;
             if (decor != null) decor.postDelayed(this::startPostponedTransitionNow, 1100L);
         } catch (Throwable ignored) {
@@ -1763,17 +1792,50 @@ public class VideoPlayerActivity extends AppCompatActivity {
     }
 
     private void startPostponedTransitionNow() {
-        if (!transitionPostponed || transitionStarted) return;
+        if (!transitionPostponed || transitionStarted || viewerClosing) return;
         transitionStarted = true;
-        try {
-            supportStartPostponedEnterTransition();
-        } catch (Throwable ignored) {
+        if (viewerInteractiveBack != null) {
+            viewerInteractiveBack.playEnter();
+        } else {
+            View root = findViewById(com.fadcam.R.id.viewer_root);
+            if (root != null) root.setAlpha(1f);
         }
     }
 
     private void finishViewerWithReturnTransition() {
-        startPostponedTransitionNow();
-        MediaTransition.finishWithReturnTransition(this);
+        if (viewerClosing) return;
+        if (viewerInteractiveBack != null && viewerInteractiveBack.hasTarget()) {
+            viewerClosing = true;
+            if (viewerInteractiveBack.isExitSettlingOrCompleted()) return;
+            viewerInteractiveBack.completeAndFinish(this::finishPlayerPlain);
+            return;
+        }
+        viewerClosing = true;
+        finishPlayerPlain();
+    }
+
+    private void finishPlayerAfterInteractiveSwipe() {
+        if (viewerClosing) return;
+        viewerClosing = true;
+        if (viewerInteractiveBack == null) {
+            finishPlayerPlain();
+            return;
+        }
+        viewerInteractiveBack.commitSwipe(this::finishPlayerPlain);
+    }
+
+    private void finishPlayerPlain() {
+        if (isFinishing() || isDestroyed()) return;
+        finish();
+        try {
+            if (android.os.Build.VERSION.SDK_INT
+                    >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_CLOSE,
+                        0, 0);
+            }
+            overridePendingTransition(0, 0);
+        } catch (Throwable ignored) {
+        }
     }
 
     private void setupInfoButton() {
@@ -3659,6 +3721,7 @@ public class VideoPlayerActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (viewerInteractiveBack != null) viewerInteractiveBack.detach();
         // Clear screen flags again just in case
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // Persist current playback position prior to destruction

@@ -87,4 +87,5 @@
     <color name="annotation_button_bg">#2A2A2A</color> <!-- Consistent background for all tool buttons -->
     <color name="picker_divider_color">#40FFFFFF</color> <!-- Material wheel divider -->
     <color name="picker_selected_text_color">#FFFFFF</color> <!-- Material wheel selected text -->
+    <color name="fad_sidebar_surface">#0F0F0F</color>
 </resources>

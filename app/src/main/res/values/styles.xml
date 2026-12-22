@@ -258,6 +258,25 @@
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
+    <!-- Manifest theme for the photo/video viewer windows. The system reads translucency
+         from the manifest theme at launch; the active FadCam palette is still applied at
+         runtime by FadCamThemeRegistry. The opaque viewer root covers this transparent
+         window at rest and shrinks to reveal the caller during an interactive back swipe. -->
+    <style name="Theme.FadCam.Viewer" parent="@style/Base.Theme.FadCam">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <!-- Applied on top of the active FadCam theme by the photo/video viewers so the
+         underlying Records screen stays visible while the viewer transform follows a
+         finger. The viewer root itself is opaque black at rest. -->
+    <style name="ThemeOverlay.FadCam.ViewerTranslucent" parent="">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
     <style name="FadCamDrawerDialogTheme" parent="ThemeOverlay.Material3.SideSheetDialog">
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowBackground">@android:color/transparent</item>

@@ -4718,6 +4718,23 @@ public class HomeFragment extends BaseFragment {
         View proBadgeDot = view.findViewById(R.id.proBadgeDot);
         
         if (btnGetPro != null) {
+            // The nodpi crown bitmap has raw 66x48px intrinsics; without explicit bounds it
+            // overflows the 22dp pill on low-density devices (e.g. 320dpi simulators).
+            if (btnGetPro instanceof android.widget.TextView) {
+                android.graphics.drawable.Drawable crown =
+                        androidx.core.content.ContextCompat.getDrawable(
+                                requireContext(), R.drawable.ic_pro_crown_small);
+                if (crown != null) {
+                    int crownH = getResources().getDimensionPixelSize(
+                            R.dimen.home_pro_crown_h);
+                    int iw = crown.getIntrinsicWidth();
+                    int ih = crown.getIntrinsicHeight();
+                    int crownW = ih > 0 ? Math.round(crownH * (float) iw / ih) : crownH;
+                    crown.setBounds(0, 0, crownW, crownH);
+                    ((android.widget.TextView) btnGetPro)
+                            .setCompoundDrawablesRelative(crown, null, null, null);
+                }
+            }
             // The pill states what this APK IS: owners see their tier, everyone else is invited
             // to it. The screen behind it switches to the owner view on the same signal.
             String runningTier = com.fadcam.BuildConfig.TIER;

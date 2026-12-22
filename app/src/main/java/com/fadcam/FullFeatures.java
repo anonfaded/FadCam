@@ -80,6 +80,13 @@ public interface FullFeatures {
     @Nullable
     Fragment createLabFragment();
 
+    /**
+     * Shows the Lab sidebar synchronously (used for live drag-to-open) and returns
+     * the shown dialog fragment, or null when the host is not the Lab tab.
+     */
+    @Nullable
+    Fragment showLabSidebarNow(@Nullable Fragment labTabFragment);
+
     /** Opens the torch tool (Full-only mini app); false in Lite. */
     boolean openTorchTool(FragmentActivity activity);
 

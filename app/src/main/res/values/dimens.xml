@@ -99,6 +99,7 @@
     <dimen name="home_pro_btn_h">22dp</dimen>
     <dimen name="home_pro_btn_padding_h">6dp</dimen>
     <dimen name="home_pro_crown_gap">4dp</dimen>
+    <dimen name="home_pro_crown_h">16dp</dimen>
     <!-- The clock and timer marks are illustrations inside small rail cards, so they
          need a slightly smaller box than the other row icons to stay optically even. -->
     <dimen name="home_row_icon_art">22dp</dimen>

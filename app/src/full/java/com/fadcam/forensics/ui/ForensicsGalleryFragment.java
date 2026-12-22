@@ -175,6 +175,7 @@ public class ForensicsGalleryFragment extends Fragment {
 
         recycler = view.findViewById(R.id.recycler_gallery);
         swipeRefresh = view.findViewById(R.id.swipe_gallery);
+        com.fadcam.ui.utils.ThemedSwipeRefresh.apply(swipeRefresh, requireContext());
         emptyState = view.findViewById(R.id.layout_gallery_empty_state);
         emptySubtitle = view.findViewById(R.id.text_gallery_empty_subtitle);
         statCount = view.findViewById(R.id.text_gallery_stat_count);

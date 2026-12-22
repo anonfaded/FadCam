@@ -800,7 +800,9 @@ public class HomeSidebarFragment extends DialogFragment {
         super.onStart();
         if (!sidebarOpenHapticSent) {
             sidebarOpenHapticSent = true;
-            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+            if (!SideSheet.isInteractiveOpenPending()) {
+                com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+            }
         }
         if (!sidebarMotionStarted) {
             sidebarMotionStarted = true;
@@ -848,9 +850,13 @@ public class HomeSidebarFragment extends DialogFragment {
         super.onDismiss(dialog);
         SideSheet.onDrawerDismissed(
                 dialog instanceof android.app.Dialog ? (android.app.Dialog) dialog : getDialog());
-        try {
-            com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
-        } catch (Throwable ignored) {
+        android.app.Dialog rawDialog = dialog instanceof android.app.Dialog
+                ? (android.app.Dialog) dialog : getDialog();
+        if (!SideSheet.consumeSuppressedCloseHaptic(rawDialog)) {
+            try {
+                com.fadcam.Utils.vibrateSidebarOpenClose(requireContext());
+            } catch (Throwable ignored) {
+            }
         }
     }
 

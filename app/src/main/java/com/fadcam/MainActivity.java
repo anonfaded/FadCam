@@ -141,6 +141,12 @@ public class MainActivity extends AppCompatActivity {
     private float swipeDownX = 0f;
     /** Set once per gesture so a drag cancels the preview long-press only once. */
     private boolean homePreviewLongPressCancelled = false;
+    // Live finger-driven sidebar open (Home swipe-right / Lab swipe-left).
+    private boolean interactiveSidebarActive = false;
+    private float interactiveSidebarDirection = 1f;
+    private float interactiveSidebarPanelWidth = 1f;
+    private float interactiveSidebarSlop = 0f;
+    private VelocityTracker interactiveSidebarVelocity;
     private float swipeDownY = 0f;
     private boolean swipeCandidate = false;
     private boolean swipeHandled = false;
@@ -489,7 +495,6 @@ public class MainActivity extends AppCompatActivity {
         // Install the splash before super.onCreate so the platform/compat splash
         // view is ours to animate; keep it on screen until Home is ready.
         SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
-        com.fadcam.ui.MediaTransition.requestActivityTransitions(this);
         super.onCreate(savedInstanceState);
         if (RuntimeCompat.shouldUseWatchUi(this)) {
             startActivity(new Intent(this, com.fadcam.ui.WatchMainActivity.class));
@@ -504,7 +509,6 @@ public class MainActivity extends AppCompatActivity {
         // Apply user-selected theme AFTER splash so postSplashScreenTheme replaced by
         // dynamic choice
         applyTheme();
-        com.fadcam.ui.MediaTransition.configureCallerActivity(this);
 
         // possible)-----------
         try {
@@ -865,33 +869,41 @@ public class MainActivity extends AppCompatActivity {
             if (reopenAppearance) {
                 // Clear flag to avoid loops
                 reopenPrefs.edit().putBoolean("reopen_appearance_after_theme", false).apply();
-                //  Ensure Settings tab selected (index 4)
-                switchFragment(4, false);
-                // Post to allow SettingsHomeFragment attach
-                new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                    try {
-                        com.fadcam.ui.AppearanceSettingsFragment frag = new com.fadcam.ui.AppearanceSettingsFragment();
-                        OverlayNavUtil.show(this, frag, "AppearanceSettingsFragment");
-                        boolean reopenSheet = reopenPrefs.getBoolean("reopen_theme_sheet_after_theme", false);
-                        if (reopenSheet) {
-                            reopenPrefs.edit().putBoolean("reopen_theme_sheet_after_theme", false).apply();
-                            frag.getLifecycle().addObserver(new androidx.lifecycle.DefaultLifecycleObserver() {
-                                @Override
-                                public void onResume(androidx.lifecycle.LifecycleOwner owner) {
-                                    View v = frag.getView();
-                                    if (v != null) {
-                                        View row = v.findViewById(R.id.row_theme);
-                                        if (row != null) {
-                                            row.postDelayed(row::performClick, 100);
-                                        }
-                                    }
-                                }
-                            });
+                // Ensure Settings tab selected (index 4)
+                if (currentFragmentPosition != 4) {
+                    switchFragment(4, false);
+                }
+                // After Activity.recreate() FragmentManager restores the Appearance overlay
+                // fragment together with its back-stack entry. Pushing a second copy here
+                // put two Appearance pages on the stack (back showed the duplicate first,
+                // then needed a second back to reach Settings). Reuse the restored page
+                // when present and only create one when no overlay survived.
+                FragmentManager themeFm = getSupportFragmentManager();
+                Fragment restoredOverlay = themeFm.findFragmentById(R.id.overlay_fragment_container);
+                if (restoredOverlay instanceof com.fadcam.ui.AppearanceSettingsFragment) {
+                    scheduleThemePickerReopenAfterChange(restoredOverlay, reopenPrefs);
+                } else {
+                    // Post to allow SettingsHomeFragment attach if this was a cold restore
+                    // (no restored overlay fragment). Re-check before inserting so a late
+                    // restored Appearance fragment can never be duplicated either.
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        try {
+                            Fragment currentOverlay = themeFm.findFragmentById(
+                                    R.id.overlay_fragment_container);
+                            if (currentOverlay instanceof com.fadcam.ui.AppearanceSettingsFragment) {
+                                scheduleThemePickerReopenAfterChange(currentOverlay, reopenPrefs);
+                                return;
+                            }
+                            com.fadcam.ui.AppearanceSettingsFragment frag =
+                                    new com.fadcam.ui.AppearanceSettingsFragment();
+                            OverlayNavUtil.show(this, frag, "AppearanceSettingsFragment");
+                            scheduleThemePickerReopenAfterChange(frag, reopenPrefs);
+                        } catch (Exception e) {
+                            FLog.e("ThemeReopen", "Failed to reopen appearance fragment", e);
                         }
-                    } catch (Exception e) {
-                        FLog.e("ThemeReopen", "Failed to reopen appearance fragment", e);
-                    }
-                }, 100);
+                    }, 100);
+                }
             }
         } catch (Exception e) {
             FLog.e("ThemeReopen", "Outer fail", e);
@@ -938,12 +950,21 @@ public class MainActivity extends AppCompatActivity {
         cancelRawSwipeForNonOverlay();
 
         final int action = ev.getActionMasked();
+        if (interactiveSidebarActive) {
+            handleInteractiveSidebarTouch(ev, action);
+            return true;
+        }
         switch (action) {
             case MotionEvent.ACTION_DOWN: {
                 swipeDownX = ev.getRawX();
                 swipeDownY = ev.getRawY();
                 swipeHandled = false;
                 homePreviewLongPressCancelled = false;
+                if (interactiveSidebarVelocity != null) {
+                    interactiveSidebarVelocity.recycle();
+                    interactiveSidebarVelocity = null;
+                }
+                interactiveSidebarActive = false;
                 // A fresh touch must never inherit a pending preview long-press timer.
                 cancelHomePreviewLongPress();
                 View touched = findDeepestViewAt(getWindow().getDecorView(), ev.getRawX(), ev.getRawY());
@@ -982,6 +1003,10 @@ public class MainActivity extends AppCompatActivity {
                 float dy = ev.getRawY() - swipeDownY;
                 if (Math.abs(dy) > Math.abs(dx)) {
                     swipeCandidate = false;
+                    break;
+                }
+                if (startInteractiveSidebarIfApplicable(dx, dy, ev)) {
+                    return true;
                 }
                 break;
             }
@@ -1299,6 +1324,161 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * Claims an edge-tab horizontal drag for the live drawer: swipe right/back at the
+     * first tab (Home) opens the start sidebar; swipe left/forward at the last tab
+     * (Lab) opens the end sidebar. The child receives a cancel first so a
+     * SwipeRefreshLayout can never turn the same drag into a pull-to-refresh.
+     */
+    private boolean startInteractiveSidebarIfApplicable(float dx, float dy,
+                                                        MotionEvent source) {
+        if (!swipeCandidate || swipeHandled || interactiveSidebarActive) return false;
+        if (quickActionsRearrangeActive || modePillDragActive) return false;
+        if (previewGestureInProgress && Math.abs(previewGestureZoomRatio - 0.5f) >= 0.01f) {
+            return false;
+        }
+        if (source.getPointerCount() != 1) return false;
+        float claimSlop = swipeTouchSlop * 1.15f;
+        if (Math.abs(dx) < claimSlop
+                || Math.abs(dx) < Math.abs(dy) * 1.3f) {
+            return false;
+        }
+        boolean isRtl = getWindow().getDecorView().getLayoutDirection()
+                == View.LAYOUT_DIRECTION_RTL;
+        boolean isBack = isRtl ? (dx < 0f) : (dx > 0f);
+        java.util.List<Integer> visibleIds = visibleTabIds();
+        int curId = getNavItemIdForPosition(currentFragmentPosition);
+        int curIdx = -1;
+        for (int i = 0; i < visibleIds.size(); i++) {
+            if (visibleIds.get(i) == curId) {
+                curIdx = i;
+                break;
+            }
+        }
+        if (curIdx < 0) return false;
+        boolean openHome = isBack && curIdx == 0 && curId == R.id.navigation_home;
+        // Forward swipe at the last tab opens the end-edge sidebar (Lab in Full).
+        boolean openLab = !isBack && curIdx == visibleIds.size() - 1
+                && curId == R.id.navigation_lab;
+        if (!openHome && !openLab) return false;
+        boolean startEdge = openHome;
+        boolean sheetAtLeft = startEdge ? !isRtl : isRtl;
+        float direction = sheetAtLeft ? 1f : -1f;
+        float signedDx = direction * dx;
+        if (signedDx <= 0f) return false;
+
+        float panelWidth = com.fadcam.ui.SideSheet.resolveDrawerPanelWidth(this);
+        // Subtract the claim slop so the drawer's target starts from the edge (0).
+        float progress = Math.max(0f, Math.min(1f,
+                (signedDx - claimSlop) / Math.max(1f, panelWidth)));
+
+        // Own the gesture: cancel the child's touch stream (refresh/pull, scroll,
+        // preview) before showing the live drawer dialog while the finger is still down.
+        sendCancelToCurrentGesture(source);
+        cancelHomePreviewLongPress();
+        swipeHandled = true;
+        swipeCandidate = false;
+        interactiveSidebarActive = true;
+        interactiveSidebarDirection = direction;
+        interactiveSidebarPanelWidth = Math.max(1f, panelWidth);
+        interactiveSidebarSlop = claimSlop;
+        if (interactiveSidebarVelocity != null) interactiveSidebarVelocity.recycle();
+        interactiveSidebarVelocity = VelocityTracker.obtain();
+        interactiveSidebarVelocity.addMovement(source);
+
+        com.fadcam.ui.SideSheet.prepareInteractiveOpen(progress);
+        boolean shown = false;
+        if (openHome) {
+            androidx.fragment.app.FragmentManager fm = getSupportFragmentManager();
+            androidx.fragment.app.Fragment current = findVisibleFragmentForPosition(fm, 0);
+            if (current instanceof com.fadcam.ui.HomeFragment) {
+                com.fadcam.ui.HomeSidebarFragment sidebar =
+                        com.fadcam.ui.HomeSidebarFragment.newInstance();
+                try {
+                    sidebar.showNow(fm, "HomeSidebar");
+                    shown = true;
+                } catch (Throwable ignored) {
+                }
+            }
+        } else {
+            androidx.fragment.app.FragmentManager fm = getSupportFragmentManager();
+            androidx.fragment.app.Fragment lab =
+                    findVisibleFragmentForPosition(fm, currentFragmentPosition);
+            shown = com.fadcam.FeatureRegistry.features().showLabSidebarNow(lab) != null;
+        }
+        if (!shown) {
+            com.fadcam.ui.SideSheet.cancelInteractiveOpen();
+            resetInteractiveSidebarGesture();
+            return true;
+        }
+        com.fadcam.ui.SideSheet.updateInteractiveProgress(this, progress);
+        return true;
+    }
+
+    private void handleInteractiveSidebarTouch(MotionEvent ev, int action) {
+        switch (action) {
+            case MotionEvent.ACTION_MOVE: {
+                if (ev.getPointerCount() > 1) {
+                    com.fadcam.ui.SideSheet.cancelInteractiveOpen();
+                    resetInteractiveSidebarGesture();
+                    return;
+                }
+                if (interactiveSidebarVelocity != null) {
+                    interactiveSidebarVelocity.addMovement(ev);
+                }
+                float dx = ev.getRawX() - swipeDownX;
+                float signed = interactiveSidebarDirection * dx - interactiveSidebarSlop;
+                float p = signed <= 0f ? 0f
+                        : Math.min(1f, signed / interactiveSidebarPanelWidth);
+                com.fadcam.ui.SideSheet.updateInteractiveProgress(this, p);
+                break;
+            }
+            case MotionEvent.ACTION_UP: {
+                float dx = ev.getRawX() - swipeDownX;
+                float signedDx = interactiveSidebarDirection * dx - interactiveSidebarSlop;
+                float p = signedDx <= 0f ? 0f
+                        : Math.min(1f, signedDx / interactiveSidebarPanelWidth);
+                float signedVelocity = 0f;
+                if (interactiveSidebarVelocity != null) {
+                    interactiveSidebarVelocity.addMovement(ev);
+                    interactiveSidebarVelocity.computeCurrentVelocity(1000);
+                    float vx = interactiveSidebarVelocity.getXVelocity();
+                    if (!Float.isNaN(vx)) signedVelocity = interactiveSidebarDirection * vx;
+                }
+                boolean commit = p >= 0.28f
+                        || (signedVelocity > 900f && p > 0.05f);
+                if (commit) {
+                    com.fadcam.ui.SideSheet.commitInteractiveOpen(this);
+                } else {
+                    com.fadcam.ui.SideSheet.cancelInteractiveOpen();
+                }
+                resetInteractiveSidebarGesture();
+                break;
+            }
+            case MotionEvent.ACTION_CANCEL: {
+                com.fadcam.ui.SideSheet.cancelInteractiveOpen();
+                resetInteractiveSidebarGesture();
+                break;
+            }
+            default:
+                break;
+        }
+    }
+
+    private void resetInteractiveSidebarGesture() {
+        interactiveSidebarActive = false;
+        interactiveSidebarSlop = 0f;
+        swipeHandled = false;
+        swipeCandidate = false;
+        if (interactiveSidebarVelocity != null) {
+            try {
+                interactiveSidebarVelocity.recycle();
+            } catch (Throwable ignored) {
+            }
+            interactiveSidebarVelocity = null;
         }
     }
 
@@ -2518,6 +2698,30 @@ public class MainActivity extends AppCompatActivity {
     // Helper to resolve theme color attribute
     private int resolveThemeColor(Context context, int attr) {
         return com.fadcam.theme.FadCamThemeRegistry.color(context, attr);
+    }
+
+    /**
+     * If the theme picker requested reopening after the theme-change recreation, trigger the
+     * theme row on the (possibly restored) Appearance page instead of creating another page.
+     */
+    private void scheduleThemePickerReopenAfterChange(
+            @NonNull Fragment appearanceFragment, @NonNull SharedPreferences reopenPrefs) {
+        if (!reopenPrefs.getBoolean("reopen_theme_sheet_after_theme", false)) return;
+        reopenPrefs.edit().putBoolean("reopen_theme_sheet_after_theme", false).apply();
+        appearanceFragment.getLifecycle().addObserver(
+                new androidx.lifecycle.DefaultLifecycleObserver() {
+                    @Override
+                    public void onResume(
+                            @NonNull androidx.lifecycle.LifecycleOwner owner) {
+                        if (isFinishing() || isDestroyed()) return;
+                        View v = appearanceFragment.getView();
+                        if (v == null) return;
+                        View row = v.findViewById(R.id.row_theme);
+                        if (row != null) {
+                            row.postDelayed(row::performClick, 100);
+                        }
+                    }
+                });
     }
 
     /**

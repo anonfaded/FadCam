@@ -7,6 +7,8 @@ import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
+import android.graphics.PixelFormat;
+import android.graphics.drawable.ColorDrawable;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
@@ -76,6 +78,8 @@ public class ImageViewerActivity extends AppCompatActivity {
     private boolean transitionStarted;
     @Nullable private ZoomableImageView imageView;
     @Nullable private ViewerSwipeBack viewerSwipeBack;
+    @Nullable private ViewerInteractiveBack viewerInteractiveBack;
+    private boolean viewerClosing;
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
@@ -110,13 +114,17 @@ public class ImageViewerActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         com.fadcam.theme.FadCamThemeRegistry.apply(this);
-        MediaTransition.requestActivityTransitions(this);
+        getTheme().applyStyle(R.style.ThemeOverlay_FadCam_ViewerTranslucent, true);
         super.onCreate(savedInstanceState);
+        try {
+            Window window = getWindow();
+            window.setFormat(PixelFormat.TRANSLUCENT);
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        } catch (Throwable ignored) {
+        }
         com.fadcam.ui.utils.ImmersiveDialogs.install(this);
-        MediaTransition.installViewerTransitions(this);
         enableEdgeToEdge();
         setContentView(R.layout.activity_image_viewer);
-        MediaTransition.applyTransitionName(this);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -135,19 +143,46 @@ public class ImageViewerActivity extends AppCompatActivity {
         if (back != null) {
             back.setOnClickListener(v -> finishViewerWithReturnTransition());
         }
+        View viewerRoot = findViewById(R.id.viewer_root);
+        viewerInteractiveBack = viewerRoot != null
+                ? new ViewerInteractiveBack(this, viewerRoot) : null;
+        if (viewerInteractiveBack != null) {
+            viewerInteractiveBack.setMediaContent(imageView);
+            viewerInteractiveBack.prepareEnter();
+        }
         if (imageView != null) {
             imageView.setOnSingleTapListener(this::toggleOverlay);
         }
         viewerSwipeBack = new ViewerSwipeBack(this, new ViewerSwipeBack.Host() {
             @Override
             public boolean canSwipeBack() {
-                return !isFinishing() && !isDestroyed()
+                return !isFinishing() && !isDestroyed() && !viewerClosing
+                        && viewerInteractiveBack != null
+                        && viewerInteractiveBack.hasTarget()
+                        && !viewerInteractiveBack.isBusy()
                         && (imageView == null || !imageView.isZoomed());
             }
 
             @Override
+            public void onSwipeStart() {
+                if (viewerInteractiveBack != null) viewerInteractiveBack.beginSwipe();
+            }
+
+            @Override
+            public void onSwipeProgress(float progress) {
+                if (viewerInteractiveBack != null) {
+                    viewerInteractiveBack.updateProgress(progress);
+                }
+            }
+
+            @Override
+            public void onSwipeCancel() {
+                if (viewerInteractiveBack != null) viewerInteractiveBack.cancelSwipe();
+            }
+
+            @Override
             public void onSwipeBack() {
-                finishViewerWithReturnTransition();
+                finishViewerAfterInteractiveSwipe();
             }
         });
 
@@ -200,12 +235,10 @@ public class ImageViewerActivity extends AppCompatActivity {
                 .into(imageView);
     }
 
-    /** Delays the enter transform until the photo is decoded so the morph never lands on a blank canvas. */
+    /** Delays the enter transform until the photo is decoded so it never lands on a blank canvas. */
     private void postponeEnterForSharedMedia() {
-        if (!MediaTransition.hasSharedTransition(getIntent())) return;
         try {
             transitionPostponed = true;
-            supportPostponeEnterTransition();
             View decor = getWindow() != null ? getWindow().getDecorView() : null;
             if (decor != null) {
                 decor.postDelayed(this::startPostponedTransitionNow, 1000L);
@@ -224,17 +257,54 @@ public class ImageViewerActivity extends AppCompatActivity {
     }
 
     private void startPostponedTransitionNow() {
-        if (!transitionPostponed || transitionStarted) return;
+        if (!transitionPostponed || transitionStarted || viewerClosing) return;
         transitionStarted = true;
-        try {
-            supportStartPostponedEnterTransition();
-        } catch (Throwable ignored) {
+        if (viewerInteractiveBack != null) {
+            viewerInteractiveBack.playEnter();
+        } else {
+            View root = findViewById(R.id.viewer_root);
+            if (root != null) root.setAlpha(1f);
         }
     }
 
     private void finishViewerWithReturnTransition() {
-        startPostponedTransitionNow();
-        MediaTransition.finishWithReturnTransition(this);
+        if (viewerClosing) return;
+        if (viewerInteractiveBack != null && viewerInteractiveBack.hasTarget()) {
+            viewerClosing = true;
+            if (viewerInteractiveBack.isExitSettlingOrCompleted()) return;
+            viewerInteractiveBack.completeAndFinish(this::finishViewerPlain);
+            return;
+        }
+        viewerClosing = true;
+        finishViewerPlain();
+    }
+
+    private void finishViewerAfterInteractiveSwipe() {
+        if (viewerClosing) return;
+        viewerClosing = true;
+        if (viewerInteractiveBack == null) {
+            finishViewerPlain();
+            return;
+        }
+        viewerInteractiveBack.commitSwipe(this::finishViewerPlain);
+    }
+
+    private void finishViewerPlain() {
+        if (isFinishing() || isDestroyed()) return;
+        finish();
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_CLOSE, 0, 0);
+            }
+            overridePendingTransition(0, 0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (viewerInteractiveBack != null) viewerInteractiveBack.detach();
+        super.onDestroy();
     }
 
     /**

@@ -14,6 +14,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewParent;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.ScrollView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -75,6 +76,8 @@ public class GalleryFastScroller extends View {
     private final RectF bubbleRect = new RectF();
 
     private RecyclerView recyclerView;
+    private ScrollView scrollView;
+    private String scrollViewSectionText = "";
     private SectionIndexer sectionIndexer;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -84,6 +87,14 @@ public class GalleryFastScroller extends View {
     private final Runnable hideRunnable = () -> animateVisibility(false);
 
     // ── Scroll listener ──
+    private final View.OnScrollChangeListener scrollViewListener =
+            (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+                if (isDragging) return;
+                updateThumbPositionFromScrollView();
+                if (!isVisible) animateThumbWidth(thumbWidth);
+                showAndScheduleHide();
+            };
+
     private final RecyclerView.OnScrollListener scrollListener = new RecyclerView.OnScrollListener() {
         @Override
         public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
@@ -159,8 +170,28 @@ public class GalleryFastScroller extends View {
         if (recyclerView != null) {
             recyclerView.removeOnScrollListener(scrollListener);
         }
+        if (scrollView != null) {
+            scrollView.setOnScrollChangeListener(null);
+            scrollView = null;
+        }
         recyclerView = rv;
         recyclerView.addOnScrollListener(scrollListener);
+    }
+
+    /** Attaches the same pill scroller style to a plain ScrollView (sidebar panels). */
+    public void attachTo(@NonNull ScrollView sv) {
+        if (recyclerView != null) {
+            recyclerView.removeOnScrollListener(scrollListener);
+            recyclerView = null;
+        }
+        if (scrollView != null) {
+            scrollView.setOnScrollChangeListener(null);
+        }
+        scrollView = sv;
+        sv.setOnScrollChangeListener(scrollViewListener);
+        sv.post(() -> {
+            if (scrollView == sv) updateThumbPositionFromScrollView();
+        });
     }
 
     /**
@@ -182,6 +213,10 @@ public class GalleryFastScroller extends View {
         if (recyclerView != null) {
             recyclerView.removeOnScrollListener(scrollListener);
             recyclerView = null;
+        }
+        if (scrollView != null) {
+            scrollView.setOnScrollChangeListener(null);
+            scrollView = null;
         }
     }
 
@@ -220,7 +255,7 @@ public class GalleryFastScroller extends View {
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
-        if (recyclerView == null) return;
+        if (recyclerView == null && scrollView == null) return;
 
         int w = getWidth();
         int h = getHeight();
@@ -279,7 +314,7 @@ public class GalleryFastScroller extends View {
      * Empty track taps and the rest of the right lane pass through to the list.
      */
     public boolean isThumbTouchTarget(float localX, float localY) {
-        if (recyclerView == null || !isVisible || getAlpha() < 0.1f) return false;
+        if ((recyclerView == null && scrollView == null) || !isVisible || getAlpha() < 0.1f) return false;
         if (!updateThumbRect()) return false;
         float slop = 12 * density;
         return localX >= thumbRect.left - slop
@@ -291,7 +326,7 @@ public class GalleryFastScroller extends View {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (recyclerView == null) return false;
+        if (recyclerView == null && scrollView == null) return false;
         // Don't intercept touches while hidden or while fading out.
         if (!isVisible || getAlpha() < 0.1f) return false;
 
@@ -358,7 +393,30 @@ public class GalleryFastScroller extends View {
         invalidate();
     }
 
+    private void updateThumbPositionFromScrollView() {
+        if (scrollView == null) return;
+        int h = getHeight();
+        if (h <= 0) return;
+        float trackTop = thumbHeight / 2f;
+        float trackBottom = h - thumbHeight / 2f;
+        float trackRange = trackBottom - trackTop;
+        if (trackRange <= 0) return;
+        float scrollFraction = computeScrollFraction();
+        thumbCenterY = trackTop + scrollFraction * trackRange;
+        updateSectionText();
+        invalidate();
+    }
+
     private float computeScrollFraction() {
+        if (scrollView != null) {
+            View child = scrollView.getChildCount() > 0 ? scrollView.getChildAt(0) : null;
+            if (child == null) return 0f;
+            int range = child.getHeight()
+                    - (scrollView.getHeight() - scrollView.getPaddingTop()
+                    - scrollView.getPaddingBottom());
+            if (range <= 0) return 0f;
+            return Math.max(0f, Math.min(1f, (float) scrollView.getScrollY() / range));
+        }
         if (recyclerView == null) return 0f;
         int offset = recyclerView.computeVerticalScrollOffset();
         int range = recyclerView.computeVerticalScrollRange() - recyclerView.computeVerticalScrollExtent();
@@ -366,12 +424,22 @@ public class GalleryFastScroller extends View {
     }
 
     private void scrollRecyclerViewToThumb(float trackTop, float trackBottom) {
-        if (recyclerView == null) return;
+        if (recyclerView == null && scrollView == null) return;
         float trackRange = trackBottom - trackTop;
         if (trackRange <= 0) return;
 
         float fraction = (thumbCenterY - trackTop) / trackRange;
         fraction = Math.max(0f, Math.min(1f, fraction));
+
+        if (scrollView != null) {
+            View child = scrollView.getChildCount() > 0 ? scrollView.getChildAt(0) : null;
+            if (child == null) return;
+            int maxScroll = Math.max(0, child.getHeight()
+                    - (scrollView.getHeight() - scrollView.getPaddingTop()
+                    - scrollView.getPaddingBottom()));
+            scrollView.scrollTo(0, Math.round(fraction * maxScroll));
+            return;
+        }
 
         RecyclerView.Adapter<?> adapter = recyclerView.getAdapter();
         if (adapter == null) return;
@@ -391,7 +459,7 @@ public class GalleryFastScroller extends View {
     }
 
     private void updateSectionText() {
-        if (sectionIndexer == null || recyclerView == null) {
+        if (scrollView != null || sectionIndexer == null || recyclerView == null) {
             currentSectionText = "";
             return;
         }

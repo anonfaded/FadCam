@@ -30,9 +30,24 @@ public final class ViewerSwipeBack {
             return false;
         }
 
+        /** Called once when the drag is claimed as a back swipe. */
+        default void onSwipeStart() {
+        }
+
+        /** Live finger progress 0..1 while the back swipe is held. */
+        default void onSwipeProgress(float progress) {
+        }
+
+        /** Called when a claimed swipe is released before the commit threshold. */
+        default void onSwipeCancel() {
+        }
+
         /** Called on release after a qualifying near-edge back swipe. */
         void onSwipeBack();
     }
+
+    private static final float MAX_DRAG_WIDTH_FRACTION = 0.40f;
+    private static final float COMMIT_WIDTH_FRACTION = 0.18f;
 
     private final Activity activity;
     private final Host host;
@@ -45,6 +60,9 @@ public final class ViewerSwipeBack {
     private boolean active;
     private float downX;
     private float downY;
+    private final float screenWidthPx;
+    private final float maxDragPx;
+    private final float commitDistancePx;
 
     public ViewerSwipeBack(@NonNull Activity activity, @NonNull Host host) {
         this.activity = activity;
@@ -55,6 +73,10 @@ public final class ViewerSwipeBack {
         // naturally start a back swipe from (the previous slide host allowed ~88dp).
         this.startZonePx = Math.max(24f * density, 80f * density);
         this.commitThresholdPx = 32f * density;
+        this.screenWidthPx = activity.getResources().getDisplayMetrics().widthPixels;
+        this.maxDragPx = Math.max(1f, screenWidthPx * MAX_DRAG_WIDTH_FRACTION);
+        this.commitDistancePx = Math.max(commitThresholdPx,
+                screenWidthPx * COMMIT_WIDTH_FRACTION);
     }
 
     /** Call from Activity.dispatchTouchEvent before delegating to the window hierarchy. */
@@ -63,23 +85,34 @@ public final class ViewerSwipeBack {
 
         if (active) {
             switch (action) {
-                case MotionEvent.ACTION_MOVE:
+                case MotionEvent.ACTION_MOVE: {
+                    if (ev.getPointerCount() > 1) {
+                        active = false;
+                        host.onSwipeCancel();
+                        return true;
+                    }
+                    host.onSwipeProgress(progressFor(ev.getRawX()));
                     return true;
+                }
                 case MotionEvent.ACTION_UP: {
                     active = false;
                     float dx = ev.getRawX() - downX;
                     float dy = ev.getRawY() - downY;
                     boolean rtl = isRtl();
                     boolean backDirection = rtl ? (dx < 0f) : (dx > 0f);
+                    float signedDx = rtl ? -dx : dx;
                     if (backDirection
-                            && Math.abs(dx) >= commitThresholdPx
+                            && signedDx >= commitDistancePx
                             && Math.abs(dx) > Math.abs(dy) * 1.15f) {
                         host.onSwipeBack();
+                    } else {
+                        host.onSwipeCancel();
                     }
                     return true;
                 }
                 case MotionEvent.ACTION_CANCEL: {
                     active = false;
+                    host.onSwipeCancel();
                     return true;
                 }
                 default:
@@ -128,6 +161,8 @@ public final class ViewerSwipeBack {
                     candidate = false;
                     active = true;
                     cancelChildGesture(ev);
+                    host.onSwipeStart();
+                    host.onSwipeProgress(progressFor(ev.getRawX()));
                     return true;
                 }
                 return false;
@@ -145,6 +180,12 @@ public final class ViewerSwipeBack {
         View decor = activity.getWindow() != null
                 ? activity.getWindow().getDecorView() : null;
         return decor != null && decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+    }
+
+    private float progressFor(float rawX) {
+        float dx = rawX - downX;
+        float signedDx = isRtl() ? -dx : dx;
+        return Math.max(0f, Math.min(1f, signedDx / maxDragPx));
     }
 
     private void cancelChildGesture(@NonNull MotionEvent source) {

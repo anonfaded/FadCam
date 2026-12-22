@@ -8,7 +8,15 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.res.Configuration;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.Choreographer;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import android.widget.ScrollView;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.util.DisplayMetrics;
@@ -56,8 +64,8 @@ public final class SideSheet {
     private static final int MIN_WIDTH_DP = 320;
 
     /** Drawer motion: same visual grammar as the reference app on the Pixel. */
-    private static final long DRAWER_OPEN_MS = 360L;
-    private static final long DRAWER_CLOSE_MS = 300L;
+    private static final long DRAWER_OPEN_MS = 400L;
+    private static final long DRAWER_CLOSE_MS = 340L;
     private static final float DRAWER_FINAL_SCALE = 0.95f;
     private static final float DRAWER_SCRIM_ALPHA = 0.36f;
     private static final float DRAWER_MAX_WIDTH_DP = 320f;
@@ -66,6 +74,10 @@ public final class SideSheet {
 
     private static DrawerSideSheetDialog sActiveDrawer;
     private static Activity sActiveDrawerActivity;
+    /** True from the moment MainActivity claims a horizontal edge-sidebar drag until release. */
+    private static boolean sInteractiveGesture;
+    private static boolean sPendingInteractiveOpen;
+    private static float sPendingInteractiveProgress;
 
     private SideSheet() {
     }
@@ -119,13 +131,67 @@ public final class SideSheet {
     @NonNull
     public static DrawerSideSheetDialog createDrawerDialog(@NonNull Context context,
                                                            boolean startEdge) {
-        return new DrawerSideSheetDialog(context, startEdge);
+        boolean watchOnly = sPendingInteractiveOpen && sInteractiveGesture;
+        return new DrawerSideSheetDialog(context, startEdge, watchOnly);
+    }
+
+    /** Width in pixels of the drawer panel for this screen (shared by auto + live drag). */
+    public static int resolveDrawerPanelWidth(@NonNull Context context) {
+        DisplayMetrics dm = context.getResources().getDisplayMetrics();
+        int maxWidth = dp(context, DRAWER_MAX_WIDTH_DP);
+        int minWidth = dp(context, DRAWER_MIN_WIDTH_DP);
+        int fractionWidth = Math.round(dm.widthPixels * DRAWER_WIDTH_FRACTION);
+        int width = Math.max(minWidth, Math.min(fractionWidth, maxWidth));
+        return Math.max(1, Math.min(width, dm.widthPixels));
+    }
+
+    /** True while the drag-driven sidebar dialog is waiting for its onStart. */
+    public static boolean isInteractiveOpenPending() {
+        return sPendingInteractiveOpen && sInteractiveGesture;
+    }
+
+    /** Prepares a live drag-driven open before synchronously showing the sidebar fragment. */
+    public static void prepareInteractiveOpen(float initialProgress) {
+        sInteractiveGesture = true;
+        sPendingInteractiveOpen = true;
+        sPendingInteractiveProgress = clamp01(initialProgress);
+    }
+
+    /** Updates the live drag target while the finger is still down. */
+    public static void updateInteractiveProgress(@Nullable Activity activity, float progress) {
+        float p = clamp01(progress);
+        sPendingInteractiveProgress = p;
+        if (sPendingInteractiveOpen) return;
+        if (sInteractiveGesture && sActiveDrawer != null) {
+            sActiveDrawer.setInteractiveProgress(p);
+        }
+    }
+
+    /** Finger released past the commit threshold: settle to open and become a normal drawer. */
+    public static void commitInteractiveOpen(@Nullable Activity activity) {
+        sPendingInteractiveOpen = false;
+        sInteractiveGesture = false;
+        if (sActiveDrawer != null) sActiveDrawer.commitInteractive(activity);
+    }
+
+    /** Finger released before the commit threshold: animate back and dismiss. */
+    public static void cancelInteractiveOpen() {
+        sPendingInteractiveOpen = false;
+        sInteractiveGesture = false;
+        if (sActiveDrawer != null) sActiveDrawer.cancelInteractive();
     }
 
     /** Starts the synchronized drawer open motion once the dialog is showing. */
     public static void openDrawer(@Nullable Activity activity, @Nullable Dialog dialog) {
         if (activity == null || !(dialog instanceof DrawerSideSheetDialog)) return;
-        ((DrawerSideSheetDialog) dialog).startOpen(activity);
+        DrawerSideSheetDialog drawer = (DrawerSideSheetDialog) dialog;
+        if (sPendingInteractiveOpen && sInteractiveGesture) {
+            float p = sPendingInteractiveProgress;
+            sPendingInteractiveOpen = false;
+            drawer.startInteractive(activity, p);
+        } else {
+            drawer.startOpen(activity);
+        }
     }
 
     /**
@@ -141,6 +207,11 @@ public final class SideSheet {
         return drawer.beginClose(dismissAction);
     }
 
+    public static boolean consumeSuppressedCloseHaptic(@Nullable Dialog dialog) {
+        return dialog instanceof DrawerSideSheetDialog
+                && ((DrawerSideSheetDialog) dialog).consumeSuppressCloseHaptic();
+    }
+
     /** Resets the app card if a drawer fragment is torn down without a normal close. */
     public static void onDrawerDismissed(@Nullable Dialog dialog) {
         if (dialog instanceof DrawerSideSheetDialog) {
@@ -152,35 +223,110 @@ public final class SideSheet {
         }
     }
 
-    /** Adds system-bar/cutout padding to the sidebar's scroll container, not the sheet
-     *  itself, so the rounded gradient background draws edge-to-edge while content
-     *  stays below the status band and above the navigation bar. */
-    public static void configureSidebarContent(@NonNull View rootScroll) {
+    /**
+     * Wires the sidebar's sticky header, full-height scroll view, theme pill scroller and
+     * system-bar insets. Only the top/cutout inset is applied to the sticky header; the
+     * bottom inset is deliberately ignored so content travels into the system nav area.
+     */
+    public static void configureSidebarContent(@NonNull View root) {
         try {
-            ViewCompat.setOnApplyWindowInsetsListener(rootScroll, (v, insets) -> {
+            if (root.getTag(R.id.sidebar_base_padding) != null) return;
+            root.setTag(R.id.sidebar_base_padding, Boolean.TRUE);
+
+            final View header = root.findViewById(R.id.sidebar_header);
+            final View scroll = root.findViewById(R.id.sidebar_scroll);
+            final View content = root.findViewById(R.id.sidebar_content);
+            final View fastScrollerView = root.findViewById(R.id.sidebar_fast_scroller);
+            final GalleryFastScroller fastScroller =
+                    fastScrollerView instanceof GalleryFastScroller
+                            ? (GalleryFastScroller) fastScrollerView : null;
+            if (fastScroller != null && scroll instanceof ScrollView) {
+                fastScroller.attachTo((ScrollView) scroll);
+            }
+            if (fastScroller != null) {
+                root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                    @Override
+                    public void onViewAttachedToWindow(@NonNull View v) {
+                    }
+
+                    @Override
+                    public void onViewDetachedFromWindow(@NonNull View v) {
+                        fastScroller.detach();
+                    }
+                });
+            }
+
+            if (header == null || scroll == null || content == null) {
+                // Fallback for any legacy sidebar layout still rooted at a ScrollView.
+                applyLegacySidebarInsets(root);
+                return;
+            }
+
+            final int headerBaseL = header.getPaddingLeft();
+            final int headerBaseT = header.getPaddingTop();
+            final int headerBaseR = header.getPaddingRight();
+            final int headerBaseB = header.getPaddingBottom();
+            final int contentBaseL = content.getPaddingLeft();
+            final int contentBaseR = content.getPaddingRight();
+
+            final Runnable syncHeader = new Runnable() {
+                @Override
+                public void run() {
+                    int headerHeight = header.getHeight();
+                    if (headerHeight <= 0) return;
+                    if (content.getPaddingTop() != headerHeight) {
+                        content.setPadding(content.getPaddingLeft(), headerHeight,
+                                content.getPaddingRight(), 0);
+                    }
+                    if (fastScrollerView != null
+                            && fastScrollerView.getLayoutParams()
+                            instanceof FrameLayout.LayoutParams) {
+                        FrameLayout.LayoutParams lp =
+                                (FrameLayout.LayoutParams) fastScrollerView.getLayoutParams();
+                        if (lp.topMargin != headerHeight) {
+                            lp.topMargin = headerHeight;
+                            fastScrollerView.setLayoutParams(lp);
+                        }
+                    }
+                }
+            };
+            header.addOnLayoutChangeListener(
+                    (v, l, t, r, b, ol, ot, or, ob) -> syncHeader.run());
+            root.post(syncHeader);
+
+            ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
                 Insets bars = insets.getInsetsIgnoringVisibility(
                         WindowInsetsCompat.Type.systemBars()
                                 | WindowInsetsCompat.Type.displayCutout());
-                int[] base = v.getTag(R.id.sidebar_base_padding) instanceof int[]
-                        ? (int[]) v.getTag(R.id.sidebar_base_padding) : null;
-                if (base == null) {
-                    base = new int[]{v.getPaddingLeft(), v.getPaddingTop(),
-                            v.getPaddingRight(), v.getPaddingBottom()};
-                    v.setTag(R.id.sidebar_base_padding, base);
-                }
-                int left = base[0] + bars.left;
-                int top = base[1] + bars.top;
-                int right = base[2] + bars.right;
-                int bottom = base[3] + bars.bottom;
-                if (v.getPaddingLeft() != left || v.getPaddingTop() != top
-                        || v.getPaddingRight() != right || v.getPaddingBottom() != bottom) {
-                    v.setPadding(left, top, right, bottom);
-                }
+                header.setPadding(headerBaseL + bars.left, headerBaseT + bars.top,
+                        headerBaseR + bars.right, headerBaseB);
+                content.setPadding(contentBaseL + bars.left, content.getPaddingTop(),
+                        contentBaseR + bars.right, 0);
+                root.post(syncHeader);
                 return insets;
             });
-            ViewCompat.requestApplyInsets(rootScroll);
+            ViewCompat.requestApplyInsets(root);
         } catch (Throwable ignored) {
         }
+    }
+
+    private static void applyLegacySidebarInsets(@NonNull View rootScroll) {
+        ViewCompat.setOnApplyWindowInsetsListener(rootScroll, (v, insets) -> {
+            Insets bars = insets.getInsetsIgnoringVisibility(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            int[] base = v.getTag(R.id.sidebar_base_padding) instanceof int[]
+                    ? (int[]) v.getTag(R.id.sidebar_base_padding) : null;
+            if (base == null) {
+                base = new int[]{v.getPaddingLeft(), v.getPaddingTop(),
+                        v.getPaddingRight(), v.getPaddingBottom()};
+                v.setTag(R.id.sidebar_base_padding, base);
+            }
+            v.setPadding(base[0] + bars.left, base[1] + bars.top,
+                    base[2] + bars.right, base[3]);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(rootScroll);
     }
 
     /** Applies the drawer transform to the single app surface card in an activity. */
@@ -202,7 +348,12 @@ public final class SideSheet {
             float direction = sheetAtLeft ? 1f : -1f;
             surface.setTranslationX(direction * sheetWidth * p);
             if (surface instanceof AppSurfaceLayout) {
-                ((AppSurfaceLayout) surface).setCornerRadiusPx(cornerRadiusPx * p);
+                // Once the drawer starts moving, the app card is already rounded (no
+                // progressive corner morph). Compensate for scale so the visible radius
+                // stays constant at cornerRadiusPx in screen pixels.
+                float corner = p > 0.0001f ? cornerRadiusPx : 0f;
+                ((AppSurfaceLayout) surface).setCornerRadiusPx(
+                        corner / Math.max(0.001f, scale));
             }
             return;
         }
@@ -251,8 +402,8 @@ public final class SideSheet {
         private final float cornerRadiusPx;
 
         private FrameLayout drawerRoot;
-        private View scrim;
-        private BottomRoundedFrameLayout panel;
+        private BackdropView backdrop;
+        private FrameLayout panel;
         private View content;
 
         private Runnable closeRequest;
@@ -262,20 +413,69 @@ public final class SideSheet {
         private boolean openingStarted = false;
         private boolean closing = false;
         private boolean finishedClosing = false;
+        private boolean interactiveMode = false;
+        private boolean watchOnlyWindow = false;
+        private boolean suppressCloseHaptic = false;
+        // Smoothed live follower for swipe-open: receives the finger's target progress
+        // and glides toward it frame-by-frame (skipping the first frame so the panel
+        // always enters from the edge instead of popping in at a percentage).
+        private float interactiveTarget = 0f;
+        private boolean followerRunning = false;
+        private boolean followerSkipFirstFrame = false;
 
-        DrawerSideSheetDialog(@NonNull Context context, boolean startEdge) {
+        // Finger-driven horizontal close gesture while the drawer is open. Only horizontal
+        // drags toward the closed edge scrub the drawer; vertical swipes never close it.
+        private final int closeTouchSlop;
+        private boolean closeGestureCandidate = false;
+        private boolean closeGestureActive = false;
+        private boolean closeGestureFromPanel = false;
+        private boolean closeGestureRejected = false;
+        private float closeGestureDownX = 0f;
+        private float closeGestureDownY = 0f;
+        private VelocityTracker closeGestureVelocity;
+
+        private final Choreographer.FrameCallback interactiveFollowerCallback =
+                new Choreographer.FrameCallback() {
+                    @Override
+                    public void doFrame(long frameTimeNanos) {
+                        if (!interactiveMode || closing || finishedClosing) {
+                            followerRunning = false;
+                            return;
+                        }
+                        if (followerSkipFirstFrame) {
+                            // Let the first drawn frame land at the edge (progress 0);
+                            // start gliding on the next frame so inflation/layout lag can
+                            // never appear as an instantaneous jump to a percentage.
+                            followerSkipFirstFrame = false;
+                            Choreographer.getInstance().postFrameCallback(this);
+                            return;
+                        }
+                        float target = clamp01(interactiveTarget);
+                        float diff = target - progress;
+                        if (Math.abs(diff) < 0.0005f) {
+                            setProgress(target);
+                            followerRunning = false;
+                            return;
+                        }
+                        float step = diff * 0.42f;
+                        float maxStep = 0.06f;
+                        if (step > maxStep) step = maxStep;
+                        else if (step < -maxStep) step = -maxStep;
+                        setProgress(progress + step);
+                        Choreographer.getInstance().postFrameCallback(this);
+                    }
+                };
+
+        DrawerSideSheetDialog(@NonNull Context context, boolean startEdge, boolean watchOnly) {
             super(context, R.style.FadCamDrawerDialogTheme);
             this.activity = findActivity(context);
+            this.watchOnlyWindow = watchOnly;
             boolean rtl = context.getResources().getConfiguration().getLayoutDirection()
                     == View.LAYOUT_DIRECTION_RTL;
             this.sheetAtLeft = startEdge ? !rtl : rtl;
-            DisplayMetrics dm = context.getResources().getDisplayMetrics();
-            int maxWidth = dp(context, DRAWER_MAX_WIDTH_DP);
-            int minWidth = dp(context, DRAWER_MIN_WIDTH_DP);
-            int fractionWidth = Math.round(dm.widthPixels * DRAWER_WIDTH_FRACTION);
-            int width = Math.max(minWidth, Math.min(fractionWidth, maxWidth));
-            this.panelWidth = Math.max(1, Math.min(width, dm.widthPixels));
+            this.panelWidth = resolveDrawerPanelWidth(context);
             this.cornerRadiusPx = context.getResources().getDimension(R.dimen.fad_corner_radius);
+            this.closeTouchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
             supportRequestWindowFeature(Window.FEATURE_NO_TITLE);
             configureWindow(getWindow());
             getOnBackPressedDispatcher().addCallback(
@@ -307,6 +507,16 @@ public final class SideSheet {
             return finishedClosing;
         }
 
+        public boolean isInteractiveMode() {
+            return interactiveMode;
+        }
+
+        boolean consumeSuppressCloseHaptic() {
+            boolean suppress = suppressCloseHaptic;
+            suppressCloseHaptic = false;
+            return suppress;
+        }
+
         @Override
         public void setContentView(View view) {
             if (drawerRoot != null) {
@@ -322,15 +532,17 @@ public final class SideSheet {
             drawerRoot.setClipChildren(false);
             drawerRoot.setBackgroundColor(Color.TRANSPARENT);
 
-            scrim = new View(context);
-            scrim.setBackgroundColor(Color.BLACK);
-            scrim.setAlpha(0f);
-            drawerRoot.addView(scrim, new FrameLayout.LayoutParams(
+            backdrop = new BackdropView(context);
+            backdrop.setClickable(true);
+            drawerRoot.addView(backdrop, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
-            scrim.setOnClickListener(v -> requestCloseFromOutside());
+            backdrop.setOnClickListener(v -> requestCloseFromOutside());
 
-            panel = new BottomRoundedFrameLayout(context);
+            // Full-height rectangular sidebar (no rounded corners): the backdrop
+            // paints the same surface colour across the top/bottom margins around
+            // the scaled app card so the whole drawer reads as one part.
+            panel = new FrameLayout(context);
             panel.setClickable(true);
             panel.setFocusable(false);
             panel.setBackgroundColor(Color.TRANSPARENT);
@@ -338,14 +550,6 @@ public final class SideSheet {
                     panelWidth, ViewGroup.LayoutParams.MATCH_PARENT);
             plp.gravity = Gravity.TOP | (sheetAtLeft ? Gravity.LEFT : Gravity.RIGHT);
             drawerRoot.addView(panel, plp);
-
-            float outer = dp(context, 4f);
-            float inner = dp(context, 24f);
-            if (sheetAtLeft) {
-                panel.setAllCornerRadii(outer, inner, inner, outer);
-            } else {
-                panel.setAllCornerRadii(inner, outer, outer, inner);
-            }
 
             panel.addView(content, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -356,13 +560,319 @@ public final class SideSheet {
 
         public void startOpen(@NonNull Activity host) {
             if (openingStarted) return;
+            stopInteractiveFollower();
             openingStarted = true;
             closing = false;
             finishedClosing = false;
+            interactiveMode = false;
+            suppressCloseHaptic = false;
+            setWatchOnlyWindow(false);
             activity = host;
             activateDrawer(this, host);
             setProgress(0f);
             animateProgress(0f, 1f, DRAWER_OPEN_MS, null);
+        }
+
+        /** Begins a live finger-driven open from the edge. */
+        public void startInteractive(@NonNull Activity host, float initialProgress) {
+            if (openingStarted) {
+                setInteractiveProgress(initialProgress);
+                return;
+            }
+            openingStarted = true;
+            closing = false;
+            finishedClosing = false;
+            interactiveMode = true;
+            suppressCloseHaptic = false;
+            activity = host;
+            activateDrawer(this, host);
+            interactiveTarget = clamp01(initialProgress);
+            // Always start graphically at the edge; the follower glides to the target.
+            setProgress(0f);
+            startInteractiveFollower(true);
+        }
+
+        /** Sets the finger target; the frame follower smoothly tracks it 1:1. */
+        public void setInteractiveProgress(float progressTarget) {
+            if (!interactiveMode || closing || finishedClosing) return;
+            interactiveTarget = clamp01(progressTarget);
+            startInteractiveFollower(false);
+        }
+
+        public void commitInteractive(@Nullable Activity host) {
+            if (!interactiveMode) return;
+            interactiveMode = false;
+            stopInteractiveFollower();
+            suppressCloseHaptic = false;
+            if (host != null) {
+                try {
+                    com.fadcam.Utils.vibrateSidebarOpenClose(host);
+                } catch (Throwable ignored) {
+                }
+            }
+            float from = progress;
+            if (from >= 0.999f) {
+                setProgress(1f);
+                setWatchOnlyWindow(false);
+                return;
+            }
+            long duration = Math.max(240L,
+                    Math.round(DRAWER_OPEN_MS * Math.max(0.35f, 1f - from)));
+            animateProgress(from, 1f, duration, () -> {
+                if (!closing) {
+                    setProgress(1f);
+                    setWatchOnlyWindow(false);
+                }
+            });
+        }
+
+        public void cancelInteractive() {
+            if (!interactiveMode || closing || finishedClosing) return;
+            interactiveMode = false;
+            stopInteractiveFollower();
+            suppressCloseHaptic = true;
+            if (closeRequest != null) {
+                closeRequest.run();
+            } else if (!beginClose(this::dismissDirect)) {
+                dismissDirect();
+            }
+        }
+
+        private void startInteractiveFollower(boolean skipFirstFrame) {
+            if (skipFirstFrame) followerSkipFirstFrame = true;
+            if (followerRunning) return;
+            followerRunning = true;
+            Choreographer.getInstance().postFrameCallback(interactiveFollowerCallback);
+        }
+
+        private void stopInteractiveFollower() {
+            followerRunning = false;
+            followerSkipFirstFrame = false;
+            try {
+                Choreographer.getInstance().removeFrameCallback(interactiveFollowerCallback);
+            } catch (Throwable ignored) {
+            }
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(@NonNull MotionEvent ev) {
+            final int action = ev.getActionMasked();
+            if (closeGestureActive) {
+                handleCloseGesture(ev, action);
+                return true;
+            }
+            if (!openingStarted || closing || finishedClosing || interactiveMode
+                    || watchOnlyWindow || animator != null || progress < 0.995f) {
+                return super.dispatchTouchEvent(ev);
+            }
+            if (action == MotionEvent.ACTION_DOWN) {
+                resetCloseGestureCandidate();
+                if (ev.getPointerCount() != 1) {
+                    return super.dispatchTouchEvent(ev);
+                }
+                closeGestureDownX = ev.getRawX();
+                closeGestureDownY = ev.getRawY();
+                closeGestureFromPanel = isPointInsidePanel(closeGestureDownX, closeGestureDownY);
+                closeGestureCandidate = true;
+                closeGestureVelocity = VelocityTracker.obtain();
+                closeGestureVelocity.addMovement(ev);
+                // Touches inside the panel go to the content immediately (taps, scrolling);
+                // touches outside are handled here so a swipe can never fire the backdrop
+                // click on release.
+                return closeGestureFromPanel ? super.dispatchTouchEvent(ev) : true;
+            }
+            if (!closeGestureCandidate) {
+                return super.dispatchTouchEvent(ev);
+            }
+            if (closeGestureRejected) {
+                if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                    resetCloseGestureCandidate();
+                }
+                return true;
+            }
+            if (closeGestureVelocity != null) closeGestureVelocity.addMovement(ev);
+            switch (action) {
+                case MotionEvent.ACTION_MOVE: {
+                    if (ev.getPointerCount() > 1) {
+                        resetCloseGestureCandidate();
+                        return closeGestureFromPanel ? super.dispatchTouchEvent(ev) : true;
+                    }
+                    float dx = ev.getRawX() - closeGestureDownX;
+                    float dy = ev.getRawY() - closeGestureDownY;
+                    float adx = Math.abs(dx);
+                    float ady = Math.abs(dy);
+                    if (adx <= closeTouchSlop && ady <= closeTouchSlop) {
+                        return closeGestureFromPanel ? super.dispatchTouchEvent(ev) : true;
+                    }
+                    boolean horizontal = adx > ady;
+                    if (horizontal) {
+                        float closeDir = sheetAtLeft ? -1f : 1f;
+                        if (dx * closeDir > 0f) {
+                            claimCloseGesture(ev);
+                            return true;
+                        }
+                    }
+                    // Vertical swipes (and horizontal drags away from the closed edge)
+                    // never close the drawer. Inside the panel they belong to the content
+                    // (scroll/tap); outside they are ignored without triggering a tap.
+                    if (closeGestureFromPanel) {
+                        resetCloseGestureCandidate();
+                        return super.dispatchTouchEvent(ev);
+                    }
+                    closeGestureRejected = true;
+                    recycleCloseGestureVelocity();
+                    return true;
+                }
+                case MotionEvent.ACTION_UP: {
+                    boolean fromPanel = closeGestureFromPanel;
+                    boolean tap = !fromPanel
+                            && Math.abs(ev.getRawX() - closeGestureDownX) <= closeTouchSlop
+                            && Math.abs(ev.getRawY() - closeGestureDownY) <= closeTouchSlop;
+                    resetCloseGestureCandidate();
+                    if (fromPanel) return super.dispatchTouchEvent(ev);
+                    if (tap) requestCloseFromOutside();
+                    return true;
+                }
+                case MotionEvent.ACTION_CANCEL:
+                    resetCloseGestureCandidate();
+                    return closeGestureFromPanel ? super.dispatchTouchEvent(ev) : true;
+                default:
+                    return true;
+            }
+        }
+
+        private void claimCloseGesture(@NonNull MotionEvent ev) {
+            closeGestureCandidate = false;
+            closeGestureActive = true;
+            cancelAnimator();
+            stopInteractiveFollower();
+            interactiveMode = false;
+            suppressCloseHaptic = false;
+            if (closeGestureFromPanel) {
+                View target = content != null ? content : panel;
+                if (target != null) {
+                    try {
+                        MotionEvent cancel = MotionEvent.obtain(ev);
+                        cancel.setAction(MotionEvent.ACTION_CANCEL);
+                        target.dispatchTouchEvent(cancel);
+                        cancel.recycle();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+            updateCloseGestureProgress(ev);
+        }
+
+        private void handleCloseGesture(@NonNull MotionEvent ev, int action) {
+            if (closeGestureVelocity != null) closeGestureVelocity.addMovement(ev);
+            switch (action) {
+                case MotionEvent.ACTION_MOVE: {
+                    if (ev.getPointerCount() > 1) {
+                        settleCloseGestureOpen();
+                        return;
+                    }
+                    updateCloseGestureProgress(ev);
+                    break;
+                }
+                case MotionEvent.ACTION_UP: {
+                    float dx = ev.getRawX() - closeGestureDownX;
+                    float closeDir = sheetAtLeft ? -1f : 1f;
+                    float dragFraction = clamp01(Math.max(0f, dx * closeDir - closeTouchSlop)
+                            / Math.max(1f, panelWidth));
+                    float signedVelocity = 0f;
+                    if (closeGestureVelocity != null) {
+                        closeGestureVelocity.addMovement(ev);
+                        closeGestureVelocity.computeCurrentVelocity(1000);
+                        float vx = closeGestureVelocity.getXVelocity();
+                        if (!Float.isNaN(vx)) signedVelocity = closeDir * vx;
+                    }
+                    boolean commit = dragFraction >= 0.30f
+                            || (signedVelocity > 900f && dragFraction > 0.04f);
+                    if (commit) {
+                        commitCloseGesture();
+                    } else {
+                        settleCloseGestureOpen();
+                    }
+                    break;
+                }
+                case MotionEvent.ACTION_CANCEL:
+                    settleCloseGestureOpen();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private void updateCloseGestureProgress(@NonNull MotionEvent ev) {
+            float dx = ev.getRawX() - closeGestureDownX;
+            float closeDir = sheetAtLeft ? -1f : 1f;
+            float dragFraction = clamp01(Math.max(0f, dx * closeDir - closeTouchSlop)
+                    / Math.max(1f, panelWidth));
+            setProgress(1f - dragFraction);
+        }
+
+        private void commitCloseGesture() {
+            closeGestureActive = false;
+            recycleCloseGestureVelocity();
+            if (closeRequest != null) {
+                closeRequest.run();
+            } else if (!beginClose(this::dismissDirect)) {
+                dismissDirect();
+            }
+        }
+
+        private void settleCloseGestureOpen() {
+            closeGestureActive = false;
+            recycleCloseGestureVelocity();
+            float from = progress;
+            if (from >= 0.999f) {
+                setProgress(1f);
+                return;
+            }
+            long duration = Math.max(180L, Math.round(260f * (1f - from)));
+            animateProgress(from, 1f, duration, () -> {
+                if (!closing) setProgress(1f);
+            });
+        }
+
+        private void resetCloseGestureCandidate() {
+            closeGestureCandidate = false;
+            closeGestureRejected = false;
+            recycleCloseGestureVelocity();
+        }
+
+        private void recycleCloseGestureVelocity() {
+            if (closeGestureVelocity != null) {
+                closeGestureVelocity.recycle();
+                closeGestureVelocity = null;
+            }
+        }
+
+        private boolean isPointInsidePanel(float rawX, float rawY) {
+            if (panel == null) return false;
+            int[] loc = new int[2];
+            panel.getLocationOnScreen(loc);
+            return rawX >= loc[0] && rawX <= loc[0] + panel.getWidth()
+                    && rawY >= loc[1] && rawY <= loc[1] + panel.getHeight();
+        }
+
+        private void setWatchOnlyWindow(boolean watchOnly) {
+            if (watchOnlyWindow == watchOnly) return;
+            watchOnlyWindow = watchOnly;
+            Window window = getWindow();
+            if (window == null) return;
+            try {
+                WindowManager.LayoutParams lp = window.getAttributes();
+                if (watchOnly) {
+                    lp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                            | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+                } else {
+                    lp.flags &= ~(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                            | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+                }
+                window.setAttributes(lp);
+            } catch (Throwable ignored) {
+            }
         }
 
         public boolean beginClose(@NonNull Runnable dismissAction) {
@@ -374,6 +884,8 @@ public final class SideSheet {
             }
             closing = true;
             cancelAnimator();
+            stopInteractiveFollower();
+            interactiveMode = false;
             float from = progress;
             if (from <= 0.001f) {
                 setProgress(0f);
@@ -381,7 +893,7 @@ public final class SideSheet {
                 dismissAction.run();
                 return true;
             }
-            long duration = Math.max(140L, Math.round(DRAWER_CLOSE_MS * Math.max(0.35f, from)));
+            long duration = Math.max(240L, Math.round(DRAWER_CLOSE_MS * Math.max(0.45f, from)));
             animateProgress(from, 0f, duration, () -> {
                 closing = false;
                 finishedClosing = true;
@@ -429,12 +941,16 @@ public final class SideSheet {
         @Override
         public void dismiss() {
             cancelAnimator();
+            stopInteractiveFollower();
+            interactiveMode = false;
             ensureSurfaceResetInternal();
             super.dismiss();
         }
 
         void ensureSurfaceReset() {
             cancelAnimator();
+            stopInteractiveFollower();
+            interactiveMode = false;
             ensureSurfaceResetInternal();
         }
 
@@ -489,8 +1005,8 @@ public final class SideSheet {
             if (panel != null) {
                 panel.setTranslationX(panelTranslationFor(progress));
             }
-            if (scrim != null) {
-                scrim.setAlpha(DRAWER_SCRIM_ALPHA * progress);
+            if (backdrop != null) {
+                backdrop.setDrawerState(progress, sheetAtLeft, panelWidth, cornerRadiusPx);
             }
             if (activity != null) {
                 applyDrawerProgressFor(this, activity, progress);
@@ -519,6 +1035,85 @@ public final class SideSheet {
             }
         }
 
+        /**
+         * Full-screen translucent backdrop: paints the sidebar surface colour everywhere
+         * outside the scaled app-card cut-out (so top/bottom margins and the sidebar panel
+         * are one continuous surface) and a soft black scrim only inside the cut-out so
+         * the app card remains visible underneath, dimmed.
+         */
+        private static final class BackdropView extends View {
+            private static final int SURFACE_COLOR = Color.rgb(15, 15, 15);
+
+            private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Path holePath = new Path();
+            private final Path outsidePath = new Path();
+            private float progress;
+            private boolean sheetAtLeft;
+            private int panelWidth;
+            private float cornerRadiusPx;
+
+            BackdropView(@NonNull Context context) {
+                super(context);
+                setWillNotDraw(false);
+            }
+
+            void setDrawerState(float progress, boolean sheetAtLeft,
+                                int panelWidth, float cornerRadiusPx) {
+                this.progress = clamp01(progress);
+                this.sheetAtLeft = sheetAtLeft;
+                this.panelWidth = panelWidth;
+                this.cornerRadiusPx = cornerRadiusPx;
+                invalidate();
+            }
+
+            @Override
+            protected void onDraw(@NonNull Canvas canvas) {
+                float p = progress;
+                if (p <= 0.001f) return;
+                int w = getWidth();
+                int h = getHeight();
+                if (w <= 0 || h <= 0) return;
+                float scale = 1f - (1f - DRAWER_FINAL_SCALE) * p;
+                float radius = Math.max(0f, cornerRadiusPx);
+                float top = h * (1f - scale) * 0.5f;
+                float bottom = h - top;
+                float left;
+                float right;
+                if (sheetAtLeft) {
+                    left = panelWidth * p;
+                    right = w + radius * 2f + 2f;
+                } else {
+                    left = -radius * 2f - 2f;
+                    right = w - panelWidth * p;
+                }
+                holePath.reset();
+                holePath.addRoundRect(left, top, right, bottom,
+                        radius, radius, Path.Direction.CW);
+
+                outsidePath.reset();
+                outsidePath.setFillType(Path.FillType.EVEN_ODD);
+                outsidePath.addRect(0f, 0f, w, h, Path.Direction.CW);
+                outsidePath.addRoundRect(left, top, right, bottom,
+                        radius, radius, Path.Direction.CW);
+                paint.setColor(SURFACE_COLOR);
+                paint.setAlpha(255);
+                int save = canvas.save();
+                canvas.clipPath(outsidePath);
+                canvas.drawRect(0f, 0f, w, h, paint);
+                canvas.restoreToCount(save);
+
+                float scrimAlpha = DRAWER_SCRIM_ALPHA * p;
+                if (scrimAlpha > 0f) {
+                    paint.setColor(Color.BLACK);
+                    paint.setAlpha(Math.round(255f * scrimAlpha));
+                    save = canvas.save();
+                    canvas.clipPath(holePath);
+                    canvas.drawRect(0f, 0f, w, h, paint);
+                    canvas.restoreToCount(save);
+                }
+            }
+        }
+
         private void configureWindow(@Nullable Window window) {
             if (window == null) return;
             try {
@@ -526,6 +1121,13 @@ public final class SideSheet {
                 window.setDimAmount(0f);
                 window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
                 window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+                if (watchOnlyWindow) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                            | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                            | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+                }
                 window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT);
                 window.setGravity(Gravity.CENTER);
@@ -654,5 +1256,9 @@ public final class SideSheet {
 
     private static int dp(Context context, float value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
+
+    private static float clamp01(float value) {
+        return Math.max(0f, Math.min(1f, value));
     }
 }

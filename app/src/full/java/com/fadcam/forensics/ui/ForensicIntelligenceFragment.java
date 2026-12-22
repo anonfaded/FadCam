@@ -202,6 +202,18 @@ public class ForensicIntelligenceFragment extends com.fadcam.ui.BaseFragment {
         updateHeaderForSelection(false, 0, false);
     }
 
+    /** Shows the Lab sidebar synchronously so a live edge drag can drive its dialog. */
+    @Nullable
+    public androidx.fragment.app.DialogFragment showLabSidebarNow() {
+        try {
+            LabSidebarFragment sidebar = LabSidebarFragment.newInstance(RESULT_KEY);
+            sidebar.showNow(getChildFragmentManager(), "LabSidebar");
+            return sidebar;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     @Nullable
     private ForensicsGalleryFragment findGallery() {
         androidx.fragment.app.Fragment fragment = getChildFragmentManager().findFragmentByTag(TAG_GALLERY);

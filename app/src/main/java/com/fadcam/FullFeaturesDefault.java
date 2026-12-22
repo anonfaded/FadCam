@@ -97,6 +97,12 @@ public final class FullFeaturesDefault implements FullFeatures {
     }
 
     @Override
+    public androidx.fragment.app.Fragment showLabSidebarNow(
+            androidx.fragment.app.Fragment labTabFragment) {
+        return null;
+    }
+
+    @Override
     public androidx.fragment.app.Fragment createForensicsSettingsFragment() {
         return null;
     }

@@ -1,57 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/lab_sidebar_root_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/sidesheet_wrapper_bg_dynamic"
-    android:fillViewport="true"
-    android:scrollbars="vertical">
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
-    <LinearLayout
+    <ScrollView
+        android:id="@+id/sidebar_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+    android:id="@+id/sidebar_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp">
-
-            <ImageView
-                android:id="@+id/lab_sidebar_close_btn"
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:layout_marginEnd="12dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                android:src="@drawable/ic_close"
-                app:tint="?attr/fadOnMediaSecondary" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/forensic_intelligence_title"
-                android:textAlignment="viewStart"
-                android:textColor="?attr/fadOnMedia"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="8dp" 
-        android:background="?attr/fadDivider" />
-
+        android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="0dp"
+    android:paddingBottom="0dp">
         <!-- ═══ About ═══ -->
         <TextView
             android:layout_width="match_parent"
@@ -280,5 +253,62 @@
                     app:tint="?attr/fadForegroundSecondary" />
             </LinearLayout>
         </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/sidebar_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@color/fad_sidebar_surface"
+        android:clipChildren="false"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp">
+
+        <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp">
+
+                    <ImageView
+                        android:id="@+id/lab_sidebar_close_btn"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:src="@drawable/ic_close"
+                        app:tint="?attr/fadOnMediaSecondary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/forensic_intelligence_title"
+                        android:textAlignment="viewStart"
+                        android:textColor="?attr/fadOnMedia"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+        <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                android:background="?attr/fadDivider" />
     </LinearLayout>
-</ScrollView>
+
+    <com.fadcam.ui.GalleryFastScroller
+        android:id="@+id/sidebar_fast_scroller"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>

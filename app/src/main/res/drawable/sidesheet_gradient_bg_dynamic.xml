@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <!-- Records/Lab sidebar (right side) rounded on the left. Two-stop vertical ramp. -->
-    <corners
-        android:topLeftRadius="24dp"
-        android:bottomLeftRadius="24dp"
-        android:topRightRadius="4dp"
-        android:bottomRightRadius="4dp"/>
-    <gradient
-        android:type="linear"
-        android:angle="270"
-        android:startColor="?attr/fadSidebarGradientStart"
-        android:endColor="?attr/fadSidebarGradientEnd" />
+    <!-- Sidebar drawer: solid near-black surface, square edge-to-edge. -->
+    
+    <solid android:color="#0F0F0F"/>
 </shape>

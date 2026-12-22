@@ -169,6 +169,19 @@ public final class FullFeaturesImpl implements FullFeatures {
     }
 
     @Override
+    public Fragment showLabSidebarNow(Fragment labTabFragment) {
+        if (!(labTabFragment instanceof com.fadcam.forensics.ui.ForensicIntelligenceFragment)) {
+            return null;
+        }
+        try {
+            return ((com.fadcam.forensics.ui.ForensicIntelligenceFragment) labTabFragment)
+                    .showLabSidebarNow();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    @Override
     public Fragment createForensicsSettingsFragment() {
         try {
             return new com.fadcam.ui.DigitalForensicsSettingsFragment();

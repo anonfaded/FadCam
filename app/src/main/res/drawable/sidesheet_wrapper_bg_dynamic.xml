@@ -6,6 +6,6 @@
             <solid android:color="@android:color/transparent"/>
         </shape>
     </item>
-    <!-- Our dynamic gradient shape (has rounded left corners) -->
+    <!-- Our solid sidebar surface -->
     <item android:drawable="@drawable/sidesheet_gradient_bg_dynamic"/>
 </layer-list>

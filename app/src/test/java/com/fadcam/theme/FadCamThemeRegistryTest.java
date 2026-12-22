@@ -582,50 +582,43 @@ public class FadCamThemeRegistryTest {
         Application app = RuntimeEnvironment.getApplication();
         for (FadCamTheme theme : FadCamTheme.values()) {
             Context context = new ContextThemeWrapper(app, theme.styleRes());
-            int sidebarStart = color(context, R.attr.fadSidebarGradientStart);
-            int sidebarEnd = color(context, R.attr.fadSidebarGradientEnd);
+            int sidebarSurface = 0xFF0F0F0F;
             int sheetStart = color(context, R.attr.fadSheetGradientStart);
             int sheetEnd = color(context, R.attr.fadSheetGradientEnd);
 
-            assertNotEquals(theme.id() + " sidebar/sheet starts must differ",
-                    sidebarStart, sheetStart);
             int expectedBottom = theme.isLightTheme() ? Color.WHITE : Color.BLACK;
-            assertEquals(theme.id() + " sidebar bottom must match theme ramp",
-                    expectedBottom, sidebarEnd);
             assertEquals(theme.id() + " sheet bottom must match theme ramp",
                     expectedBottom, sheetEnd);
 
-            assertGradient(context, theme, R.drawable.home_sidesheet_gradient_bg_dynamic,
-                    sidebarStart, sidebarEnd);
-            assertGradient(context, theme, R.drawable.sidesheet_gradient_bg_dynamic,
-                    sidebarStart, sidebarEnd);
+            // Sidebars are a fixed near-black drawer surface in every theme now.
+            assertSolid(context, theme, R.drawable.home_sidesheet_gradient_bg_dynamic,
+                    sidebarSurface);
+            assertSolid(context, theme, R.drawable.sidesheet_gradient_bg_dynamic,
+                    sidebarSurface);
             assertGradient(context, theme, R.drawable.picker_bottom_sheet_gradient_bg_dynamic,
                     sheetStart, sheetEnd);
             assertGradient(context, theme, R.drawable.picker_bottom_sheet_dark_gradient_bg,
                     sheetStart, sheetEnd);
 
-            // Headers sit on the dark top of the ramp, so on-media ink must read there.
+            // On-media header ink must read on the fixed sidebar surface and sheet top.
             int headerPrimary = color(context, R.attr.fadOnMedia);
             int headerSecondary = color(context, R.attr.fadOnMediaSecondary);
-            for (int bg : new int[]{sidebarStart, sheetStart}) {
-                assertContrast(theme, "sidebar header/gradient start", headerPrimary, bg, 4.5);
-                assertContrast(theme, "sidebar header secondary/gradient start", headerSecondary, bg, 4.5);
-                assertContrast(theme, "sheet header/gradient start", headerPrimary, bg, 4.5);
-                assertContrast(theme, "sheet header secondary/gradient start", headerSecondary, bg, 4.5);
-            }
-            // Body/footer ink sits on the ramp end: light ink on dark themes, surface ink on Snow Veil.
+            assertContrast(theme, "sidebar header/surface", headerPrimary, sidebarSurface, 4.5);
+            assertContrast(theme, "sidebar header secondary/surface",
+                    headerSecondary, sidebarSurface, 4.5);
+            assertContrast(theme, "sheet header/gradient start", headerPrimary, sheetStart, 4.5);
+            assertContrast(theme, "sheet header secondary/gradient start",
+                    headerSecondary, sheetStart, 4.5);
+
+            // Bottom-sheet body/footer ink still sits on the themed ramp end.
             int endPrimary = theme.isLightTheme()
                     ? color(context, R.attr.fadForegroundPrimary)
                     : headerPrimary;
             int endSecondary = theme.isLightTheme()
                     ? color(context, R.attr.fadForegroundSecondary)
                     : headerSecondary;
-            for (int bg : new int[]{sidebarEnd, sheetEnd}) {
-                assertContrast(theme, "sidebar body/gradient end", endPrimary, bg, 4.5);
-                assertContrast(theme, "sidebar secondary/gradient end", endSecondary, bg, 4.5);
-                assertContrast(theme, "sheet body/gradient end", endPrimary, bg, 4.5);
-                assertContrast(theme, "sheet secondary/gradient end", endSecondary, bg, 4.5);
-            }
+            assertContrast(theme, "sheet body/gradient end", endPrimary, sheetEnd, 4.5);
+            assertContrast(theme, "sheet secondary/gradient end", endSecondary, sheetEnd, 4.5);
         }
     }
 
@@ -635,7 +628,7 @@ public class FadCamThemeRegistryTest {
         for (FadCamTheme theme : FadCamTheme.values()) {
             Context context = new ContextThemeWrapper(app, theme.styleRes());
             int card = color(context, R.attr.fadSurfaceElevated);
-            int sidebarTop = color(context, R.attr.fadSidebarGradientStart);
+            int sidebarTop = 0xFF0F0F0F;
             int sheetTop = color(context, R.attr.fadSheetGradientStart);
             assertTrue(theme.id() + " sidebar cards must remain visible",
                     ColorUtils.calculateContrast(card, sidebarTop) > 1.05);
@@ -745,6 +738,20 @@ public class FadCamThemeRegistryTest {
         assertNotNull(theme.id() + " gradient colors", colors);
         assertEquals(theme.id() + " gradient start", expectedStart, colors[0]);
         assertEquals(theme.id() + " gradient end", expectedEnd, colors[colors.length - 1]);
+    }
+
+    private static void assertSolid(
+            Context context,
+            FadCamTheme theme,
+            int drawableRes,
+            int expectedColor
+    ) {
+        Drawable drawable = context.getDrawable(drawableRes);
+        assertNotNull(theme.id() + " solid " + drawableRes, drawable);
+        assertTrue(theme.id() + " solid type", drawable instanceof GradientDrawable);
+        android.content.res.ColorStateList fill = ((GradientDrawable) drawable).getColor();
+        assertNotNull(theme.id() + " solid color", fill);
+        assertEquals(theme.id() + " solid surface", expectedColor, fill.getDefaultColor());
     }
 
     private static void assertContrast(

@@ -1889,6 +1889,7 @@ public class RecordsFragment extends BaseFragment implements
         progressHandler = new Handler(Looper.getMainLooper());
         recyclerView = view.findViewById(R.id.recycler_view_records);
         swipeRefreshLayout = view.findViewById(R.id.swipe_refresh_layout);
+        com.fadcam.ui.utils.ThemedSwipeRefresh.apply(swipeRefreshLayout, requireContext());
         emptyStateContainer = view.findViewById(R.id.empty_state_container);
         fabDeleteSelected = view.findViewById(R.id.fab_delete_selected);
         fabScrollNavigation = view.findViewById(R.id.fab_scroll_navigation);

@@ -290,7 +290,7 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".ui.VideoPlayerActivity" android:theme="@style/Base.Theme.FadCam" />
+        <activity android:name=".ui.VideoPlayerActivity" android:theme="@style/Theme.FadCam.Viewer" />
         <activity
             android:name=".ui.WatchVideoPlayerActivity"
             android:theme="@style/Base.Theme.FadCam"
@@ -301,7 +301,7 @@
             android:theme="@style/Base.Theme.FadCam"
             android:screenOrientation="portrait"
             android:configChanges="orientation|screenSize" />
-        <activity android:name=".ui.ImageViewerActivity" android:theme="@style/Base.Theme.FadCam" />
+        <activity android:name=".ui.ImageViewerActivity" android:theme="@style/Theme.FadCam.Viewer" />
         <activity
             android:name=".ui.FullscreenPreviewActivity"
             android:theme="@style/Base.Theme.FadCam"
