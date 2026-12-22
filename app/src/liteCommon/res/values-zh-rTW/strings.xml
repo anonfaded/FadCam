@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lite Pro page: localized product copy. Kept in the Lite flavor so the Full
+     locale files never need to know about the Lite product line. -->
+<resources>
+    <string name="pro_screen_title">FadCam Lite Pro</string>
+    <string name="fadcam_pro_title">FadCam Lite Pro</string>
+    <string name="pro_screen_tier">Lite Pro</string>
+    <string name="pro_screen_price_detail">3 款私密 Lite Pro 應用程式 · 終身更新</string>
+    <string name="pro_screen_owned_subtitle">三款應用程式均已解鎖。</string>
+    <string name="app_usage_since_install">你已使用 FadCam Lite %1$s</string>
+    <string name="app_usage_since_install_title">FadCam Lite 使用時間</string>
+</resources>

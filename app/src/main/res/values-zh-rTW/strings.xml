@@ -1,0 +1,3075 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_icon_description">為 App 選擇圖示與名稱，這會改變它在主畫面上的顯示方式。</string>
+    <string name="check_for_updates">檢查更新</string>
+    <string name="accessibility_thumbnail_progress">已觀看 %1$d%%</string>
+    <string name="fadsec_info">FadCam 是 FadSec Lab 系列的一員。如需更多資訊，請輕觸下方的「檢視原始碼」。</string>
+    <string name="app_description">
+        <![CDATA[
+    FadCam 是一款無廣告、開放原始碼的錄影 App，重視隱私，不追蹤也不蒐集任何資料。僅透過 GitHub 及 README 中列出的官方連結提供。
+    <br/><br/>
+    FadCam 曾被 <font color="#cfbafd">HowToMen</font>、<font color="#cfbafd">Xtream Droid</font> 等熱門 YouTube 頻道介紹，也曾在 <font color="#cfbafd">GrapheneOS</font> 及其他 55 個以上知名平台受到討論。
+    ]]>
+    </string>
+
+
+    <string name="view_source_code">檢視原始碼</string>
+    <string name="send_email">傳送電子郵件</string>
+    <string name="join_community">加入社群，取得協助、分享想法並掌握 App 更新</string>
+    <string name="readme_github_subtitle">原始碼與發行版本</string>
+    <string name="readme_discord_subtitle">加入社群</string>
+    <string name="website_title">網站</string>
+    <string name="readme_website_subtitle">官方網站</string>
+    <string name="privacy_information">隱私權資訊</string>
+    <string name="copyright_info">© FadSec Lab  2024-2026\nhttps://fadcam.fadseclab.com\n依 GPL-3.0 授權</string>
+    <string-array name="video_resolutions_keys">
+        <item>7680x4320</item>        <!-- 8K -->
+        <item>3840x2160</item>        <!-- 4K -->
+        <item>2560x1440</item>        <!-- 2K -->
+        <item>1920x1080</item>        <!-- FHD -->
+        <item>1280x720</item>        <!-- HD -->
+        <item>640x480</item>        <!-- SD -->
+        <item>720x480</item>        <!-- SD -->
+        <item>480x360</item>        <!-- SD -->
+    </string-array>
+    <string-array name="video_resolutions_values">
+        <item>8K</item>        <!-- 8K -->
+        <item>4K</item>        <!-- 4K -->
+        <item>2K</item>        <!-- 2K -->
+        <item>FHD</item>        <!-- Full HD -->
+        <item>HD</item>        <!-- High Definition -->
+        <item>SD</item>        <!-- Standard Definition -->
+        <item>SD</item>        <!-- Standard Definition -->
+        <item>SD</item>        <!-- Standard Definition -->
+    </string-array>
+    <integer-array name="video_framerate_array">
+        <item name="24">24</item>
+        <item name="30">30</item>
+        <item name="60">60</item>
+        <item name="90">90</item>
+    </integer-array>
+    <string-array name="tips_widget">
+        <item>1/11 | 長按預覽畫面即可停用預覽。</item>
+        <item>2/11 | 長按日期小工具可選擇時鐘顯示方式。</item>
+        <item>3/11 | 儲存空間小工具會即時更新可錄影空間。</item>
+        <item>4/11 | 統計小工具顯示影片總數與已用空間。</item>
+        <item>5/11 | 可在設定中變更影片品質（HD、SD、FHD）。</item>
+        <item>6/11 | 空間不足？調整影片品質以延長錄影時間。</item>
+        <item>7/11 | 可在設定中為影片加上浮水印。</item>
+        <item>8/11 | 可在設定中將精確位置嵌入浮水印。</item>
+        <item>9/11 | 想用前鏡頭錄影？請在設定中選擇。</item>
+        <item>10/11 | 你的偏好設定會自動儲存並順暢套用。</item>
+        <item>11/11 | 需要協助？可從「關於」頁面加入我們的 Discord。</item>
+    </string-array>
+    <string name="stats_label_videos">檔案：</string>
+    <string name="stats_label_used">已用：</string>
+    <string name="button_start">開始</string>
+    <string name="button_stop">停止</string>
+    <string name="button_resume">繼續</string>
+
+    <!-- FadRec Screen Recording Strings -->
+    <string name="fadrec_start_screen_recording">開始螢幕錄影</string>
+    <string name="fadrec_stop_screen_recording">停止螢幕錄影</string>
+    <string name="fadrec_screen_recording_started">螢幕錄影已開始</string>
+    <string name="fadrec_screen_recording_stopped">螢幕錄影已停止</string>
+    <string name="fadrec_screen_recording_paused">螢幕錄影已暫停</string>
+    <string name="fadrec_screen_recording_resumed">螢幕錄影已繼續</string>
+    <string name="floating_controls_permission_needed">需要懸浮視窗權限</string>
+    <string name="floating_controls_permission_title">需要懸浮視窗權限</string>
+    <string name="floating_controls_permission_message">懸浮快速選單會以覆蓋層顯示在其他 App 上方，讓你隨時隨地存取錄影控制項。\n\n若要啟用此功能，請在下一個畫面授予「顯示在其他應用程式上層」權限。</string>
+    <string name="floating_controls_permission_grant">授予權限</string>
+    <string name="floating_menu_title">快速選單</string>
+    <string name="floating_menu_start_short">開始</string>
+    <string name="floating_menu_resume">繼續</string>
+    <string name="floating_menu_stop_short">停止</string>
+    <string name="annotation_notification_hide_menu">隱藏選單</string>
+    <string name="annotation_notification_show_menu">顯示選單</string>
+    <string name="recording_controls">錄影控制</string>
+    <string name="annotations">標註</string>
+    <string name="annotation_tools">標註工具</string>
+    <string name="enable_annotations">啟用標註</string>
+    <string name="snap_guides">對齊參考線</string>
+    <string name="add_text">新增文字</string>
+    <string name="add_shape">新增形狀</string>
+    <string name="fadrec_ready_to_record">準備擷取螢幕</string>
+    <string name="fadrec_ready_to_record_subtitle">輕觸即可開始</string>
+    <string name="fadrec_permission_denied">螢幕錄影權限遭拒</string>
+    <string name="fadrec_mic_permission_needed_title">需要麥克風權限</string>
+    <string name="fadrec_mic_permission_needed_message">FadRec 無法存取麥克風。你可以靜音錄影，但不會儲存任何音訊。</string>
+    <string name="fadrec_record_muted">靜音錄影</string>
+
+    <!-- FadRec audio source picker -->
+    <string name="fadrec_audio_source_title">音訊來源</string>
+
+	<string name="fadrec_audio_source_helper">選擇螢幕錄影要擷取的音訊。USB 與有線麥克風建議使用「預設（系統路由）」，或選擇特定裝置以明確指定路由。</string>
+	<string name="fadrec_audio_source_mic_default">麥克風（預設路由）</string>
+    <string name="fadrec_audio_source_none">無音訊</string>
+    <string name="fadrec_audio_source_mic">麥克風</string>
+    <string name="fadrec_audio_source_internal">裝置音訊（內部）</string>
+    <string name="screen_rec_audio_device_title">音訊輸入裝置</string>
+    <string name="screen_rec_audio_device_default">預設（系統路由）</string>
+    <string name="screen_rec_audio_device_helper">選擇螢幕錄影要使用的麥克風。「預設」會使用系統的自動路由，使用 USB 麥克風時最為可靠。</string>
+
+    <string name="records_repair_banner_dismiss">關閉</string>
+
+    <string name="records_repair_banner_message_finalize">%1$s 在錄影停止時未完成封裝，已自動轉換為可播放的格式。</string>
+
+    <string name="records_repair_banner_message_interrupted">%1$s 因 App 在背景時錄影中斷而無法播放，已自動轉換為可播放的格式。</string>
+
+    <string name="records_repair_banner_title">錄影已修復</string>
+
+    <string name="video_recording_started">已開始錄影</string>
+    <string name="video_recording_paused">錄影已暫停</string>
+    <string name="video_recording_resumed">錄影已繼續</string>
+    <string name="current_camera">目前鏡頭</string>
+    <string name="recording_controls_title">自動對焦 · 曝光 · 縮放</string>
+    <string name="mainpage_camera_front">前鏡頭</string>
+    <string name="mainpage_camera_back">後鏡頭</string>
+    <string name="storage_available_space">剩餘空間</string>
+    <string name="recording_time_left">剩餘時間</string>
+    <string name="recording_elapsed_time">已錄時間</string>
+    <string name="home_elapsed_customize_title">已錄時間</string>
+    <string name="home_elapsed_customize_helper">自訂已錄時間計時器的顯示方式、對齊、大小、字型、旗幟裝飾與背景。</string>
+    <string name="home_elapsed_display_option">顯示格式</string>
+    <string name="home_elapsed_display_option_desc">在精簡行內格式與數位時鐘格式之間切換</string>
+    <string name="home_elapsed_display_helper">選擇計時器在卡片上的顯示方式。</string>
+    <string name="home_elapsed_display_compact">精簡行內（預設）</string>
+    <string name="home_elapsed_display_compact_desc">以 5h 16m 23s 這類精簡單位顯示已錄時間</string>
+    <string name="home_elapsed_display_digital">數位時鐘</string>
+    <string name="home_elapsed_display_digital_desc">以 00:00 或 01:05:23 顯示已錄時間，不含單位標籤</string>
+    <string name="home_elapsed_alignment_option">對齊</string>
+    <string name="home_elapsed_alignment_option_desc">選擇計時內容在卡片中的位置</string>
+    <string name="home_elapsed_alignment_helper">選擇計時器的對齊方式。</string>
+    <string name="home_elapsed_align_center">置中（預設）</string>
+    <string name="home_elapsed_align_center_desc">讓計時器保持置中</string>
+    <string name="home_elapsed_align_left">靠左對齊</string>
+    <string name="home_elapsed_align_left_desc">將計時器固定在起始側</string>
+    <string name="home_elapsed_size_option">大小</string>
+    <string name="home_elapsed_size_option_desc">在精簡與較大的計時器大小之間切換</string>
+    <string name="home_elapsed_size_helper">選擇計時器的醒目程度。</string>
+    <string name="home_elapsed_size_small">小</string>
+    <string name="home_elapsed_size_small_desc">最精簡的計時器大小，讓卡片更緊湊</string>
+    <string name="home_elapsed_size_medium">中（預設）</string>
+    <string name="home_elapsed_size_medium_desc">均衡的預設計時器大小</string>
+    <string name="home_elapsed_size_large">大</string>
+    <string name="home_elapsed_size_large_desc">最大的計時器大小，最為醒目</string>
+    <string name="home_elapsed_font_option">字型</string>
+    <string name="home_elapsed_font_option_desc">選擇計時器數值使用的字型</string>
+    <string name="home_elapsed_font_helper">選擇計時器數字使用的字型。</string>
+    <string name="home_elapsed_font_ubuntu">Ubuntu（預設）</string>
+    <string name="home_elapsed_font_ubuntu_desc">計時器使用 App 預設的 Ubuntu 字型</string>
+    <string name="home_elapsed_font_monospace_desc">使用 Android 內建的等寬字型，數字寬度固定更清晰</string>
+    <string name="home_elapsed_font_doto_desc">使用 Doto 字型，呈現更具特色的數位計時器外觀</string>
+    <string name="home_elapsed_flag_option">旗幟裝飾</string>
+    <string name="home_elapsed_flag_option_desc">顯示或隱藏計時器後方的 FadSec Lab 旗幟裝飾</string>
+    <string name="home_elapsed_flag_helper">選擇是否在計時器後方顯示 FadSec Lab 旗幟裝飾。</string>
+    <string name="home_elapsed_flag_show">顯示 FadSec Lab 旗幟（預設）</string>
+    <string name="home_elapsed_flag_show_desc">在計時器後方顯示品牌旗幟裝飾</string>
+    <string name="home_elapsed_flag_hide">隱藏 FadSec Lab 旗幟</string>
+    <string name="home_elapsed_flag_hide_desc">讓計時器區域保持簡潔，不顯示旗幟裝飾</string>
+    <string name="home_elapsed_background_option">背景</string>
+    <string name="home_elapsed_background_option_desc">選擇計時器使用黑色、白色或透明卡片</string>
+    <string name="home_elapsed_background_helper">選擇計時器卡片的背景樣式。</string>
+    <string name="home_elapsed_background_black">黑色卡片（預設）</string>
+    <string name="home_elapsed_background_black_desc">為計時器使用純黑卡片背景，讓容器更明顯</string>
+    <string name="home_elapsed_background_white">白色卡片</string>
+    <string name="home_elapsed_background_white_desc">為計時器使用簡潔的白色卡片背景與深色文字</string>
+    <string name="home_elapsed_background_transparent_desc">讓計時器卡片在視覺上保持輕盈通透</string>
+    <string name="home_storage_customize_title">儲存空間顯示</string>
+    <string name="home_storage_customize_helper">自訂儲存空間指示器樣式，以及是否顯示總容量。</string>
+    <string name="home_storage_indicator_option">指示器樣式</string>
+    <string name="home_storage_indicator_option_desc">選擇在圖示位置呈現可用空間的方式</string>
+    <string name="home_storage_indicator_helper">選擇呈現可用空間的樣式。</string>
+    <string name="home_storage_indicator_ring">圓環（預設）</string>
+    <string name="home_storage_indicator_ring_desc">以精簡圓環顯示可用空間</string>
+    <string name="home_storage_indicator_bar">迷你膠囊條</string>
+    <string name="home_storage_indicator_bar_desc">以小型水平膠囊條顯示可用空間</string>
+    <string name="home_storage_indicator_vertical">垂直條</string>
+    <string name="home_storage_indicator_vertical_desc">以精簡垂直填充條顯示可用空間</string>
+    <string name="home_storage_total_option">總容量</string>
+    <string name="home_storage_total_option_desc">顯示或隱藏斜線與總容量數值</string>
+    <string name="home_storage_total_helper">選擇是否在可用空間旁顯示總容量。</string>
+    <string name="home_storage_total_show">顯示總容量（預設）</string>
+    <string name="home_storage_total_show_desc">在同一行顯示斜線與總容量數值</string>
+    <string name="home_storage_total_hide">隱藏總容量</string>
+    <string name="home_storage_total_hide_desc">僅顯示可用空間數值</string>
+    <string name="home_time_left_color_title">剩餘時間顏色</string>
+    <string name="home_time_left_color_helper">選擇剩餘時間列的強調色，預設為紅色。</string>
+    <string name="home_time_left_color_choice_desc">強調色 %1$s</string>
+    <string name="home_clock_customize_title">時鐘外觀</string>
+    <string name="home_clock_customize_helper">變更時鐘顯示、顏色、小時制與阿拉伯日期樣式。</string>
+    <string name="home_clock_display_option">時鐘顯示</string>
+    <string name="home_clock_display_option_desc">選擇時鐘卡片中要顯示的日期與時間列</string>
+    <string name="home_clock_display_helper">選擇時鐘卡片的版面配置。</string>
+    <string name="home_clock_display_timeonly_desc">僅顯示主要時間列</string>
+    <string name="home_clock_display_english_desc">顯示時間與英文日期列</string>
+    <string name="home_clock_display_islamic_desc">顯示時間與西曆及伊斯蘭曆日期列</string>
+    <string name="home_clock_color_option">時鐘顏色</string>
+    <string name="home_clock_color_option_desc">選擇時鐘卡片使用的強調色／背景色</string>
+    <string name="home_clock_color_helper">從首頁調色盤中選擇時鐘卡片顏色。</string>
+    <string name="home_clock_color_choice_desc">時鐘顏色 %1$s</string>
+    <string name="home_clock_hour_format_option">小時制</string>
+    <string name="home_clock_hour_format_option_desc">選擇時鐘使用 12 小時制或 24 小時制</string>
+    <string name="home_clock_hour_format_helper">選擇首頁時鐘使用的小時制。</string>
+    <string name="home_clock_hour_format_12">12 小時制（預設）</string>
+    <string name="home_clock_hour_format_12_desc">以上午／下午顯示時間</string>
+    <string name="home_clock_hour_format_24">24 小時制</string>
+    <string name="home_clock_hour_format_24_desc">以 24 小時制顯示時間，不顯示上午／下午</string>
+    <string name="home_cards_fold_toggle">展開／收合首頁卡片</string>
+    <string name="tips_title">小提示</string>
+    <string name="tips_subtitle">實用的使用技巧</string>
+    <string name="whats_new_title">新功能</string>
+    <string name="whats_new_no_browser">找不到可開啟此連結的 App</string>
+    <string name="whats_new_subtitle">查看最新功能與更新</string>
+    <string name="home_menu">首頁選單</string>
+    <string name="home_options_title">首頁選項</string>
+    <string name="help_section">說明</string>
+    <string name="display_settings_title">顯示</string>
+    <string name="back">後</string>
+    <string name="front">前</string>
+    <string name="video_menu_del">刪除</string>
+    <string name="video_menu_save">儲存至相簿</string>
+    <string name="video_menu_save_copy_or_move_title">儲存至相簿</string>
+    <string name="video_menu_save_copy">複製至相簿</string>
+    <string name="video_menu_save_copy_desc">在 Downloads/FadCam 建立副本（保留原始檔案）</string>
+    <string name="video_menu_save_move">移至相簿</string>
+    <string name="video_menu_save_move_desc">將檔案移至 Downloads/FadCam（節省儲存空間）</string>
+    <string name="watch_video_saved_toast">已儲存至 Downloads/FadCam</string>
+    <string name="watch_delete_confirm_title">要移至垃圾桶嗎？</string>
+    <string name="watch_delete_confirm_msg">「%s」將會移至垃圾桶。</string>
+    <string name="watch_delete_confirm_action">移至垃圾桶</string>
+    <string name="watch_perm_delete_title">要永久刪除嗎？</string>
+    <string name="watch_perm_delete_msg">「%s」將會永久刪除且無法復原。</string>
+    <string name="watch_perm_delete_action">永久刪除</string>
+    <string name="watch_perm_delete_all_title">要全部刪除嗎？</string>
+    <string name="watch_perm_delete_all_msg">垃圾桶中的全部 %d 個項目將會永久刪除且無法復原。</string>
+
+    <!-- File Operation Completion Messages -->
+    <string name="file_operation_copied_to_gallery">%1$s 已複製至相簿</string>
+    <string name="file_operation_moved_to_gallery">%1$s 已移至相簿</string>
+    <string name="file_operation_deleted">%1$s 已刪除</string>
+    <string name="file_operation_restored">%1$s 已還原</string>
+    <string name="file_operation_processed">%1$s 已處理</string>
+
+    <!-- Background Operation Progress Messages -->
+    <string name="background_delete_progress">正在背景刪除 %1$s…</string>
+    <string name="background_restore_progress">正在背景還原 %1$s…</string>
+    <string name="records_delete_notification_channel_name">刪除進度</string>
+    <string name="records_delete_notification_channel_desc">「錄影」中背景刪除作業的進度與結果。</string>
+    <string name="records_delete_notification_title">正在刪除錄影</string>
+    <string name="records_delete_notification_progress_text">已完成 %1$d／%2$d • %3$s</string>
+    <string name="records_delete_notification_summary_text">已刪除 %1$d • 失敗 %2$d</string>
+    <string name="records_save_notification_summary_text_copy">已儲存 %1$d • 失敗 %2$d</string>
+    <string name="records_save_notification_summary_text_move">已移動 %1$d • 失敗 %2$d</string>
+    <string name="records_save_notification_summary_text_export">已匯出 %1$d • 失敗 %2$d</string>
+    <string name="records_delete_notification_complete_success">刪除完成</string>
+    <string name="records_delete_notification_complete_partial">刪除完成，但發生部分問題</string>
+    <string name="records_delete_notification_complete_failed">刪除失敗</string>
+    <string name="records_delete_notification_cancelled">已取消刪除</string>
+    <string name="records_delete_notification_cancel">取消</string>
+    <string name="records_save_notification_title_copy">正在儲存至相簿</string>
+    <string name="records_save_notification_title_move">正在移至相簿</string>
+    <string name="records_save_notification_title_export">正在匯出</string>
+    <string name="records_save_notification_complete_success_copy">儲存完成</string>
+    <string name="records_save_notification_complete_success_move">移動完成</string>
+    <string name="records_save_notification_complete_success_export">匯出完成</string>
+    <string name="records_save_notification_complete_partial">儲存完成，但發生部分問題</string>
+    <string name="records_save_notification_complete_failed">儲存失敗</string>
+    <string name="records_save_notification_cancelled">已取消儲存</string>
+    <string name="records_delete_error_invalid_item">無法刪除其中一個選取的項目。</string>
+    <string name="records_delete_header_default_title">正在刪除錄影</string>
+    <string name="records_delete_header_action_cancel">取消</string>
+    <string name="records_delete_header_done_success">刪除完成</string>
+    <string name="records_delete_header_done_partial">刪除完成，但發生部分問題</string>
+    <string name="records_delete_header_done_failed">刪除失敗</string>
+    <string name="records_delete_header_done_body_success">已移除 %1$d 個項目。</string>
+    <string name="records_delete_header_done_body_partial">已移除 %1$d • 失敗 %2$d。</string>
+    <string name="records_delete_header_done_body_failed">%1$d 個項目失敗。</string>
+    <string name="records_delete_header_preparing">正在準備刪除…</string>
+    <string name="records_save_header_preparing_copy">正在準備儲存…</string>
+    <string name="records_save_header_preparing_move">正在準備移動…</string>
+    <string name="records_save_header_preparing_export">正在準備匯出…</string>
+    <string name="records_delete_header_working">處理中…</string>
+    <string name="records_delete_header_finishing">即將完成…</string>
+    <string name="records_delete_header_dismiss_hint">輕觸「確定」即可關閉</string>
+    <string name="records_delete_header_eta_seconds">預計剩餘 %1$d 秒</string>
+    <string name="records_delete_header_eta_minutes">預計剩餘 %1$d 分 %2$02d 秒</string>
+    <string name="records_delete_header_summary">已完成 %1$d／%2$d • 失敗 %3$d</string>
+    <string name="records_delete_header_running_summary">已完成 %1$d • 失敗 %2$d</string>
+    <string name="records_delete_header_issue_prefix">問題：%1$s</string>
+    <string name="records_save_header_done_success_copy">儲存完成</string>
+    <string name="records_save_header_done_success_move">移動完成</string>
+    <string name="records_save_header_done_success_export">匯出完成</string>
+    <string name="records_save_header_done_partial">儲存完成，但發生部分問題</string>
+    <string name="records_save_header_done_failed">儲存失敗</string>
+    <string name="records_save_header_done_body_success_copy">已將 %1$d 個項目儲存至相簿。</string>
+    <string name="records_save_header_done_body_success_move">已將 %1$d 個項目移至相簿。</string>
+    <string name="records_save_header_done_body_success_export">已匯出 %1$d 個項目。</string>
+    <string name="records_save_header_done_body_partial">已完成 %1$d • 失敗 %2$d。</string>
+    <string name="records_save_header_done_body_failed">%1$d 個項目失敗。</string>
+    <plurals name="records_delete_header_progress_title">
+        <item quantity="other">正在刪除第 %1$d 個項目（共 %2$d 個）</item>
+    </plurals>
+    <plurals name="records_save_copy_header_progress_title">
+        <item quantity="other">正在儲存第 %1$d 個項目（共 %2$d 個）</item>
+    </plurals>
+    <plurals name="records_save_move_header_progress_title">
+        <item quantity="other">正在移動第 %1$d 個項目（共 %2$d 個）</item>
+    </plurals>
+    <plurals name="records_save_export_header_progress_title">
+        <item quantity="other">正在匯出第 %1$d 個項目（共 %2$d 個）</item>
+    </plurals>
+    <plurals name="records_delete_queued_toast">
+        <item quantity="other">正在背景刪除 %d 個項目。</item>
+    </plurals>
+    <string name="video_menu_rename">重新命名</string>
+
+    <!-- Video Info Strings -->
+    <string name="video_info_file_name">檔案名稱</string>
+    <string name="video_info_file_size">檔案大小</string>
+    <string name="video_info_file_path">檔案路徑</string>
+    <string name="video_info_last_modified">上次修改時間</string>
+    <string name="video_info_duration">時長</string>
+    <string name="video_info_resolution">解析度</string>
+    <string name="video_info_fps">影格率</string>
+    <string name="video_info_codec">編碼器</string>
+    <string name="video_info_bitrate">位元率</string>
+    <string name="video_info_geotag">位置</string>
+    <string name="video_info_copy_clipboard">複製到剪貼簿</string>
+    <string name="video_info_copy_subtitle">複製影片資訊</string>
+    <string name="video_info_unknown">未知</string>
+    <string name="video_info_no_location">無位置資料</string>
+    <string name="video_menu_upload_youtube">上傳至 YouTube</string>
+    <string name="video_menu_upload_drive">上傳至 Google 雲端硬碟</string>
+    <string name="video_menu_open_with">開啟方式...</string>
+    <string name="chooser_open_with">開啟方式</string>
+    <string name="image_viewer_title">相片檢視器</string>
+    <string name="media_type_photo_back">後鏡頭</string>
+    <string name="photo_capture_saved">相片已儲存</string>
+    <string name="photo_capture_failed">無法拍攝相片</string>
+    <string name="photo_capture_preview_unavailable">無法使用預覽</string>
+    <string name="video_menu_upload_faddrive">上傳至 FadDrive</string>
+    <string name="records_title">錄影</string>
+    <string name="records_filter_all">全部</string>
+    <string name="mode_all">全部</string>
+    <!-- Relative "time ago" labels for record cards. -->
+    <string name="time_ago_just_now">剛剛</string>
+    <plurals name="time_ago_minutes">
+        <item quantity="other">%d 分鐘前</item>
+    </plurals>
+    <plurals name="time_ago_hours">
+        <item quantity="other">%d 小時前</item>
+    </plurals>
+    <plurals name="time_ago_days">
+        <item quantity="other">%d 天前</item>
+    </plurals>
+    <plurals name="time_ago_weeks">
+        <item quantity="other">%d 週前</item>
+    </plurals>
+    <plurals name="time_ago_months">
+        <item quantity="other">%d 個月前</item>
+    </plurals>
+    <plurals name="time_ago_years">
+        <item quantity="other">%d 年前</item>
+    </plurals>
+    <string name="records_filter_stream">串流</string>
+    <string name="records_filter_camera_all">全部</string>
+    <string name="records_filter_camera_back">後鏡頭</string>
+    <string name="records_filter_camera_front">前鏡頭</string>
+    <string name="records_filter_camera_dual">雙鏡頭</string>
+    <string name="records_filter_faditor_all">全部</string>
+    <string name="records_filter_faditor_converted">已轉換</string>
+    <string name="records_filter_faditor_merge">合併</string>
+    <string name="records_filter_shot_all">全部</string>
+    <string name="records_filter_miniapps_all">全部</string>
+    <string name="records_filter_shot_back">後鏡頭</string>
+    <string name="records_filter_checklist_desc">切換選取模式</string>
+    <string name="records_filter_helper_camera_all">相機錄影（後鏡頭、前鏡頭、雙鏡頭）</string>
+    <string name="records_filter_helper_camera_back">以後鏡頭拍攝</string>
+    <string name="records_filter_helper_camera_front">以前鏡頭拍攝（自拍）</string>
+    <string name="records_filter_helper_camera_dual">以雙鏡頭模式拍攝</string>
+    <string name="records_filter_helper_screen">螢幕錄影（FadRec）</string>
+    <string name="records_filter_helper_faditor_all">所有 Faditor 輸出與相關檔案。</string>
+    <string name="records_filter_helper_faditor_converted">已將分段式 MP4 轉換為可供外部播放器跳轉的標準 MP4。</string>
+    <string name="records_filter_helper_faditor_merge">已將多個片段合併為一部輸出影片。</string>
+    <string name="records_filter_helper_stream">已儲存的串流錄影</string>
+    <string name="records_filter_helper_shot_all">已拍攝的相片與截圖</string>
+    <string name="records_filter_helper_shot_back">以後鏡頭拍攝的相片</string>
+    <string name="records_filter_helper_shot_selfie">以前鏡頭拍攝的相片（自拍）</string>
+    <string name="records_filter_helper_shot_fadrec">已擷取的截圖（FadRec）</string>
+    <string name="records_location_format">位置：%1$s/%2$s</string>
+    <string name="records_batch_select_all">全選</string>
+    <string name="records_batch_deselect_all">取消全選</string>
+    <string name="records_batch_save">儲存至相簿</string>
+    <string name="records_batch_faditor">Faditor 自動化</string>
+    <string name="records_batch_delete">刪除</string>
+    <string name="records_batch_coming_soon">此批次動作即將推出。</string>
+    <string name="records_batch_select_items_first">請先選取一部或多部影片。</string>
+    <string name="records_batch_actions_title">批次動作</string>
+    <string name="records_batch_fab_label">批次</string>
+    <string name="records_batch_select_all_desc">全選或取消選取目前篩選條件中的所有影片。</string>
+    <string name="records_batch_save_desc">將選取的影片複製、移動或匯出至其他資料夾。</string>
+    <string name="records_batch_faditor_desc">不必開啟 Faditor 分頁即可在背景執行自動化作業。</string>
+    <string name="records_batch_delete_desc">將選取的影片移至垃圾桶。</string>
+    <string name="records_batch_save_queued">已將 %1$d 個儲存工作加入佇列。</string>
+    <string name="records_batch_save_copy_helper">保留原始檔案，並將副本儲存至 %1$s。</string>
+    <string name="records_batch_save_move_helper">將選取的影片移至 %1$s，儲存成功後移除原始檔案。</string>
+    <string name="records_batch_save_custom_location">匯出至新位置</string>
+    <string name="records_batch_save_custom_location_desc">為本次所有選取的影片指定同一個資料夾。</string>
+    <string name="records_batch_custom_export_started">正在將 %1$d 部影片匯出至選取的資料夾…</string>
+    <string name="records_batch_custom_export_invalid_folder">無法寫入選取的資料夾。</string>
+    <string name="records_batch_custom_export_done">匯出完成。成功：%1$d • 失敗：%2$d</string>
+    <string name="records_batch_faditor_sheet_title">Faditor 批次動作</string>
+    <string name="records_batch_faditor_export_standard">匯出為標準 MP4</string>
+    <string name="records_batch_faditor_export_standard_desc">將分段式 MP4 轉換為可供外部播放器跳轉的標準 MP4。</string>
+    <string name="records_batch_faditor_merge">合併選取的影片</string>
+    <string name="records_batch_faditor_merge_desc">在背景將選取的片段合併為一部影片。</string>
+    <string name="records_batch_faditor_queued">已在背景將 %1$d 個批次項目加入佇列。</string>
+    <string name="records_batch_completed">批次作業已完成。</string>
+    <string name="records_batch_notif_channel_name">批次媒體動作</string>
+    <string name="records_batch_notif_channel_desc">「錄影」批次儲存與 Faditor 自動化工作的進度與結果。</string>
+    <string name="records_batch_starting">正在準備批次作業…</string>
+    <string name="records_batch_progress_item">正在處理第 %1$d 個（共 %2$d 個）</string>
+    <string name="records_batch_progress_counts">已完成 %1$d • 已略過 %2$d • 失敗 %3$d</string>
+    <string name="records_batch_summary">批次作業已完成。完成：%1$d • 略過：%2$d • 失敗：%3$d</string>
+    <string name="records_batch_export_done_title">標準 MP4 匯出完成</string>
+    <string name="records_batch_merge_done_title">批次合併完成</string>
+    <string name="nav_home">首頁</string>
+    <string name="nav_records">錄影檔</string>
+    <string name="nav_settings">設定</string>
+    <string name="nav_about">關於</string>
+    <string name="nav_remote">遠端</string>
+    <string name="button_settings_readme">說明文件</string>
+    <string name="setting_cam_title">鏡頭選擇</string>
+    <string name="note_cam_sele">選擇鏡頭\n（預設：後鏡頭）</string>
+    <string name="button_settings_cam_back">後鏡頭</string>
+    <string name="button_settings_cam_front">前鏡頭</string>
+    <string name="button_settings_cam_dual">雙鏡頭（子母畫面）</string>
+    <string name="note_cam_dual_unsupported">你的裝置不支援雙鏡頭同時錄影。</string>
+    <string name="dual_recording_started">雙鏡頭錄影已開始</string>
+    <string name="dual_recording_stopped">雙鏡頭錄影已停止</string>
+    <string name="dual_cameras_swapped">已交換鏡頭</string>
+    <string name="camera_switch_dual_unsupported">雙鏡頭模式下無法切換鏡頭</string>
+    <string name="camera_switch_failed">無法切換鏡頭</string>
+    <string name="dual_camera_error">雙鏡頭錯誤：%s</string>
+    <string name="watch_recording_hardware_not_supported">此裝置缺少錄影所需的相機／麥克風硬體。</string>
+    <string name="dual_camera_pip_settings">雙鏡頭子母畫面設定</string>
+
+    <!-- Dual Camera Settings Fragment -->
+    <string name="dual_cam_section_layout">版面配置</string>
+    <string name="dual_cam_section_appearance">外觀</string>
+    <string name="dual_cam_pip_position_title">子母畫面位置</string>
+    <string name="dual_cam_pip_position_helper">選擇次要鏡頭（子母畫面）覆蓋層要放在哪個角落。</string>
+    <string name="dual_cam_pip_size_title">子母畫面大小</string>
+    <string name="dual_cam_pip_size_helper">控制子母畫面覆蓋層相對於完整輸出寬度的大小。</string>
+    <string name="dual_cam_primary_camera_title">主要鏡頭</string>
+    <string name="dual_cam_primary_camera_helper">選擇填滿完整畫面的鏡頭，另一個鏡頭會以子母畫面覆蓋層顯示。</string>
+    <string name="dual_cam_show_border_title">子母畫面邊框</string>
+    <string name="dual_cam_show_border_helper">在子母畫面覆蓋層周圍顯示細邊框，使其與背景在視覺上區隔。</string>
+    <string name="dual_cam_round_corners_title">圓角</string>
+    <string name="dual_cam_round_corners_helper">為子母畫面覆蓋層套用圓角，呈現現代感外觀。</string>
+    <string name="dual_cam_pip_margin_title">子母畫面邊距</string>
+    <string name="dual_cam_layout_helper">設定雙鏡頭錄影時子母畫面覆蓋層的位置、大小與主要鏡頭。</string>
+    <string name="dual_cam_appearance_helper">自訂子母畫面覆蓋層的外觀，包括邊框、圓角與間距。</string>
+
+    <!-- Dual Camera – Preview section -->
+    <string name="dual_cam_section_preview">預覽</string>
+    <string name="dual_cam_preview_primary">主鏡頭</string>
+    <string name="dual_cam_preview_helper">以橫向模式為例，子母畫面模式看起來會像這樣。</string>
+
+    <!-- Dual Camera – Compatibility banner -->
+    <string name="dual_cam_banner_checking">正在檢查裝置相容性…</string>
+    <string name="dual_cam_banner_supported">已偵測到兩個鏡頭，但尚未確認支援同時使用。輕觸以查看詳細資訊。</string>
+    <string name="dual_cam_banner_supported_confirmed">你的裝置已確認完整支援雙鏡頭。</string>
+    <string name="dual_cam_banner_unsupported">此裝置不支援雙鏡頭。</string>
+    <string name="dual_cam_banner_tap_details">詳細資訊</string>
+
+    <!-- Dual Camera – Info bottom sheet content -->
+    <string name="dual_cam_info_title">裝置相容性</string>
+    <string name="dual_cam_info_device_label">裝置</string>
+    <string name="dual_cam_info_processor_label">處理器</string>
+    <string name="dual_cam_info_android_label">Android 版本</string>
+    <string name="dual_cam_info_api_label">API 等級</string>
+    <string name="dual_cam_info_concurrent_label">Concurrent Camera API</string>
+    <string name="dual_cam_info_concurrent_yes">已確認 ✓</string>
+    <string name="dual_cam_info_concurrent_no">未確認</string>
+    <string name="dual_cam_info_supported_status">✓ 你的裝置支援雙鏡頭錄影。</string>
+    <string name="dual_cam_info_supported_unconfirmed">⚠ 你的裝置具備兩個鏡頭，但尚未確認支援同時使用，可能可以運作，也可能無法運作。</string>
+    <string name="dual_cam_info_unsupported_status">✗ 你的裝置不支援雙鏡頭錄影。</string>
+    <string name="dual_cam_info_why_unsupported">為什麼不支援雙鏡頭？</string>
+    <string name="dual_cam_info_unsupported_explanation">雙鏡頭錄影需要裝置能同時運作前、後鏡頭。這項硬體能力取決於裝置的處理器與相機硬體。2020 年以後的旗艦手機大多支援此功能，中階與較舊的裝置通常不支援。\n\n這「不是」程式錯誤，而是你裝置的硬體限制。</string>
+    <string name="dual_cam_info_which_devices">哪些裝置支援？</string>
+    <string name="dual_cam_info_devices_explanation">搭載 Qualcomm Snapdragon 855 或更新、Google Tensor、Samsung Exynos 990 或更新，以及 MediaTek Dimensity 1000 或更新處理器的裝置，通常支援同時存取多個鏡頭。</string>
+
+    <!-- Dual Camera row in Video Settings -->
+    <string name="dual_cam_settings_row_title">雙鏡頭設定</string>
+    <string name="dual_cam_settings_row_subtitle">設定子母畫面版面配置與外觀</string>
+
+    <string name="setting_quailty_title">影片品質</string>
+    <!-- Resolution picker badges -->
+    <string name="resolution_badge_both">兩個鏡頭</string>
+    <string name="resolution_badge_current">目前鏡頭</string>
+    <string name="resolution_subtitle_both">可安全地即時切換鏡頭</string>
+    <string name="resolution_subtitle_current">僅適用於目前鏡頭</string>
+    <string name="resolution_helper_all">標示為「兩個鏡頭」的解析度同時受前、後鏡頭支援，可在錄影時即時切換鏡頭。標示為「目前鏡頭」的解析度僅適用於目前選取的鏡頭。</string>
+    <string name="setting_framerate_title">影片影格率</string>
+    <string name="setting_zoom_ratio_title">縮放比例</string>
+    <string name="zoom_not_available_toast">無法使用縮放</string>
+    <string name="zoom_slider_title">縮放比例</string>
+    <string name="zoom_slider_helper">調整錄影的縮放倍率。若要以超廣角鏡頭錄影，請使用 0.5x 選項取得超廣角視野。</string>
+    <string name="zoom_lens_unavailable_banner">這支手機未向 App 開放超廣角鏡頭，低於 1.0x 的縮放將維持在 1.0x。</string>
+    <string name="note_framerate">選擇影格率\n（預設：%1$d）</string>
+    <string name="setting_codec_title">影片編碼器</string>
+    <string name="note_codec">選擇編碼器\n（預設：%1$s）\n提示：使用 H.265（HEVC）時，只需約 H.264 一半的位元率即可達到相同品質。例如：FHD 可使用 8 Mbps 取代 16 Mbps。</string>
+    <string name="button_setting_review">撰寫評論 🌟</string>
+    <string name="dialog_clock_timeonly">僅時間</string>
+    <string name="dialog_clock_englishtime">英文日期與時間</string>
+    <string name="ui_preview_area">預覽區域</string>
+    <string name="preview_enabled">已啟用預覽</string>
+    <string name="preview_disabled">已停用預覽</string>
+    <string name="ae_lock_helper">啟用後，自動曝光會固定在目前亮度，錄影期間相機不會重新調整曝光。請使用「曝光」方塊手動調整曝光。</string>
+    <string name="ae_lock_switch_label">鎖定自動曝光</string>
+    <string name="exposure_title">曝光補償（EV）</string>
+    <string-array name="questions_array" tools:ignore="InconsistentArrays">
+        <item>免責聲明</item>
+        <item>FadCam 會蒐集使用者資料嗎？</item>
+        <item>FadCam 有廣告嗎？</item>
+        <item>FadCam 為什麼要求位置存取權？</item>
+        <item>為什麼需要網路權限？</item>
+        <item>有任何資料儲存在外部伺服器上嗎？</item>
+        <item>錄影後我的影片會如何處理？</item>
+        <item>FadCam 會與第三方分享我的資料嗎？</item>
+        <item></item>
+        <item></item>
+        <item>一般</item>
+        <item>可以停用預覽嗎？</item>
+        <item>如何在浮水印中嵌入我的位置？</item>
+        <item>我的偏好設定會被儲存嗎？</item>
+        <item>可以排程錄影嗎？</item>
+        <item>如何更新 App？</item>
+        <item></item>
+    </string-array>
+    <string-array name="answers_array" tools:ignore="InconsistentArrays">
+        <item>FadCam 不認可也不支持任何不道德或違法使用本軟體的行為。濫用行為（例如未經授權的監視或侵犯隱私）嚴重違反我們的準則。作者不對任何濫用本應用程式的行為負責。
+        </item>
+        <item>不會，FadCam 不會蒐集任何使用者資料。</item>
+        <item>沒有，FadCam 完全沒有廣告。</item>
+        <item>用於在浮水印中加入位置資訊。</item>
+        <item>用於自動檢查更新。</item>
+        <item>沒有，所有資料都儲存在你的裝置上。</item>
+        <item>你的影片會儲存在裝置本機。</item>
+        <item>不會，FadCam 不會分享或蒐集任何資料，連當機記錄也不會。</item>
+        <item></item>
+        <item></item>
+        <item></item>
+
+        <item>長按預覽區域即可停用預覽。</item>
+        <item>在設定中啟用位置，即可在浮水印中加入位置資料，會嵌入精確的經緯度。</item>
+        <item>會，偏好設定與所有設定都會自動儲存並順暢套用。</item>
+        <item>此功能即將推出。</item>
+        <item>請前往官方 GitHub 儲存庫查看更新。</item>
+        <item></item>
+    </string-array>
+    <string name="note_from_developer_title">開發者的話</string>
+    <string name="note_from_developer_subtitle">README、連結與更新</string>
+    <string name="note_under_dev">重要：此 App 目前仍在開發中，會定期加入新功能。</string>
+    <string name="full_changelog_info">如需完整更新記錄，請前往「首頁」分頁並開啟漢堡選單，然後選擇「新功能」。</string>
+    <string name="button_readme_github">GitHub 儲存庫</string>
+    <string name="discord_title">Discord 伺服器</string>
+    <string name="thankyou_msg">感謝你使用 FadCam！</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_search_label">搜尋</string>
+    <string name="settings_search_coming_soon">搜尋功能即將推出。</string>
+    <string name="array_watermark_time_fadcam">時間與 FadCam</string>
+    <string name="array_watermark_timeonly">時間戳記</string>
+    <string name="array_watermark_nomark">無浮水印</string>
+    <string name="toast_video_not_found">錯誤：找不到影片</string>
+    <string name="quick_speed_title">快速倍速</string>
+    <string name="quick_speed_option_default">2x（預設）</string>
+    <string name="rename_video_title">重新命名影片</string>
+    <string name="rename_video_hint">輸入新名稱</string>
+    <string name="toast_rename_name_empty">名稱不得為空白</string>
+    <string name="toast_rename_failed">無法重新命名影片</string>
+    <string name="toast_rename_success">影片已重新命名</string>
+    <string name="rename_layer_title">重新命名圖層</string>
+    <string name="rename_layer_message">輸入圖層的新名稱</string>
+    <string name="rename_page_title">重新命名頁面</string>
+    <string name="rename_page_message">輸入頁面的新名稱</string>
+    <string name="rename_dialog_hint">新名稱</string>
+    <string name="rename_dialog_positive">重新命名</string>
+    <string name="rename_dialog_negative">取消</string>
+    <string name="rename_dialog_error_empty">名稱不得為空白</string>
+    <string name="rename_dialog_toast_success">✏️ 已重新命名為：%1$s</string>
+    <string name="project_meta_unknown_size">大小不明</string>
+    <string name="project_meta_unknown_date">日期不明</string>
+    <string name="project_description_placeholder">尚未新增說明</string>
+    <string name="project_list_empty_title">（尚無已儲存的專案）</string>
+    <string name="project_list_empty_description">建立新專案以開始使用</string>
+    <!-- Preferences Backup -->
+    <string name="prefs_backup_title">偏好設定備份</string>
+    <string name="prefs_export_label">匯出偏好設定</string>
+    <string name="prefs_export_subtitle">將所有設定儲存為 JSON</string>
+    <string name="prefs_import_label">匯入偏好設定</string>
+    <string name="prefs_import_subtitle">從 JSON 載入設定</string>
+    <string name="prefs_reset_label">重設所有偏好設定</string>
+    <string name="prefs_reset_subtitle">恢復原廠預設值（輸入 DELETE）</string>
+    <string name="prefs_export_success">匯出完成</string>
+    <string name="prefs_export_failed">匯出失敗</string>
+    <string name="prefs_import_success">匯入完成</string>
+    <string name="prefs_import_failed">匯入失敗</string>
+    <string name="prefs_reset_done">已重設所有偏好設定</string>
+    <string name="prefs_reset_failed">重設失敗</string>
+    <string name="prefs_reset_type_delete">輸入 DELETE（全部大寫）以確認重設</string>
+    <string name="prefs_reset_not_matched">輸入內容與 DELETE 不符</string>
+    <string name="prefs_preview_label">預覽 JSON</string>
+    <string name="prefs_preview_subtitle">開啟並檢視偏好設定檔案</string>
+    <string name="prefs_preview_none">尚未載入 JSON</string>
+    <string name="prefs_preview_ready">%1$d 項設定可供匯入</string>
+    <string name="universal_close">關閉</string>
+    <string name="dialog_del_confirm">刪除</string>
+    <string name="dialog_multi_video_del_title">要刪除選取的影片嗎？</string>
+    <string name="dialog_multi_video_del_note">你真的、百分之百確定要讓這些影片徹底消失嗎？ </string>
+    <string name="dialog_multi_video_del_yes">刪除</string>
+    <string name="dialog_multi_video_del_no">移除選取的錄影</string>
+    <string name="setting_language_title">App 語言</string>
+    <string name="location_permission_title">位置權限</string>
+    <string name="location_permission_description">此 App 需要位置權限才能在影片中加入位置資料，請授予權限。</string>
+    <string name="location_permission_denied">位置權限遭拒，位置相關功能將會停用。</string>
+    <string name="camera_permission_denied">相機權限遭拒。</string>
+    <string name="up_to_date">已是最新版本</string>
+    <string name="up_to_date_description">你使用的已是最新版本。</string>
+    <string name="up_to_date_loading">正在檢查更新…</string>
+    <string name="update_available_title">有新版本可用</string>
+    <string name="visit_github">前往 GitHub</string>
+    <!-- Settings titles and row labels (to remove hardcoded texts) -->
+    <string name="settings_video_title">錄影</string>
+    <string name="settings_audio_title">音訊設定</string>
+    <string name="settings_watermark_title">浮水印</string>
+    <string name="settings_advanced_title">進階</string>
+    <string name="duration_picker_preview">預覽</string>
+    <string name="settings_haptics_stop_helper">錄影結束時較長的震動。預設：300 毫秒。</string>
+    <string name="settings_haptics_start_helper">錄影開始時短暫的震動。預設：100 毫秒。</string>
+    <string name="settings_haptics_reset_confirm_message">要將所有震動設定還原為預設值嗎？</string>
+    <string name="settings_haptics_no_vibrator">此裝置沒有震動馬達，因此無法使用觸覺回饋。</string>
+    <string name="settings_haptics_reset_confirm_title">要重設觸覺回饋嗎？</string>
+    <string name="settings_haptics_torch_preset_helper">手電筒開啟或關閉時震動兩下：開啟時先強後弱，關閉時先弱後強。也可以自訂震動長度。</string>
+    <string name="settings_haptics_torch_custom_footer">每次震動的長度。預設：90 毫秒與 70 毫秒。</string>
+    <string name="settings_haptics_torch_custom_value">%1$d 毫秒 · %2$d 毫秒</string>
+    <string name="settings_haptics_torch_beat2">第 2 下（毫秒）</string>
+    <string name="settings_haptics_torch_beat1">第 1 下（毫秒）</string>
+    <string name="settings_haptics_torch_custom_title">手電筒震動長度</string>
+    <string name="settings_haptics_torch_title">手電筒捷徑</string>
+    <string name="settings_haptics_ui_title">按鈕與控制項</string>
+    <string name="settings_haptics_ui_subtitle">手電筒、切換鏡頭、暫停／繼續、長按與卡片觸控</string>
+    <string name="settings_haptics_picker_title">數字選擇器</string>
+    <string name="settings_haptics_picker_subtitle">捲動數字滾輪及確認數值時發出輕微震動</string>
+    <string name="settings_haptics_reset">重設為預設值</string>
+    <string name="settings_haptics_footer">標題列的開關可開啟或關閉 App 中「所有」震動與觸覺回饋。關閉時，下方所有選項都會停用。</string>
+    <string name="settings_haptics_preset_off">關閉</string>
+    <string name="settings_haptics_preset_soft">輕柔</string>
+    <string name="settings_haptics_preset_default">預設</string>
+    <string name="settings_haptics_preset_strong">強烈</string>
+    <string name="settings_haptics_preset_custom">自訂…</string>
+    <string name="settings_haptics_section_recording">錄影事件</string>
+    <string name="settings_haptics_section_interface">介面回饋</string>
+    <string name="settings_haptics_custom_title">自訂長度</string>
+    <string name="settings_haptics_custom_hint">毫秒（0 – 10000）</string>
+    <string name="settings_haptics_custom_start_footer">錄影開始時短暫的震動，預設為 100 毫秒。按下預覽按鈕即可感受。</string>
+    <string name="settings_haptics_custom_stop_footer">錄影結束時較長的震動，預設為 300 毫秒。按下預覽按鈕即可感受。</string>
+    <string name="settings_haptics_stop_title">停止錄影時震動</string>
+    <string name="settings_haptics_start_title">開始錄影時震動</string>
+    <string name="settings_haptics_title">觸覺回饋</string>
+    <string name="settings_haptics_subtitle">控制整個 App 的震動與觸覺回饋。</string>
+    <string name="row_camera_title">相機</string>
+    <string name="row_lens_title">鏡頭類型</string>
+    <string name="row_resolution_title">解析度</string>
+    <string name="row_frame_rate_title">影格率</string>
+    <string name="row_codec_title">編碼器</string>
+    <string name="row_bitrate_title">位元率</string>
+    <string name="row_zoom_ratio_title">縮放比例</string>
+    <string name="row_video_splitting_title">影片分割</string>
+    <string name="maximum_recording_duration_title">最長錄影時間</string>
+    <string name="maximum_recording_duration_summary">達到所選時間後自動停止並儲存相機錄影，暫停時間不計入。</string>
+    <string name="maximum_recording_duration_no_limit">無限制</string>
+    <string name="maximum_recording_duration_1_minute">1 分鐘</string>
+    <string name="maximum_recording_duration_2_minutes">2 分鐘</string>
+    <string name="maximum_recording_duration_3_minutes">3 分鐘</string>
+    <string name="maximum_recording_duration_4_minutes">4 分鐘</string>
+    <string name="maximum_recording_duration_5_minutes">5 分鐘</string>
+    <string name="maximum_recording_duration_10_minutes">10 分鐘</string>
+    <string name="maximum_recording_duration_30_minutes">30 分鐘</string>
+    <string name="maximum_recording_duration_1_hour">1 小時</string>
+    <string name="maximum_recording_duration_2_hours">2 小時</string>
+    <string name="maximum_recording_duration_3_hours">3 小時</string>
+    <string name="maximum_recording_duration_4_hours">4 小時</string>
+    <string name="maximum_recording_duration_5_hours">5 小時</string>
+    <string name="maximum_recording_duration_custom">自訂時間</string>
+    <string name="maximum_recording_duration_custom_title">自訂錄影時間</string>
+    <string name="duration_picker_hours">小時</string>
+    <string name="duration_picker_minutes">分鐘</string>
+    <string name="duration_picker_seconds">秒</string>
+    <string name="seek_amount_footer">跳轉按鈕每次向前或向後跳轉的秒數。</string>
+    <string name="controls_hide_delay_footer">停止觸控螢幕後，播放控制項保持顯示的時間。</string>
+    <string name="background_playback_timer_footer">在所選時間後停止背景播放。</string>
+    <string name="video_split_unit_mb">MB（百萬位元組）</string>
+    <string name="video_split_unit_gb">GB（十億位元組）</string>
+    <string name="video_split_custom_footer">設定錄影分割為新檔案時的檔案大小。</string>
+    <string name="debug_log_max_lines_footer">記錄的行數越多，記錄檔就越大。預設為 5000。</string>
+    <string name="audio_bitrate_footer">位元率越高，品質越好，檔案也越大。</string>
+    <string name="number_input_selected_caption">選取的數值</string>
+    <string name="duration_picker_tap_hint">輕觸數值即可輸入</string>
+    <string name="duration_picker_cancel">取消</string>
+    <string name="duration_picker_helper_hint">輕觸數值即可輸入 · 0:00:00 = 不計時</string>
+    <string name="duration_picker_selected_caption">選取的時間</string>
+    <string name="duration_picker_reset_hours">重設小時</string>
+    <string name="duration_picker_reset_minutes">重設分鐘</string>
+    <string name="duration_picker_reset_seconds">重設秒數</string>
+    <string name="row_orientation_title">方向</string>
+    <string name="row_record_audio_title">錄製音訊</string>
+    <string name="row_input_source_title">輸入來源</string>
+    <string name="row_raw_audio_title">原始音訊</string>
+    <string name="raw_audio_banner">此裝置無法使用完全原始的音訊</string>
+    <string name="settings_location_watermark_title">位置浮水印</string>
+    <string name="delete_all_videos_title">刪除所有影片</string>
+    <string name="delete_all_videos_description">確定要刪除所有影片嗎？</string>
+    <string name="delete_single_video_subtitle">移除這段錄影</string>
+    <string name="switched_front_camera">已切換至前鏡頭</string>
+    <string name="switched_rear_camera">已切換至後鏡頭</string>
+    <string name="notification_video_recording">錄影</string>
+    <string name="notification_video_recording_progress_description">正在錄影</string>
+    <string name="notification_video_recording_paused_description">錄影已暫停</string>
+    <string name="recording_notification_title">錄影通知</string>
+    <string name="torch_options_title">手電筒選項</string>
+    <string name="torch_back">後置手電筒</string>
+    <string name="torch_front">前置手電筒</string>
+    <string name="torch_recording_note">錄影時無法變更手電筒</string>
+    <string name="torch_both">前後手電筒</string>
+    <string name="setting_debug_title">偵錯記錄</string>
+    <string name="note_debug_detailed">啟用後，FadCam 會將偵錯記錄 HTML 檔案（FADCAM_debug.html）寫入公用的 Downloads/FadCam/ 資料夾。回報問題時請分享此檔案。關閉即可停止後續寫入。\n注意：偵錯記錄可能會在錄影時增加效能負擔，除非正在排解問題，否則請保持關閉。</string>
+    <!-- Watermark unified strings -->
+    <string name="watermark_preview_heading">預覽</string>
+    <string name="watermark_options_heading">選項</string>
+    <string name="watermark_style_row_title">浮水印樣式</string>
+    <string name="watermark_style_time_fadcam_label">時間與 FadCam</string>
+    <string name="watermark_style_timeonly_label">時間戳記</string>
+    <string name="watermark_style_badge_label">僅品牌標籤</string>
+    <string name="watermark_style_none_label">無浮水印</string>
+    <string name="helper_watermark_preview">這是浮水印在錄影畫面左上角的顯示效果。\n冷知識：10/Jul/2024 04:47 PM 是 FadCam v1.0 首次發布的時間。</string>
+
+    <!-- Watermark info sheet: explains the two independent settings sets -->
+    <string name="watermark_info_cd">浮水印資訊</string>
+    <string name="watermark_info_title">浮水印</string>
+    <string name="watermark_info_intro_title">兩組獨立的浮水印設定</string>
+    <string name="watermark_info_intro_body">此畫面上的分頁不只是預覽切換。每個分頁都有各自的浮水印設定，且僅套用於該類型的錄影。</string>
+    <string name="watermark_info_fadcam_body">套用於相機錄影與雙鏡頭錄影。在此分頁所做的任何變更只會影響相機錄影。</string>
+    <string name="watermark_info_fadrec_body">僅套用於螢幕錄影。在此分頁所做的任何變更只會影響螢幕錄影。</string>
+    <string name="location_format_title">位置格式</string>
+    <string name="location_format_coordinates">僅座標</string>
+    <string name="location_format_address">完整地址</string>
+    <string name="location_update_interval_title">位置更新頻率</string>
+    <string name="location_update_interval_helper">浮水印中位置資料的更新頻率，間隔越長越省電。</string>
+    <string name="helper_location_format">選擇位置在浮水印中的呈現方式：精確座標，或透過反向地理編碼取得的完整地址（zoom=18，精確至建築物等級）。</string>
+    <string name="location_watermark_sheet_title">位置疊加</string>
+    <string name="location_watermark_switch_label">位置疊加</string>
+    <string name="helper_location_overlay_short">在浮水印下方加入概略座標。</string>
+    <string name="helper_theme_option">選擇主題，立即套用。</string>
+    <string name="helper_language_option">選擇 App 語言。</string>
+    <string name="watermark_disabled_message">浮水印已停用（錄影中不會出現浮水印）。</string>
+    <string name="watermark_custom_text_title">自訂浮水印文字</string>
+    <string name="watermark_custom_text_hint">輸入自訂文字</string>
+    <string name="watermark_custom_text_empty">未設定</string>
+    <string name="helper_watermark_custom_text">新增一行自訂文字，會顯示在浮水印的時間戳記與位置（若已啟用）下方。\n\n範例：ABC-1234（行車記錄器）、Camera #3、Conference Hall A</string>
+    <string name="helper_app_icon_option">標題是各個 App 圖示的名稱，標籤則是其內部代號。\n\n黑色圖示刻意不設名稱 \u2014 在深色桌布上它會融入背景，圖示幾乎看不見，有助於保護隱私。</string>
+    <!-- End watermark unified strings -->
+    <string name="torch_shortcut_short_label">手電筒</string>
+    <string name="torch_shortcut_long_label">切換手電筒</string>
+    <string name="torch_shortcut_disabled">目前無法切換手電筒</string>
+    <string name="widgets_pin_unsupported">你的啟動器不支援釘選小工具。</string>
+    <string name="widget_clock_title">時鐘小工具</string>
+    <string name="widget_label_clock">時鐘</string>
+
+    <!-- Widget Customization -->
+    <string name="widget_customize_title">自訂時鐘小工具</string>
+    <string name="widget_customize_description">自訂時鐘小工具顯示時間和日期的方式</string>
+    <string name="widget_time_format_title">時間格式</string>
+    <string name="widget_show_date_title">顯示日期</string>
+    <string name="widget_date_format_title">日期格式</string>
+    <string name="widget_black_background_title">黑色背景</string>
+    <string name="widget_arabic_date_title">伊斯蘭曆日期</string>
+    <string name="widget_arabic_date_format_title">伊斯蘭曆日期格式</string>
+    <string name="widget_branding_title">FadSecLab 品牌標誌</string>
+
+    <!-- Widget Option Descriptions -->
+    <string name="widget_time_format_12h">12 小時制（下午 3:30）</string>
+    <string name="widget_time_format_24h">24 小時制（15:30）</string>
+    <string name="widget_option_disabled">已停用</string>
+    <string name="widget_date_format_sample">2025 年 8 月 13 日</string>
+    <string name="widget_branding_enabled">已啟用（搭配黑色背景）</string>
+    <string name="widget_branding_disabled">已停用</string>
+
+    <!-- Arabic Date Format Options -->
+    <string name="arabic_date_format_title">伊斯蘭曆日期格式</string>
+    <string name="arabic_date_format_description">選擇伊斯蘭曆日期的顯示方式</string>
+    <string name="arabic_date_full_arabic">全阿拉伯文</string>
+    <string name="arabic_date_month_arabic_numbers_english">阿拉伯文月份、英文數字</string>
+    <string name="arabic_date_full_english">全英文</string>
+    <string name="arabic_date_description_full_arabic">全阿拉伯文（٧ صفر ١٤٤٧）</string>
+    <string name="arabic_date_description_mixed">阿拉伯文月份、英文數字</string>
+    <string name="arabic_date_description_english">全英文</string>
+    <string name="arabic_date_description_default">全阿拉伯文（預設）</string>
+
+    <string name="shortcuts_helper_text">請從上方新增捷徑。捷徑也可搭配自動化應用程式（例如 MacroDroid）觸發動作，例如對應音量鍵。</string>
+    <string name="shortcuts_macrodroid_template">官方 MacroDroid 範本：https://templates.macrodroid.com/view/28194</string>
+    <string name="shortcuts_add_to_home">新增至主畫面</string>
+    <string name="shortcuts_sheet_helper">啟動器會提示你選擇放置位置。</string>
+    <string name="shortcuts_widgets_screen_title">捷徑與小工具</string>
+    <string name="shortcuts_and_widgets">小工具</string>
+    <string name="video_player_settings_title">影片播放器設定</string>
+    <string name="video_player_settings_subtitle">播放與快速倍速</string>
+    <string name="playback_speed_label">播放速度</string>
+    <string name="playback_speed_title">播放速度</string>
+    <string name="toast_default_playback_speed_set">預設播放速度已設為 %1$s</string>
+    <string name="mute_playback_title">靜音播放</string>
+    <string name="mute_playback_helper">啟用後，影片預設會以靜音播放。你可以在這裡或影片播放器畫面中切換。</string>
+    <string name="mute_playback_helper_picker">啟用後，影片預設會以靜音播放。</string>
+    <string name="audio_waveform_title">音訊波形</string>
+    <string name="waveform_helper_text">控制播放影片時是否在進度列上顯示音訊波形。</string>
+    <string name="waveform_switch_label">啟用音訊波形</string>
+    <string name="mute_on_toast">播放已靜音</string>
+    <string name="mute_off_toast">已取消靜音</string>
+    <string name="records_hide_thumbnails_title">隱藏縮圖</string>
+    <string name="video_player_settings_helper_player">你也可以在這裡或「設定」分頁中變更這些選項。</string>
+    <string name="playback_controls_heading">播放控制</string>
+    <string name="playback_controls_helper">調整播放速度，或設定長按時的快速倍速。你可以在這裡或影片播放器畫面中變更這些設定。</string>
+    <string name="controls_hide_delay_title">控制項隱藏延遲</string>
+    <string name="controls_hide_delay_helper">選擇播放器控制項在自動隱藏前保持顯示的秒數。設為「關閉」則一律顯示控制項。</string>
+    <string name="sound_heading">播放時的音訊</string>
+    <string name="seek_amount_title">快轉／倒轉秒數</string>
+    <string name="seek_amount_subtitle">%1$d 秒</string>
+    <string name="seek_amount_helper">選擇倒轉／快轉按鈕及輕觸兩下時要跳轉的秒數。</string>
+    <string name="seek_amount_custom">自訂</string>
+    <string name="seek_amount_custom_title">自訂跳轉秒數</string>
+    <string name="seek_amount_custom_low_hint">請輸入 1 到 300 之間的秒數</string>
+    <string name="seek_amount_custom_high_hint">跳轉秒數過大可能會跳得太遠</string>
+    <!-- Focused helpers for pickers -->
+    <string name="playback_speed_helper_settings">影片播放的預設速度。</string>
+    <string name="playback_speed_helper_player">僅影響目前的播放。若要變更日後影片的預設值，請前往「設定」。</string>
+    <string name="quick_speed_helper">快速倍速僅在播放時長按期間生效。</string>
+
+    <!-- Auto Focus and Tap-to-Focus strings -->
+    <string name="af_mode_title">自動對焦模式</string>
+    <string name="af_continuous_title">連續自動對焦</string>
+    <string name="af_continuous_description">相機會持續自動調整對焦。輕觸預覽畫面可手動對焦。</string>
+    <!-- Single AF option removed to simplify UX; kept Continuous and Locked options -->
+    <string name="af_manual_title">鎖定對焦</string>
+    <string name="af_manual_description">對焦已鎖定。輕觸預覽畫面即可手動對焦。</string>
+    <string name="af_picker_helper">預設選項為連續自動對焦。</string>
+    <!-- Keep screen awake setting -->
+    <string name="keep_screen_on_title">保持螢幕常亮</string>
+    <string name="keep_screen_on_helper_picker">啟用後，播放影片時螢幕不會進入休眠。</string>
+    <!-- Background playback setting -->
+    <string name="background_playback_title">背景播放</string>
+    <string name="background_playback_helper_picker">啟用後，即使離開應用程式或關閉螢幕，音訊仍會繼續播放。</string>
+    <!-- Background playback auto-stop timer -->
+    <string name="background_playback_timer_title">背景播放計時器</string>
+    <string name="background_playback_timer_title_short">播放計時器</string>
+    <string name="background_playback_timer_helper">選擇背景播放持續多久後自動停止。選擇「關閉」即可停用。</string>
+    <string name="timer_off">關閉</string>
+    <string name="timer_off_short">關閉</string>
+    <string name="timer_30_seconds">30 秒</string>
+    <string name="timer_1_minute">1 分鐘</string>
+    <string name="timer_5_minutes">5 分鐘</string>
+    <string name="timer_15_minutes">15 分鐘</string>
+    <string name="timer_30_minutes">30 分鐘</string>
+    <string name="timer_1_hour">1 小時</string>
+    <string name="timer_seconds_short">%1$d 秒</string>
+    <string name="duration_unit_days">天</string>
+    <string name="duration_unit_hours">小時</string>
+    <string name="duration_unit_minutes">分</string>
+    <string name="duration_unit_seconds">秒</string>
+    <string name="timer_minutes_short">%1$d 分</string>
+    <string name="timer_hours_short">%1$d 小時</string>
+    <string name="timer_custom_label">自訂…</string>
+    <string name="timer_custom_title">自訂背景計時器</string>
+    <string name="timer_custom_low_hint">計時器過短可能會比預期更早停止播放。</string>
+    <string name="timer_custom_high_hint">計時器過長可能會持續作用很久。上限為 24 小時。</string>
+    <string name="timer_custom_description">請輸入分鐘數。例如：5 = 5 分鐘（300 秒）。計時器會在指定分鐘數後停止播放。</string>
+    <string name="timer_custom_placeholder">例如 5（分鐘）</string>
+    <string name="timer_disabled_hint">背景播放已停用，請啟用「背景播放」才能使用計時器。</string>
+    <!-- Shortcuts customization UI -->
+    <string name="shortcuts_customize_title">自訂</string>
+    <string name="shortcuts_customize_subtitle">名稱與圖示</string>
+    <string name="shortcuts_customize_dialog_title">重新命名捷徑</string>
+    <string name="shortcuts_customize_action_rename">重新命名</string>
+    <string name="shortcuts_customize_action_change_icon">變更圖示</string>
+    <string name="shortcuts_choose_icon_title">變更捷徑圖示</string>
+    <string name="shortcuts_choose_icon_desc">為此捷徑挑選圖示。你可以從應用程式內建的圖示集選擇，或從相簿選取圖片。</string>
+    <string name="shortcuts_choose_from_app_icons">從應用程式圖示選擇</string>
+    <string name="shortcuts_choose_from_gallery">從相簿選擇</string>
+    <string name="shortcuts_customize_action_reset">重設為預設值</string>
+    <string name="shortcuts_customize_sheet_desc">為此捷徑設定自訂名稱和圖示。</string>
+    <string name="shortcuts_rename_helper">提示：留空即使用預設名稱。</string>
+    <string name="shortcuts_rename_action_title">重新命名</string>
+    <string name="shortcuts_rename_action_subtitle">輕觸以重新命名</string>
+    <string name="shortcut_purpose_start">此捷徑會使用後鏡頭開始錄影。</string>
+    <string name="shortcut_purpose_start_front">此捷徑會使用前鏡頭開始錄影。</string>
+    <string name="shortcut_purpose_start_current">此捷徑會使用目前選取的相機模式開始錄影。</string>
+    <string name="shortcut_purpose_start_dual">此捷徑會開始雙鏡頭錄影（子母畫面）。</string>
+    <string name="shortcut_purpose_camera_switch">此捷徑會切換前、後鏡頭，錄影中會即時切換，未錄影時則設為下次錄影所用的鏡頭。</string>
+    <string name="shortcut_purpose_stop">此捷徑會停止目前的錄影。</string>
+    <string name="shortcut_purpose_toggle">單一動態捷徑，使用預設相機開始或停止錄影，如需手動控制，請使用個別的「開始」和「停止」捷徑。</string>
+    <string name="shortcut_purpose_torch">此捷徑會開啟或關閉手電筒。</string>
+    <string name="shortcut_purpose_photo">此捷徑會用後鏡頭拍照，並儲存至 FadCam/FadShot 位置。</string>
+    <string name="shortcut_purpose_photo_front">此捷徑會用前鏡頭拍照，並儲存至 FadCam/FadShot 位置。</string>
+    <string name="shortcut_purpose_screenshot">此捷徑會擷取螢幕截圖，並儲存至 FadCam/FadShot 位置（請在「設定 > 隱私權 > 無障礙」中啟用無障礙權限）。</string>
+    <!-- Widget sheet action labels (avoid hardcoded) -->
+    <string name="widget_customize_action_label">自訂</string>
+    <string name="widget_customize_action_subtitle">時間、日期、主題選項</string>
+    <!-- Torch Error Messages -->
+    <string name="more_options">更多選項</string>
+    <string name="records_options_title">錄影檔選項</string>
+    <string name="setting_theme_title">應用程式主題</string>
+    <string name="settings_option_theme">選擇主題</string>
+    <string name="shortcut_start_back">後鏡頭錄影</string>
+    <string name="shortcut_start_front">前鏡頭錄影</string>
+    <string name="shortcut_start_current">目前鏡頭錄影</string>
+    <string name="shortcut_start_dual">雙鏡頭錄影</string>
+    <string name="shortcut_camera_switch">切換鏡頭</string>
+    <string name="shortcut_camera_switch_long">切換前／後鏡頭</string>
+    <string name="shortcut_toggle_recording">開始／停止</string>
+    <string name="shortcut_toggle_recording_long">開始或停止錄影</string>
+    <string name="stop_recording">停止</string>
+    <string name="screenshot_capture_saved">截圖已儲存</string>
+    <string name="screenshot_capture_failed">無法擷取截圖</string>
+    <string name="screenshot_capture_system_saved">已由系統擷取截圖，並儲存在系統截圖資料夾中。</string>
+    <string name="screenshot_accessibility_enable_needed">請在無障礙設定中啟用「FadRec Screenshot」，即可使用此捷徑而不必出現錄影提示。</string>
+    <string name="screenshot_accessibility_service_desc">為 FadRec 捷徑擷取截圖，並儲存至 FadCam/FadShot。</string>
+    <string name="shortcuts_video_category">錄影</string>
+    <string name="shortcuts_picture_category">拍照</string>
+    <string name="preview_quick_actions_title">預覽快速動作</string>
+    <string name="preview_quick_actions_sub">即使未在錄影，也顯示 FadShot 和全螢幕圖示。</string>
+    <string name="grid_lines_title">格線</string>
+    <string name="home_icon_picker_title">首頁圖示</string>
+    <string name="home_icon_home">首頁</string>
+    <string name="home_icon_jet">戰鬥機</string>
+    <string name="quick_mute_label">靜音</string>
+    <string name="quick_timer_label">計時器</string>
+    <string name="quick_timer_desc">設定最長錄影時間</string>
+    <string name="quick_unmute_label">取消靜音</string>
+    <string name="grid_lines_subtitle">在預覽畫面上顯示三分法格線</string>
+    <string name="preview_quick_actions_state_always">一律顯示（待機＋錄影中）</string>
+    <string name="preview_quick_actions_state_recording_only">僅在錄影時顯示</string>
+    <string name="recording_already_active">錄影已在進行中或已暫停。</string>
+    <string name="setting_back_lens_title">後置相機鏡頭</string>
+    <string name="setting_back_lens_info_single_v2">僅偵測到一顆後鏡頭。請使用縮放（0.5x/2x/5x）存取其他鏡頭。</string>
+
+    <string name="stream_view_all_endpoints_desc">檢視所有 API 端點（GET/POST）</string>
+    <string name="stream_uptime_label">運作時間</string>
+    <string name="stream_battery_label">電池</string>
+    <string name="stream_segments_label">片段</string>
+    <string name="stream_network_label">網路</string>
+    <string name="stream_storage_label">儲存空間</string>
+    <string name="stream_memory_label">記憶體</string>
+    <string name="stream_data_sent_label">已傳送資料</string>
+    <string name="stream_server_room_label">伺服器機房</string>
+    <string name="stream_notes_title">備註</string>
+
+    <string name="remote_toast_coming_soon">即將推出！In Sha Allah</string>
+    <string name="faditor_project_untitled">未命名</string>
+    <string name="faditor_select_segment_first">播放頭下方沒有片段</string>
+    <string name="faditor_rename_project">專案名稱</string>
+    <string name="faditor_rename_hint">專案名稱</string>
+    <string name="faditor_rename_action">重新命名</string>
+    <string name="faditor_rename_subtitle">用於匯出的檔案</string>
+    <string name="faditor_rename_helper">匯出的影片會以此名稱儲存。</string>
+    <string name="faditor_export_name_preview">儲存為：%1$s.mp4</string>
+    <string name="faditor_close">關閉編輯器</string>
+    <string name="faditor_undo">復原</string>
+    <string name="faditor_redo">重做</string>
+    <string name="faditor_play_pause">播放或暫停</string>
+    <string name="faditor_export">匯出</string>
+    <string name="faditor_cancel">取消</string>
+    <string name="faditor_exporting">正在匯出…</string>
+    <string name="faditor_exporting_percent">正在匯出… %1$d%%</string>
+    <string name="faditor_export_error">匯出失敗：%1$s</string>
+    <string name="faditor_export_in_progress">已有匯出作業正在進行</string>
+    <string name="faditor_remuxing">正在為預覽最佳化…</string>
+    <string name="faditor_remuxing_percent">正在最佳化… 已處理 %1$d 秒</string>
+    <string name="faditor_error_no_video">未選取影片</string>
+    <string name="faditor_error_picker">無法開啟檔案選擇器</string>
+    <string name="faditor_error_read_video">無法讀取此影片</string>
+    <string name="faditor_tool_trim">修剪</string>
+    <string name="faditor_tool_muted">已靜音</string>
+    <string name="faditor_tool_sound">聲音</string>
+    <string name="faditor_speed_title">播放速度</string>
+    <string name="faditor_volume_warning">超過 100%% 可能會降低音訊品質</string>
+    <string name="faditor_volume_mute">靜音</string>
+    <string name="faditor_volume_unmute">取消靜音</string>
+    <string name="faditor_tool_rotate">旋轉</string>
+    <string name="faditor_tool_flip">翻轉</string>
+    <string name="faditor_tool_crop">裁切</string>
+    <string name="faditor_tool_crop_free">自由</string>
+    <string name="faditor_tool_canvas">畫布</string>
+    <string name="faditor_canvas_title">畫布</string>
+    <string name="faditor_canvas_applied">畫布已設為 %s</string>
+    <string name="faditor_tool_audio">擷取音訊</string>
+    <string name="faditor_audio_extract_current">從影片擷取</string>
+    <string name="faditor_audio_extracting">正在擷取音訊…</string>
+    <string name="faditor_audio_extracted">音訊已擷取並加入時間軸</string>
+    <string name="faditor_audio_extract_failed">無法擷取音訊</string>
+    <string name="faditor_audio_no_track">此影片中找不到音軌</string>
+    <string name="faditor_tool_split">分割</string>
+    <string name="faditor_tool_delete">刪除</string>
+    <string name="faditor_tool_duplicate">複製</string>
+    <string name="faditor_tool_add">新增</string>
+    <string name="faditor_add_asset_title">新增素材</string>
+    <string name="faditor_add_asset_image">圖片（5 秒靜態）</string>
+    <string name="faditor_add_asset_video">影片片段</string>
+    <string name="faditor_asset_added">素材已加入時間軸</string>
+    <string name="faditor_asset_error">無法新增素材</string>
+    <string name="faditor_split_success">片段已一分為二</string>
+    <string name="faditor_split_error">無法在此分割，太靠近邊緣</string>
+    <string name="faditor_delete_last_segment">無法刪除唯一的片段</string>
+    <string name="faditor_segment_deleted">片段已刪除</string>
+    <string name="faditor_segment_duplicated">片段已複製</string>
+    <string name="faditor_crop_title">裁切長寬比</string>
+    <string name="faditor_crop_applied">已套用裁切</string>
+    <string name="faditor_crop_cancelled">已取消裁切</string>
+    <string name="faditor_crop_reset">已重設裁切</string>
+    <string name="faditor_close_confirm_title">要關閉編輯器嗎？</string>
+    <string name="faditor_close_confirm_action">關閉並儲存</string>
+    <string name="faditor_close_confirm_subtitle">儲存專案並返回</string>
+    <string name="faditor_close_confirm_helper">你的專案會自動儲存，隨時可從最近的專案重新開啟。</string>
+    <string name="faditor_back_press_exit">再按一次即可離開編輯器</string>
+    <string name="faditor_export_done">完成</string>
+    <string name="faditor_export_back">返回</string>
+    <string name="faditor_export_eta">預估時間：%s</string>
+    <string name="faditor_export_complete_title">匯出完成</string>
+    <string name="faditor_export_complete_summary">你的影片已儲存至「錄影檔」分頁。</string>
+
+    <string name="faditor_export_confirm_action">立即匯出</string>
+    <string name="faditor_export_confirm_subtitle">匯出會在背景繼續進行</string>
+    <string name="faditor_export_settings_title">匯出設定</string>
+    <string name="faditor_export_resolution">解析度</string>
+    <string name="faditor_export_quality">品質</string>
+    <string name="faditor_export_quality_high">高</string>
+    <string name="faditor_export_quality_medium">中</string>
+    <string name="faditor_export_quality_low">低</string>
+
+    <!-- Export notification -->
+    <string name="faditor_export_notif_channel">Faditor 匯出</string>
+    <string name="faditor_export_notif_channel_desc">進行中影片匯出的通知</string>
+    <string name="faditor_export_notif_title">正在匯出影片…</string>
+    <string name="faditor_export_notif_error_title">匯出失敗</string>
+
+    <!-- Export dock (Faditor Mini tab) -->
+    <string name="faditor_export_progress">正在匯出…</string>
+    <string name="faditor_export_completed">匯出完成</string>
+    <string name="faditor_export_cancelled">已取消匯出</string>
+    <string name="faditor_export_failed">匯出失敗</string>
+    <string name="export_eta_seconds">預計剩餘 %d 秒</string>
+    <string name="export_eta_minutes">預計剩餘 %d 分</string>
+    <string name="export_eta_hours">預計剩餘 %d 小時</string>
+    <string name="export_error_hint">輕觸以關閉</string>
+    <string name="export_status">匯出狀態</string>
+
+    <!-- Export info on export screen -->
+    <string name="faditor_export_info">%1$s • %2$d 個片段%3$s • H.264 + AAC</string>
+    <string name="faditor_flip_title">翻轉</string>
+    <string name="faditor_home_tagline">輕量影片編輯器</string>
+    <string name="faditor_start_project">開始新專案</string>
+    <string name="faditor_choose_video">選擇影片</string>
+    <string name="faditor_action_subtitle">從 FadCam 錄影中快速擷取重要片刻，或進行簡單的日常影片剪輯。</string>
+    <string name="faditor_recent_projects">最近的專案</string>
+    <string name="faditor_select_items">選取項目</string>
+    <string name="faditor_selected_count">已選取 %1$d 個</string>
+    <string name="faditor_delete_projects_title">要刪除專案嗎？</string>
+    <string name="faditor_delete_projects_message">要刪除 %1$d 個專案嗎？此操作無法復原。</string>
+    <string name="faditor_delete_confirm">刪除</string>
+
+    <!-- Faditor Info Bottom Sheet -->
+    <string name="faditor_empty_title">尚無專案</string>
+    <string name="faditor_empty_desc">輕觸「選擇影片」挑選影片並開始編輯</string>
+    <string name="faditor_info_title">關於 Faditor Mini</string>
+    <string name="faditor_info_subtitle">關於內建編輯器的一切須知</string>
+    <string name="faditor_info_how_title">運作方式</string>
+    <string name="faditor_info_how_desc">從裝置或 FadCam 錄影中挑選任一影片，使用時間軸逐格修剪後再匯出。所有處理都在你的裝置上本機進行，不會上傳任何內容。\n\n編輯進度每隔幾秒以及每次離開編輯器時都會自動儲存，即使應用程式意外關閉也不會遺失任何工作。</string>
+    <string name="faditor_info_convert_title">智慧轉換</string>
+    <string name="faditor_info_convert_desc">FadCam 以一種稱為 fragmented MP4（fMP4）的防當機格式錄影。標準 MP4 只有一個完成封裝的容器，而 fMP4 則是將影片寫成許多獨立的小區塊。這表示即使應用程式當機或錄影突然中斷，你的影片仍能保持完整。\n\n不過，外部影片播放器、相簿應用程式和檔案管理器將無法對這些檔案進行跳轉、拖曳或顯示正確的長度。這不是錯誤，而是為了可靠性刻意做出的設計取捨。\n\n如果你打算將影片存放在 FadCam 以外的地方，例如 Google 雲端硬碟、電腦或其他任何位置，必須先進行轉換，否則這些檔案將無法正常播放。\n\n轉換方式：只要在 Faditor Mini 中開啟影片並輕觸「匯出」即可。轉換後的標準 MP4 會出現在「錄影檔」分頁中，可直接儲存到相簿或分享到任何地方。此過程瞬間完成且無損，不會重新編碼，也不會降低品質。</string>
+    <string name="faditor_info_export_title">匯出的檔案</string>
+    <string name="faditor_info_export_desc">匯出的影片會儲存至目前使用中的儲存位置（即「設定」中所設定的位置），檔名以 \"Faditor_\" 開頭並接上時間戳記。這些影片會與原始錄影一同顯示在「錄影檔」分頁中。</string>
+    <string name="faditor_info_temp_title">暫存檔案與快取</string>
+    <string name="faditor_info_temp_desc">載入 fMP4 影片進行編輯時，Faditor 會偵測檔案是否需要 \"remuxing\"（重新封裝）— 這是一種無須重新編碼、僅加入跳轉標記的快速轉換。重新封裝後的檔案會快取在你的裝置上，再次編輯同一部影片時可重複使用，節省時間與處理資源。\n\n每個專案的快取大小會顯示在其修改日期旁。若裝置儲存空間不足，可刪除不再使用的專案以清除其重新封裝的快取檔案。\n\n從此分頁刪除專案時，這些暫存快取檔案會自動清除。</string>
+    <string name="faditor_info_projects_title">最近的專案</string>
+    <string name="faditor_info_projects_desc">所有編輯工作階段都會列出以便快速存取。每個專案在裝置上以一個小型 JSON 檔案儲存，內含影片 URI、修剪點和時間戳記，不會複製你的影片。專案每隔幾秒自動儲存，進度永遠不會遺失。\n\n你可以使用多選清單圖示刪除不再需要的專案。刪除專案只會移除編輯工作階段的資料，你的原始影片檔案不受影響。</string>
+    <string name="faditor_your_recordings">你的錄影</string>
+    <string name="faditor_browse_device">瀏覽裝置</string>
+    <string name="faditor_no_recordings">尚未找到任何錄影。開始使用 FadCam 錄影後，影片就會顯示在這裡。</string>
+    <string name="faditor_browse_device_desc">從裝置中選取任一影片</string>
+    <string name="faditor_scanning">正在掃描錄影…</string>
+    <string name="faditor_source_chooser_desc">從相簿選擇影片，或從 FadCam 錄影中挑選</string>
+    <string name="faditor_recordings_helper">目前儲存位置中以 FadCam 錄製的影片</string>
+    <string name="setting_audio_title">錄音</string>
+    <string name="button_audio_settings">音訊設定</string>
+    <string name="dialog_audio_settings_title">音訊設定</string>
+    <string name="dialog_audio_bitrate_label">音訊位元率（bps）</string>
+    <string name="dialog_audio_sampling_rate_label">取樣率（Hz）</string>
+    <string name="dialog_audio_settings_summary">設定音訊位元率和取樣率以獲得最佳品質。預設：192000 bps、48000 Hz、立體聲。</string>
+    <!-- Helper subtitles for new Audio rows -->
+    <string name="helper_record_audio">切換是否在影片中錄製麥克風音訊。</string>
+    <string name="helper_raw_audio">擷取麥克風的原始聲音，不經手機自動降噪與音量平衡處理。適合打算之後自行編輯音訊的使用者。新的錄影才會套用。</string>
+    <string name="helper_audio_bitrate_detail">建議：高品質立體聲使用 192000 bps。較低的數值可縮小檔案大小，但可能降低清晰度。範圍 64000–384000 bps。</string>
+    <string name="helper_audio_sampling_detail">影片建議選擇 48000 Hz，一般音訊相容性則選擇 44100 Hz。</string>
+    <string name="helper_audio_sampling_recommended">建議：48000 Hz</string>
+    <string name="universal_reset">重設</string>
+    <string name="label_recommended">（建議）</string>
+    <string name="universal_back">返回</string>
+    <!-- Added: Audio bitrate threshold helper hints -->
+    <string name="helper_audio_bitrate_low_hint">低於 128k：清晰度可能下降</string>
+    <string name="helper_audio_bitrate_high_hint">高於 320k：檔案較大，提升有限</string>
+    <string name="audio_bitrate_recommended_line">建議：192000 bps</string>
+    <string name="helper_location_embed">將 GPS 座標嵌入影片中繼資料（地理標記）。</string>
+    <string name="video_setting_location_embed_title">嵌入位置中繼資料</string>
+    <string name="setting_video_stabilization_title">影片防手震</string>
+    <string name="video_stabilization_footer">透過電子防手震（EIS）與光學防手震（OIS）抵銷手部晃動，讓影片更穩定。為此會裁切畫面的一小部分。</string>
+    <string name="video_stabilization_unsupported_banner">防手震：你的馬鈴薯手機不支援。要怪就怪硬體，別怪我們。</string>
+    <string name="video_stabilization_unsupported_short">不支援</string>
+    <string name="video_setting_location_embed_enabled">已啟用</string>
+    <string name="video_setting_location_embed_disabled">已停用</string>
+    <string name="helper_watermark_option">選擇浮水印內容：時間戳記＋品牌、僅時間戳記，或不顯示。</string>
+    <string name="setting_video_orientation_title">影片方向</string>
+    <string name="video_orientation_auto">自動</string>
+    <string name="video_orientation_portrait">直向（預設）</string>
+    <string name="video_orientation_portrait_inverted">直向（倒置）</string>
+    <string name="video_orientation_landscape">橫向</string>
+    <string name="video_orientation_landscape_inverted">橫向（倒置）</string>
+    <string name="helper_video_orientation">「倒置」會上下顛倒錄影，在手機倒裝時可自動校正方向。「自動」會依錄影開始時手機的握持方式選擇直向或橫向。</string>
+    <!-- Video Bitrate Settings -->
+    <string name="setting_video_bitrate_title">錄影品質與效能</string>
+    <string name="bitrate_mode_custom">自訂</string>
+    <string name="bitrate_info_warning_low">警告：位元率非常低，影片品質可能不佳。</string>
+    <string name="bitrate_info_warning_high">警告：位元率非常高，錄影可能失敗或導致裝置過熱。</string>
+    <string name="bitrate_explanation_text">位元率是每秒影片所使用的資料量。位元率越高，品質越好，但檔案也越大。過高或過低都可能造成問題。預設值以專業相機標準為依據。</string>
+    <!-- Added helper utility strings for numeric input bottom sheet -->
+    <string name="universal_enter_number">輸入數字</string>
+    <string name="universal_enable">啟用</string>
+    <string name="universal_disable">停用</string>
+
+    <!-- Strings for RecordsFragment - Delete Action -->
+    <string name="delete_video_dialog_title">要刪除影片嗎？</string>
+    <string name="delete_video_dialog_message">確定要刪除 %1$s 嗎？</string>
+    <string name="delete_video_error_null_toast">錯誤：無法刪除空項目。</string>
+
+    <string name="delete_videos_log">正在刪除 %1$d 部選取的影片…</string>
+
+    <!-- Strings for TrashFragment -->
+    <string name="trash_auto_deleted_toast">已自動刪除 %1$d 個舊項目。</string>
+    <string name="trash_empty_toast_message">沒有可刪除的項目。</string>
+    <string name="trash_emptied_toast">已刪除所有項目。</string>
+    <string name="trash_items_deleted_toast">已永久刪除 %1$d 個項目。</string>
+    <!-- Auto-delete (Trash) -->
+    <string name="auto_delete_immediate">立即</string>
+    <string name="trash_auto_delete_info_immediate">項目會立即刪除。</string>
+    <string name="trash_error_deleting_items_toast">刪除項目時發生錯誤。</string>
+    <string name="trash_dialog_empty_all_title">要刪除所有項目嗎？</string>
+    <string name="trash_button_empty_all_action">全部刪除</string>
+
+    <!-- General -->
+    <string name="universal_deleted">已刪除</string>
+    <string name="universal_delete_failed">刪除失敗</string>
+    <!-- Fix Start for this file (strings.xml) -->
+    <!-- For TrashFragment Dialogs -->
+    <string name="dialog_permanently_delete_title">要永久刪除嗎？</string>
+    <string name="dialog_permanently_delete_message">確定要永久刪除 %1$d 個選取的項目嗎？此操作無法復原。</string>
+    <string name="dialog_empty_all_trash_message">確定要永久刪除所有項目嗎？此操作無法復原。</string>
+
+    <!-- Universal button texts -->
+    <string name="universal_cancel">取消</string>
+    <string name="universal_delete">刪除</string>
+    <!-- Fix Ended for this file (strings.xml)  -->
+
+    <!-- For TrashFragment - Restore Action -->
+    <string name="trash_no_items_selected_toast">未選取任何項目。</string>
+    <string name="trash_restore_success_toast">已還原 %1$d 個項目。</string>
+    <string name="trash_restore_fail_toast">還原項目時發生錯誤。部分檔案可能未還原，或相簿可能未更新。請檢查應用程式的儲存空間權限。</string>
+    <string name="trash_fragment_title_text">最近刪除</string>
+
+    <!-- Fix Start: Cloak Recents strings -->
+    <string name="setting_cloak_recents_title">封鎖截圖並在最近使用的應用程式中隱藏</string>
+    <string name="setting_cloak_recents_switch">隱藏預覽</string>
+    <string name="setting_cloak_recents_helper">在最近使用的應用程式中隱藏應用程式預覽，並封鎖應用程式內的截圖。可防止敏感內容被擷取或在應用程式切換畫面中顯示。\n（預設：停用）</string>
+    <string name="setting_enabled_msg">已啟用</string>
+    <string name="setting_disabled_msg">已停用</string>
+    <!-- Fix End: Cloak Recents strings -->
+    <string name="universal_restore">還原</string>
+    <string name="trash_empty_icon_description">垃圾桶為空圖示</string>
+    <string name="trash_empty_text">垃圾桶是空的。</string>
+
+    <!-- Strings for Trash Auto-Delete Feature -->
+    <plurals name="trash_auto_delete_info_days">
+        <item quantity="other">項目會在 %1$d 天後自動刪除。</item>
+    </plurals>
+    <plurals name="trash_auto_delete_info_hours">
+        <item quantity="other">項目會在 %1$d 小時後自動刪除。</item>
+    </plurals>
+    <string name="trash_auto_delete_info_manual">垃圾桶中的項目永遠不會自動刪除，請手動刪除影片。</string>
+    <plurals name="trash_item_remaining_days">
+        <item quantity="other">剩餘 %1$d 天</item>
+    </plurals>
+    <plurals name="trash_item_remaining_hours">
+        <item quantity="other">剩餘 %1$d 小時</item>
+    </plurals>
+    <string name="trash_item_remaining_soon">即將刪除</string>
+    <string name="trash_menu_auto_delete_settings">自動刪除設定</string>
+    <string name="auto_delete_dialog_title">設定自動刪除期限</string>
+    <string name="auto_delete_1_hour">1 小時後</string>
+    <string name="auto_delete_5_hours">5 小時後</string>
+    <string name="auto_delete_10_hours">10 小時後</string>
+    <string name="auto_delete_1_day">1 天後</string>
+    <string name="auto_delete_7_days">7 天後</string>
+    <string name="auto_delete_30_days">30 天後（預設）</string>
+    <string name="auto_delete_60_days">60 天後</string>
+    <string name="auto_delete_90_days">90 天後</string>
+    <string name="auto_delete_never">永不（手動刪除）</string>
+    <string name="auto_delete_save_setting">儲存</string>
+    <string name="trash_auto_delete_picker_helper">選擇垃圾桶中的項目何時自動刪除。</string>
+    <!-- End Strings for Trash Auto-Delete Feature -->
+
+    <string name="video_splitting_title">啟用影片分割</string>
+    <string name="video_splitting_description">自動將錄影分割成較小的檔案（預設停用）。建議：2 GB 較為均衡。提供最高 4 GB 的預設選項及自訂大小。有助於管理大型錄影，並避免超出裝置的檔案大小限制。</string>
+
+    <string name="setting_audio_input_source_title">音訊輸入來源</string>
+    <string name="setting_audio_input_source_status_default">手機麥克風</string>
+    <string name="audio_input_source_phone">手機麥克風（預設）</string>
+    <string name="choose">選擇</string>
+    <string name="audio_input_source_headphones_no_mic">偵測到耳機（無麥克風）</string>
+
+    <!-- Fix Start: Add onboarding toggle strings -->
+    <string name="setting_onboarding_title">顯示簡介</string>
+    <string name="note_onboarding">啟用後，下次開啟 FadCam 時會顯示應用程式簡介與權限指南。</string>
+    <!-- Fix End: Add onboarding toggle strings -->
+
+
+    <string name="permissions_required">需要幾項權限</string>
+    <string name="permissions_description">FadCam 需要幾項權限才能錄製並儲存你的影片。</string>
+    <string name="grant_permissions">授予權限</string>
+    <string name="permissions_note">必須授予所有權限才能繼續。</string>
+    <string name="permissions_granted">已授予所有權限，一切就緒！</string>
+
+
+    <string name="disable_battery_optimization">停用電池最佳化</string>
+    <string name="battery_optimization_disabled">已停用電池最佳化</string>
+
+    <string name="onboarding_human_title">使用守則</string>
+    <string name="onboarding_human_desc">兩件小事，確認後就能開始使用。如果你不同意，請立即解除安裝 FadCam。</string>
+    <string name="onboarding_human_button">讓我進去！</string>
+    <string name="onboarding_permissions_section">權限</string>
+    <string name="onboarding_battery_section">電池</string>
+    <string name="onboarding_permission_granted">已授予</string>
+    <string name="onboarding_permission_required">必要</string>
+    <string name="onboarding_human_agreement_responsible">我會負責任地使用 FadCam，並尊重他人的隱私。</string>
+    <string name="onboarding_human_agreement_legal">我同意%1$s，並已知悉%2$s。</string>
+    <string name="onboarding_terms_of_use">使用條款</string>
+    <string name="onboarding_privacy_policy">隱私權政策</string>
+
+
+
+    <string name="trash_select_all">全選</string>
+
+    <!-- Fix End: Update location permission message -->
+
+    <!-- Fix End: Add location embedding enabled message -->
+
+    <!-- Fix End: Add allow_location_access string -->
+
+    <!-- Fix Start: Add location_permission_message string -->
+    <string name="location_permission_message">需要位置權限才能將 GPS 座標加入影片。請授予權限以使用此功能。</string>
+    <!-- Fix End: Add location_permission_message string -->
+
+    <!-- App Lock Strings -->
+    <string name="setting_applock_title">分頁鎖定</string>
+    <string name="applock_dialog_title">分頁鎖定選項</string>
+    <string name="applock_enable">啟用分頁鎖定</string>
+    <string name="applock_disable">停用分頁鎖定</string>
+    <string name="applock_change_pin">變更鎖定</string>
+    <string name="applock_remove_pin">移除鎖定</string>
+    <string name="applock_pin_created">PIN 碼建立成功</string>
+    <string name="applock_pin_removed">PIN 碼移除成功</string>
+    <!-- Enhanced Tab Lock UX strings -->
+    <string name="applock_set_pin_enable">設定並啟用</string>
+    <string name="applock_helper_create">使用 4 位數 PIN 碼、密碼或指紋保護你選擇的分頁。應用程式進入背景時，這些分頁會自動鎖定。</string>
+    <string name="applock_helper_manage_disabled">已設定分頁鎖定 PIN 碼。開啟後，選取的分頁將需要輸入 PIN 碼。</string>
+    <string name="applock_helper_enabled">分頁鎖定已啟用。離開應用程式後，選取的分頁需要輸入 PIN 碼。「錄影檔」分頁預設受到保護。</string>
+
+    <!-- Tab Lock screen -->
+    <string name="tab_lock_screen_title">已鎖定</string>
+    <string name="tab_lock_screen_message">解鎖以繼續</string>
+    <string name="tab_lock_unlock">解鎖</string>
+
+    <!-- App Lock Verification Messages -->
+    <string name="applock_verify_to_enable">驗證 PIN 碼以啟用分頁鎖定</string>
+    <string name="applock_verify_to_disable">驗證 PIN 碼以停用分頁鎖定</string>
+    <string name="applock_verify_to_change">驗證目前的 PIN 碼</string>
+    <string name="applock_verify_to_remove">驗證 PIN 碼以移除</string>
+    <string name="applock_verification_canceled">已取消驗證</string>
+
+
+    <string name="edit_with_faditorx">使用 Faditor Mini 編輯</string>
+    <string name="remote_coming_soon_badge">即將推出</string>
+
+    <!-- Update Bottom Sheet Strings -->
+    <string name="update_sarcastic_heading">📦 喔，又有更新了…</string>
+    <string name="update_visit_github">前往 GitHub</string>
+    <!-- Shown on the update sheet. Deliberately a plain hint, not signature detection.
+         An F-Droid build cannot install a GitHub-signed APK, so telling the user to wait is
+         both simpler and honest. Position-neutral: the button sits above this note, and the
+         beta sheet orders its buttons differently. -->
+    <string name="update_fdroid_note">從 F-Droid 安裝的嗎？可以忽略此訊息，更新會在幾天內上架 F-Droid。從 GitHub 安裝的嗎？請使用 GitHub 按鈕開啟發行頁面並直接更新。</string>
+    <!-- Update variations -->
+    <string name="update_variation_1">還在用 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>？真是……懷舊。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 早已掀起熱潮。該跟上了！</string>
+    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> 已經過時了。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 帶著新功能與錯誤修正準備驚豔你。升級享受更好的體驗吧！</string>
+    <string name="update_variation_3">你的應用程式還活在過去，停留在 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 就是未來，更快、更聰明、更亮眼。何不一起加入？</string>
+    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> 功成身退，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 正在召喚你！&lt;br>只要輕觸一下，就能享受最新改進與更流暢的體驗。</string>
+
+
+
+    <!-- App Icon Strings -->
+    <string name="setting_app_icon_title">應用程式圖示</string>
+
+    <!-- Avatar Eye Color Strings -->
+    <string name="setting_eye_color_title">眼睛顏色</string>
+    <string name="setting_eye_color_desc">選擇頭像眼睛的發光顏色</string>
+
+    <!-- Header Logo Style Strings -->
+    <string name="setting_header_logo_title">頁首標誌</string>
+    <string name="setting_header_logo_desc">選擇頁首標誌樣式</string>
+
+    <string name="app_icon_dialog_title">選擇應用程式圖示</string>
+    <string name="app_icon_changed">應用程式圖示已變更</string>
+    <string name="app_icon_preview">應用程式圖示預覽</string>
+    <!-- Launcher alias label for the Black icon: use a single space to appear blank -->
+
+    <!-- Misc -->
+    <string name="changelog_label">新功能</string>
+
+    <!-- Fix Start: Add auto update check toggle strings -->
+    <string name="setting_auto_update_check_title">自動檢查更新</string>
+    <string name="note_auto_update_check">開啟後，FadCam 會到 GitHub 檢查是否有較新的版本。只會在你開啟應用程式時執行，且每小時最多一次，絕不在背景執行。\n\n檢查只是向此應用程式的公開發行資訊來源發出一個單純的 GET 請求，不會傳送任何關於你的資訊：沒有帳號、沒有識別碼、沒有分析資料。輕觸即可查看應用程式讀取的確切資訊來源：\n[github.com/anonfaded/%1$s/releases.atom](https://github.com/anonfaded/%1$s/releases.atom)\n\n該請求會傳送至 GitHub，因此適用的是 GitHub 的隱私權政策，而非 FadCam 的。\n（預設：開啟）</string>
+    <!-- Fix End: Add auto update check toggle strings -->
+
+    <!-- Storage Location Settings -->
+    <string name="storage_location_title">儲存位置</string>
+    <string name="storage_location_description">選擇錄影的儲存位置。</string>
+
+    <!-- Settings Home section headers and rows -->
+    <string name="general">一般</string>
+    <string name="recording_quick_access">錄影快速存取</string>
+    <string name="settings_section_app">應用程式</string>
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_notifications_subtitle">錄影與預設組合</string>
+    <string name="settings_security_title">安全性</string>
+    <string name="fadcrypt_row_subtitle">加密並保護你的錄影</string>
+    <string name="digital_forensics_title">數位鑑識</string>
+    <string name="forensic_intelligence_title">鑑識情報</string>
+    <string name="digital_forensics_row_subtitle">證據時間軸、身分重新關聯與智慧洞察</string>
+    <string name="digital_forensics_enable">啟用數位鑑識</string>
+    <string name="digital_forensics_status_enabled_short">已啟用</string>
+    <string name="digital_forensics_status_disabled">已停用</string>
+    <string name="digital_forensics_overlay">在即時預覽中顯示 AI 疊加層</string>
+    <string name="digital_forensics_helper">數位鑑識分為兩部分：即時預覽疊加層和儲存的證據。若只需要即時的 AI 視覺標籤，請關閉「證據收集」。若需要鑑識紀錄，請開啟「證據收集」並選擇要儲存的內容。</string>
+    <string name="digital_forensics_enable_helper">可以把它當成你的智慧證據感測器。啟用後，FadCam 會保留偵測到的活動時間軸，方便你日後跳到重要時刻。</string>
+    <string name="digital_forensics_evidence_enable">啟用證據收集</string>
+    <string name="digital_forensics_evidence_helper">啟用後，偵測結果會即時寫入鑑識資料庫並儲存證據畫面。若只想要即時預覽標籤而不增加儲存空間用量，請保持關閉。</string>
+    <string name="digital_forensics_capture_scope">證據擷取範圍</string>
+    <string name="digital_forensics_scope_both">人物與物體</string>
+    <string name="digital_forensics_scope_people">僅人物</string>
+    <string name="digital_forensics_scope_objects">僅物體</string>
+    <string name="digital_forensics_scope_both_helper">最適合完整的安全證據：人物以及非人物體。</string>
+    <string name="digital_forensics_scope_people_helper">僅儲存人物偵測結果，以減少儲存空間用量並專注於人員活動。</string>
+    <string name="digital_forensics_scope_objects_helper">僅儲存非人物偵測結果（車輛、寵物、物體）。</string>
+    <string name="digital_forensics_scope_picker_helper">選擇要保存為證據的內容。這會影響資料庫紀錄和儲存的證據畫面。</string>
+    <string name="digital_forensics_motion_lab_dependency">動態實驗室目前已停用。鑑識錄影仰賴動態實驗室分析。請先啟用動態實驗室以擷取鑑識事件。</string>
+
+    <string name="digital_forensics_overlay_helper">可用時，會在即時預覽中繪製簡單標籤，讓你即時看到 AI 注意到的內容。關閉即可保持預覽畫面乾淨。</string>
+    <string name="digital_forensics_picker_switch_label">啟用此選項</string>
+    <string name="forensics_events_title">事件時間軸</string>
+    <string name="forensics_events_subtitle">篩選偵測結果並跳到確切時刻。</string>
+    <string name="forensics_events_empty">找不到符合所選篩選條件的事件。</string>
+    <string name="forensics_filter_all">全部</string>
+    <string name="forensics_filter_person">人物</string>
+    <string name="forensics_filter_vehicle">車輛</string>
+    <string name="forensics_filter_pet">寵物</string>
+    <string name="forensics_filter_object">物體</string>
+    <string name="forensics_filter_high_conf">僅高信賴度</string>
+    <string name="forensics_filter_all_subtypes">所有子類型</string>
+    <string name="forensics_insights_title">情報簡報</string>
+    <string name="forensics_insights_subtitle">24 小時威脅分析與情勢報告。</string>
+    <!-- Intelligence Briefing -->
+    <string name="intel_total_detections">偵測總數</string>
+    <string name="intel_threat_assessment">威脅評估</string>
+    <string name="intel_detection_breakdown">偵測細目</string>
+    <string name="intel_activity_timeline">活動時間軸</string>
+    <string name="intel_zone_analysis">區域分析</string>
+    <string name="intel_key_observations">重點觀察</string>
+    <string name="intel_personnel">人員</string>
+    <string name="intel_vehicles">車輛</string>
+    <string name="intel_animals">動物</string>
+    <string name="intel_objects">物體</string>
+    <string name="intel_no_data">沒有可用的情報資料。\n監控正在進行中。</string>
+    <string name="intel_range_24h">24 小時</string>
+    <string name="intel_range_7d">7 天</string>
+    <string name="intel_range_30d">30 天</string>
+    <string name="intel_range_all">全部時間</string>
+    <string name="intel_range_summary_24h">過去 24 小時</string>
+    <string name="intel_range_summary_7d">過去 7 天</string>
+    <string name="intel_range_summary_30d">過去 30 天</string>
+    <string name="intel_range_summary_all">所有已記錄的資料</string>
+    <string name="intel_tap_bar_hint">輕觸任一長條以查看每小時細目</string>
+    <string name="intel_zone_desc_v2">你的相機畫面分為 9 個區域。越亮代表該區域偵測到的活動越多。</string>
+    <string name="forensics_event_proof_frame">事件證據畫面</string>
+    <string name="forensics_frames_hint">滑動畫面以預覽各個時刻</string>
+    <string name="forensics_media_missing">原始媒體無法使用，僅使用已儲存的證據。</string>
+    <string name="forensics_sort_newest">最新優先</string>
+    <string name="forensics_sort_confidence">信賴度最高</string>
+    <string name="forensics_sort_evidence_rich">證據最豐富</string>
+    <string name="forensics_media_all">所有來源</string>
+    <string name="forensics_media_available">影片可用</string>
+    <string name="forensics_media_missing_only">影片遺失</string>
+    <string name="forensics_sort_label">排序：%1$s</string>
+    <string name="forensics_source_label">來源：%1$s</string>
+    <string name="forensics_gallery_title">證據圖庫</string>
+    <string name="forensics_gallery_deleted_toast">%1$d 個已移至垃圾桶 • %2$d 個已移除</string>
+    <plurals name="forensics_gallery_selected_count_plural">
+        <item quantity="other">已選取 %1$d 個</item>
+    </plurals>
+    <string name="forensics_delete_selected_title">要刪除 %1$d 個選取的證據項目嗎？</string>
+    <string name="forensics_delete_selected_helper">選取的證據會移至垃圾桶，並可從「最近刪除」還原。</string>
+    <string name="forensics_grid_option">格狀版面</string>
+    <string name="forensics_grid_helper">選擇圖庫中要顯示的欄數。</string>
+    <string name="forensics_grid_2">2 欄</string>
+    <string name="forensics_grid_3">3 欄</string>
+    <string name="forensics_grid_4">4 欄</string>
+    <string name="forensics_grid_1">1 欄</string>
+    <string name="forensics_grid_5">5 欄</string>
+    <string name="forensics_info_title">證據資訊</string>
+    <string name="forensics_info_body">證據圖庫會儲存錄影期間擷取的快照。\n\n快照是獨立的證據檔案，即使來源影片被移動或刪除，仍可檢視。\n\n對於連結影片的項目，可在相片檢視器中使用證據詳細資料，在可用時跳至來源影片。</string>
+    <string name="forensics_export_title">匯出中心</string>
+    <string name="forensics_gallery_empty_title">證據板一片空白</string>
+    <string name="forensics_gallery_empty_subtitle_no_data">從錄影中經 AI 偵測的畫面會顯示在這裡</string>
+    <string name="forensics_gallery_empty_subtitle_filtered">沒有符合此篩選條件的證據</string>
+    <string name="forensics_export_action">匯出證據套件</string>
+    <string name="forensics_export_subtitle">從已儲存的鑑識證據建立 JSON 中繼資料＋快照套件。</string>
+    <string name="forensics_export_source_warning">為了可追溯性，會包含來源影片連結。若媒體被移出原始位置或已刪除，播放連結可能失效，快照仍會作為主要證據。</string>
+    <string name="forensics_export_done">證據匯出已儲存至：%1$s</string>
+    <string name="forensics_export_running">正在建立證據匯出…</string>
+    <string name="forensics_export_stats">可匯出：%1$d 張快照 • %2$s</string>
+    <string name="forensics_export_pick_path">選擇匯出目的地</string>
+    <string name="forensics_export_pick_path_first">請先選擇匯出目的地。</string>
+    <string name="forensics_export_no_path">尚未選取匯出目的地。</string>
+    <string name="forensics_export_selected_path">目的地：%1$s</string>
+    <string name="forensics_open_source_video">開啟來源影片</string>
+    <string name="forensics_evidence_details">證據詳細資料</string>
+    <string name="forensics_detected_label">偵測到：%1$s</string>
+    <string name="forensics_section_appearance">外觀</string>
+    <string name="forensics_clip_style_title">長尾夾樣式</string>
+    <string name="forensics_clip_style_helper">選擇圖庫卡片的長尾夾顏色。</string>
+    <string name="forensics_clip_black">黑色長尾夾</string>
+    <string name="forensics_clip_red">紅色長尾夾</string>
+    <string name="forensics_tape_style_title">膠帶樣式</string>
+    <string name="forensics_tape_style_helper">選擇證據索引標籤的膠帶樣式。</string>
+    <string name="forensics_tape_torn">撕邊膠帶</string>
+    <string name="forensics_tape_classic">經典膠帶</string>
+    <string name="forensics_unknown_time">時間不明</string>
+    <string name="forensics_not_available">無法使用</string>
+    <string name="forensics_video_linked">已連結影片</string>
+    <string name="forensics_snapshot_only">僅快照</string>
+    <string name="forensics_unknown_source">來源不明</string>
+    <string name="forensics_timeline_label">時間軸位置</string>
+    <string name="forensics_copy_done">已複製證據詳細資料</string>
+    <string name="digital_forensics_preview_title">即時偵測預覽</string>
+    <string name="digital_forensics_preview_subtitle">模擬疊加層預覽，讓使用者了解標籤、信賴度和證據取景。</string>
+    <string name="settings_watermark_subtitle">浮水印品牌模式</string>
+    <string name="prefs_import_export_title">匯入／匯出</string>
+    <string name="prefs_import_export_subtitle">備份、還原、重設</string>
+    <string name="about_version_update_licenses">版本、更新、授權</string>
+
+    <!-- Open source licenses screen -->
+    <string name="open_source_licenses_title">開放原始碼授權</string>
+    <string name="open_source_licenses_row_title">第三方授權</string>
+    <string name="open_source_licenses_row_subtitle">此版本所使用的程式庫</string>
+    <string name="open_source_licenses_summary">%1$d 個程式庫，涵蓋 %2$d 種授權類型。輕觸授權即可閱讀。</string>
+    <string name="open_source_licenses_expand">顯示授權內容</string>
+    <string name="open_source_licenses_unavailable">此版本缺少授權資訊。</string>
+    <string name="open_source_licenses_external_terms">這些條款無法隨附，可於線上取得：</string>
+    <string name="open_source_licenses_no_text">這些條款不可轉散布，且未記錄線上副本。</string>
+    <string name="open_source_licenses_footer">FadCam 本身採用 GPL-3.0 授權。上述聲明涵蓋其所依賴的第三方程式碼。</string>
+    <string name="share_feedback">分享意見回饋</string>
+    <string name="button_setting_report">回報錯誤／建議功能</string>
+    <string name="report_subtitle">開啟問題追蹤器</string>
+    <string name="review_dialog_title">撰寫評論</string>
+    <string name="report_dialog_title">回報錯誤／建議功能</string>
+    <string name="shortcuts_pin_to_home">將開始／停止／手電筒釘選至主畫面</string>
+    <string name="storage_sheet_title">儲存位置</string>
+    <string name="storage_option_use_internal">使用內部儲存空間</string>
+    <string name="storage_option_switch_internal">切換至內部儲存空間</string>
+    <string name="storage_option_select_custom">選取自訂位置</string>
+    <string name="storage_option_change_custom">變更自訂資料夾</string>
+    <string name="storage_option_clear_custom">清除自訂資料夾</string>
+    <string name="storage_helper_primary">選擇新錄影的儲存位置。內部儲存空間會讓影片僅限此應用程式存取；自訂資料夾（SD 卡或共用儲存空間）則可讓其他應用程式（例如相簿）看到影片。</string>
+    <string name="storage_helper_security">提示：重視隱私／速度請選擇內部；想更方便存取與分享請選擇自訂。</string>
+    <string name="storage_value_internal">應用程式內部儲存空間</string>
+    <string name="storage_value_custom_prefix">自訂：</string>
+    <string name="storage_value_none">（無）</string>
+    <string name="storage_value_selected_folder">已選取的資料夾</string>
+    <string name="storage_helper_current_custom_prefix">目前的自訂資料夾：</string>
+
+
+    <!-- Onboarding Strings -->
+
+
+    <!-- Onboarding slide 02 mini apps -->
+
+    <string name="onboarding_cred_open">開放原始碼</string>
+    <string name="onboarding_cred_ads">無廣告</string>
+    <string name="onboarding_cred_track">無追蹤器</string>
+    <string name="onboarding_mini_torch">手電筒</string>
+    <string name="onboarding_mini_torch_desc">手電筒、頻閃和 SOS 模式。</string>
+    <string name="onboarding_mini_qr">QR 掃描器</string>
+    <string name="onboarding_mini_qr_desc">掃描 QR 碼並將結果儲存至「錄影檔」。</string>
+    <string name="onboarding_permissions_kicker">存取 // 必要</string>
+    <string name="onboarding_human_kicker">誓約 // 使用規則</string>
+
+    <!-- Dossier onboarding (slides 01-02) -->
+    <string name="onboarding_dossier_kicker">FADCAM // 私密錄影機</string>
+    <string name="onboarding_dossier_title">第一名的背景錄影 App。</string>
+    <string name="onboarding_dossier_lede">由 FadCam 的 Hybrid MP4 處理管線驅動。即使當機、電池耗盡或突然關機，錄影檔仍完好保存，可一路播放到最後一秒。</string>
+
+    <!-- Slide 02: multimedia suite -->
+    <string name="onboarding_capabilities_kicker">FADCAM // 多媒體套件</string>
+    <string name="onboarding_capabilities_title">是時候解除安裝\n幾個 App 了。</string>
+    <string name="onboarding_capabilities_lede">這些 App 的工作 FadCam 也能做。沒錯，全部都行。而且沒有任何追蹤器或誘導式設計。</string>
+
+    <string name="onboarding_feature_background_title">背景錄影</string>
+    <string name="onboarding_feature_background_desc">即使螢幕關閉也能錄影，採用防當機的 Hybrid MP4 技術。</string>
+    <string name="onboarding_feature_screen_title">螢幕錄影</string>
+    <string name="onboarding_feature_screen_desc">錄製螢幕，並可使用繪圖工具、圖層與頁面。</string>
+    <string name="onboarding_feature_editor_title">影片編輯器</string>
+    <string name="onboarding_feature_editor_desc">修剪、分割、裁切、複製或將片段靜音。</string>
+    <string name="onboarding_feature_motion_title">動態偵測</string>
+    <string name="onboarding_feature_motion_desc">只在偵測到移動時錄影，移動停止時暫停。</string>
+    <string name="onboarding_feature_forensic_title">鑑識情報</string>
+    <string name="onboarding_feature_forensic_desc">裝置端 AI 偵測人物與物體，並儲存為證據。</string>
+    <string name="onboarding_feature_remote_title">遠端監視器</string>
+    <string name="onboarding_feature_remote_desc">把手機變成閉路電視（CCTV）監視器。可遠端即時串流與控制。</string>
+    <string name="onboarding_feature_bodycam_solo_desc">配戴使用，保障人身安全，免手持錄影。</string>
+    <string name="onboarding_feature_dashcam_desc">搭配影片防手震，流暢錄下路況或騎車 Vlog。</string>
+
+    <string name="onboarding_scroll_hint">捲動查看更多</string>
+    <string name="onboarding_scroll_short">捲動</string>
+    <string name="onboarding_back">返回</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_done">完成</string>
+    <string name="onboarding_mini_heading">而且還不只這些。</string>
+    <string name="onboarding_mini_support">迷你 App。日常好用的工具，直接內建於 FadCam。</string>
+    <string name="onboarding_mini_more">更多迷你 App 即將推出。</string>
+
+    <string name="onboarding_payoff_title">%1$d 種用途，一個 FadCam。</string>
+    <string name="onboarding_payoff_support">是時候和那些多餘的 App 說再見了。</string>
+    <string name="onboarding_lite_full_note">FadCam 完整版可取代 10 個 App。</string>
+    <string name="onboarding_demo_person">人物</string>
+
+
+    <string name="onboarding_demo_car">汽車</string>
+    <string name="onboarding_demo_knife">刀具</string>
+    <string name="onboarding_demo_evidence_gallery">證據圖庫</string>
+    <string name="onboarding_demo_saved">已儲存</string>
+
+    <string name="onboarding_swipe_instruction">滑動以繼續</string>
+    <string name="onboarding_camera">相機</string>
+    <string name="onboarding_microphone">麥克風</string>
+    <string name="onboarding_storage">儲存空間</string>
+    <string name="onboarding_open_settings">開啟設定</string>
+
+    <!-- Records Options and Empty State Strings -->
+    <string name="sort_by">排序方式</string>
+    <string name="records_sort_helper">選擇錄影檔在清單中的排列方式。</string>
+    <string name="records_sort_order_title">排序順序</string>
+    <string name="records_view_mode_title">檢視模式</string>
+    <string name="view_mode_grid">格狀</string>
+    <string name="records_grid_1">1 欄</string>
+    <string name="records_grid_2">2 欄</string>
+    <string name="records_grid_3">3 欄</string>
+    <string name="records_grid_4">4 欄</string>
+    <string name="records_grid_5">5 欄</string>
+    <string name="records_hide_details_title">隱藏詳細資訊</string>
+    <string name="records_grid_option">格狀版面</string>
+    <string name="records_grid_helper">選擇圖庫要顯示幾欄。</string>
+    <string name="trash_item_thumbnail_desc">垃圾桶項目縮圖</string>
+    <string name="delete_all_videos_subtitle_short">移除所有錄影檔</string>
+    <string name="sort_latest_first">最新的優先</string>
+    <string name="sort_oldest_first">最舊的優先</string>
+    <string name="sort_smallest_first">最小的檔案優先</string>
+    <string name="sort_largest_first">最大的檔案優先</string>
+    <string name="no_videos_found">找不到影片</string>
+    <string name="no_recordings_yet">尚無錄影檔</string>
+    <string name="enabled">已啟用</string>
+    <string name="disabled">已停用</string>
+
+    <string name="notification_preset_default">預設（錄影中）</string>
+    <string name="notification_preset_system_update">系統更新</string>
+    <string name="notification_preset_downloading">下載中</string>
+    <string name="notification_preset_syncing">正在同步資料</string>
+    <string name="notification_preset_custom">自訂文字</string>
+    <string name="notification_hide_stop_button">隱藏停止按鈕</string>
+    <string name="notification_hide_stop_button_description">從通知中移除停止按鈕</string>
+    <string name="notification_stop_button_row_title">停止按鈕</string>
+    <string name="notification_stop_button_hidden">已隱藏</string>
+    <string name="notification_preview_title">預覽</string>
+
+    <!-- Additional Notification Customization Strings -->
+    <string name="notification_channel_recording">%s 錄影</string>
+    <string name="notification_channel_system_updates">系統更新</string>
+    <string name="notification_channel_downloads">下載</string>
+    <string name="notification_channel_data_sync">資料同步</string>
+    <string name="notification_channel_generic">通知服務</string>
+    <string name="notification_channel_description">服務通知</string>
+
+    <string name="notification_text_system_update_progress">正在更新</string>
+    <string name="notification_text_system_update_paused">更新已暫停</string>
+    <string name="notification_text_downloading_progress">正在下載</string>
+    <string name="notification_text_downloading_paused">下載已暫停</string>
+    <string name="notification_text_syncing_progress">正在同步</string>
+    <string name="notification_text_syncing_paused">同步已暫停</string>
+    <string name="notification_text_custom_default">服務執行中</string>
+    <string name="notification_title_system_update">系統更新</string>
+    <string name="notification_title_downloading">下載中</string>
+    <string name="notification_title_syncing">正在同步資料</string>
+    <string name="notification_title_custom_default">通知</string>
+    <string name="universal_play">播放</string>
+    <string name="universal_playing">播放中</string>
+    <string name="universal_paused">已暫停</string>
+    <string name="universal_stop">停止</string>
+    <string name="notification_settings_saved">通知設定已儲存</string>
+
+    <string name="notification_stop">停止</string>
+    <!-- Unified notification style customization -->
+    <string name="notification_style_row_title">通知樣式</string>
+    <string name="notification_preset_helper">選擇預先定義的樣式，或選擇「自訂」來輸入自己的標題與說明。</string>
+    <string name="notification_custom_editor_title">自訂通知</string>
+    <string name="notification_preview_helper">這是錄影時通知的顯示樣子。可選擇樣式，或建立自訂標題與說明。停止按鈕是否顯示會依照你的設定。</string>
+    <string name="notification_options_heading">選項</string>
+    <string name="notification_custom_editor_helper">在下方設定標題與說明，變更會自動儲存。</string>
+    <string name="notification_custom_title_placeholder">標題（例如：系統更新）</string>
+    <string name="notification_custom_text_placeholder">說明（例如：正在更新）</string>
+
+    <string-array name="notification_appearance_options">
+        <item>FadCam（預設）</item>
+        <item>系統更新</item>
+        <item>下載</item>
+        <item>同步中</item>
+        <item>備份</item>
+        <item>自訂</item>
+    </string-array>
+
+    <string name="camera_interrupted_title">錄影已暫停（相機使用中）</string>
+    <string name="camera_interrupted_description">其他 App 正在使用相機。相機可用時將自動繼續錄影。</string>
+    <string name="camera_reconnection_success">相機已重新連線，繼續錄影</string>
+
+    <!-- Camera error messages -->
+    <string name="camera_error_in_use">相機正被其他 App 使用</string>
+    <string name="camera_error_max_cameras">使用中的相機已達上限</string>
+    <string name="camera_error_disabled">相機已停用</string>
+    <string name="camera_error_device">相機裝置錯誤</string>
+    <string name="camera_error_service">相機服務錯誤</string>
+    <string name="camera_error_unknown">未知的相機錯誤</string>
+    <string name="camera_resources_cooldown">請稍候片刻再開始新的錄影</string>
+    <string name="raw_audio_unprocessed_note">此裝置不支援完全原始的音訊。錄音將改用語音辨識麥克風模式（VOICE_RECOGNITION），此模式會停用大部分處理，與一般錄音的差異可能不明顯。</string>
+    <!-- duplicate removed: row_record_audio_title already defined above -->
+
+
+    <!-- Debug Log Tools -->
+    <string name="debug_log_tools_title">偵錯記錄</string>
+    <string name="debug_log_tools_helper">顯示偵錯記錄檔（FADCAM_debug.html）。啟用偵錯記錄可能會增加效能負擔，除非遇到錯誤且需要分享記錄，否則請勿啟用。可使用搜尋框篩選。</string>
+    <string name="debug_log_share_title">分享偵錯記錄</string>
+    <string name="debug_log_share_subtitle">開啟系統分享選單</string>
+    <string name="debug_log_delete_title">刪除偵錯記錄</string>
+    <string name="debug_log_delete_subtitle">從儲存空間移除記錄檔</string>
+    <string name="debug_log_open_title">以外部程式開啟</string>
+    <string name="debug_log_open_subtitle">在瀏覽器或 HTML 檢視器中檢視</string>
+    <string name="debug_log_search_hint">搜尋記錄…</string>
+    <string name="debug_log_empty">尚無偵錯記錄</string>
+    <string name="debug_log_share_fail">分享失敗</string>
+    <string name="debug_log_open_fail">開啟失敗</string>
+    <string name="debug_log_max_lines_title">記錄行數上限</string>
+    <string name="debug_log_max_lines_desc">超過此行數時會刪除最舊的項目</string>
+    <string name="debug_log_max_lines_current">目前為 %d 行（預設：5000）</string>
+
+    <!-- Scroll navigation -->
+    <string name="scroll_to_top">捲動至頂端</string>
+    <string name="scroll_to_bottom">捲動至底部</string>
+
+    <!-- Trash Restore Destination Strings -->
+    <string name="restore_destination_title">選擇還原位置</string>
+    <string name="restore_destination_downloads">下載資料夾</string>
+    <string name="restore_destination_downloads_desc">公用 Downloads/FadCam/ 資料夾</string>
+    <string name="restore_destination_internal">內部儲存空間</string>
+    <string name="restore_destination_internal_desc">App 的私人儲存空間</string>
+    <string name="restore_destination_original">原始位置</string>
+    <string name="restore_destination_original_desc">還原至原始 SAF 位置</string>
+    <string name="restore_confirm_title">確認還原</string>
+    <string name="restore_confirm_message">要將 %1$d 個項目還原至 %2$s 嗎？</string>
+    <string name="restore_success_message">已成功將 %1$d 個項目還原至 %2$s</string>
+    <string name="restore_error_message">部分項目還原失敗</string>
+    <string name="restore_cancelled">已取消還原</string>
+    <string name="restore_confirm_button">還原</string>
+
+    <!-- Tips Navigation Strings -->
+    <string name="close">關閉</string>
+    <string name="previous">上一步</string>
+    <string name="next">下一步</string>
+    <string name="done">完成</string>
+
+    <!-- Project Management Strings -->
+    <string name="project_name_label">專案名稱</string>
+    <string name="project_name_hint">例如：教學影片、遊戲錄影</string>
+    <string name="project_desc_label">說明（選填）</string>
+    <string name="project_desc_hint">這個專案是關於什麼？</string>
+    <string name="untitled_project">未命名專案</string>
+    <string name="tap_to_add_description">輕觸以新增說明</string>
+    <string name="name_your_project">為專案命名</string>
+    <string name="project_naming_message">為專案取個好記的名稱與說明，方便整理你的錄影檔</string>
+    <string name="fadrec_projects">FadRec 專案</string>
+    <string name="fadrec_projects_location">專案儲存在 App 的私人儲存空間中</string>
+    <string name="delete_project">刪除專案</string>
+    <string name="delete_all">全部刪除</string>
+    <string name="new_project">新增專案</string>
+    <string name="delete">刪除</string>
+
+    <!-- FadCam Pro Strings -->
+    <string name="fadcam_pro_subtitle">徹底隱密的進階功能</string>
+    <string name="fadcam_pro_get_button">取得 FadCam Pro</string>
+    <string name="fadcam_pro_support_message">FadCam 永遠免費，沒有廣告，也沒有追蹤。Pro 是讓它持續開發下去的方式：你可獲得三款偽裝 App、搶先體驗版本與直接支援，而其他人則能繼續使用免費 App。就是這麼簡單。</string>
+    <string name="fadcam_pro_separate_apk">獨立 App • 可與 FadCam 並存使用</string>
+    <string name="fadcam_pro_feature_everything_icon">全部功能</string>
+    <string name="fadcam_pro_feature_everything">全部功能</string>
+    <string name="fadcam_pro_header_button">取得 Pro</string>
+
+    <!-- Codec Compatibility Strings -->
+    <string name="codec_hevc_incompatible_title">即時串流不支援 H.265 編碼器</string>
+    <string name="codec_hevc_incompatible_message">📡 透過 HLS 即時串流需要 H.264 編碼器。\n\nH.265 與瀏覽器播放器不相容。\n\n要切換至 H.264 並開始錄影嗎？</string>
+    <string name="codec_switch_and_record">切換至 H.264 並錄影</string>
+    <string name="codec_switched_to_h264">✓ 已切換至 H.264 編碼器，開始錄影...</string>
+    
+    <string name="stream_server_room">伺服器機房</string>
+    <string name="stream_active">運作中</string>
+    <string name="stream_inactive">伺服器未運作 :(</string>
+    <string name="stream_start_server">串流伺服器</string>
+    <string name="stream_url_copied">已將串流網址複製到剪貼簿</string>
+    
+    <!-- Recording Mode -->
+    <string name="stream_recording_mode">錄影模式</string>
+    <string name="stream_and_save">串流並儲存</string>
+    <string name="stream_only">僅串流</string>
+    <string name="stream_only_desc">串流但不儲存至儲存空間</string>
+    <string name="stream_and_save_desc">串流並將錄影儲存至儲存空間</string>
+    
+    
+    <string name="stream_server_url">伺服器網址</string>
+    <string name="stream_view_all_endpoints">檢視所有端點</string>
+    
+    <!-- Specs -->
+    <string name="stream_specs">串流規格</string>
+    <string name="stream_quality_preset">串流品質預設組合</string>
+    <string name="stream_bitrate">位元率：%1$s</string>
+    
+    <!-- Instructions -->
+    <string name="stream_instructions">使用方式</string>
+    <string name="stream_instr_1">1. 開啟上方的「串流伺服器」開關</string>
+    <string name="stream_instr_2">2. 複製伺服器網址</string>
+    <string name="stream_instr_3">3. 在同一個 Wi-Fi 網路下的任何瀏覽器開啟該連結</string>
+    <string name="stream_instr_4">4. 瀏覽器會開啟控制面板。按下首頁上與錄影相同的開始按鈕，影片就會串流至控制面板並即時播放</string>
+    
+    <!-- Remote Security -->
+    <string name="battery_estimate_title">預估剩餘串流時間</string>
+    <string name="battery_estimate_disclaimer" formatted="false">根據實測：在 5000mAh 的裝置上連續串流 8 小時，耗電 61%。請在下方更新你的裝置電池容量，以取得個人化預估。</string>
+    <string name="remote_security_title">遠端安全性</string>
+    <string name="remote_security_enable">啟用驗證</string>
+    <string name="remote_security_enable_desc">存取遠端網頁介面時需輸入密碼</string>
+    <string name="remote_security_password">設定密碼</string>
+    <string name="remote_security_password_desc">變更遠端存取密碼</string>
+    <string name="remote_security_auto_lock">自動鎖定逾時</string>
+    <string name="remote_security_logout_all">登出所有工作階段</string>
+    <string name="remote_security_logout_all_desc">撤銷所有使用中的遠端工作階段</string>
+    <string name="remote_security_password_required">密碼長度須為 4–32 個字元</string>
+    <string name="remote_security_password_set">密碼已成功更新</string>
+    <string name="remote_security_password_empty">請輸入密碼</string>
+    <string name="remote_security_sessions_cleared">已登出所有工作階段</string>
+    <string name="remote_security_no_active_sessions">沒有使用中的工作階段</string>
+    <string name="remote_security_enable_first">請先啟用驗證</string>
+    
+    <!-- Auto-Lock -->
+    <string name="remote_security_auto_lock_never">永不</string>
+    
+    <string name="stream_notes_wifi">• 用戶端必須連上同一個 Wi-Fi 網路才能存取串流</string>
+    <string name="stream_notes_quality">• 串流品質（LOW/MEDIUM/HIGH/ULTRA）會控制 FPS 上限與位元率，以避免網路問題</string>
+    <string name="stream_notes_resolution">• 串流方向與解析度沿用你的一般錄影設定（影片設定 → 解析度與方向）。如要變更串流尺寸，請調整這些設定</string>
+    <string name="stream_notes_cellular">⚠️ 僅限 Wi-Fi：行動網路會封鎖傳入連線，因此只有在手機與觀看端位於同一個 Wi-Fi 網路時才能串流。\n\nFadCam Pro+ 是另一個獨立方案，目前尚未推出。它將透過 FadCam 的端對端加密中繼伺服器，讓你在任何地方（Wi-Fi 或行動網路）都能串流，無需設定連接埠轉送或更改路由器設定。</string>
+    <string name="stream_notes_android14_screen">⚠️ Android 14 以上：系統限制會阻止在螢幕關閉時錄影。解決方法：(1) 在「設定 → 安全性」中啟用「黑色螢幕模式」，或 (2) 停用螢幕鎖定（不使用 PIN 碼／密碼／指紋）。兩種方法都能順暢地進行遠端錄影</string>
+    
+    <string name="cloud_account_link">連結裝置</string>
+    <string name="cloud_account_unlink">取消連結裝置</string>
+    <string name="cloud_account_connecting">連線中…</string>
+    <string name="cloud_account_linked">裝置已連結</string>
+    <string name="cloud_account_not_linked">未連結</string>
+    <string name="cloud_account_device_name_hint">輸入裝置名稱（例如：我的手機）</string>
+    <string name="cloud_account_device_name_title">為裝置命名</string>
+    <string name="cloud_account_device_name_desc">此名稱會顯示在你的 FadSec Cloud 控制面板中</string>
+    <string name="cloud_account_device_id">裝置 ID</string>
+    <string name="cloud_account_link_success">裝置連結成功！</string>
+    <string name="cloud_account_link_failed">無法連結裝置，請再試一次。</string>
+    <string name="cloud_account_unlink_confirm">確定要取消連結此裝置嗎？</string>
+    <string name="cloud_account_unlink_success">已取消連結裝置</string>
+    <string name="cloud_account_helper_text">取消連結即可與你的帳戶中斷連線。之後可以用不同的名稱重新連結。</string>
+    
+    <!-- Cloud Streaming -->
+    <string name="cloud_streaming_title">雲端串流</string>
+    <string name="cloud_streaming_status_off">僅在本機串流</string>
+    <string name="cloud_streaming_status_on">正在上傳至 FadSec Cloud</string>
+
+    <!-- E2E Stream Encryption -->
+    <string name="e2e_encryption_title">E2E 串流加密</string>
+    <string name="e2e_encryption_not_configured">尚未設定：設定後即可啟用雲端串流</string>
+    <string name="e2e_encryption_configured">已設定：片段皆經過端對端加密</string>
+    <string name="e2e_encryption_setup_title">設定 E2E 加密密碼</string>
+    <string name="e2e_encryption_setup_hint">輸入你的 FadSec ID 密碼</string>
+    <string name="e2e_encryption_setup_desc">你的 FadSec ID 密碼會用來產生串流加密金鑰。此密碼必須與你在 FadCam 控制面板觀看串流時使用的密碼相同。</string>
+    <string name="e2e_encryption_change_title">變更 E2E 加密密碼</string>
+    
+    <!-- Streaming Mode Selector -->
+    <string name="streaming_mode_title">串流目的地</string>
+    <string name="streaming_mode_local">區域網路</string>
+    <string name="streaming_mode_local_desc">串流至同一個 Wi-Fi 下的裝置</string>
+    <string name="streaming_mode_cloud_desc">透過網際網路隨處串流</string>
+    <string name="streaming_mode_cloud_featured">精選</string>
+    <string name="streaming_mode_link_required">連結裝置以啟用</string>
+    <string name="streaming_mode_helper">選擇相機的串流方式</string>
+
+    <!-- Fullscreen Preview -->
+    <string name="fullscreen_preview_enter">FadCam 預覽</string>
+    <string name="fullscreen_preview_close">關閉全螢幕</string>
+    <string name="fullscreen_preview_not_recording">請先開始錄影，才能使用全螢幕預覽</string>
+    <string name="fullscreen_focus_on">對焦：開啟</string>
+    <string name="fullscreen_focus_off">對焦：關閉</string>
+    <string name="fullscreen_camera_switch">切換鏡頭</string>
+    <string name="fullscreen_torch">手電筒</string>
+    <string name="fullscreen_focus_toggle">輕觸對焦開關</string>
+    <string name="fullscreen_label_switch">切換</string>
+    <string name="fullscreen_label_mirror">翻轉影片</string>
+    <string name="fullscreen_label_torch">手電筒</string>
+    <string name="fullscreen_label_shot">拍照</string>
+    <string name="front_video_mirror_enable">啟用前鏡頭影片翻轉</string>
+    <string name="front_video_mirror_disable">停用前鏡頭影片翻轉</string>
+    <string name="preview_dual_not_supported">僅預覽模式只適用於前／後鏡頭</string>
+    <string name="preview_enable_hint">長按以喚醒相機</string>
+    <string name="fadrec_preview_enable_hint">長按以顯示預覽</string>
+    <string name="torch_unavailable">此鏡頭無法使用手電筒</string>
+
+    <!-- Motion Lab -->
+    <string name="motion_lab_title">動態實驗室</string>
+    <string name="motion_lab_row_subtitle">適用於監視器情境的智慧事件錄影</string>
+
+    <!-- Automation - coming soon -->
+    <string name="automation_title">自動化</string>
+    <string name="automation_row_subtitle">按鍵對應、藍牙遙控器、音量鍵</string>
+    <string name="setting_volume_shutter_title">音量鍵快門</string>
+    <string name="setting_volume_shutter_summary">在首頁分頁中，音量鍵可作為相機快門</string>
+    <string name="setting_volume_shutter_footer">在首頁分頁中，音量鍵會變成快門：\n• 輕觸：拍照\n• 輕觸兩下：切換鏡頭\n• 長按：開始或停止錄影\n\n藍牙遙控快門同樣適用，會觸發相同的動作。按鍵在 FadCam 首頁分頁開啟時才有作用；未來版本將讓任何按鍵都能觸發 FadCam 的 Intent，即使在背景中也可以。\n\n目前請使用 MacroDroid 對應 FadCam 的捷徑，可在「設定 → 捷徑與小工具」中找到。</string>
+
+    <!-- Thermal Guardian - coming soon -->
+    <string name="thermal_guardian_title">溫度守護</string>
+    <string name="thermal_guardian_row_subtitle">自動調整錄影以避免過熱</string>
+
+    <!-- Audio Vision - coming soon -->
+    <string name="audio_vision_title">聲音感應</string>
+    <string name="audio_vision_row_subtitle">偵測到聲音時開始錄影</string>
+
+    <!-- Scheduled Recording - coming soon -->
+    <string name="scheduled_recording_title">排程錄影</string>
+    <string name="scheduled_recording_row_subtitle">在設定的時間自動開始及停止錄影</string>
+
+    <!-- Profiles - coming soon -->
+    <string name="profiles_title">設定檔</string>
+    <string name="profiles_row_subtitle">即時儲存及載入錄影預設組合</string>
+
+    <!-- Tutorials - coming soon -->
+    <string name="tutorials_title">教學影片</string>
+    <string name="tutorials_subtitle">我們計劃製作簡短的教學，涵蓋從基礎到進階技巧的所有內容。訂閱並開啟小鈴鐺，影片上線時就會通知你！</string>
+    <string name="tutorials_youtube_cta">在 YouTube 上訂閱</string>
+    <string name="badge_soon">即將推出</string>
+    <string name="tutorial_getting_started">入門指南</string>
+    <string name="tutorial_advanced_features">進階功能</string>
+    <string name="tutorial_body_cam_setup">密錄器設定</string>
+    <string name="tutorial_dashcam_setup">行車記錄器設定</string>
+
+    <!-- iOS Promo -->
+    <string name="fadcam_for_ios_title">FadCam iOS 版</string>
+    <string name="ios_promo_title">FadCam 現已登上 iOS！</string>
+    <string name="ios_promo_subtitle">你喜愛的隱私優先相機 App，現在也能在 iPhone 上使用</string>
+
+    <!-- Trash section in Settings -->
+    <string name="trash_settings_title">垃圾桶</string>
+    <string name="trash_settings_subtitle">復原已刪除的錄影檔與檔案</string>
+    <string name="trash_settings_info">此功能其實早已存在，只是隱藏在首頁頂端列的 FadCam 標誌長按操作中。我們將它移到這裡，讓你更容易找到。</string>
+    <string name="trash_settings_hide_button">隱藏此區塊</string>
+    <string name="trash_settings_hide_dialog_title">要隱藏垃圾桶區塊嗎？</string>
+    <string name="trash_settings_hide_dialog_message">垃圾桶區塊將從設定中消失。若要恢復，請長按首頁頂端列的 FadCam 標誌開啟垃圾桶，然後在其中開啟「在設定中顯示」。</string>
+    <string name="trash_settings_hide_dialog_confirm">隱藏</string>
+
+    <!-- Trash: Show in Settings toggle -->
+    <string name="trash_show_in_settings_title">在設定中顯示</string>
+    <string name="trash_show_in_settings_desc">在設定頁面新增垃圾桶項目，方便快速存取</string>
+
+    <string name="motion_lab_enable_sensor">啟用動態感應器</string>
+    <string name="motion_lab_status_enabled">運作中（僅在需要時錄影）</string>
+    <string name="motion_lab_status_disabled">已停用</string>
+    <string name="motion_lab_trigger_mode">觸發模式</string>
+    <string name="motion_lab_trigger_mode_helper">選擇觸發錄影的條件。若不確定，請保留「任何動態」。</string>
+    <string name="motion_lab_trigger_any_motion">任何動態</string>
+    <string name="motion_lab_trigger_any_motion_desc">偵測到移動時即開始，就像一般的監視器動態感應鏡頭。</string>
+    <string name="motion_lab_trigger_person_confirmed">確認為人物</string>
+    <string name="motion_lab_trigger_person_confirmed_desc">僅在移動看起來像人時才開始。有助於減少電扇或陰影造成的誤報。</string>
+    <string name="motion_lab_sensitivity">靈敏度</string>
+    <string name="motion_lab_sensitivity_hint">可以把它想成動態的「聽力」旋鈕。數值越高，越能反應細微的移動（例如畫面邊緣的手）；數值越低，則會忽略微小的移動。大多數房間保留預設值 80 即可。</string>
+    <string name="motion_lab_analysis_fps">分析 FPS</string>
+    <string name="motion_lab_analysis_helper">動態偵測器每秒分析畫面的次數。數值越高，對快速移動反應越快，但會更耗電，也可能讓手機發熱。預設為 10 fps。在較慢的手機上，數值過高可能導致預覽卡頓；建議從 5–10 開始。</string>
+    <string name="motion_lab_debounce">防彈跳</string>
+    <string name="motion_lab_debounce_hint">開始錄影前的短暫確認延遲。可以想成稍等一下，確認移動是真的。數值越低開始越快，數值越高越能避免誤觸發。大多數房間保持約 220 ms 即可。</string>
+    <string name="motion_lab_post_roll">後錄</string>
+    <string name="motion_lab_post_roll_hint">移動停止後繼續錄影的時間。例如：有人離開房間時，會持續錄影，避免結尾被截斷。大多數房間保持約 10 秒即可。</string>
+    <string name="motion_lab_analysis_resolution">分析解析度</string>
+    <string name="motion_lab_analysis_resolution_480_hint">CPU 負載最輕。可捕捉近距離的大幅移動；遠處細節較粗略。</string>
+    <string name="motion_lab_analysis_resolution_720_hint">平衡（預設）。在維持即時分析的同時，提供更多遠處細節。</string>
+    <string name="motion_lab_analysis_resolution_1080_hint">細節最精細，適合小型或遠距離的目標。CPU 負載最高；在較慢的裝置上可能降低分析頻率。</string>
+    <string name="motion_lab_analysis_resolution_hint">動態偵測器所分析畫面的解析度。系統一律分析相機的完整視野，只會改變取樣網格。720p 能以較高的分析頻率涵蓋所有畫面；1080p 取樣細節更精細，但頻率較低。OpenCV 文件將約 300–600 px 視為即時 MOG2 背景相減的實用處理範圍，因此這兩種設定都已高於標準。</string>
+    <string name="motion_lab_pre_roll">預錄</string>
+    <string name="motion_lab_pre_roll_hint">嘗試納入觸發前幾秒的畫面。例如：有人突然出現時，預錄可保留進入前一刻的畫面。大多數房間保持約 2 秒即可。</string>
+    <string name="motion_lab_set_value_row_title">設定數值</string>
+    <string name="motion_lab_set_value_row_subtitle">目前數值：%1$d</string>
+    <string name="motion_lab_auto_torch">偵測到動態時自動開啟手電筒</string>
+    <string name="motion_lab_auto_torch_helper">因動態開始錄影時開啟手電筒，錄影暫停時關閉。適合在昏暗的房間使用。</string>
+    <string name="motion_lab_debug_title">即時動態監看</string>
+    <string name="motion_lab_debug_state_placeholder">狀態：-</string>
+    <string name="motion_lab_debug_score_placeholder">分數 原始／平滑：-</string>
+    <string name="motion_lab_debug_threshold_placeholder">門檻 開始／停止：-</string>
+    <string name="motion_lab_debug_action_placeholder">上次動作：-</string>
+    <string name="motion_lab_debug_person_placeholder">人物：-</string>
+    <string name="motion_lab_debug_metrics_placeholder">Area/Strong/Mean/BG/Max/Global：-</string>
+    <string name="motion_lab_debug_frame">動態偵測示意圖</string>
+    <string name="motion_lab_ai_interval">偵測間隔</string>
+    <string name="digital_forensics_slow_device_notice">這支手機的 GPU 每次偵測約需 %1$d 秒，速度太慢，無法分析每一個畫面。證據仍會被記錄，只是取樣頻率較低，因此事件可能在開始幾秒後才被擷取。將動態實驗室的分析解析度調降為 720p，並使用「任何動態」觸發，可讓手機保持流暢。</string>
+    <string name="motion_lab_ai_interval_hint">辨識物體與人物的頻率。「自動」會依這支手機實測的速度調整。固定數值則會完全依照設定使用，並立即生效。</string>
+    <string name="motion_lab_ai_interval_auto">自動</string>
+    <string name="motion_lab_debug_copy_snapshot">複製監看快照</string>
+    <string name="motion_lab_debug_copy_done">已複製動態快照</string>
+    <string name="motion_lab_debug_no_snapshot">目前還沒有可用的動態快照。</string>
+    <string name="motion_lab_debug_score_value">分數 原始／平滑：%1$.3f / %2$.3f</string>
+    <string name="motion_lab_debug_threshold_value">門檻 開始／停止：%1$.3f / %2$.3f</string>
+    <string name="motion_lab_debug_person_value">偵測到：%1$s（%2$.3f）• 人物：%3$s（%4$.3f）</string>
+    <string name="motion_lab_debug_metrics_value">Area %1$.3f，Strong %2$.3f，Mean %3$.3f，BG %4$.3f，Max %5$.3f，Global %6$s</string>
+    <string name="motion_lab_info_cd">動態實驗室資訊</string>
+    <string name="motion_lab_info_title">動態自動錄影</string>
+    <string name="motion_lab_info_body">這是 FadCam 的「動態自動錄影」功能。\n\n簡單來說，運作方式如下：\n- 相機保持啟用，並在裝置端即時分析畫面。\n- 裝置端的機器學習模型與動態邏輯會偵測移動。\n- 偵測到有效動態時，開始／繼續錄影。\n- 只要動態持續，錄影就會持續。\n- 動態停止後，「後錄」會依你選擇的額外秒數繼續錄影。\n- 接著錄影暫停，等待下一次動態事件。\n\n錄影暫停時，App 仍會在記憶體中分析畫面，但在再次偵測到動態之前，不會寫入新的影片資料。\n\n使用方式（適用大多數使用者）：\n- 所有選項保留預設值。\n- 在此畫面開啟動態感應器。\n- 前往首頁分頁，照常開始錄影。\n- 動態自動錄影就會自動運作。\n\n遠距離簡易測試：\n- 在此畫面開啟「偵測到動態時自動開啟手電筒」。\n- 從首頁分頁開始錄影。\n- 將手機斜放在桌上或架子上，對著房間。\n- 離開房間，再走進來。\n- 手電筒亮起，可讓你從遠處立即知道已開始錄影。\n- 動態停止後，錄影會依你選擇的「後錄」時間繼續。\n\n提示：此功能會持續運作，因此將進階數值設得非常高可能會增加發熱，長期下來也可能影響裝置健康。長時間使用時，除非有特殊理由，否則請保留預設值。</string>
+    <string name="motion_lab_footer">只有在需要特殊行為時才自訂上方的控制項。對大多數情況來說，預設值是最安全、最可靠的選擇。</string>
+
+    <!-- Lab sidebar – Hide Thumbnails -->
+    <string name="lab_hide_thumbnails_title">機密模式</string>
+    <string name="lab_section_about">關於</string>
+
+    <!-- Home sidebar branding -->
+    <string name="home_sidebar_discord_sub">加入社群</string>
+    <string name="follow_on_x">在 X 上追蹤</string>
+    <string name="follow_on_x_sub">FadSec Lab 的最新消息與更新</string>
+    <string name="whats_new_discord">加入我們的 Discord 社群</string>
+
+    <!-- Privacy Black Mode Settings -->
+    <string name="privacy_black_mode_title">隱私黑色螢幕</string>
+    <string name="privacy_black_mode_helper">如果你的裝置會在背景中終止 App，可以使用此功能讓 App 保持在前景執行。\n\n畫面會覆蓋一層黑色螢幕，看起來就像螢幕已關閉，但錄影仍會繼續。\n\n輕觸首頁分頁頂端標題列中的 FadCam 圖示即可啟用。</string>
+    <string name="privacy_black_mode_enable_title">啟用隱私黑色模式</string>
+    <string name="privacy_black_mode_enabled_toast">隱私模式已啟用</string>
+    <string name="privacy_black_mode_disabled_toast">隱私模式已停用</string>
+    <string name="privacy_black_gestures_title">結束方式</string>
+    <string name="privacy_black_gestures_helper">選擇可用來結束隱私黑色模式的手勢。\n\n注意：請至少保留一種結束方式，以免無法退出！</string>
+    <string name="privacy_black_gesture_swipe">向上滑動以結束</string>
+    <string name="privacy_black_gesture_triple">輕觸三下以結束</string>
+    <string name="privacy_black_gesture_long">長按以結束</string>
+    <string name="privacy_black_min_one_method">必須至少保留一種結束方式。</string>
+    <string name="privacy_black_enable_needed_hint">請先在安全性設定中啟用隱私黑色螢幕</string>
+
+    <!-- Watch (Wear OS) UI strings -->
+    <string name="watch_status_recording">● 錄影中</string>
+    <string name="watch_status_paused">⏸ 已暫停</string>
+    <string name="watch_audio_toggle_desc">切換錄音</string>
+    <string name="watch_hamburger_desc">開啟選單</string>
+    <string name="watch_video_menu_desc">影片選項</string>
+    <string name="watch_storage_desc">儲存空間</string>
+    <string name="watch_back_desc">返回</string>
+    <string name="watch_remote_title">遠端</string>
+    <string name="watch_remote_stream_on">串流中</string>
+    <string name="watch_remote_stream_off">輕觸以串流</string>
+    <string name="watch_settings_title">設定</string>
+    <string name="watch_settings_audio">音訊</string>
+    <string name="watch_settings_video">影片</string>
+    <string name="watch_settings_security">安全性</string>
+    <string name="watch_records_title">錄影檔</string>
+    <string name="watch_records_empty">尚無錄影檔</string>
+    <string name="watch_audio_on">麥克風開啟</string>
+    <string name="watch_audio_muted">已靜音</string>
+    <string name="watch_resume_label">繼續</string>
+    <string name="watch_pause_desc">暫停或繼續錄影</string>
+    <string name="watch_fullscreen_label">檢視</string>
+    <string name="watch_fullscreen_desc">全螢幕</string>
+    <string name="watch_fadshot_label">拍照</string>
+    <string name="watch_fadshot_desc">拍攝相片</string>
+    <string name="watch_trash_title">最近刪除</string>
+    <string name="watch_trash_empty">沒有已刪除的項目</string>
+    <string name="watch_trash_delete_all">全部刪除</string>
+    <string name="watch_trash_delete_one">永久刪除</string>
+    <string name="video_moved_to_trash">影片已移至垃圾桶</string>
+    <string name="watch_fullscreen_not_recording">未在錄影</string>
+
+    <!-- Screen Recording Settings (FadRec) -->
+    <string name="screen_rec_settings_title">螢幕錄影</string>
+    <string name="screen_rec_settings_subtitle">品質、音訊與輸出設定</string>
+    <string name="screen_rec_resolution">解析度</string>
+    <string name="screen_rec_framerate">影格率</string>
+    <string name="note_screen_codec">選擇螢幕錄影編碼器\n（預設：%1$s）\n提示：H.265（HEVC）在相同品質下檔案更小。若此裝置沒有可用的 HEVC 編碼器，FadCam 會自動改用 H.264 錄影。</string>
+    <string name="screen_rec_bitrate">位元率</string>
+    <string name="screen_rec_orientation">方向</string>
+    <string name="screen_rec_bitrate_mode_manual">手動（CBR）</string>
+    <string name="screen_rec_bitrate_helper">VBR 會依內容複雜度調整，CBR 則使用固定的目標位元率。</string>
+    <string name="screen_rec_bitrate_low_hint">數值較低可節省儲存空間</string>
+    <string name="screen_rec_bitrate_high_hint">數值較高可提升品質</string>
+    <string name="screen_rec_orientation_portrait">直向</string>
+    <string name="screen_rec_orientation_landscape">橫向</string>
+    <!-- Auto follows the phone's position at the moment the recording starts. -->
+    <string name="screen_rec_orientation_auto">自動</string>
+    <string name="screen_rec_orientation_auto_value">自動（%1$s）</string>
+
+
+    <!-- Extended Watermark Features -->
+    <string name="watermark_speed_title">速度（km/h）</string>
+    <string name="watermark_speed_off">關閉</string>
+    <string name="watermark_speed_on">開啟：使用 GPS 衛星資料計算速度</string>
+    <string name="watermark_altitude_title">海拔（m）</string>
+    <string name="watermark_altitude_off">關閉</string>
+    <string name="watermark_altitude_on">開啟：使用 GPS 衛星取得海拔</string>
+    <string name="watermark_accuracy_title">GPS 精確度（m）</string>
+    <string name="watermark_accuracy_off">關閉</string>
+    <string name="watermark_accuracy_on">開啟：GPS 衛星的水平精確度</string>
+    <string name="watermark_compass_title">指南針方向</string>
+    <string name="watermark_compass_off">關閉</string>
+    <string name="watermark_compass_on_sensor">開啟：使用裝置的指南針感應器取得方向</string>
+    <string name="watermark_compass_no_sensor">沒有指南針感應器：僅能依 GPS 移動判斷方向（移動時才有效）</string>
+    <string name="watermark_noise_title">噪音音量（dB）</string>
+    <string name="watermark_noise_off">關閉</string>
+    <string name="watermark_noise_on">開啟：使用麥克風測量環境音量</string>
+    <string name="watermark_weather_title">天氣</string>
+    <string name="watermark_weather_off">關閉</string>
+    <string name="watermark_weather_on">開啟：來自 Open-Meteo API 的天氣資訊（需要網際網路）</string>
+    <string name="watermark_network_warning_title">網路警告</string>
+    <string name="watermark_network_warning_message">此功能需要發出網路請求，可能會被追蹤。若你需要完全匿名，請停用此功能。要繼續嗎？</string>
+    <string name="watermark_network_warning_enable">啟用</string>
+    <string name="watermark_audio_permission_required">需要麥克風權限才能監測噪音</string>
+    <string name="watermark_gps_disabled_warning">⚠ GPS 已關閉：請開啟裝置定位，此功能才能運作</string>
+    <string name="watermark_gps_disabled_banner_message">在開啟裝置定位之前，與位置相關的浮水印功能將不會顯示</string>
+    <string name="watermark_day_title">星期</string>
+    <string name="watermark_timezone_title">時區</string>
+    <string name="watermark_timezone_off">關閉</string>
+    <string name="watermark_timezone_on_gmt">開啟：在浮水印中顯示 GMT 時差</string>
+    <string name="watermark_timezone_format_title">時區格式</string>
+    <string name="watermark_timezone_format_gmt_only">僅 GMT 時差</string>
+    <string name="watermark_timezone_format_gmt_name">GMT 時差 + 名稱</string>
+    <string name="audio_device_type_external">外接麥克風</string>
+
+    <!-- Mini Apps Section -->
+    <string name="mini_apps_title">迷你 App</string>
+    <string name="mini_app_coming_soon">即將推出</string>
+    <string name="mini_app_coming_soon_desc">此功能將於未來推出</string>
+    <string name="sidebar_see_all_mini_apps">查看所有迷你 App</string>
+    <string name="sidebar_see_all_mini_apps_desc">開啟設定中完整的迷你 App 區塊</string>
+    <string name="desc_mini_apps_edit">編輯迷你 App</string>
+    <string name="mini_apps_customize_title">自訂迷你 App</string>
+    <string name="mini_apps_show_count">在側邊欄顯示</string>
+    <string name="mini_apps_show_count_desc">首頁側邊欄中顯示的 App</string>
+    <string name="mini_apps_hidden">已隱藏</string>
+    <string name="desc_mini_apps_count_minus">減少迷你 App 數量</string>
+    <string name="desc_mini_apps_count_plus">增加迷你 App 數量</string>
+    <string name="desc_mini_apps_move_up">上移</string>
+    <string name="desc_mini_apps_move_down">下移</string>
+    <string name="desc_mini_apps_drag">拖曳以重新排序</string>
+    <string name="mini_apps_reorder_footer">按住把手並拖曳即可重新排序。使用 −/+ 選擇首頁側邊欄要顯示幾個 App。變更會立即生效。</string>
+
+    <!-- Torch Tool -->
+    <string name="mini_app_torch_title">手電筒</string>
+    <string name="mini_app_torch_desc">具備閃爍模式的 LED 手電筒</string>
+    <string name="mini_app_torch_patterns_title">閃爍模式</string>
+    <string name="torch_pattern_steady">恆亮</string>
+    <string name="torch_pattern_strobe">頻閃</string>
+    <string name="torch_status_on">開啟</string>
+    <string name="torch_status_off">關閉</string>
+    <string name="torch_tap_to_enable">輕觸以開啟</string>
+    <string name="torch_screen_light_label">螢幕補光</string>
+    <string name="torch_screen_light_desc">全螢幕白色覆蓋層</string>
+
+    <!-- Compass Tool -->
+    <string name="mini_app_compass_title">指南針</string>
+    <string name="mini_app_compass_desc">具備方位顯示與導航功能的數位指南針</string>
+    <string name="mini_app_compass_feature_bearing">即時方位（0-360°）</string>
+    <string name="mini_app_compass_feature_cardinal">基本方位（北、南、東、西）</string>
+    <string name="mini_app_compass_feature_mag_true">磁北與真北</string>
+
+    <!-- Sound Meter Tool -->
+    <string name="mini_app_sound_meter_title">分貝計</string>
+    <string name="mini_app_sound_meter_desc">以分貝（dB）偵測環境噪音音量</string>
+    <string name="mini_app_sound_meter_feature_realtime">即時 dB 測量</string>
+    <string name="mini_app_sound_meter_feature_peak">噪音峰值偵測</string>
+    <string name="mini_app_sound_meter_feature_avg">平均噪音音量</string>
+
+    <!-- Device Sensor Dashboard Tool -->
+    <string name="mini_app_sensor_dashboard_title">感應器面板</string>
+    <string name="mini_app_sensor_dashboard_desc">檢視加速度計、陀螺儀與感應器資料</string>
+    <string name="mini_app_sensor_dashboard_feature_accel">加速度計（X、Y、Z）</string>
+    <string name="mini_app_sensor_dashboard_feature_gyro">陀螺儀（X、Y、Z）</string>
+    <string name="mini_app_sensor_dashboard_feature_mag">磁力計讀數</string>
+
+    <!-- Generic Buttons -->
+    <string name="button_close">關閉</string>
+    <string name="button_copy">複製</string>
+    <string name="button_scan_again">重新掃描</string>
+    <string name="button_torch">手電筒</string>
+    <string name="button_gallery">瀏覽圖庫</string>
+    <string name="button_share">分享</string>
+    <string name="qr_result_scanned_label">已掃描</string>
+    <string name="qr_info_banner_text">掃描的條碼會自動儲存至錄影檔分頁</string>
+
+    <!-- Pattern Descriptions -->
+    <string name="pattern_steady_desc">持續恆亮，用於一般手電筒照明</string>
+    <string name="pattern_strobe_desc">快速開關閃爍，用於緊急求救訊號</string>
+    <string name="pattern_sos_desc">SOS 摩斯電碼模式：3 短 + 3 長 + 3 短閃</string>
+
+    <!-- Torch Auto-off Timer -->
+    <string name="torch_timer_label">自動關閉計時器</string>
+    <string name="torch_timer_desc">手電筒會在設定的時間後自動關閉</string>
+    <string name="torch_timer_off">關閉</string>
+    <string name="torch_timer_picker_helper">計時器只會在手電筒開啟時開始計時</string>
+    <string name="torch_timer_cancel">取消計時器</string>
+    <string name="torch_timer_30s">30 秒</string>
+    <string name="torch_timer_1m">1 分鐘</string>
+    <string name="torch_timer_2m">2 分鐘</string>
+    <string name="torch_timer_5m">5 分鐘</string>
+    <string name="torch_timer_10m">10 分鐘</string>
+    <string name="torch_timer_15m">15 分鐘</string>
+    <string name="torch_timer_30m">30 分鐘</string>
+    <string name="torch_timer_1h">1 小時</string>
+
+    <!-- Torch Custom Timer -->
+    <string name="torch_timer_custom_title">設定自訂計時器</string>
+    <string name="torch_timer_custom_unit_helper">選擇時間單位</string>
+    <string name="torch_timer_custom_hint">輸入時間長度</string>
+    <string name="torch_timer_custom_minutes_example">例如：輸入 5 代表 5 分鐘</string>
+    <string name="torch_timer_custom_hours_example">例如：輸入 2 代表 2 小時</string>
+    <string name="torch_timer_custom_apply">套用</string>
+    <string name="torch_timer_custom_error_positive">時間長度必須大於 0</string>
+    <string name="torch_timer_custom_error_invalid">無效的數字</string>
+    <string name="torch_timer_custom_duration">自訂時間長度</string>
+    <string name="torch_custom_unit_seconds">秒</string>
+    <string name="torch_custom_unit_minutes">分鐘</string>
+    <string name="torch_custom_unit_hours">小時</string>
+
+    <!-- Torch Notification -->
+    <string name="torch_notification_channel_name">手電筒已開啟</string>
+    <string name="torch_notification_channel_desc">手電筒開啟時顯示的通知</string>
+    <string name="torch_notification_title">手電筒已開啟</string>
+    <string name="torch_notification_text">輕觸以關閉</string>
+
+
+    <string name="watermark_utm_title">UTM 座標</string>
+    <string name="watermark_utm_off">關閉</string>
+    <string name="watermark_utm_on">開啟：通用橫麥卡托方格座標</string>
+    <string name="watermark_utm_helper">UTM 將地球劃分為 60 個區帶，並將經緯度轉換為以公尺為單位的東距與北距。軍方、測量人員與地形圖都使用它來進行精確的方格定位。\n\n讀法：&quot;Zone 42N — 372,684m E, 3,512,334m N&quot; = 北半球第 42 區，東距（東西向）372,684 公尺，北距（南北向）3,512,334 公尺。</string>
+    <string name="mini_app_speedometer_title">速度計</string>
+    <string name="mini_app_speedometer_desc">使用 GPS 追蹤速度的即時汽車速度計</string>
+    <string name="mini_app_clinometer_title">傾斜儀</string>
+    <string name="mini_app_clinometer_desc">使用陀螺儀測量角度與坡度</string>
+    <string name="mini_app_qr_scanner_title">QR 掃描器</string>
+    <string name="mini_app_qr_scanner_desc">即時掃描 QR 碼與條碼</string>
+    <string name="qr_scanner_hint">將相機對準 QR 碼或條碼</string>
+    <string name="qr_scanner_camera_permission_required">需要相機權限</string>
+    <string name="qr_scanner_copied">已複製到剪貼簿</string>
+    <string name="qr_scanner_could_not_load">無法載入圖片</string>
+    <string name="qr_scanner_no_barcode">圖片中找不到條碼</string>
+    <string name="qr_scanner_failed_process">無法處理圖片</string>
+    <string name="mini_app_pedometer_title">計步器</string>
+    <string name="mini_app_pedometer_desc">使用內建步數感應器計算步數</string>
+    <string name="mini_app_metal_detector_title">金屬探測器</string>
+    <string name="mini_app_metal_detector_desc">使用磁力計偵測金屬物體</string>
+    <string name="mini_app_parking_marker_title">停車位置標記</string>
+    <string name="mini_app_parking_marker_desc">儲存停車位置，並以 GPS 箭頭導航回去</string>
+    <string name="mini_app_qr_generator_title">QR 產生器</string>
+    <string name="mini_app_qr_generator_desc">從文字、網址與聯絡人建立 QR 碼</string>
+
+    <!-- Mini Apps Info Sheet -->
+    <string name="mini_apps_planned_shortcuts_title">規劃中：捷徑與自動化</string>
+    <string name="mini_apps_planned_shortcuts_desc">主畫面捷徑，無需先開啟 FadCam 即可立即使用任何迷你 App。\n\n支援以 Intent 為基礎的自動化（Tasker、MacroDroid 等），能以程式方式觸發迷你 App，讓你在自動化流程中使用 QR 掃描、手電筒等功能。</string>
+
+    <!-- Lab Tab -->
+    <string name="export_center">匯出中心</string>
+
+    <!-- Remote Tab -->
+    <string name="remote_server_status">伺服器狀態</string>
+
+    <!-- Remote Bottom Sheets -->
+    <string name="remote_server_endpoints">伺服器端點</string>
+    <string name="remote_get_requests">GET 請求</string>
+    <string name="remote_post_requests">POST 請求</string>
+    <string name="remote_server_root">伺服器根目錄</string>
+    <string name="remote_live_stream">即時串流</string>
+    <string name="remote_status_api">狀態 API</string>
+    <string name="remote_init_segment">初始化片段</string>
+    <string name="remote_torch_toggle">手電筒開關</string>
+    <string name="remote_post_requests_remote_control">POST 請求（遠端控制）</string>
+    <string name="remote_network_health">網路狀況</string>
+    <string name="remote_status">狀態</string>
+    <string name="remote_excellent">極佳</string>
+    <string name="remote_test_now">立即測試</string>
+    <string name="remote_speed_metrics">速度指標</string>
+    <string name="remote_download">下載</string>
+    <string name="remote_upload">上傳</string>
+    <string name="remote_signal_strength">訊號強度</string>
+    <string name="remote_latency_ping">延遲（Ping）</string>
+    <string name="remote_connected_clients">已連線的用戶端</string>
+    <string name="remote_client_data_usage">用戶端資料用量</string>
+    <string name="remote_total_served">總傳輸量</string>
+    <string name="remote_active_clients">使用中的用戶端</string>
+    <string name="remote_per_client_breakdown">各用戶端明細</string>
+    <string name="remote_no_clients">沒有已連線的用戶端</string>
+    <string name="remote_battery_info">電池資訊</string>
+    <string name="remote_current_level">目前電量</string>
+    <string name="remote_battery_consumed">已耗用電量（串流）</string>
+    <string name="remote_charging_status">充電狀態</string>
+    <string name="remote_not_charging">未充電</string>
+    <string name="remote_low_battery_threshold">低電量警告門檻</string>
+    <string name="remote_set">設定</string>
+    <string name="remote_device_battery_capacity">裝置電池容量</string>
+    <string name="remote_save">儲存</string>
+    <string name="remote_estimates_for_device">你裝置的預估值：</string>
+    <string name="remote_uptime_details">運作時間詳細資料</string>
+    <string name="remote_server_uptime">伺服器運作時間</string>
+    <string name="remote_session_started_at">工作階段開始時間</string>
+    <string name="remote_video_segments">影片片段（Fragments）</string>
+    <string name="remote_buffered">已緩衝</string>
+    <string name="remote_buffer_size">緩衝區大小</string>
+    <string name="remote_sequence_range">序列範圍</string>
+    <string name="remote_oldest">最舊</string>
+    <string name="remote_latest">最新</string>
+    <string name="remote_what_are_segments">什麼是片段？</string>
+    <string name="remote_stream_orientation">串流方向</string>
+    <string name="remote_choose_orientation">選擇僅用於串流的方向</string>
+    <string name="remote_portrait">直向</string>
+    <string name="remote_vertical_orientation">垂直方向（9:16）</string>
+    <string name="remote_landscape">橫向</string>
+    <string name="remote_horizontal_orientation">水平方向（16:9）</string>
+    <string name="remote_auto_default">自動（預設）</string>
+    <string name="remote_follow_recording_orientation">依照 App 的錄影方向</string>
+    <string name="remote_quality_low">低</string>
+    <string name="remote_quality_medium">中</string>
+    <string name="remote_quality_high">高</string>
+    <string name="remote_event_logs">事件記錄</string>
+    <string name="remote_client_events">用戶端事件</string>
+    <string name="remote_layers">圖層</string>
+    <string name="remote_access_endpoints_desc">透過這些 HTTP 端點存取你的串流伺服器</string>
+    <string name="remote_control_via_api_desc">透過 API 呼叫遠端控制 FadCam</string>
+    <string name="remote_buffered_segments_desc">已緩衝、可供串流的片段</string>
+    <string name="remote_battery_low_warning">⚠️ 電量不足：請盡快接上充電器</string>
+    <string name="remote_enter_percentage_hint">輸入百分比</string>
+    <string name="remote_enter_mah_hint">輸入 mAh（1000-10000）</string>
+
+    <!-- Sidebar Home -->
+    <string name="sidebar_profiles">設定檔</string>
+    <string name="sidebar_profiles_desc">即時儲存及載入錄影預設組合</string>
+    <string name="sidebar_update_available">有可用的更新</string>
+    <string name="sidebar_stable_release">穩定版</string>
+    <string name="sidebar_beta_release">Beta 版</string>
+
+    <string name="update_maybe_later">稍後再說</string>
+    <string name="update_beta_title">有可用的 Beta 版更新</string>
+    <string name="update_beta_desc">FadCam Beta 版是獨立的 App，可與穩定版並存安裝，不會干擾你的穩定版 App 或其資料。\n\n安裝 Beta 版，搶先測試尚未推出至穩定版的新功能。</string>
+    <string name="update_get_beta">取得 Beta 版</string>
+
+    <!-- Mini Apps Info Sheet -->
+    <string name="mini_apps_about_title">關於迷你 App</string>
+    <string name="mini_apps_current_tools">目前的工具</string>
+    <string name="mini_apps_qr_scanner_reference">QR 掃描器參考</string>
+    <!-- Screen Recording -->
+    <string name="screen_recording_title">螢幕錄影</string>
+    <string name="qs_tile_fadrec_subtitle">錄製螢幕</string>
+    <string name="qs_tile_fadrec_recording">錄影中</string>
+    <string name="qs_tile_fadrec_paused">已暫停</string>
+    <string name="screen_recording_notif_title">FadRec - 螢幕錄影</string>
+    <string name="screen_recording_saved">螢幕錄影已儲存</string>
+    <string name="screen_recording_tap_to_view">輕觸即可查看錄影</string>
+    <string name="notification_action_stop">停止</string>
+
+    <!-- FadMic -->
+    <string name="fadmic_coming_soon">FadMic（麥克風錄音）即將推出！</string>
+
+
+    <!-- Remote Recording Mode -->
+    <string name="remote_recording_mode">錄影模式</string>
+    <string name="remote_mode_stream_only">僅串流</string>
+    <string name="remote_mode_stream_only_desc">串流但不儲存到儲存空間</string>
+    <string name="remote_mode_stream_save">串流並儲存</string>
+    <string name="remote_mode_stream_save_desc">串流並將錄影儲存到儲存空間</string>
+    <string name="remote_not_started">尚未開始</string>
+    <string name="remote_uptime_seconds_label">秒</string>
+
+    <!-- Battery Info Sheet -->
+    <string name="battery_threshold_desc">電量降至此百分比或以下時，將顯示警告</string>
+    <string name="battery_capacity_desc">請查看裝置說明書或設定以取得確切容量。這會調整電池續航估算。</string>
+    <string name="battery_charging">充電中</string>
+    <string name="battery_discharging">放電中</string>
+    <string name="battery_rate_per_hour">速率：每小時約 %.1f%%</string>
+    <string name="battery_hours_remaining">剩餘約 %.1f 小時</string>
+    <string name="battery_hours_plus_remaining">剩餘 %d 小時以上</string>
+    <string name="battery_unable_to_calculate">無法計算</string>
+    <string name="battery_unable_to_parse">無法解析電池資訊</string>
+    <string name="battery_enter_percentage">請輸入百分比</string>
+    <string name="battery_percentage_range">百分比必須介於 5 到 100 之間</string>
+    <string name="battery_invalid_number">無效的數字</string>
+    <string name="battery_enter_mah">請輸入電池容量（mAh）</string>
+    <string name="battery_mah_range">容量必須介於 1000 到 10000 mAh 之間</string>
+    <string name="battery_threshold_set">電池警告門檻已設為 %d%%</string>
+    <string name="battery_failed_threshold">無法設定門檻：%s</string>
+    <string name="battery_capacity_set">電池容量已設為 %d mAh</string>
+    <string name="battery_failed_capacity">無法設定容量：%s</string>
+    <string name="battery_current_threshold">目前門檻：%d%%</string>
+    <string name="battery_current_capacity">目前容量：%d mAh</string>
+    <string name="battery_estimate_per_hour">\u2022 每小時耗電：約 %.1f%%</string>
+    <string name="battery_estimate_at_100">\u2022 電量 100%% 時：約 %.1f 小時</string>
+
+    <!-- Home screen camera info -->
+    <string name="home_orientation_auto_value">自動（%1$s）</string>
+    <string name="home_orientation_portrait">直向</string>
+    <string name="home_orientation_portrait_inverted">直向（倒置）</string>
+    <string name="home_orientation_landscape">橫向</string>
+    <string name="home_orientation_landscape_inverted">橫向（倒置）</string>
+
+    <!-- HTTP methods -->
+
+    <!-- Appearance Settings -->
+    <string name="settings_appearance_title">外觀</string>
+    <string name="setting_theme">主題</string>
+    <string name="setting_language">語言</string>
+    <string name="setting_app_icon">應用程式圖示</string>
+    <string name="setting_splash_screen">啟動畫面</string>
+    <string name="setting_tab_transition_speed">分頁切換速度</string>
+    <string name="helper_tab_transition_speed">切換分頁時淡入淡出的持續時間。選擇「關閉」可立即切換。</string>
+    <string name="tab_transition_off">關閉（立即）</string>
+    <string name="tab_transition_fast">快</string>
+    <string name="tab_transition_normal">一般（預設）</string>
+    <string name="tab_transition_slow">慢</string>
+    <string name="tab_transition_very_slow">非常慢</string>
+    <string name="splash_screen_dialog_title">選擇啟動畫面</string>
+    <string name="splash_screen_helper">選擇 FadCam 啟動時顯示的畫面。</string>
+    <string name="splash_style_avatar_desc">清醒的頭像入睡後，畫面進入首頁</string>
+    <string name="splash_style_flag">FadSec Lab 旗幟</string>
+    <string name="splash_style_flag_desc">經典旗幟啟動畫面</string>
+
+    <!-- Audio Settings -->
+    <string name="setting_enabled">已啟用</string>
+    <string name="setting_disabled">已停用</string>
+    <string name="setting_no_mic_headphones">（無麥克風耳機）</string>
+
+    <!-- Settings titles -->
+    <string name="settings_behavior_title">行為</string>
+    <string name="settings_onboarding_title">新手導覽</string>
+    <string name="settings_auto_update_check">自動檢查更新</string>
+    <string name="settings_location_privacy_title">位置與隱私</string>
+    <string name="settings_embed_location_metadata">嵌入位置中繼資料</string>
+
+    <!-- Settings values -->
+    <string name="setting_off">關閉</string>
+    <string name="setting_portrait">直向</string>
+    <string name="setting_microphone">麥克風</string>
+    <string name="setting_coordinates_only">僅座標</string>
+
+    <!-- About fragment -->
+    <string name="about_update_failed">無法檢查更新，請稍後再試。</string>
+    <string name="about_beta_available">\n\nBeta 版 v%s 已推出</string>
+    <string name="about_dialog_error">錯誤</string>
+    <string name="about_get_beta">取得 Beta 版</string>
+    <string name="about_fadcam_feedback">FadCam 意見回饋</string>
+
+    <!-- Video split sizes -->
+    <string name="video_split_enabled_format">已啟用（%s）</string>
+    <string name="video_split_size_custom_format">自訂（%d MB）</string>
+    <string name="video_split_change_format">變更分割大小（目前：%s）</string>
+    <string name="video_split_custom_title">自訂分割大小（MB）</string>
+
+    <!-- Screen recording values -->
+
+    <!-- Settings home tabs -->
+    <string name="settings_tab_all">全部</string>
+
+    <!-- Watermark preview labels -->
+    <string name="settings_location_update_interval_5s">5.0 秒</string>
+
+    <!-- Annotation toolbar -->
+    <string name="annotation_by_fadsec_lab">由 FadSec Lab 提供</string>
+    <string name="annotation_quick_access">快速存取</string>
+    <string name="annotation_annotate">標註</string>
+    <string name="annotation_enable_tools">啟用工具</string>
+    <string name="annotation_canvas">畫布</string>
+    <string name="annotation_toggle_visibility">切換顯示</string>
+    <string name="annotation_project">專案</string>
+    <string name="annotation_untitled_project">未命名專案</string>
+    <string name="annotation_tap_to_add_desc">輕觸以新增說明</string>
+    <string name="annotation_manage_projects">管理專案</string>
+    <string name="annotation_delete_all">全部刪除</string>
+    <string name="annotation_tools_label">工具</string>
+    <string name="annotation_select">選取</string>
+    <string name="annotation_pen">畫筆</string>
+    <string name="annotation_erase">橡皮擦</string>
+    <string name="annotation_text">文字</string>
+    <string name="annotation_shape">形狀</string>
+    <string name="annotation_colors">顏色</string>
+    <string name="annotation_stroke_size">筆觸大小</string>
+    <string name="annotation_board">背景板</string>
+    <string name="annotation_board_none">無</string>
+    <string name="annotation_board_black">黑色</string>
+    <string name="annotation_board_white">白色</string>
+
+    <!-- Shape picker dialog -->
+    <string name="shape_picker_title">📐 新增形狀</string>
+    <string name="shape_picker_choose_shape">選擇形狀</string>
+    <string name="shape_picker_rectangle">矩形</string>
+    <string name="shape_picker_circle">圓形</string>
+    <string name="shape_picker_arrow">箭頭</string>
+    <string name="shape_picker_triangle">三角形</string>
+    <string name="shape_picker_star">星形</string>
+    <string name="shape_picker_line">直線</string>
+    <string name="shape_picker_fill_shape">填滿形狀</string>
+    <string name="shape_picker_color">🎨 形狀顏色</string>
+    <string name="shape_picker_tip">💡 提示：選取後，在畫布上拖曳即可建立形狀</string>
+    <string name="shape_picker_got_it">知道了！</string>
+
+    <!-- Text editor dialog -->
+    <string name="text_editor_title">✏️ 新增文字</string>
+    <string name="text_editor_content_label">文字內容</string>
+    <string name="text_editor_hint">在此輸入文字…</string>
+    <string name="text_editor_font_size">📏 字型大小</string>
+    <string name="text_editor_style">🎨 文字樣式</string>
+    <string name="text_editor_color">🎨 文字顏色</string>
+    <string name="text_editor_cancel">取消</string>
+    <string name="text_editor_add_text">✓ 新增文字</string>
+
+    <!-- Annotation Service -->
+    <string name="annotation_disable">停用標註</string>
+    <string name="annotation_disable_desc">停用後即可正常使用螢幕</string>
+    <string name="annotation_enable">啟用標註</string>
+    <string name="annotation_hide_canvas">隱藏畫布</string>
+    <string name="annotation_hide_canvas_desc">隱藏所有繪圖（釘選的圖層仍會保留）</string>
+    <string name="annotation_delete_all_title">要刪除所有專案嗎？</string>
+    <string name="annotation_delete_all_btn">全部刪除</string>
+    <string name="annotation_all_deleted">已刪除所有專案</string>
+    <string name="annotation_layer_locked">圖層已鎖定</string>
+    <string name="annotation_my_projects">我的專案</string>
+    <string name="annotation_pick_color">選擇顏色</string>
+    <string name="annotation_shape_added">📐 已新增形狀！</string>
+
+    <!-- Content descriptions -->
+    <string name="desc_align_center">置中對齊</string>
+    <string name="desc_align_left">靠左對齊</string>
+    <string name="desc_align_right">靠右對齊</string>
+    <string name="desc_autofocus_toggle">切換自動對焦</string>
+    <string name="desc_available_space">可用空間進度</string>
+    <string name="desc_battery_used">電池用量進度</string>
+    <string name="desc_bold">粗體</string>
+    <string name="desc_close">關閉</string>
+    <string name="desc_copy_ip">複製 IP</string>
+    <string name="desc_copy_url">複製網址</string>
+    <string name="desc_decrease">減少</string>
+    <string name="desc_delete_text">刪除文字</string>
+    <string name="desc_done">完成</string>
+    <string name="desc_exposure_compensation">曝光補償</string>
+    <string name="desc_fadrec_logo">FadRec 標誌</string>
+    <string name="desc_fast_forward">快轉 5 秒</string>
+    <string name="desc_increase">增加</string>
+    <string name="desc_italic">斜體</string>
+    <string name="desc_memory_used">記憶體用量進度</string>
+    <string name="desc_mini_apps_info">迷你 App 資訊</string>
+    <string name="desc_open_settings">開啟設定</string>
+    <string name="desc_open_video_stats">開啟影片統計資料</string>
+    <string name="desc_reset">重設</string>
+    <string name="desc_reset_zoom">重設縮放</string>
+    <string name="desc_rewind">倒轉 5 秒</string>
+    <string name="desc_storage_used">儲存空間用量進度</string>
+    <string name="desc_text_background">文字背景</string>
+    <string name="desc_time_left_icon">剩餘時間圖示</string>
+    <string name="desc_video_options">影片選項</string>
+    <string name="desc_video_thumbnail">影片縮圖</string>
+    <string name="desc_zoom_ratio">縮放比例</string>
+
+
+    <!-- ScreenRecordingService -->
+    <string name="screen_rec_failed">錄影失敗：%s</string>
+    <string name="screen_rec_permission_required">需要螢幕錄影權限</string>
+    <string name="screen_rec_dir_error">建立螢幕錄影資料夾時發生錯誤</string>
+
+
+    <!-- RecordsFragment -->
+    <string name="records_processing">處理中…</string>
+    <string name="records_export_failed">匯出失敗</string>
+
+    <!-- TrashFragment -->
+    <string name="trash_cannot_open">無法開啟檔案</string>
+    <string name="trash_file_not_found">在垃圾桶中找不到檔案</string>
+
+    <!-- MainActivity -->
+    <string name="press_back_again_exit">再按一次返回鍵即可結束</string>
+
+    <!-- NetworkHealthBottomSheet -->
+    <string name="network_testing">測試中…</string>
+    <string name="network_test_now">立即測試</string>
+    <string name="network_not_tested">尚未測試</string>
+    <string name="network_unknown">未知</string>
+
+    <!-- ClientDataBottomSheet -->
+    <string name="client_cloud_viewers">雲端觀看者</string>
+    <string name="client_active_clients">使用中的用戶端</string>
+    <string name="client_no_clients">沒有已連線的用戶端</string>
+
+    <!-- ScanInfoBottomSheet -->
+    <string name="scan_info_title">掃描資訊</string>
+    <string name="scan_copied_clipboard">已複製到剪貼簿</string>
+    <string name="scan_copy_metadata">將掃描中繼資料複製到剪貼簿</string>
+    <string name="scan_value_copied">已複製數值</string>
+
+    <!-- UpdateAvailableBottomSheet -->
+
+    <!-- ClientEventLogsBottomSheet -->
+    <string name="events_title">%s 的事件</string>
+    <string name="events_no_events">沒有記錄到任何事件</string>
+
+    <!-- Additional ScreenRecordingService strings -->
+    <string name="screen_rec_permission_error">權限錯誤：%s</string>
+    <string name="screen_rec_mediaprojection_error">MediaProjection 錯誤：%s</string>
+    <string name="screen_rec_cannot_write_custom">無法寫入自訂資料夾</string>
+    <string name="screen_rec_failed_create_custom">無法在自訂位置建立檔案</string>
+
+    <!-- RecordsAdapter -->
+    <string name="records_error_video_info">顯示影片資訊時發生錯誤。</string>
+    <string name="records_cannot_open_editor">無法開啟編輯器</string>
+    <string name="records_cannot_share">無法分享影片：%s</string>
+    <string name="records_cannot_open_video">無法開啟影片：%s</string>
+
+    <!-- RecordsFragment -->
+    <string name="records_export_label">匯出</string>
+    <string name="records_export_custom_label">自訂匯出</string>
+    <string name="records_merge_label">合併</string>
+    <string name="records_batch_operation">批次操作</string>
+    <string name="records_error_opening_media">開啟媒體時發生錯誤</string>
+    <string name="records_no_videos_delete">沒有可刪除的影片。</string>
+    <string name="records_no_videos_trash">沒有可移至垃圾桶的影片。</string>
+
+    <!-- TrashFragment -->
+    <string name="trash_cannot_access_dir">無法存取垃圾桶資料夾。</string>
+    <string name="trash_error_opening">開啟檔案時發生錯誤。</string>
+
+    <!-- ForensicsExportCenterFragment / RecordsDeletionService -->
+    <string name="export_destination_none">未指定匯出目的地</string>
+    <string name="generic_delete_failed">刪除失敗</string>
+    <string name="generic_save_failed">儲存失敗</string>
+
+    <!-- Forensics -->
+    <string name="forensics_export_failed">匯出失敗</string>
+
+    <!-- RecordingService error toasts -->
+    <string name="toast_preview_only_front_back">即時預覽僅適用於前/後鏡頭</string>
+    <string name="toast_camera_permission_denied">服務的相機權限遭拒</string>
+    <string name="toast_camera_not_responding">相機服務沒有回應，請再試一次。</string>
+    <string name="toast_camera_not_found">找不到所選的相機</string>
+    <string name="toast_camera_unavailable">相機多次無法使用（原因：%s），正在停止。</string>
+    <string name="toast_camera_access_error">相機存取錯誤：%s</string>
+    <string name="toast_invalid_camera_config">相機設定無效。</string>
+    <string name="toast_unexpected_camera_error">發生未預期的相機錯誤。</string>
+    <string name="toast_failed_camera_details">無法存取相機詳細資料。</string>
+    <string name="toast_invalid_camera_setup">相機設定無效。</string>
+    <string name="toast_critical_camera_error">相機系統發生嚴重錯誤。</string>
+    <string name="toast_processing_error">處理錄影時發生錯誤</string>
+    <string name="toast_notification_permission">需要通知權限</string>
+    <string name="toast_create_recording_dir_error">建立錄影資料夾時發生錯誤</string>
+    <string name="toast_create_storage_dir_error">建立內部儲存空間資料夾時發生錯誤</string>
+    <string name="toast_permissions_required">錄影需要相關權限</string>
+    <string name="toast_failed_open_file">無法開啟檔案以寫入</string>
+    <string name="toast_cannot_write_custom_dir">無法寫入所選的自訂資料夾</string>
+    <string name="toast_failed_create_file">無法建立檔案以寫入</string>
+    <string name="fadcam_full_title">FadCam 進階使用者</string>
+    <string name="fadcam_full_subtitle">遠端控制、動態偵測錄影、鑑識分析等更多功能。試試完整版。</string>
+
+    <!-- Cross-promotion between the two editions. Each build advertises the OTHER one:
+         the full app points at Lite, and Lite points at the full app. -->
+    <string name="lite_promo_header">FadCam 的小弟</string>
+    <string name="lite_promo_subtitle">輕巧版 FadCam，適合日常錄影。免費、無廣告。</string>
+
+
+
+    <string name="fadcam_pro_owned_subtitle">此應用程式已解鎖。以下是目前啟用的功能，以及其他方案額外提供的內容。</string>
+    <string name="fadcam_pro_owned_note">感謝你支持本專案。有問題或遇到狀況？隨時在 Discord 上聯絡我們。</string>
+
+    <string name="fadcam_pro_offer_after_beta">一次付費，包含未來所有更新。</string>
+
+    <string name="fadcam_pro_price_note">三款應用程式 · 終身更新</string>
+    <string name="fadcam_pro_feature_notes_desc">將 FadCam 藏在普通的記事應用程式後面。</string>
+    <string name="fadcam_pro_feature_calc_desc">將 FadCam 藏在可正常使用的計算機後面。</string>
+    <string name="fadcam_pro_feature_weather_desc">將 FadCam 藏在天氣應用程式後面。</string>
+
+    <!-- ═══════════ FadCam Pro screen ═══════════ -->
+    <string name="pro_screen_claim_title">第一名的背景錄影應用程式</string>
+    <string name="pro_screen_claim_body">採用 FadCam 獨家 Hybrid MP4 處理流程，專為 Android 打造，即使遇到當機、電池耗盡或突然關機，錄影也能播放到最後一秒。</string>
+    <string name="pro_screen_scroll_hint">捲動查看更多</string>
+    <string name="pro_screen_scroll_top">捲動至頂端</string>
+    <string name="pro_screen_navigation">探索 Pro</string>
+    <string name="pro_screen_navigation_owned">你的 Pro</string>
+    <string name="pro_screen_purchase">解鎖 Pro 套組</string>
+    <string name="pro_screen_purchase_caption">開啟 FadSec Lab 商店</string>
+    <string name="pro_screen_bundle">三款私密應用程式。\n永久屬於你。</string>
+    <string name="pro_showcase_label">PRO 套組</string>
+    <string name="pro_showcase_supporting">三款應用程式各自安裝，享終身更新。</string>
+    <string name="pro_showcase_meta">各自安裝 · 終身更新</string>
+    <string name="pro_showcase_swipe_unlock">向上滑動即可解鎖</string>
+    <string name="pro_showcase_chip_installs">三款獨立應用程式</string>
+    <string name="pro_showcase_chip_updates">包含終身更新</string>
+    <string name="pro_showcase_chip_entry">偽裝的應用程式介面</string>
+    <string name="pro_showcase_soon">即將推出</string>
+    <string name="pro_showcase_privacy_mark">隱私至上的設計</string>
+    <string name="pro_showcase_hint">解鎖並探索這些應用程式。</string>
+    <string name="app_usage_since_install">你已使用 FadCam %1$s</string>
+    <string name="app_usage_since_install_title">FadCam 使用時間</string>
+
+    <string name="app_age_a_while">一段時間</string>
+    <!-- Bare age units. Used by the Roman-Pashto special case and as the default fallback;
+         every other locale is formatted by ICU at runtime. -->
+    <plurals name="app_age_year">
+        <item quantity="other">%1$d 年</item>
+    </plurals>
+    <plurals name="app_age_month">
+        <item quantity="other">%1$d 個月</item>
+    </plurals>
+    <plurals name="app_age_day">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="app_age_hour">
+        <item quantity="other">%1$d 小時</item>
+    </plurals>
+    <plurals name="app_age_minute">
+        <item quantity="other">%1$d 分鐘</item>
+    </plurals>
+    <string name="app_usage_installed_on">安裝日期</string>
+    <string name="app_usage_updated_on">上次更新日期</string>
+    <string name="pro_showcase_notes_hint">輸入文字以新增記事</string>
+    <string name="pro_showcase_weather_row1">濕度</string>
+    <string name="pro_showcase_weather_row2">風速</string>
+    <string name="pro_showcase_restart">重新啟動</string>
+    <string name="pro_showcase_access_title">相機與麥克風</string>
+    <string name="pro_showcase_access_body">在此預覽中，天氣應用程式正在使用你的相機和麥克風。這是 FadCam 低調通知的產品示範，實際上並不會錄下任何內容。</string>
+    <string name="pro_showcase_access_ok">知道了</string>
+    <string name="pro_showcase_shutting_down">正在關機…</string>
+    <string name="pro_showcase_starting">正在啟動</string>
+    <string name="pro_showcase_power_menu_title">要重新啟動裝置嗎？</string>
+    <string name="pro_showcase_power_menu_body">這會重新啟動預覽裝置。</string>
+    <string name="pro_showcase_power_menu_cancel">取消</string>
+    <string name="pro_showcase_recents_hint">輕觸即可重新開啟</string>
+    <string name="pro_showcase_recents_empty">沒有最近使用的應用程式</string>
+    <string name="pro_showcase_expand_desc">以全螢幕開啟手機</string>
+    <string name="pro_showcase_collapse_desc">結束全螢幕</string>
+    <string name="pro_showcase_weather_line">晴朗 · 24°</string>
+    <string name="pro_showcase_notif_now">現在</string>
+    <string name="pro_showcase_phone_desc">FadSec Lab 裝置模型。螢幕上顯示三款 Pro 應用程式。左右拖曳即可旋轉手機。</string>
+    <string name="pro_screen_notes">記事</string>
+    <string name="pro_screen_calculator">計算機</string>
+    <string name="pro_screen_weather">天氣</string>
+    <string name="pro_screen_compare">查看包含的內容</string>
+    <string name="pro_screen_compare_owned">你的 Pro 功能</string>
+    <string name="pro_screen_compare_hint">滑動以比較各版本</string>
+    <string name="pro_screen_features">功能</string>
+    <string name="pro_screen_free">免費</string>
+    <string name="pro_screen_active">已啟用</string>
+    <string name="pro_screen_owned_title">%1$s 已啟用</string>
+    <string name="pro_screen_owned_subtitle">此版本已包含</string>
+    <string name="pro_screen_owned_status">%1$s · 已在此應用程式中啟用</string>
+    <string name="pro_screen_price_terms">一次性購買</string>
+    <string name="pro_screen_price_detail">3 款私密 Pro 應用程式 · 終身更新</string>
+    <string name="pro_screen_privacy_title">今天、明天、永遠都重視隱私。</string>
+    <string name="pro_screen_privacy_body">我們相信每個人都應該享有隱私。因此 FadCam 沒有廣告、追蹤器，也不收集資料，我們甚至不會自動收集當機報告。\n\n我們 100%% 開放原始碼，你可以親自檢視應用程式的運作方式。基本的隱私功能永遠不會被鎖在付費牆後面。</string>
+    <string name="pro_screen_why_pro_title">那為什麼要 Pro？</string>
+    <string name="pro_screen_why_pro_body">FadCam 免費版已經包含許多其他應用程式需要付費的功能。我們相信實用的軟體不該以犧牲你的隱私為代價。\n\n如果你覺得 FadCam 很有價值並想支持我們，Pro 能讓你在回饋的同時獲得更多：在 FadCam 免費版的所有功能之外，還有三款獨立的私密應用程式、搶先更新及其他額外內容。\n\n你的支持也能幫助 FadSec Lab 繼續打造開放原始碼、隱私優先的應用程式與解決方案。</string>
+    <string name="pro_screen_support_title">其他支持方式</string>
+    <string name="pro_screen_support_body">對 Pro 沒興趣？你仍然可以透過 Patreon 或加密貨幣捐款支持 FadCam。每一份貢獻都能幫助我們打造更多免費的開放原始碼軟體。</string>
+    <string name="pro_screen_patreon_desc">單次捐款或每月會員。</string>
+    <string name="pro_screen_crypto_title">加密貨幣捐款</string>
+    <string name="pro_screen_crypto_desc">請透過 Discord 或電子郵件與我們聯絡。</string>
+    <string name="pro_screen_stay_connected_title">保持聯繫</string>
+    <string name="pro_screen_stay_connected_body">有問題、意見回饋，或只是想打聲招呼？我們很樂意聽到你的聲音。</string>
+    <string name="pro_screen_link_email">電子郵件</string>
+    <string name="pro_screen_support_email_subject">FadCam 支援諮詢</string>
+    <string name="pro_screen_everything">所有免費功能</string>
+    <string name="pro_screen_everything_desc">包含免費版的所有功能。</string>
+    <string name="pro_screen_notes_feature">記事應用程式</string>
+    <string name="pro_screen_notes_desc">外觀像記事應用程式的獨立應用程式。</string>
+    <string name="pro_screen_calc_feature">計算機應用程式</string>
+    <string name="pro_screen_calc_desc">外觀像計算機的獨立應用程式。</string>
+    <string name="pro_screen_weather_feature">天氣應用程式</string>
+    <string name="pro_screen_weather_desc">外觀像天氣應用程式的獨立應用程式。</string>
+    <string name="pro_screen_notification">通知圖示</string>
+    <string name="pro_screen_notification_desc">為錄影通知選擇不同的圖示。</string>
+    <string name="pro_screen_updates">搶先更新</string>
+    <string name="pro_screen_updates_desc">比其他人提早約 60 天取得新版本。</string>
+    <string name="pro_screen_direct_support">開發者支援</string>
+    <string name="pro_screen_direct_support_desc">在 Discord 上取得開發者的協助。</string>
+    <string name="pro_screen_no_ads">無廣告或追蹤</string>
+    <string name="pro_screen_no_ads_desc">沒有廣告、沒有追蹤、不收集當機記錄。</string>
+    <string name="pro_screen_no_nags">沒有升級提醒</string>
+    <string name="pro_screen_no_nags_desc">不會每週提醒你升級至 Pro。</string>
+    <string name="pro_screen_fan_feature">你熱愛隱私</string>
+    <string name="pro_screen_fan_desc">你相信開放原始碼、隱私優先的應用程式與解決方案的未來。</string>
+    <string name="pro_screen_custom_icon">自訂應用程式圖示</string>
+    <string name="pro_screen_custom_icon_desc">選擇你自己的應用程式圖示。</string>
+    <string name="pro_screen_custom_name">自訂應用程式名稱</string>
+    <string name="pro_screen_custom_name_desc">為應用程式取你自己的名稱。</string>
+    <string name="pro_screen_cloud">FadDrive 同步</string>
+    <string name="pro_screen_cloud_desc">將錄影安全地備份到我們的加密雲端。</string>
+    <string name="pro_screen_included">已包含</string>
+    <string name="pro_screen_not_included">未包含</string>
+    <string name="pro_screen_coming_soon_status">即將推出</string>
+    <string name="pro_screen_soon_legend">Pro+ 和 Lab 方案即將推出。</string>
+    <string name="pro_screen_link_error">無法開啟連結。請確認有可用的瀏覽器，然後再試一次。</string>
+
+    <!-- Weekly Pro reminder (free builds only; Pro suppresses it permanently). -->
+    <string name="pro_reminder_button_continue">繼續</string>
+    <string name="pro_reminder_button_countdown">%1$d 秒後繼續</string>
+    <string name="pro_reminder_back_toast_1">想得美，「繼續」就在那裡。</string>
+    <string name="pro_reminder_back_toast_2">劇情大逆轉：返回鍵不是出口。</string>
+    <string name="pro_reminder_back_toast_3">差點就逃掉了。點一下「繼續」就好。</string>
+    <string name="pro_reminder_after_title">升級到 Pro，我就永遠不再打擾你了。</string>
+    <plurals name="pro_reminder_after_body">
+        <item quantity="other">我 %1$d 天後會再回來。好好享受這段清靜吧。</item>
+    </plurals>
+
+    <!-- Military-dossier framing for the reminder cards. -->
+    <string name="pro_dossier_header">FADSEC LAB // 內部機密檔案</string>
+    <string name="pro_dossier_got_it">知道了</string>
+
+    <string name="pro_reminder_intro_title">在 Pro 開始搞戲劇化之前</string>
+    <string name="pro_reminder_intro_subtitle">你已使用 FadCam %1$s。來看看 Pro 能提供什麼。</string>
+    <string name="pro_reminder_title_1">我們有段過去</string>
+    <string name="pro_reminder_subtitle_1">和 FadCam 相處了 %1$s，你卻還沒見過 Pro。</string>
+    <string name="pro_reminder_title_2">Pro 開始吃醋了</string>
+    <string name="pro_reminder_subtitle_2">你已使用 FadCam %1$s。Pro 開始覺得被冷落了。</string>
+    <string name="pro_reminder_title_3">猜猜誰回來了</string>
+    <string name="pro_reminder_subtitle_3">和 FadCam 相處了 %1$s。我回來提醒你 Pro 的事了。</string>
+    <string name="pro_reminder_title_4">這已經是我們的固定行程了</string>
+    <string name="pro_reminder_subtitle_4">和 FadCam 相處了 %1$s。Pro 也想要一點關注。</string>
+    <string name="pro_reminder_title_5">請裝作很驚訝</string>
+    <string name="pro_reminder_subtitle_5">已經 %1$s 了，我又來了。這次帶了 Pro。</string>
+    <string name="pro_reminder_title_6">下週同一時間見？</string>
+    <string name="pro_reminder_subtitle_6">已經 %1$s 了。Pro 向你問好。再一次。</string>
+
+    <string name="pro_reminder_notification_channel_name">Pro 提醒</string>
+    <string name="pro_reminder_notification_channel_description">關於 FadCam Pro 的每週提醒。Pro 版不會顯示。</string>
+    <string name="pro_reminder_notification_title_1">Pro 覺得被冷落了</string>
+    <string name="pro_reminder_notification_body_1">我們已經相處了 %1$s。Pro 想跟你打聲招呼。</string>
+    <string name="pro_reminder_notification_title_2">打擾一下下</string>
+    <string name="pro_reminder_notification_body_2">別擔心，不是急事。Pro 只是想打個招呼。</string>
+    <string name="pro_reminder_notification_title_3">Pro 加入了聊天室</string>
+    <string name="pro_reminder_notification_body_3">已經 %1$s 了。要不要快速看一下？</string>
+    <string name="pro_reminder_notification_title_4">猜猜誰回來了</string>
+    <string name="pro_reminder_notification_body_4">又是我。Pro 保證很快就好。</string>
+    <!-- Material Icons ligatures for comparison rows (do not translate). -->
+
+    <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
+    <string name="onboarding_mascot_greeting_casual">嗨！</string>
+    <plurals name="open_source_licenses_library_count">
+        <item quantity="other">%1$d 個程式庫</item>
+    </plurals>
+    <string name="records_display_group_title">顯示</string>
+    <string name="watermark_preview_funny">真的假的？:( \n    ＞﹏＜</string>
+    <string name="support_on_patreon">在 Patreon 上支持</string>
+    <string name="patreon_content_desc">在 Patreon 上支持</string>
+    <string name="patreon_description">說明將在程式碼中設定。</string>
+    <string name="patreon_footer_text">FadSec Lab 用    打造於   </string>
+
+    <!-- Downloadable assets manager (Full only).
+         Tone: state what a thing is and does. No feature list, no repeated explanation. -->
+    <string name="assets_title">可下載的資源</string>
+    <string name="assets_section_engines">可用</string>
+    <string name="assets_section_about">這些內容的來源</string>
+
+    <!-- Row subtitle: "5.1.0 · 11.9 MB · Apache-2.0" -->
+    <string name="assets_row_meta">%1$s \u00b7 %2$s \u00b7 %3$s</string>
+    <string name="assets_ready">已安裝</string>
+    <string name="assets_in_apk">已包含在應用程式中</string>
+    <string name="assets_download">下載</string>
+    <string name="assets_repair">重新下載</string>
+    <string name="assets_retry">重試</string>
+    <string name="assets_installing">正在安裝\u2026</string>
+    <string name="assets_import">從檔案安裝</string>
+    <!-- Separator between the download and local-file actions, which are alternatives. -->
+    <string name="assets_or">或</string>
+    <string name="assets_remove">移除</string>
+
+    <!-- Total line: "Using 88.4 MB" -->
+    <string name="assets_total">使用了 %1$s MB 儲存空間</string>
+    <string name="assets_total_none">未使用任何儲存空間</string>
+
+
+    <!-- Download progress and outcome -->
+    <string name="assets_toast_started">正在下載 %1$s</string>
+    <string name="assets_toast_offline">沒有網路連線。請連線後再試一次，或從儲存空間安裝檔案。</string>
+
+    <!-- Import -->
+    <string name="assets_import_installed">%1$s 已安裝並通過驗證</string>
+    <string name="assets_import_no_match">此檔案不是這個版本所需的檔案之一。請確認你使用的是適用於你手機的正確檔案。</string>
+    <string name="assets_import_wrong_abi">該檔案適用於 %1$s 手機。此手機為 %2$s，因此無法執行。</string>
+    <string name="assets_import_failed">無法安裝該檔案：%1$s</string>
+    <string name="assets_import_too_large">該檔案太大，不可能是這些檔案之一。</string>
+    <string name="assets_import_unreadable">無法讀取該檔案。</string>
+    <string name="assets_import_wrong_asset">這是 %1$s 套件。你正在新增的是 %2$s。請在清單中開啟 %1$s，並在那裡使用「從檔案安裝」。</string>
+    <string name="assets_import_incomplete">這只是 %2$s 的一部分，還需要 %1$s。請一次選取它的所有檔案。</string>
+    <string name="assets_import_too_many">選取的檔案太多。請只選取此元件的檔案。</string>
+
+    <!-- Remove confirmation -->
+    <string name="assets_remove_title">要移除 %1$s 嗎？</string>
+    <string name="assets_remove_body">在你重新新增之前，以下 FadCam 功能將無法使用：%1$s。\n\n已錄製的影片不受影響。</string>
+
+    <string name="assets_banner_meta">下載 %1$s MB · %2$s · 需要網路連線</string>
+    <string name="assets_banner_manage">管理下載</string>
+    <string name="assets_banner_dismiss">暫時隱藏</string>
+    <string name="assets_banner_paused">%1$s 下載已暫停</string>
+    <string name="assets_banner_failed">%1$s 下載失敗</string>
+    <string name="assets_banner_failed_reason">%1$s 下載失敗：%2$s</string>
+    <string name="assets_banner_failed_detail">%1$s MB。請檢查網路連線並輕觸「重新下載」，或從儲存空間安裝檔案。</string>
+    <string name="assets_dismiss_title">要隱藏 %1$s 的通知嗎？</string>
+    <string name="assets_dismiss_confirm">隱藏至下次更新</string>
+    <string name="assets_dismiss_body">你隨時可以從「設定 &gt; 下載管理員」新增 %1$s。</string>
+    <string name="assets_dismiss_helper">此通知會在下次應用程式更新後再次出現。不會刪除任何內容，你的錄影也不受影響。</string>
+    <string name="assets_banner_missing">此功能需要 %1$s</string>
+    <string name="assets_banner_downloading">正在下載 %1$s \u00b7 %2$d%%</string>
+    <string name="assets_banner_damaged">%1$s 不完整，需要重新下載</string>
+    <string name="assets_banner_progress_detail">%1$s MB \u00b7 %2$s \u00b7 你可以繼續使用應用程式</string>
+    <string name="assets_banner_corrupt_detail">需重新下載 %1$s MB。磁碟上缺少部分檔案。</string>
+    <string name="assets_banner_cannot_start">無法開始下載（%1$s）。請開啟下載管理員重試。</string>
+
+    <!-- Why each surface needs the component, shown in the in-feature notice. Specific to
+         the surface: a generic "is needed for this" told the user nothing about what would
+         stop working. -->
+    <string name="assets_reason_faditor">新增前無法使用修剪、剪輯和匯出功能。你的錄影不受影響。</string>
+    <string name="assets_reason_records">合併片段和讀取影片中繼資料需要它。播放、錄影和自動修復損壞影片仍可正常運作。</string>
+    <string name="assets_reason_opencv">動態偵測需要用它比對影格。沒有它，偵測器無法分辨移動與雜訊。</string>
+    <string name="assets_reason_models">辨識人物、車輛和動物需要它。動態偵測不需要它也能運作。</string>
+    <string name="assets_reason_forensics">讀取影片中繼資料和分析證據影格需要它。沒有它仍可瀏覽時間軸。</string>
+
+    <!-- Notification channel and service -->
+    <string name="asset_download_channel_name">下載</string>
+    <string name="asset_download_channel_desc">選用元件下載時的進度</string>
+    <string name="asset_download_preparing">正在準備下載</string>
+    <string name="asset_download_in_progress">正在下載</string>
+    <string name="asset_download_verifying">正在驗證檔案</string>
+    <string name="asset_download_failed">下載失敗</string>
+    <string name="asset_download_cancel">取消</string>
+    <string name="asset_download_pause">暫停</string>
+    <string name="asset_download_resume">繼續</string>
+    <string name="asset_download_paused">已暫停 \u00b7 輕觸「繼續」以繼續下載</string>
+    <string name="asset_download_summary_many">正在下載 %1$d 個元件</string>
+    <string name="asset_download_summary_body">開啟 FadCam 以管理這些下載</string>
+    <string name="settings_section_downloads">下載管理員</string>
+    <string name="assets_subtitle">可新增或移除的引擎與模型</string>
+    <string name="assets_intro">部分 FadCam 功能需要在此新增元件後才會啟用。在你輕觸「下載」之前不會下載任何內容。所有內容皆為開放原始碼，連同建置方式發佈於 [github.com/fadsec-lab/fadcam-assets](https://github.com/fadsec-lab/fadcam-assets)。</string>
+    <string name="assets_source_row_title">原始碼與授權</string>
+    <string name="assets_source_row_subtitle">在 GitHub 上開啟</string>
+    <string name="assets_resume_hint">從中斷處繼續，不會重複下載。</string>
+    <string name="assets_cancel_hint">停止下載並捨棄已取得的內容。</string>
+    <string name="assets_import_hint">已經有檔案了？在這裡選取即可，不需要網路。如果此元件包含多個檔案，請一次全部選取。</string>
+    <string name="assets_detail_used_by">%1$s 需要此元件</string>
+    <string name="assets_detail_meta">%1$s \u00b7 %2$s \u00b7 %3$s</string>
+    <string name="assets_feature_needs_download_ffmpeg">Faditor 編輯器需要下載 ffmpeg-kit。請從「設定 > 下載管理員」新增。</string>
+    <string name="assets_detail_installed_size">在此裝置上佔用 %1$s MB</string>
+    <string name="assets_download_hint">%1$s MB。需要網路連線。</string>
+    <string name="assets_remove_hint">可釋放 %1$s MB。</string>
+
+    <!-- ===== Hardcoded-string extraction: layout values ===== -->
+    <!-- home -->
+    <string name="home_recording_paused">錄影已暫停</string>
+
+
+    <!-- tips -->
+    <string name="tip_long_press_preview">長按預覽畫面即可停用預覽。</string>
+
+    <!-- progress / loading dialogs -->
+    <string name="dialog_saving_to_gallery">正在儲存到相簿\u2026</string>
+    <string name="dialog_saving_file">正在儲存「%1$s」\u2026</string>
+    <string name="dialog_restoring_items">正在還原 %1$d 個項目\u2026</string>
+    <string name="dialog_loading_projects">正在載入專案\u2026</string>
+    <string name="dialog_checking_for_updates">正在檢查更新\u2026</string>
+
+    <!-- mini apps info sheet -->
+    <string name="mini_app_info_key_features">主要功能</string>
+    <string name="mini_app_info_stay_tuned">敬請期待更新</string>
+    <string name="mini_app_info_discord">在 Discord 上追蹤我們，取得最新消息與功能發佈資訊。</string>
+    <string name="mini_apps_info_intro">迷你 App 是 FadCam 內建的小型工具，提供實用的工具與功能，方便快速存取。</string>
+    <string name="mini_apps_info_features">\u2022 手電筒：具備自訂閃爍模式的現代化手電筒工具。\n\u2022 QR 掃描器：立即掃描 QR 碼和條碼。</string>
+    <string name="mini_apps_info_qr_details">掃描條碼時，FadCam 會自動將擷取的畫面影像及其原始資料中繼資料儲存到你的記錄中，讓你擁有永久的參考，絕不遺失掃描資訊。</string>
+
+    <string name="remote_data_served">已傳送資料量</string>
+    <string name="remote_view_event_logs">檢視事件記錄</string>
+
+    <!-- remote sheets -->
+    <string name="remote_speed_test_disclaimer">\u2139\ufe0f 速度測試使用小型檔案下載，數值可能低於實際頻寬。測試每 2 分鐘自動執行一次。</string>
+    <string name="remote_quality_capped_note">\u2139\ufe0f 串流期間，位元率和影格率會依預設組合設有上限。解析度一律依「錄影設定」而定。重新開始錄影後變更才會生效。</string>
+    <string name="remote_quality_low_desc">1 Mbps，最高 15fps\n適合連線品質極差時</string>
+    <string name="remote_quality_medium_desc">2.5 Mbps，最高 24fps\n品質均衡</string>
+    <string name="remote_quality_high_desc">5 Mbps，最高 30fps\nHD 串流（預設）</string>
+    <string name="remote_quality_ultra_desc">8 Mbps，最高 30fps\n最高品質</string>
+    <string name="remote_segments_info">區段（在 fMP4 中也稱為片段）是組成直播串流的小型影片區塊。應用程式會維護一個最近區段的環狀緩衝區，讓用戶端可以從緩衝區中的任何位置開始觀看。\n\n\u2022 每個區段 = 約 1 秒影片\n\u2022 緩衝區保留最近 15 個區段（約 15 秒）\n\u2022 用戶端透過 HLS 播放清單請求區段\n\u2022 新區段到達時會取代舊區段</string>
+
+    <!-- what\'s new -->
+    <string name="whats_new_heading">\u2728 新功能</string>
+    <string name="whats_new_intro">此版本的新功能、改進項目與錯誤修正。</string>
+    <string name="whats_new_reenable_hint">可在「設定 \u2192 顯示簡介」切換開關中重新啟用</string>
+
+    <!-- store / repo links -->
+    <string name="desc_app_store">在 App Store 下載</string>
+    <string name="desc_github_repo">在 GitHub 上取得</string>
+
+    <!-- fadrec -->
+
+    <!-- faditor -->
+    <!-- recording shortcut failures -->
+    <string name="recording_shortcut_failed_start">無法開始錄影</string>
+    <string name="recording_shortcut_failed_stop">無法停止錄影</string>
+    <!-- recording service -->
+    <string name="service_motion_unavailable">無法使用動態偵測：OpenCV 後端初始化失敗。</string>
+    <string name="service_stream_preset_invalid">串流預設組合無效，請檢查品質設定</string>
+    <string name="service_start_too_soon">請稍候再重新開始錄影</string>
+    <!-- remote e2e + client toasts -->
+    <string name="remote_password_required">密碼不得為空白</string>
+    <string name="remote_link_account_first">請先連結你的 FadSec ID 帳戶</string>
+    <string name="remote_e2e_setup_in_dashboard">請先在 FadCam 控制台設定 E2E 加密，然後重新連結此裝置</string>
+    <string name="remote_e2e_configured">E2E 加密已設定</string>
+    <string name="remote_e2e_wrong_password">密碼錯誤 \u2014 請再試一次</string>
+    <string name="remote_e2e_setup_failed">設定失敗：%1$s</string>
+    <string name="remote_autolock_set">自動鎖定逾時已設為：%1$s</string>
+    <string name="remote_device_id_copied">已複製裝置 ID</string>
+    <string name="remote_ip_copied">已複製 IP：%1$s</string>
+    <string name="remote_stream_starting">串流伺服器啟動中\u2026</string>
+    <string name="remote_stream_stopped">串流伺服器已停止</string>
+    <string name="remote_no_cloud_viewers">沒有已連線的雲端觀看者</string>
+    <string name="remote_quality_updated">品質已更新為 %1$s</string>
+    <string name="remote_quality_updated_restart">品質已更新為 %1$s。重新開始錄影後套用。</string>
+    <string name="remote_quality_already_set">品質已設為 %1$s</string>
+    <string name="remote_orientation_updated">串流方向已更新為 %1$s</string>
+    <string name="remote_orientation_already_set">方向已設為 %1$s</string>
+    <!-- home toasts / dialogs -->
+    <string name="home_recording_failed_title">錄影失敗</string>
+    <string name="home_error_copied">錯誤已複製到剪貼簿</string>
+    <string name="home_error_stop_service">停止服務時發生錯誤</string>
+    <string name="home_error_no_activity_context">錯誤：無法存取 Activity Context</string>
+    <string name="home_error_trash_container">開啟垃圾桶時發生錯誤（找不到容器）。</string>
+    <string name="home_error_trash">開啟垃圾桶時發生錯誤。</string>
+    <string name="home_preview_failed">無法啟動預覽，請再長按一次。</string>
+    <string name="home_no_torch">沒有可用的手電筒</string>
+    <string name="home_torch_set">手電筒：%1$s</string>
+    <string name="home_switching_to_camera">正在切換至%1$s鏡頭\u2026</string>
+    <string name="camera_front">前</string>
+    <string name="camera_rear">後</string>
+    <!-- fadrec -->
+    <string name="fadrec_overlay_permission_required">浮動控制項需要「顯示在其他應用程式上層」權限</string>
+    <string name="fadrec_screen_recording_unavailable">此裝置不支援螢幕錄影</string>
+    <string name="fadrec_screen_capture_intent_failed">無法建立螢幕擷取 Intent</string>
+    <string name="fadrec_screen_recording_start_failed">開始螢幕錄影時發生錯誤</string>
+    <string name="fadrec_screen_recording_permission_denied">螢幕錄影權限遭拒</string>
+    <string name="fadrec_toggle_mute_desc">切換靜音（錄影期間）</string>
+    <string name="fadrec_no_projects">找不到任何專案</string>
+
+    <!-- trash -->
+    <string name="trash_file_not_in_trash">在垃圾桶中找不到檔案。</string>
+    <string name="trash_cannot_locate_file">找不到檔案。</string>
+
+    <!-- player -->
+    <string name="player_error_no_uri">錯誤：找不到影片 URI</string>
+    <string name="player_error_playing">播放影片時發生錯誤</string>
+    <string name="player_error_no_uri_short">沒有影片 URI</string>
+    <string name="player_cannot_play_video">無法播放影片：%1$s</string>
+    <string name="player_playback_error">播放錯誤：%1$s</string>
+
+    <!-- clipboard + share -->
+    <string name="copied_to_clipboard">已複製</string>
+    <string name="video_info_copied">影片資訊已複製到剪貼簿</string>
+    <string name="clipboard_unavailable">無法存取剪貼簿</string>
+    <!-- watch / player -->
+    <string name="watch_cannot_play">無法播放：%1$s</string>
+    <string name="watch_save_failed">儲存失敗：%1$s</string>
+
+    <!-- records dock progress -->
+    <string name="records_dock_processed">已成功處理 %1$d 個項目</string>
+    <string name="records_dock_processed_skipped">已處理 %1$d 個，略過 %2$d 個</string>
+    <string name="records_dock_failed">無法處理 %1$d 個項目</string>
+    <string name="records_dock_completed">已完成：%1$d/%2$d（失敗：%3$d）</string>
+    <string name="records_dock_completed_short">已完成：%1$d，失敗：%2$d</string>
+
+    <!-- clipboard (short) -->
+    <string name="copied_endpoint">已複製：%1$s</string>
+    <!-- client details -->
+    <string name="client_label_number">用戶端 %1$d</string>
+    <string name="client_api_calls">API 呼叫：%1$d（GET：%2$d，POST：%3$d）</string>
+    <string name="client_api_calls_none">API 呼叫：0（GET：0，POST：0）</string>
+    <string name="client_api_helper">\ud83d\udce5 GET：狀態查詢  \u2022  \ud83d\udce4 POST：控制指令</string>
+
+    <!-- network health -->
+    <string name="network_last_tested">上次測試：%1$s</string>
+    <string name="network_last_tested_never">上次測試：從未</string>
+    <!-- fadrec annotation -->
+    <string name="annotation_current_project_none">目前：無</string>
+    <string name="annotation_delete_all_projects_warning">這會永久刪除「所有」專案。此動作無法復原！</string>
+    <string name="annotation_delete_project_title">要刪除專案嗎？</string>
+    <string name="annotation_project_deleted">專案已刪除</string>
+    <string name="annotation_project_delete_failed">無法刪除專案</string>
+    <string name="annotation_project_load_failed">\u274c 無法載入專案</string>
+    <string name="annotation_selection_mode_hint">\ud83d\udc46 選取模式：輕觸以選取，拖曳以移動</string>
+    <string name="annotation_draw_mode_hint">\ud83d\udd8a\ufe0f 繪圖模式</string>
+    <string name="annotation_text_added">\u270f\ufe0f 已新增文字！</string>
+    <string name="annotation_text_updated">\u270f\ufe0f 已更新文字！</string>
+    <string name="annotation_text_deleted">\ud83d\uddd1\ufe0f 已刪除文字！</string>
+    <string name="annotation_pages_reordered">頁面已重新排序</string>
+    <string name="annotation_rename_dialog_error">顯示重新命名對話框時發生錯誤</string>
+    <string name="annotation_enabled_hint">\u270f\ufe0f 標註已啟用，自由繪圖</string>
+    <string name="annotation_disabled_hint">\ud83d\udcf1 標註已停用，正常使用手機</string>
+    <string name="annotation_enable_tools_hint">啟用後即可使用標註工具</string>
+    <string name="annotation_canvas_visible">\ud83d\udc41\ufe0f 畫布已顯示</string>
+    <string name="annotation_show_canvas">顯示畫布</string>
+    <string name="annotation_pinned_layers_visible">釘選的圖層仍會顯示</string>
+    <string name="annotation_canvas_hidden_pinned">畫布已隱藏，釘選的圖層仍會顯示</string>
+    <string name="annotation_canvas_hidden_warning">\u26a0\ufe0f 畫布已隱藏！請顯示畫布或切換至釘選的圖層以繪圖</string>
+    <string name="annotation_current_project_title">目前：%1$s</string>
+    <string name="annotation_loaded_project">\u2705 已載入：%1$s</string>
+    <string name="annotation_new_project">\ud83d\udcdd 新專案：%1$s</string>
+    <string name="annotation_created">\u2728 已建立：%1$s</string>
+    <string name="annotation_deleted">\ud83d\uddd1\ufe0f 已刪除：%1$s</string>
+    <string name="annotation_reordered">\u2195\ufe0f 已重新排序：%1$s</string>
+    <string name="annotation_deleted_preserved">\ud83d\uddd1\ufe0f 已刪除：%1$s（已保留以便復原）</string>
+    <string name="mini_app_default_title">迷你 App</string>
+    <string name="mini_app_learn_more_upcoming">進一步瞭解這項即將推出的功能</string>
+    <!-- in-app web view -->
+    <string name="webview_more_options">更多選項</string>
+    <string name="webview_open_in_browser">在瀏覽器中開啟</string>
+    <string name="webview_no_browser">找不到可開啟此連結的應用程式</string>
+</resources>

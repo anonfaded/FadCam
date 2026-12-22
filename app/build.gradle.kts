@@ -551,7 +551,7 @@ android {
         // fall back to English; this just stops bundling strings they cannot reach.
         // `resourceConfigurations` was removed in AGP 8.8; `localeFilters` replaces it.
         localeFilters.addAll(listOf(
-            "en", "ar", "de", "el", "es", "et", "fr", "in", "it", "ps", "ru", "tr", "zh-rCN"
+            "en", "ar", "de", "el", "es", "et", "fr", "in", "it", "ps", "ru", "tr", "zh-rCN", "zh-rTW"
         ))
     }
 

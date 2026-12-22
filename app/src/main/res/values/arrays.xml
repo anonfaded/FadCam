@@ -11,6 +11,7 @@
     <string-array name="languages_array">
         <item>English (English) 🇬🇧</item> <!-- British flag -->
         <item>Chinese (中文) 🇨🇳</item> <!-- Chinese flag -->
+        <item>Chinese (Traditional) (繁體中文) 🇹🇼</item> <!-- Taiwan flag -->
         <item>Arabic (العربية) 🇸🇦</item> <!-- Saudi Arabian flag -->
         <item>French (Français) 🇲🇫</item> <!-- French flag -->
         <item>Turkish (Türkiye) 🇹🇷</item> <!-- Turkish flag -->
