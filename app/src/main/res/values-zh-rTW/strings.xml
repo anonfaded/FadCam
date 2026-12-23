@@ -203,6 +203,8 @@
     <string name="home_clock_display_timeonly_desc">僅顯示主要時間列</string>
     <string name="home_clock_display_english_desc">顯示時間與英文日期列</string>
     <string name="home_clock_display_islamic_desc">顯示時間與西曆及伊斯蘭曆日期列</string>
+    <string name="home_clock_color_follow_theme">跟隨主題</string>
+    <string name="home_clock_color_follow_theme_desc">使用所選主題的時鐘背景色與強調色。</string>
     <string name="home_clock_color_option">時鐘顏色</string>
     <string name="home_clock_color_option_desc">選擇時鐘卡片使用的強調色／背景色</string>
     <string name="home_clock_color_helper">從首頁調色盤中選擇時鐘卡片顏色。</string>
@@ -588,6 +590,7 @@
     <string name="rename_video_title">重新命名影片</string>
     <string name="rename_video_hint">輸入新名稱</string>
     <string name="toast_rename_name_empty">名稱不得為空白</string>
+    <string name="toast_rename_same_name">名稱未變更</string>
     <string name="toast_rename_failed">無法重新命名影片</string>
     <string name="toast_rename_success">影片已重新命名</string>
     <string name="rename_layer_title">重新命名圖層</string>
@@ -772,6 +775,7 @@
     <string name="location_watermark_switch_label">位置疊加</string>
     <string name="helper_location_overlay_short">在浮水印下方加入概略座標。</string>
     <string name="helper_theme_option">選擇主題，立即套用。</string>
+    <string name="option_selected">已選取</string>
     <string name="helper_language_option">選擇 App 語言。</string>
     <string name="watermark_disabled_message">浮水印已停用（錄影中不會出現浮水印）。</string>
     <string name="watermark_custom_text_title">自訂浮水印文字</string>
@@ -945,6 +949,31 @@
     <string name="screenshot_accessibility_service_desc">為 FadRec 捷徑擷取截圖，並儲存至 FadCam/FadShot。</string>
     <string name="shortcuts_video_category">錄影</string>
     <string name="shortcuts_picture_category">拍照</string>
+    <string name="quick_tiles_section_title">快速設定方塊</string>
+    <string name="quick_tiles_section_desc">將 FadCam 控制項加入通知欄。輕觸方塊即可新增，或自訂其名稱與圖示。</string>
+    <string name="quick_tile_video_title">錄影</string>
+    <string name="quick_tile_video_desc">從通知欄開始或停止錄影。輕觸兩下方塊即可切換鏡頭。</string>
+    <string name="quick_tile_screen_title">螢幕錄影</string>
+    <string name="quick_tile_screen_desc">從通知欄開始或停止 FadRec 螢幕錄影。</string>
+    <string name="quick_tile_add_action">新增至快速設定</string>
+    <string name="quick_tile_add_action_subtitle">顯示在通知欄中</string>
+    <string name="quick_tile_sheet_helper">Android 會在新增至快速設定前詢問你。</string>
+    <string name="quick_tile_customize_sheet_desc">為此快速設定方塊設定自訂名稱與圖示。</string>
+    <string name="quick_tile_rename_dialog_title">重新命名方塊</string>
+    <string name="quick_tile_rename_helper">提示：留空即使用預設方塊名稱。</string>
+    <string name="quick_tile_choose_icon_title">變更方塊圖示</string>
+    <string name="quick_tile_choose_icon_desc">為此快速設定方塊挑選圖示。Android 會將方塊圖示統一著色為單一顏色，因此請使用透明背景的 PNG，效果最清晰。你可以從應用程式內建的圖示集選擇，或從相簿選取圖片。</string>
+    <string name="quick_tile_customize_action_subtitle">變更副標題</string>
+    <string name="quick_tile_subtitle_dialog_title">變更方塊副標題</string>
+    <string name="quick_tile_subtitle_action_title">副標題</string>
+    <string name="quick_tile_subtitle_action_subtitle">顯示在方塊名稱下方</string>
+    <string name="quick_tile_subtitle_helper">提示：留空即可隱藏方塊上的副標題。</string>
+    <string name="quick_tile_subtitle_none">無副標題</string>
+    <string name="quick_tile_add_legacy_instructions">從螢幕頂端向下滑動兩次，輕觸「編輯」，然後將 FadCam 方塊拖曳至快速設定中。</string>
+    <string name="quick_tile_add_legacy_opened">已開啟快速設定。輕觸「編輯」，然後將 FadCam 方塊拖曳到定位。</string>
+    <string name="quick_tile_added">已將方塊新增至快速設定</string>
+    <string name="quick_tile_already_added">方塊已在快速設定中</string>
+    <string name="quick_tile_add_failed">無法新增方塊。請嘗試手動編輯快速設定。</string>
     <string name="preview_quick_actions_title">預覽快速動作</string>
     <string name="preview_quick_actions_sub">即使未在錄影，也顯示 FadShot 和全螢幕圖示。</string>
     <string name="grid_lines_title">格線</string>
@@ -1253,6 +1282,9 @@
     <string name="permissions_description">FadCam 需要幾項權限才能錄製並儲存你的影片。</string>
     <string name="grant_permissions">授予權限</string>
     <string name="permissions_note">必須授予所有權限才能繼續。</string>
+    <string name="recording_permissions_required_title">需要權限</string>
+    <string name="recording_permissions_required_message">FadCam 需要相機和麥克風存取權才能開始錄影。請開啟應用程式權限，允許「相機」和「麥克風」，然後返回再試一次。</string>
+    <string name="recording_permissions_open_settings">開啟權限設定</string>
     <string name="permissions_granted">已授予所有權限，一切就緒！</string>
 
 
@@ -1324,6 +1356,7 @@
          both simpler and honest. Position-neutral: the button sits above this note, and the
          beta sheet orders its buttons differently. -->
     <string name="update_fdroid_note">從 F-Droid 安裝的嗎？可以忽略此訊息，更新會在幾天內上架 F-Droid。從 GitHub 安裝的嗎？請使用 GitHub 按鈕開啟發行頁面並直接更新。</string>
+    <string name="update_fdroid_note_beta">從 F-Droid 安裝的嗎？可以忽略此訊息，更新會在幾天內上架 F-Droid。從 GitHub 安裝的嗎？請使用「取得 Beta 版」按鈕開啟發行頁面並直接更新。</string>
     <!-- Update variations -->
     <string name="update_variation_1">還在用 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>？真是……懷舊。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 早已掀起熱潮。該跟上了！</string>
     <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> 已經過時了。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 帶著新功能與錯誤修正準備驚豔你。升級享受更好的體驗吧！</string>
@@ -1864,6 +1897,15 @@
     <string name="fullscreen_focus_toggle">輕觸對焦開關</string>
     <string name="fullscreen_label_switch">切換</string>
     <string name="fullscreen_label_mirror">翻轉影片</string>
+    <string name="fullscreen_immersive_enter">進入沉浸式預覽</string>
+    <string name="fullscreen_immersive_exit">結束沉浸式預覽</string>
+    <string name="fullscreen_tap_to_show_controls">輕觸以顯示控制項</string>
+    <string name="fullscreen_record_badge">錄影中</string>
+    <string name="fullscreen_paused_badge">已暫停</string>
+    <string name="fullscreen_label_focus">對焦</string>
+    <string name="fullscreen_audio_unavailable">已在設定中停用錄音</string>
+    <string name="fullscreen_feature_unavailable">此相機不支援</string>
+    <string name="fullscreen_camera_details">相機設定：%1$s</string>
     <string name="fullscreen_label_torch">手電筒</string>
     <string name="fullscreen_label_shot">拍照</string>
     <string name="front_video_mirror_enable">啟用前鏡頭影片翻轉</string>
@@ -2301,6 +2343,10 @@
     <string name="sidebar_beta_release">Beta 版</string>
 
     <string name="update_maybe_later">稍後再說</string>
+    <string name="update_pro_title">FadCam Pro 更新</string>
+    <string name="update_pro_desc">FadCam Pro 有新版本可用。\n\n免費版使用者約在 60 天後才會收到穩定版更新，Pro 使用者則可立即取得更新。</string>
+    <string name="update_get_pro">取得 FadCam Pro</string>
+    <string name="update_release_destination">將在瀏覽器中開啟 GitHub 發行頁面。</string>
     <string name="update_beta_title">有可用的 Beta 版更新</string>
     <string name="update_beta_desc">FadCam Beta 版是獨立的 App，可與穩定版並存安裝，不會干擾你的穩定版 App 或其資料。\n\n安裝 Beta 版，搶先測試尚未推出至穩定版的新功能。</string>
     <string name="update_get_beta">取得 Beta 版</string>
@@ -2312,6 +2358,7 @@
     <!-- Screen Recording -->
     <string name="screen_recording_title">螢幕錄影</string>
     <string name="qs_tile_fadrec_subtitle">錄製螢幕</string>
+    <string name="qs_tile_recording_subtitle">錄製影片</string>
     <string name="qs_tile_fadrec_recording">錄影中</string>
     <string name="qs_tile_fadrec_paused">已暫停</string>
     <string name="screen_recording_notif_title">FadRec - 螢幕錄影</string>
@@ -3072,6 +3119,11 @@
     <string name="webview_more_options">更多選項</string>
     <string name="webview_open_in_browser">在瀏覽器中開啟</string>
     <string name="webview_no_browser">找不到可開啟此連結的應用程式</string>
+    <string name="universal_continue">繼續</string>
+    <string name="review_confirm_message">這會在應用程式內建瀏覽器中開啟 FadCam 意見回饋表單。</string>
+    <string name="report_confirm_message">這會在應用程式內建瀏覽器中開啟 FadCam 問題追蹤器。</string>
+    <string name="motion_lab_preview_title">即時動態預覽</string>
+    <string name="motion_lab_preview_description">動態實驗室會即時監看相機畫面，並分析每一格畫面是否有移動。預覽畫面本身不會儲存，也不會寫入影片檔案。偵測到足夠的移動時，FadCam 可自動開始錄影，並在移動停止時暫停。除非觸發條件成立，否則不會儲存任何內容。</string>
     <string name="stream_clients_label">用戶端</string>
     <string name="video_menu_info">資訊</string>
     <string name="button_info">資訊</string>
