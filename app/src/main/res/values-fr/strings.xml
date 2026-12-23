@@ -120,6 +120,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="rename_video_title">Renommer la vidéo</string>
     <string name="rename_video_hint">Entrez un nouveau nom</string>
     <string name="toast_rename_name_empty">Nom ne peut pas être vide</string>
+    <string name="toast_rename_same_name">Le nom n\'a pas changé</string>
     <string name="toast_rename_failed">Échec du renommage de la vidéo</string>
     <string name="toast_rename_success">Vidéo renommée avec succès</string>
     <string name="dialog_del_confirm">Supprimer</string>
@@ -636,6 +637,8 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
     <string name="home_clock_display_islamic_desc">Afficher l\'heure avec les lignes des calendriers anglais et islamique</string>
 
+    <string name="home_clock_color_follow_theme">Suivre le thème</string>
+    <string name="home_clock_color_follow_theme_desc">Utilise la surface et la couleur d\'accent de l\'horloge du thème sélectionné.</string>
     <string name="home_clock_color_option">Couleur de l\'horloge</string>
 
     <string name="home_clock_color_option_desc">Choisir la couleur d\'accent et d\'arrière-plan de la carte de l\'horloge</string>
@@ -1979,6 +1982,8 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
     <string name="faditor_start_project">Démarrer un nouveau projet</string>
 
+    <string name="faditor_choose_video">Choisir une vidéo</string>
+    <string name="faditor_action_subtitle">Extrayez rapidement les moments importants de vos enregistrements FadCam ou effectuez de simples montages vidéo du quotidien.</string>
     <string name="faditor_recent_projects">Projets récents</string>
 
 
@@ -2807,7 +2812,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
     <string name="battery_estimate_title">Durée de diffusion estimée restante</string>
 
-    <string name="battery_estimate_disclaimer">Basé sur un test réel : 8 heures de diffusion continue avec 61%% de batterie utilisée sur une batterie de 5000 mAh. Mettez à jour la capacité de votre appareil ci-dessous pour des estimations personnalisées.</string>
+    <string name="battery_estimate_disclaimer" formatted="false">Basé sur un test réel : 8 heures de diffusion continue avec 61%% de batterie utilisée sur une batterie de 5000 mAh. Mettez à jour la capacité de votre appareil ci-dessous pour des estimations personnalisées.</string>
 
     <string name="remote_security_title">Sécurité de la télécommande</string>
 
@@ -2925,6 +2930,16 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="fullscreen_preview_close">Fermer le plein écran</string>
 
     <string name="fullscreen_preview_not_recording">Démarrez d\'abord un enregistrement pour utiliser l\'aperçu plein écran</string>
+    <string name="fullscreen_label_mirror">Miroir</string>
+    <string name="fullscreen_immersive_enter">Ouvrir l\'aperçu immersif</string>
+    <string name="fullscreen_immersive_exit">Quitter l\'aperçu immersif</string>
+    <string name="fullscreen_tap_to_show_controls">Appuyez pour afficher les contrôles</string>
+    <string name="fullscreen_record_badge">Enregistrement</string>
+    <string name="fullscreen_paused_badge">En pause</string>
+    <string name="fullscreen_label_focus">Mise au point</string>
+    <string name="fullscreen_audio_unavailable">L\'enregistrement audio est désactivé dans les paramètres</string>
+    <string name="fullscreen_feature_unavailable">Non pris en charge par cette caméra</string>
+    <string name="fullscreen_camera_details">Réglage caméra : %1$s</string>
 <string name="front_video_mirror_enable">Activer le miroir vidéo avant</string>
 
     <string name="front_video_mirror_disable">Désactiver le miroir vidéo avant</string>
@@ -3957,6 +3972,26 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
 
 
     <string name="app_age_a_while">un moment</string>
+    <plurals name="app_age_year">
+        <item quantity="one">%1$d an</item>
+        <item quantity="other">%1$d ans</item>
+    </plurals>
+    <plurals name="app_age_month">
+        <item quantity="one">%1$d mois</item>
+        <item quantity="other">%1$d mois</item>
+    </plurals>
+    <plurals name="app_age_day">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="app_age_hour">
+        <item quantity="one">%1$d heure</item>
+        <item quantity="other">%1$d heures</item>
+    </plurals>
+    <plurals name="app_age_minute">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
     <string name="app_usage_installed_on">Installé le</string>
     <string name="app_usage_updated_on">Mis à jour le</string>
     <string name="pro_dossier_header">FADSEC LAB // DOSSIER INTERNE</string>
@@ -4167,6 +4202,10 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
     <string name="onboarding_mascot_greeting_casual">Salut !</string>
     <string name="zoom_lens_unavailable_banner">Ce téléphone n\'expose pas son appareil ultra grand-angle aux applications. Un zoom inférieur à 1.0x restera à 1.0x.</string>
+    <plurals name="open_source_licenses_library_count">
+        <item quantity="one">%1$d bibliothèque</item>
+        <item quantity="other">%1$d bibliothèques</item>
+    </plurals>
     <string name="records_display_group_title">Affichage</string>
 
     <!-- Faditor project naming / export preview -->
@@ -4372,7 +4411,7 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="maximum_recording_duration_3_minutes">3 minutes</string>
     <string name="maximum_recording_duration_4_minutes">4 minutes</string>
     <string name="watermark_disabled_message">Filigrane désactivé (aucun filigrane n\'apparaîtra dans les enregistrements).</string>
-    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="helper_app_icon_option">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Microphone</string>
     <string name="fadrec_audio_source_mic">Microphone</string>
     <string name="onboarding_microphone">Microphone</string>
@@ -4386,6 +4425,134 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="shape_picker_triangle">Triangle</string>
     <string name="remote_excellent">Excellent</string>
     <string name="home_elapsed_font_ubuntu">Ubuntu (par défaut)</string>
+    <string name="home_recording_paused">Enregistrement en pause</string>
+    <string name="tip_long_press_preview">Appui long sur l\'aperçu pour le désactiver.</string>
+    <string name="dialog_saving_to_gallery">Enregistrement dans la galerie\u2026</string>
+    <string name="dialog_saving_file">Enregistrement de \'%1$s\'\u2026</string>
+    <string name="dialog_restoring_items">Restauration de %1$d élément(s)\u2026</string>
+    <string name="dialog_loading_projects">Chargement des projets\u2026</string>
+    <string name="dialog_checking_for_updates">Vérification des mises à jour\u2026</string>
+    <string name="mini_app_info_key_features">Fonctionnalités clés</string>
+    <string name="mini_app_info_stay_tuned">Restez à l\'écoute pour les mises à jour</string>
+    <string name="mini_app_info_discord">Suivez-nous sur Discord pour les dernières actualités et le lancement de nouvelles fonctionnalités.</string>
+    <string name="mini_apps_info_intro">Les Mini Apps sont de petites applications utilitaires intégrées à FadCam qui proposent des outils et des fonctionnalités pratiques pour un accès rapide.</string>
+    <string name="mini_apps_info_features">\u2022 Lampe torche : un outil de lampe modernisé avec des motifs personnalisés.\n\u2022 Scanner QR : Scannez des codes QR et des codes-barres instantanément.</string>
+    <string name="mini_apps_info_qr_details">Lorsque vous scannez un code, FadCam enregistre automatiquement l\'image capturée ainsi que les métadonnées de ses données brutes dans vos enregistrements. Cela vous garantit une référence permanente et vous évite de perdre les informations scannées.</string>
+    <string name="remote_data_served">Données servies</string>
+    <string name="remote_view_event_logs">Voir les journaux d\'événements</string>
+    <string name="remote_speed_test_disclaimer">\u2139\ufe0f Les tests de vitesse utilisent le téléchargement de petits fichiers et peuvent afficher des valeurs inférieures à votre bande passante réelle. Les tests s\'exécutent automatiquement toutes les 2 minutes.</string>
+    <string name="remote_quality_capped_note">\u2139\ufe0f Le débit binaire et la fréquence d\'images sont plafonnés selon le préréglage pendant la diffusion. La résolution est toujours définie dans les paramètres d\'enregistrement. Redémarrez l\'enregistrement pour appliquer les modifications.</string>
+    <string name="remote_quality_low_desc">1 Mbps, max 15 fps\nAdapté aux connexions très faibles</string>
+    <string name="remote_quality_medium_desc">2,5 Mbps, max 24 fps\nQualité équilibrée</string>
+    <string name="remote_quality_high_desc">5 Mbps, max 30 fps\nStreaming HD (par défaut)</string>
+    <string name="remote_quality_ultra_desc">8 Mbps, max 30 fps\nQualité maximale</string>
+    <string name="remote_segments_info">Les segments (aussi appelés fragments en fMP4) sont de petits morceaux vidéo qui composent votre flux en direct. L\'application maintient un tampon circulaire des segments récents, permettant aux clients de commencer la lecture à n\'importe quel point du tampon.\n\n\u2022 Chaque segment = ~1 seconde de vidéo\n\u2022 Le tampon conserve les 15 derniers segments (~15 secondes)\n\u2022 Les clients demandent les segments via la playlist HLS\n\u2022 Les anciens segments sont remplacés à l\'arrivée des nouveaux</string>
+    <string name="whats_new_heading">\u2728 Quoi de neuf</string>
+    <string name="whats_new_intro">Nouvelles fonctionnalités, améliorations et corrections de bugs dans cette version.</string>
+    <string name="whats_new_reenable_hint">Réactiver dans Options \u2192 option \'Afficher l\'Introduction\'</string>
+    <string name="desc_app_store">Télécharger sur l\'App Store</string>
+    <string name="desc_github_repo">Obtenir sur GitHub</string>
+    <string name="recording_shortcut_failed_start">Échec du démarrage de l\'enregistrement</string>
+    <string name="recording_shortcut_failed_stop">Échec de l\'arrêt de l\'enregistrement</string>
+    <string name="service_motion_unavailable">Détection de mouvement indisponible : le backend OpenCV n\'a pas pu s\'initialiser.</string>
+    <string name="service_stream_preset_invalid">Préréglage de streaming invalide - vérifiez les paramètres de qualité</string>
+    <string name="service_start_too_soon">Veuillez patienter avant de relancer l\'enregistrement</string>
+    <string name="remote_password_required">Le mot de passe ne peut pas être vide</string>
+    <string name="remote_link_account_first">Liez d\'abord votre compte FadSec ID</string>
+    <string name="remote_e2e_setup_in_dashboard">Configurez d\'abord le chiffrement E2E dans le tableau de bord FadCam, puis reliez à nouveau cet appareil</string>
+    <string name="remote_e2e_configured">Chiffrement E2E configuré</string>
+    <string name="remote_e2e_wrong_password">Mot de passe incorrect \u2014 veuillez réessayer</string>
+    <string name="remote_e2e_setup_failed">Échec de la configuration : %1$s</string>
+    <string name="remote_autolock_set">Délai de verrouillage automatique défini sur : %1$s</string>
+    <string name="remote_device_id_copied">ID de l\'appareil copié</string>
+    <string name="remote_ip_copied">IP copiée : %1$s</string>
+    <string name="remote_stream_starting">Démarrage du serveur de streaming\u2026</string>
+    <string name="remote_stream_stopped">Serveur de streaming arrêté</string>
+    <string name="remote_no_cloud_viewers">Aucun spectateur cloud connecté</string>
+    <string name="remote_quality_updated">Qualité définie sur %1$s</string>
+    <string name="remote_quality_updated_restart">Qualité définie sur %1$s. Redémarrez l\'enregistrement pour appliquer.</string>
+    <string name="remote_quality_already_set">Qualité déjà définie sur %1$s</string>
+    <string name="remote_orientation_updated">Orientation du streaming mise à jour : %1$s</string>
+    <string name="remote_orientation_already_set">Orientation déjà définie sur %1$s</string>
+    <string name="home_recording_failed_title">Échec de l\'enregistrement</string>
+    <string name="home_error_copied">Erreur copiée dans le presse-papier</string>
+    <string name="home_error_stop_service">Erreur d\'arrêt du service</string>
+    <string name="home_error_no_activity_context">Erreur : impossible d\'accéder au contexte d\'activité</string>
+    <string name="home_error_trash_container">Erreur lors de l\'ouverture de la corbeille (conteneur introuvable).</string>
+    <string name="home_error_trash">Erreur lors de l\'ouverture de la corbeille.</string>
+    <string name="home_preview_failed">L\'aperçu n\'a pas pu démarrer. Réessayez avec un appui long.</string>
+    <string name="home_no_torch">Aucune lampe torche disponible</string>
+    <string name="home_torch_set">Lampe torche : %1$s</string>
+    <string name="home_switching_to_camera">Passage à la caméra %1$s\u2026</string>
+    <string name="camera_front">avant</string>
+    <string name="camera_rear">arrière</string>
+    <string name="fadrec_overlay_permission_required">Autorisation de superposition requise pour les commandes flottantes</string>
+    <string name="fadrec_screen_recording_unavailable">Enregistrement d\'écran indisponible sur cet appareil</string>
+    <string name="fadrec_screen_capture_intent_failed">Échec de la création de l\'intention de capture d\'écran</string>
+    <string name="fadrec_screen_recording_start_failed">Erreur lors du démarrage de l\'enregistrement d\'écran</string>
+    <string name="fadrec_screen_recording_permission_denied">Autorisation d\'enregistrement d\'écran refusée</string>
+    <string name="fadrec_toggle_mute_desc">Activer/couper le son (pendant l\'enregistrement)</string>
+    <string name="fadrec_no_projects">Aucun projet trouvé</string>
+    <string name="trash_file_not_in_trash">Fichier introuvable dans la corbeille.</string>
+    <string name="trash_cannot_locate_file">Impossible de localiser le fichier.</string>
+    <string name="player_error_no_uri">Erreur : URI de la vidéo introuvable</string>
+    <string name="player_error_playing">Erreur de lecture de la vidéo</string>
+    <string name="player_error_no_uri_short">Aucune URI vidéo</string>
+    <string name="player_cannot_play_video">Impossible de lire la vidéo : %1$s</string>
+    <string name="player_playback_error">Erreur de lecture : %1$s</string>
+    <string name="copied_to_clipboard">Copié</string>
+    <string name="video_info_copied">Infos vidéo copiées dans le presse-papier</string>
+    <string name="clipboard_unavailable">Impossible d\'accéder au presse-papier</string>
+    <string name="watch_cannot_play">Impossible de lire : %1$s</string>
+    <string name="watch_save_failed">Échec de la sauvegarde : %1$s</string>
+    <string name="records_dock_processed">%1$d élément(s) traité(s) avec succès</string>
+    <string name="records_dock_processed_skipped">%1$d traité(s), %2$d ignoré(s)</string>
+    <string name="records_dock_failed">Échec du traitement de %1$d élément(s)</string>
+    <string name="records_dock_completed">Terminé : %1$d/%2$d (Échec : %3$d)</string>
+    <string name="records_dock_completed_short">Terminé : %1$d, Échec : %2$d</string>
+    <string name="copied_endpoint">Copié : %1$s</string>
+    <string name="client_label_number">Client %1$d</string>
+    <string name="client_api_calls">Appels API : %1$d (GET : %2$d, POST : %3$d)</string>
+    <string name="client_api_calls_none">Appels API : 0 (GET : 0, POST : 0)</string>
+    <string name="client_api_helper">\ud83d\udce5 GET : requêtes d\'état  \u2022  \ud83d\udce4 POST : commandes de contrôle</string>
+    <string name="network_last_tested">Dernier test : %1$s</string>
+    <string name="network_last_tested_never">Dernier test : jamais</string>
+    <string name="annotation_current_project_none">Actuel : aucun</string>
+    <string name="annotation_delete_all_projects_warning">Cela supprimera définitivement TOUS les projets. Cette action est irréversible !</string>
+    <string name="annotation_delete_project_title">Supprimer le projet ?</string>
+    <string name="annotation_project_deleted">Projet supprimé</string>
+    <string name="annotation_project_delete_failed">Échec de la suppression du projet</string>
+    <string name="annotation_project_load_failed">\u274c Échec du chargement du projet</string>
+    <string name="annotation_selection_mode_hint">\ud83d\udc46 Mode sélection : appuyez pour sélectionner, faites glisser pour déplacer</string>
+    <string name="annotation_draw_mode_hint">\ud83d\udd8a\ufe0f Mode dessin</string>
+    <string name="annotation_text_added">\u270f\ufe0f Texte ajouté !</string>
+    <string name="annotation_text_updated">\u270f\ufe0f Texte mis à jour !</string>
+    <string name="annotation_text_deleted">\ud83d\uddd1\ufe0f Texte supprimé !</string>
+    <string name="annotation_pages_reordered">Pages réorganisées</string>
+    <string name="annotation_rename_dialog_error">Erreur lors de l\'affichage du dialogue de renommage</string>
+    <string name="annotation_enabled_hint">\u270f\ufe0f Annotation activée - Dessinez librement</string>
+    <string name="annotation_disabled_hint">\ud83d\udcf1 Annotation désactivée - Utilisez le téléphone normalement</string>
+    <string name="annotation_enable_tools_hint">Activez pour utiliser les outils d\'annotation</string>
+    <string name="annotation_canvas_visible">\ud83d\udc41\ufe0f Toile visible</string>
+    <string name="annotation_show_canvas">Afficher la toile</string>
+    <string name="annotation_pinned_layers_visible">Les couches épinglées restent visibles</string>
+    <string name="annotation_canvas_hidden_pinned">Toile masquée - Les couches épinglées restent visibles</string>
+    <string name="annotation_canvas_hidden_warning">\u26a0\ufe0f Toile masquée ! Affichez la toile ou passez à une couche épinglée pour dessiner</string>
+    <string name="annotation_current_project_title">Actuel : %1$s</string>
+    <string name="annotation_loaded_project">\u2705 Chargé : %1$s</string>
+    <string name="annotation_new_project">\ud83d\udcdd Nouveau projet : %1$s</string>
+    <string name="annotation_created">\u2728 Créé : %1$s</string>
+    <string name="annotation_deleted">\ud83d\uddd1\ufe0f Supprimé : %1$s</string>
+    <string name="annotation_reordered">\u2195\ufe0f Réorganisé : %1$s</string>
+    <string name="annotation_deleted_preserved">\ud83d\uddd1\ufe0f Supprimé : %1$s (conservé pour annulation)</string>
+    <string name="mini_app_default_title">Mini App</string>
+    <string name="mini_app_learn_more_upcoming">En savoir plus sur cette fonctionnalité à venir</string>
+    <string name="webview_more_options">Plus d\'options</string>
+    <string name="webview_open_in_browser">Ouvrir dans le navigateur</string>
+    <string name="webview_no_browser">Aucune application trouvée pour ouvrir ce lien</string>
+    <string name="universal_continue">Continuer</string>
+    <string name="review_confirm_message">Cela ouvre le formulaire d\'avis FadCam dans le navigateur intégré à l\'application.</string>
+    <string name="report_confirm_message">Cela ouvre le suivi des problèmes FadCam dans le navigateur intégré à l\'application.</string>
     <string name="motion_lab_preview_title">Aperçu du mouvement en direct</string>
     <string name="motion_lab_preview_description">Motion Lab surveille la caméra en direct et analyse chaque image à la recherche de mouvement. L’aperçu lui-même n’est ni enregistré ni écrit dans un fichier vidéo. Si le mouvement est suffisant, FadCam peut lancer automatiquement un enregistrement et le mettre en pause lorsque le mouvement s’arrête. Rien n’est stocké tant que ce déclencheur ne s’active pas.</string>
     <string name="stream_clients_label">Clients</string>

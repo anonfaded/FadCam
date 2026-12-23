@@ -106,6 +106,7 @@
     <string name="toast_video_not_found">خطأ: لم يتم العثور على الفيديو</string>
     <string name="rename_video_title">إعادة تسمية الفيديو</string>
     <string name="toast_rename_name_empty">لا يمكن أن يكون الاسم فارغًا</string>
+    <string name="toast_rename_same_name">الاسم لم يتغير</string>
     <string name="toast_rename_failed">فشل في إعادة التسمية</string>
     <string name="toast_rename_success">تمت إعادة التسمية بنجاح</string>
     <string name="dialog_del_confirm">حذف</string>
@@ -644,6 +645,10 @@
     <string name="home_clock_display_english_desc">إظهار الوقت مع سطر التاريخ الإنجليزي</string>
 
     <string name="home_clock_display_islamic_desc">إظهار الوقت مع أسطر التقويم الإنجليزي والإسلامي</string>
+
+    <string name="home_clock_color_follow_theme">اتبع السمة</string>
+
+    <string name="home_clock_color_follow_theme_desc">استخدم خلفية ساعة السمة المحددة ولون تمييزها.</string>
 
     <string name="home_clock_color_option">لون الساعة</string>
 
@@ -2032,6 +2037,10 @@
 
     <string name="faditor_start_project">بدء مشروع جديد</string>
 
+    <string name="faditor_choose_video">اختر فيديو</string>
+
+    <string name="faditor_action_subtitle">استخرج بسرعة اللحظات المهمة من تسجيلات FadCam أو أجرِ تعديلات فيديو يومية بسيطة.</string>
+
     <string name="faditor_recent_projects">المشاريع الحديثة</string>
 
 
@@ -2994,6 +3003,16 @@
     <string name="fullscreen_preview_close">إغلاق الشاشة الكاملة</string>
 
     <string name="fullscreen_preview_not_recording">ابدأ التسجيل أولاً لاستخدام المعاينة بالشاشة الكاملة</string>
+    <string name="fullscreen_label_mirror">قلب</string>
+    <string name="fullscreen_immersive_enter">الدخول إلى المعاينة الغامرة</string>
+    <string name="fullscreen_immersive_exit">الخروج من المعاينة الغامرة</string>
+    <string name="fullscreen_tap_to_show_controls">اضغط لإظهار عناصر التحكم</string>
+    <string name="fullscreen_record_badge">تسجيل</string>
+    <string name="fullscreen_paused_badge">متوقف مؤقتًا</string>
+    <string name="fullscreen_label_focus">التركيز</string>
+    <string name="fullscreen_audio_unavailable">تسجيل الصوت معطّل في الإعدادات</string>
+    <string name="fullscreen_feature_unavailable">غير مدعوم في هذه الكاميرا</string>
+    <string name="fullscreen_camera_details">إعداد الكاميرا: %1$s</string>
 <string name="front_video_mirror_enable">تمكين قلب الفيديو الأمامي</string>
 
     <string name="front_video_mirror_disable">تعطيل قلب الفيديو الأمامي</string>
@@ -4008,6 +4027,46 @@
 
 
     <string name="app_age_a_while">بعض الوقت</string>
+    <plurals name="app_age_year">
+        <item quantity="zero">%1$d سنة</item>
+        <item quantity="one">%1$d سنة</item>
+        <item quantity="two">%1$d سنتين</item>
+        <item quantity="few">%1$d سنوات</item>
+        <item quantity="many">%1$d سنة</item>
+        <item quantity="other">%1$d سنوات</item>
+    </plurals>
+    <plurals name="app_age_month">
+        <item quantity="zero">%1$d شهر</item>
+        <item quantity="one">%1$d شهر</item>
+        <item quantity="two">%1$d شهرين</item>
+        <item quantity="few">%1$d أشهر</item>
+        <item quantity="many">%1$d شهرًا</item>
+        <item quantity="other">%1$d أشهر</item>
+    </plurals>
+    <plurals name="app_age_day">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">%1$d يوم</item>
+        <item quantity="two">%1$d يومين</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d أيام</item>
+    </plurals>
+    <plurals name="app_age_hour">
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="one">%1$d ساعة</item>
+        <item quantity="two">%1$d ساعتين</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعات</item>
+    </plurals>
+    <plurals name="app_age_minute">
+        <item quantity="zero">%1$d دقيقة</item>
+        <item quantity="one">%1$d دقيقة</item>
+        <item quantity="two">%1$d دقيقتين</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقائق</item>
+    </plurals>
     <string name="app_usage_installed_on">تاريخ التثبيت</string>
     <string name="app_usage_updated_on">آخر تحديث في</string>
     <string name="pro_dossier_header">FADSEC LAB // ملف داخلي</string>
@@ -4221,6 +4280,14 @@
     <string name="onboarding_open_settings">فتح الإعدادات</string>
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
     <string name="onboarding_mascot_greeting_casual">أهلًا!</string>
+    <plurals name="open_source_licenses_library_count">
+        <item quantity="zero">%1$d مكتبة</item>
+        <item quantity="one">%1$d مكتبة</item>
+        <item quantity="two">%1$d مكتبتان</item>
+        <item quantity="few">%1$d مكتبات</item>
+        <item quantity="many">%1$d مكتبة</item>
+        <item quantity="other">%1$d مكتبة</item>
+    </plurals>
     <string name="zoom_lens_unavailable_banner">هذا الهاتف لا يتيح كاميرا واسعة الزاوية للتطبيقات. التقريب أقل من 1.0x سيبقى عند 1.0x.</string>
     <string name="records_display_group_title">العرض</string>
 
@@ -4390,6 +4457,135 @@
     <string name="assets_download_hint">%1$s MB. يتطلب اتصالًا بالإنترنت.</string>
     <string name="assets_remove_hint">يحرّر %1$s MB.</string>
 
+    <string name="home_recording_paused">التسجيل متوقف مؤقتًا</string>
+    <string name="tip_long_press_preview">اضغط مطولاً على المعاينة لتعطيلها.</string>
+    <string name="dialog_saving_to_gallery">جارٍ الحفظ في المعرض\u2026</string>
+    <string name="dialog_saving_file">جارٍ حفظ \'%1$s\'\u2026</string>
+    <string name="dialog_restoring_items">جارٍ استعادة %1$d عنصر\u2026</string>
+    <string name="dialog_loading_projects">جارٍ تحميل المشاريع\u2026</string>
+    <string name="dialog_checking_for_updates">جارٍ التحقق من التحديثات\u2026</string>
+    <string name="mini_app_info_key_features">الميزات الرئيسية</string>
+    <string name="mini_app_info_stay_tuned">ترقّب التحديثات</string>
+    <string name="mini_app_info_discord">تابعنا على Discord للحصول على آخر الأخبار وإصدارات الميزات.</string>
+    <string name="mini_apps_info_intro">التطبيقات المصغرة هي تطبيقات أدوات صغيرة داخل FadCam توفّر أدوات وميزات مفيدة للوصول السريع.</string>
+    <string name="mini_apps_info_features">\u2022 الفلاش: أداة مصباح يدوي عصرية بأنماط مخصصة.\n\u2022 ماسح QR: امسح رموز QR والباركود فورًا.</string>
+    <string name="mini_apps_info_qr_details">عند مسح رمز، يحفظ FadCam تلقائيًا صورة الإطار الملتقطة مع بياناتها الوصفية الخام في التسجيلات. يضمن ذلك مرجعًا دائمًا ولن تفقد المعلومات الممسوحة أبدًا.</string>
+    <string name="remote_data_served">البيانات المرسلة</string>
+    <string name="remote_view_event_logs">عرض سجلات الأحداث</string>
+    <string name="remote_speed_test_disclaimer">\u2139\ufe0f تستخدم اختبارات السرعة تنزيلات ملفات صغيرة وقد تعرض قيمًا أقل من عرض النطاق الفعلي. تُجرى الاختبارات تلقائيًا كل دقيقتين.</string>
+    <string name="remote_quality_capped_note">\u2139\ufe0f يتم تقييد معدل البت ومعدل الإطارات لكل إعداد مسبق أثناء البث. تُضبط الدقة دائمًا من إعدادات التسجيل. أعد تشغيل التسجيل لتطبيق التغييرات.</string>
+    <string name="remote_quality_low_desc">1 ميجابت/ثانية، بحد أقصى 15 إطارًا في الثانية\nمناسبة للاتصالات الضعيفة جدًا</string>
+    <string name="remote_quality_medium_desc">2.5 ميجابت/ثانية، بحد أقصى 24 إطارًا في الثانية\nجودة متوازنة</string>
+    <string name="remote_quality_high_desc">5 ميجابت/ثانية، بحد أقصى 30 إطارًا في الثانية\nبث HD (افتراضي)</string>
+    <string name="remote_quality_ultra_desc">8 ميجابت/ثانية، بحد أقصى 30 إطارًا في الثانية\nأقصى جودة</string>
+    <string name="remote_segments_info">المقاطع (تُسمى أيضًا أجزاءً في fMP4) هي مقاطع فيديو صغيرة تشكّل بثك المباشر. يحتفظ التطبيق بمخزن مؤقت دائري للمقاطع الحديثة، مما يسمح للعملاء ببدء المشاهدة من أي نقطة في المخزن.\n\n\u2022 كل مقطع = نحو ثانية واحدة من الفيديو\n\u2022 يحتفظ المخزن بآخر 15 مقطعًا (نحو 15 ثانية)\n\u2022 يطلب العملاء المقاطع عبر قائمة تشغيل HLS\n\u2022 تُستبدل المقاطع القديمة عند وصول مقاطع جديدة</string>
+    <string name="whats_new_heading">\u2728 ما الجديد</string>
+    <string name="whats_new_intro">ميزات جديدة وتحسينات وإصلاحات أخطاء في هذا الإصدار.</string>
+    <string name="whats_new_reenable_hint">أعد التمكين من الإعدادات \u2192 مفتاح «إظهار المقدمة»</string>
+    <string name="desc_app_store">التنزيل من App Store</string>
+    <string name="desc_github_repo">احصل عليه من GitHub</string>
+    <string name="recording_shortcut_failed_start">فشل بدء التسجيل</string>
+    <string name="recording_shortcut_failed_stop">فشل إيقاف التسجيل</string>
+    <string name="service_motion_unavailable">اكتشاف الحركة غير متاح: فشل تهيئة محرك OpenCV.</string>
+    <string name="service_stream_preset_invalid">إعداد البث المسبق غير صالح - تحقق من إعدادات الجودة</string>
+    <string name="service_start_too_soon">يرجى الانتظار قبل بدء التسجيل مرة أخرى</string>
+    <string name="remote_password_required">لا يمكن أن تكون كلمة المرور فارغة</string>
+    <string name="remote_link_account_first">اربط حساب FadSec ID أولاً</string>
+    <string name="remote_e2e_setup_in_dashboard">قم بإعداد تشفير E2E في لوحة تحكم FadCam أولاً، ثم أعد ربط هذا الجهاز</string>
+    <string name="remote_e2e_configured">تم إعداد تشفير E2E</string>
+    <string name="remote_e2e_wrong_password">كلمة المرور غير صحيحة \u2014 يرجى المحاولة مرة أخرى</string>
+    <string name="remote_e2e_setup_failed">فشل الإعداد: %1$s</string>
+    <string name="remote_autolock_set">تم تعيين مهلة القفل التلقائي إلى: %1$s</string>
+    <string name="remote_device_id_copied">تم نسخ معرّف الجهاز</string>
+    <string name="remote_ip_copied">تم نسخ عنوان IP: %1$s</string>
+    <string name="remote_stream_starting">جارٍ بدء خادم البث\u2026</string>
+    <string name="remote_stream_stopped">تم إيقاف خادم البث</string>
+    <string name="remote_no_cloud_viewers">لا يوجد مشاهدون متصلون عبر السحابة</string>
+    <string name="remote_quality_updated">تم تحديث الجودة إلى %1$s</string>
+    <string name="remote_quality_updated_restart">تم تحديث الجودة إلى %1$s. أعد تشغيل التسجيل لتطبيق التغييرات.</string>
+    <string name="remote_quality_already_set">الجودة مضبوطة بالفعل على %1$s</string>
+    <string name="remote_orientation_updated">تم تحديث اتجاه البث إلى %1$s</string>
+    <string name="remote_orientation_already_set">الاتجاه مضبوط بالفعل على %1$s</string>
+    <string name="home_recording_failed_title">فشل التسجيل</string>
+    <string name="home_error_copied">تم نسخ الخطأ إلى الحافظة</string>
+    <string name="home_error_stop_service">خطأ في إيقاف الخدمة</string>
+    <string name="home_error_no_activity_context">خطأ: تعذر الوصول إلى سياق النشاط</string>
+    <string name="home_error_trash_container">خطأ في فتح سلة المهملات (الحاوية غير موجودة).</string>
+    <string name="home_error_trash">خطأ في فتح سلة المهملات.</string>
+    <string name="home_preview_failed">تعذر بدء المعاينة. حاول الضغط المطول مرة أخرى.</string>
+    <string name="home_no_torch">الفلاش غير متاح</string>
+    <string name="home_torch_set">الفلاش: %1$s</string>
+    <string name="home_switching_to_camera">جارٍ التبديل إلى الكاميرا %1$s\u2026</string>
+    <string name="camera_front">الأمامية</string>
+    <string name="camera_rear">الخلفية</string>
+    <string name="fadrec_overlay_permission_required">مطلوب إذن العرض فوق التطبيقات لعناصر التحكم العائمة</string>
+    <string name="fadrec_screen_recording_unavailable">تسجيل الشاشة غير متاح على هذا الجهاز</string>
+    <string name="fadrec_screen_capture_intent_failed">فشل إنشاء طلب التقاط الشاشة</string>
+    <string name="fadrec_screen_recording_start_failed">خطأ في بدء تسجيل الشاشة</string>
+    <string name="fadrec_screen_recording_permission_denied">تم رفض إذن تسجيل الشاشة</string>
+    <string name="fadrec_toggle_mute_desc">تبديل كتم الصوت (أثناء التسجيل)</string>
+    <string name="fadrec_no_projects">لم يتم العثور على مشاريع</string>
+    <string name="trash_file_not_in_trash">لم يتم العثور على الملف في سلة المهملات.</string>
+    <string name="trash_cannot_locate_file">تعذر العثور على الملف.</string>
+    <string name="player_error_no_uri">خطأ: لم يتم العثور على عنوان URI للفيديو</string>
+    <string name="player_error_playing">خطأ في تشغيل الفيديو</string>
+    <string name="player_error_no_uri_short">لا يوجد عنوان URI للفيديو</string>
+    <string name="player_cannot_play_video">تعذر تشغيل الفيديو: %1$s</string>
+    <string name="player_playback_error">خطأ في التشغيل: %1$s</string>
+    <string name="copied_to_clipboard">تم النسخ</string>
+    <string name="video_info_copied">تم نسخ معلومات الفيديو إلى الحافظة</string>
+    <string name="clipboard_unavailable">تعذر الوصول إلى الحافظة</string>
+    <string name="watch_cannot_play">تعذر التشغيل: %1$s</string>
+    <string name="watch_save_failed">فشل الحفظ: %1$s</string>
+    <string name="records_dock_processed">تمت معالجة %1$d عنصر بنجاح</string>
+    <string name="records_dock_processed_skipped">تمت معالجة %1$d، وتم تخطي %2$d</string>
+    <string name="records_dock_failed">فشلت معالجة %1$d عنصر</string>
+    <string name="records_dock_completed">اكتمل: %1$d/%2$d (فشل: %3$d)</string>
+    <string name="records_dock_completed_short">اكتمل: %1$d، فشل: %2$d</string>
+    <string name="copied_endpoint">تم النسخ: %1$s</string>
+    <string name="client_label_number">العميل %1$d</string>
+    <string name="client_api_calls">استدعاءات API: %1$d (GET: %2$d، POST: %3$d)</string>
+    <string name="client_api_calls_none">استدعاءات API: 0 (GET: 0، POST: 0)</string>
+    <string name="client_api_helper">\ud83d\udce5 GET: استعلامات الحالة  \u2022  \ud83d\udce4 POST: أوامر التحكم</string>
+    <string name="network_last_tested">آخر اختبار: %1$s</string>
+    <string name="network_last_tested_never">آخر اختبار: أبدًا</string>
+    <string name="annotation_current_project_none">الحالي: لا يوجد</string>
+    <string name="annotation_delete_all_projects_warning">سيؤدي هذا إلى حذف جميع المشاريع نهائيًا. لا يمكن التراجع عن هذا الإجراء!</string>
+    <string name="annotation_delete_project_title">حذف المشروع؟</string>
+    <string name="annotation_project_deleted">تم حذف المشروع</string>
+    <string name="annotation_project_delete_failed">فشل حذف المشروع</string>
+    <string name="annotation_project_load_failed">\u274c فشل تحميل المشروع</string>
+    <string name="annotation_selection_mode_hint">\ud83d\udc46 وضع التحديد: اضغط للتحديد، اسحب للتحريك</string>
+    <string name="annotation_draw_mode_hint">\ud83d\udd8a\ufe0f وضع الرسم</string>
+    <string name="annotation_text_added">\u270f\ufe0f تمت إضافة النص!</string>
+    <string name="annotation_text_updated">\u270f\ufe0f تم تحديث النص!</string>
+    <string name="annotation_text_deleted">\ud83d\uddd1\ufe0f تم حذف النص!</string>
+    <string name="annotation_pages_reordered">تمت إعادة ترتيب الصفحات</string>
+    <string name="annotation_rename_dialog_error">خطأ في عرض نافذة إعادة التسمية</string>
+    <string name="annotation_enabled_hint">\u270f\ufe0f التعليقات التوضيحية مفعّلة - ارسم بحرية</string>
+    <string name="annotation_disabled_hint">\ud83d\udcf1 التعليقات التوضيحية معطّلة - استخدم الهاتف بشكل طبيعي</string>
+    <string name="annotation_enable_tools_hint">فعّل لاستخدام أدوات التعليقات التوضيحية</string>
+    <string name="annotation_canvas_visible">\ud83d\udc41\ufe0f لوحة الرسم مرئية</string>
+    <string name="annotation_show_canvas">إظهار لوحة الرسم</string>
+    <string name="annotation_pinned_layers_visible">الطبقات المثبّتة ما زالت مرئية</string>
+    <string name="annotation_canvas_hidden_pinned">لوحة الرسم مخفية - الطبقات المثبّتة ما زالت مرئية</string>
+    <string name="annotation_canvas_hidden_warning">\u26a0\ufe0f لوحة الرسم مخفية! أظهر لوحة الرسم أو انتقل إلى طبقة مثبّتة للرسم</string>
+    <string name="annotation_current_project_title">الحالي: %1$s</string>
+    <string name="annotation_loaded_project">\u2705 تم التحميل: %1$s</string>
+    <string name="annotation_new_project">\ud83d\udcdd مشروع جديد: %1$s</string>
+    <string name="annotation_created">\u2728 تم الإنشاء: %1$s</string>
+    <string name="annotation_deleted">\ud83d\uddd1\ufe0f تم الحذف: %1$s</string>
+    <string name="annotation_reordered">\u2195\ufe0f تمت إعادة الترتيب: %1$s</string>
+    <string name="annotation_deleted_preserved">\ud83d\uddd1\ufe0f تم الحذف: %1$s (محفوظ للتراجع)</string>
+    <string name="mini_app_default_title">تطبيق مصغّر</string>
+    <string name="mini_app_learn_more_upcoming">تعرّف على المزيد حول هذه الميزة القادمة</string>
+    <string name="webview_more_options">خيارات إضافية</string>
+    <string name="webview_open_in_browser">فتح في المتصفح</string>
+    <string name="webview_no_browser">لم يتم العثور على تطبيق لفتح هذا الرابط</string>
+    <string name="universal_continue">متابعة</string>
+    <string name="review_confirm_message">سيؤدي هذا إلى فتح نموذج ملاحظات FadCam في المتصفح داخل التطبيق.</string>
+    <string name="report_confirm_message">سيؤدي هذا إلى فتح متعقّب المشكلات الخاص بـ FadCam في المتصفح داخل التطبيق.</string>
+
     <!-- Camera switch shortcut (Full only). -->
     <string name="camera_switch_dual_unsupported">لا يمكن تبديل الكاميرا في الوضع المزدوج</string>
     <string name="camera_switch_failed">تعذّر تبديل الكاميرا</string>
@@ -4468,7 +4664,7 @@
     <string name="motion_lab_analysis_resolution_720_hint">متوازن (افتراضي). تفاصيل أكثر عن بُعد مع بقاء التحليل فوريًا.</string>
     <string name="motion_lab_analysis_resolution_1080_hint">أدق التفاصيل للمواضيع الصغيرة أو البعيدة. أعلى حمل على المعالج؛ قد يقلل معدل التحليل على الأجهزة الأبطأ.</string>
     <string name="watermark_disabled_message">العلامة المائية معطلة (لن تظهر علامة مائية في التسجيلات).</string>
-    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="helper_app_icon_option">Select an alternative launcher icon.</string>
     <string name="setting_microphone">ميكروفون</string>
     <string name="fadrec_audio_source_mic">الميكروفون</string>
     <string name="onboarding_microphone">الميكروفون</string>

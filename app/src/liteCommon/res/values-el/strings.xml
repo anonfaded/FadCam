@@ -7,4 +7,23 @@
     <string name="pro_screen_tier">Lite Pro</string>
     <string name="pro_screen_price_detail">3 ιδιωτικές εφαρμογές Lite Pro · Ενημερώσεις εφ\' όρου ζωής</string>
     <string name="pro_screen_owned_subtitle">Και οι τρεις εφαρμογές ξεκλειδώθηκαν.</string>
+    <string name="pro_screen_bundle">Τρεις ιδιωτικές εφαρμογές. Για πάντα δικές σου.</string>
+    <string name="pro_screen_everything">Όλες οι δωρεάν δυνατότητες</string>
+    <string name="pro_screen_everything_desc">Όλα όσα έχει η δωρεάν έκδοση περιλαμβάνονται.</string>
+    <string name="fadcam_pro_subtitle">Τρεις μεταμφιεσμένες εφαρμογές. Μία αγορά.</string>
+    <string name="fadcam_pro_get_button">Απόκτηση FadCam Lite Pro</string>
+    <string name="fadcam_pro_separate_apk">Ξεχωριστή εφαρμογή · Εγκαθίσταται παράλληλα με το FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything_icon">Όλα όσα έχει το FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything">Όλα όσα έχει το FadCam Lite</string>
+    <string name="fadcam_pro_owned_subtitle">Και οι τρεις εφαρμογές ξεκλειδώθηκαν.</string>
+    <string name="fadcam_pro_owned_note">Ευχαριστούμε που στηρίζετε το έργο. Έχετε ερωτήσεις ή κάποιο πρόβλημα; Επικοινωνήστε μαζί μας στο Discord οποιαδήποτε στιγμή.</string>
+    <string name="fadcam_pro_offer_after_beta">Μετά τη beta: μία πληρωμή, όλες οι μελλοντικές ενημερώσεις του Lite Pro περιλαμβάνονται.</string>
+    <string name="fadcam_pro_support_message">Το FadCam Lite παραμένει δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Η αγορά του Lite Pro είναι ο τρόπος με τον οποίο η σειρά Lite συνεχίζει να αναπτύσσεται: αποκτάτε τις τρεις μεταμφιεσμένες εφαρμογές, πρώιμες εκδόσεις και άμεση υποστήριξη — και η δωρεάν εφαρμογή παραμένει δωρεάν για όλους. Αυτή είναι η όλη συμφωνία.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">Και οι τρεις εφαρμογές · ισόβιες ενημερώσεις</string>
+    <string name="fadcam_pro_feature_notes_desc">Το FadCam Lite πίσω από μια απλή εφαρμογή σημειώσεων.</string>
+    <string name="fadcam_pro_feature_calc_desc">Το FadCam Lite πίσω από μια λειτουργική αριθμομηχανή.</string>
+    <string name="fadcam_pro_feature_weather_desc">Το FadCam Lite πίσω από μια εφαρμογή καιρού.</string>
+    <string name="app_usage_since_install">Χρησιμοποιείτε το FadCam Lite για %1$s</string>
+    <string name="app_usage_since_install_title">Χρησιμοποιείτε το FadCam Lite για</string>
 </resources>

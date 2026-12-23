@@ -9,4 +9,21 @@
     <string name="pro_screen_owned_subtitle">三款應用程式均已解鎖。</string>
     <string name="app_usage_since_install">你已使用 FadCam Lite %1$s</string>
     <string name="app_usage_since_install_title">FadCam Lite 使用時間</string>
+    <string name="pro_screen_bundle">三款私密應用程式，永久屬於你。</string>
+    <string name="pro_screen_everything">所有免費功能</string>
+    <string name="pro_screen_everything_desc">已包含免費版本的全部內容。</string>
+    <string name="fadcam_pro_subtitle">三款偽裝應用程式，一次購買。</string>
+    <string name="fadcam_pro_get_button">取得 FadCam Lite Pro</string>
+    <string name="fadcam_pro_separate_apk">獨立應用程式 · 可與 FadCam Lite 同時安裝</string>
+    <string name="fadcam_pro_feature_everything_icon">FadCam Lite 的所有功能</string>
+    <string name="fadcam_pro_feature_everything">FadCam Lite 的所有功能</string>
+    <string name="fadcam_pro_owned_subtitle">三款應用程式均已解鎖。</string>
+    <string name="fadcam_pro_owned_note">感謝你支持這個專案。有疑問或遇到問題嗎？歡迎隨時在 Discord 聯絡我們。</string>
+    <string name="fadcam_pro_offer_after_beta">Beta 版結束後：一次付款，即可包含未來所有 Lite Pro 更新。</string>
+    <string name="fadcam_pro_support_message">FadCam Lite 會持續免費，沒有廣告，也不追蹤。購買 Lite Pro 正是 Lite 系列持續開發的動力：你將獲得三款偽裝應用程式、搶先版本與直接支援，而免費版應用程式也會繼續對所有人免費。這就是全部的意義。</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">三款應用程式 · 終身更新</string>
+    <string name="fadcam_pro_feature_notes_desc">藏身於普通筆記應用程式中的 FadCam Lite。</string>
+    <string name="fadcam_pro_feature_calc_desc">藏身於可用計算機中的 FadCam Lite。</string>
+    <string name="fadcam_pro_feature_weather_desc">藏身於天氣應用程式中的 FadCam Lite。</string>
 </resources>

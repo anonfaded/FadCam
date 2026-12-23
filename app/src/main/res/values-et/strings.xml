@@ -205,6 +205,8 @@
     <string name="home_clock_display_timeonly_desc">Kuva ainult põhiline kellarida</string>
     <string name="home_clock_display_english_desc">Kuva aeg ingliskeelse kuupäeva reaga</string>
     <string name="home_clock_display_islamic_desc">Kuva aeg ingliskeelse ja islamikuupäeva reaga</string>
+    <string name="home_clock_color_follow_theme">Järgi teemat</string>
+    <string name="home_clock_color_follow_theme_desc">Kasuta valitud teema kella taustavärvi ja aktsenti.</string>
     <string name="home_clock_color_option">Kella värv</string>
     <string name="home_clock_color_option_desc">Vali kellakaardi aktsent-/taustavärv</string>
     <string name="home_clock_color_helper">Vali kellakaardi värv avalehe paletist.</string>
@@ -570,6 +572,7 @@
     <string name="rename_video_title">Nimeta video ümber</string>
     <string name="rename_video_hint">Sisesta uus nimi</string>
     <string name="toast_rename_name_empty">Nimi ei saa olla tühi</string>
+    <string name="toast_rename_same_name">Nimi ei muutunud</string>
     <string name="toast_rename_failed">Video ümbernimetamine nurjus</string>
     <string name="toast_rename_success">Video edukalt ümber nimetatud</string>
     <string name="rename_layer_title">Nimeta kiht ümber</string>
@@ -1018,6 +1021,8 @@
     <string name="faditor_flip_title">Pööra ümber</string>
     <string name="faditor_home_tagline">Kergekaaluline videoredaktor</string>
     <string name="faditor_start_project">Alusta uut projekti</string>
+    <string name="faditor_choose_video">Vali video</string>
+    <string name="faditor_action_subtitle">Kiiresti eralda olulised hetked oma FadCami salvestistest või tee lihtsaid igapäevaseid videolõikeid.</string>
     <string name="faditor_recent_projects">Hiljutised projektid</string>
     <string name="faditor_select_items">Vali elemendid</string>
     <string name="faditor_selected_count">%1$d valitud</string>
@@ -1561,6 +1566,16 @@
     <string name="streaming_mode_helper">Vali, kuidas soovid oma kaamerat voogedastada</string>
     <string name="fullscreen_preview_close">Sulge täisekraan</string>
     <string name="fullscreen_preview_not_recording">Alusta esmalt salvestamist, et kasutada täisekraani eelvaadet</string>
+    <string name="fullscreen_label_mirror">Peegel</string>
+    <string name="fullscreen_immersive_enter">Sisene immersiivsesse eelvaatesse</string>
+    <string name="fullscreen_immersive_exit">Välju immersiivsest eelvaatest</string>
+    <string name="fullscreen_tap_to_show_controls">Puuduta juhtnuppude kuvamiseks</string>
+    <string name="fullscreen_record_badge">Salvestamine</string>
+    <string name="fullscreen_paused_badge">Peatatud</string>
+    <string name="fullscreen_label_focus">Fookus</string>
+    <string name="fullscreen_audio_unavailable">Heli salvestamine on seadetes keelatud</string>
+    <string name="fullscreen_feature_unavailable">See kaamera ei toeta seda</string>
+    <string name="fullscreen_camera_details">Kaamera seade: %1$s</string>
 <string name="front_video_mirror_enable">Luba esikaamera video peegeldamine</string>
     <string name="front_video_mirror_disable">Keela esikaamera video peegeldamine</string>
     <string name="preview_dual_not_supported">Ainult eelvaade töötab ainult esi/taga kaameratega</string>
@@ -2314,6 +2329,26 @@
 
 
     <string name="app_age_a_while">mõnda aega</string>
+    <plurals name="app_age_year">
+        <item quantity="one">%1$d aasta</item>
+        <item quantity="other">%1$d aastat</item>
+    </plurals>
+    <plurals name="app_age_month">
+        <item quantity="one">%1$d kuu</item>
+        <item quantity="other">%1$d kuud</item>
+    </plurals>
+    <plurals name="app_age_day">
+        <item quantity="one">%1$d päev</item>
+        <item quantity="other">%1$d päeva</item>
+    </plurals>
+    <plurals name="app_age_hour">
+        <item quantity="one">%1$d tund</item>
+        <item quantity="other">%1$d tundi</item>
+    </plurals>
+    <plurals name="app_age_minute">
+        <item quantity="one">%1$d minut</item>
+        <item quantity="other">%1$d minutit</item>
+    </plurals>
     <string name="app_usage_installed_on">Paigaldatud</string>
     <string name="app_usage_updated_on">Viimati uuendatud</string>
     <string name="pro_dossier_header">FADSEC LAB // SISEMINE TOIMIK</string>
@@ -2668,6 +2703,175 @@ Igavesti sinu.</string>
     <string name="assets_download_hint">%1$s MB. Vajab internetiühendust.</string>
     <string name="assets_remove_hint">Vabastab %1$s MB.</string>
 
+    <!-- ===== Hardcoded-string extraction: layout values ===== -->
+    <!-- home -->
+    <string name="home_recording_paused">Salvestamine peatatud</string>
+
+    <!-- tips -->
+    <string name="tip_long_press_preview">Vajuta pikalt eelvaatel selle keelamiseks.</string>
+
+    <!-- progress / loading dialogs -->
+    <string name="dialog_saving_to_gallery">Salvestamine galeriisse\u2026</string>
+    <string name="dialog_saving_file">Salvestamine \'%1$s\'\u2026</string>
+    <string name="dialog_restoring_items">Taastamine: %1$d elementi\u2026</string>
+    <string name="dialog_loading_projects">Projektide laadimine\u2026</string>
+    <string name="dialog_checking_for_updates">Uuenduste kontrollimine\u2026</string>
+
+    <!-- mini apps info sheet -->
+    <string name="mini_app_info_key_features">Peamised funktsioonid</string>
+    <string name="mini_app_info_stay_tuned">Jää uuenduste ootele</string>
+    <string name="mini_app_info_discord">Jälgi meid Discordis, et saada viimaseid uudiseid ja funktsiooniuuendusi.</string>
+    <string name="mini_apps_info_intro">Minirakendused on väiksed abirakendused FadCami sees, mis pakuvad kiireks juurdepääsuks kasulikke tööriistu ja funktsioone.</string>
+    <string name="mini_apps_info_features">\u2022 Taskulamp: kaasaegne taskulambi tööriist kohandatud mustritega.\n\u2022 QR-skanner: skanni QR-koode ja triipkoode koheselt.</string>
+    <string name="mini_apps_info_qr_details">Kui skannid koodi, salvestab FadCam automaatselt jäädvustatud kaadri pildi koos selle toorandmete metaandmetega sinu salvestistesse. See tagab, et sul on püsiv viide ja sa ei kaota kunagi skannitud teavet.</string>
+
+    <string name="remote_data_served">Teenindatud andmed</string>
+    <string name="remote_view_event_logs">Vaata sündmuste loge</string>
+
+    <!-- remote sheets -->
+    <string name="remote_speed_test_disclaimer">\u2139\ufe0f Kiirustestid kasutavad väikeseid failiallalaadimisi ja võivad näidata sinu tegelikust ribalaiusest madalamaid väärtusi. Testid käivituvad automaatselt iga 2 minuti järel.</string>
+    <string name="remote_quality_capped_note">\u2139\ufe0f Bitikiirust ja kaadrisagedust piiratakse voogedastuse ajal iga eelseadistuse jaoks. Eraldusvõime määratakse alati salvestusseadetest. Muudatuste rakendumiseks taaskäivita salvestamine.</string>
+    <string name="remote_quality_low_desc">1 Mbps, kuni 15fps\nSobib väga nõrkadele ühendustele</string>
+    <string name="remote_quality_medium_desc">2.5 Mbps, kuni 24fps\nTasakaalustatud kvaliteet</string>
+    <string name="remote_quality_high_desc">5 Mbps, kuni 30fps\nHD-voogedastus (vaikimisi)</string>
+    <string name="remote_quality_ultra_desc">8 Mbps, kuni 30fps\nMaksimaalne kvaliteet</string>
+    <string name="remote_segments_info">Segmendid (fMP4-s nimetatakse ka fragmentideks) on väiksed videotükid, millest sinu otsevoog koosneb. Rakendus hoiab hiljutistest segmentidest ringpuhvrit, võimaldades klientidel alustada vaatamist puhvri suvalisest kohast.\n\n\u2022 Iga segment = ~1 sekund videot\n\u2022 Puhver hoiab viimast 15 segmenti (~15 sekundit)\n\u2022 Kliendid küsivad segmente HLS-esitusloendi kaudu\n\u2022 Vanad segmendid asendatakse uute saabumisel</string>
+
+    <!-- what's new -->
+    <string name="whats_new_heading">\u2728 Mis on uut</string>
+    <string name="whats_new_intro">Selle versiooni uued funktsioonid, parendused ja veaparandused.</string>
+    <string name="whats_new_reenable_hint">Luba uuesti seadetes \u2192 lüliti \'Kuva sissejuhatus\'</string>
+
+    <!-- store / repo links -->
+    <string name="desc_app_store">Laadi alla App Store\'ist</string>
+    <string name="desc_github_repo">Hangi GitHubist</string>
+
+    <!-- fadrec -->
+
+    <!-- faditor -->
+    <!-- recording shortcut failures -->
+    <string name="recording_shortcut_failed_start">Salvestamise alustamine nurjus</string>
+    <string name="recording_shortcut_failed_stop">Salvestamise peatamine nurjus</string>
+    <!-- recording service -->
+    <string name="service_motion_unavailable">Liikumistuvastus pole saadaval: OpenCV taustaprogrammi algatamine nurjus.</string>
+    <string name="service_stream_preset_invalid">Voo eelseadistus on vigane – kontrolli kvaliteediseadeid</string>
+    <string name="service_start_too_soon">Palun oota enne salvestamise uuesti alustamist</string>
+    <!-- remote e2e + client toasts -->
+    <string name="remote_password_required">Parool ei saa olla tühi</string>
+    <string name="remote_link_account_first">Lingi esmalt oma FadSec ID konto</string>
+    <string name="remote_e2e_setup_in_dashboard">Seadista esmalt otspunktkrüpteerimine FadCami töölaual ja lingi seejärel see seade uuesti</string>
+    <string name="remote_e2e_configured">Otspunktkrüpteerimine seadistatud</string>
+    <string name="remote_e2e_wrong_password">Vale parool \u2014 palun proovi uuesti</string>
+    <string name="remote_e2e_setup_failed">Seadistamine nurjus: %1$s</string>
+    <string name="remote_autolock_set">Automaatse lukustuse aegumine määratud: %1$s</string>
+    <string name="remote_device_id_copied">Seadme ID kopeeritud</string>
+    <string name="remote_ip_copied">IP kopeeritud: %1$s</string>
+    <string name="remote_stream_starting">Voogedastusserver käivitub\u2026</string>
+    <string name="remote_stream_stopped">Voogedastusserver peatatud</string>
+    <string name="remote_no_cloud_viewers">Pilvevaatajaid pole ühendatud</string>
+    <string name="remote_quality_updated">Kvaliteet muudetud: %1$s</string>
+    <string name="remote_quality_updated_restart">Kvaliteet muudetud: %1$s. Rakendamiseks alusta salvestamine uuesti.</string>
+    <string name="remote_quality_already_set">Kvaliteet on juba seatud: %1$s</string>
+    <string name="remote_orientation_updated">Voo orientatsioon muudetud: %1$s</string>
+    <string name="remote_orientation_already_set">Orientatsioon on juba seatud: %1$s</string>
+    <!-- home toasts / dialogs -->
+    <string name="home_recording_failed_title">Salvestamine nurjus</string>
+    <string name="home_error_copied">Viga kopeeritud lõikelauale</string>
+    <string name="home_error_stop_service">Viga teenuse peatamisel</string>
+    <string name="home_error_no_activity_context">Viga: tegevuse kontekstile ei saa ligi</string>
+    <string name="home_error_trash_container">Viga prügikasti avamisel (konteinerit ei leitud).</string>
+    <string name="home_error_trash">Viga prügikasti avamisel.</string>
+    <string name="home_preview_failed">Eelvaadet ei saanud käivitada. Proovi uuesti pikalt vajutada.</string>
+    <string name="home_no_torch">Taskulampi pole saadaval</string>
+    <string name="home_torch_set">Taskulamp: %1$s</string>
+    <string name="home_switching_to_camera">Vahetan %1$skaamerale\u2026</string>
+    <string name="camera_front">esi</string>
+    <string name="camera_rear">taga</string>
+    <!-- fadrec -->
+    <string name="fadrec_overlay_permission_required">Hõljuvate juhtnuppude jaoks on vajalik ülekatte luba</string>
+    <string name="fadrec_screen_recording_unavailable">Ekraanisalvestus pole sellel seadmel saadaval</string>
+    <string name="fadrec_screen_capture_intent_failed">Ekraani jäädvustamise kavatsust ei õnnestunud luua</string>
+    <string name="fadrec_screen_recording_start_failed">Viga ekraanisalvestuse alustamisel</string>
+    <string name="fadrec_screen_recording_permission_denied">Ekraani salvestamise luba keelatud</string>
+    <string name="fadrec_toggle_mute_desc">Lülita vaigistus (salvestamise ajal)</string>
+    <string name="fadrec_no_projects">Projekte ei leitud</string>
+
+    <!-- trash -->
+    <string name="trash_file_not_in_trash">Faili ei leitud prügikastist.</string>
+    <string name="trash_cannot_locate_file">Faili ei suudeta leida.</string>
+
+    <!-- player -->
+    <string name="player_error_no_uri">Viga: video URI-d ei leitud</string>
+    <string name="player_error_playing">Viga video esitamisel</string>
+    <string name="player_error_no_uri_short">Video URI puudub</string>
+    <string name="player_cannot_play_video">Videot ei saa esitada: %1$s</string>
+    <string name="player_playback_error">Esitamise viga: %1$s</string>
+
+    <!-- clipboard + share -->
+    <string name="copied_to_clipboard">Kopeeritud</string>
+    <string name="video_info_copied">Video teave kopeeritud lõikelauale</string>
+    <string name="clipboard_unavailable">Lõikelauale ei saanud ligi</string>
+    <!-- watch / player -->
+    <string name="watch_cannot_play">Ei saa esitada: %1$s</string>
+    <string name="watch_save_failed">Salvestamine nurjus: %1$s</string>
+
+    <!-- records dock progress -->
+    <string name="records_dock_processed">Edukalt töödeldud %1$d elementi</string>
+    <string name="records_dock_processed_skipped">Töödeldud %1$d, vahele jäetud %2$d</string>
+    <string name="records_dock_failed">%1$d elemendi töötlemine nurjus</string>
+    <string name="records_dock_completed">Valmis: %1$d/%2$d (nurjus: %3$d)</string>
+    <string name="records_dock_completed_short">Valmis: %1$d, nurjus: %2$d</string>
+
+    <!-- clipboard (short) -->
+    <string name="copied_endpoint">Kopeeritud: %1$s</string>
+    <!-- client details -->
+    <string name="client_label_number">Klient %1$d</string>
+    <string name="client_api_calls">API-päringud: %1$d (GET: %2$d, POST: %3$d)</string>
+    <string name="client_api_calls_none">API-päringud: 0 (GET: 0, POST: 0)</string>
+    <string name="client_api_helper">\ud83d\udce5 GET: olekupäringud  \u2022  \ud83d\udce4 POST: juhtimiskäsud</string>
+
+    <!-- network health -->
+    <string name="network_last_tested">Viimati testitud: %1$s</string>
+    <string name="network_last_tested_never">Viimati testitud: mitte kunagi</string>
+    <!-- fadrec annotation -->
+    <string name="annotation_current_project_none">Praegune: Puudub</string>
+    <string name="annotation_delete_all_projects_warning">See kustutab jäädavalt KÕIK projektid. Seda tegevust ei saa tagasi pöörata!</string>
+    <string name="annotation_delete_project_title">Kustutada projekt?</string>
+    <string name="annotation_project_deleted">Projekt kustutatud</string>
+    <string name="annotation_project_delete_failed">Projekti kustutamine nurjus</string>
+    <string name="annotation_project_load_failed">\u274c Projekti laadimine nurjus</string>
+    <string name="annotation_selection_mode_hint">\ud83d\udc46 Valikurežiim: puuduta valimiseks, lohista liigutamiseks</string>
+    <string name="annotation_draw_mode_hint">\ud83d\udd8a\ufe0f Joonistusrežiim</string>
+    <string name="annotation_text_added">\u270f\ufe0f Tekst lisatud!</string>
+    <string name="annotation_text_updated">\u270f\ufe0f Tekst uuendatud!</string>
+    <string name="annotation_text_deleted">\ud83d\uddd1\ufe0f Tekst kustutatud!</string>
+    <string name="annotation_pages_reordered">Lehed ümberjärjestatud</string>
+    <string name="annotation_rename_dialog_error">Viga ümbernimetamise dialoogi kuvamisel</string>
+    <string name="annotation_enabled_hint">\u270f\ufe0f Annotatsioon lubatud – joonista vabalt</string>
+    <string name="annotation_disabled_hint">\ud83d\udcf1 Annotatsioon keelatud – kasuta telefoni tavapäraselt</string>
+    <string name="annotation_enable_tools_hint">Luba annotatsioonitööriistade kasutamiseks</string>
+    <string name="annotation_canvas_visible">\ud83d\udc41\ufe0f Lõuend nähtav</string>
+    <string name="annotation_show_canvas">Kuva lõuend</string>
+    <string name="annotation_pinned_layers_visible">Kinnitatud kihid on endiselt nähtavad</string>
+    <string name="annotation_canvas_hidden_pinned">Lõuend peidetud – kinnitatud kihid on endiselt nähtavad</string>
+    <string name="annotation_canvas_hidden_warning">\u26a0\ufe0f Lõuend on peidetud! Kuva lõuend või lülita joonistamiseks kinnitatud kihile.</string>
+    <string name="annotation_current_project_title">Praegune: %1$s</string>
+    <string name="annotation_loaded_project">\u2705 Laaditud: %1$s</string>
+    <string name="annotation_new_project">\ud83d\udcdd Uus projekt: %1$s</string>
+    <string name="annotation_created">\u2728 Loodud: %1$s</string>
+    <string name="annotation_deleted">\ud83d\uddd1\ufe0f Kustutatud: %1$s</string>
+    <string name="annotation_reordered">\u2195\ufe0f Ümberjärjestatud: %1$s</string>
+    <string name="annotation_deleted_preserved">\ud83d\uddd1\ufe0f Kustutatud: %1$s (säilitatud tagasivõtmiseks)</string>
+    <string name="mini_app_default_title">Minirakendus</string>
+    <string name="mini_app_learn_more_upcoming">Loe selle tulevase funktsiooni kohta rohkem</string>
+    <!-- in-app web view -->
+    <string name="webview_more_options">Rohkem valikuid</string>
+    <string name="webview_open_in_browser">Ava brauseris</string>
+    <string name="webview_no_browser">Selle lingi avamiseks ei leitud ühtegi rakendust</string>
+    <string name="universal_continue">Jätka</string>
+    <string name="review_confirm_message">See avab FadCami tagasisidevormi rakendusesiseses brauseris.</string>
+    <string name="report_confirm_message">See avab FadCami vigade jälgija rakendusesiseses brauseris.</string>
+
     <!-- Camera switch shortcut (Full only). -->
     <string name="camera_switch_dual_unsupported">Kahe kaamera režiimis ei saa kaamerat vahetada</string>
     <string name="camera_switch_failed">Kaamera vahetamine ebaõnnestus</string>
@@ -2714,6 +2918,10 @@ Igavesti sinu.</string>
     <string name="open_source_licenses_row_title">Kolmandate osapoolte litsentsid</string>
     <string name="open_source_licenses_row_subtitle">Teegid, fondid ja ressursid, mida see versioon kasutab</string>
     <string name="open_source_licenses_summary">%1$d kirjet, %2$d litsentsitüüpi. Puuduta litsentsi, et seda lugeda.</string>
+    <plurals name="open_source_licenses_library_count">
+        <item quantity="one">%1$d teek</item>
+        <item quantity="other">%1$d teeki</item>
+    </plurals>
     <string name="open_source_licenses_expand">Kuva litsentsi tekst</string>
     <string name="open_source_licenses_unavailable">Litsentsiteave puudub sellest versioonist.</string>
     <string name="open_source_licenses_external_terms">Neid tingimusi ei saa rakendusega kaasa panna ja need on saadaval veebis:</string>
@@ -2748,8 +2956,8 @@ Igavesti sinu.</string>
     <string name="fadcam_pro_feature_notes_desc">FadCam tavalise märkmete rakenduse taga.</string>
     <string name="fadcam_pro_feature_calc_desc">FadCam töötava kalkulaatori taga.</string>
     <string name="fadcam_pro_feature_weather_desc">FadCam ilmarakenduse taga.</string>
-    <string name="watermark_disabled_message" translatable="false">Vesimärk on välja lülitatud (salvestustes vesimärki ei kuvata).</string>
-    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="watermark_disabled_message">Vesimärk on välja lülitatud (salvestustes vesimärki ei kuvata).</string>
+    <string name="helper_app_icon_option">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Mikrofon</string>
     <string name="fadrec_audio_source_mic">Mikrofon</string>
     <string name="onboarding_microphone">Mikrofon</string>

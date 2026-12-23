@@ -203,6 +203,8 @@
     <string name="home_clock_display_timeonly_desc">Tampilkan hanya baris waktu utama</string>
     <string name="home_clock_display_english_desc">Tampilkan waktu dengan baris tanggal Inggris</string>
     <string name="home_clock_display_islamic_desc">Tampilkan waktu dengan baris kalender Inggris dan Islam</string>
+    <string name="home_clock_color_follow_theme">Ikuti tema</string>
+    <string name="home_clock_color_follow_theme_desc">Gunakan permukaan dan aksen jam dari tema yang dipilih.</string>
     <string name="home_clock_color_option">Warna jam</string>
     <string name="home_clock_color_option_desc">Pilih warna aksen/latar belakang yang digunakan oleh kartu jam</string>
     <string name="home_clock_color_helper">Pilih warna kartu jam dari palet Beranda.</string>
@@ -572,6 +574,7 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="rename_video_title">Ganti Nama Video</string>
     <string name="rename_video_hint">Masukkan nama baru</string>
     <string name="toast_rename_name_empty">Nama tidak bisa kosong</string>
+    <string name="toast_rename_same_name">Nama tidak berubah</string>
     <string name="toast_rename_failed">Gagal mengganti nama video</string>
     <string name="toast_rename_success">Video berhasil diubah namanya</string>
     <string name="rename_layer_title">Ubah Nama Layer</string>
@@ -1051,6 +1054,8 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="faditor_flip_title">Balik</string>
     <string name="faditor_home_tagline">Editor video ringkas</string>
     <string name="faditor_start_project">Mulai Proyek Baru</string>
+    <string name="faditor_choose_video">Pilih video</string>
+    <string name="faditor_action_subtitle">Dengan cepat ekstrak momen penting dari rekaman FadCam Anda atau lakukan pengeditan video sehari-hari yang sederhana.</string>
     <string name="faditor_recent_projects">Proyek Terbaru</string>
     <string name="faditor_select_items">Pilih item</string>
     <string name="faditor_selected_count">%1$d dipilih</string>
@@ -1729,6 +1734,16 @@ Apakah Anda ingin beralih ke H.264 dan mulai merekam?</string>
     <!-- Fullscreen Preview -->
     <string name="fullscreen_preview_close">Tutup layar penuh</string>
     <string name="fullscreen_preview_not_recording">Mulai perekaman terlebih dahulu untuk menggunakan pratinjau layar penuh</string>
+    <string name="fullscreen_label_mirror">Cermin</string>
+    <string name="fullscreen_immersive_enter">Masuk ke pratinjau imersif</string>
+    <string name="fullscreen_immersive_exit">Keluar dari pratinjau imersif</string>
+    <string name="fullscreen_tap_to_show_controls">Ketuk untuk menampilkan kontrol</string>
+    <string name="fullscreen_record_badge">Merekam</string>
+    <string name="fullscreen_paused_badge">Dijeda</string>
+    <string name="fullscreen_label_focus">Fokus</string>
+    <string name="fullscreen_audio_unavailable">Perekaman audio dinonaktifkan di pengaturan</string>
+    <string name="fullscreen_feature_unavailable">Tidak didukung oleh kamera ini</string>
+    <string name="fullscreen_camera_details">Pengaturan kamera: %1$s</string>
 <string name="front_video_mirror_enable">Aktifkan balik video depan</string>
     <string name="front_video_mirror_disable">Nonaktifkan balik video depan</string>
     <string name="preview_dual_not_supported">Pratinjau-saja berfungsi pada kamera depan/belakang saja</string>
@@ -2551,6 +2566,26 @@ Dukungan otomasi berbasis intent (Tasker, MacroDroid, dll.) untuk memicu Aplikas
 
 
     <string name="app_age_a_while">beberapa saat</string>
+    <plurals name="app_age_year">
+        <item quantity="one">%1$d tahun</item>
+        <item quantity="other">%1$d tahun</item>
+    </plurals>
+    <plurals name="app_age_month">
+        <item quantity="one">%1$d bulan</item>
+        <item quantity="other">%1$d bulan</item>
+    </plurals>
+    <plurals name="app_age_day">
+        <item quantity="one">%1$d hari</item>
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="app_age_hour">
+        <item quantity="one">%1$d jam</item>
+        <item quantity="other">%1$d jam</item>
+    </plurals>
+    <plurals name="app_age_minute">
+        <item quantity="one">%1$d menit</item>
+        <item quantity="other">%1$d menit</item>
+    </plurals>
     <string name="app_usage_installed_on">Dipasang pada</string>
     <string name="app_usage_updated_on">Terakhir diperbarui pada</string>
     <string name="pro_dossier_header">FADSEC LAB // DOSIER INTERNAL</string>
@@ -2759,6 +2794,10 @@ Milikmu selamanya.</string>
     <string name="onboarding_open_settings">Buka Pengaturan</string>
     <!-- Onboarding mascot: casual localized hello (the Salam stays untranslated). -->
     <string name="onboarding_mascot_greeting_casual">Halo!</string>
+    <plurals name="open_source_licenses_library_count">
+        <item quantity="one">%1$d pustaka</item>
+        <item quantity="other">%1$d pustaka</item>
+    </plurals>
     <string name="zoom_lens_unavailable_banner">Ponsel ini tidak mengekspos kamera ultra-wide ke aplikasi. Zoom di bawah 1.0x akan tetap di 1.0x.</string>
     <string name="records_display_group_title">Tampilan</string>
 
@@ -2904,6 +2943,135 @@ Milikmu selamanya.</string>
     <string name="assets_download_hint">%1$s MB. Memerlukan koneksi internet.</string>
     <string name="assets_remove_hint">Membebaskan %1$s MB.</string>
 
+    <string name="home_recording_paused">Perekaman Dijeda</string>
+    <string name="tip_long_press_preview">Tekan lama pratinjau untuk menonaktifkannya.</string>
+    <string name="dialog_saving_to_gallery">Menyimpan ke galeri\u2026</string>
+    <string name="dialog_saving_file">Menyimpan \'%1$s\'\u2026</string>
+    <string name="dialog_restoring_items">Memulihkan %1$d item\u2026</string>
+    <string name="dialog_loading_projects">Memuat proyek\u2026</string>
+    <string name="dialog_checking_for_updates">Memeriksa pembaruan\u2026</string>
+    <string name="mini_app_info_key_features">Fitur Utama</string>
+    <string name="mini_app_info_stay_tuned">Nantikan pembaruan</string>
+    <string name="mini_app_info_discord">Ikuti kami di Discord untuk berita terbaru dan rilis fitur.</string>
+    <string name="mini_apps_info_intro">Aplikasi Mini adalah aplikasi utilitas kecil di dalam FadCam yang menyediakan alat dan fitur berguna untuk akses cepat.</string>
+    <string name="mini_apps_info_features">\u2022 Senter: Alat senter yang dimodernisasi dengan pola kustom.\n\u2022 Pemindai QR: Pindai kode QR dan barcode secara instan.</string>
+    <string name="mini_apps_info_qr_details">Saat Anda memindai kode, FadCam otomatis menyimpan gambar bingkai yang diambil beserta metadata data mentahnya ke rekaman Anda. Ini memastikan Anda memiliki referensi permanen dan tidak pernah kehilangan informasi yang dipindai.</string>
+    <string name="remote_data_served">Data Dilayani</string>
+    <string name="remote_view_event_logs">Lihat Log Peristiwa</string>
+    <string name="remote_speed_test_disclaimer">\u2139\ufe0f Tes kecepatan menggunakan unduhan file kecil dan mungkin menunjukkan nilai lebih rendah dari bandwidth aktual Anda. Tes berjalan otomatis setiap 2 menit.</string>
+    <string name="remote_quality_capped_note">\u2139\ufe0f Bitrate dan frame rate dibatasi per preset saat streaming. Resolusi selalu diatur dari Pengaturan Perekaman. Mulai ulang perekaman agar perubahan berlaku.</string>
+    <string name="remote_quality_low_desc">1 Mbps, maks 15fps\nBagus untuk koneksi sangat buruk</string>
+    <string name="remote_quality_medium_desc">2,5 Mbps, maks 24fps\nKualitas seimbang</string>
+    <string name="remote_quality_high_desc">5 Mbps, maks 30fps\nStreaming HD (default)</string>
+    <string name="remote_quality_ultra_desc">8 Mbps, maks 30fps\nKualitas maksimum</string>
+    <string name="remote_segments_info">Segmen (juga disebut fragmen dalam fMP4) adalah potongan video kecil yang menyusun siaran langsung Anda. Aplikasi mempertahankan buffer melingkar untuk segmen terbaru, memungkinkan klien mulai menonton dari titik mana pun di buffer.\n\n\u2022 Setiap segmen = ~1 detik video\n\u2022 Buffer menyimpan 15 segmen terakhir (~15 detik)\n\u2022 Klien meminta segmen melalui playlist HLS\n\u2022 Segmen lama diganti saat segmen baru tiba</string>
+    <string name="whats_new_heading">\u2728 Yang Baru</string>
+    <string name="whats_new_intro">Fitur baru, peningkatan, dan perbaikan bug di versi ini.</string>
+    <string name="whats_new_reenable_hint">Aktifkan lagi di Pengaturan \u2192 toggle \'Tampilkan Pengenalan\'</string>
+    <string name="desc_app_store">Unduh di App Store</string>
+    <string name="desc_github_repo">Dapatkan di GitHub</string>
+    <string name="recording_shortcut_failed_start">Gagal memulai perekaman</string>
+    <string name="recording_shortcut_failed_stop">Gagal menghentikan perekaman</string>
+    <string name="service_motion_unavailable">Deteksi gerakan tidak tersedia: backend OpenCV gagal diinisialisasi.</string>
+    <string name="service_stream_preset_invalid">Preset stream tidak valid - periksa pengaturan kualitas</string>
+    <string name="service_start_too_soon">Harap tunggu sebelum memulai perekaman lagi</string>
+    <string name="remote_password_required">Kata sandi tidak boleh kosong</string>
+    <string name="remote_link_account_first">Tautkan akun FadSec ID Anda terlebih dahulu</string>
+    <string name="remote_e2e_setup_in_dashboard">Atur enkripsi E2E di dasbor FadCam terlebih dahulu, lalu tautkan ulang perangkat ini</string>
+    <string name="remote_e2e_configured">Enkripsi E2E dikonfigurasi</string>
+    <string name="remote_e2e_wrong_password">Kata sandi salah \u2014 silakan coba lagi</string>
+    <string name="remote_e2e_setup_failed">Pengaturan gagal: %1$s</string>
+    <string name="remote_autolock_set">Batas waktu kunci otomatis diatur ke: %1$s</string>
+    <string name="remote_device_id_copied">ID Perangkat disalin</string>
+    <string name="remote_ip_copied">IP disalin: %1$s</string>
+    <string name="remote_stream_starting">Server stream sedang dimulai\u2026</string>
+    <string name="remote_stream_stopped">Server stream dihentikan</string>
+    <string name="remote_no_cloud_viewers">Tidak ada penonton cloud terhubung</string>
+    <string name="remote_quality_updated">Kualitas diperbarui ke %1$s</string>
+    <string name="remote_quality_updated_restart">Kualitas diperbarui ke %1$s. Mulai ulang perekaman untuk menerapkan.</string>
+    <string name="remote_quality_already_set">Kualitas sudah diatur ke %1$s</string>
+    <string name="remote_orientation_updated">Orientasi stream diperbarui ke %1$s</string>
+    <string name="remote_orientation_already_set">Orientasi sudah diatur ke %1$s</string>
+    <string name="home_recording_failed_title">Perekaman Gagal</string>
+    <string name="home_error_copied">Kesalahan disalin ke papan klip</string>
+    <string name="home_error_stop_service">Kesalahan menghentikan layanan</string>
+    <string name="home_error_no_activity_context">Kesalahan: Tidak dapat mengakses konteks aktivitas</string>
+    <string name="home_error_trash_container">Kesalahan membuka sampah (kontainer tidak ditemukan).</string>
+    <string name="home_error_trash">Kesalahan membuka sampah.</string>
+    <string name="home_preview_failed">Pratinjau tidak dapat dimulai. Coba tekan lama lagi.</string>
+    <string name="home_no_torch">Tidak ada senter tersedia</string>
+    <string name="home_torch_set">Senter: %1$s</string>
+    <string name="home_switching_to_camera">Beralih ke kamera %1$s\u2026</string>
+    <string name="camera_front">depan</string>
+    <string name="camera_rear">belakang</string>
+    <string name="fadrec_overlay_permission_required">Izin overlay diperlukan untuk kontrol mengambang</string>
+    <string name="fadrec_screen_recording_unavailable">Perekaman layar tidak tersedia di perangkat ini</string>
+    <string name="fadrec_screen_capture_intent_failed">Gagal membuat intent tangkapan layar</string>
+    <string name="fadrec_screen_recording_start_failed">Kesalahan memulai perekaman layar</string>
+    <string name="fadrec_screen_recording_permission_denied">Izin perekaman layar ditolak</string>
+    <string name="fadrec_toggle_mute_desc">Alihkan bisu (saat merekam)</string>
+    <string name="fadrec_no_projects">Tidak ada proyek ditemukan</string>
+    <string name="trash_file_not_in_trash">File tidak ditemukan di sampah.</string>
+    <string name="trash_cannot_locate_file">Tidak dapat menemukan file.</string>
+    <string name="player_error_no_uri">Kesalahan: URI video tidak ditemukan</string>
+    <string name="player_error_playing">Kesalahan memutar video</string>
+    <string name="player_error_no_uri_short">Tidak ada URI video</string>
+    <string name="player_cannot_play_video">Tidak dapat memutar video: %1$s</string>
+    <string name="player_playback_error">Kesalahan pemutaran: %1$s</string>
+    <string name="copied_to_clipboard">Disalin</string>
+    <string name="video_info_copied">Info video disalin ke papan klip</string>
+    <string name="clipboard_unavailable">Tidak dapat mengakses papan klip</string>
+    <string name="watch_cannot_play">Tidak dapat memutar: %1$s</string>
+    <string name="watch_save_failed">Penyimpanan gagal: %1$s</string>
+    <string name="records_dock_processed">Berhasil memproses %1$d item</string>
+    <string name="records_dock_processed_skipped">Diproses %1$d, dilewati %2$d</string>
+    <string name="records_dock_failed">Gagal memproses %1$d item</string>
+    <string name="records_dock_completed">Selesai: %1$d/%2$d (Gagal: %3$d)</string>
+    <string name="records_dock_completed_short">Selesai: %1$d, Gagal: %2$d</string>
+    <string name="copied_endpoint">Disalin: %1$s</string>
+    <string name="client_label_number">Klien %1$d</string>
+    <string name="client_api_calls">Panggilan API: %1$d (GET: %2$d, POST: %3$d)</string>
+    <string name="client_api_calls_none">Panggilan API: 0 (GET: 0, POST: 0)</string>
+    <string name="client_api_helper">\ud83d\udce5 GET: kueri status  \u2022  \ud83d\udce4 POST: perintah kontrol</string>
+    <string name="network_last_tested">Terakhir diuji: %1$s</string>
+    <string name="network_last_tested_never">Terakhir diuji: Tidak pernah</string>
+    <string name="annotation_current_project_none">Saat ini: Tidak Ada</string>
+    <string name="annotation_delete_all_projects_warning">Ini akan menghapus SEMUA proyek secara permanen. Tindakan ini tidak dapat dibatalkan!</string>
+    <string name="annotation_delete_project_title">Hapus Proyek?</string>
+    <string name="annotation_project_deleted">Proyek dihapus</string>
+    <string name="annotation_project_delete_failed">Gagal menghapus proyek</string>
+    <string name="annotation_project_load_failed">\u274c Gagal memuat proyek</string>
+    <string name="annotation_selection_mode_hint">\ud83d\udc46 Mode pilihan: Ketuk untuk memilih, seret untuk memindahkan</string>
+    <string name="annotation_draw_mode_hint">\ud83d\udd8a\ufe0f Mode gambar</string>
+    <string name="annotation_text_added">\u270f\ufe0f Teks ditambahkan!</string>
+    <string name="annotation_text_updated">\u270f\ufe0f Teks diperbarui!</string>
+    <string name="annotation_text_deleted">\ud83d\uddd1\ufe0f Teks dihapus!</string>
+    <string name="annotation_pages_reordered">Halaman diurutkan ulang</string>
+    <string name="annotation_rename_dialog_error">Kesalahan menampilkan dialog ganti nama</string>
+    <string name="annotation_enabled_hint">\u270f\ufe0f Anotasi Diaktifkan - Gambar dengan bebas</string>
+    <string name="annotation_disabled_hint">\ud83d\udcf1 Anotasi Dinonaktifkan - Gunakan ponsel secara normal</string>
+    <string name="annotation_enable_tools_hint">Aktifkan untuk menggunakan alat anotasi</string>
+    <string name="annotation_canvas_visible">\ud83d\udc41\ufe0f Kanvas Terlihat</string>
+    <string name="annotation_show_canvas">Tampilkan Kanvas</string>
+    <string name="annotation_pinned_layers_visible">Lapisan yang disematkan masih terlihat</string>
+    <string name="annotation_canvas_hidden_pinned">Kanvas Tersembunyi - Lapisan yang disematkan masih terlihat</string>
+    <string name="annotation_canvas_hidden_warning">\u26a0\ufe0f Kanvas tersembunyi! Tampilkan kanvas atau beralih ke lapisan yang disematkan untuk menggambar</string>
+    <string name="annotation_current_project_title">Saat ini: %1$s</string>
+    <string name="annotation_loaded_project">\u2705 Dimuat: %1$s</string>
+    <string name="annotation_new_project">\ud83d\udcdd Proyek Baru: %1$s</string>
+    <string name="annotation_created">\u2728 Dibuat: %1$s</string>
+    <string name="annotation_deleted">\ud83d\uddd1\ufe0f Dihapus: %1$s</string>
+    <string name="annotation_reordered">\u2195\ufe0f Diurutkan ulang: %1$s</string>
+    <string name="annotation_deleted_preserved">\ud83d\uddd1\ufe0f Dihapus: %1$s (disimpan untuk urungkan)</string>
+    <string name="mini_app_default_title">Aplikasi Mini</string>
+    <string name="mini_app_learn_more_upcoming">Pelajari lebih lanjut tentang fitur mendatang ini</string>
+    <string name="webview_more_options">Opsi lainnya</string>
+    <string name="webview_open_in_browser">Buka di browser</string>
+    <string name="webview_no_browser">Tidak ada aplikasi untuk membuka tautan ini</string>
+    <string name="universal_continue">Lanjutkan</string>
+    <string name="review_confirm_message">Ini akan membuka formulir masukan FadCam di browser dalam aplikasi.</string>
+    <string name="report_confirm_message">Ini akan membuka pelacak masalah FadCam di browser dalam aplikasi.</string>
+
     <!-- Camera switch shortcut (Full only). -->
     <string name="camera_switch_dual_unsupported">Tidak dapat mengganti kamera dalam mode Ganda</string>
     <string name="camera_switch_failed">Gagal mengganti kamera</string>
@@ -3001,8 +3169,8 @@ Milikmu selamanya.</string>
 
 
 
-    <string name="watermark_disabled_message" translatable="false">Tanda air dinonaktifkan (tidak akan ada tanda air dalam rekaman).</string>
-    <string name="helper_app_icon_option" translatable="false">Select an alternative launcher icon.</string>
+    <string name="watermark_disabled_message">Tanda air dinonaktifkan (tidak akan ada tanda air dalam rekaman).</string>
+    <string name="helper_app_icon_option">Select an alternative launcher icon.</string>
     <string name="setting_microphone">Mikrofon</string>
     <string name="fadrec_audio_source_mic">Mikrofon</string>
     <string name="onboarding_microphone">Mikrofon</string>

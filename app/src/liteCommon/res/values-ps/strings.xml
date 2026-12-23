@@ -7,4 +7,23 @@
     <string name="pro_screen_tier">Lite Pro</string>
     <string name="pro_screen_price_detail">3 zaati Lite Pro apps · Da umar updates</string>
     <string name="pro_screen_owned_subtitle">Dre apps prana kari shwe.</string>
+    <string name="pro_screen_bundle">Dre zaati apps. Da tase da hamisha paara.</string>
+    <string name="pro_screen_everything">Tsel free features</string>
+    <string name="pro_screen_everything_desc">Tsal che pa free version ke de, ham shamil de.</string>
+    <string name="fadcam_pro_subtitle">Dre penhan apps. Yaw purchase.</string>
+    <string name="fadcam_pro_get_button">FadCam Lite Pro Wokhla Ka</string>
+    <string name="fadcam_pro_separate_apk">Juda app · Da FadCam Lite sara yawdze kar kai</string>
+    <string name="fadcam_pro_feature_everything_icon">Har shay pa FadCam Lite ke</string>
+    <string name="fadcam_pro_feature_everything">Har shay pa FadCam Lite ke</string>
+    <string name="fadcam_pro_owned_subtitle">Dre apps prana kari shwe.</string>
+    <string name="fadcam_pro_owned_note">Da project pa mlatarr manana. Pwoshtane ya kda masala lari? Har wakht pa Discord rabta ka.</string>
+    <string name="fadcam_pro_offer_after_beta">La beta pas la: yaw payment, har mustaqbil Lite Pro update shamil de.</string>
+    <string name="fadcam_pro_support_message">FadCam Lite free pati de, bela ads aw bela tracking. Lite Pro prani kawal hamda lara de che da Lite line jorawal jari pati shi: tase dre penhan apps, wradi builds aw mustaqim support warkel shi — aw free app da hargaw lapara free pati de. Da pura muamla hamda de.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">Tol dre apps · da umar updates</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam Lite da yaw sada yadashtuno app pa shaa.</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam Lite da yaw kari calculator pa shaa.</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam Lite da yaw mausam app pa shaa.</string>
+    <string name="app_usage_since_install">Tase FadCam Lite %1$s da paara kaari</string>
+    <string name="app_usage_since_install_title">Tase FadCam Lite karawal</string>
 </resources>

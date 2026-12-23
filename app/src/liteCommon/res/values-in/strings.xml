@@ -7,4 +7,23 @@
     <string name="pro_screen_tier">Lite Pro</string>
     <string name="pro_screen_price_detail">3 aplikasi privat Lite Pro · Pembaruan seumur hidup</string>
     <string name="pro_screen_owned_subtitle">Ketiga aplikasi terbuka.</string>
+    <string name="pro_screen_bundle">Tiga aplikasi privat. Milikmu selamanya.</string>
+    <string name="pro_screen_everything">Semua fitur gratis</string>
+    <string name="pro_screen_everything_desc">Semua yang ada di versi gratis sudah termasuk.</string>
+    <string name="fadcam_pro_subtitle">Tiga aplikasi menyamar. Satu pembelian.</string>
+    <string name="fadcam_pro_get_button">Dapatkan FadCam Lite Pro</string>
+    <string name="fadcam_pro_separate_apk">Aplikasi terpisah · Terpasang berdampingan dengan FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything_icon">Semua yang ada di FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything">Semua yang ada di FadCam Lite</string>
+    <string name="fadcam_pro_owned_subtitle">Ketiga aplikasi terbuka.</string>
+    <string name="fadcam_pro_owned_note">Terima kasih telah mendukung proyek ini. Ada pertanyaan atau masalah? Hubungi kami di Discord kapan saja.</string>
+    <string name="fadcam_pro_offer_after_beta">Setelah beta: satu pembayaran, semua pembaruan Lite Pro mendatang termasuk.</string>
+    <string name="fadcam_pro_support_message">FadCam Lite tetap gratis, tanpa iklan dan tanpa pelacakan. Membeli Lite Pro adalah cara lini Lite terus dikembangkan: kamu mendapatkan tiga aplikasi menyamar, build awal, dan dukungan langsung — dan aplikasi gratis tetap gratis untuk semua orang. Itulah kesepakatannya.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">Ketiga aplikasi · pembaruan seumur hidup</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam Lite di balik aplikasi catatan biasa.</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam Lite di balik kalkulator yang berfungsi.</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam Lite di balik aplikasi cuaca.</string>
+    <string name="app_usage_since_install">Menggunakan FadCam Lite selama %1$s</string>
+    <string name="app_usage_since_install_title">Menggunakan FadCam Lite selama</string>
 </resources>

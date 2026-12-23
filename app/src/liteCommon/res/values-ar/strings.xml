@@ -7,4 +7,23 @@
     <string name="pro_screen_tier">Lite Pro</string>
     <string name="pro_screen_price_detail">3 تطبيقات Lite Pro خاصة · تحديثات مدى الحياة</string>
     <string name="pro_screen_owned_subtitle">تم فتح التطبيقات الثلاثة.</string>
+    <string name="pro_screen_bundle">ثلاثة تطبيقات خاصة. ملكك إلى الأبد.</string>
+    <string name="pro_screen_everything">كل الميزات المجانية</string>
+    <string name="pro_screen_everything_desc">كل ما في النسخة المجانية مشمول.</string>
+    <string name="fadcam_pro_subtitle">ثلاثة تطبيقات متنكرة. شراء واحد.</string>
+    <string name="fadcam_pro_get_button">احصل على FadCam Lite Pro</string>
+    <string name="fadcam_pro_separate_apk">تطبيق منفصل · يتم تثبيته إلى جانب FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything_icon">كل ما في FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything">كل ما في FadCam Lite</string>
+    <string name="fadcam_pro_owned_subtitle">تم فتح التطبيقات الثلاثة.</string>
+    <string name="fadcam_pro_owned_note">شكرًا لدعمك المشروع. أسئلة أو مشكلة؟ تواصل معنا على Discord في أي وقت.</string>
+    <string name="fadcam_pro_offer_after_beta">بعد الإصدار التجريبي: دفعة واحدة، وكل تحديثات Lite Pro المستقبلية مشمولة.</string>
+    <string name="fadcam_pro_support_message">يبقى FadCam Lite مجانيًا، بلا إعلانات وبلا تتبع. شراء Lite Pro هو ما يبقي خط Lite قيد التطوير: تحصل على التطبيقات الثلاثة المتنكرة، وإصدارات مبكرة، ودعم مباشر — ويبقى التطبيق المجاني مجانيًا للجميع. هذه هي الصفقة كاملة.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">التطبيقات الثلاثة · تحديثات مدى الحياة</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam Lite خلف تطبيق ملاحظات بسيط.</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam Lite خلف آلة حاسبة تعمل.</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam Lite خلف تطبيق طقس.</string>
+    <string name="app_usage_since_install">أنت تستخدم FadCam Lite منذ %1$s</string>
+    <string name="app_usage_since_install_title">لقد استخدمت FadCam Lite لمدة</string>
 </resources>

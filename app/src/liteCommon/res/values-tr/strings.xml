@@ -7,4 +7,23 @@
     <string name="pro_screen_tier">Lite Pro</string>
     <string name="pro_screen_price_detail">3 özel Lite Pro uygulama · Ömür boyu güncelleme</string>
     <string name="pro_screen_owned_subtitle">Üç uygulamanın kilidi açık.</string>
+    <string name="pro_screen_bundle">Üç özel uygulama. Sonsuza dek senin.</string>
+    <string name="pro_screen_everything">Tüm ücretsiz özellikler</string>
+    <string name="pro_screen_everything_desc">Ücretsiz sürümdeki her şey dahildir.</string>
+    <string name="fadcam_pro_subtitle">Üç gizlenmiş uygulama. Tek satın alma.</string>
+    <string name="fadcam_pro_get_button">FadCam Lite Pro\'yu edin</string>
+    <string name="fadcam_pro_separate_apk">Ayrı uygulama · FadCam Lite ile birlikte kurulur</string>
+    <string name="fadcam_pro_feature_everything_icon">FadCam Lite içindeki her şey</string>
+    <string name="fadcam_pro_feature_everything">FadCam Lite içindeki her şey</string>
+    <string name="fadcam_pro_owned_subtitle">Üç uygulamanın kilidi açık.</string>
+    <string name="fadcam_pro_owned_note">Projeyi desteklediğiniz için teşekkürler. Sorunuz mu var ya da bir sorunla mı karşılaştınız? Discord\'tan bize her zaman ulaşabilirsiniz.</string>
+    <string name="fadcam_pro_offer_after_beta">Beta sonrası: tek ödeme, gelecekteki tüm Lite Pro güncellemeleri dahil.</string>
+    <string name="fadcam_pro_support_message">FadCam Lite reklamsız ve izleme olmadan ücretsiz kalır. Lite Pro satın almak, Lite serisinin geliştirilmeye devam etmesini sağlar: üç gizlenmiş uygulama, erken sürümler ve doğrudan destek alırsınız — ücretsiz uygulama da herkes için ücretsiz kalır. Anlaşma bu kadar.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">Üç uygulama · ömür boyu güncellemeler</string>
+    <string name="fadcam_pro_feature_notes_desc">Sıradan bir not uygulamasının arkasında FadCam Lite.</string>
+    <string name="fadcam_pro_feature_calc_desc">Çalışan bir hesap makinesinin arkasında FadCam Lite.</string>
+    <string name="fadcam_pro_feature_weather_desc">Bir hava durumu uygulamasının arkasında FadCam Lite.</string>
+    <string name="app_usage_since_install">FadCam Lite\'ı %1$s kullanıyorsun</string>
+    <string name="app_usage_since_install_title">FadCam Lite\'ı kullanalı</string>
 </resources>

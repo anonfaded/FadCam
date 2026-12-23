@@ -9,4 +9,21 @@
     <string name="pro_screen_owned_subtitle">Os três apps estão desbloqueados.</string>
     <string name="app_usage_since_install">Você está usando o FadCam Lite há %1$s</string>
     <string name="app_usage_since_install_title">Usando o FadCam Lite há</string>
+    <string name="pro_screen_bundle">Três apps privados. Para sempre seus.</string>
+    <string name="pro_screen_everything">Todos os recursos gratuitos</string>
+    <string name="pro_screen_everything_desc">Tudo o que há na versão gratuita está incluído.</string>
+    <string name="fadcam_pro_subtitle">Três apps disfarçados. Uma única compra.</string>
+    <string name="fadcam_pro_get_button">Obter FadCam Lite Pro</string>
+    <string name="fadcam_pro_separate_apk">App separado · Instala junto com o FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything_icon">Tudo o que há no FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything">Tudo o que há no FadCam Lite</string>
+    <string name="fadcam_pro_owned_subtitle">Os três apps estão desbloqueados.</string>
+    <string name="fadcam_pro_owned_note">Obrigado por apoiar o projeto. Tem dúvidas ou algum problema? Fale conosco no Discord a qualquer momento.</string>
+    <string name="fadcam_pro_offer_after_beta">Depois do beta: um pagamento único, com todas as futuras atualizações do Lite Pro incluídas.</string>
+    <string name="fadcam_pro_support_message">O FadCam Lite continua gratuito, sem anúncios e sem rastreamento. Comprar o Lite Pro é o que mantém a linha Lite em desenvolvimento: você recebe os três apps disfarçados, builds antecipados e suporte direto — e o app gratuito continua gratuito para todos. É esse o acordo.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">Os três apps · atualizações para toda a vida</string>
+    <string name="fadcam_pro_feature_notes_desc">O FadCam Lite por trás de um app de notas comum.</string>
+    <string name="fadcam_pro_feature_calc_desc">O FadCam Lite por trás de uma calculadora funcional.</string>
+    <string name="fadcam_pro_feature_weather_desc">O FadCam Lite por trás de um app de clima.</string>
 </resources>

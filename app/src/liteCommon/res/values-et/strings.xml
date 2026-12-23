@@ -7,4 +7,23 @@
     <string name="pro_screen_tier">Lite Pro</string>
     <string name="pro_screen_price_detail">3 privaatset Lite Pro rakendust · Eluaegsed uuendused</string>
     <string name="pro_screen_owned_subtitle">Kõik kolm rakendust on avatud.</string>
+    <string name="pro_screen_bundle">Kolm privaatset rakendust. Igavesti sinu.</string>
+    <string name="pro_screen_everything">Kõik tasuta funktsioonid</string>
+    <string name="pro_screen_everything_desc">Kõik tasuta versiooni funktsioonid on kaasas.</string>
+    <string name="fadcam_pro_subtitle">Kolm varjatud rakendust. Üks ost.</string>
+    <string name="fadcam_pro_get_button">Hangi FadCam Lite Pro</string>
+    <string name="fadcam_pro_separate_apk">Eraldi rakendus · Paigaldatakse FadCam Lite kõrvale</string>
+    <string name="fadcam_pro_feature_everything_icon">Kõik FadCam Lite\'is</string>
+    <string name="fadcam_pro_feature_everything">Kõik FadCam Lite\'is</string>
+    <string name="fadcam_pro_owned_subtitle">Kõik kolm rakendust on avatud.</string>
+    <string name="fadcam_pro_owned_note">Aitäh, et projekti toetad. Küsimus või probleem? Kirjuta meile igal ajal Discordis.</string>
+    <string name="fadcam_pro_offer_after_beta">Pärast beetaversiooni: üks makse, kõik tulevased Lite Pro uuendused kaasas.</string>
+    <string name="fadcam_pro_support_message">FadCam Lite jääb tasuta, ilma reklaamide ja jälgimiseta. Lite Pro ostmine on viis, kuidas Lite tootesari edasi areneb: saad kolm varjatud rakendust, varajased versioonid ja otsese toe — ning tasuta rakendus jääb kõigile tasuta. See ongi kogu diil.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">Kõik kolm rakendust · eluaegsed uuendused</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam Lite tavalise märkmete rakenduse taga.</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam Lite töötava kalkulaatori taga.</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam Lite ilmarakenduse taga.</string>
+    <string name="app_usage_since_install">Oled FadCam Lite\'i kasutanud juba %1$s</string>
+    <string name="app_usage_since_install_title">FadCam Lite on kasutusel olnud</string>
 </resources>

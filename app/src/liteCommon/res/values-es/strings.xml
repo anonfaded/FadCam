@@ -7,4 +7,23 @@
     <string name="pro_screen_tier">Lite Pro</string>
     <string name="pro_screen_price_detail">3 apps privadas Lite Pro · Actualizaciones de por vida</string>
     <string name="pro_screen_owned_subtitle">Las tres apps desbloqueadas.</string>
+    <string name="pro_screen_bundle">Tres apps privadas. Tuyas para siempre.</string>
+    <string name="pro_screen_everything">Todas las funciones gratuitas</string>
+    <string name="pro_screen_everything_desc">Todo lo de la versión gratuita está incluido.</string>
+    <string name="fadcam_pro_subtitle">Tres apps camufladas. Una sola compra.</string>
+    <string name="fadcam_pro_get_button">Obtener FadCam Lite Pro</string>
+    <string name="fadcam_pro_separate_apk">App independiente · Se instala junto a FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything_icon">Todo en FadCam Lite</string>
+    <string name="fadcam_pro_feature_everything">Todo en FadCam Lite</string>
+    <string name="fadcam_pro_owned_subtitle">Las tres apps desbloqueadas.</string>
+    <string name="fadcam_pro_owned_note">Gracias por apoyar el proyecto. ¿Tienes preguntas o algún problema? Escríbenos en Discord cuando quieras.</string>
+    <string name="fadcam_pro_offer_after_beta">Después de la beta: un solo pago, todas las actualizaciones futuras de Lite Pro incluidas.</string>
+    <string name="fadcam_pro_support_message">FadCam Lite sigue siendo gratis, sin anuncios ni rastreo. Comprar Lite Pro es lo que permite que la línea Lite siga creciendo: obtienes las tres apps camufladas, versiones anticipadas y soporte directo — y la app gratuita sigue siendo gratis para todos. Ese es el trato.</string>
+    <string name="fadcam_pro_column_label">Lite Pro</string>
+    <string name="fadcam_pro_price_note">Las tres apps · actualizaciones de por vida</string>
+    <string name="fadcam_pro_feature_notes_desc">FadCam Lite tras una app de notas simple.</string>
+    <string name="fadcam_pro_feature_calc_desc">FadCam Lite tras una calculadora funcional.</string>
+    <string name="fadcam_pro_feature_weather_desc">FadCam Lite tras una app del tiempo.</string>
+    <string name="app_usage_since_install">Llevas usando FadCam Lite desde hace %1$s</string>
+    <string name="app_usage_since_install_title">Usas FadCam Lite desde hace</string>
 </resources>
