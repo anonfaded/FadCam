@@ -1358,10 +1358,10 @@
     <string name="update_fdroid_note">從 F-Droid 安裝的嗎？可以忽略此訊息，更新會在幾天內上架 F-Droid。從 GitHub 安裝的嗎？請使用 GitHub 按鈕開啟發行頁面並直接更新。</string>
     <string name="update_fdroid_note_beta">從 F-Droid 安裝的嗎？可以忽略此訊息，更新會在幾天內上架 F-Droid。從 GitHub 安裝的嗎？請使用「取得 Beta 版」按鈕開啟發行頁面並直接更新。</string>
     <!-- Update variations -->
-    <string name="update_variation_1">還在用 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>？真是……懷舊。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 早已掀起熱潮。該跟上了！</string>
-    <string name="update_variation_2">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> 已經過時了。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 帶著新功能與錯誤修正準備驚豔你。升級享受更好的體驗吧！</string>
-    <string name="update_variation_3">你的應用程式還活在過去，停留在 &lt;font color=\'#E43C3C\'>v%1$s&lt;/font>。&lt;br>與此同時，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 就是未來，更快、更聰明、更亮眼。何不一起加入？</string>
-    <string name="update_variation_4">&lt;font color=\'#E43C3C\'>v%1$s&lt;/font> 功成身退，&lt;font color=\'#77DD77\'>v%2$s&lt;/font> 正在召喚你！&lt;br>只要輕觸一下，就能享受最新改進與更流暢的體驗。</string>
+    <string name="update_variation_1">還在用 v%1$s？真是……懷舊。&lt;br>與此同時，v%2$s 早已掀起熱潮。該跟上了！</string>
+    <string name="update_variation_2">v%1$s 已經過時了。&lt;br>與此同時，v%2$s 帶著新功能與錯誤修正準備驚豔你。升級享受更好的體驗吧！</string>
+    <string name="update_variation_3">你的應用程式還活在過去，停留在 v%1$s。&lt;br>與此同時，v%2$s 就是未來，更快、更聰明、更亮眼。何不一起加入？</string>
+    <string name="update_variation_4">v%1$s 功成身退，v%2$s 正在召喚你！&lt;br>只要輕觸一下，就能享受最新改進與更流暢的體驗。</string>
 
 
 
@@ -1887,15 +1887,8 @@
     <string name="streaming_mode_helper">選擇相機的串流方式</string>
 
     <!-- Fullscreen Preview -->
-    <string name="fullscreen_preview_enter">FadCam 預覽</string>
     <string name="fullscreen_preview_close">關閉全螢幕</string>
     <string name="fullscreen_preview_not_recording">請先開始錄影，才能使用全螢幕預覽</string>
-    <string name="fullscreen_focus_on">對焦：開啟</string>
-    <string name="fullscreen_focus_off">對焦：關閉</string>
-    <string name="fullscreen_camera_switch">切換鏡頭</string>
-    <string name="fullscreen_torch">手電筒</string>
-    <string name="fullscreen_focus_toggle">輕觸對焦開關</string>
-    <string name="fullscreen_label_switch">切換</string>
     <string name="fullscreen_label_mirror">翻轉影片</string>
     <string name="fullscreen_immersive_enter">進入沉浸式預覽</string>
     <string name="fullscreen_immersive_exit">結束沉浸式預覽</string>
@@ -1906,8 +1899,6 @@
     <string name="fullscreen_audio_unavailable">已在設定中停用錄音</string>
     <string name="fullscreen_feature_unavailable">此相機不支援</string>
     <string name="fullscreen_camera_details">相機設定：%1$s</string>
-    <string name="fullscreen_label_torch">手電筒</string>
-    <string name="fullscreen_label_shot">拍照</string>
     <string name="front_video_mirror_enable">啟用前鏡頭影片翻轉</string>
     <string name="front_video_mirror_disable">停用前鏡頭影片翻轉</string>
     <string name="preview_dual_not_supported">僅預覽模式只適用於前／後鏡頭</string>
