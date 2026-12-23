@@ -42,7 +42,11 @@ public class TransparentPermissionActivity extends ComponentActivity {
         
         FLog.d(TAG, "TransparentPermissionActivity created");
 
-        startRecordingOnGrant = getIntent().getBooleanExtra(EXTRA_START_RECORDING_ON_GRANT, false);
+        Intent launchIntent = getIntent();
+        startRecordingOnGrant = launchIntent != null && (
+                launchIntent.getBooleanExtra(EXTRA_START_RECORDING_ON_GRANT, false)
+                        || Constants.INTENT_ACTION_START_SCREEN_RECORDING.equals(
+                                launchIntent.getAction()));
         
         // Check if we already requested permission (activity recreated)
         if (savedInstanceState != null) {

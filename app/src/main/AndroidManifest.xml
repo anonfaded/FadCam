@@ -313,15 +313,21 @@
             android:theme="@style/Base.Theme.FadCam" 
             android:exported="false" />
         
-        <!-- Transparent activity for requesting screen recording permission without bringing app to foreground -->
+        <!-- Transparent activity for requesting screen recording permission without bringing app to foreground.
+             Exported as the public intent entry point for third-party apps to request screen recording. -->
         <activity 
             android:name=".fadrec.ui.TransparentPermissionActivity" 
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:excludeFromRecents="true" 
             android:noHistory="true" 
-            android:exported="false"
+            android:exported="true"
             android:taskAffinity=""
-            android:launchMode="singleInstance" />
+            android:launchMode="singleInstance">
+            <intent-filter>
+                <action android:name="com.fadcam.ACTION_START_SCREEN_RECORDING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         
         <activity android:name=".TorchToggleActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:noHistory="true" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize" android:windowSoftInputMode="stateAlwaysHidden" android:screenOrientation="portrait" android:documentLaunchMode="never" android:clearTaskOnLaunch="true" android:taskAffinity="" android:allowTaskReparenting="false">
             <intent-filter>
