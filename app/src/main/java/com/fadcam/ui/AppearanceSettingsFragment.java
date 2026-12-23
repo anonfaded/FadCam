@@ -234,6 +234,7 @@ public class AppearanceSettingsFragment extends Fragment {
             "es",
             "et",
             "ru",
+            "pt-BR",
         };
         for (int i = 0; i < codes.length; i++) {
             // Explicit (String) null to select string-based constructor (avoid ambiguity with iconResId)
@@ -276,6 +277,10 @@ public class AppearanceSettingsFragment extends Fragment {
             return "zh-TW";
         }
         if ("id".equals(lower) || "in".equals(lower)) return "in";
+        if ("pt".equals(lower) || "pt-br".equals(lower)
+                || lower.startsWith("pt-")) {
+            return "pt-BR";
+        }
         return lower;
     }
 
@@ -306,6 +311,7 @@ public class AppearanceSettingsFragment extends Fragment {
             }
             return "zh";
         }
+        if ("pt".equalsIgnoreCase(lang)) return "pt-BR";
         String normalized = normalizeLanguageCode(lang);
         return normalized != null ? normalized : "en";
     }
@@ -342,6 +348,8 @@ public class AppearanceSettingsFragment extends Fragment {
                 return 12;
             case "ru":
                 return 13;
+            case "pt-BR":
+                return 14;
             default:
                 return 0;
         }
@@ -377,6 +385,8 @@ public class AppearanceSettingsFragment extends Fragment {
                 return "et";
             case 13:
                 return "ru";
+            case 14:
+                return "pt-BR";
             default:
                 return "en";
         }

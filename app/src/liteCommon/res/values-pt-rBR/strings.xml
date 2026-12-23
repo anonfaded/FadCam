@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lite Pro page: localized product copy. Kept in the Lite flavor so the Full
+     locale files never need to know about the Lite product line. -->
+<resources>
+    <string name="pro_screen_title">FadCam Lite Pro</string>
+    <string name="fadcam_pro_title">FadCam Lite Pro</string>
+    <string name="pro_screen_tier">Lite Pro</string>
+    <string name="pro_screen_price_detail">3 apps Lite Pro privados · Atualizações para toda a vida</string>
+    <string name="pro_screen_owned_subtitle">Os três apps estão desbloqueados.</string>
+    <string name="app_usage_since_install">Você está usando o FadCam Lite há %1$s</string>
+    <string name="app_usage_since_install_title">Usando o FadCam Lite há</string>
+</resources>
