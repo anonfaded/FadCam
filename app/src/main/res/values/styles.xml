@@ -104,7 +104,9 @@
     <style name="CustomBottomSheetDialogTheme" parent="Theme.MaterialComponents.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/CustomBottomSheetStyle</item>
         <item name="android:fontFamily">@font/ubuntu_regular</item>
-        <item name="fontFamily">@font/ubuntu_regular</item>
+        <!-- Do not set the AppCompat "fontFamily" attribute here: it takes
+             precedence over a view's android:fontFamily and would replace the
+             Material Icons ligature font on icon TextViews in bottom sheets. -->
         <item name="colorPrimary">?attr/fadAccent</item>
         <item name="colorPrimaryVariant">?attr/fadAccent</item>
         <item name="colorSecondary">?attr/fadAccentForeground</item>
@@ -634,7 +636,8 @@
          three-button navigation bar white when it peeks in. -->
     <style name="Theme.FadCam.Onboarding" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:fontFamily">@font/ubuntu_regular</item>
-        <item name="fontFamily">@font/ubuntu_regular</item>
+        <!-- Keep the AppCompat "fontFamily" attribute unset so per-view
+             android:fontFamily overrides (e.g. Material Icons ligatures) win. -->
         <!-- Keep the Material 3 dialog, but tint every M3 accent to the dossier
              palette so ripples and surfaces never fall back to the purple baseline. -->
         <item name="colorPrimary">@color/dossier_olive_bright</item>
