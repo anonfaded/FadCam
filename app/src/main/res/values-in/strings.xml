@@ -49,17 +49,17 @@
         <item name="90">90</item>
     </integer-array>
     <string-array name="tips_widget">
-        <item>1/11 | Long press preview to disable it.</item>
-        <item>2/11 | Long press date widget to select clock display.</item>
-        <item>3/11 | Storage widget updates recording space in real-time.</item>
-        <item>4/11 | Stats widget shows total videos and space used.</item>
-        <item>5/11 | Change video quality in settings (HD, SD, FHD).</item>
-        <item>6/11 | Low on space? Adjust video quality for more recording time.</item>
-        <item>7/11 | Add watermark to videos in settings.</item>
-        <item>8/11 | Embed precise location in watermark via settings.</item>
-        <item>9/11 | Record with front camera? Choose in settings.</item>
-        <item>10/11 | Your preferences are saved and applied seamlessly.</item>
-        <item>11/11 | Need help? Join our Discord via the About section.</item>
+        <item>1/11 | Tekan lama pratinjau untuk menonaktifkannya.</item>
+        <item>2/11 | Tekan lama widget tanggal untuk memilih tampilan jam.</item>
+        <item>3/11 | Widget penyimpanan memperbarui ruang rekaman secara real-time.</item>
+        <item>4/11 | Widget statistik menampilkan total video dan ruang yang digunakan.</item>
+        <item>5/11 | Ubah kualitas video di pengaturan (HD, SD, FHD).</item>
+        <item>6/11 | Ruang hampir habis? Sesuaikan kualitas video agar bisa merekam lebih lama.</item>
+        <item>7/11 | Tambahkan tanda air ke video di pengaturan.</item>
+        <item>8/11 | Sematkan lokasi presisi di tanda air melalui pengaturan.</item>
+        <item>9/11 | Merekam dengan kamera depan? Pilih di pengaturan.</item>
+        <item>10/11 | Preferensi Anda disimpan dan diterapkan secara mulus.</item>
+        <item>11/11 | Butuh bantuan? Bergabunglah dengan Discord kami melalui bagian Tentang.</item>
     </string-array>
     <string name="stats_label_videos">File:</string>
     <string name="stats_label_used">Digunakan:</string>
@@ -518,43 +518,43 @@ Tips: Dengan H.265 (HEVC), Anda dapat menggunakan sekitar setengah bitrate H.264
     <string name="ae_lock_switch_label">Kunci AE</string>
     <string name="exposure_title">Kompensasi Eksposur (EV)</string>
     <string-array name="questions_array" tools:ignore="InconsistentArrays">
-        <item>DISCLAIMER</item>
-        <item>Does FadCam collect any user data?</item>
-        <item>Are there any ads in FadCam?</item>
-        <item>Why does FadCam request location access?</item>
-        <item>Why the internet permission is required?</item>
-        <item>Is any data stored on external servers?</item>
-        <item>What happens to my videos after recording?</item>
-        <item>Does FadCam share my data with third parties?</item>
+        <item>PENAFIAN</item>
+        <item>Apakah FadCam mengumpulkan data pengguna apa pun?</item>
+        <item>Apakah ada iklan di FadCam?</item>
+        <item>Mengapa FadCam meminta akses lokasi?</item>
+        <item>Mengapa izin internet diperlukan?</item>
+        <item>Apakah ada data yang disimpan di server eksternal?</item>
+        <item>Apa yang terjadi pada video saya setelah direkam?</item>
+        <item>Apakah FadCam membagikan data saya kepada pihak ketiga?</item>
         <item></item>
         <item></item>
-        <item>General</item>
-        <item>Can I disable the preview?</item>
-        <item>How do I embed my location in the watermark?</item>
-        <item>Are my preferences saved?</item>
-        <item>Can I schedule recordings?</item>
-        <item>How do I update the app?</item>
+        <item>Umum</item>
+        <item>Bisakah saya menonaktifkan pratinjau?</item>
+        <item>Bagaimana cara menyematkan lokasi saya di tanda air?</item>
+        <item>Apakah preferensi saya tersimpan?</item>
+        <item>Bisakah saya menjadwalkan perekaman?</item>
+        <item>Bagaimana cara memperbarui aplikasi?</item>
         <item></item>
     </string-array>
     <string-array name="answers_array" tools:ignore="InconsistentArrays">
-        <item>FadCam does not condone or support any unethical or illegal use of this software. Misuse, such as unauthorized surveillance or invasion of privacy, is strictly against our guidelines. The author is not responsible for any misuse of the application.
+        <item>FadCam tidak mendukung atau menyetujui penggunaan perangkat lunak ini yang tidak etis atau ilegal. Penyalahgunaan, seperti pengawasan tanpa izin atau pelanggaran privasi, sangat bertentangan dengan pedoman kami. Penulis tidak bertanggung jawab atas penyalahgunaan aplikasi ini.
         </item>
-        <item>No, FadCam does not collect any user data.</item>
-        <item>No, FadCam is completely ad-free.</item>
-        <item>For adding location info to your watermarks.</item>
-        <item>For auto update checking.</item>
-        <item>No, all data is stored on your device.</item>
-        <item>Your videos are saved locally on your device.</item>
-        <item>No, FadCam does not share or collect any data, not even crash logs.</item>
+        <item>Tidak, FadCam tidak mengumpulkan data pengguna apa pun.</item>
+        <item>Tidak, FadCam sepenuhnya bebas iklan.</item>
+        <item>Untuk menambahkan informasi lokasi ke tanda air Anda.</item>
+        <item>Untuk pemeriksaan pembaruan otomatis.</item>
+        <item>Tidak, semua data disimpan di perangkat Anda.</item>
+        <item>Video Anda disimpan secara lokal di perangkat Anda.</item>
+        <item>Tidak, FadCam tidak membagikan atau mengumpulkan data apa pun, bahkan log crash.</item>
         <item></item>
         <item></item>
         <item></item>
 
-        <item>Long-press the preview area to disable it.</item>
-        <item>Enable location in settings for location data in the watermark. It will embed the precise longitude and latitude.</item>
-        <item>Yes, preferences and all settings are saved and applied seamlessly.</item>
-        <item>This feature is coming soon.</item>
-        <item>Check the official GitHub repo for updates.</item>
+        <item>Tekan lama area pratinjau untuk menonaktifkannya.</item>
+        <item>Aktifkan lokasi di pengaturan untuk data lokasi pada tanda air. Ini akan menyematkan garis bujur dan lintang yang tepat.</item>
+        <item>Ya, preferensi dan semua pengaturan disimpan dan diterapkan secara mulus.</item>
+        <item>Fitur ini akan segera hadir.</item>
+        <item>Periksa repositori GitHub resmi untuk pembaruan.</item>
         <item></item>
     </string-array>
     <string name="note_from_developer_title">Catatan dari Pengembang</string>
@@ -1536,12 +1536,12 @@ Untuk item yang tertaut video, gunakan detail bukti di dalam penampil foto untuk
     <string name="notification_custom_text_placeholder">Deskripsi (mis. Pembaruan sedang berlangsung)</string>
 
     <string-array name="notification_appearance_options">
-        <item>FadCam (default)</item>
-        <item>System Update</item>
-        <item>Download</item>
-        <item>Syncing</item>
-        <item>Backup</item>
-        <item>Custom</item>
+        <item>FadCam (bawaan)</item>
+        <item>Pembaruan Sistem</item>
+        <item>Unduhan</item>
+        <item>Sinkronisasi</item>
+        <item>Cadangan</item>
+        <item>Kustom</item>
     </string-array>
 
     <string name="camera_interrupted_title">Perekaman dijeda (kamera sedang digunakan)</string>
@@ -2959,11 +2959,6 @@ Milikmu selamanya.</string>
     <string name="remote_data_served">Data Dilayani</string>
     <string name="remote_view_event_logs">Lihat Log Peristiwa</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Tes kecepatan menggunakan unduhan file kecil dan mungkin menunjukkan nilai lebih rendah dari bandwidth aktual Anda. Tes berjalan otomatis setiap 2 menit.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Bitrate dan frame rate dibatasi per preset saat streaming. Resolusi selalu diatur dari Pengaturan Perekaman. Mulai ulang perekaman agar perubahan berlaku.</string>
-    <string name="remote_quality_low_desc">1 Mbps, maks 15fps\nBagus untuk koneksi sangat buruk</string>
-    <string name="remote_quality_medium_desc">2,5 Mbps, maks 24fps\nKualitas seimbang</string>
-    <string name="remote_quality_high_desc">5 Mbps, maks 30fps\nStreaming HD (default)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, maks 30fps\nKualitas maksimum</string>
     <string name="remote_segments_info">Segmen (juga disebut fragmen dalam fMP4) adalah potongan video kecil yang menyusun siaran langsung Anda. Aplikasi mempertahankan buffer melingkar untuk segmen terbaru, memungkinkan klien mulai menonton dari titik mana pun di buffer.\n\n\u2022 Setiap segmen = ~1 detik video\n\u2022 Buffer menyimpan 15 segmen terakhir (~15 detik)\n\u2022 Klien meminta segmen melalui playlist HLS\n\u2022 Segmen lama diganti saat segmen baru tiba</string>
     <string name="whats_new_heading">\u2728 Yang Baru</string>
     <string name="whats_new_intro">Fitur baru, peningkatan, dan perbaikan bug di versi ini.</string>
@@ -2990,8 +2985,6 @@ Milikmu selamanya.</string>
     <string name="remote_quality_updated">Kualitas diperbarui ke %1$s</string>
     <string name="remote_quality_updated_restart">Kualitas diperbarui ke %1$s. Mulai ulang perekaman untuk menerapkan.</string>
     <string name="remote_quality_already_set">Kualitas sudah diatur ke %1$s</string>
-    <string name="remote_orientation_updated">Orientasi stream diperbarui ke %1$s</string>
-    <string name="remote_orientation_already_set">Orientasi sudah diatur ke %1$s</string>
     <string name="home_recording_failed_title">Perekaman Gagal</string>
     <string name="home_error_copied">Kesalahan disalin ke papan klip</string>
     <string name="home_error_stop_service">Kesalahan menghentikan layanan</string>

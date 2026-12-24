@@ -2887,11 +2887,6 @@ Tuyas para siempre.</string>
     <string name="remote_data_served">Datos servidos</string>
     <string name="remote_view_event_logs">Ver registros de eventos</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Las pruebas de velocidad usan pequeñas descargas de archivos y pueden mostrar valores más bajos que tu ancho de banda real. Las pruebas se ejecutan automáticamente cada 2 minutos.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f La tasa de bits y la velocidad de fotogramas se limitan según el preajuste durante la transmisión. La resolución siempre se establece desde Ajustes de grabación. Reinicia la grabación para que los cambios surtan efecto.</string>
-    <string name="remote_quality_low_desc">1 Mbps, máx. 15 fps\nBuena para conexiones muy pobres</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps, máx. 24 fps\nCalidad equilibrada</string>
-    <string name="remote_quality_high_desc">5 Mbps, máx. 30 fps\nTransmisión HD (predeterminada)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, máx. 30 fps\nMáxima calidad</string>
     <string name="remote_segments_info">Los segmentos (también llamados fragmentos en fMP4) son pequeños bloques de video que componen tu transmisión en vivo. La app mantiene un búfer circular de segmentos recientes, lo que permite a los clientes comenzar a ver desde cualquier punto del búfer.\n\n\u2022 Cada segmento = ~1 segundo de video\n\u2022 El búfer contiene los últimos 15 segmentos (~15 segundos)\n\u2022 Los clientes solicitan segmentos mediante la lista de reproducción HLS\n\u2022 Los segmentos antiguos se reemplazan a medida que llegan nuevos</string>
     <string name="whats_new_heading">\u2728 Novedades</string>
     <string name="whats_new_intro">Funciones nuevas, mejoras y correcciones de errores en esta versión.</string>
@@ -2918,8 +2913,6 @@ Tuyas para siempre.</string>
     <string name="remote_quality_updated">Calidad actualizada a %1$s</string>
     <string name="remote_quality_updated_restart">Calidad actualizada a %1$s. Reinicia la grabación para aplicarla.</string>
     <string name="remote_quality_already_set">La calidad ya está establecida en %1$s</string>
-    <string name="remote_orientation_updated">Orientación del stream actualizada a %1$s</string>
-    <string name="remote_orientation_already_set">La orientación ya está establecida en %1$s</string>
     <string name="home_recording_failed_title">Grabación fallida</string>
     <string name="home_error_copied">Error copiado al portapapeles</string>
     <string name="home_error_stop_service">Error al detener el servicio</string>

@@ -63,9 +63,6 @@
         <item> </item>
         <item> </item>
         <item>أسئلة الاستخدام</item>
-        <item>لماذا يستغرق الأمر وقتًا طويلاً لإضافة العلامة المائية؟</item>
-        <item>لماذا يوجد فيديو "مؤقت"؟</item>
-        <item>كيف أغير جودة التسجيل؟</item>
         <item>كيف يمكنني إيقاف عرض المعاينة أثناء التسجيل؟</item>
         <item>كيف أدمج بيانات الموقع كعلامة مائية في الفيديو؟</item>
         <item>هل سيتم تسجيل تفضيلاتي؟</item>
@@ -85,9 +82,6 @@
         <item> </item>
         <item> </item>
         <item> </item>
-        <item>يتم إضافة العلامة المائية إلى كل إطار من الفيديو المسجل. كلما طال الفيديو، زاد الوقت المطلوب.</item>
-        <item>الفيديو "المؤقت" هو في الواقع الفيديو الأصلي الذي سجلته. سيتم حذفه تلقائيًا بعد إضافة العلامة المائية. إذا حدث خطأ في إضافة العلامة المائية، سيظل هذا الملف "المؤقت" كنسخة احتياطية.</item>
-        <item>يمكنك تغييرها في الإعدادات: HD، SD، أو FHD.</item>
         <item>اضغط طويلاً على منطقة المعاينة لإيقاف تشغيلها.</item>
         <item>قم بتمكين ميزة الموقع لاستخدام علامة مائية لمعلومات الموقع. ستتم إضافة معلومات الموقع الجغرافية الدقيقة إلى الفيديو.</item>
         <item>نعم، سيتم حفظ جميع التفضيلات دون أي أثر.</item>
@@ -4473,11 +4467,6 @@
     <string name="remote_data_served">البيانات المرسلة</string>
     <string name="remote_view_event_logs">عرض سجلات الأحداث</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f تستخدم اختبارات السرعة تنزيلات ملفات صغيرة وقد تعرض قيمًا أقل من عرض النطاق الفعلي. تُجرى الاختبارات تلقائيًا كل دقيقتين.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f يتم تقييد معدل البت ومعدل الإطارات لكل إعداد مسبق أثناء البث. تُضبط الدقة دائمًا من إعدادات التسجيل. أعد تشغيل التسجيل لتطبيق التغييرات.</string>
-    <string name="remote_quality_low_desc">1 ميجابت/ثانية، بحد أقصى 15 إطارًا في الثانية\nمناسبة للاتصالات الضعيفة جدًا</string>
-    <string name="remote_quality_medium_desc">2.5 ميجابت/ثانية، بحد أقصى 24 إطارًا في الثانية\nجودة متوازنة</string>
-    <string name="remote_quality_high_desc">5 ميجابت/ثانية، بحد أقصى 30 إطارًا في الثانية\nبث HD (افتراضي)</string>
-    <string name="remote_quality_ultra_desc">8 ميجابت/ثانية، بحد أقصى 30 إطارًا في الثانية\nأقصى جودة</string>
     <string name="remote_segments_info">المقاطع (تُسمى أيضًا أجزاءً في fMP4) هي مقاطع فيديو صغيرة تشكّل بثك المباشر. يحتفظ التطبيق بمخزن مؤقت دائري للمقاطع الحديثة، مما يسمح للعملاء ببدء المشاهدة من أي نقطة في المخزن.\n\n\u2022 كل مقطع = نحو ثانية واحدة من الفيديو\n\u2022 يحتفظ المخزن بآخر 15 مقطعًا (نحو 15 ثانية)\n\u2022 يطلب العملاء المقاطع عبر قائمة تشغيل HLS\n\u2022 تُستبدل المقاطع القديمة عند وصول مقاطع جديدة</string>
     <string name="whats_new_heading">\u2728 ما الجديد</string>
     <string name="whats_new_intro">ميزات جديدة وتحسينات وإصلاحات أخطاء في هذا الإصدار.</string>
@@ -4504,8 +4493,6 @@
     <string name="remote_quality_updated">تم تحديث الجودة إلى %1$s</string>
     <string name="remote_quality_updated_restart">تم تحديث الجودة إلى %1$s. أعد تشغيل التسجيل لتطبيق التغييرات.</string>
     <string name="remote_quality_already_set">الجودة مضبوطة بالفعل على %1$s</string>
-    <string name="remote_orientation_updated">تم تحديث اتجاه البث إلى %1$s</string>
-    <string name="remote_orientation_already_set">الاتجاه مضبوط بالفعل على %1$s</string>
     <string name="home_recording_failed_title">فشل التسجيل</string>
     <string name="home_error_copied">تم نسخ الخطأ إلى الحافظة</string>
     <string name="home_error_stop_service">خطأ في إيقاف الخدمة</string>

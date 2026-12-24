@@ -115,9 +115,6 @@
         <item> </item>
         <item> </item>
         <item>Allgemein</item>
-        <item>Warum dauert das Wasserzeichen so lange?</item>
-        <item>Warum gibt es ein \'temp\'-Video?</item>
-        <item>Wie kann ich die Videoqualität ändern?</item>
         <item>Kann ich die Vorschau deaktivieren?</item>
         <item>Wie bette ich meinen Standort in das Wasserzeichen ein?</item>
         <item>Werden meine Präferenzen gespeichert?</item>
@@ -138,9 +135,6 @@
         <item> </item>
         <item> </item>
         <item> </item>
-        <item>Das Wasserzeichen wird in jeden Frame des Videos eingebettet. Je länger das Video, desto mehr Zeit wird benötigt.</item>
-        <item>Das \'temp\'-Video ist deine Originalaufnahme. Es wird nach dem Hinzufügen des Wasserzeichens automatisch gelöscht. Wenn das Hinzufügen des Wasserzeichens fehlschlägt, bleibt die \'temp\'-Datei als Backup erhalten.</item>
-        <item>Ändere die Videoqualität in den Einstellungen: HD, SD oder FHD.</item>
         <item>Drücke lange auf den Vorschaubereich, um ihn zu deaktivieren.</item>
         <item>Aktiviere den Standort in den Einstellungen für Standortdaten im Wasserzeichen. Es wird der genaue Längen- und Breitengrad eingebettet.</item>
         <item>Ja, Präferenzen und alle Einstellungen werden gespeichert und nahtlos angewendet.</item>
@@ -2724,11 +2718,6 @@ Für immer dein.</string>
     <string name="remote_data_served">Bereitgestellte Daten</string>
     <string name="remote_view_event_logs">Ereignisprotokolle anzeigen</string>
     <string name="remote_speed_test_disclaimer">ℹ️ Geschwindigkeitstests verwenden kleine Datei-Downloads und können niedrigere Werte als deine tatsächliche Bandbreite anzeigen. Tests laufen automatisch alle 2 Minuten.</string>
-    <string name="remote_quality_capped_note">ℹ️ Bitrate und Bildrate werden beim Streaming je nach Voreinstellung begrenzt. Die Auflösung wird immer aus den Aufnahmeeinstellungen übernommen. Starte die Aufnahme neu, damit Änderungen wirksam werden.</string>
-    <string name="remote_quality_low_desc">1 Mbit/s, max. 15 fps\nGut für sehr schlechte Verbindungen</string>
-    <string name="remote_quality_medium_desc">2,5 Mbit/s, max. 24 fps\nAusgewogene Qualität</string>
-    <string name="remote_quality_high_desc">5 Mbit/s, max. 30 fps\nHD-Streaming (Standard)</string>
-    <string name="remote_quality_ultra_desc">8 Mbit/s, max. 30 fps\nMaximale Qualität</string>
     <string name="remote_segments_info">Segmente (in fMP4 auch Fragmente genannt) sind kleine Videoteile, aus denen dein Live-Stream besteht. Die App hält einen Ringpuffer mit den letzten Segmenten, sodass Clients an jedem Punkt im Puffer mit dem Zuschauen beginnen können.\n\n• Jedes Segment ≈ 1 Sekunde Video\n• Der Puffer hält die letzten 15 Segmente (~15 Sekunden)\n• Clients fordern Segmente über HLS-Playlist an\n• Alte Segmente werden ersetzt, sobald neue eintreffen</string>
     <string name="whats_new_heading">✨ Was ist neu</string>
     <string name="whats_new_intro">Neue Funktionen, Verbesserungen und Fehlerbehebungen in dieser Version.</string>
@@ -2755,8 +2744,6 @@ Für immer dein.</string>
     <string name="remote_quality_updated">Qualität auf %1$s aktualisiert</string>
     <string name="remote_quality_updated_restart">Qualität auf %1$s aktualisiert. Starte die Aufnahme neu, damit sie angewendet wird.</string>
     <string name="remote_quality_already_set">Qualität bereits auf %1$s festgelegt</string>
-    <string name="remote_orientation_updated">Stream-Ausrichtung auf %1$s aktualisiert</string>
-    <string name="remote_orientation_already_set">Ausrichtung bereits auf %1$s festgelegt</string>
     <string name="home_recording_failed_title">Aufnahme fehlgeschlagen</string>
     <string name="home_error_copied">Fehler in die Zwischenablage kopiert</string>
     <string name="home_error_stop_service">Fehler beim Stoppen des Dienstes</string>

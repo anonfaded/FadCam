@@ -106,8 +106,6 @@
         <item> </item>
         <item> </item>
         <item>Genel</item>
-        <item>Filigran ekleme neden uzun sürüyor?</item>
-        <item>Video kalitesini nasıl değiştirebilirim?</item>
         <item>Önizlemeyi devre dışı bırakabilir miyim?</item>
         <item>Konumumu filigrana nasıl eklerim?</item>
         <item>Tercihlerim kaydediliyor mu?</item>
@@ -128,8 +126,6 @@
         <item> </item>
         <item> </item>
         <item> </item>
-        <item>Filigran, videonun her karesine gömülür. Video ne kadar uzunsa, işlem o kadar uzun sürer.</item>
-        <item>Ayarlardan video kalitesini değiştirin: HD, SD veya FHD.</item>
         <item>Önizleme alanına uzun basarak devre dışı bırakabilirsiniz.</item>
         <item>Filigrana konum verisi eklemek için ayarlardan konumu etkinleştirin. Bu, hassas enlem ve boylam bilgisini ekler.</item>
         <item>Evet, tercihler ve tüm ayarlar kaydedilir ve sorunsuzca uygulanır.</item>
@@ -2727,11 +2723,6 @@ Sonsuza dek senin.</string>
     <string name="remote_data_served">Sunulan Veri</string>
     <string name="remote_view_event_logs">Olay Günlüklerini Görüntüle</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Hız testleri küçük dosya indirmeleri kullanır ve gerçek bant genişliğinizden daha düşük değerler gösterebilir. Testler her 2 dakikada bir otomatik olarak çalışır.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Yayın sırasında bit hızı ve kare hızı her ön ayar için sınırlandırılır. Çözünürlük her zaman Kayıt Ayarları\'ndan ayarlanır. Değişikliklerin etkili olması için kaydı yeniden başlatın.</string>
-    <string name="remote_quality_low_desc">1 Mbps, maks 15 fps\nÇok zayıf bağlantılar için uygun</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps, maks 24 fps\nDengeli kalite</string>
-    <string name="remote_quality_high_desc">5 Mbps, maks 30 fps\nHD yayın (varsayılan)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, maks 30 fps\nMaksimum kalite</string>
     <string name="remote_segments_info">Segmentler (fMP4\'de parça olarak da adlandırılır) canlı yayınınızı oluşturan küçük video parçalarıdır. Uygulama, son segmentlerden oluşan döngüsel bir tampon tutar; böylece istemciler tampondaki herhangi bir noktadan izlemeye başlayabilir.\n\n\u2022 Her segment = ~1 saniye video\n\u2022 Tampon son 15 segmenti tutar (~15 saniye)\n\u2022 İstemciler segmentleri HLS oynatma listesi aracılığıyla ister\n\u2022 Yeni segmentler geldikçe eski segmentlerin yerini yenileri alır</string>
     <string name="whats_new_heading">\u2728 Yenilikler</string>
     <string name="whats_new_intro">Bu sürümdeki yeni özellikler, iyileştirmeler ve hata düzeltmeleri.</string>
@@ -2758,8 +2749,6 @@ Sonsuza dek senin.</string>
     <string name="remote_quality_updated">Kalite %1$s olarak güncellendi</string>
     <string name="remote_quality_updated_restart">Kalite %1$s olarak güncellendi. Uygulamak için kaydı yeniden başlatın.</string>
     <string name="remote_quality_already_set">Kalite zaten %1$s olarak ayarlı</string>
-    <string name="remote_orientation_updated">Yayın yönü %1$s olarak güncellendi</string>
-    <string name="remote_orientation_already_set">Yayın yönü zaten %1$s olarak ayarlı</string>
     <string name="home_recording_failed_title">Kayıt Başarısız</string>
     <string name="home_error_copied">Hata panoya kopyalandı</string>
     <string name="home_error_stop_service">Hata: durdurma hizmeti</string>

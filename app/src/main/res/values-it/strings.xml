@@ -2804,11 +2804,6 @@ Tue per sempre.</string>
     <string name="remote_data_served">Dati serviti</string>
     <string name="remote_view_event_logs">Vedi log eventi</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f I test di velocità usano download di piccoli file e potrebbero mostrare valori inferiori alla tua larghezza di banda reale. I test vengono eseguiti automaticamente ogni 2 minuti.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Bitrate e frequenza fotogrammi sono limitati per preset durante lo streaming. La risoluzione è sempre impostata dalle Impostazioni registrazione. Riavvia la registrazione affinché le modifiche abbiano effetto.</string>
-    <string name="remote_quality_low_desc">1 Mbps, max 15fps\nAdatto a connessioni molto scadenti</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps, max 24fps\nQualità bilanciata</string>
-    <string name="remote_quality_high_desc">5 Mbps, max 30fps\nStreaming HD (predefinito)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, max 30fps\nQualità massima</string>
     <string name="remote_segments_info">I segmenti (chiamati anche frammenti in fMP4) sono piccoli blocchi video che compongono lo streaming live. L\'app mantiene un buffer circolare dei segmenti recenti, consentendo ai client di iniziare a guardare da qualsiasi punto del buffer.\n\n\u2022 Ogni segmento = ~1 secondo di video\n\u2022 Il buffer contiene gli ultimi 15 segmenti (~15 secondi)\n\u2022 I client richiedono i segmenti tramite playlist HLS\n\u2022 I vecchi segmenti vengono sostituiti man mano che arrivano i nuovi</string>
     <string name="whats_new_heading">\u2728 Novità</string>
     <string name="whats_new_intro">Nuove funzionalità, miglioramenti e correzioni di bug in questa versione.</string>
@@ -2835,8 +2830,6 @@ Tue per sempre.</string>
     <string name="remote_quality_updated">Qualità aggiornata a %1$s</string>
     <string name="remote_quality_updated_restart">Qualità aggiornata a %1$s. Riavvia la registrazione per applicare.</string>
     <string name="remote_quality_already_set">Qualità già impostata su %1$s</string>
-    <string name="remote_orientation_updated">Orientamento streaming aggiornato a %1$s</string>
-    <string name="remote_orientation_already_set">Orientamento già impostato su %1$s</string>
     <string name="home_recording_failed_title">Registrazione fallita</string>
     <string name="home_error_copied">Errore copiato negli appunti</string>
     <string name="home_error_stop_service">Errore arresto servizio</string>

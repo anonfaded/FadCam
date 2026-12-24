@@ -66,9 +66,6 @@
         <item> </item>
         <item> </item>
         <item>使用问题</item>
-        <item>为什么打水印要这么久?</item>
-        <item>为什么会有一个\'临时\' 视频?</item>
-        <item>我如何更改录像质量?</item>
         <item>如何关闭录制时的预览图?</item>
         <item>怎样才能将位置信息作为水印嵌入视频?</item>
         <item>我的使用偏好会被记录吗?</item>
@@ -89,9 +86,6 @@
         <item> </item>
         <item> </item>
         <item> </item>
-        <item>录制视频的每一帧都会加入水印. 录制的视频越长, 所需的时间就越长.</item>
-        <item>这个\'临时\' 视频其实是你原本录制的视频. 在加入水印后就会自动删除. 如果加入水印这一步出现了差错, 此时这个\'临时\'文件就会作为备份继续保留下去.</item>
-        <item>在设置里更改就行: HD, SD, or FHD.</item>
         <item>长按预览区即可关闭.</item>
         <item>开启位置信息功能即可使用位置信息水印. 它会将准确的经纬度信息嵌入其中.</item>
         <item>是的, 所有的偏好设置都会没有痕迹地保存下来</item>
@@ -4644,11 +4638,6 @@
     <string name="remote_data_served">已提供数据量</string>
     <string name="remote_view_event_logs">查看事件日志</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f 速度测试使用小型文件下载，显示的数值可能低于你的实际带宽。测试每 2 分钟自动运行一次。</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f 直播时，比特率和帧率会按预设进行限制。分辨率始终取自录制设置。重新开始录制后更改才会生效。</string>
-    <string name="remote_quality_low_desc">1 Mbps，最高 15fps\n适合网络连接极差时</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps，最高 24fps\n画质均衡</string>
-    <string name="remote_quality_high_desc">5 Mbps，最高 30fps\nHD 直播（默认）</string>
-    <string name="remote_quality_ultra_desc">8 Mbps，最高 30fps\n最高画质</string>
     <string name="remote_segments_info">片段（在 fMP4 中也称为分片）是构成直播流的小型视频块。应用会维护一个包含近期片段的循环缓冲区，让客户端可以从缓冲区中的任意位置开始观看。\n\n\u2022 每个片段 = 约 1 秒视频\n\u2022 缓冲区保留最近 15 个片段（约 15 秒）\n\u2022 客户端通过 HLS 播放列表请求片段\n\u2022 新片段到达时会替换旧片段</string>
     <string name="whats_new_heading">\u2728 新功能</string>
     <string name="whats_new_intro">此版本的新功能、改进和错误修复。</string>
@@ -4675,8 +4664,6 @@
     <string name="remote_quality_updated">画质已更新为 %1$s</string>
     <string name="remote_quality_updated_restart">画质已更新为 %1$s。重新开始录制后生效。</string>
     <string name="remote_quality_already_set">画质已设为 %1$s</string>
-    <string name="remote_orientation_updated">直播方向已更新为 %1$s</string>
-    <string name="remote_orientation_already_set">直播方向已设为 %1$s</string>
     <string name="home_recording_failed_title">录制失败</string>
     <string name="home_error_copied">错误已复制到剪贴板</string>
     <string name="home_error_stop_service">停止服务时出错</string>

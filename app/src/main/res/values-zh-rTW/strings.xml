@@ -2972,11 +2972,6 @@
 
     <!-- remote sheets -->
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f 速度測試使用小型檔案下載，數值可能低於實際頻寬。測試每 2 分鐘自動執行一次。</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f 串流期間，位元率和影格率會依預設組合設有上限。解析度一律依「錄影設定」而定。重新開始錄影後變更才會生效。</string>
-    <string name="remote_quality_low_desc">1 Mbps，最高 15fps\n適合連線品質極差時</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps，最高 24fps\n品質均衡</string>
-    <string name="remote_quality_high_desc">5 Mbps，最高 30fps\nHD 串流（預設）</string>
-    <string name="remote_quality_ultra_desc">8 Mbps，最高 30fps\n最高品質</string>
     <string name="remote_segments_info">區段（在 fMP4 中也稱為片段）是組成直播串流的小型影片區塊。應用程式會維護一個最近區段的環狀緩衝區，讓用戶端可以從緩衝區中的任何位置開始觀看。\n\n\u2022 每個區段 = 約 1 秒影片\n\u2022 緩衝區保留最近 15 個區段（約 15 秒）\n\u2022 用戶端透過 HLS 播放清單請求區段\n\u2022 新區段到達時會取代舊區段</string>
 
     <!-- what\'s new -->
@@ -3014,8 +3009,6 @@
     <string name="remote_quality_updated">品質已更新為 %1$s</string>
     <string name="remote_quality_updated_restart">品質已更新為 %1$s。重新開始錄影後套用。</string>
     <string name="remote_quality_already_set">品質已設為 %1$s</string>
-    <string name="remote_orientation_updated">串流方向已更新為 %1$s</string>
-    <string name="remote_orientation_already_set">方向已設為 %1$s</string>
     <!-- home toasts / dialogs -->
     <string name="home_recording_failed_title">錄影失敗</string>
     <string name="home_error_copied">錯誤已複製到剪貼簿</string>

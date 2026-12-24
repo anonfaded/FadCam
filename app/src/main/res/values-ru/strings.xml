@@ -3497,11 +3497,6 @@
     <string name="remote_data_served">Передано данных</string>
     <string name="remote_view_event_logs">Просмотреть журналы событий</string>
     <string name="remote_speed_test_disclaimer">ℹ️ Тесты скорости используют загрузку небольших файлов и могут показывать значения ниже вашей реальной пропускной способности. Тесты запускаются автоматически каждые 2 минуты.</string>
-    <string name="remote_quality_capped_note">ℹ️ Битрейт и частота кадров ограничиваются выбранной предустановкой во время трансляции. Разрешение всегда задаётся в настройках записи. Перезапустите запись, чтобы изменения вступили в силу.</string>
-    <string name="remote_quality_low_desc">1 Мбит/с, макс. 15 fps\nХорошо для очень плохих соединений</string>
-    <string name="remote_quality_medium_desc">2.5 Мбит/с, макс. 24 fps\nСбалансированное качество</string>
-    <string name="remote_quality_high_desc">5 Мбит/с, макс. 30 fps\nHD-трансляция (по умолчанию)</string>
-    <string name="remote_quality_ultra_desc">8 Мбит/с, макс. 30 fps\nМаксимальное качество</string>
     <string name="remote_segments_info">Сегменты (в fMP4 также называемые фрагментами) — это небольшие фрагменты видео, из которых состоит ваша прямая трансляция. Приложение поддерживает кольцевой буфер последних сегментов, позволяя клиентам начинать просмотр с любой точки буфера.\n\n• Каждый сегмент = ~1 секунда видео\n• Буфер хранит последние 15 сегментов (~15 секунд)\n• Клиенты запрашивают сегменты через HLS-плейлист\n• Старые сегменты заменяются новыми по мере поступления</string>
     <string name="whats_new_heading">✨ Что нового</string>
     <string name="whats_new_intro">Новые функции, улучшения и исправления ошибок в этой версии.</string>
@@ -3528,8 +3523,6 @@
     <string name="remote_quality_updated">Качество обновлено до %1$s</string>
     <string name="remote_quality_updated_restart">Качество обновлено до %1$s. Перезапустите запись, чтобы применить.</string>
     <string name="remote_quality_already_set">Качество уже установлено: %1$s</string>
-    <string name="remote_orientation_updated">Ориентация трансляции обновлена: %1$s</string>
-    <string name="remote_orientation_already_set">Ориентация уже установлена: %1$s</string>
     <string name="home_recording_failed_title">Ошибка записи</string>
     <string name="home_error_copied">Ошибка скопирована в буфер обмена</string>
     <string name="home_error_stop_service">Ошибка остановки службы</string>

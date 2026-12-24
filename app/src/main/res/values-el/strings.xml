@@ -481,42 +481,42 @@
     <string name="ae_lock_switch_label">Κλείδωμα AE</string>
     <string name="exposure_title">Αντιστάθμιση Έκθεσης (EV)</string>
     <string-array name="questions_array" tools:ignore="InconsistentArrays">
-        <item>DISCLAIMER</item>
-        <item>Does FadCam collect any user data?</item>
-        <item>Are there any ads in FadCam?</item>
-        <item>Why does FadCam request location access?</item>
-        <item>Why the internet permission is required?</item>
-        <item>Is any data stored on external servers?</item>
-        <item>What happens to my videos after recording?</item>
-        <item>Does FadCam share my data with third parties?</item>
+        <item>ΑΠΟΠΟΙΗΣΗ ΕΥΘΥΝΗΣ</item>
+        <item>Συλλέγει το FadCam δεδομένα χρηστών;</item>
+        <item>Υπάρχουν διαφημίσεις στο FadCam;</item>
+        <item>Γιατί το FadCam ζητά άδεια τοποθεσίας;</item>
+        <item>Γιατί απαιτείται η άδεια πρόσβασης στο διαδίκτυο;</item>
+        <item>Αποθηκεύονται δεδομένα σε εξωτερικούς διακομιστές;</item>
+        <item>Τι γίνονται τα βίντεό μου μετά την εγγραφή;</item>
+        <item>Κοινοποιεί το FadCam τα δεδομένα μου σε τρίτους;</item>
         <item></item>
         <item></item>
-        <item>General</item>
-        <item>Can I disable the preview?</item>
-        <item>How do I embed my location in the watermark?</item>
-        <item>Are my preferences saved?</item>
-        <item>Can I schedule recordings?</item>
-        <item>How do I update the app?</item>
+        <item>Γενικά</item>
+        <item>Μπορώ να απενεργοποιήσω την προεπισκόπηση;</item>
+        <item>Πώς ενσωματώνω την τοποθεσία μου στο υδατογράφημα;</item>
+        <item>Αποθηκεύονται οι προτιμήσεις μου;</item>
+        <item>Μπορώ να προγραμματίσω εγγραφές;</item>
+        <item>Πώς ενημερώνω την εφαρμογή;</item>
         <item></item>
     </string-array>
     <string-array name="answers_array" tools:ignore="InconsistentArrays">
-        <item>FadCam does not condone or support any unethical or illegal use of this software. Misuse, such as unauthorized surveillance or invasion of privacy, is strictly against our guidelines. The author is not responsible for any misuse of the application.
+        <item>Το FadCam δεν επιδοκιμάζει ούτε υποστηρίζει οποιαδήποτε ανήθικη ή παράνομη χρήση αυτού του λογισμικού. Η κατάχρηση, όπως η μη εξουσιοδοτημένη παρακολούθηση ή η παραβίαση της ιδιωτικότητας, αντιβαίνει αυστηρά στις οδηγίες μας. Ο δημιουργός δεν φέρει ευθύνη για οποιαδήποτε κακή χρήση της εφαρμογής.
         </item>
-        <item>No, FadCam does not collect any user data.</item>
-        <item>No, FadCam is completely ad-free.</item>
-        <item>For adding location info to your watermarks.</item>
-        <item>For auto update checking.</item>
-        <item>No, all data is stored on your device.</item>
-        <item>Your videos are saved locally on your device.</item>
-        <item>No, FadCam does not share or collect any data, not even crash logs.</item>
+        <item>Όχι, το FadCam δεν συλλέγει δεδομένα χρηστών.</item>
+        <item>Όχι, το FadCam είναι εντελώς χωρίς διαφημίσεις.</item>
+        <item>Για την προσθήκη πληροφοριών τοποθεσίας στα υδατογραφήματά σας.</item>
+        <item>Για τον αυτόματο έλεγχο ενημερώσεων.</item>
+        <item>Όχι, όλα τα δεδομένα αποθηκεύονται στη συσκευή σας.</item>
+        <item>Τα βίντεό σας αποθηκεύονται τοπικά στη συσκευή σας.</item>
+        <item>Όχι, το FadCam δεν κοινοποιεί ούτε συλλέγει κανένα δεδομένο, ούτε καν αρχεία καταγραφής κατάρρευσης.</item>
         <item></item>
         <item></item>
         <item></item>
-        <item>Long-press the preview area to disable it.</item>
-        <item>Enable location in settings for location data in the watermark. It will embed the precise longitude and latitude.</item>
-        <item>Yes, preferences and all settings are saved and applied seamlessly.</item>
-        <item>This feature is coming soon.</item>
-        <item>Check the official GitHub repo for updates.</item>
+        <item>Πατήστε παρατεταμένα την προεπισκόπηση για να την απενεργοποιήσετε.</item>
+        <item>Ενεργοποιήστε την τοποθεσία στις ρυθμίσεις για δεδομένα τοποθεσίας στο υδατογράφημα. Θα ενσωματώσει το ακριβές γεωγραφικό μήκος και πλάτος.</item>
+        <item>Ναι, οι προτιμήσεις και όλες οι ρυθμίσεις αποθηκεύονται και εφαρμόζονται απρόσκοπτα.</item>
+        <item>Αυτή η λειτουργία έρχεται σύντομα.</item>
+        <item>Ελέγξτε το επίσημο αποθετήριο GitHub για ενημερώσεις.</item>
         <item></item>
     </string-array>
     <string name="note_from_developer_title">Σημείωση από τον Προγραμματιστή</string>
@@ -1447,12 +1447,12 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="notification_custom_title_placeholder">Τίτλος (π.χ. Ενημέρωση Συστήματος)</string>
     <string name="notification_custom_text_placeholder">Περιγραφή (π.χ. Ενημέρωση σε εξέλιξη)</string>
     <string-array name="notification_appearance_options">
-        <item>FadCam (default)</item>
-        <item>System Update</item>
-        <item>Download</item>
-        <item>Syncing</item>
-        <item>Backup</item>
-        <item>Custom</item>
+        <item>FadCam (προεπιλογή)</item>
+        <item>Ενημέρωση Συστήματος</item>
+        <item>Λήψη</item>
+        <item>Συγχρονισμός Δεδομένων</item>
+        <item>Αντίγραφο Ασφαλείας</item>
+        <item>Προσαρμοσμένο</item>
     </string-array>
     <string name="camera_interrupted_title">Εγγραφή σε παύση (κάμερα σε χρήση)</string>
     <string name="camera_interrupted_description">Άλλη εφαρμογή χρησιμοποιεί την κάμερα.</string>
@@ -2880,11 +2880,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="remote_data_served">Δεδομένα Εξυπηρέτησης</string>
     <string name="remote_view_event_logs">Προβολή Αρχείων Καταγραφής Συμβάντων</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Οι δοκιμές ταχύτητας χρησιμοποιούν μικρές λήψεις αρχείων και μπορεί να εμφανίζουν χαμηλότερες τιμές από το πραγματικό εύρος ζώνης σας. Οι δοκιμές εκτελούνται αυτόματα κάθε 2 λεπτά.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Ο ρυθμός μετάδοσης και ο ρυθμός καρέ περιορίζονται ανά προεπιλογή κατά τη ροή. Η ανάλυση ορίζεται πάντα από τις Ρυθμίσεις Εγγραφής. Επανεκκινήστε την εγγραφή για να εφαρμοστούν οι αλλαγές.</string>
-    <string name="remote_quality_low_desc">1 Mbps, έως 15 fps\nΚατάλληλο για πολύ κακές συνδέσεις</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps, έως 24 fps\nΙσορροπημένη ποιότητα</string>
-    <string name="remote_quality_high_desc">5 Mbps, έως 30 fps\nΡοή HD (προεπιλογή)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, έως 30 fps\nΜέγιστη ποιότητα</string>
     <string name="remote_segments_info">Τα τμήματα (που ονομάζονται επίσης fragments στο fMP4) είναι μικρά κομμάτια βίντεο που συνθέτουν τη ζωντανή ροή σας. Η εφαρμογή διατηρεί έναν κυκλικό buffer πρόσφατων τμημάτων, επιτρέποντας στους πελάτες να ξεκινούν την παρακολούθηση από οποιοδήποτε σημείο του buffer.\n\n\u2022 Κάθε τμήμα = ~1 δευτερόλεπτο βίντεο\n\u2022 Ο buffer κρατά τα τελευταία 15 τμήματα (~15 δευτερόλεπτα)\n\u2022 Οι πελάτες ζητούν τμήματα μέσω λίστας αναπαραγωγής HLS\n\u2022 Τα παλιά τμήματα αντικαθίστανται καθώς φτάνουν νέα</string>
     <string name="whats_new_heading">\u2728 Τι Νέο</string>
     <string name="whats_new_intro">Νέες λειτουργίες, βελτιώσεις και διορθώσεις σφαλμάτων σε αυτήν την έκδοση.</string>
@@ -2911,8 +2906,6 @@ Fun fact: 10/Ιουλ/2024 04:47 ΜΜ είναι όταν κυκλοφόρησε
     <string name="remote_quality_updated">Η ποιότητα ενημερώθηκε σε %1$s</string>
     <string name="remote_quality_updated_restart">Η ποιότητα ενημερώθηκε σε %1$s. Επανεκκινήστε την εγγραφή για να εφαρμοστεί.</string>
     <string name="remote_quality_already_set">Η ποιότητα είναι ήδη ορισμένη σε %1$s</string>
-    <string name="remote_orientation_updated">Ο προσανατολισμός ροής ενημερώθηκε σε %1$s</string>
-    <string name="remote_orientation_already_set">Ο προσανατολισμός είναι ήδη ορισμένος σε %1$s</string>
     <string name="home_recording_failed_title">Η εγγραφή απέτυχε</string>
     <string name="home_error_copied">Το σφάλμα αντιγράφηκε στο πρόχειρο</string>
     <string name="home_error_stop_service">Σφάλμα διακοπής υπηρεσίας</string>

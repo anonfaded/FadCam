@@ -2730,11 +2730,6 @@ Igavesti sinu.</string>
 
     <!-- remote sheets -->
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Kiirustestid kasutavad väikeseid failiallalaadimisi ja võivad näidata sinu tegelikust ribalaiusest madalamaid väärtusi. Testid käivituvad automaatselt iga 2 minuti järel.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Bitikiirust ja kaadrisagedust piiratakse voogedastuse ajal iga eelseadistuse jaoks. Eraldusvõime määratakse alati salvestusseadetest. Muudatuste rakendumiseks taaskäivita salvestamine.</string>
-    <string name="remote_quality_low_desc">1 Mbps, kuni 15fps\nSobib väga nõrkadele ühendustele</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps, kuni 24fps\nTasakaalustatud kvaliteet</string>
-    <string name="remote_quality_high_desc">5 Mbps, kuni 30fps\nHD-voogedastus (vaikimisi)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, kuni 30fps\nMaksimaalne kvaliteet</string>
     <string name="remote_segments_info">Segmendid (fMP4-s nimetatakse ka fragmentideks) on väiksed videotükid, millest sinu otsevoog koosneb. Rakendus hoiab hiljutistest segmentidest ringpuhvrit, võimaldades klientidel alustada vaatamist puhvri suvalisest kohast.\n\n\u2022 Iga segment = ~1 sekund videot\n\u2022 Puhver hoiab viimast 15 segmenti (~15 sekundit)\n\u2022 Kliendid küsivad segmente HLS-esitusloendi kaudu\n\u2022 Vanad segmendid asendatakse uute saabumisel</string>
 
     <!-- what's new -->
@@ -2772,8 +2767,6 @@ Igavesti sinu.</string>
     <string name="remote_quality_updated">Kvaliteet muudetud: %1$s</string>
     <string name="remote_quality_updated_restart">Kvaliteet muudetud: %1$s. Rakendamiseks alusta salvestamine uuesti.</string>
     <string name="remote_quality_already_set">Kvaliteet on juba seatud: %1$s</string>
-    <string name="remote_orientation_updated">Voo orientatsioon muudetud: %1$s</string>
-    <string name="remote_orientation_already_set">Orientatsioon on juba seatud: %1$s</string>
     <!-- home toasts / dialogs -->
     <string name="home_recording_failed_title">Salvestamine nurjus</string>
     <string name="home_error_copied">Viga kopeeritud lõikelauale</string>

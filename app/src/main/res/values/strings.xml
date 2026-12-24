@@ -3190,11 +3190,6 @@
 
     <!-- remote sheets -->
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Speed tests use small file downloads and may show lower values than your actual bandwidth. Tests run automatically every 2 minutes.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Bitrate and frame rate are capped per preset during streaming. Resolution is always set from Recording Settings. Restart recording for changes to take effect.</string>
-    <string name="remote_quality_low_desc">1 Mbps, max 15fps\nGood for very poor connections</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps, max 24fps\nBalanced quality</string>
-    <string name="remote_quality_high_desc">5 Mbps, max 30fps\nHD streaming (default)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, max 30fps\nMaximum quality</string>
     <string name="remote_segments_info">Segments (also called fragments in fMP4) are small video chunks that make up your live stream. The app maintains a circular buffer of recent segments, allowing clients to start watching from any point in the buffer.\n\n\u2022 Each segment = ~1 second of video\n\u2022 Buffer holds last 15 segments (~15 seconds)\n\u2022 Clients request segments via HLS playlist\n\u2022 Old segments are replaced as new ones arrive</string>
 
     <!-- what\'s new -->
@@ -3232,8 +3227,6 @@
     <string name="remote_quality_updated">Quality updated to %1$s</string>
     <string name="remote_quality_updated_restart">Quality updated to %1$s. Restart recording to apply.</string>
     <string name="remote_quality_already_set">Quality already set to %1$s</string>
-    <string name="remote_orientation_updated">Stream orientation updated to %1$s</string>
-    <string name="remote_orientation_already_set">Orientation already set to %1$s</string>
     <!-- home toasts / dialogs -->
     <string name="home_recording_failed_title">Recording Failed</string>
     <string name="home_error_copied">Error copied to clipboard</string>

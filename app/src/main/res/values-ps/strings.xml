@@ -76,8 +76,6 @@
         <item> </item>
         <item> </item>
         <item>General</item>
-        <item>Da watermarking dumra der wakh wali akhli?</item>
-        <item>Za video quality sanga badlole sham?</item>
         <item>Za da preview video band kole sham?</item>
         <item>Za location sanga pa watermark ki achole sham?</item>
         <item>Zama preferences de app ki save kegi?</item>
@@ -98,8 +96,6 @@
         <item> </item>
         <item> </item>
         <item> </item>
-        <item>Watermark har frame ke shaamil kigi. Ogad video we nu, zyat wakh ba akhli.</item>
-        <item>Video quality settings ke badal kideshi: HD, SD, or FHD.</item>
         <item>Preview wala zay bandi, disable kawalo dapara, long press okai.</item>
         <item>Location settings ke enable kae, che watermark ke da location data shaamil she. Da precise longitude aw latitude data shaamil kai.</item>
         <item>Ao, preferences aw tol settings save kegi ao pakhpala apply kigi.</item>
@@ -2830,11 +2826,6 @@ Da tase da hamisha paara.</string>
     <string name="remote_data_served">Peshkash Shwi Data</string>
     <string name="remote_view_event_logs">Da Peshay Logs Wogora</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Speed tests kuchni file downloads istemal kawi aw shaied da staso asli bandwidth na kam qimat woyai. Tests har 2 daqiqe ke automatically chaligi.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Pa streaming ke bitrate aw frame rate har preset dapara mehdood di. Resolution hamesha da Recording Settings na tanzim kegi. Badlonu apply kawalo dapara recording bya shuru ka.</string>
-    <string name="remote_quality_low_desc">1 Mbps, max 15fps\nDa der kamzora connections dapara kha</string>
-    <string name="remote_quality_medium_desc">2.5 Mbps, max 24fps\nHamwar kaifiyat</string>
-    <string name="remote_quality_high_desc">5 Mbps, max 30fps\nHD streaming (Default)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, max 30fps\nAzami kaifiyat</string>
     <string name="remote_segments_info">Segments (pa fMP4 ke fragments ham wai) kuchni video tukray di che sta live stream jori kwi. App da taza segmentuno yaw circular buffer satawi, che clients ta da buffer pa hargaw zay na katal ogoral ijazat warkawi.\n\n\u2022 Har segment = ~1 second video\n\u2022 Buffer akhri 15 segments (~15 seconds) lari\n\u2022 Clients HLS playlist pa wasila segments ghari\n\u2022 Zorani segments da nawi segments pa rasedo sara badal kegi</string>
     <string name="whats_new_heading">\u2728 Nawi shta?</string>
     <string name="whats_new_intro">Pa de version ke nawi features, behtarwaluna aw bug fixes.</string>
@@ -2861,8 +2852,6 @@ Da tase da hamisha paara.</string>
     <string name="remote_quality_updated">Kaifiyat %1$s ta update shwa</string>
     <string name="remote_quality_updated_restart">Kaifiyat %1$s ta update shwa. Apply kawalo dapara recording bya shuru ka.</string>
     <string name="remote_quality_already_set">Kaifiyat la na %1$s ta tanzim shwi de</string>
-    <string name="remote_orientation_updated">Da stream samt %1$s ta update shwa</string>
-    <string name="remote_orientation_already_set">Samt la na %1$s ta tanzim shwa</string>
     <string name="home_recording_failed_title">Recording Nakam Sho</string>
     <string name="home_error_copied">Ghalati clipboard ta copy shwa</string>
     <string name="home_error_stop_service">Service band kolo ke ghalati</string>

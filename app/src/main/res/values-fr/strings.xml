@@ -77,8 +77,6 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
         <item> </item>
         <item> </item>
         <item>Générale</item>
-        <item>Pourquoi le filigrane prend-il si longtemps?</item>
-        <item>Comment changer la qualité de la vidéo ?</item>
         <item>Puis-je désactiver la prévisulisation ?</item>
         <item>Comment puis-je intégrer mon emplacement au filigrane ?</item>
         <item>Mes préférences sont-elles sauvegardées ?</item>
@@ -99,8 +97,6 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
         <item> </item>
         <item> </item>
         <item> </item>
-        <item>Le filigrane est intégré dans chaque frame de la vidéo. Plus la vidéo est longue, plus il faudra de temps.</item>
-        <item>Changer la qualité de la vidéo dans les paramètres : HD, SD, ou FHD.</item>
         <item>Pressez la zone de prévisualisation pour la désactiver.</item>
         <item>Activer la localisation dans les paramètres pour les données de localisation dans le filigrane. Il intégrera la longitude et la latitude précises.</item>
         <item>Oui, les préférences et tous les paramètres sont sauvegardés et appliqués de manière transparente.</item>
@@ -4441,11 +4437,6 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="remote_data_served">Données servies</string>
     <string name="remote_view_event_logs">Voir les journaux d\'événements</string>
     <string name="remote_speed_test_disclaimer">\u2139\ufe0f Les tests de vitesse utilisent le téléchargement de petits fichiers et peuvent afficher des valeurs inférieures à votre bande passante réelle. Les tests s\'exécutent automatiquement toutes les 2 minutes.</string>
-    <string name="remote_quality_capped_note">\u2139\ufe0f Le débit binaire et la fréquence d\'images sont plafonnés selon le préréglage pendant la diffusion. La résolution est toujours définie dans les paramètres d\'enregistrement. Redémarrez l\'enregistrement pour appliquer les modifications.</string>
-    <string name="remote_quality_low_desc">1 Mbps, max 15 fps\nAdapté aux connexions très faibles</string>
-    <string name="remote_quality_medium_desc">2,5 Mbps, max 24 fps\nQualité équilibrée</string>
-    <string name="remote_quality_high_desc">5 Mbps, max 30 fps\nStreaming HD (par défaut)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, max 30 fps\nQualité maximale</string>
     <string name="remote_segments_info">Les segments (aussi appelés fragments en fMP4) sont de petits morceaux vidéo qui composent votre flux en direct. L\'application maintient un tampon circulaire des segments récents, permettant aux clients de commencer la lecture à n\'importe quel point du tampon.\n\n\u2022 Chaque segment = ~1 seconde de vidéo\n\u2022 Le tampon conserve les 15 derniers segments (~15 secondes)\n\u2022 Les clients demandent les segments via la playlist HLS\n\u2022 Les anciens segments sont remplacés à l\'arrivée des nouveaux</string>
     <string name="whats_new_heading">\u2728 Quoi de neuf</string>
     <string name="whats_new_intro">Nouvelles fonctionnalités, améliorations et corrections de bugs dans cette version.</string>
@@ -4472,8 +4463,6 @@ Astuce : Avec H.265 (HEVC), vous pouvez utiliser environ la moitié du débit de
     <string name="remote_quality_updated">Qualité définie sur %1$s</string>
     <string name="remote_quality_updated_restart">Qualité définie sur %1$s. Redémarrez l\'enregistrement pour appliquer.</string>
     <string name="remote_quality_already_set">Qualité déjà définie sur %1$s</string>
-    <string name="remote_orientation_updated">Orientation du streaming mise à jour : %1$s</string>
-    <string name="remote_orientation_already_set">Orientation déjà définie sur %1$s</string>
     <string name="home_recording_failed_title">Échec de l\'enregistrement</string>
     <string name="home_error_copied">Erreur copiée dans le presse-papier</string>
     <string name="home_error_stop_service">Erreur d\'arrêt du service</string>

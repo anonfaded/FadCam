@@ -2772,11 +2772,6 @@
     <string name="remote_data_served">Dados servidos</string>
     <string name="remote_view_event_logs">Ver logs de eventos</string>
     <string name="remote_speed_test_disclaimer">ℹ️ Os testes de velocidade usam pequenos downloads de arquivos e podem mostrar valores menores que sua largura de banda real. Os testes são executados automaticamente a cada 2 minutos.</string>
-    <string name="remote_quality_capped_note">ℹ️ A taxa de bits e a taxa de quadros são limitadas por predefinição durante a transmissão. A resolução é sempre definida nas Configurações de gravação. Reinicie a gravação para que as alterações sejam aplicadas.</string>
-    <string name="remote_quality_low_desc">1 Mbps, máx. 15 fps\nBom para conexões muito ruins</string>
-    <string name="remote_quality_medium_desc">2,5 Mbps, máx. 24 fps\nQualidade equilibrada</string>
-    <string name="remote_quality_high_desc">5 Mbps, máx. 30 fps\nTransmissão HD (padrão)</string>
-    <string name="remote_quality_ultra_desc">8 Mbps, máx. 30 fps\nQualidade máxima</string>
     <string name="remote_segments_info">Segmentos (também chamados de fragmentos em fMP4) são pequenos blocos de vídeo que compõem sua transmissão ao vivo. O app mantém um buffer circular de segmentos recentes, permitindo que os clientes comecem a assistir de qualquer ponto do buffer.\n\n• Cada segmento = ~1 segundo de vídeo\n• O buffer mantém os últimos 15 segmentos (~15 segundos)\n• Os clientes solicitam segmentos pela playlist HLS\n• Os segmentos antigos são substituídos conforme novos chegam</string>
     <string name="whats_new_heading">✨ Novidades</string>
     <string name="whats_new_intro">Novos recursos, melhorias e correções de bugs nesta versão.</string>
@@ -2803,8 +2798,6 @@
     <string name="remote_quality_updated">Qualidade atualizada para %1$s</string>
     <string name="remote_quality_updated_restart">Qualidade atualizada para %1$s. Reinicie a gravação para aplicar.</string>
     <string name="remote_quality_already_set">Qualidade já definida para %1$s</string>
-    <string name="remote_orientation_updated">Orientação da transmissão atualizada para %1$s</string>
-    <string name="remote_orientation_already_set">Orientação já definida para %1$s</string>
     <string name="home_recording_failed_title">Falha na gravação</string>
     <string name="home_error_copied">Erro copiado para a área de transferência</string>
     <string name="home_error_stop_service">Erro ao parar o serviço</string>
