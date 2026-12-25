@@ -788,6 +788,19 @@ public class DualCameraRecordingService extends Service {
         });
     }
 
+    /** Immutable result of applying zoom and normalized pan to a capture request builder. */
+    private static final class AppliedZoomPan {
+        final float zoom;
+        final float panX;
+        final float panY;
+
+        AppliedZoomPan(float zoom, float panX, float panY) {
+            this.zoom = zoom;
+            this.panX = panX;
+            this.panY = panY;
+        }
+    }
+
     /**
      * Clamps {@code requestedZoom} to the camera's supported {@code [minZoom, maxZoom]} bounds.
      * Guards against non-finite or inverted bounds so Camera2 never receives an out-of-range value.
@@ -801,30 +814,120 @@ public class DualCameraRecordingService extends Service {
         return Math.max(safeMin, Math.min(safeMax, requestedZoom));
     }
 
+    /** Clamps a normalized pan offset to {@code [-1.0, 1.0]}, treating non-finite inputs as 0. */
+    static float clampPan(float pan) {
+        if (!Float.isFinite(pan)) {
+            return 0.0f;
+        }
+        return Math.max(-1.0f, Math.min(1.0f, pan));
+    }
+
     /**
-     * Applies a zoom ratio to the given capture request builder, clamped to the
-     * camera's hardware-supported {@link CameraCharacteristics#CONTROL_ZOOM_RATIO_RANGE}.
-     * Also resets {@link CaptureRequest#SCALER_CROP_REGION} to the full active array
-     * so ultra-wide ratios (&lt; 1.0x) and optical lens switching work cleanly.
-     *
-     * @return the clamped zoom ratio actually applied to {@code builder}.
+     * Rotates display-space normalized pan into sensor coordinates to match upright preview orientation.
      */
-    private float applyZoomToBuilder(
+    static float[] rotateDisplayPanToSensor(float panX, float panY, int displayToSensorRotationDeg) {
+        int rot = ((displayToSensorRotationDeg % 360) + 360) % 360;
+        switch (rot) {
+            case 90:
+                return new float[] { panY, -panX };
+            case 180:
+                return new float[] { -panX, -panY };
+            case 270:
+                return new float[] { -panY, panX };
+            default:
+                return new float[] { panX, panY };
+        }
+    }
+
+    /**
+     * Computes {@code [left, top, right, bottom]} crop bounds within the sensor active array
+     * for {@code zoom} and sensor-space pan offsets {@code [-1, 1]}. At {@code zoom <= 1.0f},
+     * returns the full active array so resetting to 1.0x clears any previous crop region.
+     */
+    static int[] computeCropBounds(
+            int activeLeft,
+            int activeTop,
+            int activeRight,
+            int activeBottom,
+            float zoom,
+            float sensorPanX,
+            float sensorPanY) {
+        if (!Float.isFinite(zoom) || zoom <= 1.0f) {
+            return new int[] { activeLeft, activeTop, activeRight, activeBottom };
+        }
+        int sensorW = Math.max(1, activeRight - activeLeft);
+        int sensorH = Math.max(1, activeBottom - activeTop);
+        int cropW = Math.max(1, Math.min(sensorW, Math.round(sensorW / zoom)));
+        int cropH = Math.max(1, Math.min(sensorH, Math.round(sensorH / zoom)));
+        int maxOffX = (sensorW - cropW) / 2;
+        int maxOffY = (sensorH - cropH) / 2;
+        float px = clampPan(sensorPanX);
+        float py = clampPan(sensorPanY);
+        int cx = activeLeft + sensorW / 2 + Math.round(px * maxOffX);
+        int cy = activeTop + sensorH / 2 + Math.round(py * maxOffY);
+        int left = Math.max(activeLeft, Math.min(activeRight - cropW, cx - cropW / 2));
+        int top = Math.max(activeTop, Math.min(activeBottom - cropH, cy - cropH / 2));
+        return new int[] { left, top, left + cropW, top + cropH };
+    }
+
+    private int getDisplayRotationDegrees() {
+        try {
+            android.hardware.display.DisplayManager displayManager =
+                    (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
+            if (displayManager != null) {
+                android.view.Display display =
+                        displayManager.getDisplay(android.view.Display.DEFAULT_DISPLAY);
+                if (display != null) {
+                    return 90 * display.getRotation();
+                }
+            }
+        } catch (Exception e) {
+            FLog.w(TAG, "getDisplayRotationDegrees failed: " + e.getMessage());
+        }
+        return 0;
+    }
+
+    private int getDisplayToSensorRotation(@Nullable CameraCharacteristics chars) {
+        if (chars == null) return 0;
+        Integer sensorOrientation = chars.get(CameraCharacteristics.SENSOR_ORIENTATION);
+        int sensorDeg = sensorOrientation != null ? sensorOrientation : 0;
+        int total = ((sensorDeg - getDisplayRotationDegrees()) % 360 + 360) % 360;
+        Integer facing = chars.get(CameraCharacteristics.LENS_FACING);
+        if (facing != null && facing == CameraCharacteristics.LENS_FACING_FRONT) {
+            total = (360 - total) % 360;
+        }
+        return total % 360;
+    }
+
+    /**
+     * Applies zoom and normalized 2D pan to the given capture request builder.
+     * Uses {@link CaptureRequest#CONTROL_ZOOM_RATIO} only when the camera actually advertises
+     * {@link CameraCharacteristics#CONTROL_ZOOM_RATIO_RANGE} on API 30+, falling back to
+     * {@link CaptureRequest#SCALER_CROP_REGION} otherwise (including resetting to the full
+     * active array at 1.0x and applying pan offsets at zoom &gt; 1.0x).
+     */
+    @NonNull
+    private AppliedZoomPan applyZoomAndPanToBuilder(
             @NonNull CaptureRequest.Builder builder,
             @Nullable String cameraId,
-            float requestedZoom) {
-        float clampedZoom = clampZoomRatio(requestedZoom, 0.5f, Math.max(1.0f, requestedZoom));
+            float requestedZoom,
+            float requestedPanX,
+            float requestedPanY) {
+        CameraCharacteristics chars = null;
         Rect activeArray = null;
         Range<Float> zoomRange = null;
+        boolean supportsZoomRatio = false;
+        float clampedZoom;
 
         if (cameraManager != null && cameraId != null) {
             try {
-                CameraCharacteristics chars = cameraManager.getCameraCharacteristics(cameraId);
+                chars = cameraManager.getCameraCharacteristics(cameraId);
                 activeArray = chars.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     zoomRange = chars.get(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE);
+                    supportsZoomRatio = (zoomRange != null);
                 }
-                if (zoomRange != null) {
+                if (supportsZoomRatio) {
                     clampedZoom = clampZoomRatio(requestedZoom, zoomRange.getLower(), zoomRange.getUpper());
                 } else {
                     Float maxDigital = chars.get(CameraCharacteristics.SCALER_AVAILABLE_MAX_DIGITAL_ZOOM);
@@ -832,63 +935,103 @@ public class DualCameraRecordingService extends Service {
                     clampedZoom = clampZoomRatio(requestedZoom, 1.0f, maxZ);
                 }
             } catch (Throwable t) {
-                FLog.w(TAG, "applyZoomToBuilder: failed to read characteristics for camera "
+                FLog.w(TAG, "applyZoomAndPanToBuilder: failed to read characteristics for camera "
                         + cameraId + ": " + t.getMessage());
                 clampedZoom = clampZoomRatio(requestedZoom, 1.0f, Math.max(1.0f, requestedZoom));
             }
+        } else {
+            clampedZoom = clampZoomRatio(requestedZoom, 1.0f, Math.max(1.0f, requestedZoom));
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        float appliedPanX = (clampedZoom > 1.001f && activeArray != null) ? clampPan(requestedPanX) : 0.0f;
+        float appliedPanY = (clampedZoom > 1.001f && activeArray != null) ? clampPan(requestedPanY) : 0.0f;
+        boolean hasPan = (Math.abs(appliedPanX) > 0.001f || Math.abs(appliedPanY) > 0.001f);
+
+        if (supportsZoomRatio && clampedZoom < 1.0f) {
             if (activeArray != null) {
                 builder.set(CaptureRequest.SCALER_CROP_REGION, activeArray);
             }
             builder.set(CaptureRequest.CONTROL_ZOOM_RATIO, clampedZoom);
-        } else if (activeArray != null && clampedZoom > 1.0f) {
-            int sensorW = activeArray.width();
-            int sensorH = activeArray.height();
-            int cropW = Math.round(sensorW / clampedZoom);
-            int cropH = Math.round(sensorH / clampedZoom);
-            int left = activeArray.left + (sensorW - cropW) / 2;
-            int top = activeArray.top + (sensorH - cropH) / 2;
+        } else if (activeArray != null && (!supportsZoomRatio || hasPan)) {
+            float[] sensorPan = rotateDisplayPanToSensor(
+                    appliedPanX, appliedPanY, getDisplayToSensorRotation(chars));
+            int[] bounds = computeCropBounds(
+                    activeArray.left, activeArray.top, activeArray.right, activeArray.bottom,
+                    clampedZoom, sensorPan[0], sensorPan[1]);
             builder.set(CaptureRequest.SCALER_CROP_REGION,
-                    new Rect(left, top, left + cropW, top + cropH));
+                    new Rect(bounds[0], bounds[1], bounds[2], bounds[3]));
+            if (supportsZoomRatio) {
+                builder.set(CaptureRequest.CONTROL_ZOOM_RATIO, 1.0f);
+            }
+        } else if (supportsZoomRatio) {
+            if (activeArray != null) {
+                builder.set(CaptureRequest.SCALER_CROP_REGION, activeArray);
+            }
+            builder.set(CaptureRequest.CONTROL_ZOOM_RATIO, clampedZoom);
         }
 
-        FLog.i(TAG, "applyZoomToBuilder: cameraId=" + cameraId
+        FLog.i(TAG, "applyZoomAndPanToBuilder: cameraId=" + cameraId
                 + " requested=" + requestedZoom
                 + " applied=" + clampedZoom
+                + " pan=(" + appliedPanX + "," + appliedPanY + ")"
+                + " supportsZoomRatio=" + supportsZoomRatio
                 + " range=" + zoomRange);
-        return clampedZoom;
+        return new AppliedZoomPan(clampedZoom, appliedPanX, appliedPanY);
+    }
+
+    /** Applies the persisted zoom and pan preferences for the given physical camera ID. */
+    private void applyPersistedZoomAndPan(
+            @NonNull CaptureRequest.Builder builder,
+            @NonNull String cameraId) {
+        boolean isFrontCam = !useBlackFrameFallback
+                && frontCameraId != null
+                && frontCameraId.equals(cameraId);
+        CameraType camType = isFrontCam ? CameraType.FRONT : CameraType.BACK;
+        float savedZoom = prefs.getSpecificZoomRatio(camType);
+        float savedPanX = prefs.getSpecificPanX(camType);
+        float savedPanY = prefs.getSpecificPanY(camType);
+        applyZoomAndPanToBuilder(builder, cameraId, savedZoom, savedPanX, savedPanY);
     }
 
     /**
-     * Sets the zoom ratio on the primary camera (API 30+ CONTROL_ZOOM_RATIO with
-     * hardware range clamping, and SCALER_CROP_REGION fallback for older APIs).
+     * Sets the zoom ratio (and optional 2D pan) on the primary camera, clamped to its
+     * hardware range, with SCALER_CROP_REGION fallback when CONTROL_ZOOM_RATIO is unavailable
+     * or panning is active.
      */
     private void handleSetZoomRatio(@NonNull Intent intent) {
         if (primaryRequestBuilder == null || primarySession == null) return;
-        float requestedZoom = intent.getFloatExtra(Constants.EXTRA_ZOOM_RATIO, 1.0f);
         boolean primaryIsBack = (config == null
                 || config.getPrimaryCamera() == DualCameraConfig.PrimaryCamera.BACK);
         String primaryId = primaryIsBack ? backCameraId : frontCameraId;
         CameraType primaryType = primaryIsBack ? CameraType.BACK : CameraType.FRONT;
 
-        float appliedZoom = applyZoomToBuilder(primaryRequestBuilder, primaryId, requestedZoom);
+        float requestedZoom = intent.getFloatExtra(Constants.EXTRA_ZOOM_RATIO, 1.0f);
+        float requestedPanX = intent.hasExtra(Constants.EXTRA_PAN_X)
+                ? intent.getFloatExtra(Constants.EXTRA_PAN_X, 0.0f)
+                : prefs.getSpecificPanX(primaryType);
+        float requestedPanY = intent.hasExtra(Constants.EXTRA_PAN_Y)
+                ? intent.getFloatExtra(Constants.EXTRA_PAN_Y, 0.0f)
+                : prefs.getSpecificPanY(primaryType);
+
+        AppliedZoomPan applied = applyZoomAndPanToBuilder(
+                primaryRequestBuilder, primaryId, requestedZoom, requestedPanX, requestedPanY);
         if (applyPrimaryRepeating()) {
             try {
-                prefs.setSpecificZoomRatio(primaryType, appliedZoom);
+                prefs.setSpecificZoomRatio(primaryType, applied.zoom);
+                prefs.setSpecificPan(primaryType, applied.panX, applied.panY);
             } catch (Exception ignored) {
             }
             Intent zoomBcast = new Intent(Constants.BROADCAST_ON_ZOOM_CHANGED);
-            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_ZOOM_RATIO, appliedZoom);
-            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_PAN_X, 0.0f);
-            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_PAN_Y, 0.0f);
+            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_ZOOM_RATIO, applied.zoom);
+            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_PAN_X, applied.panX);
+            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_PAN_Y, applied.panY);
             zoomBcast.setPackage(getPackageName());
             sendBroadcast(zoomBcast);
-            FLog.i(TAG, "DualCam zoom ratio updated: primary=" + primaryType
+            FLog.i(TAG, "DualCam zoom/pan updated: primary=" + primaryType
                     + " cameraId=" + primaryId
                     + " requested=" + requestedZoom
-                    + " applied=" + appliedZoom);
+                    + " applied=" + applied.zoom
+                    + " pan=(" + applied.panX + "," + applied.panY + ")");
         }
     }
 
@@ -1189,6 +1332,7 @@ public class DualCameraRecordingService extends Service {
                     CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO);
             builder.set(CaptureRequest.CONTROL_AE_MODE,
                     CaptureRequest.CONTROL_AE_MODE_ON);
+            applyPersistedZoomAndPan(builder, camera.getId());
 
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
             android.hardware.camera2.params.SessionConfiguration sessionConfig =
@@ -1461,14 +1605,8 @@ public class DualCameraRecordingService extends Service {
             builder.set(CaptureRequest.CONTROL_AE_MODE,
                     CaptureRequest.CONTROL_AE_MODE_ON);
 
-            // Apply persisted zoom ratio for this physical camera (clamped to hardware range)
-            String cameraId = camera.getId();
-            boolean isFrontCam = !useBlackFrameFallback
-                    && frontCameraId != null
-                    && frontCameraId.equals(cameraId);
-            CameraType camType = isFrontCam ? CameraType.FRONT : CameraType.BACK;
-            float savedZoom = prefs.getSpecificZoomRatio(camType);
-            applyZoomToBuilder(builder, cameraId, savedZoom);
+            // Apply persisted zoom and pan for this physical camera (clamped to hardware range)
+            applyPersistedZoomAndPan(builder, camera.getId());
 
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
             android.hardware.camera2.params.SessionConfiguration sessionConfig =

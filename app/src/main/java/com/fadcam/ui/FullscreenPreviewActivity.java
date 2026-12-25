@@ -1547,8 +1547,9 @@ public class FullscreenPreviewActivity extends AppCompatActivity
         boolean front = cam == CameraType.FRONT;
         toolMirror.setVisibility(front ? View.VISIBLE : View.GONE);
 
-        float zoomMin = ZoomCapabilities.quickZoomMin(this, cam);
-        float zoomMax = ZoomCapabilities.maxZoom(this, cam);
+        CameraType zoomCam = resolveZoomControlCameraType(cam);
+        float zoomMin = ZoomCapabilities.quickZoomMin(this, zoomCam);
+        float zoomMax = ZoomCapabilities.maxZoom(this, zoomCam);
         if (zoomMax - zoomMin <= 0.01f) {
             // A fixed lens still gets a visible 1x preset instead of an empty row.
             zoomMin = Math.min(1.0f, zoomMin);
@@ -1561,7 +1562,7 @@ public class FullscreenPreviewActivity extends AppCompatActivity
         List<Float> presets = ZoomCapabilities.buildQuickZoomPresets(
                 zoomMin, zoomMax, landscape || compactWidth);
         zoomRuler.setRange(zoomMin, zoomMax, presets);
-        zoomRuler.setZoomRatio(prefs.getSpecificZoomRatio(cam));
+        zoomRuler.setZoomRatio(prefs.getSpecificZoomRatio(zoomCam));
         updateTorchUi();
         updateAudioUi();
         updateFocusToolState();
@@ -1603,8 +1604,19 @@ public class FullscreenPreviewActivity extends AppCompatActivity
 
     // ── Zoom ─────────────────────────────────────────────────────────────────
 
+    private CameraType resolveZoomControlCameraType(CameraType selectedCam) {
+        if (selectedCam != null && selectedCam.isDual() && prefs != null) {
+            com.fadcam.dualcam.DualCameraConfig dualConfig = prefs.getDualCameraConfig();
+            return (dualConfig.getPrimaryCamera()
+                    == com.fadcam.dualcam.DualCameraConfig.PrimaryCamera.FRONT)
+                    ? CameraType.FRONT
+                    : CameraType.BACK;
+        }
+        return selectedCam;
+    }
+
     private void applyZoomValue(float zoom, boolean forceDispatch) {
-        CameraType cam = prefs.getCameraSelection();
+        CameraType cam = resolveZoomControlCameraType(prefs.getCameraSelection());
         if (cam == null) return;
         float minZoom = ZoomCapabilities.quickZoomMin(this, cam);
         float maxZoom = ZoomCapabilities.maxZoom(this, cam);
@@ -1630,7 +1642,8 @@ public class FullscreenPreviewActivity extends AppCompatActivity
     }
 
     private void applyPinchZoom(float scaleFactor) {
-        CameraType cam = prefs.getCameraSelection();
+        CameraType cam = resolveZoomControlCameraType(prefs.getCameraSelection());
+        if (cam == null) return;
         float minZoom = ZoomCapabilities.quickZoomMin(this, cam);
         float maxZoom = ZoomCapabilities.maxZoom(this, cam);
         float base = pinchZoomRatio > 0f ? pinchZoomRatio : prefs.getSpecificZoomRatio(cam);
@@ -1655,7 +1668,7 @@ public class FullscreenPreviewActivity extends AppCompatActivity
     }
 
     private void syncZoomUiStateFromPrefs(boolean forceResetPan) {
-        CameraType cam = prefs.getCameraSelection();
+        CameraType cam = resolveZoomControlCameraType(prefs.getCameraSelection());
         if (cam == null) return;
         float minZoom = ZoomCapabilities.quickZoomMin(this, cam);
         float maxZoom = ZoomCapabilities.maxZoom(this, cam);
