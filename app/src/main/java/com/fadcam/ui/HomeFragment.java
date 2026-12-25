@@ -4483,23 +4483,33 @@ public class HomeFragment extends BaseFragment {
                                 }
                             } catch (Exception ignored) {}
 
-                            // If recording service is running, apply zoom immediately
-                            if (
-                                isMyServiceRunning(
-                                    com.fadcam.services.RecordingService.class
-                                )
-                            ) {
+                            // If recording service (single or dual) is running, apply zoom immediately
+                            boolean dualRunning = isMyServiceRunning(
+                                DualCameraRecordingService.class
+                            );
+                            boolean singleRunning = isMyServiceRunning(
+                                com.fadcam.services.RecordingService.class
+                            );
+                            if (dualRunning || singleRunning) {
                                 Intent intent =
                                     com.fadcam.RecordingControlIntents.setZoomRatio(
                                         requireContext(),
                                         zoomRatio
                                     );
+                                if (dualRunning) {
+                                    intent.setClass(
+                                        requireContext(),
+                                        DualCameraRecordingService.class
+                                    );
+                                }
                                 requireActivity().startService(intent);
                                 FLog.d(
                                     TAG,
                                     "Zoom ratio " +
                                     zoomRatio +
-                                    "x sent to recording service"
+                                    "x sent to " +
+                                    (dualRunning ? "dual" : "single") +
+                                    " recording service"
                                 );
                             } else {
                                 FLog.d(
@@ -8849,13 +8859,17 @@ public class HomeFragment extends BaseFragment {
 
     private void dispatchZoomPanToCamera(float zoomRatio) {
         try {
+            boolean dualRunning = isMyServiceRunning(DualCameraRecordingService.class);
             Intent zoomIntent = RecordingControlIntents.setZoomRatio(
                 requireContext(),
                 zoomRatio,
                 getCurrentNormalizedPreviewPanX(),
                 getCurrentNormalizedPreviewPanY()
             );
-            zoomIntent.setClass(requireContext(), RecordingService.class);
+            zoomIntent.setClass(
+                requireContext(),
+                dualRunning ? DualCameraRecordingService.class : RecordingService.class
+            );
             requireContext().startService(zoomIntent);
         } catch (Exception e) {
             FLog.w(TAG, "Failed to dispatch pinch zoom update: " + e.getMessage());
@@ -8913,7 +8927,9 @@ public class HomeFragment extends BaseFragment {
         sharedPreferencesManager.setSpecificPan(cam, normalizedPanX, normalizedPanY);
         refreshZoomTileTintFromState();
 
-        if (!isMyServiceRunning(com.fadcam.services.RecordingService.class)) {
+        boolean dualRunning = isMyServiceRunning(DualCameraRecordingService.class);
+        boolean singleRunning = isMyServiceRunning(com.fadcam.services.RecordingService.class);
+        if (!dualRunning && !singleRunning) {
             return;
         }
 
@@ -8924,6 +8940,9 @@ public class HomeFragment extends BaseFragment {
                 normalizedPanX,
                 normalizedPanY
             );
+            if (dualRunning) {
+                zoomIntent.setClass(requireContext(), DualCameraRecordingService.class);
+            }
             requireActivity().startService(zoomIntent);
         } catch (Exception e) {
             FLog.w(TAG, "Failed to dispatch preview pan update: " + e.getMessage());
@@ -9052,8 +9071,12 @@ public class HomeFragment extends BaseFragment {
                 applyPreviewTransform();
                 updatePreviewZoomHudUi(1.0f);
                 try {
+                    boolean dualRunning = isMyServiceRunning(DualCameraRecordingService.class);
                     Intent zoomIntent = RecordingControlIntents.setZoomRatio(requireContext(), 1.0f);
-                    zoomIntent.setClass(requireContext(), RecordingService.class);
+                    zoomIntent.setClass(
+                        requireContext(),
+                        dualRunning ? DualCameraRecordingService.class : RecordingService.class
+                    );
                     requireContext().startService(zoomIntent);
                 } catch (Exception e) {
                     FLog.w(TAG, "Failed to dispatch zoom reset: " + e.getMessage());

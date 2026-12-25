@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
+import android.graphics.Rect;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
 import android.hardware.camera2.CameraCharacteristics;
@@ -25,6 +26,7 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
+import android.util.Range;
 import android.util.Size;
 import android.view.Surface;
 import android.widget.Toast;
@@ -35,6 +37,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.documentfile.provider.DocumentFile;
 
+import com.fadcam.CameraType;
 import com.fadcam.Constants;
 import com.fadcam.MaximumRecordingDuration;
 import com.fadcam.R;
@@ -786,16 +789,106 @@ public class DualCameraRecordingService extends Service {
     }
 
     /**
-     * Sets the zoom ratio on the primary camera (API 30+).
+     * Clamps {@code requestedZoom} to the camera's supported {@code [minZoom, maxZoom]} bounds.
+     * Guards against non-finite or inverted bounds so Camera2 never receives an out-of-range value.
+     */
+    static float clampZoomRatio(float requestedZoom, float minZoom, float maxZoom) {
+        float safeMin = (Float.isFinite(minZoom) && minZoom > 0.0f) ? minZoom : 1.0f;
+        float safeMax = (Float.isFinite(maxZoom) && maxZoom >= safeMin) ? maxZoom : safeMin;
+        if (!Float.isFinite(requestedZoom)) {
+            return Math.max(safeMin, Math.min(safeMax, 1.0f));
+        }
+        return Math.max(safeMin, Math.min(safeMax, requestedZoom));
+    }
+
+    /**
+     * Applies a zoom ratio to the given capture request builder, clamped to the
+     * camera's hardware-supported {@link CameraCharacteristics#CONTROL_ZOOM_RATIO_RANGE}.
+     * Also resets {@link CaptureRequest#SCALER_CROP_REGION} to the full active array
+     * so ultra-wide ratios (&lt; 1.0x) and optical lens switching work cleanly.
+     *
+     * @return the clamped zoom ratio actually applied to {@code builder}.
+     */
+    private float applyZoomToBuilder(
+            @NonNull CaptureRequest.Builder builder,
+            @Nullable String cameraId,
+            float requestedZoom) {
+        float clampedZoom = clampZoomRatio(requestedZoom, 0.5f, Math.max(1.0f, requestedZoom));
+        Rect activeArray = null;
+        Range<Float> zoomRange = null;
+
+        if (cameraManager != null && cameraId != null) {
+            try {
+                CameraCharacteristics chars = cameraManager.getCameraCharacteristics(cameraId);
+                activeArray = chars.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    zoomRange = chars.get(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE);
+                }
+                if (zoomRange != null) {
+                    clampedZoom = clampZoomRatio(requestedZoom, zoomRange.getLower(), zoomRange.getUpper());
+                } else {
+                    Float maxDigital = chars.get(CameraCharacteristics.SCALER_AVAILABLE_MAX_DIGITAL_ZOOM);
+                    float maxZ = (maxDigital != null && maxDigital >= 1.0f) ? maxDigital : 1.0f;
+                    clampedZoom = clampZoomRatio(requestedZoom, 1.0f, maxZ);
+                }
+            } catch (Throwable t) {
+                FLog.w(TAG, "applyZoomToBuilder: failed to read characteristics for camera "
+                        + cameraId + ": " + t.getMessage());
+                clampedZoom = clampZoomRatio(requestedZoom, 1.0f, Math.max(1.0f, requestedZoom));
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (activeArray != null) {
+                builder.set(CaptureRequest.SCALER_CROP_REGION, activeArray);
+            }
+            builder.set(CaptureRequest.CONTROL_ZOOM_RATIO, clampedZoom);
+        } else if (activeArray != null && clampedZoom > 1.0f) {
+            int sensorW = activeArray.width();
+            int sensorH = activeArray.height();
+            int cropW = Math.round(sensorW / clampedZoom);
+            int cropH = Math.round(sensorH / clampedZoom);
+            int left = activeArray.left + (sensorW - cropW) / 2;
+            int top = activeArray.top + (sensorH - cropH) / 2;
+            builder.set(CaptureRequest.SCALER_CROP_REGION,
+                    new Rect(left, top, left + cropW, top + cropH));
+        }
+
+        FLog.i(TAG, "applyZoomToBuilder: cameraId=" + cameraId
+                + " requested=" + requestedZoom
+                + " applied=" + clampedZoom
+                + " range=" + zoomRange);
+        return clampedZoom;
+    }
+
+    /**
+     * Sets the zoom ratio on the primary camera (API 30+ CONTROL_ZOOM_RATIO with
+     * hardware range clamping, and SCALER_CROP_REGION fallback for older APIs).
      */
     private void handleSetZoomRatio(@NonNull Intent intent) {
         if (primaryRequestBuilder == null || primarySession == null) return;
-        float zoom = intent.getFloatExtra(Constants.EXTRA_ZOOM_RATIO, 1.0f);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            primaryRequestBuilder.set(CaptureRequest.CONTROL_ZOOM_RATIO, zoom);
-        }
+        float requestedZoom = intent.getFloatExtra(Constants.EXTRA_ZOOM_RATIO, 1.0f);
+        boolean primaryIsBack = (config == null
+                || config.getPrimaryCamera() == DualCameraConfig.PrimaryCamera.BACK);
+        String primaryId = primaryIsBack ? backCameraId : frontCameraId;
+        CameraType primaryType = primaryIsBack ? CameraType.BACK : CameraType.FRONT;
+
+        float appliedZoom = applyZoomToBuilder(primaryRequestBuilder, primaryId, requestedZoom);
         if (applyPrimaryRepeating()) {
-            FLog.d(TAG, "Zoom ratio set to: " + zoom);
+            try {
+                prefs.setSpecificZoomRatio(primaryType, appliedZoom);
+            } catch (Exception ignored) {
+            }
+            Intent zoomBcast = new Intent(Constants.BROADCAST_ON_ZOOM_CHANGED);
+            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_ZOOM_RATIO, appliedZoom);
+            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_PAN_X, 0.0f);
+            zoomBcast.putExtra(Constants.EXTRA_BROADCAST_PAN_Y, 0.0f);
+            zoomBcast.setPackage(getPackageName());
+            sendBroadcast(zoomBcast);
+            FLog.i(TAG, "DualCam zoom ratio updated: primary=" + primaryType
+                    + " cameraId=" + primaryId
+                    + " requested=" + requestedZoom
+                    + " applied=" + appliedZoom);
         }
     }
 
@@ -1367,6 +1460,15 @@ public class DualCameraRecordingService extends Service {
                     CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO);
             builder.set(CaptureRequest.CONTROL_AE_MODE,
                     CaptureRequest.CONTROL_AE_MODE_ON);
+
+            // Apply persisted zoom ratio for this physical camera (clamped to hardware range)
+            String cameraId = camera.getId();
+            boolean isFrontCam = !useBlackFrameFallback
+                    && frontCameraId != null
+                    && frontCameraId.equals(cameraId);
+            CameraType camType = isFrontCam ? CameraType.FRONT : CameraType.BACK;
+            float savedZoom = prefs.getSpecificZoomRatio(camType);
+            applyZoomToBuilder(builder, cameraId, savedZoom);
 
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
             android.hardware.camera2.params.SessionConfiguration sessionConfig =
