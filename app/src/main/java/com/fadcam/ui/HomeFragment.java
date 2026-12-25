@@ -2927,6 +2927,7 @@ public class HomeFragment extends BaseFragment {
                     if (getContext() != null) {
                         Utils.showQuickToast(requireContext(), R.string.dual_cameras_swapped);
                     }
+                    syncPreviewZoomStateFromPrefs(false);
                 }
             };
         }
@@ -4446,7 +4447,9 @@ public class HomeFragment extends BaseFragment {
                             SharedPreferencesManager.getInstance(
                                 requireContext()
                             );
-                        CameraType currentCamera = sp.getCameraSelection();
+                        CameraType currentCamera = resolveZoomControlCameraType(
+                            sp.getCameraSelection()
+                        );
 
                         // Rebuild zoom ratios to map index back to actual value
                         List<Float> zoomRatios = buildZoomRatioOptions(
@@ -4483,23 +4486,33 @@ public class HomeFragment extends BaseFragment {
                                 }
                             } catch (Exception ignored) {}
 
-                            // If recording service is running, apply zoom immediately
-                            if (
-                                isMyServiceRunning(
-                                    com.fadcam.services.RecordingService.class
-                                )
-                            ) {
+                            // If recording service (single or dual) is running, apply zoom immediately
+                            boolean dualRunning = isMyServiceRunning(
+                                DualCameraRecordingService.class
+                            );
+                            boolean singleRunning = isMyServiceRunning(
+                                com.fadcam.services.RecordingService.class
+                            );
+                            if (dualRunning || singleRunning) {
                                 Intent intent =
                                     com.fadcam.RecordingControlIntents.setZoomRatio(
                                         requireContext(),
                                         zoomRatio
                                     );
+                                if (dualRunning) {
+                                    intent.setClass(
+                                        requireContext(),
+                                        DualCameraRecordingService.class
+                                    );
+                                }
                                 requireActivity().startService(intent);
                                 FLog.d(
                                     TAG,
                                     "Zoom ratio " +
                                     zoomRatio +
-                                    "x sent to recording service"
+                                    "x sent to " +
+                                    (dualRunning ? "dual" : "single") +
+                                    " recording service"
                                 );
                             } else {
                                 FLog.d(
@@ -8718,7 +8731,9 @@ public class HomeFragment extends BaseFragment {
 
                 SharedPreferencesManager sp =
                     SharedPreferencesManager.getInstance(requireContext());
-                CameraType currentCamera = sp.getCameraSelection();
+                CameraType currentCamera = resolveZoomControlCameraType(
+                    sp.getCameraSelection()
+                );
 
                 com.fadcam.utils.camera.ZoomCapabilities.logCameraReportOnce(requireContext());
 
@@ -8768,6 +8783,24 @@ public class HomeFragment extends BaseFragment {
     }
 
     /**
+     * Resolves the physical camera type whose zoom and pan preferences should be read/written.
+     * In Dual Camera (PiP) mode, maps to the active primary camera (FRONT or BACK) so runtime
+     * zoom/pan controls stay aligned with {@link DualCameraRecordingService}.
+     */
+    @Nullable
+    private CameraType resolveZoomControlCameraType(@Nullable CameraType selectedCam) {
+        if (selectedCam != null && selectedCam.isDual() && sharedPreferencesManager != null) {
+            com.fadcam.dualcam.DualCameraConfig dualConfig =
+                sharedPreferencesManager.getDualCameraConfig();
+            return (dualConfig.getPrimaryCamera()
+                    == com.fadcam.dualcam.DualCameraConfig.PrimaryCamera.FRONT)
+                ? CameraType.FRONT
+                : CameraType.BACK;
+        }
+        return selectedCam;
+    }
+
+    /**
      * Build zoom ratio options for the given camera type.
      * Uses the same logic as VideoSettingsFragment to ensure consistency.
      */
@@ -8778,10 +8811,13 @@ public class HomeFragment extends BaseFragment {
 
     private void applyPreviewPinchZoom(float scaleFactor, float focusX, float focusY) {
         if (!isAdded() || getContext() == null) return;
-        CameraType cam = sharedPreferencesManager.getCameraSelection();
-        if (cam == null || cam.isDual()) return;
+        CameraType selectedCam = sharedPreferencesManager.getCameraSelection();
+        if (selectedCam == null) return;
+        CameraType cam = resolveZoomControlCameraType(selectedCam);
+        if (cam == null) return;
 
-        float minZoom = 0.5f;
+        float minZoom = com.fadcam.utils.camera.ZoomCapabilities.quickZoomMin(
+            requireContext(), cam);
         float maxZoom = getHardwareSupportedMaxZoomRatio(cam);
         float base = previewPinchZoomRatio > 0f
             ? previewPinchZoomRatio
@@ -8812,6 +8848,11 @@ public class HomeFragment extends BaseFragment {
         clampPreviewPan();
         applyPreviewTransform();
         sharedPreferencesManager.setSpecificZoomRatio(cam, next);
+        sharedPreferencesManager.setSpecificPan(
+            cam,
+            getCurrentNormalizedPreviewPanX(),
+            getCurrentNormalizedPreviewPanY()
+        );
         updatePreviewZoomHudUi(next);
 
         long now = System.currentTimeMillis();
@@ -8849,13 +8890,21 @@ public class HomeFragment extends BaseFragment {
 
     private void dispatchZoomPanToCamera(float zoomRatio) {
         try {
+            boolean dualRunning = isMyServiceRunning(DualCameraRecordingService.class);
+            boolean singleRunning = isMyServiceRunning(RecordingService.class);
+            if (!dualRunning && !singleRunning) {
+                return;
+            }
             Intent zoomIntent = RecordingControlIntents.setZoomRatio(
                 requireContext(),
                 zoomRatio,
                 getCurrentNormalizedPreviewPanX(),
                 getCurrentNormalizedPreviewPanY()
             );
-            zoomIntent.setClass(requireContext(), RecordingService.class);
+            zoomIntent.setClass(
+                requireContext(),
+                dualRunning ? DualCameraRecordingService.class : RecordingService.class
+            );
             requireContext().startService(zoomIntent);
         } catch (Exception e) {
             FLog.w(TAG, "Failed to dispatch pinch zoom update: " + e.getMessage());
@@ -8906,14 +8955,21 @@ public class HomeFragment extends BaseFragment {
             return;
         }
 
-        CameraType cam = sharedPreferencesManager.getCameraSelection();
+        CameraType cam = resolveZoomControlCameraType(
+            sharedPreferencesManager.getCameraSelection()
+        );
+        if (cam == null) {
+            return;
+        }
         float normalizedPanX = getCurrentNormalizedPreviewPanX();
         float normalizedPanY = getCurrentNormalizedPreviewPanY();
         sharedPreferencesManager.setSpecificZoomRatio(cam, previewPinchZoomRatio);
         sharedPreferencesManager.setSpecificPan(cam, normalizedPanX, normalizedPanY);
         refreshZoomTileTintFromState();
 
-        if (!isMyServiceRunning(com.fadcam.services.RecordingService.class)) {
+        boolean dualRunning = isMyServiceRunning(DualCameraRecordingService.class);
+        boolean singleRunning = isMyServiceRunning(com.fadcam.services.RecordingService.class);
+        if (!dualRunning && !singleRunning) {
             return;
         }
 
@@ -8924,6 +8980,9 @@ public class HomeFragment extends BaseFragment {
                 normalizedPanX,
                 normalizedPanY
             );
+            if (dualRunning) {
+                zoomIntent.setClass(requireContext(), DualCameraRecordingService.class);
+            }
             requireActivity().startService(zoomIntent);
         } catch (Exception e) {
             FLog.w(TAG, "Failed to dispatch preview pan update: " + e.getMessage());
@@ -9043,18 +9102,33 @@ public class HomeFragment extends BaseFragment {
     private void setupPreviewZoomHud() {
         if (btnPreviewZoomReset != null) {
             btnPreviewZoomReset.setOnClickListener(v -> {
-                CameraType cam = sharedPreferencesManager.getCameraSelection();
+                CameraType cam = resolveZoomControlCameraType(
+                    sharedPreferencesManager.getCameraSelection()
+                );
                 previewPinchZoomRatio = 1.0f;
                 previewUiScale = 1.0f;
                 previewUiPanX = 0f;
                 previewUiPanY = 0f;
-                sharedPreferencesManager.setSpecificZoomRatio(cam, 1.0f);
+                if (cam != null) {
+                    sharedPreferencesManager.setSpecificZoomRatio(cam, 1.0f);
+                    sharedPreferencesManager.setSpecificPan(cam, 0f, 0f);
+                }
                 applyPreviewTransform();
                 updatePreviewZoomHudUi(1.0f);
+                refreshZoomTileTintFromState();
                 try {
-                    Intent zoomIntent = RecordingControlIntents.setZoomRatio(requireContext(), 1.0f);
-                    zoomIntent.setClass(requireContext(), RecordingService.class);
-                    requireContext().startService(zoomIntent);
+                    boolean dualRunning = isMyServiceRunning(DualCameraRecordingService.class);
+                    boolean singleRunning = isMyServiceRunning(RecordingService.class);
+                    if (dualRunning || singleRunning) {
+                        Intent zoomIntent = RecordingControlIntents.setZoomRatio(
+                            requireContext(), 1.0f, 0f, 0f
+                        );
+                        zoomIntent.setClass(
+                            requireContext(),
+                            dualRunning ? DualCameraRecordingService.class : RecordingService.class
+                        );
+                        requireContext().startService(zoomIntent);
+                    }
                 } catch (Exception e) {
                     FLog.w(TAG, "Failed to dispatch zoom reset: " + e.getMessage());
                 }
@@ -9063,7 +9137,7 @@ public class HomeFragment extends BaseFragment {
         // Init the HUD/label from the PERSISTED zoom so the label never shows a
         // stale default (e.g. "1.0x" while the saved zoom is 0.5x/2.0x).
         CameraType initCam = sharedPreferencesManager != null
-                ? sharedPreferencesManager.getCameraSelection() : null;
+                ? resolveZoomControlCameraType(sharedPreferencesManager.getCameraSelection()) : null;
         if (initCam != null) {
             previewPinchZoomRatio = sharedPreferencesManager.getSpecificZoomRatio(initCam);
         }
@@ -9220,7 +9294,9 @@ public class HomeFragment extends BaseFragment {
 
     private void syncPreviewZoomStateFromPrefs(boolean forceResetPan) {
         if (sharedPreferencesManager == null) return;
-        CameraType cam = sharedPreferencesManager.getCameraSelection();
+        CameraType cam = resolveZoomControlCameraType(
+            sharedPreferencesManager.getCameraSelection()
+        );
         if (cam == null) return;
         float savedZoom = sharedPreferencesManager.getSpecificZoomRatio(cam);
         float savedPanX = sharedPreferencesManager.getSpecificPanX(cam);
@@ -9264,7 +9340,10 @@ public class HomeFragment extends BaseFragment {
             return;
         }
 
-        CameraType currentCamera = sharedPreferencesManager.getCameraSelection();
+        CameraType currentCamera = resolveZoomControlCameraType(
+            sharedPreferencesManager.getCameraSelection()
+        );
+        if (currentCamera == null) return;
         float currentZoom = sharedPreferencesManager.getSpecificZoomRatio(currentCamera);
         if (Math.abs(currentZoom - 1.0f) > 0.01f) {
             tileZoom.setTextColor(
