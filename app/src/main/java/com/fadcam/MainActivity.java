@@ -1633,6 +1633,19 @@ public class MainActivity extends AppCompatActivity {
         return view;
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // A system camera launch can reuse an already-running MainActivity.
+        if (intent != null && CameraGestureActivity.ACTION_OPEN_CAMERA.equals(intent.getAction())) {
+            // Launcher aliases are also exported; accept only the fixed Home route.
+            setIntent(new Intent(this, MainActivity.class)
+                    .setAction(CameraGestureActivity.ACTION_OPEN_CAMERA)
+                    .putExtra("navigate_to_tab", 0));
+            handleWidgetIntent();
+        }
+    }
+
     private void handleWidgetIntent() {
         Intent intent = getIntent();
         if (intent != null) {
