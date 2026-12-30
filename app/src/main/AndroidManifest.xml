@@ -107,6 +107,23 @@
         </provider>
         <activity android:name=".MainActivity" android:launchMode="singleTop" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode" android:exported="false" android:theme="@style/Theme.FadCam.Splash" />
 
+        <!-- System camera launch entry shared by all FadCam variants. -->
+        <activity
+            android:name="com.fadcam.CameraGestureActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA_SECURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- Android TV launcher entry. Needs a CATEGORY_LEANBACK_LAUNCHER intent filter for the
              app to appear on the TV home screen at all; the banner above supplies its tile. -->
         <activity-alias
